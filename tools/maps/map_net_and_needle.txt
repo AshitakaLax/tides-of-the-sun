@@ -1,0 +1,28 @@
+// Net and Needle. story/islands/villages/lantern_cove.md section 2.
+family verbena_cay_interior
+music mus_verbena_cay
+
+ground
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+W__________W
+W__________W
+W__________W
+W__________W
+W__________W
+W__________W
+WWWWW_WWWWWW
+
+objects
+spawn door 5 8 up
+exit to_cove 5 9 1 1 map_lantern_cove from_shop
+prop counter 3 5 5 1 counter
+prop shelf_1 1 3 2 1 shelf
+prop shelf_2 8 3 2 1 shelf
+prop crates 9 7 1 1 crate
+prop nets 1 7 1 1 net_pile
+person npc_philippa 5 4 down if=!static_seen
+person npc_philippa 8 4 down if=static_seen,!core_verbena_lent
+person npc_philippa 5 4 down if=core_verbena_lent
+person npc_wren 5 4 down if=static_seen,!core_verbena_lent

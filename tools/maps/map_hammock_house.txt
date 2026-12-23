@@ -1,0 +1,34 @@
+// The Hammock House. story/islands/villages/lantern_cove.md section 2.
+family verbena_cay_interior
+music mus_verbena_cay
+
+ground
+WWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWW
+W______________W
+W______________W
+W______________W
+W______________W
+W______________W
+W______________W
+W_____rrr______W
+W_____rrr______W
+W_____rrr______W
+W______________W
+WWWWWWW_WWWWWWWW
+
+objects
+spawn door 7 12 up
+exit to_cove 7 13 1 1 map_lantern_cove from_inn
+prop hammock_1 1 5 2 1 hammock
+prop hammock_2 1 8 2 1 hammock
+prop hammock_3 1 11 2 1 hammock
+prop hammock_4 13 5 2 1 hammock
+prop hammock_5 13 8 2 1 hammock
+prop hammock_6 13 11 2 1 hammock
+prop stew_pot 7 4 2 1 stew_pot
+prop table 6 7 3 1 table
+prop barrel 11 3 1 1 barrel
+prop guitar 4 3 1 1 guitar
+person npc_benno 9 5 down

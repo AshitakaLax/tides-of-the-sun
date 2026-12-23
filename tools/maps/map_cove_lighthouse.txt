@@ -1,0 +1,39 @@
+// Cove Lighthouse. story/islands/villages/lantern_cove.md sections 2 and 10.
+family verbena_cay_interior
+music mus_verbena_cay
+
+ground
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+WWWWWWWWWWWW
+WW________WW
+WW________WW
+WW________WW
+WW________WW
+WWWWWWWWWLWW
+WWWWWWWWWLWW
+WWWWWWWWWLWW
+WWWWWWWWWLWW
+W__________W
+W__________W
+W__________W
+W___rrr____W
+W___rrr____W
+W__________W
+W__________W
+W__________W
+WWWWW_WWWWWW
+
+objects
+spawn door 5 18 up
+exit to_cove 5 19 1 1 map_lantern_cove from_lighthouse
+prop lamp 5 5 2 1 lamp
+look lamp_window 4 2 4 1
+prop shield_hook 4 10 1 1 shield_hook
+prop bed 1 12 1 2 bed
+prop desk 1 16 2 1 table
+prop stove 7 11 1 1 small_stove
+prop shelf 2 11 1 1 bookshelf
+person bastian 7 14 down if=!quest:sq_runaway_shell_bots>=0
+person bastian 7 14 down if=sq_runaway_shell_bots_done
+chest ch_lc_01 2 4

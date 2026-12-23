@@ -1,0 +1,43 @@
+// Sea Cave: The Mouth. story/islands/01_verbena_cay.md section 9, room 1.
+family verbena_sea_cave
+music mus_sea_cave
+
+ground
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwoowwwwwwwwwwwwww
+wwwwwwwwwwwwooooo*owwwwwwwwwww
+wwwwwwwwwwoo*oooooooowwwwwwwww
+wwwwwwwwwppoooooooopppwwwwwwww
+wwwwwwwwoppoooooooopppowwwwwww
+wwwwwwwwwoooSooooooooowwwwwwww
+wwwwoooowwooooooooSoo*wwwwwwww
+www*oooppwwwooooooowwwwwwwwwww
+wwoooooppowwwoooowwwwwwwwwwwww
+wwoooooppowwwoooowwwwwwwwwwwww
+wwwoooooowwwwoooowwwwwwwwwwwww
+wwwwoooowwwwwoooowwwwwwwwwwwww
+wwwwooowwwwwwoooowwwwwwwwwwwww
+wwwwooowwwwwwoooowwwwwwwwwwwww
+wwwwooowwwwwwoooowwwwwwwwwwwww
+wwwwooowwwwoooooooooSwwwwwwwww
+wwwwooooooSooooooooooowwwwwwww
+wwwoooooooooooooooopppwwwwwwww
+wwoSoooooooooooooopppppwwwwwww
+wwwoooooooooooooooopppwwwwwwww
+wwwwoooooooSoooooooooowwwwwwww
+wwwwwwwwwwwooooooooowwwwwwwwww
+wwwwwwwwwwwwwwoowwwwwwwwwwwwww
+
+objects
+spawn from_landing 14 22 up
+spawn from_gallery 14 4 down
+exit to_landing 14 24 2 1 map_cave_landing from_cave
+exit to_gallery 14 2 2 1 map_sea_cave_gallery from_mouth
+flat arch 12 2 6 1 carved_arch
+look old_arch 12 3 1 1
+fight enc_vc_04 14 16
+fight enc_vc_04 15 11
+prop mouth_log 4 16 3 1 log if=!used:mouth_log
+prop mouth_log_moved 4 21 3 1 log if=used:mouth_log
+chest ch_vc_02 5 9

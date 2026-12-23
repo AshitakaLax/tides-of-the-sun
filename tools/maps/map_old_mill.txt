@@ -1,0 +1,35 @@
+// The Old Mill. story/islands/villages/windmill_rise.md sections 2 and 10.
+family verbena_cay_interior
+music mus_verbena_cay
+
+ground
+WWWWWWWWWWWWWW
+WWWWWWWWWWWWWW
+WWWWWWWWWWWWWW
+W____________W
+W____________W
+W____________W
+W____________W
+WWWWWWWWWWWLWW
+WWWWWWWWWWWLWW
+W____________W
+W____________W
+W____________W
+W____________W
+W____________W
+W____________W
+W____________W
+W____________W
+WWWWWW_WWWWWWW
+
+objects
+spawn door 6 16 up
+exit to_rise 6 17 1 1 map_windmill_rise from_mill
+prop grindstone 5 11 3 2 grindstone
+prop sacks_1 1 9 2 1 flour_sacks
+prop sacks_2 11 14 2 1 flour_sacks
+prop sacks_3 8 3 2 1 flour_sacks
+prop crate 1 15 1 1 crate
+look mill_window 5 2 1 1
+person npc_tilde 9 13 left
+chest ch_wr_01 2 4

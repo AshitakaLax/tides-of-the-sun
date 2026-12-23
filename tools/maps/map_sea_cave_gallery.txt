@@ -1,0 +1,75 @@
+// Sea Cave: Moss Gallery. story/islands/01_verbena_cay.md section 9, rooms 2 and 3.
+family verbena_sea_cave
+music mus_sea_cave
+
+ground
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwoowwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwoowwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwooooooowwwwwwwwwwwwwwww
+wwwwwwwwwwwwwooooooooooooooowwwwwwwwwwww
+wwwwwwwwwwwwo*oooooooooooooSowwwwwwwwwww
+wwwwwwwwwwwoSooooooooooooooooowwwwwwwwww
+wwwwwwwwwwwwooooooooooooooooowwwwwwwwwww
+wwwwwwwwwwwwwooooooooooooooowwwwwwwwwwww
+wwwwwwwwwwwwwwwwwoooooooooowwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwooooooowwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwooooooowwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwooooooowwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwooooooowwwwwwwwwww
+wwwwwwwwwpppppppppppppppppppppppwwwwwwww
+wwwwwwwwwpppppppppppppppppppppppwwwwwwww
+wwwwwwwwwpppppppppppppppppppppppwwwwwwww
+wwwwwwwwwpppppppppppppppooooopppwwwwwwww
+wwwwwwwwwppppppppppppppoooooo*ppwwwwwwww
+wwwwwwwwwpppoooooppppppoooooooppwwwwwwww
+wwwwwwwwwpp*ooooooppppppooooopppwwwwwwww
+wwwwwoo*wppoooooooppppppppppppppwwwwwwww
+wwwwwooowpppooooopppppppppppppppwwwwwwww
+wwwwwooowpppppppppppppppppppppppwwwwwwww
+wwwwwooowpppppppppppppppppppppppwwwwwwww
+wwwwwwowwwwwSoooooooooooooooSwwwwwwwwwww
+wwwwwwowwwwwooooooooooooooooowwwwwwwwwww
+wwww*oooowwwooooooooooooooooowwwwwwwwwww
+wwwwooooowwwoooooSoooooooooooowwwwwwwwww
+wwwwooooowwwoSoooooooooooooSowwwwwwwwwww
+wwwwwwwwwwwwwooo*ooooooo*ooowwwwwwwwwwww
+wwwwwwwwwwwwwwwwooooooooowwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwoooowwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwoooowwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwoooowwwwwwwwwwwwwwwwww
+
+objects
+spawn from_mouth 19 32 up
+spawn from_well 19 4 down
+exit to_mouth 19 34 2 1 map_sea_cave_mouth from_gallery
+exit to_well 19 1 2 1 map_sea_cave_well from_gallery
+prop moss_1 15 26 1 1 moss:dark if=!used:moss_1
+prop moss_1_lit 15 26 1 1 moss:lit if=used:moss_1
+prop moss_2 12 20 1 1 moss:dark if=!used:moss_2
+prop moss_2_lit 12 20 1 1 moss:lit if=used:moss_2
+prop moss_3 28 18 1 1 moss:dark if=!used:moss_3
+prop moss_3_lit 28 18 1 1 moss:lit if=used:moss_3
+prop moss_4 5 28 1 1 moss:dark if=!used:moss_4
+prop moss_4_lit 5 28 1 1 moss:lit if=used:moss_4
+bridge snails_1 14 23 1 2 snail if=used:moss_1
+bridge snails_2 18 20 6 1 snail if=used:moss_2
+bridge snails_3 26 14 1 3 snail if=used:moss_3
+flat snail_asleep_1 11 24 1 1 snail_asleep if=!used:moss_1
+flat snail_asleep_2 19 23 1 1 snail_asleep if=!used:moss_2
+flat snail_asleep_3 30 16 1 1 snail_asleep if=!used:moss_3
+bridge side_gap 9 28 3 1 moss_gap if=used:side_gap
+scent side_gap 12 28 if=!used:side_gap
+look side_gap 11 28 1 1 if=!used:side_gap
+prop alcove_slab 6 25 1 1 slab if=!used:moss_4
+chest ch_vc_03 6 22
+chest ch_vc_04 25 11
+fight enc_vc_05 19 30
+fight enc_vc_05 15 21
+fight enc_vc_06 25 19
+fight enc_vc_05 26 12
+fight enc_vc_06 25 9
+save shell_lantern 15 5 1 1 shell_lantern
+prop healing_pool 23 5 2 1 healing_pool
+look mural 14 3 3 2
+flat arch 17 2 6 1 carved_arch

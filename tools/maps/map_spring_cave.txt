@@ -1,0 +1,40 @@
+// Spring Cave. story/islands/villages/windmill_rise.md sections 2, 9 and 10.
+family verbena_sea_cave
+music mus_sea_cave
+
+ground
+wwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwooooooooowwwwwww
+wwwwwoooooooooooo*oowwww
+wwwwooppooooooooooooowww
+wwwwo*oooooooooooooSowww
+wwwwwooSoooooooooooowwww
+wwwwwwwooooooooooowwwwww
+wwwwwwwwwwooowwwwwwwwwww
+wwwwwwwwwwooowwwwwwwwwww
+wwwwppppppooowwwwwwwwwww
+wwwpppppppooooowpppppwww
+wwwppppppooooooopppppwww
+wwwppppppooooooopppppwww
+wwwppppppoooooooooowwwww
+wwwwwppoo*ooooooooowwwww
+wwwwwwoooooooooSoowwwwww
+wwwwwwwwwoooooowwwwwwwww
+wwwwwwwwwwwoowwwwwwwwwww
+
+objects
+spawn from_rise 11 17 up
+exit to_rise 11 19 2 1 map_windmill_rise from_spring
+prop turtle 10 10 3 1 sea_turtle if=!quest:sq_runaway_shell_bots>=3
+flat turtle_in_pool 6 12 3 1 sea_turtle if=quest:sq_runaway_shell_bots>=3,!sq_runaway_shell_bots_done
+trigger turtle_near 10 12 3 1 if=quest:sq_runaway_shell_bots=2
+prop beacon 12 4 1 1 dig_spot:covered if=quest:sq_runaway_shell_bots=3
+scent beacon 12 4 if=quest:sq_runaway_shell_bots=3
+flat beacon_dug 12 4 1 1 dig_spot:dug if=quest:sq_runaway_shell_bots>=4
+prop bots_1 14 4 1 1 shell_bot if=quest:sq_runaway_shell_bots=3
+prop bots_2 9 5 1 1 shell_bot if=quest:sq_runaway_shell_bots=3
+prop bots_3 15 7 1 1 shell_bot if=quest:sq_runaway_shell_bots=3
+look spring 8 14 1 2 if=!quest:sq_runaway_shell_bots>=3
+chest ch_wr_02 18 5

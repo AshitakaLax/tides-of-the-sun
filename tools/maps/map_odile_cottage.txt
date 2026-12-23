@@ -1,0 +1,32 @@
+// Gran Odile's Cottage. story/islands/villages/lantern_cove.md sections 2 and 10.
+family verbena_cay_interior
+music mus_verbena_cay
+
+ground
+WWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWW
+W______________W
+W______________W
+W______________W
+W_____rrr______W
+W_____rrr______W
+W_____rrr______W
+W______________W
+W______________W
+WWWWWWW_WWWWWWWW
+
+objects
+spawn door 7 10 up
+exit to_cove 7 11 1 1 map_lantern_cove from_cottage
+prop stove 11 3 2 1 stove
+prop shelf 13 3 2 1 shelf
+prop kitchen_table 10 7 3 1 table
+prop chart_table 5 3 2 1 chart_table
+prop ellies_bed 1 4 1 2 bed
+prop dog_beds 1 8 2 1 dog_beds
+prop plant 14 9 1 1 plant
+look window 8 2 1 1
+person gran_odile 11 5 up if=!core_verbena_awake
+person gran_odile 11 5 down if=core_verbena_lent
+chest ch_lc_02 3 3

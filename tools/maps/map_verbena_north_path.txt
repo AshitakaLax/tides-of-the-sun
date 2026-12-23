@@ -1,0 +1,44 @@
+// North Point Path. story/islands/01_verbena_cay.md sections 3 and 11.
+family verbena_cay
+music mus_verbena_cay
+
+ground
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTT,,,,,,,,,,TTTTTTTTTTTTTTTT,,,,,,,,,,,,,,T
+TTTT,,,,,,,;,,TTT,,,,,,,,,TTTT,,,,,,,,,,,,,,T
+TTTT,,,,,P,,;,TTT,,f,,,,;,TTTT,,,,P,,,,,,,,,T
+TTTT,,,,,,f,,,TTT,,,,,,f,,TTTT,,,,,,,,,,f,,,T
+TTTT,,,,,,,,,,TTT,,,,,,,,,TTTT,,,,,,,,,,,,,,T
+TTTT,,,,,,,,,,TTTTTTTTTTTTTTTT,,ff,,,,;;,,,,T
+TTTT,,,,,f,R,,TTTTTTTTTTTTTTTT,,,,,,R,,,,P,,T
+TTTT,,,,,,,,,,TTTTTTTTTTTTTTTT,,,,,,,,,,,,,,T
+TTTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T
+T,,,,,::::::::::::::::::::::::::::::::::,,,,T
+T,,,,,::::::::::::::::::::::::::::::::::,,,,T
+T,,,,,::,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,::,,,,T
+T,,f,,::,,,,,,,,,,,,,,,,,,,,,,,;;,,,,,::,,,,T
+T,,,,,::,,TTTTTTTTTTTTTTTTTT,,,,,,,,,,::,,,,T
+T,,,,,::,,TTTTTTTTTTTTTTTTTT,,^^^^^^^^^^^^^^T
+T,,P,,::,,TTTTTTTTTTTTTTTTTT,R##############T
+T,,,,,::,,TTTTTTTTTTTTTTTTTT,R##############T
+T,,,,,::,;,,TTTTTTTTTTTT,,,,,R##############T
+T,,,R,::,,,,TTTTTTTTTTTT,,,;,R...P.......R.RT
+T,,,,,::,,R,TTTTTTTTTTTT,,P,,R.............RT
+T,,,;,::,,,,TTTTTTTTTTTT,,,,,R--------------T
+TTTTTT::TTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~~~~~~
+
+objects
+spawn from_cove 6 22 up
+spawn from_landing 38 16 up
+exit to_cove 6 24 2 1 map_lantern_cove from_north
+exit to_landing 38 21 1 1 map_cave_landing from_path if=core_verbena_lent
+bridge ladder 38 18 1 3 rope_ladder if=core_verbena_lent
+look cliff_edge 37 17 3 1 if=!core_verbena_lent
+bridge gap 21 8 1 3 thicket_gap if=used:grape_gap
+scent grape_gap 21 10 if=!used:grape_gap
+look grape_gap 21 10 1 1 if=!used:grape_gap
+fight enc_vc_02 14 12 if=static_seen
+fight enc_vc_02 30 12 if=static_seen
+chest ch_vc_01 21 5
