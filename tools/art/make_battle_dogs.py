@@ -66,10 +66,10 @@ zmnTnnTm
 .mmmmmm.
 """
 CUFF = "pqqp\nszzt\npqqp"
-GUARD = "tTtts\ntnZot\nsnzos\n.tts."
+GUARD = "tTtts\ntyZyt\nszyzs\n.tts."
 MEDAL = ".y.\nyZz\n.z."
 ROSE = ".t.\ntTs\n.s."
-SUN = ".t.t.\ntTTTt\n.TZTs\ntTzTs\n.s.s."
+SUN = ".TTt.\nTyzyT\ntzZzt\ntyzys\n.sss."
 
 
 @dataclass
@@ -165,7 +165,6 @@ def draw(p: Dog, who: str, colors: dict[str, str]) -> np.ndarray:
         if "pack" not in p.fur:
             layers.append(F.grid(CHARTS, colors, (cx + rx) / 2 - 1.5, (cy + ry) / 2 - 8.4))
     else:
-        layers.append(F.grid(SUN, colors, cx - 6.4, cy + 0.6))
         layers.append(F.grid("tTTt.\nTnntt\ntnnmt\n.ttts", colors, cx + 3.6, cy - 6.4))
     for (sx, sy), paw, far in (((cx - 3 * out, cy + 2), front_far, True), ((cx + 2.2, cy + 2.4), front, False)):
         mid = (sx * 0.34 + paw[0] * 0.66, sy * 0.34 + paw[1] * 0.66)
@@ -181,6 +180,8 @@ def draw(p: Dog, who: str, colors: dict[str, str]) -> np.ndarray:
     layers.append(F.cloth(kerchief, scarf, folds=[((hx + 5, hy + 14), (neck[0], neck[1] + 1)), ((cx - 3, cy), (cx + 1, cy - 1.6))], lights=[((hx + 4, hy + 12.4), (neck[0], neck[1] - 0.6))]))
     if champ:
         layers.append(F.grid(MEDAL, colors, cx - 4.5, cy + 0.2))
+    else:
+        layers.append(F.grid(SUN, colors, cx - 6.4, cy + 1.4))
     layers.append(F.grid(face(who, p.eyes, p.mouth), colors, hx, hy))
     out_img = pixel.stack(layers, palette.LINE_OF)
     pixel.over(out_img, F.dots(p.fur.get("sparks", [])))

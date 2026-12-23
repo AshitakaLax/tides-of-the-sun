@@ -36,7 +36,7 @@ CCCCHHCCCCC,%%%,,,===,,,,,,
 ~~~------~~~------~##~~----
 ~~~~~~~~~~~~~~~~~~~##~~~~~~
 """
-OBJECTS = [("arch", 13, 0), ("palm", 1, 6), ("palm", 22, 7), ("rock", 8, 9), ("rock_b", 24, 3), ("flowers", 7, 4), ("flowers", 21, 7), ("tall_grass", 9, 7), ("tall_grass", 10, 7),
+OBJECTS = [("arch", 13, 0), ("palm", 1, 6), ("palm", 22, 7), ("rock", 5, 8), ("rock_b", 24, 3), ("flowers", 7, 4), ("flowers", 21, 7), ("tall_grass", 9, 7), ("tall_grass", 10, 7),
            ("tall_grass", 10, 4), ("log", 10, 9), ("sign", 16, 6), ("fence", 22, 4), ("fence", 23, 4), ("fence", 24, 4), ("coral", 3, 11), ("coral_b", 5, 12), ("grey_coral", 11, 12),
            ("grey_coral_b", 23, 12), ("chest", 25, 9), ("bucket", 21, 10), ("dig_spot", 6, 10), ("sparkle", 6, 9)]
 # name, file, frame size, facing row, walk column, feet at (x, y)
@@ -44,7 +44,7 @@ PEOPLE = [("characters/ellie/field_ellie_default.png", 16, 0, 1, 210, 150), ("ch
           ("characters/champ/field_champ_unlit.png", 24, 1, 3, 178, 158), ("characters/sophie/field_sophie_unlit.png", 24, 0, 3, 262, 146),
           ("people/npc_old_siro.png", 16, 1, 0, 130, 172), ("characters/ellie/field_ellie_default.png", 16, 3, 2, 304, 188),
           ("characters/champ/field_champ_default.png", 24, 2, 1, 40, 94), ("characters/sophie/field_sophie_default.png", 24, 1, 1, 330, 96),
-          ("enemies/field_en_tide_slime.png", 24, 0, 0, 80, 196), ("enemies/field_en_stray_crab_bot.png", 24, 0, 0, 380, 158)]
+          ("enemies/field_en_tide_slime.png", 24, 0, 0, 118, 198), ("enemies/field_en_stray_crab_bot.png", 24, 0, 0, 292, 106)]
 
 
 def tile_map(family: str, rows: str, objects: list[tuple[str, int, int]], frame: int) -> tuple[np.ndarray, list[tuple[int, np.ndarray, int, int]]]:
