@@ -1,0 +1,17 @@
+# Menu and system text. Keys are ids; the English text is the translation.
+msgid ""
+msgstr ""
+"Project-Id-Version: Tides of the Sun-Key\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "title.new_game"
+msgstr "New Game"
+
+msgid "title.continue"
+msgstr "Continue"
+
+msgid "title.exit"
+msgstr "Exit"

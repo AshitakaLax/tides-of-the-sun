@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/title/title_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/story/title/back.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/story/title/glints.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/story/title/skiff.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/story/title/windmill_sails.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/logo.png" id="6"]
+
+[sub_resource type="Animation" id="move"]
+resource_name = "move"
+length = 3.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Picture/Glints:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Picture/NearMill:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Picture/FarMill:frame")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 0, 1, 2, 3, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="library"]
+_data = {
+&"move": SubResource("move")
+}
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Picture" type="Node2D" parent="."]
+
+[node name="Back" type="Sprite2D" parent="Picture"]
+texture = ExtResource("2")
+centered = false
+
+[node name="Glints" type="Sprite2D" parent="Picture"]
+position = Vector2(0, 134)
+texture = ExtResource("3")
+centered = false
+vframes = 4
+
+[node name="NearMill" type="Sprite2D" parent="Picture"]
+position = Vector2(482, 87)
+texture = ExtResource("5")
+centered = false
+hframes = 4
+
+[node name="FarMill" type="Sprite2D" parent="Picture"]
+position = Vector2(592, 86)
+texture = ExtResource("5")
+centered = false
+hframes = 4
+frame = 1
+
+[node name="Skiff" type="Sprite2D" parent="Picture"]
+position = Vector2(172, 146)
+texture = ExtResource("4")
+centered = false
+
+[node name="Safe" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Logo" type="TextureRect" parent="Safe"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 14.0
+offset_right = 130.0
+offset_bottom = 77.0
+mouse_filter = 2
+texture = ExtResource("6")
+
+[node name="Menu" type="VBoxContainer" parent="Safe"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -52.0
+offset_top = -84.0
+offset_right = 52.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 2
+
+[node name="NewGame" type="Button" parent="Safe/Menu"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "title.new_game"
+
+[node name="Continue" type="Button" parent="Safe/Menu"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "title.continue"
+
+[node name="Exit" type="Button" parent="Safe/Menu"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "title.exit"
+
+[node name="Motion" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("library")
+}
+autoplay = "move"
