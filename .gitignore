@@ -20,3 +20,6 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Working copies of Claude Code subagents
+.claude/worktrees/
