@@ -58,6 +58,13 @@ RAMPS: dict[str, list[str]] = {
     "lantern_blue": ["#26397a", "#3f72c4", "#6fb7ff", "#c8e8ff"],  # anchor: base
     "static": ["#454757", "#686c79", "#8a8f98", "#b6babf"],  # anchor: base
     "static_edge": ["#4d1630", "#7f2a40", "#b63a4b", "#e27a7c"],  # anchor: base
+    # Villagers of Verbena Cay, and the old iron of Old Clamps
+    "hair_black": ["#1d1a2e", "#332f4a", "#4f4b69", "#7e7b98"],
+    "plum": ["#371d42", "#653568", "#955390", "#c78abb"],
+    "rose": ["#54233f", "#924562", "#c76f7f", "#eda9a0"],
+    "dusk": ["#2a2b56", "#4a5290", "#7683bd", "#a9b7de"],
+    "rust": ["#3d1c22", "#6d2f28", "#a04b30", "#cc7a45", "#eba868"],
+    "verdigris": ["#173f45", "#2b6d68", "#519a86", "#8ccbaa", "#d3f0d2"],
 }
 
 # The dark outline that belongs to every shade.
