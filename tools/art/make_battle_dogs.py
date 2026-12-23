@@ -267,7 +267,7 @@ def poses(who: str, colors: dict[str, str]) -> list[list[np.ndarray]]:
     crouch = moved(base, -0.5, 1.6, (0, 1.4), eyes="fierce", mouth="calm", rump=add(base.rump, 0, 0.4))
     ready = [d(moved(crouch, dy=dy, tail=wag(moved(base, dy=dy), w, 1), fur={"scarf": abs(w)})) for dy, w in ((0, -1), (0.8, -2), (0.8, -1), (0, 0))]
     fnear, ffar, hnear, hfar = base.paws
-    back = moved(base, 2.5, 2.4, (0, 1), eyes="fierce", mouth="calm", rump=add(base.rump, 2.4, 2.4), paws=(add(fnear, 1, 0), add(ffar, 1, 0), hnear, hfar))
+    back = moved(base, 1.4 if champ else 0.8, 2.4, (0, 1), eyes="fierce", mouth="calm", rump=add(base.rump, 0.6 if champ else 0.2, 2.4), paws=(add(fnear, 1, 0), add(ffar, 1, 0), hnear, hfar))
     leap = moved(base, -1, -0.6, (0, 0), eyes="fierce", mouth="bark", chest=add(base.chest, -0.5, -1.4), rump=add(base.rump, -0.5, 0),
                  paws=((8, 23), (3.5, 25), add(hnear, 1.5, 0), add(hfar, 2, 0)), tail=wag(base, 1, 3), fur={"scarf": 3, "sparks": streak(15, 3, ("#ffffff", "#bfe6dc" if champ else "#ffd9a0"))})
     bite = moved(base, -1, 2.6, (0, 1.6), eyes="fierce", mouth="bark", rump=add(base.rump, 0, -0.6), paws=((9, GROUND), (4.5, GROUND), add(hnear, 1, 0), add(hfar, 1.5, 0)),
@@ -279,12 +279,12 @@ def poses(who: str, colors: dict[str, str]) -> list[list[np.ndarray]]:
                 d(moved(base, head=(0, -0.6), mouth="bark", fur={"scarf": 3, "sparks": wind(2.8, 15)}, paws=((13.5, GROUND), (4.5, 26), hnear, hfar))),
                 d(moved(base, head=(0, -0.6), mouth="bark", fur={"scarf": 4, "sparks": wind(4.2, 21)}, paws=((13.5, GROUND), (4.5, 25), hnear, hfar)))]
     else:
-        cast = [d(moved(base, 1, 0.6, eyes="fierce", mouth="calm")),
-                d(moved(base, 1, -0.4, (0, -0.4), eyes="fierce", mouth="calm", paws=(fnear, (4.5, 24), hnear, hfar), fur={"scarf": 1})),
+        cast = [d(moved(base, 0.3, 0.6, eyes="fierce", mouth="calm")),
+                d(moved(base, 0.3, 0, (0, 0), eyes="fierce", mouth="calm", paws=(fnear, (4.5, 24), hnear, hfar), fur={"scarf": 1})),
                 d(moved(base, -0.6, 1.8, (0, 1), eyes="fierce", mouth="bark", paws=(fnear, (6, GROUND), hnear, hfar), fur={"scarf": 3, "sparks": quake(8, 7, 3)})),
                 d(moved(base, -0.6, 1.4, (0, 1), eyes="fierce", mouth="bark", paws=(fnear, (6, GROUND), hnear, hfar), fur={"scarf": 2, "sparks": quake(9, 12, 7)}))]
-    hurt = [d(moved(base, 2.4, 0.4, (1, -0.4), eyes="hurt", mouth="bark" if champ else "calm", rump=add(base.rump, 1.2, 1), tail=wag(moved(base, 1), 0, 5), fur={"scarf": 2})),
-            d(moved(base, 1.4, 1, (0.6, 0.6), eyes="hurt", mouth="calm", rump=add(base.rump, 0.8, 1), tail=wag(moved(base, 1), 0, 6)))]
+    hurt = [d(moved(base, 1.6 if champ else 1, 0.4, (1, -0.4), eyes="hurt", mouth="bark" if champ else "calm", rump=add(base.rump, 0.2, 1), tail=wag(moved(base, 1), 0, 5), fur={"scarf": 2})),
+            d(moved(base, 1 if champ else 0.6, 1, (0.6, 0.6), eyes="hurt", mouth="calm", rump=add(base.rump, 0, 1), tail=wag(moved(base, 1), 0, 6)))]
     brace = moved(base, 0.6, 3.4 if champ else 2.2, (0, 0.6), eyes="fierce", mouth="calm", paws=(add(fnear, 1.6, 0), add(ffar, -2.6, 0), add(hnear, 1.6, 0), add(hfar, -1, 0)), tail=wag(moved(base, 0, 2), 0, 4 if champ else 0))
     spark = "#b8fbf4" if champ else "#ffc764"
     defend = [d(brace), d(moved(brace, dy=0.6, fur={"sparks": [(1 + abs(i - 8) // 4 + k, 13 + i, "#ffffff" if k == 0 and i % 5 < 2 else spark) for i in range(17) for k in (1, 0)]}))]

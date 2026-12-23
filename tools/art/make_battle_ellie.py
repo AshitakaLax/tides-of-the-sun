@@ -144,9 +144,9 @@ def ribbon(phase: float, height: float) -> list[tuple[float, float, str]]:
 
 
 def halo(x: float, y: float, r: float) -> list[tuple[float, float, str]]:
-    """Short rays around the lantern."""
+    """Short rays around the lantern, except where her face and the staff are."""
     out = []
-    for k in range(8):
+    for k in range(3, 8):
         a = k * np.pi / 4
         for d in (0, 1) if k % 2 else (0, 1, 2):
             out.append((x + np.cos(a) * (r + d), y + np.sin(a) * (r + d), "#e0ffec" if d == 0 else "#7cf2b4"))
@@ -206,8 +206,8 @@ def poses() -> list[list[np.ndarray]]:
     rows.append([
         draw(replace(idle, face="shut", head=(9, 9), chest=(17.5, 25), near_hand=(13, 31), sway=1, extra={"sparks": ribbon(4.4, 14)})),
         draw(replace(reach, near_hand=(8, 30), extra={"sparks": ribbon(5.4, 26)})),
-        draw(replace(reach, head=(9, 6), chest=(17.5, 23), sway=5, extra={"sparks": ribbon(6.6, 36) + halo(7, 9, 5) + spark(17, 3, 1) + spark(28, 14)})),
-        draw(replace(reach, head=(9, 6), chest=(17.5, 23), sway=6, extra={"sparks": ribbon(7.8, 42) + halo(7, 9, 6) + spark(21, 3, 1) + spark(29, 9, 1) + spark(2, 20)})),
+        draw(replace(reach, head=(9, 6), chest=(17.5, 23), sway=2.6, extra={"sparks": ribbon(6.6, 36) + halo(7, 9, 5) + spark(17, 3, 1) + spark(28, 14)})),
+        draw(replace(reach, head=(9, 6), chest=(17.5, 23), sway=3.4, extra={"sparks": ribbon(7.8, 42) + halo(7, 9, 6) + spark(21, 3, 1) + spark(29, 9, 1) + spark(2, 20)})),
     ])
     rows.append([
         draw(replace(idle, head=(13, 8), chest=(20, 25), hip=(18.5, 33), face="hurt", sway=-3, far_hand=(11, 27), near_hand=(26, 30), tool=((8, 45), (12, 13)))),
