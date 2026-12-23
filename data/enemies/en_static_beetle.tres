@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_static_beetle"
+display_name = "Static-Charged Beetle"
+island = "mistwood_isle"
+level = 12
+role = "swarm"
+max_hp = 80
+strength = 23
+magic = 20
+defense = 8
+resistance = 8
+speed = 21
+attack_element = "static"
+weak_to = PackedStringArray("nature")
+resists = PackedStringArray("static")
+ability_name = "Discharge"
+ability_text = "hits all for power 60 when defeated by a physical attack"
+abilities = PackedStringArray()
+drop_item = "it_aloe_salve"
+drop_count = 1
+drop_percent = 15
+xp = 34
+marks = 27
+locked_party = PackedStringArray()
+source = "story/islands/03_mistwood_isle.md"

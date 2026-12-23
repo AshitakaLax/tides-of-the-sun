@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bowl_over"
+display_name = "Bowl Over"
+owner = "champ"
+learn_level = 29
+mp = 14
+target = "all_enemies"
+element = "physical"
+kind = "physical"
+power = 130
+effect_text = "Runs through the whole enemy line."
+source = "story/characters/champ.md"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_lc_01"
+map = "map_cove_lighthouse"
+item = "it_mango"
+count = 2
+needs = PackedStringArray()
+how = "top of the stair"
+source = "story/islands/villages/lantern_cove.md"

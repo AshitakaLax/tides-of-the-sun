@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "shield_bash"
+display_name = "Shield Bash"
+owner = "caelen"
+learn_level = 2
+mp = 3
+target = "one_enemy"
+element = "physical"
+kind = "physical"
+power = 110
+effect_text = "40% chance of stun."
+source = "story/characters/caelen.md"

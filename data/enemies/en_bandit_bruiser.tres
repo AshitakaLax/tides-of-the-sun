@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_bandit_bruiser"
+display_name = "Bandit Bruiser"
+island = "port_brass"
+level = 8
+role = "tank"
+max_hp = 179
+strength = 26
+magic = 15
+defense = 17
+resistance = 9
+speed = 11
+weak_to = PackedStringArray("wind")
+resists = PackedStringArray("physical")
+ability_name = "Barrel Roll"
+ability_text = "power 130, 20% stun"
+abilities = PackedStringArray()
+drop_item = "it_cove_stew"
+drop_count = 1
+drop_percent = 10
+xp = 40
+marks = 43
+locked_party = PackedStringArray()
+source = "story/islands/02_port_brass.md"

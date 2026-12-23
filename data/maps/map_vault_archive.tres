@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_vault_ring"
+
+[resource]
+script = ExtResource("2")
+id = "map_vault_archive"
+display_name = "Vault: Archive"
+kind = "dungeon"
+width = 30
+height = 25
+island = "crownhaven_atoll"
+links = Array[ExtResource("1")]([SubResource("3")])
+description = "drones, records, save point"
+source = "story/islands/04_crownhaven_atoll.md"

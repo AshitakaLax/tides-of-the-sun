@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+hp_to = 65
+abilities = PackedStringArray()
+behavior = "Blue shutters: weak to physical, resists light and time."
+lesson = "Levi"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+phase = 2
+hp_from = 65
+hp_to = 30
+abilities = PackedStringArray()
+behavior = "Red shutters: weak to light, resists physical. Marks one member; the marked member takes double damage until someone covers them."
+lesson = "Jen, `over_here`"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+phase = 3
+hp_from = 30
+abilities = PackedStringArray()
+behavior = "Changes shutters every 2 turns and calls 2 siphon ticks."
+lesson = "reading the enemy with `read_weakness`"
+
+[resource]
+script = ExtResource("2")
+id = "boss_warden_prime"
+display_name = "Warden Prime"
+island = "crownhaven_atoll"
+level = 23
+role = "boss"
+max_hp = 2840
+strength = 78
+magic = 60
+defense = 55
+resistance = 46
+speed = 36
+attack_element = "light"
+weak_to = PackedStringArray()
+resists = PackedStringArray()
+affinity_changes = true
+abilities = PackedStringArray()
+drop_item = "it_storm_broth"
+drop_count = 2
+drop_percent = 100
+drop_once = true
+xp = 3496
+marks = 1477
+phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+locked_party = PackedStringArray()
+source = "story/islands/04_crownhaven_atoll.md"

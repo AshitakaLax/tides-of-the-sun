@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+defense = 33.0
+resistance = 20.0
+
+[resource]
+script = ExtResource("2")
+id = "lagoon_plate"
+display_name = "Lagoon Plate"
+slot = "armor"
+tag = "heavy"
+wearers = PackedStringArray()
+not_for = PackedStringArray()
+price = 2400
+found = "starlight_shoals"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "defense +33, resistance +20"
+source = "story/islands/progression.md"

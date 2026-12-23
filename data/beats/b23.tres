@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b23"
+title = "The Still Village"
+act = 3
+place = "ashmere"
+party = PackedStringArray("ellie", "champ", "sophie", "tessa", "kate", "levi", "jen")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("caelen_alive_known", "ellie_magic_restored")
+sets = PackedStringArray("ashmere_seen", "vows_made")
+items_gained = PackedStringArray()
+items_lost = PackedStringArray()
+teaches = "last preparations"
+objective = "Pass through Ashmere to the citadel road"
+source = "story/story_canon.md"

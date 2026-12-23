@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_citadel_docks"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+map = "map_citadel_bridges"
+
+[resource]
+script = ExtResource("2")
+id = "map_citadel_works"
+display_name = "Citadel: The Works"
+kind = "dungeon"
+width = 50
+height = 45
+island = "mount_ignis"
+links = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+description = "generators, second gate, save point"
+source = "story/islands/07_mount_ignis.md"

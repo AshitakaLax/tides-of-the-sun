@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_cove_lighthouse"
+settlement = "lantern_cove"
+role = "retired lighthouse keeper, last Warden"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+map = "map_bastian_shed"
+settlement = "windmill_rise"
+role = "retired lighthouse keeper, last Warden; lives at Cove Lighthouse and gardens here"
+
+[resource]
+script = ExtResource("1")
+id = "bastian"
+display_name = "Bastian"
+spots = Array[ExtResource("2")]([SubResource("3"), SubResource("4")])
+personality = "few words, long pauses, dry"
+want = "to have done right by the boy"
+source = "story/islands/villages/lantern_cove.md"

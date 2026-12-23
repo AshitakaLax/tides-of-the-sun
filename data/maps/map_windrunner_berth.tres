@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_bellamy_yard"
+
+[resource]
+script = ExtResource("2")
+id = "map_windrunner_berth"
+display_name = "The Last Berth"
+kind = "town"
+width = 30
+height = 20
+island = "port_brass"
+settlement = "gullrest"
+links = Array[ExtResource("1")]([SubResource("3")])
+description = "the ship under canvas"
+source = "story/islands/villages/gullrest.md"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_net_and_needle"
+settlement = "lantern_cove"
+role = "shopkeeper"
+
+[resource]
+script = ExtResource("1")
+id = "npc_philippa"
+display_name = "Philippa Reed"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "counts everything twice, gives children the extra"
+want = "a proper cash box"
+source = "story/islands/villages/lantern_cove.md"

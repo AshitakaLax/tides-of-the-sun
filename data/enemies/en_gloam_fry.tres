@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_gloam_fry"
+display_name = "Gloam Fry"
+island = "starlight_shoals"
+level = 28
+role = "swarm"
+max_hp = 200
+strength = 47
+magic = 41
+defense = 18
+resistance = 16
+speed = 37
+attack_element = "static"
+weak_to = PackedStringArray("light")
+resists = PackedStringArray("static")
+ability_name = "Dim"
+ability_text = "25% blind"
+abilities = PackedStringArray()
+drop_item = "it_aloe_salve"
+drop_count = 1
+drop_percent = 20
+xp = 166
+marks = 89
+locked_party = PackedStringArray()
+source = "story/islands/05_starlight_shoals.md"

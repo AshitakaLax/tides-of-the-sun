@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_mi_05"
+map = "map_citadel_works"
+item = "mountain_jaws"
+count = 1
+needs = PackedStringArray()
+how = "under the pump block, Sophie"
+source = "story/islands/07_mount_ignis.md"

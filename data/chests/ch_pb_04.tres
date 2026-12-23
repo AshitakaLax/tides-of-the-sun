@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_pb_04"
+map = "map_undertow_canal"
+item = "dockhand_harness"
+count = 1
+needs = PackedStringArray()
+how = "water at low"
+source = "story/islands/02_port_brass.md"

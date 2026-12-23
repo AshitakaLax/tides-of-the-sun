@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b03"
+title = "The Boy Under the Pier"
+place = "verbena_sea_cave"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("compass_points")
+sets = PackedStringArray("caelen_joined", "pier_saved", "shield_glow_1")
+items_gained = PackedStringArray("sun_shield")
+items_lost = PackedStringArray()
+teaches = "full party of four, Guardian's Cover"
+objective = "Save the people on the old pier"
+source = "story/story_canon.md"

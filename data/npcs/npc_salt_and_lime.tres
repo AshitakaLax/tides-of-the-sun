@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_salt_cellar_inn"
+settlement = "brass_quay"
+role = "innkeepers, brothers"
+
+[resource]
+script = ExtResource("1")
+id = "npc_salt_and_lime"
+display_name = "Salt and Lime"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "bicker in perfect rhythm"
+want = "the last word"
+source = "story/islands/villages/brass_quay.md"

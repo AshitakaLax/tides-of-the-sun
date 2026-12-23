@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_grey_gull"
+display_name = "Grey Gull"
+island = "verbena_cay"
+level = 3
+role = "caster"
+max_hp = 47
+strength = 10
+magic = 16
+defense = 4
+resistance = 7
+speed = 10
+attack_element = "static"
+weak_to = PackedStringArray("nature")
+resists = PackedStringArray()
+ability_name = "Dull Cry"
+ability_text = "25% blind"
+abilities = PackedStringArray()
+drop_item = "it_coconut_water"
+drop_count = 1
+drop_percent = 10
+xp = 6
+marks = 15
+locked_party = PackedStringArray()
+source = "story/islands/01_verbena_cay.md"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_vc_02"
+map = "map_sea_cave_mouth"
+item = "copper_band"
+count = 1
+needs = PackedStringArray()
+how = "Sophie clears the log"
+source = "story/islands/01_verbena_cay.md"

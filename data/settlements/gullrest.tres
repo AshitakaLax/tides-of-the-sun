@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="SettlementDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+label = "before b08"
+state = "closed"
+until_flag = "core_port_brass_lent"
+visible_change = "a plank across the boardwalk; \"Not today, loves\""
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+label = "b08"
+state = "open"
+from_flag = "core_port_brass_lent"
+visible_change = "the party arrives with Corin; canvas comes off the ship"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+label = "b11"
+state = "visited"
+from_flag = "ship_reef_keel"
+visible_change = "Mags checks the new keel; the berth holds a potted plant"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+label = "b17"
+state = "waiting"
+from_flag = "free_roam_open"
+visible_change = "Mags checks every plank of the ship for the storm, and leaves the potted plant aboard; she keeps a plate for Corin"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+label = "b30"
+state = "free"
+from_flag = "sun_key_released"
+visible_change = "the first new ship in twenty years is on the slipway"
+
+[resource]
+script = ExtResource("1")
+id = "gullrest"
+display_name = "Gullrest"
+island = "port_brass"
+kind = "salvagers' stilt village"
+beats = PackedStringArray("b08")
+services = PackedStringArray("rest", "salvage_shop", "shipyard", "save")
+side_quests = PackedStringArray()
+first_visit_level = 10
+music = "mus_gullrest"
+palette = Dictionary[String, Color]({
+"bleached_timber": Color(0.7254902, 0.68235296, 0.6117647, 1),
+"rust": Color(0.6509804, 0.32156864, 0.18039216, 1),
+"signal_yellow": Color(0.9529412, 0.75686276, 0.22745098, 1),
+"tar": Color(0.22745098, 0.2, 0.1882353, 1)
+})
+service_notes = Dictionary[String, String]({
+"rest": "The Upside-Down, pay what you like: any amount from 0 marks",
+"save": "ship's bell on the boardwalk",
+"shipyard": "Mags fits each ship upgrade for free. She adds cosmetic sails: 300 marks each, four colors"
+})
+states = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
+source = "story/islands/villages/gullrest.md"

@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+id = "kate_default"
+used = "b09 to b20, b22 onward"
+change = "As the portrait"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+id = "kate_quiet"
+used = "b21 to b22"
+change = "Goggles down around her neck, hands in pockets **[new]**"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+max_hp = 56.0
+max_mp = 18.0
+strength = 9.0
+magic = 12.0
+defense = 8.0
+resistance = 8.0
+speed = 12.0
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+max_hp = 10.0
+max_mp = 2.9
+strength = 1.5
+magic = 2.1
+defense = 1.4
+resistance = 1.4
+speed = 0.95
+
+[resource]
+script = ExtResource("3")
+id = "kate"
+display_name = "Kate"
+role = "Dinosaur summoner, unpredictable hybrid"
+kind = "party"
+age = 9
+home = "fernhollow"
+portrait = "Kate.jpeg"
+join_beat = "b09"
+join_level = 12
+kindled_by = "core_mistwood"
+base_stats = SubResource("6")
+growth = SubResource("7")
+weak_to = PackedStringArray("static")
+resists = PackedStringArray("fire")
+weapon_tag = "amber_focus"
+armor_tag = "light"
+starting_gear = PackedStringArray("lucky_amber", "explorers_coat")
+quest_gear = PackedStringArray("feather_boots", "raptor_whistle", "festival_ribbon", "caldera_heartstone")
+abilities = PackedStringArray("hi_there", "amber_spark", "dino_call_raptor", "dino_call_triceratops", "dino_call_trex", "dino_call_pteranodon", "dino_call_brachiosaurus", "caldera_shockwave", "bring_him_home", "friend_to_everyone")
+sea_syncs = PackedStringArray("dino_stampede", "deep_time")
+expressions = PackedStringArray("neutral", "eyes_shut_laugh", "amazed", "fierce", "thoughtful", "teary", "roaring")
+special_animations = PackedStringArray("arms_up_cheer", "draw_on_map", "raise_amber", "talk_to_statue", "sit_quietly", "t_rex_impression")
+appearances = Array[ExtResource("1")]([SubResource("4"), SubResource("5")])
+palette = Dictionary[String, Color]({
+"amber": Color(0.9607843, 0.65882355, 0.22745098, 1),
+"boots": Color(0.27450982, 0.19607843, 0.16470589, 1),
+"cuffs": Color(0.78039217, 0.6039216, 0.38431373, 1),
+"hair": Color(0.8627451, 0.70980394, 0.39607844, 1),
+"jacket": Color(0.76862746, 0.31764707, 0.17254902, 1),
+"raptor": Color(0.24705882, 0.62352943, 0.5411765, 1),
+"skin": Color(0.9529412, 0.7411765, 0.5803922, 1),
+"summon_glow": Color(1, 0.827451, 0.47843137, 1),
+"sweater": Color(0.9372549, 0.9019608, 0.8235294, 1),
+"triceratops": Color(0.49803922, 0.5921569, 0.6784314, 1),
+"trousers": Color(0.4, 0.40784314, 0.23529412, 1)
+})
+music_theme = "mus_theme_kate"
+boss_fights = PackedStringArray()
+source = "story/characters/kate.md"

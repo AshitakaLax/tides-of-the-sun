@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_ll_01"
+map = "map_drowned_floors"
+item = "it_reef_tonic"
+count = 3
+needs = PackedStringArray()
+how = "second drained floor"
+source = "story/islands/villages/last_light_rock.md"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_relay_top"
+settlement = "skein"
+role = "relay-minder"
+
+[resource]
+script = ExtResource("1")
+id = "npc_gus"
+display_name = "Gus"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "afraid of heights, too proud to say so"
+want = "to be asked to do anything on the ground"
+source = "story/islands/villages/skein.md"

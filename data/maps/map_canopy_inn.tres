@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_fernhollow"
+
+[resource]
+script = ExtResource("2")
+id = "map_canopy_inn"
+display_name = "The Low Branch"
+kind = "interior"
+width = 16
+height = 16
+island = "mistwood_isle"
+settlement = "fernhollow"
+links = Array[ExtResource("1")]([SubResource("3")])
+description = "inn in a tree, very slightly swaying"
+source = "story/islands/villages/fernhollow.md"

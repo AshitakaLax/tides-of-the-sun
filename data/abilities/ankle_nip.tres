@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ankle_nip"
+display_name = "Ankle Nip"
+owner = "champ"
+learn_level = 5
+mp = 4
+target = "one_enemy"
+element = "physical"
+kind = "physical"
+power = 90
+effect_text = "60% chance of slow."
+source = "story/characters/champ.md"

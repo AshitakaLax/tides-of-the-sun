@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b22"
+title = "The Spark of Hope"
+act = 3
+place = "cinder_landing"
+party = PackedStringArray("ellie", "champ", "sophie", "tessa", "kate", "levi", "jen")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("ignis_landed", "ellie_magic_lost", "sun_key_legend", "compass_is_needle", "charm_given")
+sets = PackedStringArray("parents_found", "world_stilled", "caelen_alive_known", "shield_is_face_known", "rescue_risk_known", "ellie_magic_restored")
+items_gained = PackedStringArray("surveyors_journal")
+items_lost = PackedStringArray()
+teaches = "Ellie's magic returns, last hub"
+objective = "Rest at the camp"
+source = "story/story_canon.md"

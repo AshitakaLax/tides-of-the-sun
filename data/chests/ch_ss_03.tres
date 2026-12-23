@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_ss_03"
+map = "map_prism_wall"
+item = "shooting_star_wand"
+count = 1
+needs = PackedStringArray()
+how = "ledge between the second and third prism, Tessa"
+source = "story/islands/05_starlight_shoals.md"

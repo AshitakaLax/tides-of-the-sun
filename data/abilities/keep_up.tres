@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "keep_up"
+display_name = "Keep Up!"
+owner = "corin"
+learn_level = 16
+mp = 8
+target = "one_ally"
+element = "wind"
+kind = "support"
+effect_text = "Gives haste for 2 turns. Slightly longer (3) on Caelen."
+source = "story/characters/corin.md"

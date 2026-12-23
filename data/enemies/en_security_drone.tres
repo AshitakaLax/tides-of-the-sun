@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_security_drone"
+display_name = "Malfunctioning Security Drone"
+island = "crownhaven_atoll"
+level = 18
+role = "swift"
+max_hp = 168
+strength = 41
+magic = 28
+defense = 14
+resistance = 15
+speed = 33
+attack_element = "light"
+weak_to = PackedStringArray("static")
+resists = PackedStringArray("light")
+ability_name = "Scan"
+ability_text = "next attack on the target cannot miss"
+abilities = PackedStringArray()
+drop_item = "it_wake_up_bell"
+drop_count = 1
+drop_percent = 15
+xp = 143
+marks = 93
+locked_party = PackedStringArray()
+source = "story/islands/04_crownhaven_atoll.md"

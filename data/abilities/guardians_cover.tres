@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "guardians_cover"
+display_name = "Guardian's Cover"
+owner = "caelen"
+learn_type = "passive"
+target = "one_ally"
+element = "physical"
+kind = "passive"
+effect_text = "Takes the hit for any ally below 30% HP, once per round."
+source = "story/characters/caelen.md"

@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+map = "map_glasswater"
+text = "Pim has locked her prototype hover-cart in the test vault, with her lunch and the only blueprint."
+done_when = "Pim spoken to"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+map = "map_test_vault"
+text = "Jen decodes a keypad with old-world symbols. Match four pairs; a wrong guess makes the keypad sigh."
+done_when = "door opens"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+map = "map_test_vault"
+text = "The door will not stay open. Caelen holds it, politely, for as long as it takes, while the others go in. The active party is three until step 5."
+done_when = "reach the cart"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("3")
+enemy = "en_security_drone"
+count = 2
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+map = "map_test_vault"
+text = "Battle: a shield-bot, using the en_brass_sentry entry at level 23 with `shielded` every third turn, and two en_security_drone."
+done_when = "battle won"
+battle = Array[ExtResource("3")]([SubResource("7")])
+
+[sub_resource type="Resource" id="9"]
+script = ExtResource("2")
+map = "map_test_vault"
+text = "Pim slips out under Caelen's arm. He says, \"Take your time.\" He has been holding it for the whole battle."
+done_when = "reward given"
+
+[resource]
+script = ExtResource("1")
+id = "sq_rogue_blueprint"
+display_name = "The Rogue Blueprint"
+island = "crownhaven_atoll"
+settlement = "glasswater"
+giver = "npc_pim_hartley"
+opens_flag = "core_crownhaven_lent"
+closes_flag = "point_of_no_return"
+done_flag = "sq_rogue_blueprint_done"
+needs_party = PackedStringArray("jen", "caelen")
+hope = 3
+recommended_level = 23
+reward_items = PackedStringArray("sky_thruster_part")
+reward_notes = PackedStringArray()
+steps = Array[ExtResource("2")]([SubResource("4"), SubResource("5"), SubResource("6"), SubResource("8"), SubResource("9")])
+source = "story/islands/villages/glasswater.md"

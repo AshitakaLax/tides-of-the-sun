@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_cl_02"
+map = "map_surveyors_tent"
+needs = PackedStringArray()
+how = "a parcel with Ellie's name on it, for her birthday. She leaves it shut until b30."
+source = "story/islands/villages/cinder_landing.md"

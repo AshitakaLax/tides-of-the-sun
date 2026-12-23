@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b10"
+title = "The Temple of Two Hands"
+place = "temple_of_two_hands"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen", "tessa", "corin", "kate")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("kate_joined")
+sets = PackedStringArray("core_mistwood_awake", "kindled_mistwood", "voice_mistwood", "core_mistwood_lent", "sun_key_legend", "ship_reef_keel", "shield_glow_2")
+items_gained = PackedStringArray("core_mistwood")
+items_lost = PackedStringArray()
+boss = "boss_rootbound_idol"
+teaches = "two-party puzzles"
+objective = "Wake the core at the heart of the temple"
+source = "story/story_canon.md"

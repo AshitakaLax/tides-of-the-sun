@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KeyItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/key_item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "core_relay"
+display_name = "Tide-Core Relay"
+description = "Built by Jen in b12, handed to Corin in b15, given to Varek in b16, torn out by Corin in b28."
+source = "story/story_canon.md"

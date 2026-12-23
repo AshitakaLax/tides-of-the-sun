@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "brindle_blur"
+display_name = "Brindle Blur"
+owner = "champ"
+learn_level = 23
+mp = 8
+target = "self"
+element = "wind"
+kind = "support"
+effect_text = "+40% evasion for 3 turns; dodging triggers a counterattack."
+source = "story/characters/champ.md"

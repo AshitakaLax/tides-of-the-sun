@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "it_storm_broth"
+display_name = "Storm Broth"
+price = 320
+target = "all_allies"
+heal_hp = 300
+cures = PackedStringArray()
+effect_text = "heals all allies 300 HP"
+source = "story/islands/progression.md"

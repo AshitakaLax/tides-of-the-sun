@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "harpoon_drag"
+display_name = "Harpoon Drag"
+owner = "varek"
+learn_type = "boss"
+target = "one_enemy"
+element = "physical"
+kind = "physical"
+power = 180
+effect_text = "Drags the target forward; they take 25% more damage for 1 turn."
+source = "story/characters/varek.md"

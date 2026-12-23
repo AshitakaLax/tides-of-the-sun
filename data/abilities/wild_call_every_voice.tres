@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wild_call_every_voice"
+display_name = "Wild Call: Every Voice"
+owner = "ellie"
+learn_type = "story"
+target = "all_allies"
+element = "nature"
+kind = "story"
+effect_text = "The finale ritual. Used once, by script."
+source = "story/characters/ellie.md"

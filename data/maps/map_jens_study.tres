@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_glasswater"
+
+[resource]
+script = ExtResource("2")
+id = "map_jens_study"
+display_name = "Jen's Study"
+kind = "interior"
+width = 16
+height = 14
+island = "crownhaven_atoll"
+settlement = "glasswater"
+links = Array[ExtResource("1")]([SubResource("3")])
+description = "books in perfect order, one drawer that is not"
+source = "story/islands/villages/glasswater.md"

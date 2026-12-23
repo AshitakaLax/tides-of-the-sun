@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_mirage_jelly"
+display_name = "Mirage Jellyfish"
+island = "starlight_shoals"
+level = 25
+role = "caster"
+max_hp = 279
+strength = 42
+magic = 75
+defense = 22
+resistance = 34
+speed = 29
+attack_element = "light"
+weak_to = PackedStringArray("wind")
+resists = PackedStringArray("water")
+ability_name = "Mirage"
+ability_text = "makes two false copies; hitting a copy wastes the turn"
+abilities = PackedStringArray()
+drop_item = "it_driftglass"
+drop_count = 1
+drop_percent = 15
+xp = 266
+marks = 150
+locked_party = PackedStringArray()
+source = "story/islands/05_starlight_shoals.md"

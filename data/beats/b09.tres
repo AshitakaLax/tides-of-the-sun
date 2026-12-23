@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b09"
+title = "The Loudest Girl in the Jungle"
+place = "temple_of_two_hands"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen", "tessa", "corin", "kate")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("windrunner_gained")
+sets = PackedStringArray("kate_joined", "mistwood_reached")
+items_gained = PackedStringArray()
+items_lost = PackedStringArray()
+teaches = "trap rooms, Dino Call"
+objective = "Find the source of the voice in the ruins"
+source = "story/story_canon.md"

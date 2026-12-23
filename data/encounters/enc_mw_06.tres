@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EncounterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+enemy = "en_stone_attendant"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+enemy = "en_cable_snake"
+count = 2
+
+[resource]
+script = ExtResource("1")
+id = "enc_mw_06"
+map = "map_cloud_stair"
+times_placed = 3
+groups = Array[ExtResource("2")]([SubResource("3"), SubResource("4")])
+source = "story/islands/03_mistwood_isle.md"

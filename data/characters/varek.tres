@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+id = "varek_lantern"
+used = "b16"
+change = "As the portrait, harness dark, weapon sheathed until the fight"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+id = "varek_engine"
+used = "b26 to b28"
+change = "As the portrait, harness lit, then cabled to the Engine in phase 2"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("1")
+id = "varek_broken"
+used = "b29 to b30"
+change = "No harness, no coat, sleeves torn, scarred arms, the watch in his hand"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+
+[resource]
+script = ExtResource("3")
+id = "varek"
+display_name = "Admiral Varek"
+role = "Main villain, final boss"
+kind = "boss"
+age = 48
+home = "kingsreach"
+portrait = "Admiral_Varek.jpeg"
+base_stats = SubResource("7")
+growth = SubResource("8")
+weak_to = PackedStringArray("light", "nature")
+resists = PackedStringArray("static", "physical")
+weapon_tag = "harpoon_blade"
+starting_gear = PackedStringArray()
+quest_gear = PackedStringArray()
+abilities = PackedStringArray("null_decree", "harpoon_drag", "static_lash", "iron_order", "total_silence")
+sea_syncs = PackedStringArray()
+expressions = PackedStringArray("neutral_stern", "cold_amusement", "contempt", "listening", "fury", "shaken", "empty")
+special_animations = PackedStringArray("raise_gauntlet_rune_ring", "null_pulse", "harpoon_throw", "check_watch", "hand_over_switch", "drop_to_knees")
+appearances = Array[ExtResource("1")]([SubResource("4"), SubResource("5"), SubResource("6")])
+palette = Dictionary[String, Color]({
+"coat": Color(0.11372549, 0.09803922, 0.09019608, 1),
+"eye": Color(0.6156863, 0.7058824, 0.76862746, 1),
+"gold": Color(0.64705884, 0.5058824, 0.24705882, 1),
+"hair": Color(0.43529412, 0.41960785, 0.41568628, 1),
+"lining": Color(0.42745098, 0.12156863, 0.13725491, 1),
+"patch": Color(0.2901961, 0.18431373, 0.1254902, 1),
+"plate": Color(0.3529412, 0.2901961, 0.2509804, 1),
+"scars": Color(0.6117647, 0.2901961, 0.23529412, 1),
+"skin": Color(0.7882353, 0.5921569, 0.47843137, 1),
+"static_glow": Color(1, 0.2901961, 0.36862746, 1)
+})
+music_theme = "mus_theme_varek"
+boss_fights = PackedStringArray("scripted_varek_first_meeting", "boss_varek_tide_engine")
+source = "story/characters/varek.md"

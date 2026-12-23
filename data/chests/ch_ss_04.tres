@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_ss_04"
+map = "map_prism_hall"
+item = "coral_crook"
+count = 1
+needs = PackedStringArray()
+how = "beneath the empty seat; Ellie asks first"
+source = "story/islands/05_starlight_shoals.md"

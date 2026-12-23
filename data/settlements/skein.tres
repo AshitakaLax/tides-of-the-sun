@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="SettlementDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+label = "b15"
+state = "busy"
+from_flag = "starlight_open"
+visible_change = "two lines down before the festival; side quest opens"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+label = "after sq_zip_line_showdown"
+state = "strung"
+from_flag = "sq_zip_line_showdown_done"
+visible_change = "every line runs both ways for the party"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+label = "after b16"
+state = "watchful"
+from_flag = "corin_left"
+visible_change = "red lamps on the southern horizon; lookouts in pairs"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+label = "b17"
+state = "on watch"
+from_flag = "free_roam_open"
+visible_change = "lookouts in pairs; new tags on every knot"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+label = "b30"
+state = "free"
+from_flag = "sun_key_released"
+visible_change = "a new line to Driftlight, named Tessa's Run"
+
+[resource]
+script = ExtResource("1")
+id = "skein"
+display_name = "Skein"
+island = "starlight_shoals"
+kind = "floating village"
+beats = PackedStringArray()
+services = PackedStringArray("rest", "rigging_shop", "save")
+side_quests = PackedStringArray("sq_zip_line_showdown")
+first_visit_level = 25
+music = "mus_skein"
+palette = Dictionary[String, Color]({
+"high_sky": Color(0.4862745, 0.78431374, 0.9490196, 1),
+"pearl": Color(0.9529412, 0.92941177, 0.9019608, 1),
+"pulley_red": Color(0.8784314, 0.32156864, 0.24705882, 1),
+"tarred_rope": Color(0.35686275, 0.2901961, 0.22745098, 1)
+})
+service_notes = Dictionary[String, String]({
+"rest": "hammocks, free, 80% HP and MP",
+"save": "the tag board, where the player ties on a name"
+})
+states = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
+source = "story/islands/villages/skein.md"

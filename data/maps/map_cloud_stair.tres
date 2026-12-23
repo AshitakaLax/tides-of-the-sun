@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_temple_steps"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+map = "map_high_ceiba"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+map = "map_fernhollow"
+note = "by basket lift, from b10"
+from_flag = "core_mistwood_lent"
+
+[resource]
+script = ExtResource("2")
+id = "map_cloud_stair"
+display_name = "The Cloud Stair"
+kind = "field"
+width = 30
+height = 60
+island = "mistwood_isle"
+links = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+description = "steep stair in mist; basket lift to Fernhollow from b10"
+source = "story/islands/03_mistwood_isle.md"

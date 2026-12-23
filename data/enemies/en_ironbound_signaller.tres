@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_ironbound_signaller"
+display_name = "Ironbound Signaller"
+island = "mount_ignis"
+level = 39
+role = "caster"
+max_hp = 487
+strength = 63
+magic = 112
+defense = 33
+resistance = 52
+speed = 41
+attack_element = "static"
+weak_to = PackedStringArray("light")
+resists = PackedStringArray("static")
+ability_name = "Lesser Decree"
+ability_text = "35% bound for 1 turn"
+abilities = PackedStringArray()
+drop_item = "it_reef_tonic"
+drop_count = 1
+drop_percent = 20
+xp = 629
+marks = 301
+locked_party = PackedStringArray()
+source = "story/islands/07_mount_ignis.md"

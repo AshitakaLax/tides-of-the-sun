@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_lantern_cove"
+settlement = "lantern_cove"
+role = "oldest fisher"
+
+[resource]
+script = ExtResource("1")
+id = "npc_old_siro"
+display_name = "Siro"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "tells every story as if it were a tide report"
+want = "to be asked for one more story"
+source = "story/islands/villages/lantern_cove.md"

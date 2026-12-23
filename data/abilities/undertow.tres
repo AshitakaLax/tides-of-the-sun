@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "undertow"
+display_name = "Undertow"
+owner = "corin"
+learn_level = 12
+mp = 8
+target = "one_enemy"
+element = "water"
+kind = "physical"
+power = 140
+effect_text = "Hooks the target's feet; 50% chance of slow."
+source = "story/characters/corin.md"

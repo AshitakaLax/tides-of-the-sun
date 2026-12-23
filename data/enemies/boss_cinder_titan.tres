@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+hp_to = 50
+abilities = PackedStringArray()
+behavior = "Molten armor: physical attackers take 5% damage back."
+lesson = "magic, `caldera_heartstone`"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+phase = 2
+hp_from = 50
+abilities = PackedStringArray()
+behavior = "Cools and hardens. Immune to fire, and one third of its armor cracks each time Sophie or Levi hits it."
+lesson = "armor breakers"
+
+[resource]
+script = ExtResource("2")
+id = "boss_cinder_titan"
+display_name = "Cinder Titan"
+island = "mount_ignis"
+level = 39
+role = "boss"
+max_hp = 3840
+strength = 126
+magic = 95
+defense = 90
+resistance = 74
+speed = 54
+attack_element = "fire"
+weak_to = PackedStringArray("water")
+resists = PackedStringArray("physical")
+abilities = PackedStringArray()
+drop_item = "it_storm_broth"
+drop_count = 3
+drop_percent = 100
+drop_once = true
+xp = 9672
+marks = 3211
+phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+locked_party = PackedStringArray()
+source = "story/islands/07_mount_ignis.md"

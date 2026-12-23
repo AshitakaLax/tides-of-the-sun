@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_undertow_entry"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+map = "map_undertow_canal"
+
+[resource]
+script = ExtResource("2")
+id = "map_undertow_gears"
+display_name = "Undertow: The Gear Hall"
+kind = "dungeon"
+width = 45
+height = 40
+island = "port_brass"
+links = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+description = "giant turning gears that are also floors"
+source = "story/islands/02_port_brass.md"

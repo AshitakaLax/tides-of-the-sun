@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KeyItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/key_item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "starlight_lantern"
+display_name = "Starlight Lantern"
+description = "Party is immune to blind and sleep"
+source = "story/characters/01_ability_and_gear_registry.md"

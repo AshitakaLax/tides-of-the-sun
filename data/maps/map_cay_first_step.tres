@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "world_chart"
+note = "by ship"
+
+[resource]
+script = ExtResource("2")
+id = "map_cay_first_step"
+display_name = "First Step Cay"
+kind = "cay"
+width = 20
+height = 15
+needs = "sea_glass_map"
+links = Array[ExtResource("1")]([SubResource("3")])
+description = "a Tidewright footprint in stone, child-sized"
+source = "story/islands/progression.md"

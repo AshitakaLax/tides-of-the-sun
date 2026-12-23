@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "avalanche_slam"
+display_name = "Avalanche Slam"
+owner = "sophie"
+learn_level = 30
+mp = 18
+target = "one_enemy"
+element = "physical"
+kind = "physical"
+power = 270
+effect_text = "Removes shields, then hits."
+source = "story/characters/sophie.md"

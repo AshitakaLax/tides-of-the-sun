@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wall_of_sophie"
+display_name = "Wall of Sophie"
+owner = "sophie"
+learn_level = 36
+mp = 20
+target = "all_allies"
+element = "physical"
+kind = "support"
+effect_text = "Takes every hit aimed at the party for 1 turn, at half damage."
+source = "story/characters/sophie.md"

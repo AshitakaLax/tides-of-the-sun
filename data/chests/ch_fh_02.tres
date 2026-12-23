@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_fh_02"
+map = "map_fernhollow"
+marks = 250
+needs = PackedStringArray("canopy_vault")
+how = "tree-level path, `canopy_vault`"
+source = "story/islands/villages/fernhollow.md"

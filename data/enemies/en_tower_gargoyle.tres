@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_tower_gargoyle"
+display_name = "Tower Gargoyle"
+island = "obsidian_channel"
+level = 34
+role = "tank"
+max_hp = 815
+strength = 83
+magic = 49
+defense = 61
+resistance = 33
+speed = 27
+weak_to = PackedStringArray("water")
+resists = PackedStringArray("wind")
+ability_name = "Stone Perch"
+ability_text = "takes 60% less damage every other turn"
+abilities = PackedStringArray()
+drop_item = "it_reef_tonic"
+drop_count = 1
+drop_percent = 15
+xp = 602
+marks = 302
+locked_party = PackedStringArray()
+source = "story/islands/06_obsidian_channel.md"

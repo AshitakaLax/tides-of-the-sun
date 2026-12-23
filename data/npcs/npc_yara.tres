@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_high_ceiba"
+settlement = "high_ceiba"
+role = "stone-mender, 30s"
+
+[resource]
+script = ExtResource("1")
+id = "npc_yara"
+display_name = "Yara"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "meticulous, impatient with legends"
+want = "to know how the core works, not just why"
+source = "story/islands/villages/high_ceiba.md"

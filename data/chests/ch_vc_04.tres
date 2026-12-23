@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_vc_04"
+map = "map_sea_cave_gallery"
+marks = 80
+needs = PackedStringArray()
+how = "on the main path"
+source = "story/islands/01_verbena_cay.md"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "it_driftglass"
+display_name = "Driftglass Bead"
+price = 60
+cures = PackedStringArray("bound")
+effect_text = "cures bound"
+source = "story/islands/progression.md"

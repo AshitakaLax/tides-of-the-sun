@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_undertow_canal"
+
+[resource]
+script = ExtResource("2")
+id = "map_undertow_well"
+display_name = "Undertow: The Tide-Well"
+kind = "boss room"
+width = 26
+height = 20
+island = "port_brass"
+links = Array[ExtResource("1")]([SubResource("3")])
+description = "Bellmetal Core, siphon, boss"
+source = "story/islands/02_port_brass.md"

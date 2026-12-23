@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_gullrest"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+map = "map_windrunner_berth"
+
+[resource]
+script = ExtResource("2")
+id = "map_bellamy_yard"
+display_name = "Bellamy's Yard"
+kind = "town"
+width = 30
+height = 25
+island = "port_brass"
+settlement = "gullrest"
+links = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+description = "slipway, tool wall, half-taken-apart ferry"
+source = "story/islands/villages/gullrest.md"

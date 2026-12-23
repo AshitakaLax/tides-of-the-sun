@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "power_slam"
+display_name = "Power Slam"
+owner = "sophie"
+learn_level = 1
+mp = 4
+target = "one_enemy"
+element = "physical"
+kind = "physical"
+power = 130
+effect_text = "70% chance of guard_break."
+source = "story/characters/sophie.md"

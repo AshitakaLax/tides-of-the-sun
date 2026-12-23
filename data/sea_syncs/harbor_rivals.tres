@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SeaSyncDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/sea_sync_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "harbor_rivals"
+display_name = "Harbor Rivals"
+partners = PackedStringArray("caelen", "corin")
+unlock_level = 10
+gone_after_beat = "b16"
+target = "one_enemy"
+power = 240
+mp_percent_each = 25
+effect_text = "Shield and hooks strike from both sides."
+source = "story/characters/01_ability_and_gear_registry.md"

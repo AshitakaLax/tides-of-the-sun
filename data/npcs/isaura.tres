@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_lantern_house"
+settlement = "driftlight"
+role = "lantern-mother"
+
+[resource]
+script = ExtResource("1")
+id = "isaura"
+display_name = "Isaura"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "calm, exact, unexpectedly silly"
+want = "wind that stays down for one evening"
+source = "story/islands/villages/driftlight.md"

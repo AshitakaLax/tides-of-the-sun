@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_ch_05"
+map = "map_crown_reef"
+item = "it_pearl_dew"
+count = 1
+needs = PackedStringArray("sky_thruster_part")
+how = "dry sandbar, needs `sky_thruster_part`"
+source = "story/islands/04_crownhaven_atoll.md"

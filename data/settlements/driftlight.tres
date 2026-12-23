@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="SettlementDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+label = "b15"
+state = "fading"
+from_flag = "starlight_open"
+visible_change = "patchy glow; outer rafts Quieted; half the lanterns still flat"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+label = "b15 end"
+state = "festival"
+from_flag = "core_starlight_lent"
+visible_change = "everything lit; stalls, music, names on paper"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+label = "b16"
+state = "red night"
+from_flag = "varek_met"
+until_flag = "corin_left"
+visible_change = "lanterns turn red one at a time from the south; the waltz stops mid-bar"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+label = "after b16"
+state = "dark"
+from_flag = "corin_left"
+visible_change = "lanterns taken in; every raft tied with a second rope"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+label = "b17"
+state = "defiant"
+from_flag = "free_roam_open"
+visible_change = "ropes doubled; lanterns ready to go up again; Isaura saves one for Corin"
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+label = "b30"
+state = "free"
+from_flag = "sun_key_released"
+visible_change = "the waltz is finished"
+
+[resource]
+script = ExtResource("1")
+id = "driftlight"
+display_name = "Driftlight"
+island = "starlight_shoals"
+kind = "floating village"
+beats = PackedStringArray("b15", "b16")
+services = PackedStringArray("inn", "general_shop", "armory", "save")
+side_quests = PackedStringArray("sq_messages_in_neon_bottles")
+first_visit_level = 24
+music = "mus_starlight"
+inn_name = "The Easy Mooring"
+inn_price = 250
+service_notes = Dictionary[String, String]({
+"inn": "The Easy Mooring, 250 marks",
+"save": "the blank lantern on the Eye"
+})
+states = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")])
+source = "story/islands/villages/driftlight.md"

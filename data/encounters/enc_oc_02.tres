@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EncounterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+enemy = "en_static_wraith"
+count = 2
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+enemy = "en_whirl_eel"
+
+[resource]
+script = ExtResource("1")
+id = "enc_oc_02"
+map = "map_channel_north"
+times_placed = 4
+groups = Array[ExtResource("2")]([SubResource("3"), SubResource("4")])
+note = "on the ship's deck"
+source = "story/islands/06_obsidian_channel.md"

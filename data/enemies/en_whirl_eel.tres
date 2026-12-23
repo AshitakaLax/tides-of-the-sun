@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_whirl_eel"
+display_name = "Whirl Eel"
+island = "obsidian_channel"
+level = 32
+role = "swift"
+max_hp = 330
+strength = 68
+magic = 47
+defense = 24
+resistance = 25
+speed = 50
+attack_element = "water"
+weak_to = PackedStringArray("wind")
+resists = PackedStringArray("water")
+ability_name = "Undertow"
+ability_text = "drags the target to the back; 30% slow"
+abilities = PackedStringArray()
+drop_item = "it_golden_mango"
+drop_count = 1
+drop_percent = 15
+xp = 428
+marks = 219
+locked_party = PackedStringArray()
+source = "story/islands/06_obsidian_channel.md"

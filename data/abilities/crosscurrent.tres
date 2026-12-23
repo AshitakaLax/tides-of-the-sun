@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "crosscurrent"
+display_name = "Crosscurrent"
+owner = "corin"
+learn_level = 26
+mp = 15
+target = "all_enemies"
+element = "water"
+kind = "physical"
+power = 140
+effect_text = "Slides through the whole enemy line."
+source = "story/characters/corin.md"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "hook_feint"
+display_name = "Hook Feint"
+owner = "corin"
+learn_level = 6
+mp = 3
+target = "one_enemy"
+element = "physical"
+kind = "physical"
+power = 110
+effect_text = "Lowers the target's evasion for 2 turns."
+source = "story/characters/corin.md"

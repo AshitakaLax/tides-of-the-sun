@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="IslandDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/island_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "mistwood_isle"
+display_name = "Mistwood Isle"
+order = 3
+beats = PackedStringArray("b09", "b10")
+level_in = 11
+level_out = 17
+settlements = PackedStringArray("fernhollow", "high_ceiba")
+dungeons = PackedStringArray("temple_of_two_hands")
+boss = "boss_rootbound_idol"
+core = "core_mistwood"
+side_quests = PackedStringArray("sq_dino_sitting_duty", "sq_tangled_aqueduct")
+music = "mus_mistwood"
+palette = Dictionary[String, Color]({
+"amber_glow": Color(1, 0.6901961, 0.23137255, 1),
+"cable_cyan": Color(0.3372549, 0.8784314, 0.8784314, 1),
+"deep_jungle": Color(0.12156863, 0.35686275, 0.22745098, 1),
+"fern": Color(0.37254903, 0.68235296, 0.30588236, 1),
+"mist": Color(0.84705883, 0.9098039, 0.8862745, 1),
+"moss": Color(0.60784316, 0.7490196, 0.2901961, 1),
+"orchid": Color(0.78431374, 0.41960785, 0.7882353, 1),
+"wet_stone": Color(0.47843137, 0.49803922, 0.4509804, 1)
+})
+source = "story/islands/03_mistwood_isle.md"

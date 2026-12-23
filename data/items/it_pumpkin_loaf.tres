@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "it_pumpkin_loaf"
+display_name = "Pumpkin Loaf"
+price = 35
+heal_hp = 100
+cures = PackedStringArray()
+effect_text = "heals one ally 100 HP"
+source = "story/islands/progression.md"

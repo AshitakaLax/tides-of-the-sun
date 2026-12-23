@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KeyItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/key_item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "surveyors_journal"
+display_name = "The surveyors' journal"
+description = "Maren and Tomas's notes, found at Cinder Landing in b22. Explains the Heart, the King Tide and the Face."
+source = "story/story_canon.md"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SeaSyncDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/sea_sync_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "dog_pile"
+display_name = "Dog Pile"
+partners = PackedStringArray("ellie", "champ", "sophie")
+unlock_level = 8
+target = "all_allies"
+power = 140
+mp_percent_each = 25
+effect_text = "Heals the party and gives regen."
+source = "story/characters/01_ability_and_gear_registry.md"

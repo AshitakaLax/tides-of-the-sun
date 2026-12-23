@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ribbon_call_teacup_bear"
+display_name = "Ribbon Call: Teacup Bear"
+owner = "tessa"
+learn_level = 9
+mp = 6
+target = "one_ally"
+element = "light"
+kind = "support"
+effect_text = "Attack and magic up 25% for 3 turns."
+source = "story/characters/tessa.md"

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_mistwood_trail"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+map = "map_cloud_stair"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+map = "map_temple_hall"
+
+[resource]
+script = ExtResource("2")
+id = "map_temple_steps"
+display_name = "Temple: Forecourt"
+kind = "dungeon"
+width = 40
+height = 25
+island = "mistwood_isle"
+links = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+description = "statues Kate has named"
+source = "story/islands/03_mistwood_isle.md"

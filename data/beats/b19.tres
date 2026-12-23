@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b19"
+title = "The Catwalk"
+act = 2
+place = "tide_lock"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen", "tessa", "kate", "levi", "jen")
+must_be_active = PackedStringArray("ellie", "caelen")
+needs = PackedStringArray("point_of_no_return", "corin_betrayed")
+sets = PackedStringArray("lock_jammed", "corin_duel_1")
+items_gained = PackedStringArray()
+items_lost = PackedStringArray()
+boss = "boss_corin_catwalk"
+teaches = "Bind-Arc, bound status"
+objective = "Open the Tide-Lock by hand"
+source = "story/story_canon.md"

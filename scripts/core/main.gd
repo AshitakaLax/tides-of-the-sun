@@ -1,0 +1,74 @@
+class_name Main
+extends Control
+## The entry scene. It shows one screen at a time and fades between them.
+
+const TITLE := preload("res://scenes/title/title_screen.tscn")
+const PLACE_CARD := preload("res://scenes/ui/place_card.tscn")
+const FADE_SECONDS: float = 0.35
+
+@onready var _screen: Control = $Screen
+@onready var _fade: ColorRect = $Fade
+
+var _changing: bool = false
+
+
+func _ready() -> void:
+	if OS.is_debug_build() and Screenshot.wanted():
+		await Screenshot.new(self).take()
+		return
+	show_title()
+
+
+## Android's back button does what the cancel key does.
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			for pressed: bool in [true, false]:
+				var event := InputEventAction.new()
+				event.action = "cancel"
+				event.pressed = pressed
+				Input.parse_input_event(event)
+		NOTIFICATION_APPLICATION_PAUSED:
+			get_tree().paused = true
+		NOTIFICATION_APPLICATION_RESUMED:
+			get_tree().paused = false
+
+
+func show_title() -> void:
+	var title := TITLE.instantiate() as TitleScreen
+	title.new_game_chosen.connect(_start_new_game)
+	title.exit_chosen.connect(get_tree().quit)
+	await change_to(title)
+
+
+func change_to(screen: Control) -> void:
+	_changing = true
+	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	await _fade_to(1.0)
+	for old: Node in _screen.get_children():
+		_screen.remove_child(old)
+		old.queue_free()
+	_screen.add_child(screen)
+	await _fade_to(0.0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_changing = false
+
+
+func is_changing() -> bool:
+	return _changing
+
+
+func _start_new_game() -> void:
+	if _changing:
+		return
+	GameSession.new_game()
+	var card := PLACE_CARD.instantiate() as PlaceCard
+	card.finished.connect(show_title)
+	await change_to(card)
+	card.show_beat("b01")
+
+
+func _fade_to(alpha: float) -> void:
+	var tween := create_tween()
+	tween.tween_property(_fade, "color:a", alpha, FADE_SECONDS)
+	await tween.finished

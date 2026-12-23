@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_gr_01"
+map = "map_bellamy_yard"
+item = "it_reef_tonic"
+count = 1
+needs = PackedStringArray()
+how = "inside the half-broken ferry"
+source = "story/islands/villages/gullrest.md"

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_brass_quay_plaza"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+map = "map_port_brass_spit"
+
+[resource]
+script = ExtResource("2")
+id = "map_brass_quay_docks"
+display_name = "The Docks"
+kind = "town"
+width = 60
+height = 30
+island = "port_brass"
+settlement = "brass_quay"
+links = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+description = "cranes, Dyers' steps, ferry office, *Marigold* memorial"
+source = "story/islands/villages/brass_quay.md"

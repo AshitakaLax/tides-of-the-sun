@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b16"
+title = "Lantern Night"
+act = 2
+place = "driftlight"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen", "tessa", "corin", "kate", "levi", "jen")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("all_cores_gathered", "relay_given_to_corin", "corin_met_varek")
+sets = PackedStringArray("varek_met", "corin_betrayed", "relay_stolen", "varek_plan_known", "corin_left")
+items_gained = PackedStringArray()
+items_lost = PackedStringArray("core_relay")
+boss = "scripted_varek_first_meeting"
+teaches = "Null Decree"
+objective = "Enjoy the festival"
+source = "story/story_canon.md"

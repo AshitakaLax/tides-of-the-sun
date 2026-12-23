@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "it_cinder_ointment"
+display_name = "Cinder Ointment"
+price = 140
+cures = PackedStringArray()
+ward_element = "fire"
+ward_percent = 50
+effect_text = "one ally takes 50% less fire damage for one battle"
+source = "story/islands/progression.md"

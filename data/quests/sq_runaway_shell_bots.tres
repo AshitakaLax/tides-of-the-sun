@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+map = "map_windmill_rise"
+text = "Talk to Marrow. Six shell-shaped garden robots have sorted her pumpkins into triangles."
+done_when = "Marrow and Bastian spoken to"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+map = "map_windmill_rise"
+text = "Follow Champ's `scent_trail` from robot to robot. Each trail is oil and mint, because Bastian polishes them with mint."
+done_when = "trail reaches the spring"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+map = "map_spring_cave"
+text = "A frightened sea turtle has come up the underground pool and blocks the way. Ellie calms it by stopping, sitting down and waiting. Pressing nothing for five seconds is the solution."
+done_when = "turtle moves"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("3")
+enemy = "en_stray_crab_bot"
+count = 3
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+map = "map_spring_cave"
+text = "Champ digs up the buried control beacon. It is stamped with a ship's wheel with an eye struck out: somebody left a signal test here months ago. One battle: en_stray_crab_bot x3."
+done_when = "beacon reset"
+battle = Array[ExtResource("3")]([SubResource("7")])
+
+[sub_resource type="Resource" id="9"]
+script = ExtResource("2")
+map = "map_windmill_rise"
+text = "Return. Marrow asks for one triangle to be left."
+done_when = "reward given"
+
+[resource]
+script = ExtResource("1")
+id = "sq_runaway_shell_bots"
+display_name = "The Runaway Shell-Bots"
+island = "verbena_cay"
+settlement = "windmill_rise"
+giver = "bastian"
+opens_flag = "caelen_joined"
+closes_flag = "point_of_no_return"
+done_flag = "sq_runaway_shell_bots_done"
+needs_party = PackedStringArray("ellie", "champ")
+hope = 3
+recommended_level = 4
+reward_items = PackedStringArray("shell_charm")
+reward_marks = 60
+reward_notes = PackedStringArray("better nets for Lantern Cove")
+steps = Array[ExtResource("2")]([SubResource("4"), SubResource("5"), SubResource("6"), SubResource("8"), SubResource("9")])
+source = "story/islands/villages/windmill_rise.md"

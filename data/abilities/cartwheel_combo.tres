@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "cartwheel_combo"
+display_name = "Cartwheel Combo"
+owner = "tessa"
+learn_level = 19
+mp = 11
+target = "random_enemies"
+element = "physical"
+kind = "physical"
+power = 55
+effect_text = "Five hits on random enemies."
+source = "story/characters/tessa.md"

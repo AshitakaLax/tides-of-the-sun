@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "shadow_step"
+display_name = "Shadow Step"
+owner = "corin"
+learn_type = "boss"
+target = "self"
+element = "static"
+kind = "support"
+effect_text = "Counters the next physical attack."
+source = "story/characters/corin.md"

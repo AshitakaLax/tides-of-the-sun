@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SeaSyncDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/sea_sync_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "deep_time"
+display_name = "Deep Time"
+partners = PackedStringArray("kate", "jen")
+unlock_level = 28
+target = "all_enemies"
+power = 260
+mp_percent_each = 25
+effect_text = "Jen opens the past and Kate invites it in."
+source = "story/characters/01_ability_and_gear_registry.md"

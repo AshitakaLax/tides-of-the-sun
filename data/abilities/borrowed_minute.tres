@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "borrowed_minute"
+display_name = "Borrowed Minute"
+owner = "jen"
+learn_level = 26
+mp = 18
+target = "one_ally"
+element = "time"
+kind = "heal"
+effect_text = "Returns an ally's HP to its value two turns ago, if higher."
+source = "story/characters/jen.md"

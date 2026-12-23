@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_ash_hound"
+display_name = "Ash Hound"
+island = "mount_ignis"
+level = 37
+role = "swift"
+max_hp = 398
+strength = 77
+magic = 53
+defense = 27
+resistance = 28
+speed = 56
+attack_element = "fire"
+weak_to = PackedStringArray("water")
+resists = PackedStringArray("fire")
+ability_name = "Pack Call"
+ability_text = "gives haste to one ally"
+abilities = PackedStringArray()
+drop_item = "it_golden_mango"
+drop_count = 1
+drop_percent = 20
+xp = 568
+marks = 276
+locked_party = PackedStringArray()
+source = "story/islands/07_mount_ignis.md"

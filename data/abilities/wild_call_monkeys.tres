@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wild_call_monkeys"
+display_name = "Wild Call: Monkeys"
+owner = "ellie"
+learn_level = 13
+mp = 9
+target = "random_enemies"
+element = "nature"
+kind = "magic"
+power = 60
+effect_text = "Four thrown-fruit hits on random enemies."
+source = "story/characters/ellie.md"

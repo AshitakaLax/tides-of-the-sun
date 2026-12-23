@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_driftlight"
+settlement = "driftlight"
+role = "oldest resident"
+
+[resource]
+script = ExtResource("1")
+id = "npc_nan_pelican"
+display_name = "Nan Pelican"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "was pulled out of the water at six; tells it well"
+want = "to do the pulling, just once more"
+source = "story/islands/villages/driftlight.md"

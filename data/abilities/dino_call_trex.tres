@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "dino_call_trex"
+display_name = "Dino Call: T-Rex Roar"
+owner = "kate"
+learn_level = 20
+mp = 16
+target = "all_enemies"
+element = "physical"
+kind = "magic"
+power = 90
+effect_text = "50% chance of stun; 25% on bosses."
+source = "story/characters/kate.md"

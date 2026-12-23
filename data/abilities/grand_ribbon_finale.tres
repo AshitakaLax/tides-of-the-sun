@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "grand_ribbon_finale"
+display_name = "Grand Ribbon Finale"
+owner = "tessa"
+learn_level = 36
+mp = 26
+target = "all_enemies"
+element = "light"
+kind = "magic"
+power = 210
+effect_text = "The whole critter squad charges."
+source = "story/characters/tessa.md"

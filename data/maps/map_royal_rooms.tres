@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_throne_room"
+
+[resource]
+script = ExtResource("2")
+id = "map_royal_rooms"
+display_name = "The Royal Rooms"
+kind = "interior"
+width = 20
+height = 16
+island = "crownhaven_atoll"
+settlement = "kingsreach"
+links = Array[ExtResource("1")]([SubResource("3")])
+description = "a cluttered sitting room, a shelf of Levi's letters"
+source = "story/islands/villages/kingsreach.md"

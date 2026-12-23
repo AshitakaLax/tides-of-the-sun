@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+strength = 22.0
+
+[resource]
+script = ExtResource("2")
+id = "crosswind_hooks"
+display_name = "Crosswind Hooks"
+tag = "twin_hooks"
+wearers = PackedStringArray("corin")
+not_for = PackedStringArray()
+price = 1500
+found = "crownhaven_atoll shop"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "strength +22"
+source = "story/characters/01_ability_and_gear_registry.md"

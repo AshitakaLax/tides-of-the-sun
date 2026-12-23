@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "total_silence"
+display_name = "Total Silence"
+owner = "varek"
+learn_type = "boss"
+target = "all_enemies"
+element = "static"
+kind = "magic"
+power = 250
+effect_text = "Charged for 2 turns with a clear warning; a shield or Brace is expected."
+source = "story/characters/varek.md"

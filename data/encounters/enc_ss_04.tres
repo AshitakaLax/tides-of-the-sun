@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EncounterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+enemy = "en_prism_shark"
+count = 2
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+enemy = "en_gloam_fry"
+count = 2
+
+[resource]
+script = ExtResource("1")
+id = "enc_ss_04"
+map = "map_prism_shelf"
+times_placed = 3
+groups = Array[ExtResource("2")]([SubResource("3"), SubResource("4")])
+source = "story/islands/05_starlight_shoals.md"

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+strength = 18.0
+magic = 16.0
+
+[resource]
+script = ExtResource("2")
+id = "festival_streamer"
+display_name = "Festival Streamer"
+tag = "ribbon_wand"
+wearers = PackedStringArray("tessa")
+not_for = PackedStringArray()
+price = 1500
+found = "crownhaven_atoll shop"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "strength +18, magic +16"
+source = "story/characters/01_ability_and_gear_registry.md"

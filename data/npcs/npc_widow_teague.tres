@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_brass_quay_docks"
+settlement = "brass_quay"
+role = "ferry office clerk"
+
+[resource]
+script = ExtResource("1")
+id = "npc_widow_teague"
+display_name = "Hanna Teague"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "careful, kind; one of the eleven Dario saved"
+want = "to thank Dario's brother, who avoids her"
+source = "story/islands/villages/brass_quay.md"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "big_lean"
+display_name = "Big Lean"
+owner = "sophie"
+learn_level = 9
+mp = 6
+target = "one_ally"
+element = "physical"
+kind = "support"
+effect_text = "Takes all damage aimed at one ally for 2 turns."
+source = "story/characters/sophie.md"

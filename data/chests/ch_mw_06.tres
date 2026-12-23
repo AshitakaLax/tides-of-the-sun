@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_mw_06"
+map = "map_temple_steps"
+item = "gullrest_cutters"
+count = 1
+needs = PackedStringArray()
+how = "wedged in the hollow back of a statue; Corin recognizes the maker"
+source = "story/islands/03_mistwood_isle.md"

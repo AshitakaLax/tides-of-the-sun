@@ -1,0 +1,554 @@
+# Progress
+
+Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
+
+| # | milestone | status | branch | suggested release |
+|---|---|---|---|---|
+| 0 | Foundation | in progress | `milestone-0-foundation` | none |
+| 1 | Verbena Cay | not started |  | v0.1.0 |
+| 2 | Port Brass | not started |  | v0.2.0 |
+| 3 | Mistwood Isle | not started |  | v0.3.0 |
+| 4 | Crownhaven Atoll | not started |  | v0.4.0 |
+| 5 | Starlight Shoals | not started |  | v0.5.0 |
+| 6 | Last sail and the Channel | not started |  | v0.6.0 |
+| 7 | Mount Ignis | not started |  | v0.7.0 |
+| 8 | Finale | not started |  | v0.9.0 |
+| 9 | Finish | not started |  | v1.0.0 |
+
+Status is `not started`, `in progress`, `partial` or `done`. Marking a milestone `done` switches on
+the strict asset checks for it, so do that last.
+
+## Rules of this file
+
+- Every id in the design belongs to exactly one milestone below. In the checklists of milestones 1
+  to 8, backticks mark an id that is assigned there, and nothing else. `tests/content/test_progress.gd` fails when an
+  id is missing, listed twice or unknown, and `tools/assets/make_manifest.py` takes each asset's
+  milestone from here.
+- A place's later look or late-opening chest is listed in the milestone where it opens, as
+  `place/state` or by its own id.
+- Tick a line only when it is in the game and tested. Do not delete lines.
+
+## Milestone 0: Foundation
+
+- [x] Godot 4.8 project with the display, input and texture settings of section 4
+- [x] `.gdignore` in the design, tool and document folders
+- [x] Design documents converted to `data/`, repeatable, with checks against the documents
+- [x] Test runner that exits nonzero on a failure, a crash or an empty test
+- [x] Pixel font, window and button art, logo, launcher icons
+- [x] Title screen stub: New Game, Continue, Exit, by touch, keyboard and gamepad
+- [x] Debug option that opens a screen and saves a screenshot
+- [x] `CLAUDE.md`, this file, `docs/DECISIONS.md`, `docs/ASSETS.csv`, `docs/android_build.md`
+- [x] Android export preset without a key path or password
+- [x] Release workflow and pull request workflow
+- [ ] Debug APK from the pull request's CI
+
+## Milestone 1: Verbena Cay
+
+### Story beats
+
+- [ ] `b01` The Reef and the Bird
+- [ ] `b02` Gran Goes Quiet
+- [ ] `b03` The Boy Under the Pier
+- [ ] `b04` The First Core
+- [ ] `b05` A Voice for the Road
+
+### Side quests
+
+- [ ] `sq_runaway_shell_bots` The Runaway Shell-Bots
+- [ ] `sq_missing_bone_cracker` Sophie's Missing Bone-Cracker
+
+### Maps, with their people, chests and encounters
+
+- [ ] `map_verbena_shallows` The Far Reef: encounters `enc_vc_01`
+- [ ] `map_verbena_hill_road` Aqueduct Road: encounters `enc_vc_03`
+- [ ] `map_verbena_north_path` North Point Path: chests `ch_vc_01`; encounters `enc_vc_02`
+- [ ] `map_cave_landing` Cave Landing
+- [ ] `map_sea_cave_mouth` Sea Cave: The Mouth: chests `ch_vc_02`; encounters `enc_vc_04`
+- [ ] `map_sea_cave_gallery` Sea Cave: Moss Gallery: chests `ch_vc_03`, `ch_vc_04`; encounters `enc_vc_05`, `enc_vc_06`
+- [ ] `map_sea_cave_well` Sea Cave: The Tide-Well
+- [ ] `map_lantern_cove` Lantern Cove: people `npc_old_siro`, `npc_wren`, `npc_ines_and_cal`; chests `ch_lc_03`
+- [ ] `map_odile_cottage` Gran Odile's Cottage: people `gran_odile`; chests `ch_lc_02`
+- [ ] `map_hammock_house` The Hammock House: people `npc_benno`
+- [ ] `map_net_and_needle` Net and Needle: people `npc_philippa`
+- [ ] `map_cove_lighthouse` Cove Lighthouse: people `bastian`; chests `ch_lc_01`
+- [ ] `map_windmill_rise` Windmill Rise: people `npc_marrow`, `npc_pip_and_dot`, `npc_duchess`
+- [ ] `map_old_mill` The Old Mill: people `npc_tilde`; chests `ch_wr_01`
+- [ ] `map_bastian_shed` Bastian's Garden Shed
+- [ ] `map_spring_cave` Spring Cave: chests `ch_wr_02`
+
+### Places and how they change
+
+- [ ] Island: `verbena_cay`
+- [ ] Settlements: `lantern_cove`, `windmill_rise`
+- [ ] Shops: `shop_lantern_cove_net_and_needle`, `shop_windmill_rise_marrow`
+- [ ] Story states: `lantern_cove/ordinary`, `lantern_cove/Quieted`, `lantern_cove/cured`, `windmill_rise/ordinary`, `windmill_rise/becalmed`, `windmill_rise/busy`, `windmill_rise/cured`, `windmill_rise/tidy`, `windmill_rise/watered`
+
+### Cast, battle and items
+
+- [ ] Characters: `ellie`, `champ`, `sophie`, `caelen`
+- [ ] Looks: `ellie_default`, `champ_unlit`, `champ_default`, `sophie_unlit`, `sophie_default`, `sophie_ironwood`, `caelen_pier`
+- [ ] Abilities: `wild_call_seabird`, `tide_mend`, `moss_glow`, `sidestep`, `brindle_dash`, `ankle_nip`, `scent_trail`, `stand_fast`, `power_slam`, `bone_cracker`, `heavy_haul`, `guardians_cover`, `shield_bash`, `brace`
+- [ ] Enemies: `en_tide_slime`, `en_stray_crab_bot`, `en_wind_imp`, `en_grey_gull`
+- [ ] Bosses: `boss_old_clamps`
+- [ ] Items: `it_mango`, `it_golden_mango`, `it_pumpkin_loaf`, `it_coconut_water`, `it_aloe_salve`, `it_sun_pepper`
+- [ ] Gear: `lantern_branch`, `cove_tunic`, `squires_sunguard`, `sun_crest_cuirass`, `good_teeth`, `compass_rose_harness`, `better_teeth`, `sunstone_harness`, `copper_band`, `shell_charm`, `ironwood_collar`
+- [ ] Key items: `tide_compass`, `sun_shield`, `core_verbena`
+
+### Music
+
+- [ ] `mus_title`, `mus_verbena_cay`, `mus_verbena_quiet`, `mus_sea_cave`, `mus_theme_ellie`, `mus_theme_caelen`, `mus_theme_dogs`, `mus_battle`, `mus_boss`, `mus_victory`, `mus_defeat`
+
+Named here, because the documents describe these tracks without an id: mus_title, mus_battle, mus_boss, mus_victory, mus_defeat.
+
+### Systems and work
+
+- [ ] docs/ART_STYLE.md, agreed before anything is mass-produced
+- [ ] Tasks T002 to T009 of the reference, with real content
+- [ ] Field movement, collision, camera, map changes and spawn points
+- [ ] Touch controls: stick, confirm, cancel, menu, all through the input actions
+- [ ] Dialogue box, cutscene step list, choices
+- [ ] Party, inventory, gear, levels and the status screens
+- [ ] ATB battles with Attack, Ability, Item and Defend, wait mode, retry
+- [ ] Field skills: scent trail, heavy haul, moss glow
+- [ ] Saves: three slots, autosave, versioned, replace-on-write
+- [ ] Text for every beat, person, story state, shop and sign
+- [ ] Audio player with separate music and sound volumes
+- [ ] Scripted player: one run that skips every quest, one that does them all
+- [ ] Battle simulator with fixed seeds
+- [ ] First sailing, to the edge of Port Brass
+
+## Milestone 2: Port Brass
+
+### Story beats
+
+- [ ] `b06` The Magpie of Brass Quay
+- [ ] `b07` Under the Bell Tower
+- [ ] `b08` The Windrunner
+
+### Side quests
+
+- [ ] `sq_great_canopy_race` The Great Canopy Race
+- [ ] `sq_clockwork_parrot_chorus` The Clockwork Parrot Chorus
+
+### Maps, with their people, chests and encounters
+
+- [ ] `map_port_brass_spit` The Long Spit: chests `ch_pb_01`; encounters `enc_pb_01`
+- [ ] `map_port_brass_hills` Copperback Hills: chests `ch_pb_02`; encounters `enc_pb_02`
+- [ ] `map_undertow_entry` Undertow: Bell Cellar: encounters `enc_pb_03`
+- [ ] `map_undertow_gears` Undertow: The Gear Hall: chests `ch_pb_03`; encounters `enc_pb_04`
+- [ ] `map_undertow_canal` Undertow: Tide Canal: chests `ch_pb_04`, `ch_pb_05`; encounters `enc_pb_05`, `enc_pb_06`
+- [ ] `map_undertow_well` Undertow: The Tide-Well
+- [ ] `map_brass_quay_docks` The Docks: people `npc_widow_teague`
+- [ ] `map_brass_quay_plaza` Teapot Plaza: people `npc_quill_courier`
+- [ ] `map_brass_quay_terraces` The Terraces: chests `ch_bq_01`
+- [ ] `map_bell_tower` The Bell Tower: people `npc_professor_chime`; chests `ch_bq_03`
+- [ ] `map_guild_hall` Guild Hall: people `npc_captain_fenn`; chests `ch_bq_02`
+- [ ] `map_salt_cellar_inn` The Salt Cellar: people `npc_salt_and_lime`
+- [ ] `map_quay_armory` Brill and Daughter: people `npc_brill`, `npc_nettie_brill`
+- [ ] `map_odalys_shop` Odalys's Ribbons: people `odalys`
+- [ ] `map_gullrest` Gullrest: people `npc_lettie`, `npc_two_coats`, `npc_figurehead`; chests `ch_gr_02`
+- [ ] `map_bellamy_yard` Bellamy's Yard: people `mags_bellamy`; chests `ch_gr_01`
+- [ ] `map_windrunner_berth` The Last Berth
+- [ ] `map_upside_down` The Upside-Down: people `npc_dogwatch`
+
+### Places and how they change
+
+- [ ] Island: `port_brass`
+- [ ] Settlements: `brass_quay`, `gullrest`
+- [ ] Shops: `shop_brass_quay_market`, `shop_brass_quay_brill_and_daughter`, `shop_gullrest_letties`, `shop_gullrest_the_upside_down`
+- [ ] Story states: `lantern_cove/proud`, `brass_quay/half_awake`, `brass_quay/sinking`, `brass_quay/cured`, `brass_quay/record`, `brass_quay/in_tune`, `gullrest/closed`, `gullrest/open`
+
+### Cast, battle and items
+
+- [ ] Characters: `tessa`, `corin`
+- [ ] Looks: `caelen_default`, `tessa_default`, `corin_harbor`
+- [ ] Abilities: `wild_call_sea_turtle`, `trade_wind`, `come_on_howl`, `big_lean`, `ward_of_light`, `sun_blade`, `canopy_step`, `quick_flick`, `ribbon_call_kittens`, `ribbon_call_teacup_bear`, `ribbon_snare`, `canopy_vault`, `hook_feint`, `harbor_step`, `twin_hook_flurry`, `harbor_shortcut`
+- [ ] Sea-Syncs: `old_faithfuls`, `dog_pile`, `harbor_rivals`, `ribbon_tempest`
+- [ ] Enemies: `en_rogue_parrot`, `en_dock_bandit`, `en_bandit_bruiser`, `en_neon_moth`, `en_gear_mite`
+- [ ] Bosses: `miniboss_magpie`, `boss_crane_colossus`
+- [ ] Items: `it_cove_stew`, `it_storm_broth`, `it_reef_tonic`, `it_wake_up_bell`, `it_driftglass`, `it_smoke_shell`
+- [ ] Gear: `brassrim_sunguard`, `brass_fangs`, `courier_ribbon`, `bell_and_star_vest`, `dockside_hooks`, `harbor_coat`, `quilted_vest`, `riveted_mail`, `dockhand_harness`, `bell_anklet`, `feather_boots`
+- [ ] Key items: `compass_chain`, `core_port_brass`, `harmonic_tuner`
+- [ ] Ship upgrades: `ship_paddle_engine`
+
+### Music
+
+- [ ] `mus_port_brass`, `mus_gullrest`, `mus_undertow`, `mus_theme_tessa`, `mus_theme_corin`
+
+### Systems and work
+
+- [ ] Bench and swapping outside battle
+- [ ] Sea-Syncs in battle
+- [ ] Shops: buy, sell, compare gear
+- [ ] Sea chart and return travel
+- [ ] The *Windrunner*: deck and cabin (the documents give it no map id)
+- [ ] Camp scenes
+- [ ] Neon night on every second evening visit
+- [ ] Field skills: Corin's harbor shortcut and Tessa's canopy vault
+
+## Milestone 3: Mistwood Isle
+
+### Story beats
+
+- [ ] `b09` The Loudest Girl in the Jungle
+- [ ] `b10` The Temple of Two Hands
+
+### Side quests
+
+- [ ] `sq_dino_sitting_duty` Dino-Sitting Duty
+
+### Maps, with their people, chests and encounters
+
+- [ ] `map_mistwood_landing` Black Sand Landing
+- [ ] `map_mistwood_trail` Fern Trail: chests `ch_mw_01`; encounters `enc_mw_01`, `enc_mw_02`
+- [ ] `map_mossy_valley` The Mossy Valley
+- [ ] `map_berry_grove` Berry Grove: chests `ch_mw_05`
+- [ ] `map_cloud_stair` The Cloud Stair: encounters `enc_mw_06`
+- [ ] `map_temple_steps` Temple: Forecourt: chests `ch_mw_02`, `ch_mw_06`; encounters `enc_mw_03`
+- [ ] `map_temple_hall` Temple: Hall of Traps
+- [ ] `map_temple_left_hand` Temple: Left Hand: chests `ch_mw_03`; encounters `enc_mw_04`
+- [ ] `map_temple_right_hand` Temple: Right Hand: chests `ch_mw_04`; encounters `enc_mw_05`
+- [ ] `map_temple_mural` Temple: Mural Room
+- [ ] `map_temple_well` Temple: The Tide-Well
+- [ ] `map_fernhollow` Fernhollow: people `npc_bram`, `npc_mattie_plum`, `npc_twig_and_bean`; chests `ch_fh_02`
+- [ ] `map_joss_house` Papa Joss's House: people `papa_joss`; chests `ch_fh_01`
+- [ ] `map_seedhouse` The Seedhouse: people `npc_sorrel`
+- [ ] `map_canopy_inn` The Low Branch: people `npc_oriel`
+- [ ] `map_high_ceiba` High Ceiba: people `npc_yara`, `npc_ilan`, `npc_old_tomasa`; chests `ch_hc_01`
+- [ ] `map_keepers_hall` The Keepers' Hall: people `keeper_amaro`, `npc_little_sefa`
+- [ ] `map_ceiba_aqueduct` The Old Waterworks: chests `ch_hc_02`
+
+### Places and how they change
+
+- [ ] Island: `mistwood_isle`
+- [ ] Settlements: `fernhollow`, `high_ceiba`
+- [ ] Shops: `shop_fernhollow_seedhouse`, `shop_high_ceiba_tomasas_loom`
+- [ ] Story states: `fernhollow/sparking`, `fernhollow/cured`, `fernhollow/charmed`, `high_ceiba/shut_in`, `high_ceiba/cured`
+
+### Cast, battle and items
+
+- [ ] Characters: `kate`
+- [ ] Looks: `kate_default`
+- [ ] Abilities: `wild_call_monkeys`, `living_current`, `double_dash`, `ground_shaker`, `steady_ground`, `ribbon_call_star_sprite`, `undertow`, `keep_up`, `hi_there`, `amber_spark`, `dino_call_raptor`, `dino_call_triceratops`, `friend_to_everyone`
+- [ ] Sea-Syncs: `zoomies`, `dino_stampede`
+- [ ] Enemies: `en_vine_golem`, `en_static_beetle`, `en_dart_frog`, `en_cable_snake`, `en_stone_attendant`
+- [ ] Bosses: `boss_rootbound_idol`
+- [ ] Items: `it_pearl_dew`
+- [ ] Gear: `fernheart_staff`, `ruin_crushers`, `lucky_amber`, `explorers_coat`, `gullrest_cutters`, `fernweave_robe`, `ceiba_plate`, `barkhide_harness`, `raptor_whistle`
+- [ ] Key items: `amber_focus`, `core_mistwood`
+- [ ] Ship upgrades: `ship_reef_keel`
+
+### Music
+
+- [ ] `mus_mistwood`, `mus_temple`, `mus_fernhollow`, `mus_high_ceiba`, `mus_theme_kate`
+
+### Systems and work
+
+- [ ] Two-team dungeon: splitting the party in the temple
+- [ ] Befriending: Kate's way to end some battles
+- [ ] Rain and mist
+
+## Milestone 4: Crownhaven Atoll
+
+### Story beats
+
+- [ ] `b11` The Prince Comes Home
+- [ ] `b12` The Causeway Vault
+- [ ] `b13` The Red Lantern
+
+### Side quests
+
+- [ ] `sq_tangled_aqueduct` The Tangled Aqueduct
+- [ ] `sq_kings_lost_shanty` The King's Lost Shanty
+- [ ] `sq_rogue_blueprint` The Rogue Blueprint
+
+### Maps, with their people, chests and encounters
+
+- [ ] `map_crown_reef` Crown Reef: chests `ch_ch_01`, `ch_ch_05`; encounters `enc_ch_01`
+- [ ] `map_causeway` The Causeway: chests `ch_ch_02`; encounters `enc_ch_02`
+- [ ] `map_vault_lift` Vault: Lift Hall: encounters `enc_ch_03`
+- [ ] `map_vault_ring` Vault: The Ring: chests `ch_ch_03`; encounters `enc_ch_04`, `enc_ch_05`
+- [ ] `map_vault_archive` Vault: Archive: chests `ch_ch_04`; encounters `enc_ch_06`
+- [ ] `map_vault_core` Vault: The Tide-Well
+- [ ] `map_kingsreach_harbor` Royal Harbor: people `npc_levis_crew`; chests `ch_kr_03`
+- [ ] `map_kingsreach` Kingsreach: people `npc_captain_isolde`, `npc_hugh_the_florist`; chests `ch_kr_01`
+- [ ] `map_throne_room` The Throne Room: people `king_alaric`, `queen_seraphine`
+- [ ] `map_royal_rooms` The Royal Rooms
+- [ ] `map_royal_museum` The Royal Museum: people `npc_curator_pell`; chests `ch_kr_02`
+- [ ] `map_anchor_inn` The Crossed Anchors: people `npc_dame_orla`
+- [ ] `map_royal_outfitters` Royal Outfitters
+- [ ] `map_glasswater` Glasswater: people `npc_pim_hartley`, `npc_dean_abernathy`, `npc_vesper_lin`, `npc_unit_nine`; chests `ch_gw_01`
+- [ ] `map_jens_study` Jen's Study
+- [ ] `map_beaker_inn` The Warm Beaker: people `npc_osei`
+- [ ] `map_test_vault` The Test Vault: chests `ch_gw_02`
+- [ ] `map_empty_workshop` The Empty Workshop
+
+### Chests that open on a return visit
+
+- [ ] `ch_vc_05` in The Far Reef
+
+### Places and how they change
+
+- [ ] Island: `crownhaven_atoll`
+- [ ] Settlements: `kingsreach`, `glasswater`
+- [ ] Shops: `shop_kingsreach_flower_market`, `shop_kingsreach_royal_outfitters`, `shop_glasswater_pims_counter`
+- [ ] Story states: `gullrest/visited`, `high_ceiba/thirsty`, `high_ceiba/green`, `kingsreach/faltering`, `kingsreach/relit`, `kingsreach/singing`, `glasswater/dimmed`, `glasswater/bright`, `glasswater/night`, `glasswater/airborne`
+
+### Cast, battle and items
+
+- [ ] Characters: `levi`, `jen`
+- [ ] Looks: `levi_default`, `jen_default`
+- [ ] Abilities: `coral_haven`, `emerald_bloom`, `brindle_blur`, `iron_hide`, `over_here`, `cartwheel_combo`, `rigging_drop`, `dino_call_trex`, `royal_frame`, `anchor_drop`, `gauntlet_rush`, `show_off`, `ground_swell`, `heavy_lift`, `second_reading`, `light_lance`, `slow_hour`, `quicken`, `read_weakness`, `decode`
+- [ ] Sea-Syncs: `royal_anchor`
+- [ ] Enemies: `en_security_drone`, `en_reef_stalker`, `en_brass_sentry`, `en_glass_wisp`, `en_siphon_tick`
+- [ ] Bosses: `boss_warden_prime`
+- [ ] Gear: `causeway_sunguard`, `festival_streamer`, `museum_amber`, `harbor_anchor`, `princes_coat`, `court_orrery`, `hourglass_robes`, `crosswind_hooks`, `moss_mantle`, `glassthread_coat`, `palace_cuirass`, `glass_clasp_harness`, `static_ground_pin`, `royal_signet`
+- [ ] Key items: `core_relay`, `core_crownhaven`, `emerald_seed`, `sky_thruster_part`
+- [ ] Ship upgrades: `ship_storm_prow`
+
+### Music
+
+- [ ] `mus_crownhaven`, `mus_crownhaven_stone`, `mus_crownhaven_glass`, `mus_theme_levi`, `mus_theme_jen`, `mus_theme_varek`
+
+### Systems and work
+
+- [ ] Corin's solo scene in b13
+- [ ] Heavy lift
+- [ ] The return to High Ceiba for The Tangled Aqueduct
+- [ ] Sandbar chests that need the sky-thruster
+
+## Milestone 5: Starlight Shoals
+
+### Story beats
+
+- [ ] `b14` Stars on the Bow
+- [ ] `b15` The Fifth Core
+- [ ] `b16` Lantern Night
+
+### Side quests
+
+- [ ] `sq_messages_in_neon_bottles` Messages in Neon Bottles
+- [ ] `sq_zip_line_showdown` The Zip-Line Showdown
+
+### Maps, with their people, chests and encounters
+
+- [ ] `map_shoals_flats` The Star Flats: chests `ch_ss_01`; encounters `enc_ss_01`
+- [ ] `map_shoals_towers` Tower Row: chests `ch_ss_05`; encounters `enc_ss_02`
+- [ ] `map_glass_grotto` The Glass Grotto: encounters `enc_ss_03`
+- [ ] `map_prism_shelf` Prism Deep: The Shelf: chests `ch_ss_02`; encounters `enc_ss_04`
+- [ ] `map_prism_wall` Prism Deep: The Wall: chests `ch_ss_03`; encounters `enc_ss_05`
+- [ ] `map_prism_hall` Prism Deep: Drowned Hall: chests `ch_ss_04`; encounters `enc_ss_06`
+- [ ] `map_prism_well` Prism Deep: The Tide-Well
+- [ ] `map_driftlight` Driftlight: people `npc_fitch`, `npc_nan_pelican`, `npc_the_quartet`; chests `ch_dl_02`
+- [ ] `map_driftlight_long_dock` The Long Dock
+- [ ] `map_lantern_house` The Lantern House: people `isaura`; chests `ch_dl_01`
+- [ ] `map_raft_inn` The Easy Mooring: people `npc_tomkin`
+- [ ] `map_tide_market` Tide Market: people `npc_coraline_day`
+- [ ] `map_skein` Skein: people `npc_kip`, `npc_mother_abalone`; chests `ch_sk_01`
+- [ ] `map_riggers_loft` The Riggers' Loft: people `npc_juno_marl`
+- [ ] `map_relay_top` Relay Top: people `npc_gus`; chests `ch_sk_02`
+- [ ] `map_cay_teakettle` Teakettle Cay: chests `ch_cay_teakettle`
+- [ ] `map_cay_long_nap` Long Nap Cay: chests `ch_cay_long_nap`
+
+### Chests that open on a return visit
+
+- [ ] `ch_gw_03` in The Empty Workshop
+
+### Places and how they change
+
+- [ ] Island: `starlight_shoals`
+- [ ] Settlements: `driftlight`, `skein`
+- [ ] Shops: `shop_driftlight_tide_market`, `shop_driftlight_coraline_day`, `shop_skein_riggers_loft`
+- [ ] Story states: `glasswater/morning_after`, `driftlight/fading`, `driftlight/festival`, `driftlight/red_night`, `driftlight/dark`, `skein/busy`, `skein/strung`, `skein/watchful`
+
+### Cast, battle and items
+
+- [ ] Characters: `varek`
+- [ ] Looks: `ellie_charm`, `varek_lantern`
+- [ ] Abilities: `cleansing_rain`, `wild_call_manta`, `bowl_over`, `avalanche_slam`, `dawn_ward`, `ribbon_parade`, `crosscurrent`, `dino_call_pteranodon`, `princes_vow`, `borrowed_minute`, `dawn_array`, `null_decree`, `harpoon_drag`
+- [ ] Sea-Syncs: `sun_and_anchor`, `deep_time`
+- [ ] Enemies: `en_mirage_jelly`, `en_prism_shark`, `en_storm_elemental`, `en_coral_golem`, `en_gloam_fry`
+- [ ] Bosses: `boss_gloam_ray`, `scripted_varek_first_meeting`
+- [ ] Gear: `coral_crook`, `lagoon_sunguard`, `prism_fangs`, `reef_crushers`, `shooting_star_wand`, `storm_amber`, `reefbreaker`, `lagoon_orrery`, `pearlweave`, `lagoon_plate`, `prismscale_harness`, `festival_ribbon`
+- [ ] Key items: `pier_charm`, `core_starlight`, `starlight_lantern`
+- [ ] Ship upgrades: `ship_glider_sails`
+
+### Music
+
+- [ ] `mus_starlight`, `mus_prism_deep`, `mus_lantern_night`, `mus_skein`
+
+### Systems and work
+
+- [ ] Voyage scenes and camp talks in b14, with Dario in the telling
+- [ ] The diving bell and air
+- [ ] The scripted first meeting with Varek, with half a second of silence for his power
+- [ ] Corin leaves everywhere: party, bench, Sea-Syncs, gear returned
+- [ ] Glowing footsteps at night
+
+## Milestone 6: Last sail and the Channel
+
+### Story beats
+
+- [ ] `b17` The Last Free Sail
+- [ ] `b18` The Edge of the Storm
+- [ ] `b19` The Catwalk
+- [ ] `b20` The One Who Held
+
+### Side quests
+
+- [ ] `sq_sunken_lighthouse` The Sunken Lighthouse
+
+### Maps, with their people, chests and encounters
+
+- [ ] `map_channel_north` The Black Avenue: chests `ch_oc_01`; encounters `enc_oc_01`, `enc_oc_02`
+- [ ] `map_channel_towers` The Broken Towers: chests `ch_oc_02`, `ch_oc_03`; encounters `enc_oc_03`, `enc_oc_04`
+- [ ] `map_channel_edge` The Edge
+- [ ] `map_lock_gatehouse` Tide-Lock: Gatehouse: chests `ch_oc_04`; encounters `enc_oc_05`
+- [ ] `map_lock_catwalk` Tide-Lock: The Catwalk
+- [ ] `map_last_light_rock` Last Light Rock: people `npc_gerald`; chests `ch_ll_02`
+- [ ] `map_lamp_floor` The Lamp Floors: people `npc_eudora_finch`
+- [ ] `map_drowned_floors` The Drowned Floors: chests `ch_ll_01`
+- [ ] `map_cay_marigold` Marigold Cay: chests `ch_cay_marigold`
+- [ ] `map_cay_first_step` First Step Cay: chests `ch_cay_first_step`
+
+### Places and how they change
+
+- [ ] Island: `obsidian_channel`
+- [ ] Settlements: `last_light_rock`
+- [ ] Story states: `lantern_cove/tired`, `windmill_rise/slow`, `brass_quay/dimmed`, `gullrest/waiting`, `fernhollow/hushed`, `high_ceiba/thoughtful`, `kingsreach/rationed`, `glasswater/working`, `driftlight/defiant`, `skein/on_watch`, `last_light_rock/signaling`, `last_light_rock/lit`, `last_light_rock/behind_the_party`
+
+### Cast, battle and items
+
+- [ ] Looks: `sophie_guard`, `tessa_still`, `corin_bound_arc`, `jen_spent`
+- [ ] Abilities: `last_brace`, `bind_arc`, `shadow_step`, `dino_call_brachiosaurus`, `stopped_clock`
+- [ ] Enemies: `en_whirl_eel`, `en_static_wraith`, `en_ironbound_marine`, `en_tower_gargoyle`
+- [ ] Bosses: `boss_corin_catwalk`
+- [ ] Gear: `wellkeepers_sash`
+- [ ] Key items: `sea_glass_map`, `tide_core_shard`
+
+### Music
+
+- [ ] `mus_obsidian_channel`, `mus_last_light`
+
+### Systems and work
+
+- [ ] Every island's tired state from b17
+- [ ] Versions of the earlier quests without Corin
+- [ ] Point of no return, and the separate save it offers in b18
+- [ ] The held button in b20, with music stopped
+- [ ] Palette that loses its warm colors toward the south
+
+## Milestone 7: Mount Ignis
+
+### Story beats
+
+- [ ] `b21` The Silence Before the Ash
+- [ ] `b22` The Spark of Hope
+- [ ] `b23` The Still Village
+- [ ] `b24` The Cinder Citadel
+- [ ] `b25` The Boy at the Gate
+
+### Side quests
+
+- [ ] `sq_lava_lizard_friend` Kate's Lava-Lizard Friend
+- [ ] `sq_echoes_of_the_tide_lock` Echoes of the Tide-Lock
+
+### Maps, with their people, chests and encounters
+
+- [ ] `map_ignis_beach` The Ash Beach
+- [ ] `map_ember_ridge` Ember Ridge: chests `ch_mi_03`; encounters `enc_mi_01`
+- [ ] `map_outer_slopes` The Outer Slopes: chests `ch_mi_01`, `ch_mi_02`; encounters `enc_mi_02`
+- [ ] `map_citadel_road` The Citadel Road: encounters `enc_mi_03`
+- [ ] `map_citadel_docks` Citadel: The Docks: chests `ch_mi_04`; encounters `enc_mi_04`
+- [ ] `map_citadel_works` Citadel: The Works: chests `ch_mi_05`, `ch_mi_06`; encounters `enc_mi_05`
+- [ ] `map_citadel_bridges` Citadel: Obsidian Bridges: chests `ch_mi_07`, `ch_mi_08`; encounters `enc_mi_06`
+- [ ] `map_citadel_gate` Citadel: The Inner Gate
+- [ ] `map_cinder_landing` Cinder Landing
+- [ ] `map_way_station` The Way Station: people `npc_steward_brindlewick`; chests `ch_cl_01`
+- [ ] `map_surveyors_tent` The Surveyors' Tent: people `maren`, `tomas`; chests `ch_cl_02`
+- [ ] `map_ashmere` Ashmere: people `npc_ash_ball_child`, `npc_ash_baker`, `npc_ash_couple`, `npc_ash_cat`; chests `ch_am_01`
+- [ ] `map_ashmere_school` The Schoolroom: people `npc_ash_teacher`
+
+### Places and how they change
+
+- [ ] Island: `mount_ignis`
+- [ ] Settlements: `cinder_landing`, `ashmere`
+- [ ] Shops: `shop_cinder_landing_way_station`
+- [ ] Story states: `cinder_landing/silent`, `cinder_landing/resolved`, `cinder_landing/hub`, `ashmere/Stilled`, `ashmere/touched`
+
+### Cast, battle and items
+
+- [ ] Looks: `ellie_hollow`, `champ_searching`, `caelen_spirit`, `corin_unarmed`, `kate_quiet`
+- [ ] Abilities: `spring_tide`, `lightning_dash`, `wall_of_sophie`, `grand_ribbon_finale`, `crimson_flurry`, `caldera_shockwave`, `last_anchor`, `gatebreaker`, `unwritten_hour`
+- [ ] Enemies: `en_ember_wisp`, `en_ash_hound`, `en_ironbound_enforcer`, `en_ironbound_signaller`, `en_slag_walker`
+- [ ] Bosses: `miniboss_magma_wyrm`, `boss_cinder_titan`, `boss_corin_gate`
+- [ ] Items: `it_cinder_ointment`
+- [ ] Gear: `stormrunner_fangs`, `mountain_jaws`, `parade_marshal`, `heart_of_the_volcano`, `crown_anchor`, `unwritten_orrery`, `cinderproof_cloak`, `obsidian_plate`, `emberhide_harness`, `lava_glass_ring`, `caldera_heartstone`
+- [ ] Key items: `surveyors_journal`, `unbreakable_shield`
+
+### Music
+
+- [ ] `mus_mount_ignis`, `mus_cinder_landing`, `mus_ashmere`, `mus_citadel`
+
+### Systems and work
+
+- [ ] Ellie without magic in b21 and b22
+- [ ] Remy in the citadel docks; Ilse and Mara in the scene that shows why
+- [ ] The time of night readable from any screenshot
+- [ ] The clockwork steward runs the shop and inn
+
+## Milestone 8: Finale
+
+### Story beats
+
+- [ ] `b26` Every Voice
+- [ ] `b27` Caelen Comes Home
+- [ ] `b28` The Tide-Engine
+- [ ] `b29` Letting Go
+- [ ] `b30` Free Tides
+
+### Maps, with their people, chests and encounters
+
+- [ ] `map_caldera_rim` Caldera: The Rim: chests `ch_mi_09`
+- [ ] `map_caldera_heart` The Heart of the Caldera
+
+### Places and how they change
+
+- [ ] Story states: `lantern_cove/free`, `windmill_rise/free`, `brass_quay/free`, `gullrest/free`, `fernhollow/free`, `high_ceiba/free`, `kingsreach/free`, `glasswater/free`, `driftlight/free`, `skein/free`, `last_light_rock/free`, `cinder_landing/closed`, `cinder_landing/free`, `ashmere/the_Set_begins`, `ashmere/free`
+
+### Cast, battle and items
+
+- [ ] Looks: `ellie_voices`, `caelen_returned`, `corin_home`, `levi_suitcases`, `varek_engine`, `varek_broken`
+- [ ] Abilities: `wild_call_every_voice`, `radiant_aegis`, `bring_him_home`, `static_lash`, `iron_order`, `total_silence`
+- [ ] Sea-Syncs: `unbreakable_ward`
+- [ ] Bosses: `boss_varek_tide_engine`
+- [ ] Gear: `first_tide_staff`, `returned_sunguard`
+- [ ] Key items: `sun_key`
+
+### Music
+
+- [ ] `mus_every_voice`, `mus_final_battle`, `mus_free_tides`
+
+Named here, because the documents describe these tracks without an id: mus_final_battle.
+
+### Systems and work
+
+- [ ] Order of the voices in b26
+- [ ] Set meter
+- [ ] Three-phase final battle with swapping inside battle
+- [ ] Three endings
+- [ ] Epilogue on every island
+- [ ] Credits
+
+## Milestone 9: Finish
+
+
+### Systems and work
+
+- [ ] Full playthroughs from the title screen to each ending
+- [ ] Balance pass with the simulator
+- [ ] Steady 60 frames per second on a mid-range phone, APK under 200 MB
+- [ ] Options: text speed, battle speed, volume, button size, reduced flashing
+- [ ] Bestiary and quest log, if missing
+- [ ] Every draft asset replaced
+- [ ] Store-quality icon, and screenshots in the README

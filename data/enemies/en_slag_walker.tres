@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_slag_walker"
+display_name = "Slag Walker"
+island = "mount_ignis"
+level = 40
+role = "tank"
+max_hp = 1008
+strength = 97
+magic = 57
+defense = 71
+resistance = 38
+speed = 31
+attack_element = "fire"
+weak_to = PackedStringArray("water")
+resists = PackedStringArray("physical")
+ability_name = "Molten Step"
+ability_text = "leaves fire that hits all next turn"
+abilities = PackedStringArray()
+drop_item = "it_storm_broth"
+drop_count = 1
+drop_percent = 10
+xp = 826
+marks = 392
+locked_party = PackedStringArray()
+source = "story/islands/07_mount_ignis.md"

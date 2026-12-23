@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+hp_to = 70
+abilities = PackedStringArray()
+behavior = "His hooks are already crimson, but he fights as he did when he was a friend, with the same feints in the same order. A player who remembers can predict him."
+lesson = "memory"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+phase = 2
+hp_from = 70
+hp_to = 40
+abilities = PackedStringArray()
+behavior = "The crimson on his hooks flares. He mirrors Caelen's last action. `bind_arc` on whoever healed last. `shadow_step` counters physical attacks for one turn after he laughs."
+lesson = "`ribbon_call_star_sprite` cures `bound`"
+
+[resource]
+script = ExtResource("2")
+id = "boss_corin_catwalk"
+display_name = "Corin"
+level = 35
+role = "boss"
+max_hp = 3200
+strength = 112
+magic = 70
+defense = 85
+resistance = 70
+speed = 54
+weak_to = PackedStringArray("light")
+resists = PackedStringArray("static")
+abilities = PackedStringArray("hook_feint", "twin_hook_flurry", "bind_arc", "shadow_step")
+phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+ends_at_hp_percent = 40
+locked_party = PackedStringArray("ellie", "caelen")
+source = "story/characters/corin.md"

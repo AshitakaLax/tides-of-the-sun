@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+max_mp = 20.0
+magic = 40.0
+
+[resource]
+script = ExtResource("2")
+id = "first_tide_staff"
+display_name = "First Tide Staff"
+tag = "staff"
+wearers = PackedStringArray("ellie")
+not_for = PackedStringArray()
+found = "mount_ignis chest"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "magic +40, max_mp +20"
+source = "story/characters/01_ability_and_gear_registry.md"

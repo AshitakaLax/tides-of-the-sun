@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_tide_slime"
+display_name = "Tide-Slime"
+island = "verbena_cay"
+role = "swarm"
+max_hp = 20
+strength = 7
+magic = 6
+defense = 2
+resistance = 2
+speed = 10
+attack_element = "water"
+weak_to = PackedStringArray("wind")
+resists = PackedStringArray("water")
+ability_name = "Cling"
+ability_text = "20% slow"
+abilities = PackedStringArray()
+drop_item = "it_mango"
+drop_count = 1
+drop_percent = 15
+xp = 1
+marks = 4
+locked_party = PackedStringArray()
+source = "story/islands/01_verbena_cay.md"

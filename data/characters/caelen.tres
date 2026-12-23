@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+id = "caelen_pier"
+used = "b03 to b05"
+change = "No charm yet, soaked, cloak heavier"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+id = "caelen_default"
+used = "b06 to b20"
+change = "As the portrait"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("1")
+id = "caelen_spirit"
+used = "b22 memory, b26"
+change = "Gold outline only, no feet"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("1")
+id = "caelen_returned"
+used = "b27 to b30"
+change = "Cloak frayed to the knee, one pale streak in his hair **[new]**. The sun gem turns clear as glass after b29"
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+max_hp = 70.0
+max_mp = 12.0
+strength = 12.0
+magic = 8.0
+defense = 13.0
+resistance = 9.0
+speed = 9.0
+
+[sub_resource type="Resource" id="9"]
+script = ExtResource("2")
+max_hp = 12.5
+max_mp = 1.8
+strength = 2.0
+magic = 1.4
+defense = 2.2
+resistance = 1.6
+speed = 0.7
+
+[resource]
+script = ExtResource("3")
+id = "caelen"
+display_name = "Caelen"
+role = "Guardian squire"
+kind = "party"
+age = 15
+home = "lantern_cove"
+portrait = "Caelen.jpeg"
+join_beat = "b03"
+join_level = 2
+leave_beat = "b20"
+return_beat = "b27"
+kindled_by = "core_verbena"
+base_stats = SubResource("8")
+growth = SubResource("9")
+weak_to = PackedStringArray("static")
+resists = PackedStringArray("light", "physical")
+weapon_tag = "shield_blade"
+armor_tag = "heavy"
+starting_gear = PackedStringArray("squires_sunguard", "sun_crest_cuirass")
+quest_gear = PackedStringArray("feather_boots", "festival_ribbon")
+abilities = PackedStringArray("guardians_cover", "shield_bash", "brace", "ward_of_light", "sun_blade", "steady_ground", "over_here", "dawn_ward", "last_brace", "radiant_aegis")
+sea_syncs = PackedStringArray("unbreakable_ward", "harbor_rivals", "sun_and_anchor")
+expressions = PackedStringArray("neutral", "gentle_smile", "embarrassed", "startled", "resolute", "pained", "unafraid_smile", "dazed")
+special_animations = PackedStringArray("bow", "trip_and_recover", "raise_shield", "hold_beam", "carve_wood", "fade_to_gold", "one_knee_landing")
+appearances = Array[ExtResource("1")]([SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
+palette = Dictionary[String, Color]({
+"boots": Color(0.41568628, 0.2627451, 0.16862746, 1),
+"cape": Color(0.18431373, 0.30980393, 0.5254902, 1),
+"cuirass": Color(0.65882355, 0.4392157, 0.24705882, 1),
+"eyes": Color(0.37254903, 0.5764706, 0.72156864, 1),
+"gold": Color(0.78039217, 0.6039216, 0.27058825, 1),
+"hair": Color(0.65882355, 0.52156866, 0.30980393, 1),
+"skin": Color(0.9254902, 0.7529412, 0.6039216, 1),
+"steel": Color(0.6627451, 0.6627451, 0.6509804, 1),
+"sun_gem": Color(1, 0.7058824, 0.22745098, 1),
+"trim": Color(0.35686275, 0.49803922, 0.6509804, 1),
+"tunic": Color(0.9019608, 0.8627451, 0.76862746, 1)
+})
+music_theme = "mus_theme_caelen"
+boss_fights = PackedStringArray()
+source = "story/characters/caelen.md"

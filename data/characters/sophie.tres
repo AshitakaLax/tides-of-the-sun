@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+id = "sophie_unlit"
+used = "b01 to b03"
+change = "Plain leather collar. The amber stone and runes are dark until she is Kindled in b04 **[new]**"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+id = "sophie_default"
+used = "b04 onward"
+change = "As the portrait, with the plain leather collar"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("1")
+id = "sophie_ironwood"
+used = "after `sq_missing_bone_cracker`"
+change = "Exactly as the portrait"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("1")
+id = "sophie_guard"
+used = "b20 to b22"
+change = "Current look, sitting pressed against Ellie in every scene"
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+max_hp = 86.0
+max_mp = 8.0
+strength = 14.0
+magic = 3.0
+defense = 14.0
+resistance = 8.0
+speed = 7.0
+
+[sub_resource type="Resource" id="9"]
+script = ExtResource("2")
+max_hp = 15.0
+max_mp = 1.1
+strength = 2.3
+magic = 0.4
+defense = 2.3
+resistance = 1.2
+speed = 0.5
+
+[resource]
+script = ExtResource("3")
+id = "sophie"
+display_name = "Sophie"
+role = "Tank and armor breaker"
+kind = "party"
+age = 5
+home = "lantern_cove"
+portrait = "Sophie.jpeg"
+join_beat = "b01"
+join_level = 1
+kindled_by = "core_verbena"
+base_stats = SubResource("8")
+growth = SubResource("9")
+weak_to = PackedStringArray("static")
+resists = PackedStringArray("physical")
+weapon_tag = "dog_fang"
+armor_tag = "dog_harness"
+starting_gear = PackedStringArray("better_teeth", "sunstone_harness")
+quest_gear = PackedStringArray("ironwood_collar", "festival_ribbon")
+abilities = PackedStringArray("stand_fast", "power_slam", "bone_cracker", "big_lean", "ground_shaker", "iron_hide", "avalanche_slam", "wall_of_sophie", "heavy_haul")
+sea_syncs = PackedStringArray("old_faithfuls", "dog_pile", "dino_stampede")
+expressions = PackedStringArray("calm", "big_grin", "side_eye", "stern", "soft_eyes", "asleep")
+special_animations = PackedStringArray("lean_on_ally", "haul_log", "slam", "plant_feet", "sit_on_someone", "join_dog_pile")
+appearances = Array[ExtResource("1")]([SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
+palette = Dictionary[String, Color]({
+"amber_glow": Color(1, 0.7058824, 0.22745098, 1),
+"bandana": Color(0.76862746, 0.28235295, 0.23529412, 1),
+"brass": Color(0.78039217, 0.6039216, 0.27058825, 1),
+"coat": Color(0.65882355, 0.40784314, 0.23529412, 1),
+"coat_shadow": Color(0.45490196, 0.2627451, 0.16470589, 1),
+"eyes": Color(0.65882355, 0.3764706, 0.16470589, 1),
+"ironwood_collar": Color(0.3529412, 0.20392157, 0.14117648, 1),
+"leather": Color(0.41568628, 0.23921569, 0.15686275, 1),
+"leg_guard_iron": Color(0.3529412, 0.29803923, 0.26666668, 1),
+"nose": Color(0.2901961, 0.2509804, 0.2509804, 1),
+"white_markings": Color(0.9254902, 0.8509804, 0.76862746, 1)
+})
+music_theme = "mus_theme_dogs"
+boss_fights = PackedStringArray()
+source = "story/characters/sophie.md"

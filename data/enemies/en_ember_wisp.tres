@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_ember_wisp"
+display_name = "Ember Wisp"
+island = "mount_ignis"
+level = 36
+role = "caster"
+max_hp = 439
+strength = 59
+magic = 104
+defense = 30
+resistance = 48
+speed = 38
+attack_element = "fire"
+weak_to = PackedStringArray("water")
+resists = PackedStringArray("fire")
+ability_name = "Flare"
+ability_text = "20% of target max HP as fire"
+abilities = PackedStringArray()
+drop_item = "it_cinder_ointment"
+drop_count = 1
+drop_percent = 15
+xp = 538
+marks = 264
+locked_party = PackedStringArray()
+source = "story/islands/07_mount_ignis.md"

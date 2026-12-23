@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b29"
+title = "Letting Go"
+act = 3
+place = "caldera_heart"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen", "tessa", "kate", "levi", "jen")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("varek_harness_broken", "relay_destroyed", "shield_is_face_known", "compass_is_needle", "mara_known")
+sets = PackedStringArray("sun_key_whole", "sun_key_released", "engine_stopped", "world_awake")
+items_gained = PackedStringArray("sun_key")
+items_lost = PackedStringArray("sun_key")
+objective = "Turn the Sun-Key"
+source = "story/story_canon.md"

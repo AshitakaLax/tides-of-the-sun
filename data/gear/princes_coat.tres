@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+defense = 20.0
+resistance = 12.0
+
+[resource]
+script = ExtResource("2")
+id = "princes_coat"
+display_name = "Prince's Coat"
+slot = "armor"
+tag = "heavy"
+wearers = PackedStringArray("levi")
+not_for = PackedStringArray()
+found = "start"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "defense +20, resistance +12"
+source = "story/characters/01_ability_and_gear_registry.md"

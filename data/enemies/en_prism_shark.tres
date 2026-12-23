@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_prism_shark"
+display_name = "Prism Shark"
+island = "starlight_shoals"
+level = 26
+role = "swift"
+max_hp = 256
+strength = 56
+magic = 39
+defense = 20
+resistance = 20
+speed = 42
+attack_element = "water"
+weak_to = PackedStringArray("nature")
+resists = PackedStringArray("light")
+ability_name = "Refract"
+ability_text = "next light spell cast at it is returned"
+abilities = PackedStringArray()
+drop_item = "it_golden_mango"
+drop_count = 1
+drop_percent = 15
+xp = 287
+marks = 159
+locked_party = PackedStringArray()
+source = "story/islands/05_starlight_shoals.md"

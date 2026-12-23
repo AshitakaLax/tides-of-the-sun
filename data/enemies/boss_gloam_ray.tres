@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+hp_to = 60
+abilities = PackedStringArray()
+behavior = "Circles outside the glass. Its shadow falls across the member it will strike in 2 turns."
+lesson = "shields ahead of time"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+phase = 2
+hp_from = 60
+hp_to = 25
+abilities = PackedStringArray()
+behavior = "Puts out the lights: accuracy drops by 40% until any light ability is used."
+lesson = "light abilities"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+phase = 3
+hp_from = 25
+abilities = PackedStringArray()
+behavior = "Breaks in. A gust hits everyone every turn, but it can no longer move."
+lesson = "all-out attack"
+
+[resource]
+script = ExtResource("2")
+id = "boss_gloam_ray"
+display_name = "Gloam Ray"
+island = "starlight_shoals"
+level = 30
+role = "boss"
+max_hp = 3570
+strength = 99
+magic = 75
+defense = 70
+resistance = 58
+speed = 44
+attack_element = "static"
+weak_to = PackedStringArray("light")
+resists = PackedStringArray("water")
+abilities = PackedStringArray()
+drop_item = "it_pearl_dew"
+drop_count = 1
+drop_percent = 100
+drop_once = true
+xp = 5820
+marks = 2160
+phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+locked_party = PackedStringArray()
+source = "story/islands/05_starlight_shoals.md"

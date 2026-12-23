@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="SettlementDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+label = "b01"
+state = "ordinary"
+from_flag = "game_started"
+visible_change = "reachable early; residents only wave and send Ellie home"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+label = "b02"
+state = "becalmed"
+from_flag = "static_seen"
+visible_change = "sails stopped; two farmhands Quieted; Marrow, Tilde and Bastian still themselves and worried"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+label = "after b03"
+state = "busy"
+from_flag = "caelen_joined"
+visible_change = "both side quests open, before or after the first dungeon"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+label = "b05"
+state = "cured"
+from_flag = "core_verbena_lent"
+visible_change = "sails turn"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+label = "after sq_runaway_shell_bots"
+state = "tidy"
+from_flag = "sq_runaway_shell_bots_done"
+visible_change = "the bots keep a perfect spiral of pumpkins because Marrow decided she likes it"
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+label = "after sq_missing_bone_cracker"
+state = "watered"
+from_flag = "sq_missing_bone_cracker_done"
+visible_change = "the aqueduct runs; new flowers along Aqueduct Road"
+
+[sub_resource type="Resource" id="9"]
+script = ExtResource("2")
+label = "b17"
+state = "slow"
+from_flag = "free_roam_open"
+visible_change = "sails turn at half speed; Marrow naps among the pumpkins; Bastian asks Caelen whether he is eating"
+
+[sub_resource type="Resource" id="10"]
+script = ExtResource("2")
+label = "b30"
+state = "free"
+from_flag = "sun_key_released"
+visible_change = "the first weighing the goat loses"
+
+[resource]
+script = ExtResource("1")
+id = "windmill_rise"
+display_name = "Windmill Rise"
+island = "verbena_cay"
+kind = "farming hamlet"
+beats = PackedStringArray()
+services = PackedStringArray("save")
+side_quests = PackedStringArray("sq_runaway_shell_bots", "sq_missing_bone_cracker")
+first_visit_level = 2
+music = "mus_verbena_cay"
+service_notes = Dictionary[String, String]({
+"rest": "none; Bastian offers tea, which restores 30 HP to each member once per visit",
+"save": "the stone trough at the aqueduct head",
+"shop": "none; Marrow sells it_pumpkin_loaf at 35 marks after sq_runaway_shell_bots"
+})
+states = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9"), SubResource("10")])
+source = "story/islands/villages/windmill_rise.md"

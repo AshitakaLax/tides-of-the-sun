@@ -1,0 +1,253 @@
+"""Writes docs/ASSETS.csv: every picture, track and sound the design calls for.
+
+    python tools/assets/make_manifest.py           write the manifest
+    python tools/assets/make_manifest.py --check   exit 1 if the manifest is not up to date
+
+The rows come from tools/data/content.json and section 5 and 6 of BUILD_PROMPT.md. An asset's
+milestone is the one its owner has in docs/PROGRESS.md. The `state` and `notes` columns belong to
+the person or tool that made the asset, so they are kept when the file is written again:
+
+    todo   not made yet
+    draft  made, but not looked at closely, or known to need work
+    final  opened, compared with its description, and good enough to ship
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+MANIFEST = ROOT / "docs/ASSETS.csv"
+COLUMNS = ["asset_id", "kind", "file", "size", "milestone", "state", "what", "notes"]
+
+FIELD = "4 directions, idle and 4-frame walk"
+BATTLE = "idle, ready, attack, cast, hurt, defend, low health, fallen, victory"
+VILLAGER = "4 directions, idle and walk; normal, Quieted and Stilled looks"
+TALL = {"varek": ("24x32", "48x64"), "levi": ("20x28", "40x52")}
+DOGS = {"champ", "sophie"}
+
+ELEMENTS = "physical nature water wind fire light time static".split()
+STATUSES = "stun slow haste regen shielded guard_break blind sleep bound".split()
+
+# People of the cast file who appear in a scene but stand on no map of their own.
+SCENE_PEOPLE = {"dario": (5, "Corin's brother, in the telling of b14"), "remy": (7, "Tessa's father, found in b24"),
+                "ilse_and_mara": (7, "Varek's wife and daughter, in memory"), "ironbound_sailor": (5, "Varek's crew")}
+
+TITLE_ART = {"back": ("640x240", "Dawn over Verbena Cay"), "glints": ("640x424", "Sun on the water, 4 frames"),
+             "skiff": ("72x66", "Ellie's skiff with Ellie and the dogs"),
+             "windmill_sails": ("116x29", "Turning windmill sails, 4 frames")}
+
+PICTURES = [("ship_deck", 2, "The Windrunner's deck, for camp scenes and voyages"),
+            ("lantern_night", 5, "Driftlight on Lantern Night, before and after the red light"),
+            ("pillar_of_light", 6, "Caelen holds the Tide-Lock open"),
+            ("caldera", 8, "The Heart of the Caldera and the Tide-Engine"),
+            ("ending_open_tide", 8, "Ending, hope 50 to 69"), ("ending_bright_tide", 8, "Ending, hope 70 to 89"),
+            ("ending_brightest_tide", 8, "Ending, hope 90 or Echoes of the Tide-Lock done"),
+            ("credits", 8, "Background for the credits")]
+
+INTERFACE = [("logo", 0, "260x63", "Title lettering with the sun emblem", "assets/ui/logo.png"),
+             ("font_tide", 0, "", "Pixel font drawn for this game", "assets/fonts/tide.png"),
+             ("window", 0, "24x24", "Window frame, nine-patch", "assets/ui/window.png"),
+             ("button", 0, "16x16", "Button, nine-patch", "assets/ui/button.png"),
+             ("button_focus", 0, "16x16", "Focused button", "assets/ui/button_focus.png"),
+             ("button_pressed", 0, "16x16", "Pressed button", "assets/ui/button_pressed.png"),
+             ("divider", 0, "121x9", "Brass rule for title cards", "assets/ui/divider.png"),
+             ("cursor", 1, "16x16", "Pointer for lists and battle targets", ""),
+             ("dialogue_window", 1, "", "Dialogue box with name tab and bust frame", ""),
+             ("touch_stick", 1, "64x64", "Floating stick, base and thumb", ""),
+             ("touch_buttons", 1, "", "Confirm, cancel and menu buttons for touch", ""),
+             ("battle_gauges", 1, "", "HP, MP and ATB gauges", ""),
+             ("save_slot", 1, "", "Save slot frame with party faces", ""),
+             ("hope_gauge", 1, "", "Hope Gauge", ""),
+             ("sync_gauge", 2, "", "Sea-Sync prompt and gauge", ""),
+             ("sea_chart", 2, "640x240", "Sea chart of the seven islands, revealed island by island", ""),
+             ("held_button", 6, "", "The held button of b20", ""),
+             ("set_meter", 8, "", "Set meter of the final battle", "")]
+
+SOUNDS = [(1, "menu_move menu_confirm menu_cancel menu_error text_tick save_bell door chest_open item_get "
+              "level_up step_sand step_grass step_stone step_wood step_water hit_light hit_heavy hit_critical "
+              "miss heal revive defeat_enemy flee champ_bark champ_sniff champ_whine sophie_bark sophie_growl "
+              "sophie_huff dogs_snore water_splash water_drip surf wind windmill bell_harbor static_hum "
+              "core_wake"),
+          (2, "step_metal gears winch neon_buzz coin sea_sync sails"),
+          (3, "rain frogs kids_cheer dino_roar vines"),
+          (4, "glass_hum tram shutter vault_door"),
+          (5, "diving_bell lantern_rise varek_null relay"),
+          (6, "thunder lock_groan catwalk hold_breath"),
+          (7, "ash_wind lava anvil magma_gate"),
+          (8, "engine voices key_release")]
+
+
+def milestones() -> dict[str, int]:
+    """Id to milestone, from the checklists of docs/PROGRESS.md."""
+    out: dict[str, int] = {}
+    current = 0
+    for line in (ROOT / "docs/PROGRESS.md").read_text(encoding="utf-8").splitlines():
+        if found := re.match(r"## Milestone (\d+)", line):
+            current = int(found.group(1))
+        elif current and line.startswith("- ["):
+            for name in re.findall(r"`([^`]+)`", line):
+                out[name] = current
+    return out
+
+
+def rows() -> list[dict[str, object]]:
+    data = json.loads((ROOT / "tools/data/content.json").read_text(encoding="utf-8"))
+    when = milestones()
+    out: list[dict[str, object]] = []
+
+    def add(asset: str, kind: str, file: str, size: str, milestone: int, what: str) -> None:
+        out.append({"asset_id": asset, "kind": kind, "file": file, "size": size, "milestone": milestone, "what": what})
+
+    # Icons for the launcher, then interface art and the story pictures.
+    add("app_icon", "app_icon", "assets/icons/icon_192.png", "192x192", 0, "Launcher icon")
+    for layer in ("foreground", "background", "monochrome"):
+        add(f"app_icon_{layer}", "app_icon", f"assets/icons/adaptive_{layer}.png", "432x432", 0,
+            f"Adaptive launcher icon, {layer}")
+    for name, milestone, size, what, file in INTERFACE:
+        add(f"ui_{name}", "interface", file or f"assets/ui/{name}.png", size, milestone, what)
+    for name, (size, what) in TITLE_ART.items():
+        add(f"pic_title_{name}", "picture", f"assets/story/title/{name}.png", size, 0, what)
+    for name, milestone, what in PICTURES:
+        add(f"pic_{name}", "picture", f"assets/story/{name}.png", "640x240", milestone, what)
+    for name in ELEMENTS:
+        add(f"icon_element_{name}", "icon", f"assets/icons/elements/{name}.png", "12x12", 1, f"Element: {name}")
+    for name in STATUSES:
+        add(f"icon_status_{name}", "icon", f"assets/icons/statuses/{name}.png", "12x12", 1, f"Status: {name}")
+    for kind in ("items", "gear", "key_items"):
+        for thing in data[kind]:
+            add(f"icon_{thing['id']}", "icon", f"assets/icons/{kind}/{thing['id']}.png", "16x16", when[thing["id"]],
+                thing["display_name"])
+
+    # The cast.
+    for who in data["characters"]:
+        name, folder = who["id"], f"assets/characters/{who['id']}"
+        field, battle = TALL.get(name, ("24x24", "32x32") if name in DOGS else ("16x24", "32x48"))
+        for look in who["appearances"]:
+            what = f"{who['display_name']}, {look['used']}".replace("`", "").replace("**", "")
+            add(f"field_{look['id']}", "field_sprite", f"{folder}/field_{look['id']}.png", field, when[look["id"]],
+                f"{what}: {FIELD}")
+            add(f"battle_{look['id']}", "battle_sprite", f"{folder}/battle_{look['id']}.png", battle,
+                when[look["id"]], f"{what}: {BATTLE}")
+        add(f"anim_{name}", "battle_sprite", f"{folder}/special.png", battle, when[name],
+            "Special animations: " + ", ".join(who["special_animations"]))
+        for face in who["expressions"]:
+            add(f"bust_{name}_{face}", "bust", f"{folder}/bust_{face}.png", "64x64", when[name],
+                f"{who['display_name']}, {face.replace('_', ' ')}, from portraits/{who['portrait']}")
+        add(f"status_{name}", "status_art", f"{folder}/status.png", "96x128", when[name],
+            f"Status screen picture from portraits/{who['portrait']}")
+    for person in data["npcs"]:
+        add(f"npc_sprite_{person['id'].removeprefix('npc_')}", "villager", f"assets/people/{person['id']}.png", "16x24",
+            when[person["id"]], f"{person['display_name']}, {person['spots'][0]['role']}: {VILLAGER}")
+    for name, (milestone, what) in SCENE_PEOPLE.items():
+        add(f"npc_sprite_{name}", "villager", f"assets/people/{name}.png", "16x24", milestone, what)
+
+    # Enemies, and one effect for each one's own ability.
+    for enemy in data["enemies"]:
+        name, boss = enemy["id"], enemy["role"] == "boss"
+        if name.startswith("boss_corin") or name.startswith("scripted_varek"):
+            continue  # They fight in their own battle sprites.
+        what = f"{enemy['display_name']}: idle, attack, hurt, defeat"
+        if enemy["phases"]:
+            what += f", and each of its {len(enemy['phases'])} phases"
+        add(f"battle_{name}", "boss_sprite" if boss else "enemy_sprite", f"assets/enemies/{name}.png",
+            "96 to 160 wide" if boss else "32x32 to 64x64", when[name], what)
+        add(f"field_{name}", "enemy_sprite", f"assets/enemies/field_{name}.png", "16x24 or 24x24", when[name],
+            f"{enemy['display_name']} standing on the map")
+        if enemy["ability_name"]:
+            add(f"fx_{name}", "effect", f"assets/effects/{name}.png", "", when[name],
+                f"{enemy['display_name']}: {enemy['ability_name']}")
+
+    # Places.
+    for island in data["islands"]:
+        name = island["id"]
+        add(f"tiles_{name}", "tileset", f"assets/tiles/{name}.png", "16x16", when[name],
+            f"{island['display_name']} outdoors, animated water and lights; normal, drained and cured")
+        add(f"tiles_{name}_interior", "tileset", f"assets/tiles/{name}_interior.png", "16x16", when[name],
+            f"Rooms on {island['display_name']}; normal, drained and cured")
+    for town in data["settlements"]:
+        add(f"tiles_{town['id']}", "tileset", f"assets/tiles/{town['id']}.png", "16x16", when[town["id"]],
+            f"Buildings, signs and props of {town['display_name']}, for each of its story states")
+    for site in data["sites"]:
+        milestone = 8 if site["id"] == "caldera_heart" else next(i for i, v in enumerate(data["islands"], 1)
+                                                                 if v["id"] == site["island"])
+        add(f"tiles_{site['id']}", "tileset", f"assets/tiles/{site['id']}.png", "16x16", milestone,
+            f"{site['display_name']}; drained and cured")
+    add("tiles_windrunner", "tileset", "assets/tiles/windrunner.png", "16x16", 2, "The Windrunner, deck and cabin")
+    add("tiles_treasure_cays", "tileset", "assets/tiles/treasure_cays.png", "16x16", 5, "The four treasure cays")
+
+    # Battle backgrounds: every map where a battle can start.
+    maps = {place["id"]: place for place in data["maps"]}
+    fights = {encounter["map"] for encounter in data["encounters"]}
+    fights |= {step["map"] for quest in data["quests"] for step in quest["steps"] if step["battle"]}
+    fights |= {name for name, place in maps.items() if place["kind"] == "boss room"}
+    fights |= {"map_brass_quay_plaza", "map_driftlight", "map_citadel_bridges"}  # Magpie, Varek and the wyrm.
+    for name, place in maps.items():
+        if name in fights:
+            add(f"bg_{name.removeprefix('map_')}", "battle_background", f"assets/backgrounds/{name.removeprefix('map_')}.png",
+                "640x240", when[name], f"Battle background: {place['display_name']}")
+
+    # Effects.
+    for ability in data["abilities"]:
+        if ability["kind"] != "passive":
+            add(f"fx_{ability['id']}", "effect", f"assets/effects/{ability['id']}.png", "", when[ability["id"]],
+                f"{ability['display_name']} ({ability['element']} {ability['kind']})")
+    for sync in data["sea_syncs"]:
+        add(f"fx_{sync['id']}", "effect", f"assets/effects/{sync['id']}.png", "", when[sync["id"]],
+            f"Sea-Sync: {sync['display_name']}")
+    for name in STATUSES:
+        add(f"fx_status_{name}", "effect", f"assets/effects/status_{name}.png", "", 1, f"Status shown on a fighter: {name}")
+    add("fx_static_tide", "effect", "assets/effects/static_tide.png", "", 1, "The Static Tide creeping over land and sea")
+    for core in data["cores"]:
+        add(f"fx_{core['id']}", "effect", f"assets/effects/{core['id']}.png", "", when[core["id"]],
+            f"The core of {core['place'].replace('_', ' ')} wakes")
+    add("fx_sun_key", "effect", "assets/effects/sun_key.png", "", 8, "The Sun-Key is made whole and let go")
+
+    # Music and sound.
+    for name, milestone in when.items():
+        if name.startswith("mus_"):
+            add(name, "music", f"assets/music/{name}.ogg", "", milestone,
+                f"Theme of {name.removeprefix('mus_theme_')}" if "_theme_" in name else name.removeprefix("mus_").replace("_", " "))
+    for milestone, names in SOUNDS:
+        for name in names.split():
+            add(f"sfx_{name}", "sound", f"assets/sounds/{name}.ogg", "", milestone, name.replace("_", " "))
+    return out
+
+
+def render() -> str:
+    kept: dict[str, dict[str, str]] = {}
+    if MANIFEST.exists():
+        with MANIFEST.open(encoding="utf-8", newline="") as file:
+            kept = {row["asset_id"]: row for row in csv.DictReader(file)}
+    made = rows()
+    ids = [str(row["asset_id"]) for row in made]
+    if len(set(ids)) != len(ids):
+        sys.exit("Listed twice: " + ", ".join(sorted({name for name in ids if ids.count(name) > 1})))
+    if lost := [name for name in kept if name not in set(ids) and kept[name]["state"] != "todo"]:
+        sys.exit("Already made, but no longer in the design: " + ", ".join(lost))
+    for row in made:
+        old = kept.get(str(row["asset_id"]), {})
+        row["state"] = old.get("state", "todo")
+        row["notes"] = old.get("notes", "")
+    made.sort(key=lambda row: int(str(row["milestone"])))
+    text = io.StringIO()
+    writer = csv.DictWriter(text, COLUMNS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(made)
+    return text.getvalue()
+
+
+if __name__ == "__main__":
+    new = render()
+    if "--check" in sys.argv:
+        if not MANIFEST.exists() or MANIFEST.read_text(encoding="utf-8") != new:
+            sys.exit("docs/ASSETS.csv is out of date. Run tools/assets/make_manifest.py.")
+        print("docs/ASSETS.csv is up to date")
+    else:
+        MANIFEST.write_text(new, encoding="utf-8")
+        print(f"{new.count(chr(10)) - 1} assets listed")

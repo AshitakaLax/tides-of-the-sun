@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_skein"
+settlement = "skein"
+role = "line-runner, 13"
+
+[resource]
+script = ExtResource("1")
+id = "npc_kip"
+display_name = "Kip"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "second fastest person he has ever met, as of today"
+want = "a rematch with Tessa"
+source = "story/islands/villages/skein.md"

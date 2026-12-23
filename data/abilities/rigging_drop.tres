@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "rigging_drop"
+display_name = "Rigging Drop"
+owner = "corin"
+learn_level = 21
+mp = 12
+target = "one_enemy"
+element = "physical"
+kind = "physical"
+power = 200
+effect_text = "A leap from above. Cannot miss."
+source = "story/characters/corin.md"

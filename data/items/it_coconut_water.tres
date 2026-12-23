@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "it_coconut_water"
+display_name = "Coconut Water"
+price = 40
+heal_mp = 20
+cures = PackedStringArray()
+effect_text = "restores 20 MP to one ally"
+source = "story/islands/progression.md"

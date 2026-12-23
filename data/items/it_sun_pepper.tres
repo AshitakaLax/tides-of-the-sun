@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "it_sun_pepper"
+display_name = "Sun Pepper"
+price = 120
+revive_percent = 30
+cures = PackedStringArray()
+effect_text = "revives one fallen ally at 30% HP"
+source = "story/islands/progression.md"

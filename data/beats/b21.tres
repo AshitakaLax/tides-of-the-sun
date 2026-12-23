@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b21"
+title = "The Silence Before the Ash"
+act = 2
+place = "mount_ignis"
+party = PackedStringArray("ellie", "champ", "sophie", "tessa", "kate", "levi", "jen")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("caelen_vanished", "barrier_open")
+sets = PackedStringArray("ignis_landed", "ellie_magic_lost")
+items_gained = PackedStringArray()
+items_lost = PackedStringArray()
+teaches = "Ellie's abilities are locked, no battles in this beat"
+objective = "Walk up the beach"
+source = "story/story_canon.md"

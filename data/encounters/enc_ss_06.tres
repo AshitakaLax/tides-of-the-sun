@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EncounterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+enemy = "en_coral_golem"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+enemy = "en_storm_elemental"
+count = 2
+
+[resource]
+script = ExtResource("1")
+id = "enc_ss_06"
+map = "map_prism_hall"
+times_placed = 4
+groups = Array[ExtResource("2")]([SubResource("3"), SubResource("4")])
+source = "story/islands/05_starlight_shoals.md"

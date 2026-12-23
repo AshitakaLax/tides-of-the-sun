@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_keepers_hall"
+settlement = "high_ceiba"
+role = "head keeper of the temple"
+
+[resource]
+script = ExtResource("1")
+id = "keeper_amaro"
+display_name = "Keeper Amaro"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "plain-spoken, amused, tired knees"
+want = "successors who ask before they touch"
+source = "story/islands/villages/high_ceiba.md"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "bring_him_home"
+display_name = "Bring Him Home!"
+owner = "kate"
+learn_type = "story"
+target = "all_allies"
+element = "fire"
+kind = "support"
+effect_text = "Learned in b23. Party strength and magic up 20% for 3 turns. Once per battle."
+source = "story/characters/kate.md"

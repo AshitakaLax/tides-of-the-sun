@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_lc_02"
+map = "map_odile_cottage"
+marks = 30
+needs = PackedStringArray()
+how = "Ellie's own piggy bank; she says sorry to it"
+source = "story/islands/villages/lantern_cove.md"

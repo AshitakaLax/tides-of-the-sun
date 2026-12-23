@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+defense = 2.0
+
+[resource]
+script = ExtResource("2")
+id = "compass_rose_harness"
+display_name = "Compass-Rose Harness"
+slot = "armor"
+tag = "dog_harness"
+wearers = PackedStringArray("champ")
+not_for = PackedStringArray()
+found = "start"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "defense +2"
+source = "story/characters/01_ability_and_gear_registry.md"

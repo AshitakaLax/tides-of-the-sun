@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SeaSyncDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/sea_sync_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "zoomies"
+display_name = "Zoomies"
+partners = PackedStringArray("tessa", "champ")
+unlock_level = 14
+target = "random_enemies"
+power = 80
+mp_percent_each = 25
+effect_text = "Six hits on random enemies."
+source = "story/characters/01_ability_and_gear_registry.md"

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_gear_mite"
+display_name = "Gear Mite"
+island = "port_brass"
+level = 9
+role = "caster"
+max_hp = 99
+strength = 19
+magic = 32
+defense = 9
+resistance = 14
+speed = 15
+attack_element = "static"
+weak_to = PackedStringArray("water")
+resists = PackedStringArray("static")
+ability_name = "Seize Up"
+ability_text = "30% slow"
+abilities = PackedStringArray()
+drop_item = "it_reef_tonic"
+drop_count = 1
+drop_percent = 8
+xp = 40
+marks = 39
+locked_party = PackedStringArray()
+source = "story/islands/02_port_brass.md"

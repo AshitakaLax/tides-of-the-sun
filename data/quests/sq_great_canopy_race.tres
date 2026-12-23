@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+map = "map_brass_quay_plaza"
+text = "Accept Quillon's challenge: carry a glass jar of brass-pollen to the ferry before it leaves."
+done_when = "contract signed"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+map = "map_brass_quay_terraces"
+text = "Run the rooftop route. Jump gaps, pick awnings that bounce, avoid those that tear. Target time 75 seconds; missed jumps cost time but never end the race."
+done_when = "end of terrace"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+map = "map_brass_quay_plaza"
+text = "Three parcels fall from Quillon's bag. Catch them with Ribbon Call critters. Helping costs four seconds and is the right thing to do."
+done_when = "parcels caught"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+map = "map_brass_quay_docks"
+text = "Hand the jar to Hanna Teague at the ferry."
+done_when = "under 75 seconds, retry freely"
+
+[resource]
+script = ExtResource("1")
+id = "sq_great_canopy_race"
+display_name = "The Great Canopy Race"
+island = "port_brass"
+settlement = "brass_quay"
+giver = "npc_quill_courier"
+opens_flag = "core_port_brass_lent"
+closes_flag = "point_of_no_return"
+done_flag = "sq_great_canopy_race_done"
+needs_party = PackedStringArray("tessa")
+hope = 3
+recommended_level = 8
+reward_items = PackedStringArray("feather_boots")
+reward_notes = PackedStringArray("15% Port Brass discount")
+steps = Array[ExtResource("2")]([SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
+source = "story/islands/villages/brass_quay.md"
