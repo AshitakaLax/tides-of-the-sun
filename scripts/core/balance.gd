@@ -8,6 +8,23 @@ const BASIC_ATTACK_POWER: int = 100
 ## How fast ATB bars fill. At this value a speed of 10 fills a bar in 4 seconds.
 const ATB_RATE: float = 2.5
 const ATB_FULL: float = 100.0
+## The documents name the statuses but give no strengths. These are first values for tuning.
+const WEAK: float = 1.5
+const RESISTED: float = 0.5
+const SPREAD: float = 0.1
+const DEFENDING: float = 0.5
+const SLOW: float = 0.6
+const HASTE: float = 1.5
+const GUARD_BREAK: float = 0.5
+const REGEN_PERCENT: int = 8
+const BLIND_MISS_PERCENT: int = 50
+const STATUS_TURNS: int = 3
+## Bosses shrug off half of the statuses that would cost them a turn.
+const BOSS_STATUS_CHANCE: float = 0.5
+## A boss stands alone against four, so its bar fills faster than its speed says.
+const BOSS_PACE: float = 1.4
+## Seconds between an enemy deciding and striking. Brindle Dash can slip in before the blow.
+const ENEMY_WINDUP: float = 0.5
 const HOPE_MAX: int = 100
 const HOPE_PER_FIRST_VOICE: int = 10
 
@@ -29,6 +46,11 @@ static func damage(attack_stat: int, power: int, guard_stat: int) -> int:
 ## healing = magic * power / 100 * 2
 static func healing(magic: int, power: int) -> int:
 	return roundi(magic * power / 100.0 * 2.0)
+
+
+## How much stronger an enemy is when a quest places it at another level than its own.
+static func enemy_scale(own_level: int, new_level: int) -> float:
+	return (new_level + 4.0) / (own_level + 4.0)
 
 
 ## XP needed to go from `level` to the next one.
