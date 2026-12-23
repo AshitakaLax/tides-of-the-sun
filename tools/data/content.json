@@ -11696,7 +11696,9 @@
    "count": 0,
    "marks": 700,
    "needs": [],
-   "needs_party": [],
+   "needs_party": [
+    "levi"
+   ],
    "from_flag": "",
    "from_quest": "",
    "from_step": 0,

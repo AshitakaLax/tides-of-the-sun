@@ -58,6 +58,19 @@ func test_chests_that_open_later_say_when() -> void:
 			check(chest.from_flag != "" or chest.from_quest != "", "%s opens later: %s" % [id, chest.how])
 
 
+## A chest that names a party member needs them there, except where the words say otherwise.
+func test_chests_that_name_someone_need_them() -> void:
+	# Corin only comments on ch_mw_06. The hammock of ch_cay_long_nap is Sophie's, the chest is not.
+	# ch_lc_02 and ch_cl_02 are Ellie's own things, and she is always there.
+	const ONLY_MENTIONED: PackedStringArray = ["ch_mw_06", "ch_cay_long_nap", "ch_lc_02", "ch_cl_02", "ch_gw_03"]
+	for id: String in Content.ids("chests"):
+		var chest := Content.chest(id)
+		for who: String in Content.ids("characters"):
+			var named := RegEx.create_from_string("\\b%s\\b" % Content.character(who).display_name).search(chest.how)
+			if named and chest.needs.is_empty() and not ONLY_MENTIONED.has(id):
+				check(chest.needs_party.has(who), "%s needs %s: %s" % [id, who, chest.how])
+
+
 ## A cliff or a locked door stops people from both sides.
 func test_gates_shut_both_ways() -> void:
 	var gates := 0
