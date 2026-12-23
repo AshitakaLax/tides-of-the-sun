@@ -35,15 +35,19 @@ func _open(screen: String) -> void:
 			var card := Main.PLACE_CARD.instantiate() as PlaceCard
 			await _main.change_to(card)
 			card.show_beat(_option("beat") if _option("beat") != "" else "b01")
+		"menu", "shop", "save":
+			await _open_map()
+			await _open_overlay(screen)
+		"battle":
+			await _open_battle()
 		"map":
 			await _open_map()
 		_:
 			push_error("No screen called '%s'" % screen)
 
 
-## `--shot=map --map=map_lantern_cove --at=30,20 --beats=b01,b02 --quests=sq_x=2`: a place as it
-## is after those beats, without the scenes that would start there.
-func _open_map() -> void:
+## `--beats=b01,b02 --quests=sq_x=2 --used=name`: the story up to here.
+func _live_beats() -> void:
 	GameSession.new_game()
 	for beat: String in _option("beats").split(",", false):
 		for who: String in Content.beat(beat).party:
@@ -56,6 +60,49 @@ func _open_map() -> void:
 			GameSession.set_flag(Content.quest(quest.get_slice("=", 0)).done_flag)
 	for name: String in _option("used").split(",", false):
 		GameSession.used[name] = true
+
+
+## `--page=gear` shows that page of the menu, and `--shop=<id>` a shop.
+func _open_overlay(screen: String) -> void:
+	var world := _main.find_child("WorldScreen", true, false) as WorldScreen
+	GameSession.bag.earn(240)
+	for id: String in ["it_mango", "it_mango", "it_coconut_water", "it_aloe_salve", "copper_band"]:
+		GameSession.bag.add(id)
+	GameSession.party.members[0].hp = 21
+	match screen:
+		"menu":
+			world.open_menu()
+			await _main.get_tree().process_frame
+			var menu := world.overlay.get_child(0) as MenuScreen
+			menu.show_page(_option("page"))
+			await _main.get_tree().process_frame
+			menu._enter_page()
+		"shop":
+			world.open_shop(_option("shop"))
+		"save":
+			world.open_save()
+
+
+## `--shot=battle --fight=enc_vc_05 --background=sea_cave_mouth --party=ellie,champ --wait=6`
+func _open_battle() -> void:
+	_live_beats()
+	var battle := WorldScreen.BATTLE.instantiate() as BattleScreen
+	await _main.change_to(battle)
+	var groups: Array[EnemyGroup] = []
+	if Content.has("encounters", _option("fight")):
+		groups = Content.encounter(_option("fight")).groups
+	else:
+		var group := EnemyGroup.new()
+		group.enemy = _option("fight")
+		groups.append(group)
+	battle.start(groups, {"background": _option("background")})
+	await _main.get_tree().create_timer(_option("wait").to_float()).timeout
+
+
+## `--shot=map --map=map_lantern_cove --at=30,20 --beats=b01,b02 --quests=sq_x=2`: a place as it
+## is after those beats, without the scenes that would start there.
+func _open_map() -> void:
+	_live_beats()
 	var world := Main.WORLD.instantiate() as WorldScreen
 	await _main.change_to(world)
 	var first := (load("res://scenes/maps/%s.tscn" % _option("map")) as PackedScene).instantiate() as GameMap

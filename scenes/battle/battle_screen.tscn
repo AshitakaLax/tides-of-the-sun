@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_screen.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/battle/battle_menu.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/battle/battle_summary.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/cursor.png" id="4"]
+
+[node name="BattleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Dark" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.05882353, 0.105882354, 0.2, 1)
+
+[node name="Field" type="Node2D" parent="."]
+
+[node name="Picture" type="Sprite2D" parent="Field"]
+position = Vector2(-160, 0)
+centered = false
+
+[node name="Aim" type="Sprite2D" parent="Field"]
+visible = false
+modulate = Color(1, 0.54, 0.42, 1)
+z_index = 14
+rotation = 1.5707964
+texture = ExtResource("4")
+
+[node name="Safe" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Status" type="PanelContainer" parent="Safe"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -38.0
+offset_top = -74.0
+offset_right = 160.0
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="Safe/Status"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Menu" type="Control" parent="Safe"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="Catcher" type="Control" parent="Safe/Menu"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Commands" type="GridContainer" parent="Safe/Menu"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -72.0
+offset_right = -40.0
+offset_bottom = -2.0
+grow_vertical = 0
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="List" type="PanelContainer" parent="Safe/Menu"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -160.0
+offset_right = 40.0
+offset_bottom = -2.0
+
+[node name="Lines" type="VBoxContainer" parent="Safe/Menu/List"]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Safe/Menu/List/Lines"]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Entries" type="VBoxContainer" parent="Safe/Menu/List/Lines/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="About" type="Label" parent="Safe/Menu/List/Lines"]
+custom_minimum_size = Vector2(180, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.7, 0.78, 1)
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Safe/Menu"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -44.0
+offset_right = -40.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(1, 0.7803922, 0.39215687, 1)
+horizontal_alignment = 1
+
+[node name="Banner" type="PanelContainer" parent="Safe"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -90.0
+offset_top = 6.0
+offset_right = 90.0
+offset_bottom = 34.0
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Safe/Banner"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Summary" type="PanelContainer" parent="Safe"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -56.0
+offset_right = 130.0
+offset_bottom = 40.0
+grow_vertical = 2
+script = ExtResource("3")
+
+[node name="Lines" type="VBoxContainer" parent="Safe/Summary"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Safe/Summary/Lines"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7803922, 0.39215687, 1)
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Safe/Summary/Lines"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Safe/Summary/Lines"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Yes" type="Button" parent="Safe/Summary/Lines/Buttons"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="No" type="Button" parent="Safe/Summary/Lines/Buttons"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2

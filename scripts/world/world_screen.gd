@@ -5,6 +5,10 @@ extends Control
 
 signal left_for_title
 
+const BATTLE := preload("res://scenes/battle/battle_screen.tscn")
+const MENU := preload("res://scenes/menu/menu_screen.tscn")
+const SAVE := preload("res://scenes/menu/save_screen.tscn")
+const SHOP := preload("res://scenes/menu/shop_screen.tscn")
 const RUN_SPEED: float = 120.0
 ## Half of the box around the feet that has to fit between solid cells.
 const FOOT := Vector2(5, 3)
@@ -37,6 +41,8 @@ var party: Array[Walker] = []
 ## Where the camera looks, in map pixels, while a scene has it. Otherwise it follows Ellie.
 var camera: Variant = null
 var shake: float = 0.0
+## The scripted player's way of fighting. The game leaves it empty and asks the player.
+var strategy: Callable
 
 var _busy: int = 0
 var _trail: Array[Vector2] = []
@@ -396,20 +402,82 @@ func _meet(thing: MapThing) -> void:
 
 
 ## Opens a battle on top of the map and returns how it ended.
-func fight(_groups: Array[EnemyGroup], _how: Dictionary) -> String:
-	return "won"
+func fight(groups: Array[EnemyGroup], how: Dictionary) -> String:
+	var screen := BATTLE.instantiate() as BattleScreen
+	screen.hurry = player.hurry
+	screen.strategy = strategy
+	how["background"] = battle_background()
+	Sound.play("static_hum")
+	await curtain(1.0, 0.3)
+	overlay.add_child(screen)
+	screen.start(groups, how)
+	await curtain(0.0, 0.2)
+	var result: String = await screen.ended
+	await curtain(1.0, 0.3)
+	screen.queue_free()
+	refresh()
+	await curtain(0.0, 0.3)
+	if result == "gave_up":
+		left_for_title.emit()
+	return result
+
+
+## Maps of a settlement share the picture of the nearest wild place.
+func battle_background() -> String:
+	var name := map.id.trim_prefix("map_")
+	return name if ResourceLoader.exists("res://assets/backgrounds/%s.png" % name) else "verbena_hill_road"
 
 
 func open_menu() -> void:
-	pass
+	lock()
+	var menu := MENU.instantiate() as MenuScreen
+	overlay.add_child(menu)
+	var leaving := [false]
+	menu.title_chosen.connect(func() -> void:
+		leaving[0] = true
+		menu.closed.emit())
+	await menu.closed
+	menu.queue_free()
+	if leaving[0]:
+		left_for_title.emit()
+		return
+	unlock()
 
 
+## A bell, a lantern or a trough: the party rests its legs and the run is written down.
 func open_save() -> void:
-	pass
+	lock()
+	Sound.play("save_bell")
+	var screen := SAVE.instantiate() as SaveScreen
+	overlay.add_child(screen)
+	var slot := await screen.pick(true)
+	screen.queue_free()
+	if slot != "":
+		GameSession.spawn = _spawn_near_save()
+		var err := GameSession.save(slot)
+		await dialogue.say("", "", tr("save.done" if err == OK else "save.failed"))
+	unlock()
 
 
-func open_shop(_shop: String) -> void:
-	pass
+## A loaded run starts at the spawn that is closest to where it was saved.
+func _spawn_near_save() -> String:
+	var best := ""
+	var closest := INF
+	for thing: MapThing in map.things:
+		if thing.kind == "spawn":
+			var away := GameMap.point_of(thing.area.position).distance_to(ellie().position)
+			if away < closest:
+				closest = away
+				best = thing.id
+	return best
+
+
+func open_shop(shop: String) -> void:
+	var screen := SHOP.instantiate() as ShopScreen
+	overlay.add_child(screen)
+	screen.open(shop)
+	await screen.closed
+	screen.queue_free()
 
 
 ## Gives every person and enemy of the map a body.

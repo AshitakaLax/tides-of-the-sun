@@ -29,6 +29,10 @@ func _ready() -> void:
 	_new_game.pressed.connect(new_game_chosen.emit)
 	_continue.pressed.connect(continue_chosen.emit)
 	_exit.pressed.connect(exit_chosen.emit)
+	take_focus()
+
+
+func take_focus() -> void:
 	(_new_game if _continue.disabled else _continue).grab_focus()
 
 

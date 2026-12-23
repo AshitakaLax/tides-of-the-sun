@@ -45,9 +45,9 @@ func set_sheet(sheet: Texture2D, rows: int = 4) -> void:
 ## file beside the picture tells its size and their names. It moves by itself.
 func set_prop(path: String) -> void:
 	_sprite.texture = load(path) as Texture2D
-	var about: Variant = JSON.parse_string(FileAccess.get_file_as_string(path.get_basename() + ".json"))
-	_frame = Vector2i(int(about["frame"][0]), int(about["frame"][1])) if about is Dictionary else Vector2i(24, 24)
-	_states = PackedStringArray(about.get("states", []) as Array) if about is Dictionary else PackedStringArray()
+	var about := SheetInfo.of(path, Vector2i(24, 24))
+	_frame = about["frame"]
+	_states = about["states"]
 	_prop_frames = maxi(1, _sprite.texture.get_width() / _frame.x)
 	_state = 0
 

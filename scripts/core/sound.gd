@@ -19,7 +19,8 @@ static func play(id: String) -> void:
 	var voice := _voices[_next]
 	_next = (_next + 1) % VOICES
 	voice.stream = load("res://assets/sounds/%s.ogg" % id) as AudioStream
-	voice.play()
+	# The players join the tree a moment after the first sound asks for them.
+	voice.play.call_deferred()
 
 
 ## Changes the music. The same track again goes on where it is. An empty id stops it.
@@ -35,7 +36,7 @@ static func music(id: String) -> void:
 	stream.loop = loops.has(id)
 	stream.loop_offset = loops.get(id, 0.0)
 	_music.stream = stream
-	_music.play()
+	_music.play.call_deferred()
 
 
 static func playing() -> String:

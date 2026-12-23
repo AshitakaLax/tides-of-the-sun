@@ -61,7 +61,11 @@ func side_of(who: Fighter) -> Array[Fighter]:
 
 ## Whom the boss is about to hit, or null.
 func boss_aim() -> Fighter:
-	return _boss.aimed_at if _boss != null else null
+	return _boss.aimed_at if _boss != null and _boss.shows_aim() else null
+
+
+func boss_look() -> int:
+	return _boss.look() if _boss != null else 0
 
 
 func pick(from: Array[Fighter]) -> Fighter:

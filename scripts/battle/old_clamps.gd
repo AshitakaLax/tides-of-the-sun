@@ -58,6 +58,15 @@ func act(battle: Battle, command: BattleCommand, events: Array[BattleEvent]) -> 
 	events.append(BattleEvent.make("aim", command.who, aimed_at))
 
 
+func shows_aim() -> bool:
+	return tucked == 0
+
+
+## The second look is the closed shell.
+func look() -> int:
+	return 1 if tucked > 0 else 0
+
+
 func damage_taken(_who: Fighter) -> float:
 	return TUCKED if tucked > 0 else 1.0
 
