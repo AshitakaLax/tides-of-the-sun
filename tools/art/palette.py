@@ -58,6 +58,7 @@ RAMPS: dict[str, list[str]] = {
     "lantern_blue": ["#26397a", "#3f72c4", "#6fb7ff", "#c8e8ff"],  # anchor: base
     "static": ["#454757", "#686c79", "#8a8f98", "#b6babf"],  # anchor: base
     "static_edge": ["#4d1630", "#7f2a40", "#b63a4b", "#e27a7c"],  # anchor: base
+    "dream": ["#33264f", "#5a4687", "#8b74bd", "#c0b0e4", "#f1eafc"],  # sleep, slowness and blindness
 }
 
 # The dark outline that belongs to every shade.
