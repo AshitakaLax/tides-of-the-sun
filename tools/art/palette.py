@@ -82,3 +82,20 @@ for _name in ("hair_brown", "blue", "cream"):
 def keys(**ramps: str) -> dict[str, str]:
     """Letters for `pixel.grid`. `keys(abcd="skin")` gives the ramp's shades to a, b, c and d."""
     return {letter: shade for letters, name in ramps.items() for letter, shade in zip(letters, RAMPS[name])}
+
+
+# The caves of Verbena Cay: limestone in their light, the dark top of the rock, the floor, still water.
+CAVES = {
+    "cave": ["#2b3355", "#576a8a", "#839ba9", "#b1cabe", "#ecf2d4"],
+    "cave_top": ["#17243b", "#1f3049", "#273c56", "#33506a", "#4a7083"],
+    "cave_floor": ["#5e5a68", "#988f85", "#b9b198", "#d0c8aa", "#eee6c6"],
+    "cave_pool": ["#0e3d52", "#156076", "#1c8493", "#45b9b4", "#c6f8e4"],
+    "violet": ["#3b2a63", "#6a55a8", "#9d8bdc", "#d8ceff", "#ffffff"],
+    "turtle": ["#2c4a4a", "#5f8f7c", "#93bf9c", "#cfe6bd"],
+    "turtle_shell": ["#44302e", "#7a5a35", "#a98446", "#d3b566", "#ece0a8"],
+    "moss_dark": ["#26343f", "#3b4d53", "#566964", "#788a7c"],
+}
+RAMPS |= CAVES
+for _ramp in CAVES.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
