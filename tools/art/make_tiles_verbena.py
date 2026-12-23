@@ -16,10 +16,6 @@ RAMP = palette.RAMPS
 LINE = palette.LINE_OF
 
 
-def shades(**letters: str) -> dict[str, str]:
-    return palette.keys(**{k: v for k, v in letters.items()})
-
-
 def small(rows: str, ink: dict[str, str], w: int = 1, h: int = 1, dx: int = 0, dy: int = 0, line: bool = True) -> np.ndarray:
     img = pixel.new(w * T, h * T)
     pixel.grid(img, dx, dy, rows, ink)
@@ -70,7 +66,7 @@ def palm(frame: int) -> np.ndarray:
         pixel.paint(img, mask & pixel.shift(spine, 0, -1), g[3] if tone else g[2])
         pixel.paint(img, mask & spine, g[4] if tone else g[3])
         layers.append(pixel.inner_line(img, LINE))
-    nut = shades(**{"0123": "wood"})
+    nut = palette.keys(**{"0123": "wood"})
     for x, y in ((-3, 2), (1, 3), (-1, 5)):
         layers.append(f.grid(".32.\n3221\n2211\n.11.", nut, crown[0] + x - 1, crown[1] + y - 1))
     out = pixel.stack(layers, LINE)
@@ -79,20 +75,20 @@ def palm(frame: int) -> np.ndarray:
 
 FLOWERS = """
 ................
-.....R..........
-....RyR....l....
-..l..R....Rl....
-...lg.l..RyR.l..
-.l..g.l...Rgl...
-..l.gl..l..g..Y.
-...lgl...l.g.YrY
-...gl.Y..l.gl.Y.
-.R.g.YrY..lgl.g.
-RyRgl.Y.l.g..lg.
-.R.gl.g..lg.lg..
-.lg.lg.l.gl.g...
-..lgg.lg.g.lg...
-...g...gg..g....
+...R............
+..RrR.....Y.....
+...R...R.YyY....
+.l.g..RrR.Y..l..
+..lg.l.R..g.l.R.
+...gl.lg.lgl.RrR
+.Y..g.g.l.g...R.
+YyY.gl..g.gl..g.
+.Y..Rg.lg.g.l.g.
+.g.RrR.gR.gl.lg.
+.lg.R.lRrRg.lg..
+..gl.gl.Rlg.g.l.
+..lg.g.lg.gl.g..
+...gg...gg.gg...
 ................
 """
 
@@ -149,32 +145,32 @@ ROCK_B = """
 """
 CORAL = """
 ................
-................
-....c......c....
-..c.cb..c..cb...
-..cb.b..cb.b..c.
-...b.bc..bbb.cb.
-.c.bbb.c..ba.b..
-.cb.ba.cb.b.bb..
-..bbba..bba.ba..
-...bba.bbabba...
-....bbabbbba....
-....abbbbaa.....
-.....aabaa......
+.....c.....c....
+..c..cb.c..cb...
+..cb.bb.cb.bb.c.
+...b.ba..b.ba.cb
+.c.bbba.cbbb..bb
+.cb.bba.bbba.cba
+..bb.bbabba.cbb.
+..bba.bbbba.bba.
+...bbabbbabbba..
+....bbabbabbaa..
+....abbbbbbaa...
+.....aabbaaa....
 """
 CORAL_B = """
 ................
 ................
-................
-.....cccc.......
-...ccbbbbcb.....
-..cbbabbabbb.c..
-..bbabbabbab.cb.
-.cbabbabbabbacb.
-.bbbabbabbabaab.
-.babbabbabbaab..
-..abbabbaabaa...
-...aabaaaaa.....
+.....ccccc......
+...ccbcbcbcc....
+..cbcbabbabcb...
+.cbbabbcbbabbc..
+.bcbbabbabbabb.c
+cbabbcbbabbcbacb
+bbbabbabbabbabbb
+babbabbabbabbaba
+.babbabbabbaaaa.
+..aababbaaaaa...
 """
 
 
@@ -184,7 +180,7 @@ def coral(rows: str, ramp: str, frame: int = 0) -> np.ndarray:
     img = small(rows, {"a": r[1], "b": r[2], "c": r[3]}, dy=1)
     sea = RAMP["shallow"][1]
     for y in range(T):
-        part = 0.0 if y < 5 else 0.18 if y < 9 else 0.36 if y < 12 else 0.55
+        part = 0.0 if y < 7 else 0.14 if y < 11 else 0.32 if y < 13 else 0.5
         for x in range(T):
             if img[y, x, 3]:
                 pixel.put(img, x, y, palette.mix("#%02x%02x%02x" % tuple(int(v) for v in img[y, x, :3]), sea, part))
@@ -204,7 +200,7 @@ def stones(img: np.ndarray, mask: np.ndarray, tall: int, wide: int, seed: int) -
     yy, xx = np.mgrid[0:h, 0:w]
     row = yy // tall
     x = xx + (row % 2) * (wide // 2)
-    key = (row * 7 + (x // wide) * 5 + seed) % 11
+    key = (row * 7 + (x // wide) % 8 * 5 + seed) % 11
     pixel.paint(img, mask, r[2])
     pixel.paint(img, mask & (key < 3), palette.mix(r[2], r[3], 0.5))
     pixel.paint(img, mask & (key == 7), palette.mix(r[2], r[1], 0.45))
@@ -213,8 +209,9 @@ def stones(img: np.ndarray, mask: np.ndarray, tall: int, wide: int, seed: int) -
     pixel.paint(img, mask & (key == 4) & (yy % tall > 1) & ((xx + yy) % 3 > 0) & (yy % tall < tall - 1), palette.mix(RAMP["leaf"][2], r[2], 0.45))
 
 
-def arch() -> np.ndarray:
-    """One bay of the aqueduct: two pillars, a round arch, and the old water channel on top."""
+def arch(running: bool) -> np.ndarray:
+    """One bay of the aqueduct: two pillars, a round arch, and the old channel on top, dry or running.
+    Bays stand in a row and share a pillar, so both pillars are the same and the top runs on."""
     w, h = 80, 80
     img = pixel.new(w, h)
     r = RAMP["rock"]
@@ -223,7 +220,7 @@ def arch() -> np.ndarray:
     dist = np.hypot(xx + 0.5 - cx, (yy + 0.5 - spring) * 1.0)
     opening = ((dist < radius) & (yy < spring)) | ((yy >= spring) & (abs(xx + 0.5 - cx) < radius))
     wall = (yy >= 9) & ~opening
-    stones(img, wall, 6, 11, 3)
+    stones(img, wall, 6, 8, 3)
     # The ring of wedge stones around the arch.
     ring = (dist >= radius) & (dist < radius + 6) & (yy < spring)
     angle = np.degrees(np.arctan2(spring - yy - 0.5, xx + 0.5 - cx))
@@ -244,18 +241,17 @@ def arch() -> np.ndarray:
         pixel.rect(img, x0, 79, 16, 1, r[0])
         pixel.rect(img, x0 + 12, 75, 4, 4, r[1])
         pixel.rect(img, x0 + 7, 75, 1, 4, r[1])
+        pixel.rect(img, x0 + 1, spring + 3, 1, 31, r[3])
+        pixel.rect(img, x0 + 13, spring + 3, 2, 31, r[1])
     # The underside of the arch is in shade.
     under = (dist >= radius - 0.2) & (dist < radius + 1.2) & (yy < spring)
     pixel.paint(img, under, r[0])
-    for x0, shade in ((15, r[1]), (64, r[3])):
-        pixel.rect(img, x0, spring + 3, 1, 31, shade)
-    pixel.rect(img, 13, spring + 3, 3, 31, r[1])
     # Channel: a rim, a strip of water, and a ledge with a shadow under it.
     pixel.rect(img, 0, 1, w, 1, r[4])
     pixel.rect(img, 0, 2, w, 1, r[2])
-    pixel.rect(img, 0, 3, w, 2, RAMP["shallow"][2])
-    for x in range(4, w, 13):
-        pixel.rect(img, x, 3, 5, 1, RAMP["shallow"][3])
+    pixel.rect(img, 0, 3, w, 2, RAMP["shallow"][2] if running else r[1])
+    for x in range(4, w, 16):
+        pixel.rect(img, x, 3, 5, 1, RAMP["shallow"][3] if running else r[0])
     pixel.rect(img, 0, 5, w, 1, r[4])
     pixel.rect(img, 0, 6, w, 2, r[3])
     pixel.rect(img, 0, 8, w, 1, r[1])
@@ -265,7 +261,7 @@ def arch() -> np.ndarray:
     pixel.rect(img, 0, 0, w, 1, r[0])
     # Ivy hanging from the ledge.
     g = RAMP["leaf"]
-    for x, drop in ((3, 16), (6, 9), (26, 7), (57, 6), (70, 12), (74, 20), (77, 9)):
+    for x, drop in ((3, 16), (6, 9), (11, 12), (26, 7), (55, 6), (67, 16), (70, 9), (75, 12)):
         for k in range(drop):
             px = x + (k // 3 % 2)
             pixel.put(img, px, 9 + k, g[2] if k % 3 else g[3])
@@ -274,13 +270,13 @@ def arch() -> np.ndarray:
                 pixel.put(img, px - 1, 9 + k, g[2])
     solid = img[..., 3] > 0
     edge = solid & ~(pixel.shift(solid, 1, 0) & pixel.shift(solid, -1, 0) & pixel.shift(solid, 0, -1))
-    pixel.paint(img, edge & (yy > 9), r[0])
+    pixel.paint(img, edge & (yy > 9) & ((yy > spring) | ((xx > 0) & (xx < w - 1))), r[0])
     return img
 
 
 # Wood and small things -----------------------------------------------------------------------------
 
-WOODS = shades(**{"0123": "driftwood"})
+WOODS = palette.keys(**{"0123": "driftwood"})
 LOG = """
 ................................................
 ................................................
@@ -339,7 +335,7 @@ def log_jam() -> np.ndarray:
     layers += lying_log(f, 1.5, 16.5, 40, 9.4, -3, "wood")
     layers += [f.limb([(30, 14), (35, 6)], [2.6, 1.8], "wood"), f.limb([(11, 16), (8, 9)], [2.6, 1.8], "wood")]
     layers += lying_log(f, 4, 25, 42, 10, 0, "driftwood")
-    layers += [f.grid(".33.\n3223\n.22.", shades(**{"0123": "leaf"}), 21, 17), f.grid("3.\n22", shades(**{"0123": "leaf"}), 36, 20)]
+    layers += [f.grid(".33.\n3223\n.22.", palette.keys(**{"0123": "leaf"}), 21, 17), f.grid("3.\n22", palette.keys(**{"0123": "leaf"}), 36, 20)]
     out = pixel.stack(layers, LINE)
     return shadow(out, 25, 30, 23, 2)
 
@@ -381,21 +377,21 @@ FENCE = """
 ......1110......
 """
 SIGN = """
-...3333333333...
-..3222222222210.
-..3211121122210.
-..3222222222210.
-..3211211121210.
-..3222222222110.
-..1111111111100.
-...00032210000..
-......32210.....
-......32210.....
-......22210.....
-......22110.....
-......22110.....
-.....222110.....
-....g2g1110g....
+.33333333333333.
+3222222222222221
+3211122111211221
+3222222222222221
+3211211122112221
+3222222222222211
+1111111111111110
+......3221......
+......3221......
+......3221......
+......3221......
+......3211......
+......3211......
+.....g3211g.....
+....g.2111.g....
 """
 BUCKET = """
 .....ssss.......
@@ -446,7 +442,7 @@ CHEST_OPEN = """
 
 def chest(rows: str) -> np.ndarray:
     b = RAMP["brass"]
-    ink = shades(**{"0123": "wood"}) | {"b": b[1], "t": b[2], "T": b[3], "M": b[0], "k": b[2]}
+    ink = palette.keys(**{"0123": "wood"}) | {"b": b[1], "t": b[2], "T": b[3], "M": b[0], "k": b[2]}
     img = small(rows, ink, dx=0, dy=15 - len(rows.strip("\n").split("\n")))
     return img
 
@@ -481,13 +477,106 @@ def rope_ladder() -> np.ndarray:
         for y in range(48):
             pixel.put(img, x + (y // 12) % 2, y, c[3] if y % 3 else c[1])
     for y in range(3, 47, 6):
-        shift = (y // 12) % 2
-        pixel.rect(img, 3 + shift, y, 10, 1, w[4])
-        pixel.rect(img, 3 + shift, y + 1, 10, 1, w[2])
+        sag = (y // 12) % 2
+        pixel.rect(img, 3 + sag, y, 10, 1, w[4])
+        pixel.rect(img, 3 + sag, y + 1, 10, 1, w[2])
         for x in (4, 11):
-            pixel.put(img, x + shift, y, c[3])
-            pixel.put(img, x + shift, y + 1, c[1])
+            pixel.put(img, x + sag, y, c[3])
+            pixel.put(img, x + sag, y + 1, c[1])
     return pixel.outline(img, LINE)
+
+
+def thicket_gap() -> np.ndarray:
+    """The hidden path once it is found: branches pushed aside over trodden grass."""
+    img = pixel.new(16, 48)
+    g = RAMP["leaf"]
+    f = Rig(16, 48)
+    for y in range(48):
+        for x in range(16):
+            wave = (0, 1, 2, 2, 1, 0, 0, 1)[(y // 2) % 8]
+            pixel.put(img, x, y, RAMP["grass"][1] if x < 4 + wave // 2 or x > 12 - wave // 2 else RAMP["grass"][2])
+    for x, y in ((7, 4), (9, 13), (6, 22), (8, 31), (7, 41)):
+        pixel.rect(img, x, y, 2, 1, RAMP["road"][2])
+        pixel.put(img, x + 1, y + 1, RAMP["road"][1])
+    ink = {"1": g[0], "2": g[1], "3": g[2], "4": g[3]}
+    leaf = ground.LEAF.split("\n")
+    for i in range(9):
+        for side in (-2, 13):
+            y = i * 5 + (2 if side > 0 else 0) - 1
+            part = f.grid("\n".join(leaf), ink, side + (i % 2) * (1 if side < 0 else -1), y, line=False)
+            pixel.over(img, part)
+    return img
+
+
+def cave_mouth() -> np.ndarray:
+    """The mouth of the sea cave in the white cliff, with moss light from inside."""
+    w, h = 48, 48
+    img = pixel.new(w, h)
+    r, m = RAMP["rock"], RAMP["moss"]
+    yy, xx = np.mgrid[0:h, 0:w]
+
+    def dome(rx: float, ry: float, foot: int = 48) -> np.ndarray:
+        return (((xx + 0.5 - 24) / rx) ** 2 + ((yy + 0.5 - 30) / ry) ** 2 <= 1) | ((abs(xx + 0.5 - 24) <= rx) & (yy >= 30) & (yy < foot))
+
+    ring = dome(22, 27)
+    pixel.paint(img, ring, r[2])
+    a = np.degrees(np.arctan2(30 - yy - 0.5, xx + 0.5 - 24))
+    blocks = np.where(yy < 30, np.floor(a / 22), 20 + yy // 7)
+    joint = (blocks != np.roll(blocks, 1, axis=1)) | (blocks != np.roll(blocks, 1, axis=0))
+    pixel.paint(img, ring & (xx + yy * 0.6 < 34), r[3])
+    pixel.paint(img, ring & (xx > 36), palette.mix(r[2], r[1], 0.5))
+    pixel.paint(img, ring & joint, r[1])
+    pixel.paint(img, ring & ~pixel.shift(ring, 1, 1) & (yy < 46), r[4])
+    for rx, ry, color in ((16.6, 21, r[0]), (15.6, 20, m[0]), (13, 17, "#123a44"), (10.4, 13.6, m[0]), (7.6, 10, m[1]), (4.8, 6.4, m[2])):
+        pixel.paint(img, dome(rx, ry), color)
+    pixel.paint(img, dome(2.4, 3) & (yy > 28), m[3])
+    # Sand carried in at the threshold, and moss on the stones.
+    pixel.paint(img, dome(15.6, 20) & (yy >= 45), RAMP["wet_sand"][1])
+    pixel.paint(img, dome(15.6, 20) & (yy == 44) & (xx % 5 < 3), RAMP["wet_sand"][1])
+    pixel.paint(img, dome(8, 20) & (yy >= 45) & ((xx + yy) % 2 == 0), m[2])
+    for x, y in ((6, 20), (9, 12), (16, 6), (31, 6), (38, 13), (41, 24), (5, 32), (42, 36)):
+        pixel.rect(img, x, y, 3, 1, m[2])
+        pixel.rect(img, x, y + 1, 2, 1, m[1])
+        pixel.put(img, x + 1, y - 1, m[3])
+    return pixel.outline(img, LINE)
+
+
+def skiff() -> np.ndarray:
+    """The family skiff at its mooring, sail furled, seen from the side."""
+    f = Rig(32, 32)
+    w = RAMP["wood"]
+    layers = [f.limb([(17, 25), (17, 3)], [2.2, 1.8], "wood", dark=1), f.limb([(18, 17), (28, 15.6)], [3.4, 2.6], "cream"),
+              f.dots([(x, 16 - x // 12, RAMP["canvas"][1]) for x in (20, 23, 26)])]
+    hull = pixel.poly(32, 32, [(1, 19), (5, 21.5), (26, 21.5), (31, 18), (28.6, 26), (25, 29.4), (7, 29.4), (3, 26)])
+    img = pixel.new(32, 32)
+    yy = np.arange(32)[:, None]
+    pixel.paint(img, hull, w[2])
+    pixel.paint(img, hull & ~pixel.shift(hull, 0, 1), w[4])
+    pixel.paint(img, hull & (yy == 23), RAMP["teal"][2])
+    pixel.paint(img, hull & (yy == 24), RAMP["teal"][1])
+    pixel.paint(img, hull & (yy == 26), w[1])
+    pixel.paint(img, hull & (yy > 27), w[1])
+    layers.append(f.layer(img))
+    out = pixel.stack(layers, LINE)
+    for x, n in ((1, 7), (10, 9), (22, 8)):
+        pixel.rect(out, x, 30, n, 1, RAMP["shallow"][4])
+        pixel.rect(out, x + 2, 31, n - 1, 1, RAMP["shallow"][3])
+    return out
+
+
+BASKET = """
+....cccccc......
+..cc......cc....
+..c........c....
+.3333333333333..
+.2121212121211..
+.3232323232321..
+.2121212121211..
+..32323232321...
+..21212121211...
+..32323232321...
+...222222111....
+"""
 
 
 DIG_COVERED = """
@@ -570,29 +659,40 @@ def build() -> Page:
     page.ground("cliff", [ground.limestone(v) for v in range(4)])
     page.ground("cliff_top", ground.CLIFF_TOP)
     page.ground("stairs", [ground.steps()])
+    page.ground("thicket", ground.THICKET)
     page.edge("shallow/deep", ground.reef_edge, 4)
     page.edge("sand/shallow", ground.sand_by_water, 4)
     page.edge("grass/sand", ground.grass_on_sand)
     page.edge("road/grass", ground.road_in_grass)
     page.edge("road/sand", ground.road_on_sand)
     page.edge("cliff_top/grass", ground.cliff_rim)
+    page.same_edge("cliff_top/cliff", "cliff_top/grass")
     page.edge("thicket/grass", ground.hedge)
+    page.edge("cliff/grass", ground.cliff_foot("grass"))
+    page.edge("cliff/sand", ground.cliff_foot("sand"))
+    page.edge("pier/shallow", ground.pier_side)
+    page.same_edge("pier/deep", "pier/shallow")
 
     page.thing("palm", [[palm(f) for f in range(4)]])
     page.new_row()
-    page.thing("arch", arch())
+    page.thing("arch", arch(False))
+    page.thing("arch_running", arch(True))
     page.thing("log", log())
     page.thing("log_jam", log_jam())
     page.thing("pier_beam", pier_beam())
+    page.thing("cave_mouth", cave_mouth())
+    page.thing("skiff", skiff())
     page.new_row()
-    page.thing("sign", small(SIGN, shades(**{"0123": "wood"}) | {"g": RAMP["leaf"][2]}, 1, 2, 0, 16))
+    page.thing("thicket_gap", thicket_gap())
+    page.thing("sign", small(SIGN, palette.keys(**{"0123": "wood"}) | {"g": RAMP["leaf"][2]}, 1, 2, 0, 16))
     page.thing("rope_ladder", rope_ladder())
     page.thing("trough", trough())
-    stone = shades(**{"01234": "rock"})
+    stone = palette.keys(**{"01234": "rock"})
     page.thing("rock", shadow(small(ROCK, stone, dy=2), 9, 14, 8, 2))
     page.thing("rock_b", shadow(small(ROCK_B, stone, dy=1), 8, 14, 8, 2))
-    page.thing("fence", small(FENCE, shades(**{"0123": "wood"})))
-    page.thing("bucket", small(BUCKET, shades(**{"0123": "wood"}) | {"s": RAMP["iron"][1], "m": RAMP["iron"][2], "w": RAMP["shallow"][2], "W": RAMP["shallow"][3]}, dx=1, dy=2))
+    page.thing("fence", small(FENCE, palette.keys(**{"0123": "wood"})))
+    page.thing("bucket", small(BUCKET, palette.keys(**{"0123": "wood"}) | {"s": RAMP["iron"][1], "m": RAMP["iron"][2], "w": RAMP["shallow"][2], "W": RAMP["shallow"][3]}, dx=1, dy=2))
+    page.thing("basket", small(BASKET, palette.keys(**{"0123": "canvas"}) | {"c": RAMP["wood"][2]}, dx=1, dy=4))
     red, gold = RAMP["coral_pink"], RAMP["coral_gold"]
     page.thing("flowers", small(FLOWERS, {"R": red[2], "Y": gold[3], "y": gold[3], "r": gold[1], "l": RAMP["leaf"][2], "g": RAMP["leaf"][1]}, line=False))
     page.new_row()

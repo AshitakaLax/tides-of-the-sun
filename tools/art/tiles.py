@@ -68,6 +68,10 @@ class Page:
         self.info["edges"][name] = {"at": at} | ({"frames": frames} if frames > 1 else {})
         self.new_row()
 
+    def same_edge(self, name: str, other: str) -> None:
+        """A second name for a block that serves two pairs of grounds."""
+        self.info["edges"][name] = self.info["edges"][other]
+
     def thing(self, name: str, pictures: list[list[np.ndarray]] | np.ndarray, states: list[str] | None = None) -> None:
         """An object. `pictures` is one picture, or rows of states with their frames."""
         rows = [[pictures]] if isinstance(pictures, np.ndarray) else pictures

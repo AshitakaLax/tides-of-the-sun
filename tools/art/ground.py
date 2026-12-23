@@ -6,6 +6,8 @@ flat color with a few marks: people and things must stand out on them.
 
 from __future__ import annotations
 
+from typing import Callable
+
 import numpy as np
 
 import palette
@@ -48,6 +50,12 @@ SAND = [
     marked("sand", 3, [(5, 6, ".w.\nwpw\n.11"), (12, 12, "2"), (2, 13, "44"), (13, 2, "2")], {"w": "#fff8ea", "p": "#eeb49a"}),
 ]
 
+# Edge tiles repeat side by side, so what lies under an edge has almost no marks.
+CALM_SAND = marked("sand", 3, [(3, 5, "2"), (11, 11, "4")])
+CALM_GRASS = marked("grass", 2, [(4, 6, "3.\n13"), (12, 12, "1")])
+CALM_ROAD = marked("road", 2, [(4, 7, "1"), (11, 10, "3")])
+CALM_TOP = marked("grass", 3, [(5, 6, "2"), (12, 9, "4.\n24")])
+
 BLADE, TUFT = "3.\n13", "3..3\n1313\n.11."
 GRASS = [
     marked("grass", 2, [(2, 3, BLADE), (10, 6, BLADE), (5, 12, BLADE), (13, 13, "1")]),
@@ -69,25 +77,27 @@ ROAD = [
 
 
 def water(ramp: str, frame: int, dashes: list[tuple[int, int, int, int]], glints: list[tuple[int, int, int]]) -> np.ndarray:
-    """Flat water with short dashes that stretch, drift and shrink over four frames.
+    """Flat water with short, quiet dashes that stretch, drift and shrink over four frames.
     A dash is x, y, length and phase; a glint is x, y and the one frame it flashes in."""
-    img = flat(RAMP[ramp][2])
+    c = RAMP[ramp]
+    img = flat(c[2])
+    lit, low = palette.mix(c[2], c[3], 0.6), palette.mix(c[2], c[1], 0.6)
     for x, y, length, phase in dashes:
         step = (frame + phase) % 4
-        size = max(1, length - (0, 1, 3, 1)[step])
+        size = max(2, length - (0, 2, 4, 2)[step])
+        x += (0, 1, 2, 1)[step]
         for i in range(size):
-            pixel.put(img, (x + (0, 1, 2, 1)[step] + i) % T, y, RAMP[ramp][3])
-            if 0 < i:
-                pixel.put(img, (x + (0, 1, 2, 1)[step] + i) % T, (y + 1) % T, RAMP[ramp][1])
+            pixel.put(img, (x + i) % T, y, lit)
+            pixel.put(img, (x + i + 1) % T, (y + 1) % T, low)
     for x, y, when in glints:
         if frame == when:
-            pixel.put(img, x, y, RAMP[ramp][4])
-            pixel.put(img, (x + 1) % T, y, RAMP[ramp][4])
+            pixel.put(img, x, y, c[4])
+            pixel.put(img, (x + 1) % T, y, c[3])
     return img
 
 
-SHALLOW = [water("shallow", f, [(1, 2, 5, 0), (9, 6, 6, 2), (3, 10, 4, 1), (11, 13, 4, 3)], [(10, 6, 0), (3, 2, 2)]) for f in range(4)]
-DEEP = [water("deep", f, [(8, 3, 6, 1), (0, 9, 5, 3), (10, 13, 4, 0)], [(10, 3, 3)]) for f in range(4)]
+SHALLOW = [water("shallow", f, [(1, 3, 7, 0), (8, 11, 6, 2)], [(4, 3, 0), (11, 11, 2), (13, 6, 1)]) for f in range(4)]
+DEEP = [water("deep", f, [(7, 4, 7, 1), (0, 12, 5, 3)], [(10, 4, 3)]) for f in range(4)]
 
 
 def planks(variant: int) -> np.ndarray:
@@ -111,50 +121,73 @@ def planks(variant: int) -> np.ndarray:
 
 
 def limestone(variant: int) -> np.ndarray:
-    """A cliff face in three layers. The layers sit at the same heights in every variant."""
+    """A pale cliff face: broad upright blocks, lit on the left and in shade on the right. The seams
+    meet at the top and bottom of every variant, so faces of any height and width can be built."""
     r = RAMP["rock"]
-    img = flat(r[2])
-    wave = [0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0]
-    for k, (top, tall) in enumerate(((0, 5), (5, 6), (11, 5))):
-        for x in range(T):
-            y = top + wave[(x + k * 5) % T]
-            pixel.put(img, x, y % T, r[3])
-            pixel.put(img, x, (y + 1) % T, r[3] if (x * 3 + k) % 7 < 4 else r[2])
-            pixel.put(img, x, (y - 1) % T, r[0] if (x + k * 3 + variant) % 8 < 5 else r[1])
-            pixel.put(img, x, (y - 2) % T, r[1])
-        crack = (3 + variant * 5 + k * 6) % T
-        for x, reach in ((crack, tall), ((crack + 9) % T, tall - 2)):
-            for d in range(1, reach):
-                pixel.put(img, x, (top + d) % T, r[1] if d % 4 else r[0])
-                pixel.put(img, (x + 1) % T, (top + d) % T, r[3])
+    img = flat(r[3])
+    soft = palette.mix(r[2], r[3], 0.45)
+    bends = (((0, 0, 1, 1, 0), (0, -1, -1, 0, 0)), ((0, -1, -1, 0, 0), (0, 0, 1, 1, 0)),
+             ((0, 1, 1, 0, 0), (0, 1, 0, -1, 0)), ((0, 0, -1, -1, 0), (0, -1, 0, 1, 0)))[variant]
+    seams = [[at + bends[k][min((y + 2) // 4, 4)] for y in range(T)] for k, at in enumerate((0, 9))]
+    for y in range(T):
+        for k in range(2):
+            a, b = seams[k][y], seams[(k + 1) % 2][y] + (T if k else 0)
+            for x in range(a, b):
+                left, right = x - a, b - 1 - x
+                shade = r[4] if left == 0 else r[3] if right > 3 else soft if right > 1 else r[2] if right else r[1]
+                if right == 0 and (y * 3 + k * 5 + variant) % 8 < 3:
+                    shade = r[0]
+                pixel.put(img, x % T, y, shade)
+    # A ledge where a block has broken away, and a hairline crack.
+    k, y = variant % 2, 3 + variant * 3
+    a, b = seams[k][y], seams[(k + 1) % 2][y] + (T if k else 0)
+    for x in range(a + 1, b - 1):
+        pixel.put(img, x % T, y, r[1] if x < b - 3 else r[0])
+        pixel.put(img, x % T, y + 1, r[4])
+    crack = (13 if k == 0 else 4) + variant % 2
+    for i, dx in enumerate((0, 0, 1, 1, 2)):
+        pixel.put(img, crack - dx, (y + 4 + i) % T, r[2])
     if variant == 2:
-        stamp(img, 5, 6, ".aa.\nabba\n.ab.", {"a": RAMP["leaf"][1], "b": RAMP["leaf"][2]})
+        stamp(img, 6, 7, ".bb.\nabba\n.ab.\n.a..", {"a": RAMP["leaf"][1], "b": RAMP["leaf"][2]})
     return img
 
 
 def steps() -> np.ndarray:
+    """Worn stone steps: a broad lit tread, then a thin dark riser."""
     r = RAMP["rock"]
     img = flat(r[3])
     for y in range(0, T, 4):
         pixel.rect(img, 0, y, T, 1, r[4])
-        pixel.rect(img, 0, y + 2, T, 1, r[2])
-        pixel.rect(img, 0, y + 3, T, 1, r[0])
-    for x, y in ((4, 0), (11, 4), (7, 8), (13, 12)):
-        pixel.rect(img, x, y, 1, 3, r[1])
+        pixel.rect(img, 0, y + 3, T, 1, r[1])
+        pixel.rect(img, (y * 3 + 2) % 13, y + 3, 4, 1, r[0])
+        pixel.rect(img, (y * 5 + 7) % 12, y + 2, 3, 1, r[2])
+        pixel.put(img, (y * 7 + 3) % T, y + 1, r[2])
     return img
 
 
-def leaves() -> np.ndarray:
-    """A sea-grape hedge from above: round leaves in rows, a few dark gaps, two bunches of grapes."""
+LEAF = ".333.\n34432\n33322\n32221\n.221."
+LEAF_SMALL = ".33.\n3432\n3222\n.22."
+
+
+def leaves(variant: int) -> np.ndarray:
+    """A sea-grape hedge from above: overlapping round leaves with dark gaps and red ribs. Leaves that
+    cross the tile's border are the same in every variant."""
     g = RAMP["leaf"]
     img = flat(g[1])
-    leaf = ".333.\n34432\n33322\n32221\n.221."
-    ink = {"1": g[0], "2": g[1], "3": g[2], "4": g[3]}
-    for x, y in ((0, 0), (8, 1), (4, 5), (12, 5), (0, 9), (8, 9), (4, 13), (12, 13)):
-        stamp(img, x, y, leaf, ink)
-        stamp(img, x + 2, y + 2, "r", {"r": "#a8683f"})
-    stamp(img, 6, 11, "pp.\npPp\n.p.", {"p": "#6d3f78", "P": "#a573ad"})
+    bright, dull = {"1": g[0], "2": g[1], "3": g[2], "4": g[3]}, {"1": g[0], "2": g[1], "3": palette.mix(g[2], g[1], 0.45), "4": g[2]}
+    border = [(14, 1, 0), (5, 14, 1), (10, 13, 0), (13, 7, 1), (0, 12, 0), (1, 14, 1), (14, 11, 1)]
+    inside = (((3, 2, 1), (8, 1, 0), (6, 6, 0), (2, 7, 0), (9, 9, 1)), ((2, 3, 0), (7, 2, 1), (9, 6, 0), (4, 8, 0), (8, 10, 1)),
+              ((4, 1, 0), (9, 3, 0), (2, 6, 1), (6, 8, 0), (10, 9, 0)), ((3, 3, 0), (8, 4, 0), (5, 8, 1), (10, 9, 1), (1, 7, 0)))[variant]
+    for x, y, tone in sorted(border + list(inside), key=lambda v: (v[1] + 3) % T):
+        stamp(img, x, y, LEAF if (x + y) % 3 else LEAF_SMALL, dull if tone else bright)
+        if not tone:
+            stamp(img, x + 2, y + 2, "r", {"r": "#a8683f"})
+    if variant == 1:
+        stamp(img, 5, 6, "p.p\npPp\n.p.", {"p": "#6d3f78", "P": "#a573ad"})
     return img
+
+
+THICKET = [leaves(v) for v in range(4)]
 
 
 # Edges ---------------------------------------------------------------------------------------------
@@ -168,11 +201,7 @@ TURF = Bank(2.4, JAGGED, 4)
 TRACK = Bank(2.2, JAGGED[::-1], 4)
 RIM = Bank(1.6, [0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0], 3)
 HEDGE = Bank(1.0, LUMPS, 5)
-
-
-def pick(variants: list[np.ndarray], number: int) -> np.ndarray:
-    """A different variant for neighbors in the block, so that long edges do not repeat."""
-    return wide(variants[(number * 5 + number // 7) % len(variants)])
+FACE = Bank(1.4, [0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0], 2)
 
 
 def turf_over(img: np.ndarray, grass: np.ndarray, texture: np.ndarray, under: str) -> np.ndarray:
@@ -189,21 +218,21 @@ def turf_over(img: np.ndarray, grass: np.ndarray, texture: np.ndarray, under: st
 
 def grass_on_sand(mask: int, frame: int, number: int) -> np.ndarray:
     d = TURF.distance(mask)
-    return turf_over(pick(SAND[:3], number), d > 0, pick(GRASS[:3], number), "sand")
+    return turf_over(wide(CALM_SAND), d > 0, wide(CALM_GRASS), "sand")
 
 
 def road_in_grass(mask: int, frame: int, number: int) -> np.ndarray:
     d = TRACK.distance(mask)
-    return turf_over(pick(ROAD, number), d <= 0, wide(GRASS[0]), "road")
+    return turf_over(wide(CALM_ROAD), d <= 0, wide(CALM_GRASS), "road")
 
 
 def road_on_sand(mask: int, frame: int, number: int) -> np.ndarray:
     d = TRACK.distance(mask)
-    img = wide(SAND[0])
+    img = wide(CALM_SAND)
     yy, xx = np.mgrid[0:d.shape[0], 0:d.shape[1]]
     crumbs = (xx * 3 + yy * 5) % 7
     road = (d > 0.8) | ((d > -0.8) & (crumbs < 3))
-    pixel.over(img, np.where(road[..., None], pick(ROAD, number), 0).astype(np.uint8))
+    pixel.over(img, np.where(road[..., None], wide(CALM_ROAD), 0).astype(np.uint8))
     pixel.paint(img, road & (d < 1.6) & (crumbs % 2 == 0), RAMP["road"][3])
     pixel.paint(img, facing(road, 0, 1) & (crumbs > 1), RAMP["road"][1])
     return img
@@ -214,7 +243,7 @@ def sand_by_water(mask: int, frame: int, number: int) -> np.ndarray:
     d = SHORE.distance(mask)
     line = (0.0, 0.9, 1.6, 0.8)[frame]
     yy, xx = np.mgrid[0:d.shape[0], 0:d.shape[1]]
-    img = pick(SAND[:3], number)
+    img = wide(CALM_SAND)
     wet, w = RAMP["wet_sand"], RAMP["shallow"]
     pixel.paint(img, d < 4.2, wet[3])
     pixel.paint(img, (d < 4.2) & (d >= 3.4) & ((xx + yy) % 4 < 2), RAMP["sand"][2])
@@ -249,11 +278,11 @@ def cliff_rim(mask: int, frame: int, number: int) -> np.ndarray:
     for corner, a, b in ((tiles.SE, tiles.S, tiles.E), (tiles.SW, tiles.S, tiles.WEST)):
         rest = rest | corner if rest & b else rest & ~corner
     d = RIM.distance(rest)
-    img = wide(GRASS[0])
+    img = wide(CALM_GRASS)
     yy, xx = np.mgrid[-tiles.PAD:T + tiles.PAD, -tiles.PAD:T + tiles.PAD]
     top = d > 0
     pixel.paint(img, pixel.shift(top, 1, 1) & ~top, g[0])
-    pixel.over(img, np.where(top[..., None], pick(CLIFF_TOP, number), 0).astype(np.uint8))
+    pixel.over(img, np.where(top[..., None], wide(CALM_TOP), 0).astype(np.uint8))
     pixel.paint(img, top & (d < 2.2), r[3])
     pixel.paint(img, top & (d < 1.2), r[2])
     pixel.paint(img, facing(top, -1, 0) | facing(top, 0, -1), r[4])
@@ -279,14 +308,71 @@ def hedge(mask: int, frame: int, number: int) -> np.ndarray:
     """A waist-high thicket: a dark outline, light on the top left, a dark foot and a shadow."""
     d = HEDGE.distance(mask)
     g = RAMP["leaf"]
-    img = wide(GRASS[0])
+    img = wide(CALM_GRASS)
     bush = d > 0
     pixel.paint(img, (pixel.shift(bush, 0, 1) | pixel.shift(bush, 1, 1) | pixel.shift(bush, 0, 2)) & ~bush, RAMP["grass"][1])
-    pixel.over(img, np.where(bush[..., None], wide(leaves()), 0).astype(np.uint8))
+    pixel.over(img, np.where(bush[..., None], wide(THICKET[number % 4]), 0).astype(np.uint8))
     foot = bush & ~(pixel.shift(bush, 0, -3) | (np.arange(d.shape[0])[:, None] >= d.shape[0] - 3))
     pixel.paint(img, foot & (d > 1), g[1])
     lit = facing(bush, -1, 0) | facing(bush, 0, -1)
     inner = bush & ~lit & (pixel.shift(lit, 1, 0) | pixel.shift(lit, 0, 1))
     pixel.paint(img, inner, g[3])
     pixel.paint(img, lit | facing(bush, 1, 0) | facing(bush, 0, 1), g[0])
+    return img
+
+
+def cliff_foot(under: str) -> Callable[[int, int, int], np.ndarray]:
+    """A cliff face standing on other ground: fallen stones and a shadow at its foot, a clean corner
+    at its sides. Its north side is always the cliff top, so nothing is drawn there."""
+    floor = {"grass": CALM_GRASS, "sand": CALM_SAND}[under]
+
+    def paint(mask: int, frame: int, number: int) -> np.ndarray:
+        r = RAMP["rock"]
+        full = mask | tiles.N | tiles.S
+        for corner, side in ((tiles.NE, tiles.E), (tiles.NW, tiles.WEST), (tiles.SE, tiles.E), (tiles.SW, tiles.WEST)):
+            full = full | corner if full & side else full & ~corner
+        yy, xx = np.mgrid[-tiles.PAD:T + tiles.PAD, -tiles.PAD:T + tiles.PAD]
+        stone = FACE.distance(full) > 0
+        ends = not mask & tiles.S
+        if ends:
+            stone &= yy < 13 + FACE.wave[xx % T]
+        img = wide(floor)
+        shade = (pixel.shift(stone, 1, 1) | pixel.shift(stone, 0, 1) | pixel.shift(stone, 1, 0)) & ~stone
+        pixel.paint(img, shade, RAMP[under][1])
+        pixel.over(img, np.where(stone[..., None], wide(limestone(number % 4)), 0).astype(np.uint8))
+        pixel.paint(img, facing(stone, -1, 0), r[3])
+        pixel.paint(img, facing(stone, 1, 0), r[0])
+        if ends:
+            pixel.paint(img, stone & (yy > 10 + FACE.wave[xx % T]) & ((xx + yy) % 4 > 0), r[1])
+            pixel.paint(img, facing(stone, 0, 1), r[0])
+            for x, y in ((3, 13), (12, 12)):
+                body = (abs(xx - x) <= 1) & (abs(yy - y) <= 1) & stone.any(axis=0)[None, :]
+                pixel.paint(img, body, r[2])
+                pixel.paint(img, body & (yy == y - 1) & (xx < x + 1), r[4])
+                pixel.paint(img, body & (yy == y + 1), r[0])
+        return img
+
+    return paint
+
+
+def pier_side(mask: int, frame: int, number: int) -> np.ndarray:
+    """The rim of a pier: a beam along each side, and the thick front board facing the viewer."""
+    w = RAMP["wood"]
+    img = wide(planks(0))
+    p = tiles.PAD
+    if not mask & tiles.WEST:
+        for x, shade in ((0, 0), (1, 4), (2, 1)):
+            pixel.rect(img, p + x, 0, 1, T + 2 * p, w[shade])
+    if not mask & tiles.E:
+        for x, shade in ((15, 0), (14, 1), (13, 3)):
+            pixel.rect(img, p + x, 0, 1, T + 2 * p, w[shade])
+    if not mask & tiles.N:
+        pixel.rect(img, 0, p, T + 2 * p, 1, w[0])
+    if not mask & tiles.S:
+        pixel.rect(img, 0, p + 10, T + 2 * p, 1, w[4])
+        pixel.rect(img, 0, p + 11, T + 2 * p, 3, w[1])
+        pixel.rect(img, 0, p + 14, T + 2 * p, 2, w[0])
+        for x in (3, 11):
+            pixel.rect(img, p + x, p + 11, 2, 5, w[2])
+            pixel.rect(img, p + x + 1, p + 11, 1, 5, w[0])
     return img

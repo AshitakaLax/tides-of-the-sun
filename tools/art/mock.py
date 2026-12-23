@@ -19,7 +19,6 @@ from tiles import MASKS, T
 
 VIEW_W, VIEW_H = 426, 240
 KEY = {"~": "deep", "-": "shallow", ".": "sand", ",": "grass", "=": "road", "#": "pier", "C": "cliff", "^": "cliff_top", "H": "stairs", "%": "thicket"}
-UNDER = {"thicket": "grass"}
 SCREEN = """
 ^^^^^^^^^^^,,,,,,====,,%%%%
 ^^^^^^^^^^^,,,,,,====,,%%%%
@@ -69,10 +68,11 @@ def tile_map(family: str, rows: str, objects: list[tuple[str, int, int]], frame:
             around = [(0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1)]
             near = [grid[min(max(y + dy, 0), h - 1)][min(max(x + dx, 0), w - 1)] for dx, dy in around]
             for name, block in info["edges"].items():
-                a, b = name.split("/")
-                if a != here or (b not in near and not (a in UNDER)) :
+                a = name.split("/")[0]
+                below = [n.split("/")[1] for n, other in info["edges"].items() if other == block and n.startswith(a + "/")]
+                if a != here or not set(below) & set(near):
                     continue
-                mask = sum(1 << i for i, n in enumerate(near) if n == a or (n not in (a, b) and not (a == "cliff_top" and n == "cliff")))
+                mask = sum(1 << i for i, n in enumerate(near) if n not in below)
                 for bit, side1, side2 in ((2, 1, 4), (8, 4, 16), (32, 16, 64), (128, 64, 1)):
                     if not (mask & side1 and mask & side2):
                         mask &= ~bit
