@@ -150,7 +150,7 @@ def mus_sea_cave() -> Song:
     s = Song("mus_sea_cave", 72, -5, "E minor", "intro 2, A 8, B 8, A' 8, coda 4", {
         "marimba": Channel("marimba", 0, -0.1, 0.5, True),
         "low": Channel("marimba", -7, 0.3, 0.4),
-        "bells": Channel("music_box", -4, 0.35, 0.6, True),
+        "bells": Channel("music_box", 0, 0.35, 0.6, True),
         "strings": Channel("strings", -11, -0.4, 0.3),
         "strings_low": Channel("strings", -11, 0.4, 0.3),
         "bass": Channel("plucked_bass", -7, 0.0, 0.2),

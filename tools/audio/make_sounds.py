@@ -380,7 +380,8 @@ def dogs_snore() -> np.ndarray:
 
 def water_splash() -> np.ndarray:
     n = size(0.75)
-    body = sweep(n, 500, 1700, 1300, 900, width=0.7, seed="splash") * curve(n, 0.9, 0.8, 0.35, 0.12, 0.03, 0) * rise(n, 0.004)
+    body = sweep(n, 500, 1700, 1300, 900, width=0.7, seed="splash") * rise(n, 0.004) \
+        * curve(n, 0.9, 0.8, 0.35, 0.12, 0.03, 0)
     drops = [(0.18 + 0.075 * i, (0.55 - 0.05 * i) * strike("drip", note, 0.12))
              for i, note in enumerate(("A4", "F#5", "D5", "B5", "A5", "D6", "E5"))]
     return mix((0, body), (0, 0.7 * thump(0.2, 230, 90, 0.05)), *drops)
@@ -418,7 +419,8 @@ def wind() -> np.ndarray:
     """A steady trade wind with gusts. A 10 s loop."""
     n = size(10)
     out = ring_noise(n, dsp.band(280, 0.6), dsp.low(900), seed="wind low") * (0.2 + 0.4 * wave(n, 2, 0.15))
-    for freq, turns, shift, level in ((430, 2, 0.1, 0.5), (620, 3, 0.45, 0.4), (900, 2, 0.7, 0.28), (1350, 3, 0.2, 0.14)):
+    for freq, turns, shift, level in ((430, 2, 0.1, 0.5), (620, 3, 0.45, 0.4), (900, 2, 0.7, 0.28),
+                                      (1350, 3, 0.2, 0.14)):
         out += level * ring_noise(n, dsp.band(freq, 5), seed=f"wind {freq}") * (0.05 + 1.6 * wave(n, turns, shift) ** 2)
     return out
 
@@ -429,7 +431,8 @@ def windmill() -> np.ndarray:
     parts = []
     for i in range(4):
         m = size(1.5)
-        parts.append((2 * i + 0.2, (0.9 if i % 2 else 1.0) * 6 * sweep(m, 260, 620, 330, width=0.9, seed=f"sail {i}") * hump(m, 0.45)))
+        sail = sweep(m, 260, 620, 330, width=0.9, seed=f"sail {i}") * hump(m, 0.45)
+        parts.append((2 * i + 0.2, (5.4 if i % 2 else 6.0) * sail))
     for at, a, b, seed in ((1.55, 16, 27, "axle"), (5.6, 22, 14, "axle back")):
         m = size(0.8)
         parts.append((at, 2.6 * creak(m, a, b, seed) * hump(m, 0.5)))
@@ -554,8 +557,8 @@ def status_slow() -> np.ndarray:
 
 def status_haste() -> np.ndarray:
     parts, at = [], 0.0
-    for i in range(9):
-        parts.append((at, (0.5 + 0.06 * i) * strike("marimba", ("D5", "E5", "F#5", "A5", "B5", "D6", "E6", "F#6", "A6")[i], 0.1)))
+    for i, note in enumerate(("D5", "E5", "F#5", "A5", "B5", "D6", "E6", "F#6", "A6")):
+        parts.append((at, (0.5 + 0.06 * i) * strike("marimba", note, 0.1)))
         at += 0.085 * 0.86 ** i
     n = size(0.45)
     return mix((0, 0.5 * sweep(n, 900, 2000, 3600, width=1.6, seed="haste") * hump(n, 0.75)), *parts)
@@ -565,23 +568,24 @@ def status_regen() -> np.ndarray:
     # Three soft pulses, like a calm heart that gets warmer
     parts = []
     for i, (low, top) in enumerate((("D4", "A5"), ("D4", "B5"), ("D4", "D6"))):
-        parts += [(0.24 * i, 0.8 * strike("steel_pan", low, 0.4)), (0.24 * i + 0.03, 0.45 * strike("music_box", top, 0.5))]
+        parts += [(0.24 * i, 0.8 * strike("steel_pan", low, 0.4)),
+                  (0.24 * i + 0.03, 0.45 * strike("music_box", top, 0.5))]
     return mix(*parts)
 
 
 def status_shielded() -> np.ndarray:
     n = size(0.75)
-    plate = decaying(hz("D5"), n, [(1, 0.8, 0.25), (1.5, 0.7, 0.22), (2.0, 0.4, 0.2), (3.0, 0.3, 0.14), (4.52, 0.25, 0.1),
-                                   (6.8, 0.15, 0.07)])
+    plate = decaying(hz("D5"), n, [(1, 0.8, 0.25), (1.5, 0.7, 0.22), (2.0, 0.4, 0.2), (3.0, 0.3, 0.14),
+                                   (4.52, 0.25, 0.1), (6.8, 0.15, 0.07)])
     return mix((0, plate * rise(n, 0.012) * closing(n)), (0, 0.5 * thump(0.3, 200, 145, 0.08)),
                (0, 0.3 * sweep(size(0.2), 2500, 5200, width=2, seed="shing") * hump(size(0.2), 0.7)))
 
 
 def status_guard_break() -> np.ndarray:
     n = size(0.6)
-    shards = sum(0.5 * np.roll(decaying(f, n, [(1, 1, 0.05), (1.63, 0.6, 0.03)]), size(at)) * (np.arange(n) >= size(at))
-                 for f, at in ((2300, 0.02), (1750, 0.07), (2900, 0.11), (1320, 0.17), (2050, 0.24), (990, 0.31)))
-    return mix((0, 1.1 * burst(0.2, 1500, 0.6, 0.035, "break")), (0, 0.7 * thump(0.25, 260, 80, 0.06)), (0, 0.5 * shards))
+    shards = [(at, 0.25 * decaying(f, n - size(at), [(1, 1, 0.05), (1.63, 0.6, 0.03)])) for f, at in (
+        (2300, 0.02), (1750, 0.07), (2900, 0.11), (1320, 0.17), (2050, 0.24), (990, 0.31))]
+    return mix(*shards, (0, 1.1 * burst(0.2, 1500, 0.6, 0.035, "break")), (0, 0.7 * thump(0.25, 260, 80, 0.06)))
 
 
 def status_blind() -> np.ndarray:
@@ -643,12 +647,14 @@ def _trimmed(x: np.ndarray) -> np.ndarray:
 
 
 def _quiet_start(x: np.ndarray) -> np.ndarray:
-    """Turns a loop so that its seam falls on a zero crossing at the end of its quietest moment."""
+    """Turns a loop so that its seam falls where a sound has just faded into a quiet moment.
+
+    Any such moment will do. The very quietest one would depend on rounding errors.
+    """
     power = np.convolve(np.concatenate([x[-1000:], x, x[:1000]]) ** 2, np.ones(2001), mode="valid")
-    x = np.roll(x, -int(np.argmin(power)))
-    heard = int(np.argmax(np.abs(x) > np.abs(x).max() * 0.02))
-    crossings = np.flatnonzero((x[:-1] <= 0) & (x[1:] > 0)) + 1
-    return np.roll(x, -int(crossings[max(np.searchsorted(crossings, heard) - 1, 0)]))
+    quiet = power < power.min() + power.max() * 3e-3
+    x = np.roll(x, -int(np.argmax(quiet & ~np.roll(quiet, 1))))
+    return np.roll(x, -int(np.argmax((x[:-1] <= 0) & (x[1:] > 0))) - 1)
 
 
 def make(index: int) -> tuple[str, float]:

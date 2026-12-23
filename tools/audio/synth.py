@@ -156,7 +156,7 @@ def music_box(f: float, n: int, vel: float) -> np.ndarray:
 def drip(f: float, n: int, vel: float) -> np.ndarray:
     """A drop falling into a pool: a short bubble whose pitch jumps up."""
     t = times(n)
-    slide = f * (1 + 0.55 * (1 - np.exp(-t / 0.018)))
+    slide = f * (1 + 0.498 * (1 - np.exp(-t / 0.018)))  # up a fifth, so it stays in key
     bubble = np.sin(2 * np.pi * np.cumsum(slide) / RATE) * np.exp(-t / 0.055)
     return bubble * rise(n, 0.002) + 0.12 * decaying(f * 2.7, n, [(1, 1, 0.02)])
 
