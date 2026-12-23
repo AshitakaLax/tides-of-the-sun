@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_windmill_rise"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_spring_cave"
 display_name = "Spring Cave"
 kind = "field"
@@ -16,6 +16,6 @@ width = 24
 height = 20
 island = "verbena_cay"
 settlement = "windmill_rise"
-links = Array[ExtResource("1")]([SubResource("3")])
+links = Array[ExtResource("2")]([SubResource("3")])
 description = "the spring that feeds the aqueduct, an underground pool that reaches the sea"
 source = "story/islands/villages/windmill_rise.md"

@@ -1,6 +1,7 @@
 extends TestCase
 ## The map texts of `tools/maps` against the design, and whether a player can get everywhere.
 
+const MapText := preload("res://tools/maps/map_text.gd")
 const Progress := preload("res://tests/content/test_progress.gd")
 
 ## What cannot be reached on a first visit, and the thing that opens it.

@@ -1,4 +1,3 @@
-class_name MapText
 extends RefCounted
 ## Reads a map written as text in `tools/maps/<map_id>.txt`: a grid of ground and a list of what
 ## stands on it. Only the map builder and the tests use this. The game loads the built scenes.
@@ -70,8 +69,8 @@ var objects: Array[Dictionary] = []
 var problems: PackedStringArray = []
 
 
-static func read(map_id: String) -> MapText:
-	var map := MapText.new()
+static func read(map_id: String) -> RefCounted:
+	var map := new()
 	map.id = map_id
 	var path := "res://tools/maps/%s.txt" % map_id
 	if not FileAccess.file_exists(path):

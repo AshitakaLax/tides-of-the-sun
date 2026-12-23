@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EventBook" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/event_book.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/story_event.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+id = "b01_open"
+on = "enter map_verbena_shallows"
+condition = "!static_seen"
+once = true
+steps = Array[PackedStringArray]([PackedStringArray("title", "b01"), PackedStringArray("look", "ellie", "left"), PackedStringArray("say", "ellie", "bright_smile", "b01_open.1")])
+
+[resource]
+script = ExtResource("1")
+events = Array[ExtResource("2")]([SubResource("3")])

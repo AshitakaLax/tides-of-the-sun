@@ -1,0 +1,47 @@
+class_name MapThing
+extends Sprite2D
+## One object of a map: a house, a chest, a way out, a person's place. The map builder makes
+## these from the object list of the map's text. Its position is where its feet touch the ground.
+
+const FRAME_SECONDS: float = 0.25
+
+@export var id: String = ""
+@export var kind: String = ""
+@export var area: Rect2i
+## In the words of `Conditions`. The thing is there while all of it is true.
+@export var condition: String = ""
+@export var to_map: String = ""
+@export var to_spawn: String = ""
+@export var facing: String = ""
+@export var frames: int = 1
+@export var states: PackedStringArray = []
+## Where the first frame of the first state is on the sheet.
+@export var corner: Vector2
+
+## Whether the story has it on the map right now. `GameMap.refresh` keeps this up to date.
+var present: bool = true
+## The person or enemy that stands here.
+var walker: Walker
+
+var _time: float = 0.0
+
+
+func _ready() -> void:
+	set_process(frames > 1)
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	region_rect.position.x = corner.x + region_rect.size.x * (int(_time / FRAME_SECONDS) % frames)
+
+
+func set_present(value: bool) -> void:
+	present = value
+	visible = value
+	if walker != null:
+		walker.visible = value
+
+
+func set_state(state: String) -> void:
+	region_rect.position.y = corner.y + region_rect.size.y * states.find(state)
+

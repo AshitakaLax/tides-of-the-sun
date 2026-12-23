@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CharacterDef" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="3"]
 
 [sub_resource type="Resource" id="4"]
 script = ExtResource("1")
@@ -29,7 +29,7 @@ used = "b26 to b29"
 change = "Lantern bright, five faint colors turning around the compass"
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("2")
+script = ExtResource("3")
 max_hp = 52.0
 max_mp = 22.0
 strength = 6.0
@@ -39,7 +39,7 @@ resistance = 10.0
 speed = 11.0
 
 [sub_resource type="Resource" id="9"]
-script = ExtResource("2")
+script = ExtResource("3")
 max_hp = 9.5
 max_mp = 3.6
 strength = 1.1
@@ -49,7 +49,7 @@ resistance = 1.8
 speed = 0.9
 
 [resource]
-script = ExtResource("3")
+script = ExtResource("2")
 id = "ellie"
 display_name = "Ellie"
 role = "Nature mage, healer, lead"

@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_lamp_floor"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_drowned_floors"
 display_name = "The Drowned Floors"
 kind = "dungeon"
@@ -16,6 +16,6 @@ width = 25
 height = 35
 island = "obsidian_channel"
 settlement = "last_light_rock"
-links = Array[ExtResource("1")]([SubResource("3")])
+links = Array[ExtResource("2")]([SubResource("3")])
 description = "flooded lower half; site of sq_sunken_lighthouse"
 source = "story/islands/villages/last_light_rock.md"

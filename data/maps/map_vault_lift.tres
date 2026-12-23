@@ -1,24 +1,24 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_causeway"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_vault_ring"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_vault_lift"
 display_name = "Vault: Lift Hall"
 kind = "dungeon"
 width = 25
 height = 25
 island = "crownhaven_atoll"
-links = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+links = Array[ExtResource("2")]([SubResource("3"), SubResource("4")])
 description = "old lift behind three locks"
 source = "story/islands/04_crownhaven_atoll.md"

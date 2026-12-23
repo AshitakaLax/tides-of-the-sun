@@ -1,0 +1,70 @@
+class_name Sound
+extends RefCounted
+## Plays effects and music by id. The players live under the root, so music goes on while
+## screens change.
+
+const VOICES: int = 8
+const FADE_SECONDS: float = 0.8
+
+static var _host: Node
+static var _music: AudioStreamPlayer
+static var _voices: Array[AudioStreamPlayer] = []
+static var _next: int = 0
+static var _playing: String = ""
+
+
+static func play(id: String) -> void:
+	if not _ready_to_play():
+		return
+	var voice := _voices[_next]
+	_next = (_next + 1) % VOICES
+	voice.stream = load("res://assets/sounds/%s.ogg" % id) as AudioStream
+	voice.play()
+
+
+## Changes the music. The same track again goes on where it is. An empty id stops it.
+static func music(id: String) -> void:
+	if id == _playing or not _ready_to_play():
+		return
+	_playing = id
+	_music.stop()
+	if id == "":
+		return
+	var stream := load("res://assets/music/%s.ogg" % id) as AudioStreamOggVorbis
+	var loops: Dictionary = _loops()
+	stream.loop = loops.has(id)
+	stream.loop_offset = loops.get(id, 0.0)
+	_music.stream = stream
+	_music.play()
+
+
+static func playing() -> String:
+	return _playing
+
+
+static func _ready_to_play() -> bool:
+	if is_instance_valid(_host):
+		return true
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null or tree.root == null:
+		return false
+	_host = Node.new()
+	_host.name = "Sound"
+	_host.process_mode = Node.PROCESS_MODE_PAUSABLE
+	_music = AudioStreamPlayer.new()
+	_music.bus = "Music"
+	_host.add_child(_music)
+	_voices.clear()
+	for i: int in VOICES:
+		var voice := AudioStreamPlayer.new()
+		voice.bus = "Effects"
+		_voices.append(voice)
+		_host.add_child(voice)
+	tree.root.add_child.call_deferred(_host)
+	return true
+
+
+static func _loops() -> Dictionary:
+	var file := FileAccess.get_file_as_string("res://assets/music/loops.json")
+	var data: Variant = JSON.parse_string(file)
+	return data as Dictionary if data is Dictionary else {}

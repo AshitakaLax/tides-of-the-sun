@@ -856,7 +856,7 @@ pause={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://text/ui.po")
+locale/translations=PackedStringArray("res://text/ui.po", "res://text/events.po")
 
 [rendering]
 

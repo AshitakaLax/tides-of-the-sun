@@ -1,0 +1,11 @@
+# What people say. Made by tools/events/build_events.gd from the texts beside it.
+msgid ""
+msgstr ""
+"Project-Id-Version: Tides of the Sun-Key\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "b01_open.1"
+msgstr "Good morning, reef. Hold still. This won't tickle. ...It might tickle."

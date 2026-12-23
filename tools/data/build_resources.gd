@@ -6,6 +6,7 @@ extends SceneTree
 ## Running it twice gives identical files: Godot's random resource ids are replaced by
 ## numbers, and files that no longer have a source are removed.
 
+const StableText := preload("res://tools/shared/stable_text.gd")
 const SOURCE := "res://tools/data/content.json"
 const OUT := "res://data"
 
@@ -89,31 +90,10 @@ func _assign(res: Resource, prop: Dictionary, value: Variant, where: String) -> 
 
 
 func _save(res: Resource, path: String) -> void:
-	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
-	var temp := "user://build_resource.tres"
-	var err := ResourceSaver.save(res, temp)
+	_written[path] = true
+	var err := StableText.save(res, path)
 	if err != OK:
 		_fail("%s: %s" % [path, error_string(err)])
-		return
-	var text := _stable(FileAccess.get_file_as_string(temp))
-	_written[path] = true
-	if FileAccess.file_exists(path) and FileAccess.get_file_as_string(path) == text:
-		return
-	var file := FileAccess.open(path, FileAccess.WRITE)
-	file.store_string(text)
-	file.close()
-
-
-## Replaces the random parts of Godot's text format with numbers in order of appearance.
-func _stable(text: String) -> String:
-	var uid := RegEx.create_from_string(" uid=\"uid://[a-z0-9]+\"")
-	text = uid.sub(text, "", true)
-	var ids := RegEx.create_from_string("\\[(?:ext|sub)_resource [^\\]]*?\\bid=\"([^\"]+)\"\\]")
-	var n := 0
-	for found: RegExMatch in ids.search_all(text):
-		n += 1
-		text = text.replace("\"%s\"" % found.get_string(1), "\"%d\"" % n)
-	return text
 
 
 func _remove_leftovers(dir: String) -> void:

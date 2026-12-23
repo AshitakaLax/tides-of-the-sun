@@ -1,45 +1,45 @@
 [gd_resource type="Resource" script_class="SettlementDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b23"
 state = "Stilled"
 from_flag = "ellie_magic_restored"
 visible_change = "as described"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "after sq_echoes_of_the_tide_lock"
 state = "touched"
 from_flag = "sq_echoes_of_the_tide_lock_done"
 visible_change = "three small gold lights hang over the square"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b27 end"
 state = "the Set begins"
 from_flag = "set_started"
 visible_change = "not visited, but shown in b28 cut-ins: the villagers lift their heads together"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b29 end"
 state = "free"
 from_flag = "world_awake"
 visible_change = "sound comes back all at once"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b30"
 state = "free"
 from_flag = "sun_key_released"
 visible_change = "the bags are unpacked"
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("2")
 id = "ashmere"
 display_name = "Ashmere"
 island = "mount_ignis"
@@ -54,5 +54,5 @@ service_notes = Dictionary[String, String]({
 "save": "the bell in the square, which Tessa stills with her hand after it rings",
 "shop": "a market stall with no one to pay. Taking from it is not possible. The party leaves a coin on the counter if the player tries."
 })
-states = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
+states = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
 source = "story/islands/villages/ashmere.md"

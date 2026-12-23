@@ -1,0 +1,477 @@
+class_name WorldScreen
+extends Control
+## The game outside of battle: a map, Ellie and whoever follows her, and the box people talk in.
+## Battles, shops and menus open on top of it, so the map is still there afterward.
+
+signal left_for_title
+
+const RUN_SPEED: float = 120.0
+## Half of the box around the feet that has to fit between solid cells.
+const FOOT := Vector2(5, 3)
+const FOLLOW_STEPS: int = 9
+const SMELL_CELLS: int = 9
+const TALKABLE: PackedStringArray = ["person", "chest", "prop", "look", "save"]
+const TALK_THROUGH: PackedStringArray = ["counter"]
+## Where the Static has been: the flag that brings it, the flag that ends it.
+const STATIC: Dictionary[String, PackedStringArray] = {
+	"verbena_cay": ["static_seen", "core_verbena_awake"],
+}
+const STATIC_DRAIN: float = 0.6
+const QUIET_MUSIC: Dictionary[String, String] = {"mus_verbena_cay": "mus_verbena_quiet"}
+const STEP_SOUNDS: Dictionary[String, String] = {
+	"s": "step_sand", "g": "step_grass", "w": "step_wood", "t": "step_stone", "~": "step_water",
+}
+
+@onready var view: Node2D = $View
+@onready var dialogue: DialogueBox = $Dialogue
+@onready var overlay: Control = $Overlay
+@onready var _curtain: ColorRect = $Curtain
+@onready var _touch: TouchControls = $Touch
+@onready var _banner: Label = $Banner
+@onready var _prompt: Sprite2D = $View/Prompt
+
+var map: GameMap
+var player := EventPlayer.new()
+## Everyone who walks with Ellie, Ellie first.
+var party: Array[Walker] = []
+## Where the camera looks, in map pixels, while a scene has it. Otherwise it follows Ellie.
+var camera: Variant = null
+var shake: float = 0.0
+
+var _busy: int = 0
+var _trail: Array[Vector2] = []
+var _book: EventBook
+var _on_exit: bool = false
+var _step: float = 0.0
+var _scent := ScentTrail.new()
+
+
+func _ready() -> void:
+	resized.connect(_place_camera)
+	player.world = self
+	add_child(player)
+	view.add_child(_scent)
+	_prompt.z_index = 5
+	_scent.z_index = 4
+	_touch.visible = DisplayServer.is_touchscreen_available()
+
+
+func _process(delta: float) -> void:
+	GameSession.playtime += delta
+	if map == null:
+		return
+	if not is_busy():
+		_walk(delta)
+	_place_camera()
+	_show_prompt()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_busy():
+		return
+	if event.is_action_pressed("confirm"):
+		accept_event()
+		interact()
+	elif event.is_action_pressed("menu") or event.is_action_pressed("pause"):
+		accept_event()
+		open_menu()
+
+
+# --- Coming and going ----------------------------------------------------------------------
+
+
+## Starts where the current run stands: after New Game, or after loading.
+func begin() -> void:
+	_curtain.color.a = 1.0
+	await enter(GameSession.map, GameSession.spawn)
+
+
+## Changes the map behind a dark curtain, and plays what happens on arrival.
+func enter(map_id: String, spawn: String) -> void:
+	lock()
+	await curtain(1.0, 0.25)
+	set_map(map_id, spawn)
+	await curtain(0.0, 0.25)
+	_show_banner()
+	unlock()
+	if _busy == 0:
+		await play_event("enter " + map_id)
+		GameSession.save("auto")
+
+
+## Puts a map on the screen at once, with the party at one of its spawns.
+func set_map(map_id: String, spawn: String) -> void:
+	if map != null:
+		view.remove_child(map)
+		map.queue_free()
+	map = (load("res://scenes/maps/%s.tscn" % map_id) as PackedScene).instantiate() as GameMap
+	_book = load("res://events/%s.tres" % Content.map(map_id).island) as EventBook
+	view.add_child(map)
+	view.move_child(map, 0)
+	_stand_people()
+	GameSession.map = map_id
+	GameSession.spawn = spawn
+	var start := map.spawn_point(spawn)
+	gather(GameMap.point_of(start.area.position), start.facing)
+	camera = null
+	_on_exit = true
+	refresh()
+	_place_camera()
+
+
+## Asks the story again who is here, what the land looks like and what music it has.
+func refresh() -> void:
+	map.refresh()
+	for walker: Walker in party:
+		if CastArt.is_cast(walker.id):
+			walker.set_sheet(CastArt.field(walker.id))
+	for thing: MapThing in map.things:
+		if thing.walker != null and thing.kind == "person":
+			thing.walker.first_row = 4 if is_quieted(thing.id) else 0
+			thing.walker.look(thing.walker.facing)
+	set_drain(STATIC_DRAIN if is_drained() else 0.0)
+	Sound.music(QUIET_MUSIC.get(map.music, map.music) if is_drained() else map.music)
+
+
+func is_drained() -> bool:
+	var flags: PackedStringArray = STATIC.get(Content.map(map.id).island, PackedStringArray())
+	return flags.size() == 2 and GameSession.has_flag(flags[0]) and not GameSession.has_flag(flags[1])
+
+
+## Whether the Static has taken somebody's will. Who that is stands in the settlement documents.
+func is_quieted(id: String) -> bool:
+	return is_drained() and QuietPeople.IDS.has(id)
+
+
+func set_drain(amount: float, heart: Vector2 = Vector2.ZERO, radius: float = 0.0) -> void:
+	var material := map.material as ShaderMaterial
+	material.set_shader_parameter("drain", amount)
+	material.set_shader_parameter("heart", heart)
+	material.set_shader_parameter("healthy_radius", radius)
+
+
+# --- Walking -------------------------------------------------------------------------------
+
+
+func ellie() -> Walker:
+	return party[0]
+
+
+func lock() -> void:
+	_busy += 1
+	for walker: Walker in party:
+		walker.stride(Vector2.ZERO)
+
+
+func unlock() -> void:
+	_busy = maxi(0, _busy - 1)
+
+
+func is_busy() -> bool:
+	return _busy > 0
+
+
+## Puts the whole party on one spot, Ellie in front.
+func gather(point: Vector2, facing: String) -> void:
+	for walker: Walker in party:
+		walker.queue_free()
+	party.clear()
+	for member: PartyMember in GameSession.party.active():
+		var walker := Walker.new(member.id)
+		walker.set_sheet(CastArt.field(member.id))
+		walker.position = point
+		party.append(walker)
+	# Later nodes are drawn above earlier ones on the same spot, and Ellie belongs on top.
+	for i: int in range(party.size() - 1, -1, -1):
+		map.stands.add_child(party[i])
+	_trail.clear()
+	var back := -Vector2(Walker.DIRECTIONS.get(facing, Vector2i.DOWN))
+	for i: int in FOLLOW_STEPS * party.size() + 1:
+		_trail.append(point)
+	for walker: Walker in party:
+		walker.look(facing if facing != "" else "down")
+	_let_followers_step_back(point, back)
+
+
+## Everyone who follows starts a little behind, if there is room.
+func _let_followers_step_back(point: Vector2, back: Vector2) -> void:
+	var spot := point
+	for i: int in _trail.size():
+		if _fits(spot + back * 2.0):
+			spot += back * 2.0
+		_trail[i] = spot
+	_trail[0] = point
+	_place_followers(false)
+
+
+func _walk(delta: float) -> void:
+	var way := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if way == Vector2.ZERO:
+		for walker: Walker in party:
+			walker.stride(Vector2.ZERO)
+		return
+	var running := Input.is_action_pressed("cancel") or (_touch.visible and way.length() > 0.95)
+	move(way.normalized() * (RUN_SPEED if running else Walker.WALK_SPEED) * delta)
+
+
+## Moves Ellie as far as solid things let her, and everybody else after her.
+func move(by: Vector2) -> void:
+	var walker := ellie()
+	var before := walker.position
+	# Never more than a few pixels at once, so a slow frame cannot jump over a wall.
+	while by != Vector2.ZERO:
+		var part := by.limit_length(3.0)
+		by -= part
+		_slide(walker, Vector2(part.x, 0), part.y == 0.0)
+		_slide(walker, Vector2(0, part.y), part.x == 0.0)
+		if walker.position.distance_to(_trail[0]) >= 2.0:
+			_trail.push_front(walker.position)
+			_trail.resize(FOLLOW_STEPS * party.size() + 1)
+	var moved := walker.position - before
+	walker.stride(moved)
+	if moved == Vector2.ZERO:
+		return
+	_place_followers(true)
+	_step += moved.length()
+	if _step > 22.0:
+		_step = 0.0
+		Sound.play(STEP_SOUNDS.get(map.footing_at(walker.cell()), "step_stone"))
+	_arrive(walker.cell())
+
+
+## One axis at a time. Walking straight at a corner slips around it.
+func _slide(walker: Walker, by: Vector2, straight: bool) -> void:
+	if by == Vector2.ZERO:
+		return
+	if _fits(walker.position + by):
+		walker.position += by
+	elif straight:
+		var aside := Vector2(by.y, by.x).abs()
+		for reach: int in range(1, 8):
+			for side: float in [-1.0, 1.0]:
+				if _fits(walker.position + by + aside.normalized() * reach * side):
+					var nudge := aside.normalized() * side * minf(by.length(), reach)
+					if _fits(walker.position + nudge):
+						walker.position += nudge
+					return
+
+
+func _fits(point: Vector2) -> bool:
+	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+		if not map.is_free(GameMap.cell_of(point + corner * FOOT)):
+			return false
+	return true
+
+
+func _place_followers(walking: bool) -> void:
+	for i: int in range(1, party.size()):
+		var spot := _trail[mini(FOLLOW_STEPS * i, _trail.size() - 1)]
+		var moved := spot - party[i].position
+		party[i].position = spot
+		party[i].stride(moved if walking else Vector2.ZERO)
+
+
+## What happens on the cell Ellie just stepped on.
+func _arrive(cell: Vector2i) -> void:
+	var exit := map.thing_at(cell, ["exit"])
+	if exit == null:
+		_on_exit = false
+	elif not _on_exit:
+		_on_exit = true
+		_leave(exit)
+		return
+	var trigger := map.thing_at(cell, ["trigger"])
+	if trigger != null and has_event("step %s %s" % [map.id, trigger.id]):
+		play_event("step %s %s" % [map.id, trigger.id])
+		return
+	for thing: MapThing in map.things:
+		if thing.kind == "fight" and thing.present and thing.area.grow(1).has_point(cell):
+			_meet(thing)
+			return
+
+
+## The way out, unless the story has something to say first. Such an event ends the trip.
+func _leave(exit: MapThing) -> void:
+	if has_event("leave %s %s" % [map.id, exit.id]):
+		lock()
+		await play_event("leave %s %s" % [map.id, exit.id])
+		unlock()
+		# One step back, so that Ellie does not stand in the doorway.
+		var back := -Vector2(Walker.DIRECTIONS[ellie().facing]) * GameMap.TILE
+		if _fits(ellie().position + back):
+			await ellie().walk_to(ellie().position + back)
+			gather(ellie().position, ellie().facing)
+			_on_exit = false
+		return
+	if Content.map(exit.to_map).kind == "interior" or Content.map(map.id).kind == "interior":
+		Sound.play("door")
+	enter(exit.to_map, exit.to_spawn)
+
+
+# --- People and things ---------------------------------------------------------------------
+
+
+## The confirm key: whatever is in front of Ellie, or under her feet.
+func interact() -> void:
+	var thing := in_front()
+	if thing == null:
+		return
+	if thing.kind == "chest":
+		await _open_chest(thing)
+	elif thing.kind == "person":
+		var before := thing.walker.facing
+		if not is_quieted(thing.id):
+			thing.walker.look_at_point(ellie().position)
+		await play_event("talk " + thing.id)
+		if is_instance_valid(thing) and thing.walker != null and thing.present:
+			thing.walker.look(before)
+	elif thing.kind == "save" and not has_event("look %s %s" % [map.id, thing.id]):
+		await open_save()
+	else:
+		await play_event("look %s %s" % [map.id, thing.id])
+
+
+## What the confirm key would use now, or null.
+func in_front() -> MapThing:
+	var way := Vector2(Walker.DIRECTIONS[ellie().facing])
+	var cell := GameMap.cell_of(ellie().position + way * 13.0)
+	for step: int in 2:
+		var thing := map.thing_at(cell, TALKABLE)
+		if thing != null and _does_something(thing):
+			return thing
+		if thing == null or not TALK_THROUGH.has(thing.id):
+			break
+		cell += Walker.DIRECTIONS[ellie().facing]
+	var under := map.thing_at(ellie().cell(), ["look"])
+	return under if under != null and _does_something(under) else null
+
+
+func has_event(on: String) -> bool:
+	return _book != null and _book.has_any(on)
+
+
+## Plays the first event that fits, if there is one.
+func play_event(on: String) -> void:
+	var event := _book.find(on) if _book != null else null
+	if event != null:
+		await player.play(event)
+
+
+func event(id: String) -> StoryEvent:
+	return _book.event(id)
+
+
+func _does_something(thing: MapThing) -> bool:
+	match thing.kind:
+		"chest":
+			return not GameSession.used.has(thing.id)
+		"save":
+			return true
+		"person":
+			return has_event("talk " + thing.id)
+	return has_event("look %s %s" % [map.id, thing.id])
+
+
+func _open_chest(thing: MapThing) -> void:
+	lock()
+	var chest := Content.chest(thing.id)
+	GameSession.used[thing.id] = true
+	Sound.play("chest_open")
+	map.refresh()
+	if chest.marks > 0:
+		await player.earn(chest.marks)
+	else:
+		await player.give(chest.item, chest.count)
+	unlock()
+
+
+## An enemy group on the map. Beaten ones stay away until the party rests at an inn.
+func _meet(thing: MapThing) -> void:
+	lock()
+	var encounter := Content.encounter(thing.id)
+	if await fight(encounter.groups, {}) == "won":
+		GameSession.used[GameMap.fight_name(thing)] = true
+		map.refresh()
+	unlock()
+
+
+## Opens a battle on top of the map and returns how it ended.
+func fight(_groups: Array[EnemyGroup], _how: Dictionary) -> String:
+	return "won"
+
+
+func open_menu() -> void:
+	pass
+
+
+func open_save() -> void:
+	pass
+
+
+func open_shop(_shop: String) -> void:
+	pass
+
+
+## Gives every person and enemy of the map a body.
+func _stand_people() -> void:
+	for thing: MapThing in map.things:
+		if thing.kind == "person":
+			thing.walker = Walker.new(thing.id)
+			thing.walker.set_sheet(CastArt.field(thing.id), 12)
+			thing.walker.position = thing.position - Vector2(0, 2)
+			thing.walker.look(thing.facing)
+			map.stands.add_child(thing.walker)
+		elif thing.kind == "fight":
+			thing.walker = Walker.new(thing.id)
+			thing.walker.set_prop("res://assets/enemies/field_%s.png" % Content.encounter(thing.id).groups[0].enemy)
+			thing.walker.position = thing.position - Vector2(0, 2)
+			map.stands.add_child(thing.walker)
+		else:
+			continue
+		thing.walker.use_parent_material = true
+
+
+# --- What the player sees ------------------------------------------------------------------
+
+
+func curtain(alpha: float, seconds: float) -> void:
+	if player.hurry or is_equal_approx(_curtain.color.a, alpha):
+		_curtain.color.a = alpha
+		return
+	var tween := create_tween()
+	tween.tween_property(_curtain, "color:a", alpha, seconds)
+	await tween.finished
+
+
+func _place_camera() -> void:
+	if map == null or party.is_empty():
+		return
+	var shown := size
+	var whole := Vector2(map.cells * GameMap.TILE)
+	var center: Vector2 = camera if camera != null else ellie().position - Vector2(0, 8)
+	var corner := Vector2.ZERO
+	for axis: int in 2:
+		if whole[axis] <= shown[axis]:
+			corner[axis] = (whole[axis] - shown[axis]) / 2.0
+		else:
+			corner[axis] = clampf(center[axis] - shown[axis] / 2.0, 0.0, whole[axis] - shown[axis])
+	if shake > 0.0:
+		corner += Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake
+	view.position = -corner.round()
+
+
+func _show_prompt() -> void:
+	var thing := in_front() if not is_busy() else null
+	_prompt.visible = thing != null
+	if thing != null:
+		var bob := 1 if fmod(GameSession.playtime, 0.8) < 0.4 else 0
+		_prompt.position = (ellie().position - Vector2(0, 32 + bob)).round()
+	_scent.follow(self, SMELL_CELLS)
+
+
+func _show_banner() -> void:
+	_banner.text = Content.map(map.id).display_name
+	var tween := create_tween()
+	tween.tween_property(_banner, "modulate:a", 1.0, 0.3)
+	tween.tween_interval(1.6)
+	tween.tween_property(_banner, "modulate:a", 0.0, 0.5)

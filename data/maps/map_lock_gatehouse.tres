@@ -1,24 +1,24 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_channel_edge"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_lock_catwalk"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_lock_gatehouse"
 display_name = "Tide-Lock: Gatehouse"
 kind = "dungeon"
 width = 30
 height = 30
 island = "obsidian_channel"
-links = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+links = Array[ExtResource("2")]([SubResource("3"), SubResource("4")])
 description = "counterweights, save point"
 source = "story/islands/06_obsidian_channel.md"

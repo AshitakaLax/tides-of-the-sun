@@ -1,56 +1,56 @@
 [gd_resource type="Resource" script_class="QuestDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/data/quest_battle.gd" id="3"]
-[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/quest_battle.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="4"]
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_windmill_rise"
 text = "The aqueduct is dry. Sophie's favorite chew, a length of ironwood called the Bone-Cracker, is missing too."
 done_when = "Tilde spoken to"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_verbena_hill_road"
 text = "Storm driftwood has jammed the arches. Push three logs aside in the right order with `heavy_haul`."
 done_when = "three logs moved"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_verbena_hill_road"
 text = "Caelen tries the fourth log, falls over it, and cheers for Sophie from the ground."
 done_when = "scene ends"
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("4")
+script = ExtResource("1")
 enemy = "en_wind_imp"
 count = 2
 
 [sub_resource type="Resource" id="9"]
-script = ExtResource("4")
+script = ExtResource("1")
 enemy = "en_stray_crab_bot"
 
 [sub_resource type="Resource" id="10"]
-script = ExtResource("3")
-groups = Array[ExtResource("4")]([SubResource("8"), SubResource("9")])
+script = ExtResource("2")
+groups = Array[ExtResource("1")]([SubResource("8"), SubResource("9")])
 
 [sub_resource type="Resource" id="11"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_verbena_hill_road"
 text = "Two en_wind_imp and one en_stray_crab_bot were nesting behind it. So was the Bone-Cracker, holding the whole jam together."
 done_when = "battle won"
-battles = Array[ExtResource("3")]([SubResource("10")])
+battles = Array[ExtResource("2")]([SubResource("10")])
 
 [sub_resource type="Resource" id="12"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_windmill_rise"
 text = "Sophie pulls it out. Water comes down all at once, mostly onto Caelen. Sophie decides he is hers, which matters in b20. Tilde turns the rest of the ironwood into a collar."
 done_when = "reward given"
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("3")
 id = "sq_missing_bone_cracker"
 display_name = "Sophie's Missing Bone-Cracker"
 island = "verbena_cay"
@@ -64,5 +64,5 @@ hope = 3
 recommended_level = 4
 reward_items = PackedStringArray("ironwood_collar")
 reward_notes = PackedStringArray("free inn at Lantern Cove for good (from b05)")
-steps = Array[ExtResource("2")]([SubResource("5"), SubResource("6"), SubResource("7"), SubResource("11"), SubResource("12")])
+steps = Array[ExtResource("4")]([SubResource("5"), SubResource("6"), SubResource("7"), SubResource("11"), SubResource("12")])
 source = "story/islands/villages/windmill_rise.md"

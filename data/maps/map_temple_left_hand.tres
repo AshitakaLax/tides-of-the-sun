@@ -1,24 +1,24 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_temple_hall"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_temple_mural"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_temple_left_hand"
 display_name = "Temple: Left Hand"
 kind = "dungeon"
 width = 35
 height = 40
 island = "mistwood_isle"
-links = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+links = Array[ExtResource("2")]([SubResource("3"), SubResource("4")])
 description = "water and vines"
 source = "story/islands/03_mistwood_isle.md"

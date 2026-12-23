@@ -1,52 +1,52 @@
 [gd_resource type="Resource" script_class="QuestDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/data/quest_battle.gd" id="3"]
-[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/quest_battle.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="4"]
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_skein"
 text = "The relay has stopped right before the festival. The lantern lines are down."
 done_when = "Juno spoken to"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_shoals_towers"
 text = "Tessa rides from tower to tower restringing three wires. Lean left and right to avoid gulls; grab the hook at each end."
 done_when = "three wires strung"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("4")
+script = ExtResource("1")
 enemy = "en_storm_elemental"
 count = 3
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("3")
-groups = Array[ExtResource("4")]([SubResource("7")])
+script = ExtResource("2")
+groups = Array[ExtResource("1")]([SubResource("7")])
 
 [sub_resource type="Resource" id="9"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_relay_top"
 text = "Battle: en_storm_elemental x3, nesting in the relay."
 done_when = "battle won"
-battles = Array[ExtResource("3")]([SubResource("8")])
+battles = Array[ExtResource("2")]([SubResource("8")])
 
 [sub_resource type="Resource" id="10"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_relay_top"
 text = "Juno checks Tessa's knots and has Tessa check hers. Two names on one tag."
 done_when = "tag tied"
 
 [sub_resource type="Resource" id="11"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_shoals_flats"
 text = "Ellie calls seabirds to guide the lanterns. Draw a path in the sky with the movement control."
 done_when = "lanterns away"
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("3")
 id = "sq_zip_line_showdown"
 display_name = "The Zip-Line Showdown"
 island = "starlight_shoals"
@@ -60,5 +60,5 @@ hope = 3
 recommended_level = 29
 reward_items = PackedStringArray("festival_ribbon")
 reward_notes = PackedStringArray()
-steps = Array[ExtResource("2")]([SubResource("5"), SubResource("6"), SubResource("9"), SubResource("10"), SubResource("11")])
+steps = Array[ExtResource("4")]([SubResource("5"), SubResource("6"), SubResource("9"), SubResource("10"), SubResource("11")])
 source = "story/islands/villages/skein.md"

@@ -1,59 +1,59 @@
 [gd_resource type="Resource" script_class="SettlementDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b06"
 state = "half awake"
 from_flag = "port_brass_open"
 visible_change = "lively plaza, silent Dyers' street; Odalys folds the same ribbon again and again"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b07 start"
 state = "sinking"
 from_flag = "corin_joined"
 visible_change = "more stalls stand in neat rows; nobody haggles"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b07 end"
 state = "cured"
 from_flag = "core_port_brass_lent"
 visible_change = "everyone talks at once; prices normal; side quests open"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "after sq_great_canopy_race"
 state = "record"
 from_flag = "sq_great_canopy_race_done"
 visible_change = "Tessa's time is painted on the plaza wall"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "after sq_clockwork_parrot_chorus"
 state = "in tune"
 from_flag = "sq_clockwork_parrot_chorus_done"
 visible_change = "the chime plays at sunset; the glowing town tribute stands on the tower"
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b17"
 state = "dimmed"
 from_flag = "free_roam_open"
 visible_change = "half the neon is off; Odalys signs the receipt a second time; Hanna Teague asks where Corin is, and is told"
 
 [sub_resource type="Resource" id="9"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b30"
 state = "free"
 from_flag = "sun_key_released"
 visible_change = "the parade"
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("2")
 id = "brass_quay"
 display_name = "Brass Quay"
 island = "port_brass"
@@ -70,5 +70,5 @@ service_notes = Dictionary[String, String]({
 "inn": "The Salt Cellar, 40 marks",
 "save": "teapot fountain in the plaza"
 })
-states = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9")])
+states = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9")])
 source = "story/islands/villages/brass_quay.md"

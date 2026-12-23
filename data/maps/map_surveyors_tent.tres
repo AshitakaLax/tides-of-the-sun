@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_cinder_landing"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_surveyors_tent"
 display_name = "The Surveyors' Tent"
 kind = "interior"
@@ -16,6 +16,6 @@ width = 12
 height = 10
 island = "mount_ignis"
 settlement = "cinder_landing"
-links = Array[ExtResource("1")]([SubResource("3")])
+links = Array[ExtResource("2")]([SubResource("3")])
 description = "two cots, instruments, the journal, a tent flap about to be opened"
 source = "story/islands/villages/cinder_landing.md"

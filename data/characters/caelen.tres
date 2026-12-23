@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CharacterDef" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="3"]
 
 [sub_resource type="Resource" id="4"]
 script = ExtResource("1")
@@ -29,7 +29,7 @@ used = "b27 to b30"
 change = "Cloak frayed to the knee, one pale streak in his hair **[new]**. The sun gem turns clear as glass after b29"
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("2")
+script = ExtResource("3")
 max_hp = 70.0
 max_mp = 12.0
 strength = 12.0
@@ -39,7 +39,7 @@ resistance = 9.0
 speed = 9.0
 
 [sub_resource type="Resource" id="9"]
-script = ExtResource("2")
+script = ExtResource("3")
 max_hp = 12.5
 max_mp = 1.8
 strength = 2.0
@@ -49,7 +49,7 @@ resistance = 1.6
 speed = 0.7
 
 [resource]
-script = ExtResource("3")
+script = ExtResource("2")
 id = "caelen"
 display_name = "Caelen"
 role = "Guardian squire"

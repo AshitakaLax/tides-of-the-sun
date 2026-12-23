@@ -1,45 +1,45 @@
 [gd_resource type="Resource" script_class="SettlementDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b11"
 state = "faltering"
 from_flag = "ship_reef_keel"
 visible_change = "lamps out on two terraces; the King and Queen take turns being Quieted; guards on every stair"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b12 end"
 state = "relit"
 from_flag = "core_crownhaven_lent"
 visible_change = "all lamps on; the pillars braced; side quest opens"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "after sq_kings_lost_shanty"
 state = "singing"
 from_flag = "sq_kings_lost_shanty_done"
 visible_change = "the band has learned the shanty and plays it too often"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b17"
 state = "rationed"
 from_flag = "free_roam_open"
 visible_change = "every second lamp is off; the Queen packs Levi's bag herself; the King sends a message for Varek"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b30"
 state = "free"
 from_flag = "sun_key_released"
 visible_change = "two plain chairs, and a third drawn up beside them"
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("2")
 id = "kingsreach"
 display_name = "Kingsreach"
 island = "crownhaven_atoll"
@@ -55,5 +55,5 @@ service_notes = Dictionary[String, String]({
 "inn": "The Crossed Anchors, 150 marks",
 "save": "the eighth step of the grand stair, where everyone rests"
 })
-states = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
+states = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
 source = "story/islands/villages/kingsreach.md"

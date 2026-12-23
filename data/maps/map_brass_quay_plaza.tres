@@ -1,34 +1,34 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_brass_quay_docks"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_brass_quay_terraces"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_bell_tower"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_salt_cellar_inn"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_guild_hall"
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_quay_armory"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_brass_quay_plaza"
 display_name = "Teapot Plaza"
 kind = "town"
@@ -36,6 +36,6 @@ width = 45
 height = 40
 island = "port_brass"
 settlement = "brass_quay"
-links = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")])
+links = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")])
 description = "market, neon awnings, fountain shaped like a teapot"
 source = "story/islands/villages/brass_quay.md"

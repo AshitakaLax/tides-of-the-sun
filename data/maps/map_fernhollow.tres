@@ -1,36 +1,36 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_mistwood_trail"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_joss_house"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_seedhouse"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_canopy_inn"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_mossy_valley"
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_cloud_stair"
 note = "by basket lift, from b10"
 from_flag = "core_mistwood_lent"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_fernhollow"
 display_name = "Fernhollow"
 kind = "town"
@@ -38,6 +38,6 @@ width = 50
 height = 45
 island = "mistwood_isle"
 settlement = "fernhollow"
-links = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")])
+links = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")])
 description = "cooking green, cable masts, story stump"
 source = "story/islands/villages/fernhollow.md"

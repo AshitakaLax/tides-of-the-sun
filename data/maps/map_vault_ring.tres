@@ -1,28 +1,28 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_vault_lift"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_vault_archive"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_vault_core"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_vault_ring"
 display_name = "Vault: The Ring"
 kind = "dungeon"
 width = 50
 height = 50
 island = "crownhaven_atoll"
-links = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+links = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5")])
 description = "round corridor of moving doors and lagoon windows"
 source = "story/islands/04_crownhaven_atoll.md"

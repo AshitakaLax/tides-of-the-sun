@@ -1,35 +1,35 @@
 [gd_resource type="Resource" script_class="QuestDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/data/quest_battle.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/quest_battle.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="3"]
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("2")
+script = ExtResource("3")
 map = "map_ember_ridge"
 text = "Kate has stopped beside a cracked vent. A small magma-plated gecko is hiding in it. She does not shout. It is the first time she has met an animal quietly."
 done_when = "Kate spoken to"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("2")
+script = ExtResource("3")
 map = "map_ember_ridge"
 text = "Find a stone that is warm but not hot. Three choices; hold each to feel it through the controller or see it glow."
 done_when = "stone offered"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("2")
+script = ExtResource("3")
 map = "map_ember_ridge"
 text = "Clear falling cinders from the nest for 40 seconds. No battle."
 done_when = "nest safe"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("2")
+script = ExtResource("3")
 map = "map_ember_ridge"
 text = "It climbs onto Ellie's boot and goes to sleep. She smiles before she notices."
 done_when = "reward given"
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("2")
 id = "sq_lava_lizard_friend"
 display_name = "Kate's Lava-Lizard Friend"
 island = "mount_ignis"
@@ -43,5 +43,5 @@ hope = 3
 recommended_level = 36
 reward_items = PackedStringArray("caldera_heartstone")
 reward_notes = PackedStringArray()
-steps = Array[ExtResource("2")]([SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
+steps = Array[ExtResource("3")]([SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
 source = "story/islands/villages/cinder_landing.md"

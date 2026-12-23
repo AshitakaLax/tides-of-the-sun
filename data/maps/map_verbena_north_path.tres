@@ -1,25 +1,25 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_lantern_cove"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_cave_landing"
 from_flag = "core_verbena_lent"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_verbena_north_path"
 display_name = "North Point Path"
 kind = "field"
 width = 45
 height = 25
 island = "verbena_cay"
-links = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+links = Array[ExtResource("2")]([SubResource("3"), SubResource("4")])
 description = "sea-grape thickets, one hidden path that Champ can smell; a cliff stops it short of the landing until b05, when villagers hang a rope ladder"
 source = "story/islands/01_verbena_cay.md"

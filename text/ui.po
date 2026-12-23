@@ -15,3 +15,30 @@ msgstr "Continue"
 
 msgid "title.exit"
 msgstr "Exit"
+
+msgid "got.one"
+msgstr "Got {item}!"
+
+msgid "got.several"
+msgstr "Got {count} × {item}!"
+
+msgid "got.marks"
+msgstr "Got {count} marks!"
+
+msgid "quest.new"
+msgstr "New quest: {quest}"
+
+msgid "quest.done"
+msgstr "Quest finished: {quest}"
+
+msgid "quest.hope"
+msgstr "The Hope Gauge rises by {points}."
+
+msgid "level.up"
+msgstr "{name} reached level {level}!"
+
+msgid "speaker.villager_a"
+msgstr "Fisher"
+
+msgid "speaker.villager_b"
+msgstr "Neighbor"

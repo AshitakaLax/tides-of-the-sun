@@ -1,0 +1,9 @@
+// b01. The Reef and the Bird. story_canon.md Part 2, 01_verbena_cay.md section 7.
+
+event b01_open
+on enter map_verbena_shallows
+if !static_seen
+once
+  title b01
+  look ellie left
+  say ellie bright_smile Good morning, reef. Hold still. This won't tickle. ...It might tickle.

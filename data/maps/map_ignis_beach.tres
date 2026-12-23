@@ -1,20 +1,20 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_cinder_landing"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_ignis_beach"
 display_name = "The Ash Beach"
 kind = "field"
 width = 50
 height = 20
 island = "mount_ignis"
-links = Array[ExtResource("1")]([SubResource("3")])
+links = Array[ExtResource("2")]([SubResource("3")])
 description = "the grounded *Windrunner*; no battles"
 source = "story/islands/07_mount_ignis.md"

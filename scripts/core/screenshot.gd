@@ -35,8 +35,36 @@ func _open(screen: String) -> void:
 			var card := Main.PLACE_CARD.instantiate() as PlaceCard
 			await _main.change_to(card)
 			card.show_beat(_option("beat") if _option("beat") != "" else "b01")
+		"map":
+			await _open_map()
 		_:
 			push_error("No screen called '%s'" % screen)
+
+
+## `--shot=map --map=map_lantern_cove --at=30,20 --beats=b01,b02 --quests=sq_x=2`: a place as it
+## is after those beats, without the scenes that would start there.
+func _open_map() -> void:
+	GameSession.new_game()
+	for beat: String in _option("beats").split(",", false):
+		for who: String in Content.beat(beat).party:
+			GameSession.party.join(who)
+		for flag: String in Content.beat(beat).sets:
+			GameSession.set_flag(flag)
+	for quest: String in _option("quests").split(",", false):
+		GameSession.quest_steps[quest.get_slice("=", 0)] = quest.get_slice("=", 1).to_int()
+		if quest.get_slice("=", 1).to_int() == Content.quest(quest.get_slice("=", 0)).steps.size():
+			GameSession.set_flag(Content.quest(quest.get_slice("=", 0)).done_flag)
+	for name: String in _option("used").split(",", false):
+		GameSession.used[name] = true
+	var world := Main.WORLD.instantiate() as WorldScreen
+	await _main.change_to(world)
+	var first := (load("res://scenes/maps/%s.tscn" % _option("map")) as PackedScene).instantiate() as GameMap
+	var spawns := first.get_node("Stands").get_children().filter(func(one: Node) -> bool: return one.get("kind") == "spawn")
+	world.set_map(_option("map"), (spawns[0] as MapThing).id)
+	first.free()
+	if _option("at") != "":
+		var at := _option("at").split(",")
+		world.gather(GameMap.point_of(Vector2i(at[0].to_int(), at[1].to_int())), _option("facing") if _option("facing") != "" else "down")
 
 
 static func _option(name: String) -> String:

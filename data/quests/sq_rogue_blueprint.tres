@@ -1,57 +1,57 @@
 [gd_resource type="Resource" script_class="QuestDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/data/quest_battle.gd" id="3"]
-[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/quest_battle.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="4"]
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_glasswater"
 text = "Pim has locked her prototype hover-cart in the test vault, with her lunch and the only blueprint."
 done_when = "Pim spoken to"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_test_vault"
 text = "Jen decodes a keypad with old-world symbols. Match four pairs; a wrong guess makes the keypad sigh."
 done_when = "door opens"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_test_vault"
 text = "The door will not stay open. Caelen holds it, politely, for as long as it takes, while the others go in. The active party is three until step 5."
 done_when = "reach the cart"
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("4")
+script = ExtResource("1")
 enemy = "en_brass_sentry"
 level = 23
 
 [sub_resource type="Resource" id="9"]
-script = ExtResource("4")
+script = ExtResource("1")
 enemy = "en_security_drone"
 count = 2
 
 [sub_resource type="Resource" id="10"]
-script = ExtResource("3")
-groups = Array[ExtResource("4")]([SubResource("8"), SubResource("9")])
+script = ExtResource("2")
+groups = Array[ExtResource("1")]([SubResource("8"), SubResource("9")])
 
 [sub_resource type="Resource" id="11"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_test_vault"
 text = "Battle: a shield-bot, using the en_brass_sentry entry at level 23 with `shielded` every third turn, and two en_security_drone."
 done_when = "battle won"
-battles = Array[ExtResource("3")]([SubResource("10")])
+battles = Array[ExtResource("2")]([SubResource("10")])
 
 [sub_resource type="Resource" id="12"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_test_vault"
 text = "Pim slips out under Caelen's arm. He says, \"Take your time.\" He has been holding it for the whole battle."
 done_when = "reward given"
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("3")
 id = "sq_rogue_blueprint"
 display_name = "The Rogue Blueprint"
 island = "crownhaven_atoll"
@@ -65,5 +65,5 @@ hope = 3
 recommended_level = 23
 reward_items = PackedStringArray("sky_thruster_part")
 reward_notes = PackedStringArray()
-steps = Array[ExtResource("2")]([SubResource("5"), SubResource("6"), SubResource("7"), SubResource("11"), SubResource("12")])
+steps = Array[ExtResource("4")]([SubResource("5"), SubResource("6"), SubResource("7"), SubResource("11"), SubResource("12")])
 source = "story/islands/villages/glasswater.md"
