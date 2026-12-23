@@ -9,9 +9,9 @@ import numpy as np
 
 import palette
 import pixel
-from houses import GLASS, LINE, OLD_ROOF, RAMP, ROOF, ROOF_DIM, House, blend
-from make_tiles_verbena import shadow, stones
-from tiles import T, Page
+from houses import RAMP, House, blend
+from make_tiles_verbena import stones
+from tiles import Page
 
 WOOD = palette.keys(**{"0123": "wood"})
 
@@ -226,39 +226,14 @@ def house_coral() -> np.ndarray:
 def lighthouse(frame: int) -> np.ndarray:
     """White stone with two terracotta bands. The door is in the tower, Bastian's kitchen leans on its right side."""
     f = House(4, 10)
-    r, amber = RAMP["limewash"], RAMP["amber"]
-    cx = 24
+    amber = RAMP["amber"]
     layers = [
         f.limewashed([(38, 128), (60, 128), (60, 157), (38, 157)], shade=5, seed=3),
         f.slope([(36, 113), (56, 113), (63, 130), (36, 130)]),
         f.window(48, 136, 8, 9, "green", "cream", box=True),
         f.chimney(50, 103, 7, 14),
     ]
-    # The tower: a cone seen from the front, lit on the left.
-    half = 13.0 + (f.yy - 44) / 114 * 7.0
-    side = f.xx + 0.5 - cx
-    tower = (np.abs(side) < half) & (f.yy >= 42) & (f.yy < 158)
-    img = pixel.new(f.w, f.h)
-    part = side / half
-    curve = np.round((1 - part ** 2).clip(0) ** 0.5 * 2.4).astype(int)  # courses bend around the tower
-    row = (f.yy - curve) // 6
-    line = (f.yy - curve) % 6
-    band = (row % 9 == 1) | (row % 9 == 2)
-    for where, ramp in ((~band, r), (band, [ROOF[0], ROOF[1], ROOF[2], ROOF[3]])):
-        m = tower & where
-        light, base, dark = ramp[3], ramp[2], ramp[1]
-        soft = blend(ramp[3], ramp[2], 0.5)
-        pixel.paint(img, m, light)
-        if ramp is ROOF or where is band:
-            pixel.paint(img, m, blend(ramp[2], ramp[3], 0.35))
-        pixel.paint(img, m & (part > 0.05), soft if where is not band else base)
-        pixel.paint(img, m & (part > 0.42), base if where is not band else blend(ramp[2], ramp[1], 0.5))
-        pixel.paint(img, m & (part > 0.76), dark)
-        pixel.paint(img, m & (part < -0.86), base)
-        joint = (line == 5) & ((f.xx + row * 13) % 17 < 6)
-        pixel.paint(img, m & joint, base if where is not band else dark)
-        pixel.paint(img, m & (line < 5) & ((f.xx + row * 13) % 17 == 6) & (line > 2), base if where is not band else dark)
-    layers.append(f.layer(img))
+    layers.append(f.tower(24, 42, 158, 12.8, 20, (10, 11, 19, 20)))
     # A rock footing.
     foot = pixel.new(f.w, f.h)
     stones(foot, f.box(3, 151, 43, 8), 4, 7, 1)

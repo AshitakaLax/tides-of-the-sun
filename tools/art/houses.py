@@ -201,6 +201,32 @@ class House(Rig):
             pixel.rect(img, x - i, y + i * 3 + 2, w + 2 * i, 1, r[1])
         return self.layer(img)
 
+    def tower(self, cx: float, top: int, low: int, narrow: float, broad: float, bands: tuple[int, ...] = ()) -> np.ndarray:
+        """A round whitewashed tower, narrower at the top. Its courses bend around it. `bands` are the
+        painted courses, counted from the ground of the picture upward in rows of six."""
+        r = RAMP["limewash"]
+        half = narrow + (self.yy - top) / (low - top) * (broad - narrow)
+        side = self.xx + 0.5 - cx
+        mask = (np.abs(side) < half) & (self.yy >= top) & (self.yy < low)
+        img = pixel.new(self.w, self.h)
+        part = side / half
+        curve = np.round((1 - part ** 2).clip(0) ** 0.5 * 2.4).astype(int)
+        row, line = (self.yy - curve) // 6, (self.yy - curve) % 6
+        band = np.isin(row, bands)
+        for where, ramp in ((~band, r), (band, ROOF)):
+            m = mask & where
+            white = ramp is r
+            base, dark = ramp[2], ramp[1]
+            pixel.paint(img, m, ramp[3] if white else blend(ramp[2], ramp[3], 0.35))
+            pixel.paint(img, m & (part > 0.05), blend(ramp[3], ramp[2], 0.5) if white else base)
+            pixel.paint(img, m & (part > 0.42), base if white else blend(ramp[2], ramp[1], 0.5))
+            pixel.paint(img, m & (part > 0.76), dark)
+            pixel.paint(img, m & (part < -0.86), base)
+            stone = (self.xx + row * 13) % 17
+            pixel.paint(img, m & (line == 5) & (stone < 6), base if white else dark)
+            pixel.paint(img, m & (line > 2) & (line < 5) & (stone == 6), base if white else dark)
+        return self.layer(img)
+
     # Doors and windows ---------------------------------------------------------------------------
 
     def open_door(self, x: int, y: int, leaf: str, h: int = 22, w: int = 14, frame: str = "wood") -> np.ndarray:
