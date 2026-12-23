@@ -196,8 +196,8 @@ def poses() -> list[list[np.ndarray]]:
                  for d, w in ((0, 0), (1, 1), (1, 2), (0, 1))])
     rows.append([
         draw(replace(ready, head=(9, 9), chest=(18.5, 26), hip=(18.5, 33.5), sway=-1, far_hand=(18, 26), near_hand=(23, 21), bend=(-1, -1, -1, 2), tool=((13, 33), (26, 12)))),
-        draw(replace(ready, head=(7, 8), chest=(16, 25), hip=(17, 33), far_foot=(9, GROUND), face="call", sway=3, far_hand=(8, 25), near_hand=(16, 27), tool=((24, 30), (6, 13)),
-                     extra=held | {"sparks": swing(17, 27, 22, -30, 25)})),
+        draw(replace(ready, head=(7, 8), chest=(16, 25), hip=(17, 33), far_foot=(9, GROUND), face="call", sway=3, far_hand=(6.6, 25), near_hand=(8.4, 32), tool=((9.5, 37), (4.5, 14)),
+                     extra=held | {"sparks": swing(17, 27, 22, -40, 30)})),  # the staff passes in front of her, never across her eyes
         draw(replace(ready, head=(5, 11), chest=(14.5, 28), hip=(16.5, 34), far_foot=(7.5, GROUND), near_foot=(24, GROUND), face="call", sway=5, far_hand=(8, 35), near_hand=(16, 32), tool=((26, 27), (4.5, 38)),
                      extra=held | {"sparks": swing(18, 32, 18, 35, 95) + spark(2, 25) + spark(10, 41, 1)})),
         draw(replace(ready, sway=1)),
