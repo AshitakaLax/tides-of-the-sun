@@ -4,12 +4,17 @@ extends Control
 
 signal finished
 
-const HOLD_SECONDS: float = 3.0
-
 @onready var _place: Label = $Center/Lines/Place
 @onready var _beat: Label = $Center/Lines/Beat
+@onready var _hold: Timer = $Hold
 
 var _done: bool = false
+
+
+## Keys do nothing until show_beat, which comes after the fade.
+func _ready() -> void:
+	set_process_unhandled_input(false)
+	_hold.timeout.connect(_finish)
 
 
 func show_beat(beat_id: String) -> void:
@@ -18,8 +23,8 @@ func show_beat(beat_id: String) -> void:
 		if island.beats.has(beat_id):
 			_place.text = island.display_name
 	_beat.text = Content.beat(beat_id).title
-	await get_tree().create_timer(HOLD_SECONDS).timeout
-	_finish()
+	_hold.start()
+	set_process_unhandled_input(true)
 
 
 func _gui_input(event: InputEvent) -> void:

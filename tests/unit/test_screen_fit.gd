@@ -9,7 +9,8 @@ func test_scale_is_a_whole_number() -> void:
 
 
 func test_touch_rows_are_at_least_48dp() -> void:
-	for phone: Array in [[Vector2i(1280, 720), 320], [Vector2i(2400, 1080), 420], [Vector2i(3200, 1440), 560]]:
+	for phone: Array in [[Vector2i(1280, 720), 320], [Vector2i(2400, 1080), 420], [Vector2i(3200, 1440), 560],
+			[Vector2i(2400, 1080), 640]]:
 		var scale := ScreenFit.scale_for(phone[0])
 		var dpi: int = phone[1]
 		var row := ScreenFit.touch_row(dpi, scale)

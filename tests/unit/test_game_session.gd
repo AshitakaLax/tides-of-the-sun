@@ -26,6 +26,18 @@ func test_beats_open_in_order() -> void:
 		check(not session.can_start(beat), id + " does not start twice")
 
 
+func test_only_finished_saves_count() -> void:
+	var session := show(Session.new()) as Session
+	session.save_dir = "user://test_saves/session"
+	DirAccess.make_dir_recursive_absolute(session.save_dir)
+	check(not session.has_save(), "an empty folder")
+	for name: String in ["slot_1.json.tmp", "slot_1.json"]:
+		var file := session.save_dir + "/" + name
+		FileAccess.open(file, FileAccess.WRITE).store_string("{}")
+		equal(session.has_save(), name.ends_with(".json"), name)
+		DirAccess.remove_absolute(file)
+
+
 func test_hope_gauge_runs_from_50_to_100() -> void:
 	var session := show(Session.new()) as Session
 	equal(session.hope(), 0, "a new run")

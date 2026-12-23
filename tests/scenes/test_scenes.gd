@@ -29,10 +29,18 @@ func test_every_script_compiles() -> void:
 func test_title_starts_on_new_game() -> void:
 	var title := await _title(Vector2i(426, 240))
 	equal(title.get_viewport().gui_get_focus_owner(), title.get_node("Safe/Menu/NewGame"), "focus")
-	if not GameSession.has_save():
-		check((title.get_node("Safe/Menu/Continue") as Button).disabled, "Continue is off without a save")
-		await _press("move_down")
-		equal(title.get_viewport().gui_get_focus_owner(), title.get_node("Safe/Menu/Exit"), "down skips Continue")
+	check((title.get_node("Safe/Menu/Continue") as Button).disabled, "Continue is off without a save")
+	await _press("move_down")
+	equal(title.get_viewport().gui_get_focus_owner(), title.get_node("Safe/Menu/Exit"), "down skips Continue")
+
+
+func test_title_starts_on_continue_when_there_is_a_save() -> void:
+	DirAccess.make_dir_recursive_absolute(GameSession.save_dir)
+	var file: String = GameSession.save_dir + "/slot_1.json"
+	FileAccess.open(file, FileAccess.WRITE).store_string("{}")
+	var title := await _title(Vector2i(426, 240))
+	equal(title.get_viewport().gui_get_focus_owner(), title.get_node("Safe/Menu/Continue"), "focus")
+	DirAccess.remove_absolute(file)
 
 
 func test_title_by_keyboard_gamepad_and_touch() -> void:
@@ -96,6 +104,57 @@ func test_menu_fits_with_the_largest_rows() -> void:
 	var menu := (title.get_node("Safe/Menu") as Control).get_global_rect()
 	check(menu.end.y <= 240.0, "the menu ends on screen: %s" % menu)
 	check(not menu.intersects((title.get_node("Safe/Logo") as Control).get_global_rect()), "the menu stays below the logo")
+
+
+## The card is on screen before the fade ends. Keys must wait, or two fades would run at once.
+func test_card_ignores_keys_until_the_fade_ends() -> void:
+	_resize(Vector2i(426, 240))
+	var main := show(MAIN.instantiate()) as Main
+	await _until(func() -> bool: return not main.is_changing())
+	await _press("confirm")
+	await _until(func() -> bool: return main.get_node("Screen").get_child(0) is PlaceCard)
+	check(main.is_changing(), "the card is still fading in")
+	await _press("confirm")
+	await _press("cancel")
+	await _until(func() -> bool: return not main.is_changing())
+	equal((main.get_node("Fade") as ColorRect).color.a, 0.0, "the fade ran to its end")
+	check(main.get_node("Screen").get_child(0) is PlaceCard, "the card is still there")
+
+
+func test_card_waits_while_the_game_is_paused() -> void:
+	var card := show(CARD.instantiate()) as PlaceCard
+	card.show_beat("b01")
+	var timer := card.get_node("Hold") as Timer
+	tree.paused = true
+	var left := timer.time_left
+	await tree.create_timer(0.2).timeout
+	near(timer.time_left, left, "time left after a pause")
+	tree.paused = false
+
+
+func test_leaving_the_app_pauses_and_returning_resumes() -> void:
+	var main := show(MAIN.instantiate()) as Main
+	for pair: Array in [[Node.NOTIFICATION_APPLICATION_FOCUS_OUT, Node.NOTIFICATION_APPLICATION_FOCUS_IN],
+			[Node.NOTIFICATION_APPLICATION_PAUSED, Node.NOTIFICATION_APPLICATION_RESUMED]]:
+		main.notification(pair[0])
+		check(tree.paused, "paused while away")
+		main.notification(pair[1])
+		check(not tree.paused, "running again")
+	tree.paused = true
+	main.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	main.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	check(tree.paused, "a pause the player asked for stays")
+	tree.paused = false
+
+
+func test_android_back_reaches_the_title() -> void:
+	_resize(Vector2i(426, 240))
+	var main := show(MAIN.instantiate()) as Main
+	await _until(func() -> bool: return not main.is_changing())
+	main.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	Input.flush_buffered_events()
+	await tree.process_frame
+	equal(tree.root.gui_get_focus_owner(), main.get_node("Screen").get_child(0).get_node("Safe/Menu/Exit"), "focus")
 
 
 func test_text_fits_and_has_glyphs() -> void:

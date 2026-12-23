@@ -79,11 +79,13 @@ jobs:
         run: |
           set -euo pipefail
           "$HOME/godot/godot" --headless --path . --script res://tests/run_tests.gd
-          # Tests that are broken on purpose must fail, or the runner cannot be trusted.
-          if "$HOME/godot/godot" --headless --path . --script res://tests/run_tests.gd -- --dir=self_check; then
+          # Tests that are broken on purpose must all fail, or the runner cannot be trusted.
+          if "$HOME/godot/godot" --headless --path . --script res://tests/run_tests.gd -- --dir=self_check > /tmp/self_check.log 2>&1; then
             echo "::error::The self-check passed, but it must fail."
             exit 1
           fi
+          tail -n 1 /tmp/self_check.log
+          grep -q '^0 passed, 4 failed' /tmp/self_check.log
 
       - name: Check that the generated files match their sources
         run: |

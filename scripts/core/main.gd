@@ -10,6 +10,8 @@ const FADE_SECONDS: float = 0.35
 @onready var _fade: ColorRect = $Fade
 
 var _changing: bool = false
+## True while the game is paused only because the player left the app.
+var _away: bool = false
 
 
 func _ready() -> void:
@@ -28,10 +30,14 @@ func _notification(what: int) -> void:
 				event.action = "cancel"
 				event.pressed = pressed
 				Input.parse_input_event(event)
-		NOTIFICATION_APPLICATION_PAUSED:
-			get_tree().paused = true
-		NOTIFICATION_APPLICATION_RESUMED:
-			get_tree().paused = false
+		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT:
+			if not get_tree().paused:
+				_away = true
+				get_tree().paused = true
+		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN:
+			if _away:
+				_away = false
+				get_tree().paused = false
 
 
 func show_title() -> void:

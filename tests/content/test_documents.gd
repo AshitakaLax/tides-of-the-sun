@@ -17,8 +17,7 @@ func test_enemies() -> void:
 		equal(enemy.attack_element, row["attack element"], enemy.id + " attack element")
 		check(row["weak to"].contains("each phase") or row["weak to"] == _list(enemy.weak_to), enemy.id + " weakness")
 		check(row["resists"].contains("each phase") or row["resists"] == _list(enemy.resists), enemy.id + " resistance")
-		check(row["drops"].contains("%d%%" % enemy.drop_percent), enemy.id + " drop chance")
-		check(row["drops"].begins_with(enemy.drop_item), enemy.id + " drop")
+		_drop(enemy, row["drops"])
 
 
 func test_encounters_and_level_curve() -> void:
@@ -159,6 +158,17 @@ func _rows(dir: String, columns: PackedStringArray) -> Array[Dictionary]:
 		if file != PROGRESSION:
 			out.append_array(DesignDoc.new(file).rows(columns))
 	return out
+
+
+## A cell such as "it_mango 15%" or "it_storm_broth x2, 100% once".
+func _drop(enemy: EnemyDef, cell: String) -> void:
+	var found := RegEx.create_from_string("^(it_\\w+)(?: x(\\d+))?,? (\\d+)%( once)?$").search(cell)
+	check(found != null, "%s: cannot read the drop '%s'" % [enemy.id, cell])
+	if found:
+		equal(enemy.drop_item, found.get_string(1), enemy.id + " drop")
+		equal(enemy.drop_count, maxi(1, int(found.get_string(2))), enemy.id + " drop count")
+		equal(enemy.drop_percent, int(found.get_string(3)), enemy.id + " drop chance")
+		equal(enemy.drop_once, found.get_string(4) != "", enemy.id + " drops once")
 
 
 func _bonus(gear: GearDef, text: String) -> void:

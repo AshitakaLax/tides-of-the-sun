@@ -44,3 +44,7 @@ texture = ExtResource("2")
 [node name="Beat" type="Label" parent="Center/Lines"]
 layout_mode = 2
 horizontal_alignment = 1
+
+[node name="Hold" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
