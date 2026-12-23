@@ -9,5 +9,6 @@ map = "map_temple_left_hand"
 item = "ruin_crushers"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray("sophie")
 how = "under the third water wheel, Sophie"
 source = "story/islands/03_mistwood_isle.md"

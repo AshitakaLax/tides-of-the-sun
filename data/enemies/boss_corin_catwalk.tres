@@ -36,5 +36,7 @@ resists = PackedStringArray("static")
 abilities = PackedStringArray("hook_feint", "twin_hook_flurry", "bind_arc", "shadow_step")
 phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
 ends_at_hp_percent = 40
+fight_text = "Numbers and abilities are in `characters/corin.md` section 12. The battle ends when he reaches 40% HP.
+At 40% he stops, sees that he cannot win and looks at the brace. The scene takes over. There is no reward."
 locked_party = PackedStringArray("ellie", "caelen")
 source = "story/characters/corin.md"

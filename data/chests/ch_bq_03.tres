@@ -9,5 +9,7 @@ map = "map_bell_tower"
 item = "it_storm_broth"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray()
+from_flag = "sq_clockwork_parrot_chorus_done"
 how = "top balcony after the chorus quest"
 source = "story/islands/villages/brass_quay.md"

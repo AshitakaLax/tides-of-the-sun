@@ -8,5 +8,6 @@ id = "ch_cay_long_nap"
 map = "map_cay_long_nap"
 marks = 1500
 needs = PackedStringArray("ship_glider_sails")
+needs_party = PackedStringArray()
 how = "one hammock, nobody's; Sophie takes it"
 source = "story/islands/progression.md"

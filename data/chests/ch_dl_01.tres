@@ -9,5 +9,6 @@ map = "map_lantern_house"
 item = "it_storm_broth"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "behind the paper racks"
 source = "story/islands/villages/driftlight.md"

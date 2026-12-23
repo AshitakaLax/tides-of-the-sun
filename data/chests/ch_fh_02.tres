@@ -8,5 +8,6 @@ id = "ch_fh_02"
 map = "map_fernhollow"
 marks = 250
 needs = PackedStringArray("canopy_vault")
+needs_party = PackedStringArray()
 how = "tree-level path, `canopy_vault`"
 source = "story/islands/villages/fernhollow.md"

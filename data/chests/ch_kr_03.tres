@@ -9,5 +9,6 @@ map = "map_kingsreach_harbor"
 item = "copper_band"
 count = 1
 needs = PackedStringArray("scent_trail")
+needs_party = PackedStringArray()
 how = "under the empty berth, `scent_trail`"
 source = "story/islands/villages/kingsreach.md"

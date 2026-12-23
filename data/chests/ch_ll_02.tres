@@ -8,5 +8,6 @@ id = "ch_ll_02"
 map = "map_last_light_rock"
 marks = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "Eudora's emergency fund"
 source = "story/islands/villages/last_light_rock.md"

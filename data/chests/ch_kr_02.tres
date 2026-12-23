@@ -9,5 +9,6 @@ map = "map_royal_museum"
 item = "it_storm_broth"
 count = 1
 needs = PackedStringArray("heavy_lift")
+needs_party = PackedStringArray()
 how = "behind the largest display, `heavy_lift`"
 source = "story/islands/villages/kingsreach.md"

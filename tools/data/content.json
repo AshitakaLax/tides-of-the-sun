@@ -25,7 +25,12 @@
    "teaches": "movement, talking, first battle",
    "playable": "",
    "objective": "Tend the reef and help the stranded bird",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_verbena_shallows"
+   ],
+   "staging": "Ellie brushes silt off the coral. The first wave of the Static Tide rolls in. She frees a fallen seabird and her Wild Call wakes.",
+   "learns": "walk, interact, first battle against two tide-slimes"
   },
   {
    "id": "b02",
@@ -54,7 +59,13 @@
    "teaches": "town, shop, save point",
    "playable": "",
    "objective": "Find out what is wrong with Gran, then follow the compass",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_lantern_cove",
+    "map_odile_cottage"
+   ],
+   "staging": "Gran Odile is stirring an empty pot. The compass swings to the sea cave. The dogs are in the skiff before Ellie is.",
+   "learns": "talk to several people, use an item"
   },
   {
    "id": "b03",
@@ -85,7 +96,13 @@
    "teaches": "full party of four, Guardian's Cover",
    "playable": "",
    "objective": "Save the people on the old pier",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_cave_landing",
+    "map_sea_cave_mouth"
+   ],
+   "staging": "The pier gives way under eleven villagers who came to gather glowing moss. Caelen holds the main beam until they are clear.",
+   "learns": "four-member party, Caelen's cover"
   },
   {
    "id": "b04",
@@ -114,7 +131,13 @@
    "teaches": "dungeon, boss, using companions to open paths",
    "playable": "",
    "objective": "Follow the needle to the bottom of the cave",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_sea_cave_gallery",
+    "map_sea_cave_well"
+   ],
+   "staging": "The light puzzle, then the siphon and its guardian. All four touch the core and it wakes.",
+   "learns": "dungeon, save point, boss"
   },
   {
    "id": "b05",
@@ -146,7 +169,12 @@
    "teaches": "the Hope Gauge, first sailing",
    "playable": "",
    "objective": "Decide what to do next",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_lantern_cove"
+   ],
+   "staging": "Gran Odile lends the core and gives the First Voice. The skiff can now cross the fog.",
+   "learns": "the full shop opens, leave the island"
   },
   {
    "id": "b06",
@@ -179,7 +207,14 @@
    "teaches": "party swapping, rooftop paths",
    "playable": "",
    "objective": "Get the Tide-Compass back",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_brass_quay_docks",
+    "map_brass_quay_plaza",
+    "map_brass_quay_terraces"
+   ],
+   "staging": "A clockwork Magpie, one of many sent out to collect Tidewright metal, steals the Tide-Compass. Tessa runs it down over the awnings and buries it in kittens. Corin applauds, gives Ellie a spare chain and sends Caelen backward into the fountain.",
+   "learns": "shops, party swapping, `canopy_vault`"
   },
   {
    "id": "b07",
@@ -215,7 +250,16 @@
    "teaches": "Harbor Shortcut, Sea-Syncs",
    "playable": "",
    "objective": "Follow the needle under the harbor",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_bell_tower",
+    "map_undertow_entry",
+    "map_undertow_gears",
+    "map_undertow_canal",
+    "map_undertow_well"
+   ],
+   "staging": "The party goes under the bell tower and finds the same maker's mark. Caelen takes a blow meant for Corin, who is angry about it. Tessa and Corin catch the core as it tips, and it wakes. Odalys lends it, and Tessa signs for it.",
+   "learns": "gear floors, water levels, boss with parts"
   },
   {
    "id": "b08",
@@ -246,7 +290,14 @@
    "teaches": "the ship, camp scenes, return travel",
    "playable": "",
    "objective": "Find a ship that can cross open sea",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_port_brass_spit",
+    "map_gullrest",
+    "map_windrunner_berth"
+   ],
+   "staging": "Corin takes them to Gullrest and steps aboard his brother's ship for the first time in two years. That night a man with a covered lantern pays him on the pier.",
+   "learns": "the ship, the sea chart, camp scenes"
   },
   {
    "id": "b09",
@@ -277,7 +328,14 @@
    "teaches": "trap rooms, Dino Call",
    "playable": "",
    "objective": "Find the source of the voice in the ruins",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_fernhollow",
+    "map_temple_steps",
+    "map_temple_hall"
+   ],
+   "staging": "Fernhollow is worried about sparks and about Kate. She is in the Hall of Traps sharing a mango with a baby velociraptor. Papa Joss lets her go on two conditions.",
+   "learns": "trap tiles, Dino Call"
   },
   {
    "id": "b10",
@@ -315,7 +373,17 @@
    "teaches": "two-party puzzles",
    "playable": "",
    "objective": "Wake the core at the heart of the temple",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_temple_left_hand",
+    "map_temple_right_hand",
+    "map_temple_mural",
+    "map_temple_well",
+    "map_high_ceiba",
+    "map_mistwood_trail"
+   ],
+   "staging": "Two teams open the temple. Kate reads the mural aloud. She greets the Amber Core with a hug and it wakes. Keeper Amaro lends it. On the trail down, Corin leaves a note in the hollow tree, goes back and tears it up.",
+   "learns": "leading two teams"
   },
   {
    "id": "b11",
@@ -349,7 +417,14 @@
    "teaches": "Heavy Lift, Decode",
    "playable": "",
    "objective": "Get an audience with the King and Queen",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_kingsreach_harbor",
+    "map_throne_room",
+    "map_glasswater"
+   ],
+   "staging": "Levi rows in as the party docks. A pillar falls in the throne room; he catches it, and Jen is under it finishing a sentence.",
+   "learns": "`heavy_lift`, `decode`"
   },
   {
    "id": "b12",
@@ -395,7 +470,17 @@
    "teaches": "nine-member party, core switching",
    "playable": "",
    "objective": "Save the Crownhaven core",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_causeway",
+    "map_vault_lift",
+    "map_vault_ring",
+    "map_vault_archive",
+    "map_vault_core",
+    "map_throne_room"
+   ],
+   "staging": "Jen reads the locks, Levi opens them. The core wakes under both their hands. The King names Varek, admits his part and lends the core. Jen builds the relay.",
+   "learns": "nine members, switching cores"
   },
   {
    "id": "b13",
@@ -429,7 +514,13 @@
    "teaches": "",
    "playable": "corin alone, then jen",
    "objective": "(Corin) Give the money back",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_glasswater",
+    "map_empty_workshop"
+   ],
+   "staging": "The player controls Corin alone, then Jen. The beacon burns red.",
+   "learns": "a slow walk with no battle and one interaction"
   },
   {
    "id": "b14",
@@ -469,7 +560,12 @@
    "teaches": "camp talks",
    "playable": "",
    "objective": "Spend the voyage with the crew",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "windrunner"
+   ],
+   "staging": "Five days of voyage. The Shoals appear at dusk on the fifth.",
+   "learns": "camp talks"
   },
   {
    "id": "b15",
@@ -509,7 +605,16 @@
    "teaches": "diving-bell dungeon",
    "playable": "",
    "objective": "Wake the last core before the lantern festival",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_driftlight",
+    "map_prism_shelf",
+    "map_prism_wall",
+    "map_prism_hall",
+    "map_prism_well"
+   ],
+   "staging": "The diving bell goes down. The Pearl Core wakes. Isaura lends it. Caelen hands Corin the relay watch.",
+   "learns": "diving bell, air pockets"
   },
   {
    "id": "b16",
@@ -549,7 +654,13 @@
    "teaches": "Null Decree",
    "playable": "",
    "objective": "Enjoy the festival",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_driftlight",
+    "map_driftlight_long_dock"
+   ],
+   "staging": "Lantern Night. The *Iron Vow*. Varek's offer, a short battle, Corin's choice.",
+   "learns": "surviving Null Decree"
   },
   {
    "id": "b17",
@@ -585,7 +696,12 @@
    "teaches": "free travel to all islands, last chance for most side quests",
    "playable": "",
    "objective": "Tell the islands the truth, then sail for the Channel",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "windrunner"
+   ],
+   "staging": "Free sailing. The islands hear the truth and lend their cores a second time.",
+   "learns": "complete old quests, final shopping"
   },
   {
    "id": "b18",
@@ -619,7 +735,14 @@
    "teaches": "storm sailing",
    "playable": "",
    "objective": "Reach the Tide-Lock",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_channel_north",
+    "map_channel_towers",
+    "map_channel_edge"
+   ],
+   "staging": "Storm sailing. Lifelines. The game gives a clear warning and offers a separate save before `point_of_no_return`.",
+   "learns": "steer with the whirlpools, not against them"
   },
   {
    "id": "b19",
@@ -655,7 +778,13 @@
    "teaches": "Bind-Arc, bound status",
    "playable": "",
    "objective": "Open the Tide-Lock by hand",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_lock_gatehouse",
+    "map_lock_catwalk"
+   ],
+   "staging": "The Lock begins to open. Corin is waiting. The duel, then the brace torn out.",
+   "learns": "fighting through `bound`"
   },
   {
    "id": "b20",
@@ -690,7 +819,12 @@
    "teaches": "",
    "playable": "caelen alone, holding the brace",
    "objective": "Hold on",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_lock_catwalk"
+   ],
+   "staging": "Caelen alone. One button.",
+   "learns": "holding on"
   },
   {
    "id": "b21",
@@ -722,7 +856,12 @@
    "teaches": "Ellie's abilities are locked, no battles in this beat",
    "playable": "",
    "objective": "Walk up the beach",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_ignis_beach"
+   ],
+   "staging": "The crew walks up the beach. Ellie's abilities are locked. No battles.",
+   "learns": "nothing; just walk"
   },
   {
    "id": "b22",
@@ -763,7 +902,12 @@
    "teaches": "Ellie's magic returns, last hub",
    "playable": "",
    "objective": "Rest at the camp",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_cinder_landing"
+   ],
+   "staging": "Her parents' tent. The compass, the charm, the journal. The choice is laid out with its cost. Her magic returns.",
+   "learns": "the last hub opens"
   },
   {
    "id": "b23",
@@ -795,7 +939,12 @@
    "teaches": "last preparations",
    "playable": "",
    "objective": "Pass through Ashmere to the citadel road",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_ashmere"
+   ],
+   "staging": "The still village. Vows.",
+   "learns": "last preparations"
   },
   {
    "id": "b24",
@@ -827,7 +976,14 @@
    "teaches": "final dungeon, everyone's field skills",
    "playable": "",
    "objective": "Break the three magma gates",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_citadel_docks",
+    "map_citadel_works",
+    "map_citadel_bridges"
+   ],
+   "staging": "Three magma gates, the ferrymen, the wyrm, the Titan.",
+   "learns": "everybody's field skill once"
   },
   {
    "id": "b25",
@@ -865,7 +1021,12 @@
    "teaches": "",
    "playable": "",
    "objective": "Get past Corin",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_citadel_gate"
+   ],
+   "staging": "Corin bars the door. The missing half of b13 is shown. He opens it himself.",
+   "learns": "winning without striking last"
   },
   {
    "id": "b26",
@@ -904,7 +1065,12 @@
    "teaches": "",
    "playable": "",
    "objective": "Call Caelen home",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_caldera_heart"
+   ],
+   "staging": "The ritual.",
+   "learns": "choose the order of the voices"
   },
   {
    "id": "b27",
@@ -938,7 +1104,12 @@
    "teaches": "",
    "playable": "",
    "objective": "none, a story scene",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_caldera_heart"
+   ],
+   "staging": "Caelen comes home. Varek throws the switch.",
+   "learns": "none"
   },
   {
    "id": "b28",
@@ -972,7 +1143,12 @@
    "teaches": "swapping between phases, Set meter",
    "playable": "",
    "objective": "Beat Varek before the Set reaches 100 percent",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_caldera_heart"
+   ],
+   "staging": "The Tide-Engine, three phases.",
+   "learns": "rotate everyone"
   },
   {
    "id": "b29",
@@ -1014,7 +1190,12 @@
    "teaches": "",
    "playable": "",
    "objective": "Turn the Sun-Key",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [
+    "map_caldera_heart"
+   ],
+   "staging": "The key is made whole and let go.",
+   "learns": "one button: open the hand"
   },
   {
    "id": "b30",
@@ -1046,7 +1227,10 @@
    "teaches": "",
    "playable": "",
    "objective": "Bring the cores home",
-   "source": "story/story_canon.md"
+   "source": "story/story_canon.md",
+   "maps": [],
+   "staging": "",
+   "learns": ""
   }
  ],
  "flags": [
@@ -1538,28 +1722,33 @@
      "map": "map_windmill_rise",
      "text": "Talk to Marrow. Six shell-shaped garden robots have sorted her pumpkins into triangles.",
      "done_when": "Marrow and Bastian spoken to",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_windmill_rise",
      "text": "Follow Champ's `scent_trail` from robot to robot. Each trail is oil and mint, because Bastian polishes them with mint.",
      "done_when": "trail reaches the spring",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_spring_cave",
      "text": "A frightened sea turtle has come up the underground pool and blocks the way. Ellie calms it by stopping, sitting down and waiting. Pressing nothing for five seconds is the solution.",
      "done_when": "turtle moves",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_spring_cave",
      "text": "Champ digs up the buried control beacon. It is stamped with a ship's wheel with an eye struck out: somebody left a signal test here months ago. One battle: en_stray_crab_bot x3.",
      "done_when": "beacon reset",
-     "battle": [
+     "battles": [
       {
-       "enemy": "en_stray_crab_bot",
-       "count": 3
+       "groups": [
+        {
+         "enemy": "en_stray_crab_bot",
+         "count": 3,
+         "level": 0
+        }
+       ]
       }
      ]
     },
@@ -1567,7 +1756,7 @@
      "map": "map_windmill_rise",
      "text": "Return. Marrow asks for one triangle to be left.",
      "done_when": "reward given",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_runaway_shell_bots_done",
@@ -1599,32 +1788,38 @@
      "map": "map_windmill_rise",
      "text": "The aqueduct is dry. Sophie's favorite chew, a length of ironwood called the Bone-Cracker, is missing too.",
      "done_when": "Tilde spoken to",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_verbena_hill_road",
      "text": "Storm driftwood has jammed the arches. Push three logs aside in the right order with `heavy_haul`.",
      "done_when": "three logs moved",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_verbena_hill_road",
      "text": "Caelen tries the fourth log, falls over it, and cheers for Sophie from the ground.",
      "done_when": "scene ends",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_verbena_hill_road",
      "text": "Two en_wind_imp and one en_stray_crab_bot were nesting behind it. So was the Bone-Cracker, holding the whole jam together.",
      "done_when": "battle won",
-     "battle": [
+     "battles": [
       {
-       "enemy": "en_wind_imp",
-       "count": 2
-      },
-      {
-       "enemy": "en_stray_crab_bot",
-       "count": 1
+       "groups": [
+        {
+         "enemy": "en_wind_imp",
+         "count": 2,
+         "level": 0
+        },
+        {
+         "enemy": "en_stray_crab_bot",
+         "count": 1,
+         "level": 0
+        }
+       ]
       }
      ]
     },
@@ -1632,7 +1827,7 @@
      "map": "map_windmill_rise",
      "text": "Sophie pulls it out. Water comes down all at once, mostly onto Caelen. Sophie decides he is hers, which matters in b20. Tilde turns the rest of the ironwood into a collar.",
      "done_when": "reward given",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_missing_bone_cracker_done",
@@ -1663,25 +1858,25 @@
      "map": "map_brass_quay_plaza",
      "text": "Accept Quillon's challenge: carry a glass jar of brass-pollen to the ferry before it leaves.",
      "done_when": "contract signed",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_brass_quay_terraces",
      "text": "Run the rooftop route. Jump gaps, pick awnings that bounce, avoid those that tear. Target time 75 seconds; missed jumps cost time but never end the race.",
      "done_when": "end of terrace",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_brass_quay_plaza",
      "text": "Three parcels fall from Quillon's bag. Catch them with Ribbon Call critters. Helping costs four seconds and is the right thing to do.",
      "done_when": "parcels caught",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_brass_quay_docks",
      "text": "Hand the jar to Hanna Teague at the ferry.",
      "done_when": "under 75 seconds, retry freely",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_great_canopy_race_done",
@@ -1710,20 +1905,26 @@
      "map": "map_bell_tower",
      "text": "The birds have lost their tuning crystal and three notes have wandered off. Each note is a small glowing bird that repeats its own sound.",
      "done_when": "Professor spoken to",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_brass_quay_docks",
      "text": "Note one sits on a grumpy crab in a bandit's hat. Battle: en_dock_bandit x2, en_stray_crab_bot x2, or feed the crab an it_mango.",
      "done_when": "first note",
-     "battle": [
+     "battles": [
       {
-       "enemy": "en_dock_bandit",
-       "count": 2
-      },
-      {
-       "enemy": "en_stray_crab_bot",
-       "count": 2
+       "groups": [
+        {
+         "enemy": "en_dock_bandit",
+         "count": 2,
+         "level": 0
+        },
+        {
+         "enemy": "en_stray_crab_bot",
+         "count": 2,
+         "level": 0
+        }
+       ]
       }
      ]
     },
@@ -1731,19 +1932,19 @@
      "map": "map_brass_quay_terraces",
      "text": "Note two is in Odalys's washing. Follow the sound with the volume rising as the player gets closer.",
      "done_when": "second note",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_guild_hall",
      "text": "Note three has learned a rude song from Captain Fenn. Play three notes back to it in order.",
      "done_when": "third note",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_bell_tower",
      "text": "Corin races Ellie up the stairs. He is ahead, and slows down at the last flight so that she wins.",
      "done_when": "crystal placed",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_clockwork_parrot_chorus_done",
@@ -1774,31 +1975,31 @@
      "map": "map_fernhollow",
      "text": "Three baby raptors are chewing the solar cables. Bram has a net. Kate stands in front of it.",
      "done_when": "Kate volunteers",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_fernhollow",
      "text": "Play fetch: throw a stick so that each raptor lands away from a cable. Three throws.",
      "done_when": "three good throws",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_fernhollow",
      "text": "Each raptor likes a different mango: green, ripe, or squashed. Watch the tail to tell.",
      "done_when": "all three fed",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_mossy_valley",
      "text": "Walk them home. They stop when Kate stops and wander when she runs.",
      "done_when": "valley reached",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_mossy_valley",
      "text": "The mother is large, real and standing right behind everyone. Kate says hello.",
      "done_when": "reward given",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_dino_sitting_duty_done",
@@ -1829,26 +2030,32 @@
      "map": "map_high_ceiba",
      "text": "Ilan shows them dry gardens. A return visit, now with Levi and Jen.",
      "done_when": "Ilan spoken to",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_ceiba_aqueduct",
      "text": "Trace the glowing conduits. Jen's `decode` shows the current; Ellie coaxes vines to let go of each junction. Four junctions, order shown by which wheel twitches.",
      "done_when": "four junctions clear",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_ceiba_aqueduct",
      "text": "Battle: en_vine_golem x2, en_cable_snake x2, all scaled to level 21.",
      "done_when": "battle won",
-     "battle": [
+     "battles": [
       {
-       "enemy": "en_vine_golem",
-       "count": 2
-      },
-      {
-       "enemy": "en_cable_snake",
-       "count": 2
+       "groups": [
+        {
+         "enemy": "en_vine_golem",
+         "count": 2,
+         "level": 21
+        },
+        {
+         "enemy": "en_cable_snake",
+         "count": 2,
+         "level": 21
+        }
+       ]
       }
      ]
     },
@@ -1856,13 +2063,13 @@
      "map": "map_ceiba_aqueduct",
      "text": "Levi bench-presses the boulder out of the sluice gate and grins at Jen. \"Not bad, Prince.\"",
      "done_when": "gate open",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_high_ceiba",
      "text": "Water. Ilan gives Ellie a seed the size of a fist.",
      "done_when": "reward given",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_tangled_aqueduct_done",
@@ -1894,20 +2101,54 @@
      "map": "map_royal_rooms",
      "text": "The King asks in a whisper for a phonograph cylinder with the song he used to sing the Queen. She must not know. She is in the next room and can hear everything.",
      "done_when": "quest accepted",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_royal_museum",
      "text": "Quiet the museum drones. Three battles: en_security_drone x2, en_glass_wisp x1. Levi may carry display cases out of the way first; each saved case adds 50 marks to the reward.",
      "done_when": "three battles won",
-     "battle": [
+     "battles": [
       {
-       "enemy": "en_security_drone",
-       "count": 2
+       "groups": [
+        {
+         "enemy": "en_security_drone",
+         "count": 2,
+         "level": 0
+        },
+        {
+         "enemy": "en_glass_wisp",
+         "count": 1,
+         "level": 0
+        }
+       ]
       },
       {
-       "enemy": "en_glass_wisp",
-       "count": 1
+       "groups": [
+        {
+         "enemy": "en_security_drone",
+         "count": 2,
+         "level": 0
+        },
+        {
+         "enemy": "en_glass_wisp",
+         "count": 1,
+         "level": 0
+        }
+       ]
+      },
+      {
+       "groups": [
+        {
+         "enemy": "en_security_drone",
+         "count": 2,
+         "level": 0
+        },
+        {
+         "enemy": "en_glass_wisp",
+         "count": 1,
+         "level": 0
+        }
+       ]
       }
      ]
     },
@@ -1915,19 +2156,19 @@
      "map": "map_royal_museum",
      "text": "Find the cylinder by ear among twelve. Eleven are speeches.",
      "done_when": "right cylinder",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_kingsreach",
      "text": "Sunset in the garden. Levi plays it for Jen before he gives it back. She asks him to hum the chorus again.",
      "done_when": "scene ends",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_royal_rooms",
      "text": "Return it. The Queen sings the second verse, loudly, through the wall.",
      "done_when": "reward given",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_kings_lost_shanty_done",
@@ -1957,28 +2198,38 @@
      "map": "map_glasswater",
      "text": "Pim has locked her prototype hover-cart in the test vault, with her lunch and the only blueprint.",
      "done_when": "Pim spoken to",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_test_vault",
      "text": "Jen decodes a keypad with old-world symbols. Match four pairs; a wrong guess makes the keypad sigh.",
      "done_when": "door opens",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_test_vault",
      "text": "The door will not stay open. Caelen holds it, politely, for as long as it takes, while the others go in. The active party is three until step 5.",
      "done_when": "reach the cart",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_test_vault",
      "text": "Battle: a shield-bot, using the en_brass_sentry entry at level 23 with `shielded` every third turn, and two en_security_drone.",
      "done_when": "battle won",
-     "battle": [
+     "battles": [
       {
-       "enemy": "en_security_drone",
-       "count": 2
+       "groups": [
+        {
+         "enemy": "en_brass_sentry",
+         "count": 1,
+         "level": 23
+        },
+        {
+         "enemy": "en_security_drone",
+         "count": 2,
+         "level": 0
+        }
+       ]
       }
      ]
     },
@@ -1986,7 +2237,7 @@
      "map": "map_test_vault",
      "text": "Pim slips out under Caelen's arm. He says, \"Take your time.\" He has been holding it for the whole battle.",
      "done_when": "reward given",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_rogue_blueprint_done",
@@ -2015,37 +2266,37 @@
      "map": "map_driftlight",
      "text": "Nan has seen lights under the sand at low tide.",
      "done_when": "Nan spoken to",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_glass_grotto",
      "text": "Champ follows three faint scents: marigold, cocoa and tar. Each leads to one glowing bottle.",
      "done_when": "three bottles",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_brass_quay_docks",
      "text": "Marigold: from a boy who fell asleep on the pier after the *Marigold* sank, to the person he shared a blanket with. It is for Hanna Teague. It is not signed, and she knows whose handwriting it is.",
      "done_when": "delivered",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_fernhollow",
      "text": "Cocoa: Siro's question for Mattie Plum, fifty years late. She laughs until she has to sit down. The answer is yes.",
      "done_when": "delivered",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_anchor_inn",
      "text": "Tar: from a young sailor to Dame Orla, his ship's cook, the week before the great storm, saying he has asked his captain for a transfer home. He got it. He is alive, and he is her postman.",
      "done_when": "delivered",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_driftlight",
      "text": "Tell Nan.",
      "done_when": "reward given",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_messages_in_neon_bottles_done",
@@ -2075,22 +2326,27 @@
      "map": "map_skein",
      "text": "The relay has stopped right before the festival. The lantern lines are down.",
      "done_when": "Juno spoken to",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_shoals_towers",
      "text": "Tessa rides from tower to tower restringing three wires. Lean left and right to avoid gulls; grab the hook at each end.",
      "done_when": "three wires strung",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_relay_top",
      "text": "Battle: en_storm_elemental x3, nesting in the relay.",
      "done_when": "battle won",
-     "battle": [
+     "battles": [
       {
-       "enemy": "en_storm_elemental",
-       "count": 3
+       "groups": [
+        {
+         "enemy": "en_storm_elemental",
+         "count": 3,
+         "level": 0
+        }
+       ]
       }
      ]
     },
@@ -2098,13 +2354,13 @@
      "map": "map_relay_top",
      "text": "Juno checks Tessa's knots and has Tessa check hers. Two names on one tag.",
      "done_when": "tag tied",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_shoals_flats",
      "text": "Ellie calls seabirds to guide the lanterns. Draw a path in the sky with the movement control.",
      "done_when": "lanterns away",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_zip_line_showdown_done",
@@ -2132,26 +2388,36 @@
      "map": "map_channel_north",
      "text": "Follow the SOS between whirlpools.",
      "done_when": "landing reached",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_lamp_floor",
      "text": "Eudora is trapped above a jammed hatch. Sophie or Levi clears it, or any member turns the hand crank slowly.",
      "done_when": "hatch open",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_drowned_floors",
      "text": "Drain three floors in order with the old pumps. Two battles: en_static_wraith x2 and en_whirl_eel x2.",
      "done_when": "lens found",
-     "battle": [
+     "battles": [
       {
-       "enemy": "en_static_wraith",
-       "count": 2
+       "groups": [
+        {
+         "enemy": "en_static_wraith",
+         "count": 2,
+         "level": 0
+        }
+       ]
       },
       {
-       "enemy": "en_whirl_eel",
-       "count": 2
+       "groups": [
+        {
+         "enemy": "en_whirl_eel",
+         "count": 2,
+         "level": 0
+        }
+       ]
       }
      ]
     },
@@ -2159,19 +2425,19 @@
      "map": "map_drowned_floors",
      "text": "An Ironbound dispatch case is wedged beneath the lens.",
      "done_when": "case found",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_lamp_floor",
      "text": "Set the lens. Aim the mirror by following Ellie's compass.",
      "done_when": "lamp lit",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_lamp_floor",
      "text": "Jen decodes the order while Eudora eats all the biscuits.",
      "done_when": "reward given",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_sunken_lighthouse_done",
@@ -2200,25 +2466,25 @@
      "map": "map_ember_ridge",
      "text": "Kate has stopped beside a cracked vent. A small magma-plated gecko is hiding in it. She does not shout. It is the first time she has met an animal quietly.",
      "done_when": "Kate spoken to",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_ember_ridge",
      "text": "Find a stone that is warm but not hot. Three choices; hold each to feel it through the controller or see it glow.",
      "done_when": "stone offered",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_ember_ridge",
      "text": "Clear falling cinders from the nest for 40 seconds. No battle.",
      "done_when": "nest safe",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_ember_ridge",
      "text": "It climbs onto Ellie's boot and goes to sleep. She smiles before she notices.",
      "done_when": "reward given",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_lava_lizard_friend_done",
@@ -2250,26 +2516,32 @@
      "map": "map_outer_slopes",
      "text": "Champ finds the first under a cinder drift: a dropped bandage pouch.",
      "done_when": "collected",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_outer_slopes",
      "text": "Tessa reaches the second on a ledge: a clumsy sketch of the whole crew.",
      "done_when": "collected",
-     "battle": []
+     "battles": []
     },
     {
      "map": "map_outer_slopes",
      "text": "The third is guarded by its own reflection of the storm. Battle: en_ember_wisp x2, en_ash_hound x2. It is a half-carved wooden charm.",
      "done_when": "collected",
-     "battle": [
+     "battles": [
       {
-       "enemy": "en_ember_wisp",
-       "count": 2
-      },
-      {
-       "enemy": "en_ash_hound",
-       "count": 2
+       "groups": [
+        {
+         "enemy": "en_ember_wisp",
+         "count": 2,
+         "level": 0
+        },
+        {
+         "enemy": "en_ash_hound",
+         "count": 2,
+         "level": 0
+        }
+       ]
       }
      ]
     },
@@ -2277,7 +2549,7 @@
      "map": "map_ashmere",
      "text": "Bring all three to the square. The lights rise.",
      "done_when": "reward given",
-     "battle": []
+     "battles": []
     }
    ],
    "done_flag": "sq_echoes_of_the_tide_lock_done",
@@ -3439,6 +3711,7 @@
    "learn_type": "level",
    "learn_level": 1,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 4,
    "target": "one_enemy",
    "element": "wind",
@@ -3454,6 +3727,7 @@
    "learn_type": "level",
    "learn_level": 2,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 4,
    "target": "one_ally",
    "element": "water",
@@ -3469,6 +3743,7 @@
    "learn_type": "level",
    "learn_level": 4,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 5,
    "target": "one_ally",
    "element": "nature",
@@ -3484,6 +3759,7 @@
    "learn_type": "level",
    "learn_level": 6,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 8,
    "target": "all_allies",
    "element": "water",
@@ -3499,6 +3775,7 @@
    "learn_type": "level",
    "learn_level": 9,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 8,
    "target": "all_enemies",
    "element": "wind",
@@ -3514,6 +3791,7 @@
    "learn_type": "level",
    "learn_level": 13,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 9,
    "target": "random_enemies",
    "element": "nature",
@@ -3529,6 +3807,7 @@
    "learn_type": "level",
    "learn_level": 17,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 12,
    "target": "all_enemies",
    "element": "water",
@@ -3544,6 +3823,7 @@
    "learn_type": "level",
    "learn_level": 21,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 16,
    "target": "all_allies",
    "element": "water",
@@ -3559,6 +3839,7 @@
    "learn_type": "level",
    "learn_level": 26,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 14,
    "target": "all_allies",
    "element": "water",
@@ -3574,6 +3855,7 @@
    "learn_type": "level",
    "learn_level": 30,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 18,
    "target": "one_enemy",
    "element": "water",
@@ -3589,6 +3871,7 @@
    "learn_type": "level",
    "learn_level": 38,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 28,
    "target": "one_ally",
    "element": "nature",
@@ -3604,6 +3887,7 @@
    "learn_type": "quest",
    "learn_level": 0,
    "learn_quest": "sq_tangled_aqueduct",
+   "learn_beat": "",
    "mp": 14,
    "target": "all_enemies",
    "element": "nature",
@@ -3619,6 +3903,7 @@
    "learn_type": "story",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "all_allies",
    "element": "nature",
@@ -3634,6 +3919,7 @@
    "learn_type": "passive",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "self",
    "element": "physical",
@@ -3649,6 +3935,7 @@
    "learn_type": "level",
    "learn_level": 1,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 3,
    "target": "one_enemy",
    "element": "physical",
@@ -3664,6 +3951,7 @@
    "learn_type": "level",
    "learn_level": 5,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 4,
    "target": "one_enemy",
    "element": "physical",
@@ -3679,6 +3967,7 @@
    "learn_type": "level",
    "learn_level": 10,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 8,
    "target": "one_ally",
    "element": "wind",
@@ -3694,6 +3983,7 @@
    "learn_type": "level",
    "learn_level": 16,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 10,
    "target": "random_enemies",
    "element": "physical",
@@ -3709,6 +3999,7 @@
    "learn_type": "level",
    "learn_level": 23,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 8,
    "target": "self",
    "element": "wind",
@@ -3724,6 +4015,7 @@
    "learn_type": "level",
    "learn_level": 29,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 14,
    "target": "all_enemies",
    "element": "physical",
@@ -3739,6 +4031,7 @@
    "learn_type": "level",
    "learn_level": 36,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 18,
    "target": "one_enemy",
    "element": "wind",
@@ -3754,6 +4047,7 @@
    "learn_type": "field",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "field",
    "element": "physical",
@@ -3769,6 +4063,7 @@
    "learn_type": "passive",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "self",
    "element": "physical",
@@ -3784,6 +4079,7 @@
    "learn_type": "level",
    "learn_level": 1,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 4,
    "target": "one_enemy",
    "element": "physical",
@@ -3799,6 +4095,7 @@
    "learn_type": "level",
    "learn_level": 5,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 6,
    "target": "one_enemy",
    "element": "physical",
@@ -3814,6 +4111,7 @@
    "learn_type": "level",
    "learn_level": 9,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 6,
    "target": "one_ally",
    "element": "physical",
@@ -3829,6 +4127,7 @@
    "learn_type": "level",
    "learn_level": 15,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 12,
    "target": "all_enemies",
    "element": "physical",
@@ -3844,6 +4143,7 @@
    "learn_type": "level",
    "learn_level": 22,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 8,
    "target": "self",
    "element": "physical",
@@ -3859,6 +4159,7 @@
    "learn_type": "level",
    "learn_level": 30,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 18,
    "target": "one_enemy",
    "element": "physical",
@@ -3874,6 +4175,7 @@
    "learn_type": "level",
    "learn_level": 36,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 20,
    "target": "all_allies",
    "element": "physical",
@@ -3889,6 +4191,7 @@
    "learn_type": "field",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "field",
    "element": "physical",
@@ -3904,6 +4207,7 @@
    "learn_type": "passive",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "one_ally",
    "element": "physical",
@@ -3919,6 +4223,7 @@
    "learn_type": "level",
    "learn_level": 2,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 3,
    "target": "one_enemy",
    "element": "physical",
@@ -3934,6 +4239,7 @@
    "learn_type": "level",
    "learn_level": 3,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 4,
    "target": "all_allies",
    "element": "physical",
@@ -3949,6 +4255,7 @@
    "learn_type": "level",
    "learn_level": 7,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 6,
    "target": "one_ally",
    "element": "light",
@@ -3964,6 +4271,7 @@
    "learn_type": "level",
    "learn_level": 11,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 8,
    "target": "one_enemy",
    "element": "light",
@@ -3979,6 +4287,7 @@
    "learn_type": "level",
    "learn_level": 15,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 10,
    "target": "all_allies",
    "element": "light",
@@ -3994,6 +4303,7 @@
    "learn_type": "level",
    "learn_level": 20,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 6,
    "target": "self",
    "element": "physical",
@@ -4009,6 +4319,7 @@
    "learn_type": "level",
    "learn_level": 27,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 18,
    "target": "all_allies",
    "element": "light",
@@ -4024,6 +4335,7 @@
    "learn_type": "story",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "all_allies",
    "element": "light",
@@ -4039,6 +4351,7 @@
    "learn_type": "story",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "b27",
    "mp": 24,
    "target": "all_allies",
    "element": "light",
@@ -4054,6 +4367,7 @@
    "learn_type": "passive",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "self",
    "element": "wind",
@@ -4069,6 +4383,7 @@
    "learn_type": "level",
    "learn_level": 6,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 3,
    "target": "one_enemy",
    "element": "physical",
@@ -4084,6 +4399,7 @@
    "learn_type": "level",
    "learn_level": 6,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 6,
    "target": "all_allies",
    "element": "light",
@@ -4099,6 +4415,7 @@
    "learn_type": "level",
    "learn_level": 9,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 6,
    "target": "one_ally",
    "element": "light",
@@ -4114,6 +4431,7 @@
    "learn_type": "level",
    "learn_level": 11,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 7,
    "target": "one_enemy",
    "element": "wind",
@@ -4129,6 +4447,7 @@
    "learn_type": "level",
    "learn_level": 13,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 6,
    "target": "one_ally",
    "element": "light",
@@ -4144,6 +4463,7 @@
    "learn_type": "level",
    "learn_level": 19,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 11,
    "target": "random_enemies",
    "element": "physical",
@@ -4159,6 +4479,7 @@
    "learn_type": "level",
    "learn_level": 27,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 18,
    "target": "all_allies",
    "element": "light",
@@ -4174,6 +4495,7 @@
    "learn_type": "level",
    "learn_level": 36,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 26,
    "target": "all_enemies",
    "element": "light",
@@ -4189,6 +4511,7 @@
    "learn_type": "field",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "field",
    "element": "wind",
@@ -4204,6 +4527,7 @@
    "learn_type": "level",
    "learn_level": 6,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 3,
    "target": "one_enemy",
    "element": "physical",
@@ -4219,6 +4543,7 @@
    "learn_type": "level",
    "learn_level": 6,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 5,
    "target": "self",
    "element": "wind",
@@ -4234,6 +4559,7 @@
    "learn_type": "level",
    "learn_level": 8,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 7,
    "target": "one_enemy",
    "element": "physical",
@@ -4249,6 +4575,7 @@
    "learn_type": "level",
    "learn_level": 12,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 8,
    "target": "one_enemy",
    "element": "water",
@@ -4264,6 +4591,7 @@
    "learn_type": "level",
    "learn_level": 16,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 8,
    "target": "one_ally",
    "element": "wind",
@@ -4279,6 +4607,7 @@
    "learn_type": "level",
    "learn_level": 21,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 12,
    "target": "one_enemy",
    "element": "physical",
@@ -4294,6 +4623,7 @@
    "learn_type": "level",
    "learn_level": 26,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 15,
    "target": "all_enemies",
    "element": "water",
@@ -4309,6 +4639,7 @@
    "learn_type": "field",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "field",
    "element": "physical",
@@ -4324,6 +4655,7 @@
    "learn_type": "boss",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "one_enemy",
    "element": "static",
@@ -4339,6 +4671,7 @@
    "learn_type": "boss",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "self",
    "element": "static",
@@ -4354,6 +4687,7 @@
    "learn_type": "boss",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "one_enemy",
    "element": "static",
@@ -4369,6 +4703,7 @@
    "learn_type": "passive",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "self",
    "element": "light",
@@ -4384,6 +4719,7 @@
    "learn_type": "level",
    "learn_level": 12,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 4,
    "target": "one_enemy",
    "element": "fire",
@@ -4399,6 +4735,7 @@
    "learn_type": "level",
    "learn_level": 12,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 8,
    "target": "one_enemy",
    "element": "physical",
@@ -4414,6 +4751,7 @@
    "learn_type": "level",
    "learn_level": 14,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 10,
    "target": "all_allies",
    "element": "physical",
@@ -4429,6 +4767,7 @@
    "learn_type": "level",
    "learn_level": 20,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 16,
    "target": "all_enemies",
    "element": "physical",
@@ -4444,6 +4783,7 @@
    "learn_type": "level",
    "learn_level": 25,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 15,
    "target": "all_enemies",
    "element": "wind",
@@ -4459,6 +4799,7 @@
    "learn_type": "level",
    "learn_level": 32,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 24,
    "target": "one_enemy",
    "element": "physical",
@@ -4474,6 +4815,7 @@
    "learn_type": "quest",
    "learn_level": 0,
    "learn_quest": "sq_lava_lizard_friend",
+   "learn_beat": "",
    "mp": 22,
    "target": "all_enemies",
    "element": "fire",
@@ -4489,6 +4831,7 @@
    "learn_type": "story",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "b23",
    "mp": 0,
    "target": "all_allies",
    "element": "fire",
@@ -4504,6 +4847,7 @@
    "learn_type": "field",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "field",
    "element": "light",
@@ -4519,6 +4863,7 @@
    "learn_type": "passive",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "self",
    "element": "physical",
@@ -4534,6 +4879,7 @@
    "learn_type": "level",
    "learn_level": 18,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 8,
    "target": "one_enemy",
    "element": "physical",
@@ -4549,6 +4895,7 @@
    "learn_type": "level",
    "learn_level": 18,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 6,
    "target": "one_enemy",
    "element": "physical",
@@ -4564,6 +4911,7 @@
    "learn_type": "level",
    "learn_level": 19,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 5,
    "target": "self",
    "element": "physical",
@@ -4579,6 +4927,7 @@
    "learn_type": "level",
    "learn_level": 23,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 13,
    "target": "all_enemies",
    "element": "water",
@@ -4594,6 +4943,7 @@
    "learn_type": "level",
    "learn_level": 28,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 12,
    "target": "one_ally",
    "element": "physical",
@@ -4609,6 +4959,7 @@
    "learn_type": "level",
    "learn_level": 38,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 26,
    "target": "one_enemy",
    "element": "physical",
@@ -4624,6 +4975,7 @@
    "learn_type": "story",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "b23",
    "mp": 18,
    "target": "one_enemy",
    "element": "physical",
@@ -4639,6 +4991,7 @@
    "learn_type": "field",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "field",
    "element": "physical",
@@ -4654,6 +5007,7 @@
    "learn_type": "passive",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "self",
    "element": "time",
@@ -4669,6 +5023,7 @@
    "learn_type": "level",
    "learn_level": 18,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 8,
    "target": "one_enemy",
    "element": "light",
@@ -4684,6 +5039,7 @@
    "learn_type": "level",
    "learn_level": 18,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 9,
    "target": "all_enemies",
    "element": "time",
@@ -4699,6 +5055,7 @@
    "learn_type": "level",
    "learn_level": 20,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 10,
    "target": "one_ally",
    "element": "time",
@@ -4714,6 +5071,7 @@
    "learn_type": "level",
    "learn_level": 22,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 5,
    "target": "one_enemy",
    "element": "light",
@@ -4729,6 +5087,7 @@
    "learn_type": "level",
    "learn_level": 26,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 18,
    "target": "one_ally",
    "element": "time",
@@ -4744,6 +5103,7 @@
    "learn_type": "level",
    "learn_level": 30,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 22,
    "target": "all_enemies",
    "element": "light",
@@ -4759,6 +5119,7 @@
    "learn_type": "level",
    "learn_level": 35,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 24,
    "target": "all_enemies",
    "element": "time",
@@ -4774,6 +5135,7 @@
    "learn_type": "level",
    "learn_level": 40,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 40,
    "target": "all_allies",
    "element": "time",
@@ -4789,6 +5151,7 @@
    "learn_type": "field",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "field",
    "element": "time",
@@ -4804,6 +5167,7 @@
    "learn_type": "boss",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "all_enemies",
    "element": "static",
@@ -4819,6 +5183,7 @@
    "learn_type": "boss",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "one_enemy",
    "element": "physical",
@@ -4834,6 +5199,7 @@
    "learn_type": "boss",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "all_enemies",
    "element": "static",
@@ -4849,6 +5215,7 @@
    "learn_type": "boss",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "self",
    "element": "static",
@@ -4864,6 +5231,7 @@
    "learn_type": "boss",
    "learn_level": 0,
    "learn_quest": "",
+   "learn_beat": "",
    "mp": 0,
    "target": "all_enemies",
    "element": "static",
@@ -7412,6 +7780,7 @@
    "inn_name": "The Hammock House",
    "inn_price": 10,
    "inn_free_after": "sq_missing_bone_cracker_done",
+   "inn_free_from": "core_verbena_lent",
    "service_notes": {
     "inn": "The Hammock House, 10 marks. Free for good after sq_missing_bone_cracker. Restores HP and MP.",
     "save": "the harbor bell on the pier",
@@ -7482,6 +7851,7 @@
    "inn_name": "",
    "inn_price": 0,
    "inn_free_after": "",
+   "inn_free_from": "",
    "service_notes": {
     "rest": "none; Bastian offers tea, which restores 30 HP to each member once per visit",
     "save": "the stone trough at the aqueduct head",
@@ -7573,6 +7943,7 @@
    "inn_name": "The Salt Cellar",
    "inn_price": 40,
    "inn_free_after": "",
+   "inn_free_from": "",
    "service_notes": {
     "inn": "The Salt Cellar, 40 marks",
     "save": "teapot fountain in the plaza",
@@ -7657,6 +8028,7 @@
    "inn_name": "",
    "inn_price": 0,
    "inn_free_after": "",
+   "inn_free_from": "",
    "service_notes": {
     "rest": "The Upside-Down, pay what you like: any amount from 0 marks",
     "save": "ship's bell on the boardwalk",
@@ -7725,6 +8097,7 @@
    "inn_name": "The Low Branch",
    "inn_price": 80,
    "inn_free_after": "",
+   "inn_free_from": "",
    "service_notes": {
     "inn": "The Low Branch, 80 marks",
     "save": "the story stump"
@@ -7790,6 +8163,7 @@
    "inn_name": "",
    "inn_price": 0,
    "inn_free_after": "",
+   "inn_free_from": "",
    "service_notes": {
     "rest": "a hammock under the tree, free",
     "save": "the lowest root of the ceiba"
@@ -7865,6 +8239,7 @@
    "inn_name": "The Crossed Anchors",
    "inn_price": 150,
    "inn_free_after": "",
+   "inn_free_from": "",
    "service_notes": {
     "inn": "The Crossed Anchors, 150 marks",
     "save": "the eighth step of the grand stair, where everyone rests"
@@ -7931,6 +8306,7 @@
    "inn_name": "The Warm Beaker",
    "inn_price": 150,
    "inn_free_after": "",
+   "inn_free_from": "",
    "service_notes": {
     "inn": "The Warm Beaker, 150 marks",
     "save": "the tram stop bench"
@@ -8012,6 +8388,7 @@
    "inn_name": "The Easy Mooring",
    "inn_price": 250,
    "inn_free_after": "",
+   "inn_free_from": "",
    "service_notes": {
     "inn": "The Easy Mooring, 250 marks",
     "save": "the blank lantern on the Eye"
@@ -8087,6 +8464,7 @@
    "inn_name": "",
    "inn_price": 0,
    "inn_free_after": "",
+   "inn_free_from": "",
    "service_notes": {
     "rest": "hammocks, free, 80% HP and MP",
     "save": "the tag board, where the player ties on a name"
@@ -8151,6 +8529,7 @@
    "inn_name": "",
    "inn_price": 0,
    "inn_free_after": "",
+   "inn_free_from": "",
    "service_notes": {
     "rest": "the bunk, free, restores everything",
     "save": "the logbook",
@@ -8211,6 +8590,7 @@
    "inn_name": "",
    "inn_price": 0,
    "inn_free_after": "",
+   "inn_free_from": "",
    "service_notes": {
     "inn": "the bunks, free. \"Guests do not pay. Guests are the point.\"",
     "save": "the campfire",
@@ -8275,6 +8655,7 @@
    "inn_name": "",
    "inn_price": 0,
    "inn_free_after": "",
+   "inn_free_from": "",
    "service_notes": {
     "save": "the bell in the square, which Tessa stills with her hand after it rings",
     "rest": "none; Cinder Landing is five minutes back",
@@ -8336,6 +8717,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "knee-deep reef flats where the game opens; half the coral is already grey",
    "source": "story/islands/01_verbena_cay.md",
    "needs": ""
@@ -8360,6 +8742,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "switchback road under the aqueduct arches; the first optional battles",
    "source": "story/islands/01_verbena_cay.md",
    "needs": ""
@@ -8381,9 +8764,10 @@
     {
      "map": "map_cave_landing",
      "note": "",
-     "from_flag": ""
+     "from_flag": "core_verbena_lent"
     }
    ],
+   "opens_with_quest": "",
    "description": "sea-grape thickets, one hidden path that Champ can smell; a cliff stops it short of the landing until b05, when villagers hang a rope ladder",
    "source": "story/islands/01_verbena_cay.md",
    "needs": ""
@@ -8413,6 +8797,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "the old wooden pier that collapses in b03",
    "source": "story/islands/01_verbena_cay.md",
    "needs": ""
@@ -8437,6 +8822,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "tidal pools, carved arch at the back",
    "source": "story/islands/01_verbena_cay.md",
    "needs": ""
@@ -8461,6 +8847,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "glowing moss, the light puzzle, save point",
    "source": "story/islands/01_verbena_cay.md",
    "needs": ""
@@ -8480,6 +8867,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "round stone well, core, siphon, boss",
    "source": "story/islands/01_verbena_cay.md",
    "needs": ""
@@ -8504,6 +8892,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "sand road between city and stilt village, wrecks, bandit toll",
    "source": "story/islands/02_port_brass.md",
    "needs": ""
@@ -8523,6 +8912,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "orchards, old cannon platform, view of Mistwood on a clear day",
    "source": "story/islands/02_port_brass.md",
    "needs": ""
@@ -8547,6 +8937,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "iron stair, pump room",
    "source": "story/islands/02_port_brass.md",
    "needs": ""
@@ -8571,6 +8962,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "giant turning gears that are also floors",
    "source": "story/islands/02_port_brass.md",
    "needs": ""
@@ -8595,6 +8987,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "water level puzzle, save point",
    "source": "story/islands/02_port_brass.md",
    "needs": ""
@@ -8614,6 +9007,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "Bellmetal Core, siphon, boss",
    "source": "story/islands/02_port_brass.md",
    "needs": ""
@@ -8633,6 +9027,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "where the *Windrunner* anchors",
    "source": "story/islands/03_mistwood_isle.md",
    "needs": ""
@@ -8662,6 +9057,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "switchbacks, rope bridges, the hollow tree",
    "source": "story/islands/03_mistwood_isle.md",
    "needs": ""
@@ -8686,6 +9082,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "sq_dino_sitting_duty",
    "description": "hidden sanctuary of real baby dinosaurs; closed until sq_dino_sitting_duty",
    "source": "story/islands/03_mistwood_isle.md",
    "needs": ""
@@ -8705,6 +9102,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "reward area",
    "source": "story/islands/03_mistwood_isle.md",
    "needs": ""
@@ -8734,6 +9132,7 @@
      "from_flag": "core_mistwood_lent"
     }
    ],
+   "opens_with_quest": "",
    "description": "steep stair in mist; basket lift to Fernhollow from b10",
    "source": "story/islands/03_mistwood_isle.md",
    "needs": ""
@@ -8763,6 +9162,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "statues Kate has named",
    "source": "story/islands/03_mistwood_isle.md",
    "needs": ""
@@ -8792,6 +9192,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "where Kate is found",
    "source": "story/islands/03_mistwood_isle.md",
    "needs": ""
@@ -8816,6 +9217,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "water and vines",
    "source": "story/islands/03_mistwood_isle.md",
    "needs": ""
@@ -8840,6 +9242,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "light and stone",
    "source": "story/islands/03_mistwood_isle.md",
    "needs": ""
@@ -8869,6 +9272,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "the Sun-Key mural, save point",
    "source": "story/islands/03_mistwood_isle.md",
    "needs": ""
@@ -8888,6 +9292,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "Amber Core, siphon, boss",
    "source": "story/islands/03_mistwood_isle.md",
    "needs": ""
@@ -8907,6 +9312,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "wading paths, wrecks, reef-stalkers",
    "source": "story/islands/04_crownhaven_atoll.md",
    "needs": ""
@@ -8936,6 +9342,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "arches, tram, broken pillars",
    "source": "story/islands/04_crownhaven_atoll.md",
    "needs": ""
@@ -8960,6 +9367,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "old lift behind three locks",
    "source": "story/islands/04_crownhaven_atoll.md",
    "needs": ""
@@ -8989,6 +9397,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "round corridor of moving doors and lagoon windows",
    "source": "story/islands/04_crownhaven_atoll.md",
    "needs": ""
@@ -9008,6 +9417,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "drones, records, save point",
    "source": "story/islands/04_crownhaven_atoll.md",
    "needs": ""
@@ -9027,6 +9437,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "Tideglass Core, siphon, boss",
    "source": "story/islands/04_crownhaven_atoll.md",
    "needs": ""
@@ -9056,6 +9467,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "ankle-deep water that mirrors the sky",
    "source": "story/islands/05_starlight_shoals.md",
    "needs": ""
@@ -9080,6 +9492,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "six towers and their zip-lines",
    "source": "story/islands/05_starlight_shoals.md",
    "needs": ""
@@ -9099,6 +9512,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "half-submerged cave full of bottles; site of sq_messages_in_neon_bottles",
    "source": "story/islands/05_starlight_shoals.md",
    "needs": ""
@@ -9115,7 +9529,7 @@
     {
      "map": "map_driftlight",
      "note": "by diving bell",
-     "from_flag": ""
+     "from_flag": "starlight_open"
     },
     {
      "map": "map_prism_wall",
@@ -9123,6 +9537,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "coral terraces, first air pocket",
    "source": "story/islands/05_starlight_shoals.md",
    "needs": ""
@@ -9147,6 +9562,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "the long drop with beams of colored light",
    "source": "story/islands/05_starlight_shoals.md",
    "needs": ""
@@ -9171,6 +9587,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "Tidewright hall, air, save point",
    "source": "story/islands/05_starlight_shoals.md",
    "needs": ""
@@ -9190,6 +9607,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "Pearl Core, siphon, boss",
    "source": "story/islands/05_starlight_shoals.md",
    "needs": ""
@@ -9219,6 +9637,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "whirlpools that turn the ship; reefs with salvage",
    "source": "story/islands/06_obsidian_channel.md",
    "needs": ""
@@ -9243,6 +9662,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "climbable ruins, two optional battles, save point",
    "source": "story/islands/06_obsidian_channel.md",
    "needs": ""
@@ -9267,6 +9687,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "the last buoy; the point of no return",
    "source": "story/islands/06_obsidian_channel.md",
    "needs": ""
@@ -9291,6 +9712,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "counterweights, save point",
    "source": "story/islands/06_obsidian_channel.md",
    "needs": ""
@@ -9310,6 +9732,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "braces, the duel, the last stand",
    "source": "story/islands/06_obsidian_channel.md",
    "needs": ""
@@ -9329,6 +9752,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "the grounded *Windrunner*; no battles",
    "source": "story/islands/07_mount_ignis.md",
    "needs": ""
@@ -9353,6 +9777,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "side ridge, cracked vents, the gecko's nest",
    "source": "story/islands/07_mount_ignis.md",
    "needs": ""
@@ -9377,6 +9802,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "three golden memories; best training ground",
    "source": "story/islands/07_mount_ignis.md",
    "needs": ""
@@ -9401,6 +9827,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "iron stairs, sentries",
    "source": "story/islands/07_mount_ignis.md",
    "needs": ""
@@ -9425,6 +9852,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "Stilled ferrymen, first magma gate",
    "source": "story/islands/07_mount_ignis.md",
    "needs": ""
@@ -9449,6 +9877,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "generators, second gate, save point",
    "source": "story/islands/07_mount_ignis.md",
    "needs": ""
@@ -9473,6 +9902,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "lava falls, the magma wyrm, third gate",
    "source": "story/islands/07_mount_ignis.md",
    "needs": ""
@@ -9497,6 +9927,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "Corin; save point before the door",
    "source": "story/islands/07_mount_ignis.md",
    "needs": ""
@@ -9521,6 +9952,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "last walk, last save, no battles",
    "source": "story/islands/07_mount_ignis.md",
    "needs": ""
@@ -9540,6 +9972,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "the Tide-Engine, the column of light, Varek",
    "source": "story/islands/07_mount_ignis.md",
    "needs": ""
@@ -9594,6 +10027,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "beach, pier, net-sheds, lantern lines, skiff mooring",
    "source": "story/islands/villages/lantern_cove.md",
    "needs": ""
@@ -9613,6 +10047,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "kitchen, Ellie's loft, two dog beds pushed together, chart table left by her parents",
    "source": "story/islands/villages/lantern_cove.md",
    "needs": ""
@@ -9632,6 +10067,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "inn; six hammocks and a stew pot",
    "source": "story/islands/villages/lantern_cove.md",
    "needs": ""
@@ -9651,6 +10087,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "general shop",
    "source": "story/islands/villages/lantern_cove.md",
    "needs": ""
@@ -9670,6 +10107,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "Bastian's rooms, an empty shield hook on the wall, spiral stair, lamp room with a view of the whole island",
    "source": "story/islands/villages/lantern_cove.md",
    "needs": ""
@@ -9704,6 +10142,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "mills, pumpkin patch, aqueduct head, goat pen",
    "source": "story/islands/villages/windmill_rise.md",
    "needs": ""
@@ -9723,6 +10162,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "grindstone, flour sacks, loft",
    "source": "story/islands/villages/windmill_rise.md",
    "needs": ""
@@ -9742,6 +10182,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "workbench, robot parts, mint polish, a kettle",
    "source": "story/islands/villages/windmill_rise.md",
    "needs": ""
@@ -9761,6 +10202,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "the spring that feeds the aqueduct, an underground pool that reaches the sea",
    "source": "story/islands/villages/windmill_rise.md",
    "needs": ""
@@ -9785,6 +10227,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "cranes, Dyers' steps, ferry office, *Marigold* memorial",
    "source": "story/islands/villages/brass_quay.md",
    "needs": ""
@@ -9829,6 +10272,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "market, neon awnings, fountain shaped like a teapot",
    "source": "story/islands/villages/brass_quay.md",
    "needs": ""
@@ -9858,6 +10302,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "homes, Dyers' street, rooftop route",
    "source": "story/islands/villages/brass_quay.md",
    "needs": ""
@@ -9882,6 +10327,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "parrot chimes above, sealed cellar below",
    "source": "story/islands/villages/brass_quay.md",
    "needs": ""
@@ -9901,6 +10347,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "contract desk, notice board, long bar",
    "source": "story/islands/villages/brass_quay.md",
    "needs": ""
@@ -9920,6 +10367,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "inn",
    "source": "story/islands/villages/brass_quay.md",
    "needs": ""
@@ -9939,6 +10387,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "weapons, armor and dog harnesses",
    "source": "story/islands/villages/brass_quay.md",
    "needs": ""
@@ -9958,6 +10407,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "dye vats, ribbon racks, Tessa's room upstairs",
    "source": "story/islands/villages/brass_quay.md",
    "needs": ""
@@ -9987,6 +10437,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "boardwalk, hull-houses, gull roosts",
    "source": "story/islands/villages/gullrest.md",
    "needs": ""
@@ -10011,6 +10462,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "slipway, tool wall, half-taken-apart ferry",
    "source": "story/islands/villages/gullrest.md",
    "needs": ""
@@ -10030,6 +10482,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "the ship under canvas",
    "source": "story/islands/villages/gullrest.md",
    "needs": ""
@@ -10049,6 +10502,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "common house in an overturned hull; food and beds",
    "source": "story/islands/villages/gullrest.md",
    "needs": ""
@@ -10093,6 +10547,7 @@
      "from_flag": "core_mistwood_lent"
     }
    ],
+   "opens_with_quest": "",
    "description": "cooking green, cable masts, story stump",
    "source": "story/islands/villages/fernhollow.md",
    "needs": ""
@@ -10112,6 +10567,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "400 drawings of Mount Ignis",
    "source": "story/islands/villages/fernhollow.md",
    "needs": ""
@@ -10131,6 +10587,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "glass-roofed shop and plant library",
    "source": "story/islands/villages/fernhollow.md",
    "needs": ""
@@ -10150,6 +10607,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "inn in a tree, very slightly swaying",
    "source": "story/islands/villages/fernhollow.md",
    "needs": ""
@@ -10179,6 +10637,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "the great tree, terrace gardens, basket-lift head",
    "source": "story/islands/villages/high_ceiba.md",
    "needs": ""
@@ -10198,6 +10657,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "long table, cleaning rota, repaired carvings",
    "source": "story/islands/villages/high_ceiba.md",
    "needs": ""
@@ -10217,6 +10677,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "wheels, sluice gate, conduits; site of sq_tangled_aqueduct",
    "source": "story/islands/villages/high_ceiba.md",
    "needs": ""
@@ -10241,6 +10702,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "cranes, fishing boats, an empty berth for the Prince's ship",
    "source": "story/islands/villages/kingsreach.md",
    "needs": ""
@@ -10285,6 +10747,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "grand stair, flower market, palace garden",
    "source": "story/islands/villages/kingsreach.md",
    "needs": ""
@@ -10309,6 +10772,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "cracked pillars, two plain chairs",
    "source": "story/islands/villages/kingsreach.md",
    "needs": ""
@@ -10328,6 +10792,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "a cluttered sitting room, a shelf of Levi's letters",
    "source": "story/islands/villages/kingsreach.md",
    "needs": ""
@@ -10347,6 +10812,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "drones, sound archive; site of sq_kings_lost_shanty",
    "source": "story/islands/villages/kingsreach.md",
    "needs": ""
@@ -10366,6 +10832,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "inn",
    "source": "story/islands/villages/kingsreach.md",
    "needs": ""
@@ -10385,6 +10852,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "weapons, armor",
    "source": "story/islands/villages/kingsreach.md",
    "needs": ""
@@ -10424,6 +10892,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "domes, tram stop, floating test tanks",
    "source": "story/islands/villages/glasswater.md",
    "needs": ""
@@ -10443,6 +10912,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "books in perfect order, one drawer that is not",
    "source": "story/islands/villages/glasswater.md",
    "needs": ""
@@ -10462,6 +10932,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "inn and only good kitchen",
    "source": "story/islands/villages/glasswater.md",
    "needs": ""
@@ -10481,6 +10952,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "shield-bot, hover-cart; site of sq_rogue_blueprint",
    "source": "story/islands/villages/glasswater.md",
    "needs": ""
@@ -10500,6 +10972,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "dust, a cold stove, an intercepted beacon",
    "source": "story/islands/villages/glasswater.md",
    "needs": ""
@@ -10544,6 +11017,7 @@
      "from_flag": "starlight_open"
     }
    ],
+   "opens_with_quest": "",
    "description": "ring of rafts, the Eye, diving-bell winch",
    "source": "story/islands/villages/driftlight.md",
    "needs": ""
@@ -10563,6 +11037,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "ship mooring; the b16 scene",
    "source": "story/islands/villages/driftlight.md",
    "needs": ""
@@ -10582,6 +11057,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "paper, frames, names on the walls",
    "source": "story/islands/villages/driftlight.md",
    "needs": ""
@@ -10601,6 +11077,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "inn; everything swings gently",
    "source": "story/islands/villages/driftlight.md",
    "needs": ""
@@ -10620,6 +11097,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "two shops under one sail",
    "source": "story/islands/villages/driftlight.md",
    "needs": ""
@@ -10649,6 +11127,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "platforms, hammocks, washing lines, one-way zip-lines",
    "source": "story/islands/villages/skein.md",
    "needs": ""
@@ -10668,6 +11147,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "rope, pulleys, shop",
    "source": "story/islands/villages/skein.md",
    "needs": ""
@@ -10687,6 +11167,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "highest point in the Shoals; old signal relay",
    "source": "story/islands/villages/skein.md",
    "needs": ""
@@ -10711,6 +11192,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "landing ledge, rope, a very determined tomato plant",
    "source": "story/islands/villages/last_light_rock.md",
    "needs": ""
@@ -10735,6 +11217,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "bunk, map table, lamp room at the top",
    "source": "story/islands/villages/last_light_rock.md",
    "needs": ""
@@ -10754,6 +11237,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "flooded lower half; site of sq_sunken_lighthouse",
    "source": "story/islands/villages/last_light_rock.md",
    "needs": ""
@@ -10788,6 +11272,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "campfire ring, warm spring, view north to the islands",
    "source": "story/islands/villages/cinder_landing.md",
    "needs": ""
@@ -10807,6 +11292,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "bunks, counter, the steward",
    "source": "story/islands/villages/cinder_landing.md",
    "needs": ""
@@ -10826,6 +11312,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "two cots, instruments, the journal, a tent flap about to be opened",
    "source": "story/islands/villages/cinder_landing.md",
    "needs": ""
@@ -10855,6 +11342,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "street, market square, wall that Kate climbs",
    "source": "story/islands/villages/ashmere.md",
    "needs": ""
@@ -10874,6 +11362,7 @@
      "from_flag": ""
     }
    ],
+   "opens_with_quest": "",
    "description": "a lesson on the tides on the board, half a word written",
    "source": "story/islands/villages/ashmere.md",
    "needs": ""
@@ -10895,7 +11384,8 @@
      "from_flag": ""
     }
    ],
-   "source": "story/islands/progression.md"
+   "source": "story/islands/progression.md",
+   "opens_with_quest": ""
   },
   {
    "id": "map_cay_long_nap",
@@ -10914,7 +11404,8 @@
      "from_flag": ""
     }
    ],
-   "source": "story/islands/progression.md"
+   "source": "story/islands/progression.md",
+   "opens_with_quest": ""
   },
   {
    "id": "map_cay_marigold",
@@ -10933,7 +11424,8 @@
      "from_flag": ""
     }
    ],
-   "source": "story/islands/progression.md"
+   "source": "story/islands/progression.md",
+   "opens_with_quest": ""
   },
   {
    "id": "map_cay_first_step",
@@ -10952,7 +11444,8 @@
      "from_flag": ""
     }
    ],
-   "source": "story/islands/progression.md"
+   "source": "story/islands/progression.md",
+   "opens_with_quest": ""
   }
  ],
  "chests": [
@@ -10963,7 +11456,12 @@
    "count": 3,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "champ"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "Champ smells the gap in the sea-grapes",
    "source": "story/islands/01_verbena_cay.md"
   },
@@ -10974,7 +11472,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "sophie"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "Sophie clears the log",
    "source": "story/islands/01_verbena_cay.md"
   },
@@ -10985,7 +11488,10 @@
    "count": 2,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "the fourth moss clump",
    "source": "story/islands/01_verbena_cay.md"
   },
@@ -10996,7 +11502,10 @@
    "count": 0,
    "marks": 80,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "on the main path",
    "source": "story/islands/01_verbena_cay.md"
   },
@@ -11009,7 +11518,10 @@
    "needs": [
     "sky_thruster_part"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "shallow reef pocket, needs `sky_thruster_part`; return visit",
    "source": "story/islands/01_verbena_cay.md"
   },
@@ -11020,7 +11532,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "champ"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "inside a wreck, found by Champ",
    "source": "story/islands/02_port_brass.md"
   },
@@ -11031,7 +11548,10 @@
    "count": 0,
    "marks": 200,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "under the old cannon",
    "source": "story/islands/02_port_brass.md"
   },
@@ -11042,7 +11562,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "tessa"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "top gear, Tessa only",
    "source": "story/islands/02_port_brass.md"
   },
@@ -11053,7 +11578,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "water at low",
    "source": "story/islands/02_port_brass.md"
   },
@@ -11064,7 +11592,10 @@
    "count": 2,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "water at high",
    "source": "story/islands/02_port_brass.md"
   },
@@ -11075,7 +11606,12 @@
    "count": 2,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "tessa"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "rope-bridge ledge, Tessa",
    "source": "story/islands/03_mistwood_isle.md"
   },
@@ -11086,7 +11622,12 @@
    "count": 0,
    "marks": 350,
    "needs": [],
+   "needs_party": [
+    "kate"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "Kate asks a statue nicely",
    "source": "story/islands/03_mistwood_isle.md"
   },
@@ -11097,7 +11638,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "sophie"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "under the third water wheel, Sophie",
    "source": "story/islands/03_mistwood_isle.md"
   },
@@ -11108,7 +11654,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "behind a mirror",
    "source": "story/islands/03_mistwood_isle.md"
   },
@@ -11119,7 +11668,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "wedged in the hollow back of a statue; Corin recognizes the maker",
    "source": "story/islands/03_mistwood_isle.md"
   },
@@ -11130,7 +11682,10 @@
    "count": 2,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "sq_dino_sitting_duty_done",
+   "from_quest": "",
+   "from_step": 0,
    "how": "after sq_dino_sitting_duty",
    "source": "story/islands/03_mistwood_isle.md"
   },
@@ -11141,7 +11696,10 @@
    "count": 0,
    "marks": 700,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "a sea chest from Levi's lost ship, washed in on the reef; he asks to carry it himself",
    "source": "story/islands/04_crownhaven_atoll.md"
   },
@@ -11154,7 +11712,10 @@
    "needs": [
     "canopy_vault"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "under the tram line, `canopy_vault`",
    "source": "story/islands/04_crownhaven_atoll.md"
   },
@@ -11165,7 +11726,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "behind the door that closes when you open the main one",
    "source": "story/islands/04_crownhaven_atoll.md"
   },
@@ -11176,7 +11740,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "jen"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "Jen decodes a drawer",
    "source": "story/islands/04_crownhaven_atoll.md"
   },
@@ -11189,7 +11758,10 @@
    "needs": [
     "sky_thruster_part"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "dry sandbar, needs `sky_thruster_part`",
    "source": "story/islands/04_crownhaven_atoll.md"
   },
@@ -11200,7 +11772,10 @@
    "count": 0,
    "marks": 1200,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "visible only at night, where no footprints glow",
    "source": "story/islands/05_starlight_shoals.md"
   },
@@ -11211,7 +11786,12 @@
    "count": 2,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "champ"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "side vent, Champ",
    "source": "story/islands/05_starlight_shoals.md"
   },
@@ -11222,7 +11802,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "tessa"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "ledge between the second and third prism, Tessa",
    "source": "story/islands/05_starlight_shoals.md"
   },
@@ -11233,7 +11818,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "ellie"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "beneath the empty seat; Ellie asks first",
    "source": "story/islands/05_starlight_shoals.md"
   },
@@ -11244,7 +11834,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "top of the sixth tower",
    "source": "story/islands/05_starlight_shoals.md"
   },
@@ -11255,7 +11848,10 @@
    "count": 0,
    "marks": 2000,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "salvage inside a whirlpool, storm prow",
    "source": "story/islands/06_obsidian_channel.md"
   },
@@ -11268,7 +11864,10 @@
    "needs": [
     "canopy_vault"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "broken stair, `canopy_vault`",
    "source": "story/islands/06_obsidian_channel.md"
   },
@@ -11281,7 +11880,10 @@
    "needs": [
     "heavy_haul"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "under rubble, `heavy_haul`",
    "source": "story/islands/06_obsidian_channel.md"
   },
@@ -11292,7 +11894,10 @@
    "count": 3,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "on the main path, given freely",
    "source": "story/islands/06_obsidian_channel.md"
   },
@@ -11303,7 +11908,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "champ"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "buried; Champ finds his own",
    "source": "story/islands/07_mount_ignis.md"
   },
@@ -11314,7 +11924,10 @@
    "count": 2,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "behind a cinder drift",
    "source": "story/islands/07_mount_ignis.md"
   },
@@ -11325,7 +11938,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "kate"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "cracked vent; Kate has to be lifted up",
    "source": "story/islands/07_mount_ignis.md"
   },
@@ -11336,7 +11954,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "tessa"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "crane cab, Tessa",
    "source": "story/islands/07_mount_ignis.md"
   },
@@ -11347,7 +11970,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "sophie"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "under the pump block, Sophie",
    "source": "story/islands/07_mount_ignis.md"
   },
@@ -11358,7 +11986,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "jen"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "sealed Tidewright locker, Jen",
    "source": "story/islands/07_mount_ignis.md"
   },
@@ -11369,7 +12002,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "behind the wyrm",
    "source": "story/islands/07_mount_ignis.md"
   },
@@ -11380,7 +12016,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "lower bridge",
    "source": "story/islands/07_mount_ignis.md"
   },
@@ -11391,7 +12030,12 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [
+    "ellie"
+   ],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "growing out of the rock beside the bench; it lets go when Ellie asks",
    "source": "story/islands/07_mount_ignis.md"
   },
@@ -11402,7 +12046,10 @@
    "count": 2,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "top of the stair",
    "source": "story/islands/villages/lantern_cove.md"
   },
@@ -11413,7 +12060,10 @@
    "count": 0,
    "marks": 30,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "Ellie's own piggy bank; she says sorry to it",
    "source": "story/islands/villages/lantern_cove.md"
   },
@@ -11426,7 +12076,10 @@
    "needs": [
     "scent_trail"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "buried under the net-shed, found with `scent_trail`",
    "source": "story/islands/villages/lantern_cove.md"
   },
@@ -11437,7 +12090,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "loft ladder",
    "source": "story/islands/villages/windmill_rise.md"
   },
@@ -11448,7 +12104,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "sq_runaway_shell_bots",
+   "from_step": 3,
    "how": "after the turtle moves",
    "source": "story/islands/villages/windmill_rise.md"
   },
@@ -11459,7 +12118,10 @@
    "count": 0,
    "marks": 150,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "awning route",
    "source": "story/islands/villages/brass_quay.md"
   },
@@ -11472,7 +12134,10 @@
    "needs": [
     "harbor_shortcut"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "Corin's `harbor_shortcut` behind the bar",
    "source": "story/islands/villages/brass_quay.md"
   },
@@ -11483,7 +12148,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
-   "from_flag": "",
+   "needs_party": [],
+   "from_flag": "sq_clockwork_parrot_chorus_done",
+   "from_quest": "",
+   "from_step": 0,
    "how": "top balcony after the chorus quest",
    "source": "story/islands/villages/brass_quay.md"
   },
@@ -11494,7 +12162,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "inside the half-broken ferry",
    "source": "story/islands/villages/gullrest.md"
   },
@@ -11507,7 +12178,10 @@
    "needs": [
     "canopy_vault"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "in the gull roost, `canopy_vault`",
    "source": "story/islands/villages/gullrest.md"
   },
@@ -11518,7 +12192,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "under drawing number 212, which is upside down",
    "source": "story/islands/villages/fernhollow.md"
   },
@@ -11531,7 +12208,10 @@
    "needs": [
     "canopy_vault"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "tree-level path, `canopy_vault`",
    "source": "story/islands/villages/fernhollow.md"
   },
@@ -11544,7 +12224,10 @@
    "needs": [
     "canopy_vault"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "high branch, `canopy_vault`",
    "source": "story/islands/villages/high_ceiba.md"
   },
@@ -11555,7 +12238,10 @@
    "count": 0,
    "marks": 600,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "sq_tangled_aqueduct",
+   "from_step": 4,
    "how": "drained channel after step 4",
    "source": "story/islands/villages/high_ceiba.md"
   },
@@ -11568,7 +12254,10 @@
    "needs": [
     "canopy_vault"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "third terrace, `canopy_vault`",
    "source": "story/islands/villages/kingsreach.md"
   },
@@ -11581,7 +12270,10 @@
    "needs": [
     "heavy_lift"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "behind the largest display, `heavy_lift`",
    "source": "story/islands/villages/kingsreach.md"
   },
@@ -11594,7 +12286,10 @@
    "needs": [
     "scent_trail"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "under the empty berth, `scent_trail`",
    "source": "story/islands/villages/kingsreach.md"
   },
@@ -11607,7 +12302,10 @@
    "needs": [
     "scent_trail"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "in a floating tank, `scent_trail`",
    "source": "story/islands/villages/glasswater.md"
   },
@@ -11620,7 +12318,10 @@
    "needs": [
     "heavy_lift"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "behind the cart, `heavy_lift`",
    "source": "story/islands/villages/glasswater.md"
   },
@@ -11631,7 +12332,10 @@
    "count": 0,
    "marks": 100,
    "needs": [],
+   "needs_party": [],
    "from_flag": "starlight_open",
+   "from_quest": "",
+   "from_step": 0,
    "how": "from b14: the purse Corin left. Taking it makes Jen go quiet.",
    "source": "story/islands/villages/glasswater.md"
   },
@@ -11642,7 +12346,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "behind the paper racks",
    "source": "story/islands/villages/driftlight.md"
   },
@@ -11653,7 +12360,10 @@
    "count": 0,
    "marks": 900,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "under the Eye, during the diving-bell ride",
    "source": "story/islands/villages/driftlight.md"
   },
@@ -11664,7 +12374,10 @@
    "count": 3,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "lowest platform, reached only from the highest",
    "source": "story/islands/villages/skein.md"
   },
@@ -11675,7 +12388,10 @@
    "count": 0,
    "marks": 1000,
    "needs": [],
-   "from_flag": "",
+   "needs_party": [],
+   "from_flag": "sq_zip_line_showdown_done",
+   "from_quest": "",
+   "from_step": 0,
    "how": "after the quest, with lines running both ways",
    "source": "story/islands/villages/skein.md"
   },
@@ -11686,7 +12402,10 @@
    "count": 3,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "second drained floor",
    "source": "story/islands/villages/last_light_rock.md"
   },
@@ -11697,7 +12416,10 @@
    "count": 0,
    "marks": 1,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "Eudora's emergency fund",
    "source": "story/islands/villages/last_light_rock.md"
   },
@@ -11708,7 +12430,10 @@
    "count": 1,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "Brindlewick has been keeping it for the tenth guest",
    "source": "story/islands/villages/cinder_landing.md"
   },
@@ -11719,7 +12444,10 @@
    "count": 0,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "a parcel with Ellie's name on it, for her birthday. She leaves it shut until b30.",
    "source": "story/islands/villages/cinder_landing.md"
   },
@@ -11730,7 +12458,10 @@
    "count": 3,
    "marks": 0,
    "needs": [],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "the upper gate, in a traveler's box marked \"for whoever needs it\"",
    "source": "story/islands/villages/ashmere.md"
   },
@@ -11743,7 +12474,10 @@
    "needs": [
     "ship_glider_sails"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "a rock that whistles",
    "source": "story/islands/progression.md"
   },
@@ -11756,7 +12490,10 @@
    "needs": [
     "ship_glider_sails"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "one hammock, nobody's; Sophie takes it",
    "source": "story/islands/progression.md"
   },
@@ -11769,7 +12506,10 @@
    "needs": [
     "sea_glass_map"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "wild marigolds around a small lifebuoy",
    "source": "story/islands/progression.md"
   },
@@ -11782,7 +12522,10 @@
    "needs": [
     "sea_glass_map"
    ],
+   "needs_party": [],
    "from_flag": "",
+   "from_quest": "",
+   "from_step": 0,
    "how": "a Tidewright footprint in stone, child-sized",
    "source": "story/islands/progression.md"
   }
@@ -11818,7 +12561,7 @@
      "role": "retired lighthouse keeper, last Warden; lives at Cove Lighthouse and gardens here"
     }
    ],
-   "personality": "few words, long pauses, dry",
+   "personality": "few words, long pauses, dry; apologizes to furniture, which is how he and Caelen got along at once",
    "want": "to have done right by the boy",
    "pose": "",
    "source": "story/islands/villages/lantern_cove.md"
@@ -12704,8 +13447,8 @@
     }
    ],
    "personality": "see the journal",
-   "want": "reaching for the tent flap",
-   "pose": "",
+   "want": "",
+   "pose": "reaching for the tent flap",
    "source": "story/islands/villages/cinder_landing.md"
   },
   {
@@ -12719,8 +13462,8 @@
     }
    ],
    "personality": "see the journal",
-   "want": "pencil in hand, mid-joke",
-   "pose": "",
+   "want": "",
+   "pose": "pencil in hand, mid-joke",
    "source": "story/islands/villages/cinder_landing.md"
   },
   {
@@ -12827,6 +13570,12 @@
      "item": "it_sun_pepper",
      "price": 120,
      "from_flag": "core_verbena_lent",
+     "until_flag": ""
+    },
+    {
+     "item": "it_cove_stew",
+     "price": 90,
+     "from_flag": "sq_runaway_shell_bots_done",
      "until_flag": ""
     }
    ],
@@ -13068,7 +13817,7 @@
     {
      "item": "moss_mantle",
      "price": 980,
-     "from_flag": "core_crownhaven_lent",
+     "from_flag": "crownhaven_reached",
      "until_flag": ""
     }
    ],
@@ -13194,7 +13943,7 @@
     {
      "item": "static_ground_pin",
      "price": 1100,
-     "from_flag": "core_crownhaven_lent",
+     "from_flag": "crownhaven_reached",
      "until_flag": ""
     }
    ],
@@ -13452,6 +14201,8 @@
    "marks": 4,
    "phases": [],
    "source": "story/islands/01_verbena_cay.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13489,6 +14240,8 @@
    "marks": 14,
    "phases": [],
    "source": "story/islands/01_verbena_cay.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13526,6 +14279,8 @@
    "marks": 15,
    "phases": [],
    "source": "story/islands/01_verbena_cay.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13561,6 +14316,8 @@
    "marks": 15,
    "phases": [],
    "source": "story/islands/01_verbena_cay.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13623,6 +14380,8 @@
     }
    ],
    "source": "story/islands/01_verbena_cay.md",
+   "fight_text": "A harbor-dredging crab the size of a cottage, patched for decades by villagers and hijacked by the siphon. The village children used to ride on it. It is a machine doing the wrong job, not a villain, and it wakes up friendly afterward.",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13660,6 +14419,8 @@
    "marks": 26,
    "phases": [],
    "source": "story/islands/02_port_brass.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13695,6 +14456,8 @@
    "marks": 30,
    "phases": [],
    "source": "story/islands/02_port_brass.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13732,6 +14495,8 @@
    "marks": 43,
    "phases": [],
    "source": "story/islands/02_port_brass.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13769,6 +14534,8 @@
    "marks": 17,
    "phases": [],
    "source": "story/islands/02_port_brass.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13806,6 +14573,8 @@
    "marks": 39,
    "phases": [],
    "source": "story/islands/02_port_brass.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13843,6 +14612,8 @@
    "marks": 307,
    "phases": [],
    "source": "story/islands/02_port_brass.md",
+   "fight_text": "A clockwork bird the size of a cart, on the terraces in b06. It hops between three awnings and dives. Attack the awning it is about to land on to make it fall and lose a turn. Tessa joins the battle in the second round.",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13917,6 +14688,8 @@
     }
    ],
    "source": "story/islands/02_port_brass.md",
+   "fight_text": "A dock crane whose hook, winch and lamp each act separately.",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13954,6 +14727,8 @@
    "marks": 68,
    "phases": [],
    "source": "story/islands/03_mistwood_isle.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -13991,6 +14766,8 @@
    "marks": 27,
    "phases": [],
    "source": "story/islands/03_mistwood_isle.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14028,6 +14805,8 @@
    "marks": 60,
    "phases": [],
    "source": "story/islands/03_mistwood_isle.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14065,6 +14844,8 @@
    "marks": 66,
    "phases": [],
    "source": "story/islands/03_mistwood_isle.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14102,6 +14883,8 @@
    "marks": 73,
    "phases": [],
    "source": "story/islands/03_mistwood_isle.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14164,6 +14947,8 @@
     }
    ],
    "source": "story/islands/03_mistwood_isle.md",
+   "fight_text": "Holding back when it offers an open hand is the temple's lesson in battle form.",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14201,6 +14986,8 @@
    "marks": 93,
    "phases": [],
    "source": "story/islands/04_crownhaven_atoll.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14238,6 +15025,8 @@
    "marks": 116,
    "phases": [],
    "source": "story/islands/04_crownhaven_atoll.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14275,6 +15064,8 @@
    "marks": 100,
    "phases": [],
    "source": "story/islands/04_crownhaven_atoll.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14312,6 +15103,8 @@
    "marks": 108,
    "phases": [],
    "source": "story/islands/04_crownhaven_atoll.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14349,6 +15142,8 @@
    "marks": 58,
    "phases": [],
    "source": "story/islands/04_crownhaven_atoll.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14419,6 +15214,8 @@
     }
    ],
    "source": "story/islands/04_crownhaven_atoll.md",
+   "fight_text": "A security machine that has been ordered to protect the vault from everyone, including the people it was built for.",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14456,6 +15253,8 @@
    "marks": 150,
    "phases": [],
    "source": "story/islands/05_starlight_shoals.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14493,6 +15292,8 @@
    "marks": 159,
    "phases": [],
    "source": "story/islands/05_starlight_shoals.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14530,6 +15331,8 @@
    "marks": 168,
    "phases": [],
    "source": "story/islands/05_starlight_shoals.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14567,6 +15370,8 @@
    "marks": 222,
    "phases": [],
    "source": "story/islands/05_starlight_shoals.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14604,6 +15409,8 @@
    "marks": 89,
    "phases": [],
    "source": "story/islands/05_starlight_shoals.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14678,6 +15485,8 @@
     }
    ],
    "source": "story/islands/05_starlight_shoals.md",
+   "fight_text": "A storm elemental in the shape of a great ray, dark except for its edges.",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14715,6 +15524,8 @@
    "marks": 219,
    "phases": [],
    "source": "story/islands/06_obsidian_channel.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14752,6 +15563,8 @@
    "marks": 219,
    "phases": [],
    "source": "story/islands/06_obsidian_channel.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14789,6 +15602,8 @@
    "marks": 230,
    "phases": [],
    "source": "story/islands/06_obsidian_channel.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14826,6 +15641,8 @@
    "marks": 302,
    "phases": [],
    "source": "story/islands/06_obsidian_channel.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14863,6 +15680,8 @@
    "marks": 264,
    "phases": [],
    "source": "story/islands/07_mount_ignis.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14900,6 +15719,8 @@
    "marks": 276,
    "phases": [],
    "source": "story/islands/07_mount_ignis.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14937,6 +15758,8 @@
    "marks": 289,
    "phases": [],
    "source": "story/islands/07_mount_ignis.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -14974,6 +15797,8 @@
    "marks": 301,
    "phases": [],
    "source": "story/islands/07_mount_ignis.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -15011,6 +15836,8 @@
    "marks": 392,
    "phases": [],
    "source": "story/islands/07_mount_ignis.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -15048,8 +15875,10 @@
    "marks": 3085,
    "phases": [],
    "source": "story/islands/07_mount_ignis.md",
+   "fight_text": "If `sq_lava_lizard_friend_done` is set there is no battle: the gecko is her baby, and Kate pats her on the nose. The drop is then given as a gift. Otherwise the wyrm fights until 25% HP and leaves alive. Every third turn she breathes in, and any water attack then cancels the blast.",
+   "ends_at_hp_percent": 25,
+   "friendly_after": "sq_lava_lizard_friend_done",
    "abilities": [],
-   "ends_at_hp_percent": 0,
    "locked_party": [],
    "unwinnable": false,
    "ends_after_rounds": 0,
@@ -15110,6 +15939,8 @@
     }
    ],
    "source": "story/islands/07_mount_ignis.md",
+   "fight_text": "",
+   "friendly_after": "",
    "abilities": [],
    "ends_at_hp_percent": 0,
    "locked_party": [],
@@ -15185,7 +16016,9 @@
    "unwinnable": false,
    "ends_after_rounds": 0,
    "can_game_over": true,
-   "source": "story/characters/corin.md"
+   "source": "story/characters/corin.md",
+   "fight_text": "Numbers and abilities are in `characters/corin.md` section 12. The battle ends when he reaches 40% HP.\nAt 40% he stops, sees that he cannot win and looks at the brace. The scene takes over. There is no reward.",
+   "friendly_after": ""
   },
   {
    "id": "boss_corin_gate",
@@ -15230,7 +16063,9 @@
    "unwinnable": false,
    "ends_after_rounds": 0,
    "can_game_over": true,
-   "source": "story/characters/corin.md"
+   "source": "story/characters/corin.md",
+   "fight_text": "Numbers and abilities are in `characters/corin.md` section 12. He fights with his back to the door the whole time and never steps away from it. At 0% the battle does not end by itself: the command menu shows Attack and one new command, **Hold out the compass**. Attack does nothing. Ellie lowers her staff every time.",
+   "friendly_after": ""
   },
   {
    "id": "scripted_varek_first_meeting",
@@ -15245,8 +16080,14 @@
    "resistance": 0,
    "speed": 0,
    "attack_element": "physical",
-   "weak_to": [],
-   "resists": [],
+   "weak_to": [
+    "light",
+    "nature"
+   ],
+   "resists": [
+    "static",
+    "physical"
+   ],
    "affinity_changes": false,
    "ability_name": "",
    "ability_text": "",
@@ -15266,7 +16107,9 @@
    "unwinnable": true,
    "ends_after_rounds": 3,
    "can_game_over": false,
-   "source": "story/characters/varek.md"
+   "source": "story/characters/varek.md",
+   "fight_text": "Three rounds on the long dock. Its data is in `characters/varek.md` section 12. Round one, he waits. Round two, Null Decree. Round three, `harpoon_drag` on Caelen, who has stepped in front of someone. Then Varek lowers his weapon and starts talking. The party cannot fall below 1 HP and cannot win. No items are lost.",
+   "friendly_after": ""
   },
   {
    "id": "boss_varek_tide_engine",
@@ -15354,7 +16197,9 @@
    "unwinnable": false,
    "ends_after_rounds": 0,
    "can_game_over": true,
-   "source": "story/characters/varek.md"
+   "source": "story/characters/varek.md",
+   "fight_text": "Numbers and phases are in `characters/varek.md` section 12. This is what the arena does.\n| phase | the arena | the Set meter |\n| 1. The Admiral | the stone balcony in front of the Engine; clear floor | rises 1% each round |\n| 2. The Harness | cables lift Varek into the Engine; five lights for five cores shine on him; at half health Corin tears out the relay, and the lights go out one at a time as each island's tune plays | rises 2% each round, falls 15% when the relay breaks |\n| 3. The Last Order | the floor is breaking into rings; the sky is getting light | rises 2% each round, falls 1% for each different member who acts |\nThe starting value comes from the Hope Gauge (canon 3.2). The rises and falls in this table are starting values for tuning. At 100% the battle is lost and can be retried from its beginning.",
+   "friendly_after": ""
   }
  ],
  "encounters": [

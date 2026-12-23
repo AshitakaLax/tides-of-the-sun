@@ -8,5 +8,6 @@ id = "ch_ss_01"
 map = "map_shoals_flats"
 marks = 1200
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "visible only at night, where no footprints glow"
 source = "story/islands/05_starlight_shoals.md"

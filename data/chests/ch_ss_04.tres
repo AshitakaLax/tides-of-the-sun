@@ -9,5 +9,6 @@ map = "map_prism_hall"
 item = "coral_crook"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray("ellie")
 how = "beneath the empty seat; Ellie asks first"
 source = "story/islands/05_starlight_shoals.md"

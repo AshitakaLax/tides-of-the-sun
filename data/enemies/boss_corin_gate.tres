@@ -18,5 +18,6 @@ speed = 60
 weak_to = PackedStringArray("light", "nature")
 resists = PackedStringArray("static")
 abilities = PackedStringArray("bind_arc", "shadow_step", "crimson_flurry", "crosscurrent")
+fight_text = "Numbers and abilities are in `characters/corin.md` section 12. He fights with his back to the door the whole time and never steps away from it. At 0% the battle does not end by itself: the command menu shows Attack and one new command, **Hold out the compass**. Attack does nothing. Ellie lowers her staff every time."
 locked_party = PackedStringArray("ellie")
 source = "story/characters/corin.md"

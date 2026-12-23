@@ -8,5 +8,6 @@ id = "ch_lc_02"
 map = "map_odile_cottage"
 marks = 30
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "Ellie's own piggy bank; she says sorry to it"
 source = "story/islands/villages/lantern_cove.md"

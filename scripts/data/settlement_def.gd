@@ -13,7 +13,9 @@ extends Resource
 @export var palette: Dictionary[String, Color] = {}
 @export var inn_name: String = ""
 @export var inn_price: int = 0
+## The inn is free once both of these flags are set.
 @export var inn_free_after: String = ""
+@export var inn_free_from: String = ""
 @export var service_notes: Dictionary[String, String] = {}
 @export var states: Array[PlaceState] = []
 @export var source: String = ""

@@ -9,5 +9,6 @@ map = "map_sea_cave_mouth"
 item = "copper_band"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray("sophie")
 how = "Sophie clears the log"
 source = "story/islands/01_verbena_cay.md"

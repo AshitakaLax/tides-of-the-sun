@@ -9,5 +9,6 @@ map = "map_glasswater"
 item = "it_reef_tonic"
 count = 2
 needs = PackedStringArray("scent_trail")
+needs_party = PackedStringArray()
 how = "in a floating tank, `scent_trail`"
 source = "story/islands/villages/glasswater.md"

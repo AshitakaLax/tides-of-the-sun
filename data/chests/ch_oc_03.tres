@@ -9,5 +9,6 @@ map = "map_channel_towers"
 item = "it_storm_broth"
 count = 3
 needs = PackedStringArray("heavy_haul")
+needs_party = PackedStringArray()
 how = "under rubble, `heavy_haul`"
 source = "story/islands/06_obsidian_channel.md"

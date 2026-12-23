@@ -4,7 +4,7 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 
 | # | milestone | status | branch | suggested release |
 |---|---|---|---|---|
-| 0 | Foundation | in progress | `milestone-0-foundation` | none |
+| 0 | Foundation | done | `milestone-0-foundation` | none |
 | 1 | Verbena Cay | not started |  | v0.1.0 |
 | 2 | Port Brass | not started |  | v0.2.0 |
 | 3 | Mistwood Isle | not started |  | v0.3.0 |
@@ -40,7 +40,7 @@ the strict asset checks for it, so do that last.
 - [x] `CLAUDE.md`, this file, `docs/DECISIONS.md`, `docs/ASSETS.csv`, `docs/android_build.md`
 - [x] Android export preset without a key path or password
 - [x] Release workflow and pull request workflow
-- [ ] Debug APK from the pull request's CI
+- [x] Debug APK from the pull request's CI
 
 ## Milestone 1: Verbena Cay
 
@@ -87,18 +87,18 @@ the strict asset checks for it, so do that last.
 
 - [ ] Characters: `ellie`, `champ`, `sophie`, `caelen`
 - [ ] Looks: `ellie_default`, `champ_unlit`, `champ_default`, `sophie_unlit`, `sophie_default`, `sophie_ironwood`, `caelen_pier`
-- [ ] Abilities: `wild_call_seabird`, `tide_mend`, `moss_glow`, `sidestep`, `brindle_dash`, `ankle_nip`, `scent_trail`, `stand_fast`, `power_slam`, `bone_cracker`, `heavy_haul`, `guardians_cover`, `shield_bash`, `brace`
+- [ ] Abilities: `wild_call_seabird`, `tide_mend`, `moss_glow`, `sidestep`, `brindle_dash`, `ankle_nip`, `scent_trail`, `stand_fast`, `power_slam`, `bone_cracker`, `heavy_haul`, `guardians_cover`, `shield_bash`, `brace`, `wild_call_sea_turtle`
 - [ ] Enemies: `en_tide_slime`, `en_stray_crab_bot`, `en_wind_imp`, `en_grey_gull`
 - [ ] Bosses: `boss_old_clamps`
-- [ ] Items: `it_mango`, `it_golden_mango`, `it_pumpkin_loaf`, `it_coconut_water`, `it_aloe_salve`, `it_sun_pepper`
+- [ ] Items: `it_mango`, `it_golden_mango`, `it_pumpkin_loaf`, `it_coconut_water`, `it_aloe_salve`, `it_sun_pepper`, `it_cove_stew`
 - [ ] Gear: `lantern_branch`, `cove_tunic`, `squires_sunguard`, `sun_crest_cuirass`, `good_teeth`, `compass_rose_harness`, `better_teeth`, `sunstone_harness`, `copper_band`, `shell_charm`, `ironwood_collar`
 - [ ] Key items: `tide_compass`, `sun_shield`, `core_verbena`
 
 ### Music
 
-- [ ] `mus_title`, `mus_verbena_cay`, `mus_verbena_quiet`, `mus_sea_cave`, `mus_theme_ellie`, `mus_theme_caelen`, `mus_theme_dogs`, `mus_battle`, `mus_boss`, `mus_victory`, `mus_defeat`
+- [ ] `mus_title`, `mus_verbena_cay`, `mus_verbena_quiet`, `mus_sea_cave`, `mus_theme_ellie`, `mus_theme_caelen`, `mus_theme_dogs`, `mus_battle`, `mus_boss`, `mus_victory`, `mus_defeat`, `mus_theme_dogs_slow`
 
-Named here, because the documents describe these tracks without an id: mus_title, mus_battle, mus_boss, mus_victory, mus_defeat.
+Named here, because the documents describe these tracks without an id: mus_title, mus_battle, mus_boss, mus_victory, mus_defeat, mus_theme_dogs_slow.
 
 ### Systems and work
 
@@ -116,6 +116,12 @@ Named here, because the documents describe these tracks without an id: mus_title
 - [ ] Scripted player: one run that skips every quest, one that does them all
 - [ ] Battle simulator with fixed seeds
 - [ ] First sailing, to the edge of Port Brass
+- [ ] Map builder from text grids, and the music synthesizer with its checks
+- [ ] Debug jump to any map, beat or battle
+- [ ] A basic shop, the inn, save points and the healing pool
+- [ ] Hope Gauge, counting from the first quest
+- [ ] Moss Gallery: dark moss to relight, and snails as stepping stones
+- [ ] The turtle in Spring Cave, calmed by waiting; the logs moved in the right order; Bastian's tea
 
 ## Milestone 2: Port Brass
 
@@ -162,11 +168,11 @@ Named here, because the documents describe these tracks without an id: mus_title
 
 - [ ] Characters: `tessa`, `corin`
 - [ ] Looks: `caelen_default`, `tessa_default`, `corin_harbor`
-- [ ] Abilities: `wild_call_sea_turtle`, `trade_wind`, `come_on_howl`, `big_lean`, `ward_of_light`, `sun_blade`, `canopy_step`, `quick_flick`, `ribbon_call_kittens`, `ribbon_call_teacup_bear`, `ribbon_snare`, `canopy_vault`, `hook_feint`, `harbor_step`, `twin_hook_flurry`, `harbor_shortcut`
+- [ ] Abilities: `trade_wind`, `come_on_howl`, `big_lean`, `ward_of_light`, `sun_blade`, `canopy_step`, `quick_flick`, `ribbon_call_kittens`, `ribbon_call_teacup_bear`, `ribbon_snare`, `canopy_vault`, `hook_feint`, `harbor_step`, `twin_hook_flurry`, `harbor_shortcut`, `undertow`
 - [ ] Sea-Syncs: `old_faithfuls`, `dog_pile`, `harbor_rivals`, `ribbon_tempest`
 - [ ] Enemies: `en_rogue_parrot`, `en_dock_bandit`, `en_bandit_bruiser`, `en_neon_moth`, `en_gear_mite`
 - [ ] Bosses: `miniboss_magpie`, `boss_crane_colossus`
-- [ ] Items: `it_cove_stew`, `it_storm_broth`, `it_reef_tonic`, `it_wake_up_bell`, `it_driftglass`, `it_smoke_shell`
+- [ ] Items: `it_storm_broth`, `it_reef_tonic`, `it_wake_up_bell`, `it_driftglass`, `it_smoke_shell`
 - [ ] Gear: `brassrim_sunguard`, `brass_fangs`, `courier_ribbon`, `bell_and_star_vest`, `dockside_hooks`, `harbor_coat`, `quilted_vest`, `riveted_mail`, `dockhand_harness`, `bell_anklet`, `feather_boots`
 - [ ] Key items: `compass_chain`, `core_port_brass`, `harmonic_tuner`
 - [ ] Ship upgrades: `ship_paddle_engine`
@@ -185,6 +191,13 @@ Named here, because the documents describe these tracks without an id: mus_title
 - [ ] Camp scenes
 - [ ] Neon night on every second evening visit
 - [ ] Field skills: Corin's harbor shortcut and Tessa's canopy vault
+- [ ] Text for every beat, person, story state, shop and sign
+- [ ] Gear Hall: moving floors and three levers. Tide Canal: three water levels
+- [ ] Bosses with parts: the Magpie's awnings, and the crane's hook, winch and lamp
+- [ ] The chase in b06 over three screens
+- [ ] Rooftop race against 75 seconds, with falling parcels
+- [ ] Finding a note by its volume, and playing three notes back
+- [ ] Cosmetic sails, and 15% off in Port Brass after the race
 
 ## Milestone 3: Mistwood Isle
 
@@ -216,7 +229,7 @@ Named here, because the documents describe these tracks without an id: mus_title
 - [ ] `map_canopy_inn` The Low Branch: people `npc_oriel`
 - [ ] `map_high_ceiba` High Ceiba: people `npc_yara`, `npc_ilan`, `npc_old_tomasa`; chests `ch_hc_01`
 - [ ] `map_keepers_hall` The Keepers' Hall: people `keeper_amaro`, `npc_little_sefa`
-- [ ] `map_ceiba_aqueduct` The Old Waterworks: chests `ch_hc_02`
+- [ ] `map_ceiba_aqueduct` The Old Waterworks
 
 ### Places and how they change
 
@@ -229,7 +242,7 @@ Named here, because the documents describe these tracks without an id: mus_title
 
 - [ ] Characters: `kate`
 - [ ] Looks: `kate_default`
-- [ ] Abilities: `wild_call_monkeys`, `living_current`, `double_dash`, `ground_shaker`, `steady_ground`, `ribbon_call_star_sprite`, `undertow`, `keep_up`, `hi_there`, `amber_spark`, `dino_call_raptor`, `dino_call_triceratops`, `friend_to_everyone`
+- [ ] Abilities: `wild_call_monkeys`, `living_current`, `double_dash`, `ground_shaker`, `steady_ground`, `ribbon_call_star_sprite`, `keep_up`, `hi_there`, `amber_spark`, `dino_call_raptor`, `dino_call_triceratops`, `friend_to_everyone`
 - [ ] Sea-Syncs: `zoomies`, `dino_stampede`
 - [ ] Enemies: `en_vine_golem`, `en_static_beetle`, `en_dart_frog`, `en_cable_snake`, `en_stone_attendant`
 - [ ] Bosses: `boss_rootbound_idol`
@@ -247,6 +260,11 @@ Named here, because the documents describe these tracks without an id: mus_title
 - [ ] Two-team dungeon: splitting the party in the temple
 - [ ] Befriending: Kate's way to end some battles
 - [ ] Rain and mist
+- [ ] Text for every beat, person, story state, shop and sign
+- [ ] Hall of Traps: dust tiles and Kate's footprints
+- [ ] Water wheels and mirrors that open the way for the other team
+- [ ] The basket lift from b10
+- [ ] Raptors: fetch, the right mango for each, and walking them home
 
 ## Milestone 4: Crownhaven Atoll
 
@@ -286,6 +304,7 @@ Named here, because the documents describe these tracks without an id: mus_title
 ### Chests that open on a return visit
 
 - [ ] `ch_vc_05` in The Far Reef
+- [ ] `ch_hc_02` in The Old Waterworks
 
 ### Places and how they change
 
@@ -316,6 +335,11 @@ Named here, because the documents describe these tracks without an id: mus_title
 - [ ] Heavy lift
 - [ ] The return to High Ceiba for The Tangled Aqueduct
 - [ ] Sandbar chests that need the sky-thruster
+- [ ] Text for every beat, person, story state, shop and sign
+- [ ] Decode, the three locks of the Lift Hall and the paired doors of the Ring
+- [ ] Display cases carried before a battle, a cylinder found by ear, a symbol keypad
+- [ ] Letters home from Kate, one at each port, read by Papa Joss (through milestone 6)
+- [ ] Dogwatch's talk and the Queen's label, both after b12
 
 ## Milestone 5: Starlight Shoals
 
@@ -384,6 +408,12 @@ Named here, because the documents describe these tracks without an id: mus_title
 - [ ] The scripted first meeting with Varek, with half a second of silence for his power
 - [ ] Corin leaves everywhere: party, bench, Sea-Syncs, gear returned
 - [ ] Glowing footsteps at night
+- [ ] Text for every beat, person, story state, shop and sign
+- [ ] One-way zip-lines, steering on them, and drawing a path in the sky
+- [ ] Three prisms that make white light
+- [ ] A name written on a lantern in b16
+- [ ] One core at a time on the sea chart from b16
+- [ ] Corin at the *Marigold* memorial after b14, and at Relay Top between b15 and b16
 
 ## Milestone 6: Last sail and the Channel
 
@@ -420,7 +450,7 @@ Named here, because the documents describe these tracks without an id: mus_title
 ### Cast, battle and items
 
 - [ ] Looks: `sophie_guard`, `tessa_still`, `corin_bound_arc`, `jen_spent`
-- [ ] Abilities: `last_brace`, `bind_arc`, `shadow_step`, `dino_call_brachiosaurus`, `stopped_clock`
+- [ ] Abilities: `last_brace`, `bind_arc`, `shadow_step`, `dino_call_brachiosaurus`, `stopped_clock`, `lightning_dash`, `wall_of_sophie`, `grand_ribbon_finale`
 - [ ] Enemies: `en_whirl_eel`, `en_static_wraith`, `en_ironbound_marine`, `en_tower_gargoyle`
 - [ ] Bosses: `boss_corin_catwalk`
 - [ ] Gear: `wellkeepers_sash`
@@ -428,7 +458,9 @@ Named here, because the documents describe these tracks without an id: mus_title
 
 ### Music
 
-- [ ] `mus_obsidian_channel`, `mus_last_light`
+- [ ] `mus_obsidian_channel`, `mus_last_light`, `mus_theme_corin_minor`
+
+Named here, because the documents describe this track without an id: mus_theme_corin_minor.
 
 ### Systems and work
 
@@ -437,6 +469,13 @@ Named here, because the documents describe these tracks without an id: mus_title
 - [ ] Point of no return, and the separate save it offers in b18
 - [ ] The held button in b20, with music stopped
 - [ ] Palette that loses its warm colors toward the south
+- [ ] Text for every beat, person, story state, shop and sign
+- [ ] Storm sailing with whirlpools, and battles on the ship's deck
+- [ ] Members locked into the active party: Ellie and Caelen at the gatehouse
+- [ ] Gatehouse counterweights; the lighthouse's hatch, pumps and mirror
+- [ ] A setting that changes the hold in b20 to one press
+- [ ] Setting the Tide-Core Shard in an accessory
+- [ ] Caelen's absence: his dimmed empty slot, his accessory returned, his level on return
 
 ## Milestone 7: Mount Ignis
 
@@ -479,7 +518,7 @@ Named here, because the documents describe these tracks without an id: mus_title
 ### Cast, battle and items
 
 - [ ] Looks: `ellie_hollow`, `champ_searching`, `caelen_spirit`, `corin_unarmed`, `kate_quiet`
-- [ ] Abilities: `spring_tide`, `lightning_dash`, `wall_of_sophie`, `grand_ribbon_finale`, `crimson_flurry`, `caldera_shockwave`, `last_anchor`, `gatebreaker`, `unwritten_hour`
+- [ ] Abilities: `spring_tide`, `crimson_flurry`, `caldera_shockwave`, `last_anchor`, `gatebreaker`, `unwritten_hour`, `bring_him_home`
 - [ ] Enemies: `en_ember_wisp`, `en_ash_hound`, `en_ironbound_enforcer`, `en_ironbound_signaller`, `en_slag_walker`
 - [ ] Bosses: `miniboss_magma_wyrm`, `boss_cinder_titan`, `boss_corin_gate`
 - [ ] Items: `it_cinder_ointment`
@@ -493,9 +532,15 @@ Named here, because the documents describe these tracks without an id: mus_title
 ### Systems and work
 
 - [ ] Ellie without magic in b21 and b22
-- [ ] Remy in the citadel docks; Ilse and Mara in the scene that shows why
+- [ ] Remy among the ferrymen in the citadel docks
 - [ ] The time of night readable from any screenshot
 - [ ] The clockwork steward runs the shop and inn
+- [ ] Text for every beat, person, story state, shop and sign
+- [ ] Asking each friend at the campfire in b22
+- [ ] Citadel: searchlights, valves, turning fans and three magma gates
+- [ ] The wyrm's peaceful way through, after Kate's quest
+- [ ] Choosing the warm stone, and 40 seconds of falling cinders
+- [ ] Three golden memories on the Outer Slopes
 
 ## Milestone 8: Finale
 
@@ -519,7 +564,7 @@ Named here, because the documents describe these tracks without an id: mus_title
 ### Cast, battle and items
 
 - [ ] Looks: `ellie_voices`, `caelen_returned`, `corin_home`, `levi_suitcases`, `varek_engine`, `varek_broken`
-- [ ] Abilities: `wild_call_every_voice`, `radiant_aegis`, `bring_him_home`, `static_lash`, `iron_order`, `total_silence`
+- [ ] Abilities: `wild_call_every_voice`, `radiant_aegis`, `static_lash`, `iron_order`, `total_silence`
 - [ ] Sea-Syncs: `unbreakable_ward`
 - [ ] Bosses: `boss_varek_tide_engine`
 - [ ] Gear: `first_tide_staff`, `returned_sunguard`
@@ -527,9 +572,9 @@ Named here, because the documents describe these tracks without an id: mus_title
 
 ### Music
 
-- [ ] `mus_every_voice`, `mus_final_battle`, `mus_free_tides`
+- [ ] `mus_every_voice`, `mus_final_battle`, `mus_free_tides`, `mus_lantern_waltz_finished`
 
-Named here, because the documents describe these tracks without an id: mus_final_battle.
+Named here, because the documents describe these tracks without an id: mus_final_battle, mus_lantern_waltz_finished.
 
 ### Systems and work
 
@@ -539,6 +584,12 @@ Named here, because the documents describe these tracks without an id: mus_final
 - [ ] Three endings
 - [ ] Epilogue on every island
 - [ ] Credits
+- [ ] Text for every beat, person, story state and sign
+- [ ] One button in b29: open the hand
+- [ ] Mara's voice counting waves in b29. Ilse and Mara are never shown
+- [ ] Voices, lines and guests that depend on the quests done
+- [ ] No play after the credits; the b18 save stays
+- [ ] Ellie's birthday parcel, opened in b30
 
 ## Milestone 9: Finish
 

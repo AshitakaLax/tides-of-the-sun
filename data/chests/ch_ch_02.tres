@@ -9,5 +9,6 @@ map = "map_causeway"
 item = "it_storm_broth"
 count = 1
 needs = PackedStringArray("canopy_vault")
+needs_party = PackedStringArray()
 how = "under the tram line, `canopy_vault`"
 source = "story/islands/04_crownhaven_atoll.md"

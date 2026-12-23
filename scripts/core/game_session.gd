@@ -3,11 +3,11 @@ extends Node
 
 signal flag_set(flag: String)
 
-const SAVE_DIR := "user://saves"
-
 ## Flags are set once and never unset.
 var flags: Dictionary[String, bool] = {}
 var playtime: float = 0.0
+## Tests point this at a folder of their own.
+var save_dir: String = "user://saves"
 
 
 func new_game() -> void:
@@ -49,4 +49,9 @@ func hope() -> int:
 
 
 func has_save() -> bool:
-	return DirAccess.dir_exists_absolute(SAVE_DIR) and not DirAccess.get_files_at(SAVE_DIR).is_empty()
+	if not DirAccess.dir_exists_absolute(save_dir):
+		return false
+	for file: String in DirAccess.get_files_at(save_dir):
+		if file.get_extension() == "json":
+			return true
+	return false

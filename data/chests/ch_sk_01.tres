@@ -9,5 +9,6 @@ map = "map_skein"
 item = "it_golden_mango"
 count = 3
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "lowest platform, reached only from the highest"
 source = "story/islands/villages/skein.md"

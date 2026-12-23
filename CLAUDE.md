@@ -44,7 +44,7 @@ All of these are repeatable: same input, same files. CI runs them and fails if g
 | `scripts/core/` | `Main` (screens and fades), `GameSession` (the only autoload), `Content` (look up design data by id), `Balance` (every formula), `Screenshot` |
 | `scripts/data/` | Resource classes for the design data |
 | `scripts/ui/`, `scripts/title/`, `scenes/` | Screens |
-| `data/` | Generated `.tres` files. Never edit by hand |
+| `data/` | Generated `.tres` files. Never edit or add one by hand: the builder removes it |
 | `text/` | Translation files. Player-facing text lives here, not in code |
 | `assets/` | Made by `tools/art/`. Listed in `docs/ASSETS.csv` |
 | `tests/` | `unit`, `content`, `scenes`, and `self_check` (broken on purpose) |

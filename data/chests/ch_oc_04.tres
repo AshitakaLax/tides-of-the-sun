@@ -9,5 +9,6 @@ map = "map_lock_gatehouse"
 item = "it_sun_pepper"
 count = 3
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "on the main path, given freely"
 source = "story/islands/06_obsidian_channel.md"

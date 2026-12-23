@@ -8,5 +8,6 @@ id = "ch_pb_02"
 map = "map_port_brass_hills"
 marks = 200
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "under the old cannon"
 source = "story/islands/02_port_brass.md"

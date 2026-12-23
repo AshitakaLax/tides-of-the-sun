@@ -9,5 +9,6 @@ map = "map_sea_cave_gallery"
 item = "it_coconut_water"
 count = 2
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "the fourth moss clump"
 source = "story/islands/01_verbena_cay.md"

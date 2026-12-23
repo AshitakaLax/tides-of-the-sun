@@ -28,6 +28,10 @@ extends Resource
 @export var marks: int = 0
 @export var phases: Array[BossPhase] = []
 @export var ends_at_hp_percent: int = 0
+## When this flag is set there is no battle.
+@export var friendly_after: String = ""
+## What the document says about the fight in prose. The milestone builds it by hand.
+@export_multiline var fight_text: String = ""
 @export var ends_after_rounds: int = 0
 @export var locked_party: PackedStringArray = []
 @export var unwinnable: bool = false

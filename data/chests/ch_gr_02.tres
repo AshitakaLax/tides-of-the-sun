@@ -9,5 +9,6 @@ map = "map_gullrest"
 item = "bell_anklet"
 count = 1
 needs = PackedStringArray("canopy_vault")
+needs_party = PackedStringArray()
 how = "in the gull roost, `canopy_vault`"
 source = "story/islands/villages/gullrest.md"

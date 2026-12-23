@@ -52,5 +52,6 @@ drop_once = true
 xp = 3496
 marks = 1477
 phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+fight_text = "A security machine that has been ordered to protect the vault from everyone, including the people it was built for."
 locked_party = PackedStringArray()
 source = "story/islands/04_crownhaven_atoll.md"

@@ -19,6 +19,7 @@ kind = "field"
 width = 40
 height = 40
 island = "mistwood_isle"
+opens_with_quest = "sq_dino_sitting_duty"
 links = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
 description = "hidden sanctuary of real baby dinosaurs; closed until sq_dino_sitting_duty"
 source = "story/islands/03_mistwood_isle.md"

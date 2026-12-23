@@ -41,5 +41,6 @@ drop_once = true
 xp = 152
 marks = 215
 phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+fight_text = "A harbor-dredging crab the size of a cottage, patched for decades by villagers and hijacked by the siphon. The village children used to ride on it. It is a machine doing the wrong job, not a villain, and it wakes up friendly afterward."
 locked_party = PackedStringArray()
 source = "story/islands/01_verbena_cay.md"

@@ -21,6 +21,8 @@ var _time: float = 0.0
 
 func _ready() -> void:
 	resized.connect(_lay_out)
+	# Turning a phone end for end moves the camera hole but keeps the window's size.
+	DisplayServer.orientation_changed.connect(_lay_out.unbind(1), CONNECT_DEFERRED)
 	_lay_out()
 	_continue.disabled = not GameSession.has_save()
 	_continue.focus_mode = Control.FOCUS_NONE if _continue.disabled else Control.FOCUS_ALL

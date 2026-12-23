@@ -9,5 +9,6 @@ map = "map_cay_first_step"
 item = "it_pearl_dew"
 count = 2
 needs = PackedStringArray("sea_glass_map")
+needs_party = PackedStringArray()
 how = "a Tidewright footprint in stone, child-sized"
 source = "story/islands/progression.md"

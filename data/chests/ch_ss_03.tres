@@ -9,5 +9,6 @@ map = "map_prism_wall"
 item = "shooting_star_wand"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray("tessa")
 how = "ledge between the second and third prism, Tessa"
 source = "story/islands/05_starlight_shoals.md"

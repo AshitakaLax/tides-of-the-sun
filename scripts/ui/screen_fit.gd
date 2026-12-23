@@ -6,7 +6,7 @@ extends RefCounted
 const MIN_TOUCH_DP: float = 48.0
 ## Smallest and largest row, in game pixels, whatever the display claims about itself.
 const MIN_ROW: int = 24
-const MAX_ROW: int = 38
+const MAX_ROW: int = 48
 
 
 ## Whole number of screen pixels per game pixel, as Godot's integer stretch picks it.

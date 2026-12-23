@@ -9,5 +9,6 @@ map = "map_temple_steps"
 item = "gullrest_cutters"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "wedged in the hollow back of a statue; Corin recognizes the maker"
 source = "story/islands/03_mistwood_isle.md"

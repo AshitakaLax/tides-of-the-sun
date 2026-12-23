@@ -9,5 +9,6 @@ map = "map_vault_archive"
 item = "static_ground_pin"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray("jen")
 how = "Jen decodes a drawer"
 source = "story/islands/04_crownhaven_atoll.md"

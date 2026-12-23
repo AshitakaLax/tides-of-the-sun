@@ -9,5 +9,6 @@ map = "map_undertow_canal"
 item = "dockhand_harness"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "water at low"
 source = "story/islands/02_port_brass.md"

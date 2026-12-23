@@ -9,5 +9,6 @@ map = "map_verbena_north_path"
 item = "it_mango"
 count = 3
 needs = PackedStringArray()
+needs_party = PackedStringArray("champ")
 how = "Champ smells the gap in the sea-grapes"
 source = "story/islands/01_verbena_cay.md"

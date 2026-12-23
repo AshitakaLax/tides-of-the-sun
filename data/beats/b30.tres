@@ -8,6 +8,7 @@ id = "b30"
 title = "Free Tides"
 act = 3
 place = "epilogue"
+maps = PackedStringArray()
 party = PackedStringArray("ellie", "champ", "sophie", "caelen", "tessa", "kate", "levi", "jen")
 must_be_active = PackedStringArray()
 needs = PackedStringArray("world_awake", "sun_key_released")

@@ -7,6 +7,7 @@
 script = ExtResource("1")
 map = "map_driftlight"
 note = "by diving bell"
+from_flag = "starlight_open"
 
 [sub_resource type="Resource" id="4"]
 script = ExtResource("1")

@@ -9,5 +9,6 @@ map = "map_drowned_floors"
 item = "it_reef_tonic"
 count = 3
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "second drained floor"
 source = "story/islands/villages/last_light_rock.md"

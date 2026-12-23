@@ -9,5 +9,6 @@ map = "map_cay_marigold"
 item = "wellkeepers_sash"
 count = 1
 needs = PackedStringArray("sea_glass_map")
+needs_party = PackedStringArray()
 how = "wild marigolds around a small lifebuoy"
 source = "story/islands/progression.md"

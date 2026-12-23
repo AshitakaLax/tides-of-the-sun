@@ -154,15 +154,46 @@ def enemy_groups(text: str, where: str) -> list[dict]:
     return out
 
 
-def step_battle(text: str) -> list[dict]:
-    """Battles named inside a quest step: `en_a x2` or `Two en_a and one en_b`."""
-    words = {"one": 1, "two": 2, "three": 3, "four": 4}
-    out = []
-    for m in re.finditer(r"(?:(\w+) )?(en_\w+)(?: x(\d+))?", text):
-        n = int(m[3]) if m[3] else words.get((m[1] or "").lower(), 0)
-        if n:
-            out.append({"enemy": m[2], "count": n})
-    return out
+WORDS = {"a": 1, "the": 1, "one": 1, "two": 2, "three": 3, "four": 4}
+
+
+def step_battles(text: str, where: str) -> list[dict]:
+    """The battles in a quest step. The documents write them in these ways:
+
+    `Battle: en_a x2, en_b x2, all scaled to level 21.`   one battle
+    `Two en_a and one en_b were nesting behind it.`       one battle
+    `the en_a entry at level 23 ..., and two en_b`        one battle, en_a at another level
+    `Three battles: en_a x2, en_b x1.`                    the same battle three times
+    `Two battles: en_a x2 and en_b x2.`                   one battle for each enemy
+    """
+    groups = []
+    for m in re.finditer(r"(?:(\w+) )?(en_\w+)(?: x(\d+))?(?: entry at level (\d+))?", text):
+        count = int(m[3]) if m[3] else WORDS.get((m[1] or "").lower(), 0)
+        if not count:
+            raise Bad(f"{where}: how many {m[2]} are in this battle?")
+        groups.append({"enemy": m[2], "count": count, "level": int(m[4] or 0)})
+    if not groups:
+        return []
+    if m := re.search(r"all scaled to level (\d+)", text):
+        for g in groups:
+            g["level"] = int(m[1])
+    times = re.search(r"(\w+) battles: ([^.]+)", text)
+    if not times:
+        return [{"groups": groups}]
+    n = WORDS[times[1].lower()]
+    if " and " in times[2]:
+        if n != len(groups):
+            raise Bad(f"{where}: {n} battles, but {len(groups)} enemies")
+        return [{"groups": [g]} for g in groups]
+    return [{"groups": groups} for _ in range(n)]
+
+
+def helpers(how: str) -> list[str]:
+    """Party members a chest cannot be opened without, by the ways the documents say so."""
+    names = "|".join(c.capitalize() for c in CHARACTERS if c != "varek")
+    acts = "smells|clears|asks|decodes|finds his own|has to be lifted"
+    found = re.findall(rf"\b({names}) (?:{acts})|(?:, |by )({names})(?: only)?$", how)
+    return list(dict.fromkeys((a or b).lower() for a, b in found))
 
 
 class Extractor:
@@ -232,8 +263,8 @@ class Extractor:
                 raise Bad(f"{where}: party differs from the canon")
             if row["reward"] != fields["reward"] or row["island"] != reg["island_id"]:
                 raise Bad(f"{where}: progression.md differs from the settlement document")
-            # Only the first quest table says "b15"; progression.md section 3 says the
-            # Starlight quests open at the end of b15, which is also what canon needs.
+            # The Starlight quests say "b15". The canon says `opens_after: b15`, and
+            # progression.md section 3 puts the side quests at "b15 end".
             open_flag = self.state_key("b15 end" if opens == "b15" else opens, where)[0]
             rewards = []
             marks = 0
@@ -249,7 +280,7 @@ class Extractor:
             for s in doc.table("9.", "step", qid).rows:
                 steps.append({"map": s["map_id"], "text": s["what the player does"],
                               "done_when": s["done when"],
-                              "battle": step_battle(s["what the player does"])})
+                              "battles": step_battles(s["what the player does"], f"{where} step {s['step']}")})
             giver = need(rf"({ID})(?:, .+)?", fields["giver"], where)[1]
             out.append({
                 "id": qid, "display_name": reg["name"], "island": reg["island_id"],
@@ -308,6 +339,7 @@ class Extractor:
                     "id": a["id"], "display_name": a["name"], "owner": cid, "learn_type": a["learn_type"],
                     "learn_level": a["learn_value"] if a["learn_type"] == "level" else 0,
                     "learn_quest": a["learn_value"] if a["learn_type"] == "quest" else "",
+                    "learn_beat": next(iter(re.findall(r"^Learned in (b\d\d)\.", a["effect"])), ""),
                     "mp": a["mp"], "target": a["target"], "element": a["element"], "kind": a["kind"],
                     "power": a["power"], "effect_text": a["effect"], "source": doc.rel,
                 })
@@ -422,7 +454,7 @@ class Extractor:
                 start, end = self.state_key(r["from beat"], doc.rel)
                 states.append({"label": r["from beat"], "state": r["state"], "from_flag": start,
                                "until_flag": end, "visible_change": r["visible change"]})
-            inn = {"inn_name": "", "inn_price": 0, "inn_free_after": ""}
+            inn = {"inn_name": "", "inn_price": 0, "inn_free_after": "", "inn_free_from": ""}
             notes = {}
             for r in doc.table("6.", "service").rows:
                 notes[r["service"]] = r["detail"]
@@ -433,6 +465,13 @@ class Extractor:
                         raise Bad(f"{doc.rel}: cannot read the inn price")
                     if im := re.search(r"Free for good after (sq_\w+)", r["detail"]):
                         inn["inn_free_after"] = im[1] + "_done"
+                        # The reward itself says from when: "free inn at ... for good (from b05)".
+                        reward = next(r["reward"] for r in self.prog.table("8.", "quest_id").rows
+                                      if r["quest_id"] == im[1])
+                        im = need(r".*free inn at (.+) for good \(from (b\d\d)\)", reward, doc.rel)
+                        if im[1] != m["name"]:
+                            raise Bad(f"{doc.rel}: the free inn is somewhere else")
+                        inn["inn_free_from"] = self.state_key(im[2], doc.rel)[0]
             out.append({
                 "id": sid, "display_name": m["name"], "island": m["island"], "kind": m["kind"],
                 "beats": m["beats"], "services": m["services"], "side_quests": m["side_quests"],
@@ -459,7 +498,9 @@ class Extractor:
                 links.append({"map": m[1], "note": m[2] or "", "from_flag": flag})
             out.append({"id": r["map_id"], "display_name": r["name"], "kind": r["kind"],
                         "width": int(w), "height": int(h), "island": island, "settlement": settlement,
-                        "links": links, "description": r["what is there"], "source": source})
+                        "links": links, "opens_with_quest": "", "description": r["what is there"], "source": source})
+            if m := re.search(r"closed until (\w+)", r["what is there"]):
+                out[-1]["opens_with_quest"] = need(r"sq_\w+", m[1], where)[0]
 
         for iid in ISLANDS:
             for r in self.docs[iid].table("3.", "map_id").rows:
@@ -474,29 +515,54 @@ class Extractor:
                         "island": "", "settlement": "", "needs": r["needs"], "description": r["what is there"],
                         "links": [{"map": "world_chart", "note": "by ship", "from_flag": ""}],
                         "source": self.prog.rel})
+        # A way that is shut from one side is shut from the other. The documents write the
+        # condition on one of the two rows only.
+        links = {(m["id"], link["map"]): link for m in out for link in m["links"]}
+        for (here, there), link in links.items():
+            back = links.get((there, here))
+            if back and back["from_flag"] and not link["from_flag"]:
+                link["from_flag"] = back["from_flag"]
         for m in out:
             m.setdefault("needs", "")
+            m.setdefault("opens_with_quest", "")
         return out
 
-    def chests(self) -> list[dict]:
+    def chest_after(self, text: str, place: str, quests: list[dict], where: str) -> tuple[str, str, int]:
+        """What "after ..." means for a chest: a finished quest, or a step inside one."""
+        if m := re.fullmatch(r"(?:quest )?(sq_\w+)", text):
+            return m[1] + "_done", "", 0
+        here = [q for q in quests if any(s["map"] == place for s in q["steps"])]
+        if m := re.fullmatch(r"the (?:(\w+) )?quest", text):
+            found = [q for q in here if not m[1] or m[1] in q["id"]]
+            if len(found) == 1:
+                return found[0]["done_flag"], "", 0
+        for q in here:
+            for number, s in enumerate(q["steps"], 1):
+                if text in (f"step {number}", "the " + s["done_when"]):
+                    return "", q["id"], number
+        raise Bad(f"{where}: after what is {text!r}?")
+
+    def chests(self, quests: list[dict]) -> list[dict]:
         out = []
         for did in ISLANDS + SETTLEMENTS:
             doc = self.docs[did]
             for t in doc.tables_with("", "chest_id"):
                 for r in t.rows:
                     how = r["how to reach it"]
-                    flag = ""
-                    if m := re.search(r"after (?:quest )?(sq_\w+)", how):
-                        flag = m[1] + "_done"
-                    elif m := re.search(r"from (b\d\d)", how):
+                    flag, quest, step = "", "", 0
+                    if m := re.search(r"from (b\d\d)", how):
                         flag = self.state_key(m[1], doc.rel)[0]
+                    elif m := re.search(r"\bafter (.+?)(?:,|$)", how):
+                        flag, quest, step = self.chest_after(m[1], r["map_id"], quests, f"{doc.rel} {r['chest_id']}")
                     needs = re.findall(r"`(\w+)`", how)
                     out.append({"id": r["chest_id"], "map": r["map_id"], **stack(r["contents"], r["chest_id"]),
-                                "needs": needs, "from_flag": flag, "how": how, "source": doc.rel})
+                                "needs": needs, "needs_party": helpers(how), "from_flag": flag,
+                                "from_quest": quest, "from_step": step, "how": how, "source": doc.rel})
         for r in self.prog.table("5.", "cay_id").rows:
             cid = "ch_" + r["cay_id"]
             out.append({"id": cid, "map": r["map_id"], **stack(r["contents"], cid), "needs": [r["needs"]],
-                        "from_flag": "", "how": r["what is there"], "source": self.prog.rel})
+                        "needs_party": [], "from_flag": "", "from_quest": "", "from_step": 0,
+                        "how": r["what is there"], "source": self.prog.rel})
         return out
 
     def npcs(self) -> list[dict]:
@@ -506,13 +572,20 @@ class Extractor:
             for r in doc.table("5.", "role").rows:
                 spot = {"map": r["map_id"], "settlement": sid, "role": r["role"]}
                 if r["id"] in people:
-                    people[r["id"]]["spots"].append(spot)
+                    known = people[r["id"]]
+                    known["spots"].append(spot)
+                    if known["personality"] not in r["personality"]:
+                        raise Bad(f"{doc.rel} {r['id']}: described differently in two villages")
+                    known["personality"] = r["personality"]
                     continue
                 people[r["id"]] = {
                     "id": r["id"], "display_name": r["name"], "spots": [spot],
                     "personality": r.get("personality", ""), "want": r.get("want", ""),
                     "pose": r.get("pose", ""), "source": doc.rel,
                 }
+                if "Stilled" in r["role"] and "pose" not in r:
+                    # Cinder Landing has no pose column and writes the pose under "want".
+                    people[r["id"]].update(pose=r["want"], want="")
         return list(people.values())
 
     def shops(self) -> list[dict]:
@@ -537,6 +610,10 @@ class Extractor:
             if m := re.search(r"(\w+) sells (it_\w+) at (\d+) marks after (sq_\w+)", services.get("shop", "")):
                 shop(doc, m[1])["stock"].append(
                     {"item": m[2], "price": int(m[3]), "from_flag": m[4] + "_done", "until_flag": ""})
+            # Stock that a quest adds is written with the quest, not in the shop's table.
+            for m in re.finditer(r"`(sq_\w+)` [^\n]*? adds `(it_\w+)` at (\d+) marks", doc.text):
+                shop(doc, services["shop"].split(";")[0])["stock"].append(
+                    {"item": m[2], "price": int(m[3]), "from_flag": m[1] + "_done", "until_flag": ""})
         return list(shops.values())
 
     def shop_flag(self, beat: str, settlement: str) -> str:
@@ -544,12 +621,35 @@ class Extractor:
         shop (b22: "shop opens" at the end), that flag is used, as progression.md section 3 says."""
         if beat == "b22":
             return self.state_flags["b22 end"][0]
+        if beat == "b12":
+            return "crownhaven_reached"  # Already set when b12 starts. "b12 end" has its own key.
         return self.state_key(beat, settlement)[0]
 
     # ---- battle ---------------------------------------------------------------
 
+    def fight_texts(self) -> dict[str, str]:
+        """What section 10 says about each boss outside its phase table, by the id in the
+        heading, or by the heading's own words when it names no id."""
+        out = {}
+        for iid in ISLANDS:
+            section = re.search(r"^## 10\. .*?(?=^## )", self.docs[iid].text, re.M | re.S)[0]
+            for part in re.split(r"^### ", section, flags=re.M)[1:]:
+                title, _, body = part.partition("\n")
+                if title == "Encounters":
+                    continue
+                named = re.search(r"`(\w+)`", title)
+                lines, parsed = [], False
+                for line in body.split("\n"):
+                    if line.startswith("| phase |"):
+                        parsed = "| HP |" in line  # Those rows become BossPhase resources.
+                    if line and not line.startswith("|---") and not (parsed and line.startswith("|")):
+                        lines.append(line)
+                out[named[1] if named else slug(title.partition(": ")[2])] = "\n".join(lines)
+        return out
+
     def enemies(self) -> list[dict]:
         out = []
+        texts = self.fight_texts()
         all_phases: dict[str, list[dict]] = {}
         for iid in ISLANDS:
             doc = self.docs[iid]
@@ -600,7 +700,8 @@ class Extractor:
                     "id": f["id"], "display_name": y["display_name"], "island": "", "level": f["level"],
                     "role": "boss", "max_hp": f.get("max_hp") or sum(p["max_hp"] for p in phases),
                     **{s: f.get(s, 0) for s in STATS if s not in ("max_hp", "max_mp")},
-                    "attack_element": "physical", "weak_to": f.get("weak_to", []), "resists": f.get("resists", []),
+                    "attack_element": "physical",
+                    "weak_to": f.get("weak_to", y["weak_to"]), "resists": f.get("resists", y["resists"]),
                     "affinity_changes": False, "ability_name": "", "ability_text": "",
                     "drop_item": "", "drop_count": 0, "drop_percent": 0, "drop_once": False, "xp": 0, "marks": 0,
                     "phases": phases, "abilities": f.get("abilities", []),
@@ -609,10 +710,46 @@ class Extractor:
                     "can_game_over": f.get("can_game_over", True), "source": doc.rel,
                 })
         for e in out:
+            keys = [k for k in texts if k == e["id"] or e["id"].split("_", 1)[1] in k]
+            text = texts.pop(keys[0]) if keys else ""
+            e["fight_text"] = text
+            if m := re.search(r"fights until (\d+)% HP and leaves alive", text):
+                e["ends_at_hp_percent"] = int(m[1])
+            m = re.search(r"If `(sq_\w+_done)` is set there is no battle", text)
+            e["friendly_after"] = m[1] if m else ""
             for key, default in (("abilities", []), ("ends_at_hp_percent", 0), ("locked_party", []),
                                  ("unwinnable", False), ("ends_after_rounds", 0), ("can_game_over", True)):
                 e.setdefault(key, default)
+        if texts:
+            raise Bad(f"boss headings that match no enemy: {sorted(texts)}")
         return out
+
+    def beat_maps(self, beats: list[dict], maps: list[dict]) -> None:
+        """Section 7 of each island document: where a beat happens and what it teaches."""
+        for iid in ISLANDS:
+            order = [m["id"] for m in maps if m["island"] == iid and not m["settlement"]]
+            for r in self.docs[iid].table("7.", "what happens in the place").rows:
+                beat = next(b for b in beats if b["id"] == r["beat"])
+                places = []
+                for part in split_top(r["map_id"]):
+                    if m := re.fullmatch(r"(map_\w+) to (map_\w+)", part):
+                        places += order[order.index(m[1]):order.index(m[2]) + 1]
+                    elif m := re.fullmatch(r"all (\w+) maps", part):
+                        found = [x["id"] for x in maps if x["id"].startswith(f"map_{m[1].lower()}_")]
+                        if not found:
+                            raise Bad(f"{iid} {r['beat']}: no maps called {m[1]}")
+                        places += found
+                    elif re.fullmatch(r"map_\w+", part):
+                        places.append(part)
+                    elif part == "the *Windrunner*":
+                        places.append("windrunner")
+                    elif part != "any island":
+                        raise Bad(f"{iid} {r['beat']}: cannot read the place {part!r}")
+                beat.update(maps=places, staging=r["what happens in the place"],
+                            learns=r["what the player learns to do"])
+        for b in beats:
+            for key, empty in (("maps", []), ("staging", ""), ("learns", "")):
+                b.setdefault(key, empty)
 
     def encounters(self) -> list[dict]:
         out = []
@@ -649,13 +786,15 @@ class Extractor:
         marks = [{"island": r["island"], "earned": int(r["marks from battles, bosses and chests"]),
                   "gear_cost": int(r["cost of one of every piece of gear sold there"])}
                  for r in self.prog.table("9.", "island").rows]
+        maps = self.maps()
+        self.beat_maps(beats, maps)
         self.out = {
             "canon_version": str(self.canon.meta["version"]),
             "beats": beats, "flags": self.flags(beats, quests), "quests": quests,
             "characters": characters, "abilities": abilities, "sea_syncs": self.sea_syncs(),
             "gear": gear, "key_items": self.key_items(quest_keys), "items": self.items(),
-            "islands": self.islands(), "settlements": self.settlements(), "maps": self.maps(),
-            "chests": self.chests(), "npcs": self.npcs(), "shops": shops, "cores": self.cores(),
+            "islands": self.islands(), "settlements": self.settlements(), "maps": maps,
+            "chests": self.chests(quests), "npcs": self.npcs(), "shops": shops, "cores": self.cores(),
             "enemies": self.enemies(), "encounters": self.encounters(),
             "ship_upgrades": [{"id": r["ship upgrade"], "from": r["from"], "opens": r["opens"]}
                               for r in self.prog.table("4.", "ship upgrade").rows],

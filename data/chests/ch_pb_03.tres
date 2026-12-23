@@ -9,5 +9,6 @@ map = "map_undertow_gears"
 item = "it_reef_tonic"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray("tessa")
 how = "top gear, Tessa only"
 source = "story/islands/02_port_brass.md"

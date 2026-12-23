@@ -26,6 +26,8 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# Never look at, or touch, the saves of whoever runs the tests.
+	root.get_node("GameSession").set("save_dir", "user://test_saves")
 	var errors := ErrorCatcher.new()
 	OS.add_logger(errors)
 	var passed := 0

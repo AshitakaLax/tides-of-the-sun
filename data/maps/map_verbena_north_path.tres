@@ -10,6 +10,7 @@ map = "map_lantern_cove"
 [sub_resource type="Resource" id="4"]
 script = ExtResource("1")
 map = "map_cave_landing"
+from_flag = "core_verbena_lent"
 
 [resource]
 script = ExtResource("2")

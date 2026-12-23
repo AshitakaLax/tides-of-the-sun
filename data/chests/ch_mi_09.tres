@@ -9,5 +9,6 @@ map = "map_caldera_rim"
 item = "first_tide_staff"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray("ellie")
 how = "growing out of the rock beside the bench; it lets go when Ellie asks"
 source = "story/islands/07_mount_ignis.md"

@@ -9,5 +9,6 @@ map = "map_lantern_cove"
 item = "it_golden_mango"
 count = 1
 needs = PackedStringArray("scent_trail")
+needs_party = PackedStringArray()
 how = "buried under the net-shed, found with `scent_trail`"
 source = "story/islands/villages/lantern_cove.md"

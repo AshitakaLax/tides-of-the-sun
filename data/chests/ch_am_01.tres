@@ -9,5 +9,6 @@ map = "map_ashmere"
 item = "it_golden_mango"
 count = 3
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "the upper gate, in a traveler's box marked \"for whoever needs it\""
 source = "story/islands/villages/ashmere.md"
