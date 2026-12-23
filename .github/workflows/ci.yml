@@ -1,0 +1,119 @@
+name: Pull request checks
+
+# Everything here runs without secrets. The debug APK is signed with a throwaway key.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.8"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cache Godot
+        id: godot
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-stable-android
+
+
+      - name: Install Godot and the Android export templates
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          templates="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$HOME/godot" "$templates"
+          curl -fsSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q -o /tmp/godot.zip -d "$HOME/godot"
+          mv "$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" "$HOME/godot/godot"
+          curl -fsSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q -o -j /tmp/templates.tpz 'templates/android_*.apk' templates/version.txt -d "$templates"
+
+
+      - name: Install the Android SDK packages Godot checks for
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          (yes || true) | "$manager" --licenses > /dev/null || true
+          "$manager" "platform-tools" "build-tools;36.1.0" "platforms;android-36"
+          mkdir -p "$HOME/.config/godot"
+          {
+            echo '[gd_resource type="EditorSettings" format=3]'
+            echo '[resource]'
+            echo "export/android/android_sdk_path = \"$sdk\""
+            echo "export/android/java_sdk_path = \"$JAVA_HOME\""
+          } > "$HOME/.config/godot/editor_settings-${GODOT_VERSION}.tres"
+
+
+      - name: Import without errors
+        run: |
+          set -euo pipefail
+          "$HOME/godot/godot" --headless --path . --import 2>&1 | tee /tmp/import.log
+          if grep 'ERROR' /tmp/import.log; then
+            echo "::error::The import printed errors."
+            exit 1
+          fi
+
+      - name: Run the tests
+        run: |
+          set -euo pipefail
+          "$HOME/godot/godot" --headless --path . --script res://tests/run_tests.gd
+          # Tests that are broken on purpose must fail, or the runner cannot be trusted.
+          if "$HOME/godot/godot" --headless --path . --script res://tests/run_tests.gd -- --dir=self_check; then
+            echo "::error::The self-check passed, but it must fail."
+            exit 1
+          fi
+
+      - name: Check that the generated files match their sources
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/tools
+          /tmp/tools/bin/pip install --quiet -r tools/requirements.txt
+          /tmp/tools/bin/python tools/data/extract.py --check
+          /tmp/tools/bin/python tools/assets/make_manifest.py --check
+          for tool in tools/art/make_*.py; do /tmp/tools/bin/python "$tool"; done
+          "$HOME/godot/godot" --headless --path . --script res://tools/data/build_resources.gd
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+
+      - name: Build a debug APK
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          "$HOME/godot/godot" --headless --path . --export-debug "Android" build/tides-debug.apk
+          test -s build/tides-debug.apk
+          "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --print-certs build/tides-debug.apk
+          "$ANDROID_HOME/build-tools/36.1.0/aapt2" dump badging build/tides-debug.apk | grep -vE '^application-label-' | tee /tmp/badging.txt
+          grep -q "package: name='io.github.ashitakalax.tidesofthesun'" /tmp/badging.txt
+          if grep '^uses-permission' /tmp/badging.txt; then
+            echo "::error::The game must not ask for permissions."
+            exit 1
+          fi
+          ls -l build/tides-debug.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tides-debug-apk
+          path: build/tides-debug.apk
+          retention-days: 14

@@ -4,13 +4,13 @@ extends SceneTree
 ##     godot --headless --path . --script res://tests/run_tests.gd
 ##     godot --headless --path . --script res://tests/run_tests.gd -- --only=balance
 ##
-## A test is a method called test_* on a class in tests/unit or tests/content that extends
-## TestCase. It also fails when it checks nothing, or when Godot reports any error while it
+## A test is a method called test_* on a class in tests/unit, tests/content or tests/scenes that
+## extends TestCase. It also fails when it checks nothing, or when Godot reports any error while it
 ## runs, so a crashed test can never look like a passing one.
 ##
 ## `-- --dir=self_check` runs tests that are broken on purpose. That command must fail.
 
-const DIRS: PackedStringArray = ["unit", "content"]
+const DIRS: PackedStringArray = ["unit", "content", "scenes"]
 
 var _only: String = ""
 var _dirs: PackedStringArray = DIRS

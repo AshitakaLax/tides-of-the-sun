@@ -1,0 +1,92 @@
+extends TestCase
+## docs/PROGRESS.md must give every id in the design to exactly one milestone.
+
+const PROGRESS := "res://docs/PROGRESS.md"
+const KINDS: PackedStringArray = ["beats", "quests", "maps", "chests", "encounters", "npcs", "islands", "settlements",
+		"shops", "characters", "abilities", "sea_syncs", "enemies", "items", "gear", "key_items"]
+## Tracks the documents describe but do not name.
+const UNNAMED_TRACKS: PackedStringArray = ["mus_title", "mus_battle", "mus_boss", "mus_victory", "mus_defeat",
+		"mus_final_battle"]
+
+
+func test_every_id_has_one_milestone() -> void:
+	var expected := _expected()
+	check(expected.size() > 700, "the design's ids were collected")
+	var seen: Dictionary[String, int] = {}
+	for milestone: int in range(1, 9):
+		for id: String in assigned(milestone):
+			check(not seen.has(id), "%s is in milestones %d and %d" % [id, seen.get(id, 0), milestone])
+			check(expected.has(id), "%s in milestone %d is not in the design" % [id, milestone])
+			seen[id] = milestone
+	for id: String in expected:
+		check(seen.has(id), "%s has no milestone" % id)
+
+
+func test_beats_come_in_story_order() -> void:
+	var order := PackedStringArray()
+	for milestone: int in range(1, 9):
+		for id: String in assigned(milestone):
+			if Content.has("beats", id):
+				order.append(id)
+	equal(order, Content.ids("beats"), "beats across the milestones")
+
+
+func test_status_table() -> void:
+	var states := statuses()
+	equal(states.size(), 10, "milestones in the table")
+	for milestone: int in states:
+		check(["not started", "in progress", "partial", "done"].has(states[milestone]),
+				"milestone %d has the unknown status '%s'" % [milestone, states[milestone]])
+		if states[milestone] == "done":
+			for line: String in _section(milestone):
+				check(not line.begins_with("- [ ]"), "milestone %d is done but lists: %s" % [milestone, line])
+
+
+## Milestone number to status, from the table at the top.
+static func statuses() -> Dictionary[int, String]:
+	var out: Dictionary[int, String] = {}
+	for row: Dictionary in DesignDoc.new("docs/PROGRESS.md").rows(["#", "milestone", "status"]):
+		out[int(row["#"])] = row["status"]
+	return out
+
+
+## Ids in backticks on the checklist lines of one milestone.
+static func assigned(milestone: int) -> PackedStringArray:
+	var out := PackedStringArray()
+	var ticks := RegEx.create_from_string("`([^`]+)`")
+	for line: String in _section(milestone):
+		if line.begins_with("- ["):
+			for found: RegExMatch in ticks.search_all(line):
+				out.append(found.get_string(1))
+	return out
+
+
+static func _section(milestone: int) -> PackedStringArray:
+	var text := FileAccess.get_file_as_string(PROGRESS)
+	var start := text.find("## Milestone %d:" % milestone)
+	var end := text.find("\n## ", start)
+	return text.substr(start, end - start if end > 0 else -1).split("\n")
+
+
+func _expected() -> Dictionary[String, bool]:
+	var out: Dictionary[String, bool] = {}
+	for kind: String in KINDS:
+		for id: String in Content.ids(kind):
+			out[id] = true
+	for id: String in Content.ids("characters"):
+		for look: AppearanceDef in Content.character(id).appearances:
+			out[look.id] = true
+	for id: String in Content.ids("settlements"):
+		for state: PlaceState in Content.settlement(id).states:
+			out["%s/%s" % [id, state.state.replace(" ", "_")]] = true
+	for flag: String in Content.index().flags:
+		if flag.begins_with("ship_"):
+			out[flag] = true
+	var track := RegEx.create_from_string("\\bmus_[a-z_]+")
+	for dir: String in ["story/characters", "story/islands", "story/islands/villages"]:
+		for file: String in DesignDoc.files(dir):
+			for found: RegExMatch in track.search_all(FileAccess.get_file_as_string("res://" + file)):
+				out[found.get_string()] = true
+	for id: String in UNNAMED_TRACKS:
+		out[id] = true
+	return out

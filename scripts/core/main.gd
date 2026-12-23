@@ -9,7 +9,7 @@ const FADE_SECONDS: float = 0.35
 @onready var _screen: Control = $Screen
 @onready var _fade: ColorRect = $Fade
 
-var _busy: bool = false
+var _changing: bool = false
 
 
 func _ready() -> void:
@@ -42,7 +42,7 @@ func show_title() -> void:
 
 
 func change_to(screen: Control) -> void:
-	_busy = true
+	_changing = true
 	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
 	await _fade_to(1.0)
 	for old: Node in _screen.get_children():
@@ -51,11 +51,15 @@ func change_to(screen: Control) -> void:
 	_screen.add_child(screen)
 	await _fade_to(0.0)
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_busy = false
+	_changing = false
+
+
+func is_changing() -> bool:
+	return _changing
 
 
 func _start_new_game() -> void:
-	if _busy:
+	if _changing:
 		return
 	GameSession.new_game()
 	var card := PLACE_CARD.instantiate() as PlaceCard
