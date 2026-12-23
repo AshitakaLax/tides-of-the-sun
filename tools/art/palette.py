@@ -70,6 +70,13 @@ def mix(a: str, b: str, part: float) -> str:
     return "#%02x%02x%02x" % tuple(int(x + (y - x) * part + 0.5) for x, y in zip(rgb(a), rgb(b)))
 
 
+# Soaked hair and cloth: the same ramp a step darker.
+for _name in ("hair_brown", "blue", "cream"):
+    _dry = RAMPS[_name]
+    RAMPS[_name + "_wet"] = [_dry[0]] + [mix(_shade, _dry[0], 0.24) for _shade in _dry[1:]]
+    LINE_OF.update({rgb(_shade): _dry[0] for _shade in RAMPS[_name + "_wet"]})
+
+
 def keys(**ramps: str) -> dict[str, str]:
     """Letters for `pixel.grid`. `keys(abcd="skin")` gives the ramp's shades to a, b, c and d."""
     return {letter: shade for letters, name in ramps.items() for letter, shade in zip(letters, RAMPS[name])}

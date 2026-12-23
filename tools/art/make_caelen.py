@@ -9,12 +9,6 @@ import pixel
 import walker
 from walker import part
 
-# Wet hair and cloth are the same ramps one step darker.
-for _name in ("hair_brown", "blue", "cream"):
-    _ramp = palette.RAMPS[_name]
-    palette.RAMPS[_name + "_wet"] = [_ramp[0]] + [palette.mix(c, _ramp[0], 0.24) for c in _ramp[1:]]
-    palette.LINE_OF.update({pixel.rgb(c): _ramp[0] for c in palette.RAMPS[_name + "_wet"]})
-
 INK = walker.colors(hair="hair_brown_wet", main="blue_wet", second="cream_wet", third="steel", wood="umber", glow="amber")
 DROP = palette.RAMPS["shallow"][3]
 
