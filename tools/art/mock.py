@@ -102,8 +102,8 @@ def field_screen(frame: int) -> np.ndarray:
 
 # file, frame size, row (pose), feet at (x, y) of the 640-wide background
 BATTLE = [("enemies/en_tide_slime.png", None, 0, 228, 168), ("enemies/en_tide_slime.png", None, 1, 252, 208), ("enemies/en_stray_crab_bot.png", None, 0, 196, 196),
-          ("characters/ellie/battle_ellie_default.png", (32, 48), 0, 400, 176), ("characters/caelen/battle_caelen_pier.png", (32, 48), 1, 384, 208),
-          ("characters/champ/battle_champ_default.png", (32, 32), 0, 436, 192), ("characters/sophie/battle_sophie_default.png", (32, 32), 0, 432, 222)]
+          ("characters/ellie/battle_ellie_default.png", (32, 48), 0, 412, 172), ("characters/caelen/battle_caelen_pier.png", (32, 48), 1, 376, 202),
+          ("characters/champ/battle_champ_default.png", (32, 32), 0, 446, 194), ("characters/sophie/battle_sophie_default.png", (32, 32), 0, 414, 222)]
 
 
 def battle_screen(frame: int) -> np.ndarray:
