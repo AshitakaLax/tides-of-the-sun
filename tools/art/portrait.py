@@ -8,6 +8,7 @@ A head is drawn upright; `Easel.pose` tilts and moves everything that is drawn a
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -134,3 +135,40 @@ class Part:
 
     def layer(self, line: bool = True) -> np.ndarray:
         return self.e.layer(self.img, line)
+
+
+@dataclass
+class Mood:
+    eyes: str = "open"
+    brows: str = "calm"
+    mouth: str = "soft"
+    bow: float = 0  # the head in degrees, forward and down when positive
+    dx: float = 0
+    dy: float = 0
+    shrug: float = 0  # shoulders up
+    extras: tuple[str, ...] = ()
+    hand: bool = False  # raised to the chest
+    frown: int = 0  # brows this many rows nearer to the eyes
+
+
+@dataclass
+class Look:
+    """The text grids of one person's face. Eyes and brows are pairs of far and near."""
+
+    eyes: dict[str, tuple[str, str]]  # the last row of every grid is the same row of the face
+    brows: dict[str, tuple[str, str, int]]  # and how many rows they sit above the eyes' usual top
+    mouths: dict[str, tuple[str, float, float]]  # and where its top left pixel goes
+    extras: dict[str, list[tuple[str, float, float]]]  # blush, tears and sweat
+    columns: tuple[int, int] = (16, 27)
+    lid: int = 28
+
+    def draw(self, e: Easel, m: Mood, dots: list[tuple[float, float, str]] = ()) -> list[np.ndarray]:
+        layers = [e.stamp(*mark) for name in m.extras if "blush" in name for mark in self.extras[name]]
+        layers.append(e.dots([(*(round(v) for v in e.at(x, y)), color) for x, y, color in dots]))
+        for rows, x in zip(self.eyes[m.eyes], self.columns):
+            layers.append(e.stamp(rows, x, self.lid + 10 - len(rows.strip("\n").split("\n"))))
+        *brows, up = self.brows[m.brows]
+        for rows, x in zip(brows, self.columns):
+            layers.append(e.stamp(rows, x + 1, self.lid - up - m.frown))
+        layers.append(e.stamp(*self.mouths[m.mouth]))
+        return layers + [e.stamp(*mark) for name in m.extras if "blush" not in name for mark in self.extras[name]]

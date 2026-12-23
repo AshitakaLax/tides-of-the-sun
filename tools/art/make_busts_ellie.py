@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 import numpy as np
 
 import palette
 import pixel
-from portrait import Easel, Part
+from portrait import Easel, Look, Mood
 
 R = palette.RAMPS
 HAIR, SKIN = R["hair_honey"], R["skin"]
@@ -243,15 +241,11 @@ M..MM..m
 ...ff...
 """, 20, 41.4),
 }
-CHEEKS = {
-    0: [],
-    1: [("rrrr\n.rrr", 16, 38), (".rrrrr\nrrrrr.", 31, 38)],
-    2: [("errer\nrerer\n.rrr.", 16, 38), (".rrerrer\nrrerrerr\n.rrrrrr.", 30, 38), ("rrr\nrrr", 21, 38)],
-}
-TEARS = {
-    "": [],
-    "stream": [("Tu\nTu\nuU\nTu\nTu\nuU", 18, 38), ("TuU\nTuU\nTuU\n.Tu\n.TuU\n.TuU\n..Tu\n..uU", 31, 38)],
-    "beads": [("uT\nTu", 15, 36), ("Tu.\nTTu\n.uU", 36, 36), ("T\nu", 17, 41), ("Tu\nuU", 38, 41)],
+EXTRAS = {
+    "blush": [("rrrr\n.rrr", 16, 38), (".rrrrr\nrrrrr.", 31, 38)],
+    "deep blush": [("errer\nrerer\n.rrr.", 16, 38), (".rrerrer\nrrerrerr\n.rrrrrr.", 30, 38), ("rrr\nrrr", 21, 38)],
+    "streaming tears": [("Tu\nTu\nuU\nTu\nTu\nuU", 18, 38), ("TuU\nTuU\nTuU\n.Tu\n.TuU\n.TuU\n..Tu\n..uU", 31, 38)],
+    "drops": [("uT\nTu", 15, 36), ("Tu.\nTTu\n.uU", 36, 36), ("T\nu", 17, 41), ("Tu\nuU", 38, 41)],
 }
 NOSE = """
 .f.
@@ -290,29 +284,14 @@ SAAAASaaaaaS
 """
 
 
-@dataclass
-class Mood:
-    eyes: str = "open"
-    brows: str = "calm"
-    mouth: str = "soft"
-    bow: float = 0  # the head in degrees, forward and down when positive
-    dx: float = 0
-    dy: float = 0
-    shrug: float = 0  # shoulders up
-    blush: int = 0
-    tears: str = ""
-    hand: bool = False  # on the compass, her habit when she is nervous
-    frown: int = 0  # brows this many rows nearer to the eyes
-
-
 MOODS = {
     "neutral": Mood(),
-    "bright_smile": Mood("wide", "high", "grin", bow=-6, blush=1),
+    "bright_smile": Mood("wide", "high", "grin", bow=-6, extras=("blush",)),
     "worried": Mood("sad", "sad", "waver", bow=4, dy=1, shrug=1, hand=True),
     "determined": Mood("fierce", "low", "firm", bow=3, dx=-1, dy=1),
-    "crying": Mood("shut", "sad", "wail", bow=7, dy=1, shrug=1, blush=1, tears="stream", frown=-4),
-    "joyful_tears": Mood("joy", "high", "grin", bow=-7, blush=1, tears="beads", frown=-2),
-    "blushing": Mood("aside", "sad", "shy", bow=7, dy=1, shrug=2, blush=2),
+    "crying": Mood("shut", "sad", "wail", bow=7, dy=1, shrug=1, extras=("blush", "streaming tears"), frown=-4),
+    "joyful_tears": Mood("joy", "high", "grin", bow=-7, extras=("blush", "drops"), frown=-2),
+    "blushing": Mood("aside", "sad", "shy", bow=7, dy=1, shrug=2, extras=("deep blush",)),
 }
 
 
@@ -392,18 +371,8 @@ def head(e: Easel) -> list[np.ndarray]:
     return layers + [img, e.stamp(FLOWER, 42, 25, True)]
 
 
-def features(e: Easel, m: Mood) -> list[np.ndarray]:
-    layers = [e.stamp(rows, x, y) for rows, x, y in CHEEKS[m.blush]]
-    freckles = [(17, 39), (19, 40), (25, 39), (31, 39), (33, 38), (35, 39)]
-    layers.append(e.dots([(*(round(v) for v in e.at(x, y)), MID) for x, y in freckles]))
-    for rows, x in zip(EYES[m.eyes], (16, 27)):
-        layers.append(e.stamp(rows, x, 38 - len(rows.strip("\n").split("\n"))))
-    *brows, up = BROWS[m.brows]
-    for rows, x in zip(brows, (17, 28)):
-        layers.append(e.stamp(rows, x, 28 - up - m.frown))
-    layers.append(e.stamp(NOSE, 21, 37))
-    layers.append(e.stamp(*MOUTHS[m.mouth]))
-    return layers + [e.stamp(rows, x, y) for rows, x, y in TEARS[m.tears]]
+LOOK = Look(EYES, BROWS, MOUTHS, EXTRAS)
+FRECKLES = [(x, y, MID) for x, y in ((17, 39), (19, 40), (25, 39), (31, 39), (33, 38), (35, 39))]
 
 
 def bust(m: Mood) -> np.ndarray:
@@ -417,7 +386,7 @@ def bust(m: Mood) -> np.ndarray:
     e.pose(0, 0, 1 - m.shrug)
     layers += shoulders(e, m.hand)
     turn()
-    return pixel.stack(layers + head(e) + features(e, m), palette.LINE_OF)
+    return pixel.stack(layers + head(e) + [e.stamp(NOSE, 21, 37)] + LOOK.draw(e, m, FRECKLES), palette.LINE_OF)
 
 
 def main() -> None:
