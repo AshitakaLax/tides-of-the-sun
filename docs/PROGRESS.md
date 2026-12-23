@@ -4,7 +4,7 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 
 | # | milestone | status | branch | suggested release |
 |---|---|---|---|---|
-| 0 | Foundation | in progress | `milestone-0-foundation` | none |
+| 0 | Foundation | done | `milestone-0-foundation` | none |
 | 1 | Verbena Cay | not started |  | v0.1.0 |
 | 2 | Port Brass | not started |  | v0.2.0 |
 | 3 | Mistwood Isle | not started |  | v0.3.0 |
@@ -40,7 +40,7 @@ the strict asset checks for it, so do that last.
 - [x] `CLAUDE.md`, this file, `docs/DECISIONS.md`, `docs/ASSETS.csv`, `docs/android_build.md`
 - [x] Android export preset without a key path or password
 - [x] Release workflow and pull request workflow
-- [ ] Debug APK from the pull request's CI
+- [x] Debug APK from the pull request's CI
 
 ## Milestone 1: Verbena Cay
 

@@ -26,6 +26,8 @@ each milestone, because they also go into its report.
   can never disagree.
 - **Every formula is in `scripts/core/balance.gd`.** `ATB_RATE` is 2.5: a level 1 fighter waits
   about four seconds for a turn, at a speed of 10. It is a first value for tuning.
+- **Milestone 0 has two pull requests.** The first was merged while its review fixes were still being
+  made, so those fixes came in a second one.
 - **APKs are built by CI only.** This machine has no Android SDK, and installing one means accepting
   its licences for the person. `docs/android_build.md` has the local steps.
 - **The preset asks for immersive mode and no permissions.** The three key fields are left out of
