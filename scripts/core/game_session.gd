@@ -5,6 +5,14 @@ signal flag_set(flag: String)
 
 ## Flags are set once and never unset.
 var flags: Dictionary[String, bool] = {}
+var party := Party.new()
+var bag := Bag.new()
+## Quest id to the number of its steps that are done. A quest not in here was never accepted.
+var quest_steps: Dictionary[String, int] = {}
+## Chests, logs, moss and other things that stay as the player left them.
+var used: Dictionary[String, bool] = {}
+var map: String = ""
+var spawn: String = ""
 var playtime: float = 0.0
 ## Tests point this at a folder of their own.
 var save_dir: String = "user://saves"
@@ -12,6 +20,14 @@ var save_dir: String = "user://saves"
 
 func new_game() -> void:
 	flags.clear()
+	quest_steps.clear()
+	used.clear()
+	bag = Bag.new()
+	party = Party.new()
+	for id: String in Content.beat("b01").party:
+		party.join(id)
+	map = Content.beat("b01").maps[0]
+	spawn = "start"
 	playtime = 0.0
 
 
@@ -55,3 +71,45 @@ func has_save() -> bool:
 		if file.get_extension() == "json":
 			return true
 	return false
+
+
+func save(slot: String) -> Error:
+	return SaveFile.write(save_dir, slot, {
+		"party": party.to_save(), "bag": bag.to_save(), "flags": flags.keys(), "quest_steps": quest_steps.duplicate(),
+		"used": used.keys(), "map": map, "spawn": spawn, "playtime": playtime,
+		"saved_at": Time.get_datetime_string_from_system(false, true),
+	})
+
+
+## Loads a save. When it is missing or damaged the current run stays as it is, and this
+## returns false.
+func load_save(slot: String) -> bool:
+	var data := SaveFile.read(save_dir, slot)
+	if not (data.get("party") is Array and data.get("bag") is Dictionary and data.get("flags") is Array
+			and data.get("quest_steps") is Dictionary and data.get("used") is Array):
+		return false
+	var new_party := Party.from_save(data["party"])
+	var new_bag := Bag.from_save(data["bag"])
+	if new_party == null or new_bag == null or not Content.has("maps", str(data.get("map", ""))):
+		return false
+	for flag: Variant in data["flags"]:
+		if not Content.index().flags.has(str(flag)):
+			return false
+	for quest: Variant in data["quest_steps"]:
+		if not Content.has("quests", str(quest)):
+			return false
+	party = new_party
+	bag = new_bag
+	flags.clear()
+	for flag: Variant in data["flags"]:
+		flags[str(flag)] = true
+	quest_steps.clear()
+	for quest: Variant in data["quest_steps"]:
+		quest_steps[str(quest)] = int(data["quest_steps"][quest])
+	used.clear()
+	for thing: Variant in data["used"]:
+		used[str(thing)] = true
+	map = str(data["map"])
+	spawn = str(data.get("spawn", ""))
+	playtime = float(data.get("playtime", 0.0))
+	return true

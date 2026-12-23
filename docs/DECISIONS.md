@@ -8,6 +8,23 @@ each milestone, because they also go into its report.
 - **Color is drained by a shader**, not by a second and third copy of each tileset. The Static can
   then creep over a map, and in b04 color can spread outward from the cave mouth as the island
   document describes. People keep drawn Quieted and Stilled looks, because their pose changes too.
+- **The rules of battle know nothing of the screen.** `scripts/battle/battle.gd` takes commands and
+  gives back events, so tests, the simulator and the battle screen all play the same battle. A
+  battle works on copies and hands its outcome over at the end, which makes a retry exact.
+- **Numbers the documents leave open** are constants in `balance.gd`: weak x1.5, resisted x0.5, slow
+  x0.6, haste x1.5, guard_break halves defense, regen 8% a turn, blind misses half of all physical
+  blows, statuses last three of the bearer's turns, damage varies by 10%.
+- **Normal enemies attack, and use their own ability every third turn.** Casters attack with magic.
+- **"Always acts first in the queue"** (Brindle Dash): enemies wind up for half a second before they
+  strike, and the dash goes before a blow that is already on its way.
+- **"Once per round"** (Guardian's Cover) means once between two of Caelen's own turns.
+- **Whoever falls gets up with 1 HP after a won battle**, and everyone gets the full XP.
+- **Old Clamps was too easy in the simulator** (never lost in 100 battles), so three open points were
+  settled: his claw has power 120 like his cousins' pinch, his slam hits the whole party, which is
+  why Power Slam should end the tuck early, and bosses' bars fill 1.4 times as fast as their speed
+  says. A party that skipped both quests arrives at level 3 and wins about 86% of the time with a
+  simple strategy. With the quests it is level 4 and wins every time, with 41% of its HP left. No
+  number of the documents was changed.
 - **`docs/ASSET_LAYOUT.md` fixes frame order, tile files and loop points**, so that art, audio and
   code can be made apart.
 

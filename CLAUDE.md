@@ -27,6 +27,7 @@ godot --headless --path . --import                                      # must p
 godot --headless --path . --script res://tests/run_tests.gd             # all tests, nonzero on failure
 godot --headless --path . --script res://tests/run_tests.gd -- --only=maps      # one suite
 godot --headless --path . --script res://tests/run_tests.gd -- --dir=self_check # must fail
+godot --headless --path . --script res://tests/run_tests.gd -- --only=battles --report  # simulator table
 tools/shot.sh title 2400x1080 /tmp/title.png                            # screenshot (needs xvfb-run)
 
 python tools/data/extract.py                                            # documents to content.json
@@ -42,6 +43,7 @@ All of these are repeatable: same input, same files. CI runs them and fails if g
 | path | what |
 |---|---|
 | `scripts/core/` | `Main` (screens and fades), `GameSession` (the only autoload), `Content` (look up design data by id), `Balance` (every formula), `Screenshot` |
+| `scripts/party/`, `scripts/battle/` | Party, bag, levels; the battle as plain rules that return events |
 | `scripts/data/` | Resource classes for the design data |
 | `scripts/ui/`, `scripts/title/`, `scenes/` | Screens |
 | `data/` | Generated `.tres` files. Never edit or add one by hand: the builder removes it |

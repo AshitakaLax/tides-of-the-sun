@@ -27,13 +27,23 @@ row are empty, and the game counts the filled ones.
 One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
 
 ```json
-{"tiles": {"sand": {"at": [0, 0]}, "water": {"at": [0, 4], "frames": 4, "solid": true}},
- "edges": {"sand/water": [0, 2]}}
+{"tiles": {"sand": {"at": [0, 0], "count": 4}, "deep": {"at": [0, 1], "frames": 4}},
+ "edges": {"sand/shallow": {"at": [0, 2]}, "shallow/deep": {"at": [0, 5], "frames": 4}},
+ "objects": {"palm": {"at": [0, 20], "size": [3, 4], "frames": 2},
+             "moss": {"at": [6, 20], "size": [1, 1], "frames": 2, "states": ["dark", "lit"]}}}
 ```
 
-- `at` is column and row. Animated frames follow to the right. `solid` stops walking, and `over`
-  draws above people (treetops, roofs, arches).
-- `edges` points to a block of 47 tiles, the usual blob set, for one ground meeting another.
+- `at` is column and row. `count` tiles to the right are variants of the same ground, picked by
+  position. `frames` are animation frames: whole tiles to the right for a tile, whole blocks below
+  one another for edges, whole objects to the right for an object. Up to 4, a quarter second each.
+- **Ground names** are the ones in `scripts/world/map_text.gd`. What is solid is decided there.
+- **Edges** `"a/b"`: ground `a` drawn lying on ground `b`, 47 tiles in reading order, three rows of
+  16 with the last place empty. Bits say which neighbors are also `a`: north 1, north-east 2, east 4,
+  south-east 8, south 16, south-west 32, west 64, north-west 128. A corner bit counts only when both
+  sides next to it are set. The 47 values that can happen, sorted from 0 to 255, are the 47 tiles.
+- **Objects** are anything that stands on the ground: trees, houses, furniture. The bottom row
+  touches the ground, and people walk behind the rest. `states` are rows of the object below one
+  another, in that order. `size` is in tiles.
 - Only the healthy colors are drawn. The game drains color with one shader, so that grey can creep
   in and color can spread out from the cave.
 
