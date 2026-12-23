@@ -1,0 +1,75 @@
+"""The shared palette. Every ramp runs from its dark outline to its brightest shade:
+[line, shade, base, light, glint]. The glint is only for wet, metal and glowing things.
+
+Anchors from the island documents are marked with `# anchor` and the place they hold in the ramp.
+"""
+
+from __future__ import annotations
+
+from pixel import rgb
+
+RAMPS: dict[str, list[str]] = {
+    # People
+    "skin": ["#6e2f35", "#cf8760", "#f3bd90", "#ffe0ba"],
+    "skin_tan": ["#5a2a30", "#a8653f", "#d2935f", "#efbd87"],
+    "skin_brown": ["#41202a", "#7a4632", "#a86a47", "#cf9466"],
+    "hair_honey": ["#5c3424", "#a1692f", "#cf9844", "#f0c868", "#fbe7a0"],
+    "hair_brown": ["#3f2322", "#734726", "#a5703a", "#cf9d58", "#ecc985"],
+    "hair_white": ["#565069", "#9c98ab", "#d3d2d8", "#f6f4ee"],
+    "eye": ["#2f1b2e", "#2f1b2e", "#2f1b2e", "#2f1b2e"],
+    # Cloth
+    "green": ["#17342f", "#256043", "#3f8f4c", "#74b85a"],
+    "cream": ["#64505a", "#b59c86", "#e4d2ad", "#fbf2d8"],
+    "blue": ["#171e46", "#273b80", "#3b5fb2", "#6c97dc"],
+    "teal": ["#123c4a", "#1b7079", "#30a59f", "#7bdcc4"],
+    "red": ["#4d1630", "#9a2637", "#d8413f", "#f58561"],
+    "slate": ["#262b45", "#46506f", "#6c7a99", "#9dadc2"],
+    "umber": ["#2d1c27", "#4c3334", "#6e4f45", "#94735d"],
+    "canvas": ["#4c3733", "#927149", "#c2a066", "#e6cd92"],
+    # Hard things
+    "leather": ["#38202a", "#69402d", "#97613a", "#c98f52"],
+    "wood": ["#3b2438", "#6b4238", "#9c6a48", "#cf9c68", "#ecc792"],
+    "driftwood": ["#4a3a48", "#83706a", "#b5a08c", "#dccbae"],
+    "brass": ["#57301c", "#a56a28", "#dba33c", "#f8d970", "#fff6c4"],
+    "steel": ["#333650", "#6b738d", "#a7b1c2", "#e4ecf0", "#ffffff"],
+    "iron": ["#2b2a40", "#4b4c66", "#73778f", "#a5abba"],
+    "rock": ["#4a4056", "#857a86", "#b9ac9f", "#e2d6b8", "#f8f0d6"],
+    "roof": ["#5a2430", "#96392f", "#c8603a", "#ec9258"],  # anchor: base
+    # Dogs
+    "brindle": ["#2c191f", "#4f2d24", "#96602f", "#c48a48"],
+    "redbrown": ["#451b20", "#843a28", "#b95f36", "#df9152"],
+    "white": ["#6a5e78", "#b4a9b4", "#ece5da", "#fffaf0"],
+    # Land and water
+    "sand": ["#8a6656", "#c99f74", "#e6c78f", "#f2dda8", "#fdf1ce"],  # anchor: light
+    "wet_sand": ["#74574f", "#a98463", "#c4a077", "#d6b98a"],
+    "shallow": ["#1b7f96", "#2ea6b0", "#3fc1c0", "#86dfd1", "#e2faec"],  # anchor: base
+    "deep": ["#123f69", "#1a5a88", "#1f6f9e", "#3a8fb6", "#8accd6"],  # anchor: base
+    "leaf": ["#17353a", "#2a6643", "#4f9a4a", "#8cc454", "#cfe37c"],  # anchor: base
+    "grass": ["#2a6643", "#418a48", "#5fac4e", "#86c456", "#b9dc6e"],
+    "road": ["#6f5048", "#a57d5c", "#c39c70", "#dbb988"],
+    "coral_pink": ["#6b2545", "#b8405f", "#ea6f77", "#ffae98"],
+    "coral_gold": ["#6b3a2a", "#c27331", "#f0a848", "#ffdf8a"],
+    # Light and magic
+    "amber": ["#7a2f1c", "#c2541f", "#f08c2a", "#ffc764", "#fff6d2"],  # anchor: light
+    "moss": ["#17504f", "#1f7f6a", "#3fc78f", "#7cf2b4", "#e0ffec"],  # anchor: light
+    "cyan": ["#14485f", "#1f8fae", "#4fd6e2", "#b8fbf4", "#ffffff"],
+    "lantern_blue": ["#26397a", "#3f72c4", "#6fb7ff", "#c8e8ff"],  # anchor: base
+    "static": ["#454757", "#686c79", "#8a8f98", "#b6babf"],  # anchor: base
+    "static_edge": ["#4d1630", "#7f2a40", "#b63a4b", "#e27a7c"],  # anchor: base
+}
+
+# The dark outline that belongs to every shade.
+LINE_OF: dict[tuple[int, int, int], str] = {}
+for _ramp in RAMPS.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+def mix(a: str, b: str, part: float) -> str:
+    """`part` of the way from a to b, as a whole color."""
+    return "#%02x%02x%02x" % tuple(int(x + (y - x) * part + 0.5) for x, y in zip(rgb(a), rgb(b)))
+
+
+def keys(**ramps: str) -> dict[str, str]:
+    """Letters for `pixel.grid`. `keys(abcd="skin")` gives the ramp's shades to a, b, c and d."""
+    return {letter: shade for letters, name in ramps.items() for letter, shade in zip(letters, RAMPS[name])}
