@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "dawn_array"
+display_name = "Dawn Array"
+owner = "jen"
+learn_level = 30
+mp = 22
+target = "all_enemies"
+element = "light"
+kind = "magic"
+power = 190
+effect_text = "Star diagrams open over the enemy line."
+source = "story/characters/jen.md"

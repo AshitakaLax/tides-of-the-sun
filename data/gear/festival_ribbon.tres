@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+
+[resource]
+script = ExtResource("2")
+id = "festival_ribbon"
+display_name = "Festival Ribbon"
+slot = "accessory"
+tag = "any"
+wearers = PackedStringArray()
+not_for = PackedStringArray()
+found = "sq_zip_line_showdown"
+bonus = SubResource("3")
+immune = PackedStringArray()
+mp_regen = 3
+effect_text = "Restores 3% MP each turn"
+source = "story/characters/01_ability_and_gear_registry.md"

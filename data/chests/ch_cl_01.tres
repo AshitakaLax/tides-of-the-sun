@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_cl_01"
+map = "map_way_station"
+item = "it_pearl_dew"
+count = 1
+needs = PackedStringArray()
+how = "Brindlewick has been keeping it for the tenth guest"
+source = "story/islands/villages/cinder_landing.md"

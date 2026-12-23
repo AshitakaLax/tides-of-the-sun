@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_vine_golem"
+display_name = "Vine-Golem"
+island = "mistwood_isle"
+level = 12
+role = "tank"
+max_hp = 255
+strength = 35
+magic = 20
+defense = 24
+resistance = 13
+speed = 13
+weak_to = PackedStringArray("fire")
+resists = PackedStringArray("water")
+ability_name = "Regrow"
+ability_text = "heals 10% each turn unless hit by fire or wind"
+abilities = PackedStringArray()
+drop_item = "it_golden_mango"
+drop_count = 1
+drop_percent = 10
+xp = 84
+marks = 68
+locked_party = PackedStringArray()
+source = "story/islands/03_mistwood_isle.md"

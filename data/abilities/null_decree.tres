@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "null_decree"
+display_name = "Null Decree"
+owner = "varek"
+learn_type = "boss"
+target = "all_enemies"
+element = "static"
+kind = "support"
+effect_text = "Gives bound to the party for 2 turns and empties their ATB bars."
+source = "story/characters/varek.md"

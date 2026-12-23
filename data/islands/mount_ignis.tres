@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="IslandDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/island_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "mount_ignis"
+display_name = "Mount Ignis"
+order = 7
+act = 3
+beats = PackedStringArray("b21", "b22", "b23", "b24", "b25", "b26", "b27", "b28", "b29")
+level_in = 35
+level_out = 42
+settlements = PackedStringArray("cinder_landing", "ashmere")
+dungeons = PackedStringArray("cinder_citadel", "caldera_heart")
+boss = "boss_varek_tide_engine"
+side_quests = PackedStringArray("sq_lava_lizard_friend", "sq_echoes_of_the_tide_lock")
+music = "mus_mount_ignis"
+palette = Dictionary[String, Color]({
+"ash": Color(0.37254903, 0.3529412, 0.36078432, 1),
+"bind_arc_crimson": Color(0.9411765, 0.1882353, 0.2901961, 1),
+"dawn": Color(0.96862745, 0.7176471, 0.627451, 1),
+"heart_gold": Color(1, 0.84313726, 0.36862746, 1),
+"iron": Color(0.2901961, 0.22745098, 0.20784314, 1),
+"lava": Color(1, 0.41568628, 0.12156863, 1),
+"lava_edge": Color(1, 0.7529412, 0.2627451, 1),
+"obsidian": Color(0.11372549, 0.101960786, 0.13333334, 1)
+})
+source = "story/islands/07_mount_ignis.md"

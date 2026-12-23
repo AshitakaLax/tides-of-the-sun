@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="IslandDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/island_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "verbena_cay"
+display_name = "Verbena Cay"
+order = 1
+beats = PackedStringArray("b01", "b02", "b03", "b04", "b05")
+level_out = 5
+settlements = PackedStringArray("lantern_cove", "windmill_rise")
+dungeons = PackedStringArray("verbena_sea_cave")
+boss = "boss_old_clamps"
+core = "core_verbena"
+side_quests = PackedStringArray("sq_runaway_shell_bots", "sq_missing_bone_cracker")
+music = "mus_verbena_cay"
+palette = Dictionary[String, Color]({
+"cave_moss_glow": Color(0.4862745, 0.9490196, 0.7058824, 1),
+"deep_water": Color(0.12156863, 0.43529412, 0.61960787, 1),
+"leaf": Color(0.30980393, 0.6039216, 0.2901961, 1),
+"roof_tile": Color(0.78431374, 0.3764706, 0.22745098, 1),
+"sand": Color(0.9490196, 0.8666667, 0.65882355, 1),
+"shallow_water": Color(0.24705882, 0.75686276, 0.7529412, 1),
+"static_edge": Color(0.7137255, 0.22745098, 0.29411766, 1),
+"static_grey": Color(0.5411765, 0.56078434, 0.59607846, 1)
+})
+source = "story/islands/01_verbena_cay.md"

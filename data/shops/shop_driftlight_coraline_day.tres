@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shop_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/shop_entry.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+item = "lagoon_sunguard"
+price = 2600
+from_flag = "starlight_open"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+item = "storm_amber"
+price = 2500
+from_flag = "starlight_open"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+item = "lagoon_orrery"
+price = 2700
+from_flag = "starlight_open"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+item = "pearlweave"
+price = 2100
+from_flag = "starlight_open"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+item = "lagoon_plate"
+price = 2400
+from_flag = "starlight_open"
+
+[resource]
+script = ExtResource("1")
+id = "shop_driftlight_coraline_day"
+display_name = "Coraline Day"
+settlement = "driftlight"
+stock = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
+source = "story/islands/villages/driftlight.md"

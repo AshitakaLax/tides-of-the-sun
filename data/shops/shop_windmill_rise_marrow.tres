@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shop_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/shop_entry.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+item = "it_pumpkin_loaf"
+price = 35
+from_flag = "sq_runaway_shell_bots_done"
+
+[resource]
+script = ExtResource("1")
+id = "shop_windmill_rise_marrow"
+display_name = "Marrow"
+settlement = "windmill_rise"
+stock = Array[ExtResource("2")]([SubResource("3")])
+source = "story/islands/villages/windmill_rise.md"

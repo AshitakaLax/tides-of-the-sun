@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "light_lance"
+display_name = "Light Lance"
+owner = "jen"
+learn_level = 18
+mp = 8
+target = "one_enemy"
+element = "light"
+kind = "magic"
+power = 170
+effect_text = "A beam from her orrery staff."
+source = "story/characters/jen.md"

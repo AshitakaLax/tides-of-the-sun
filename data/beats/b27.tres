@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b27"
+title = "Caelen Comes Home"
+act = 3
+place = "caldera_heart"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen", "tessa", "kate", "levi", "jen")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("ritual_done")
+sets = PackedStringArray("caelen_returned", "set_started")
+items_gained = PackedStringArray("sun_shield")
+items_lost = PackedStringArray()
+objective = "none, a story scene"
+source = "story/story_canon.md"

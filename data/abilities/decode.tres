@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "decode"
+display_name = "Decode"
+owner = "jen"
+learn_type = "field"
+target = "field"
+element = "time"
+kind = "field"
+effect_text = "Reads old-world panels, blueprints and signals."
+source = "story/characters/jen.md"

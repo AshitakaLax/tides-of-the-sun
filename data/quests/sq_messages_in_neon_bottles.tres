@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+map = "map_driftlight"
+text = "Nan has seen lights under the sand at low tide."
+done_when = "Nan spoken to"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+map = "map_glass_grotto"
+text = "Champ follows three faint scents: marigold, cocoa and tar. Each leads to one glowing bottle."
+done_when = "three bottles"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+map = "map_brass_quay_docks"
+text = "Marigold: from a boy who fell asleep on the pier after the *Marigold* sank, to the person he shared a blanket with. It is for Hanna Teague. It is not signed, and she knows whose handwriting it is."
+done_when = "delivered"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+map = "map_fernhollow"
+text = "Cocoa: Siro's question for Mattie Plum, fifty years late. She laughs until she has to sit down. The answer is yes."
+done_when = "delivered"
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+map = "map_anchor_inn"
+text = "Tar: from a young sailor to Dame Orla, his ship's cook, the week before the great storm, saying he has asked his captain for a transfer home. He got it. He is alive, and he is her postman."
+done_when = "delivered"
+
+[sub_resource type="Resource" id="9"]
+script = ExtResource("2")
+map = "map_driftlight"
+text = "Tell Nan."
+done_when = "reward given"
+
+[resource]
+script = ExtResource("1")
+id = "sq_messages_in_neon_bottles"
+display_name = "Messages in Neon Bottles"
+island = "starlight_shoals"
+settlement = "driftlight"
+giver = "npc_nan_pelican"
+opens_flag = "core_starlight_lent"
+closes_flag = "point_of_no_return"
+done_flag = "sq_messages_in_neon_bottles_done"
+needs_party = PackedStringArray("champ")
+hope = 8
+recommended_level = 30
+reward_items = PackedStringArray("starlight_lantern")
+reward_notes = PackedStringArray()
+steps = Array[ExtResource("2")]([SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9")])
+source = "story/islands/villages/driftlight.md"

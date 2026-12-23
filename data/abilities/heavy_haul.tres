@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "heavy_haul"
+display_name = "Heavy Haul"
+owner = "sophie"
+learn_type = "field"
+target = "field"
+element = "physical"
+kind = "field"
+effect_text = "Moves logs, boulders and wreckage."
+source = "story/characters/sophie.md"

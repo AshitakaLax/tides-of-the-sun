@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wild_call_manta"
+display_name = "Wild Call: Manta"
+owner = "ellie"
+learn_level = 30
+mp = 18
+target = "one_enemy"
+element = "water"
+kind = "magic"
+power = 260
+effect_text = "A great manta strikes one enemy."
+source = "story/characters/ellie.md"

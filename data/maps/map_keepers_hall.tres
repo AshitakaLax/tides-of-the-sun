@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_high_ceiba"
+
+[resource]
+script = ExtResource("2")
+id = "map_keepers_hall"
+display_name = "The Keepers' Hall"
+kind = "interior"
+width = 24
+height = 16
+island = "mistwood_isle"
+settlement = "high_ceiba"
+links = Array[ExtResource("1")]([SubResource("3")])
+description = "long table, cleaning rota, repaired carvings"
+source = "story/islands/villages/high_ceiba.md"

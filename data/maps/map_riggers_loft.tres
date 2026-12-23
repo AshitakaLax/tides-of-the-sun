@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_skein"
+
+[resource]
+script = ExtResource("2")
+id = "map_riggers_loft"
+display_name = "The Riggers' Loft"
+kind = "interior"
+width = 18
+height = 14
+island = "starlight_shoals"
+settlement = "skein"
+links = Array[ExtResource("1")]([SubResource("3")])
+description = "rope, pulleys, shop"
+source = "story/islands/villages/skein.md"

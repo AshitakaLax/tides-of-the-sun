@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_channel_towers"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+map = "map_lock_gatehouse"
+
+[resource]
+script = ExtResource("2")
+id = "map_channel_edge"
+display_name = "The Edge"
+kind = "sea"
+width = 40
+height = 30
+island = "obsidian_channel"
+links = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+description = "the last buoy; the point of no return"
+source = "story/islands/06_obsidian_channel.md"

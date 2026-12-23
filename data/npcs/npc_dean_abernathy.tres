@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_glasswater"
+settlement = "glasswater"
+role = "head of the bay"
+
+[resource]
+script = ExtResource("1")
+id = "npc_dean_abernathy"
+display_name = "Dean Abernathy"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "vague, brilliant, wears two hats at once"
+want = "to remember what the second hat is for"
+source = "story/islands/villages/glasswater.md"

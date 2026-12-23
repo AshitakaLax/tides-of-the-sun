@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "twin_hook_flurry"
+display_name = "Twin-Hook Flurry"
+owner = "corin"
+learn_level = 8
+mp = 7
+target = "one_enemy"
+element = "physical"
+kind = "physical"
+power = 65
+effect_text = "Three hits."
+source = "story/characters/corin.md"

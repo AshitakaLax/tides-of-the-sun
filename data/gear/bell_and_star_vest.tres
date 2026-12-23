@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+defense = 6.0
+resistance = 6.0
+
+[resource]
+script = ExtResource("2")
+id = "bell_and_star_vest"
+display_name = "Bell-and-Star Vest"
+slot = "armor"
+tag = "light"
+wearers = PackedStringArray("tessa")
+not_for = PackedStringArray()
+found = "start"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "defense +6, resistance +6"
+source = "story/characters/01_ability_and_gear_registry.md"

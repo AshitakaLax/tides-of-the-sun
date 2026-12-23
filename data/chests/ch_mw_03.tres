@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_mw_03"
+map = "map_temple_left_hand"
+item = "ruin_crushers"
+count = 1
+needs = PackedStringArray()
+how = "under the third water wheel, Sophie"
+source = "story/islands/03_mistwood_isle.md"

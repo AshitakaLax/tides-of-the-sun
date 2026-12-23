@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_guild_hall"
+settlement = "brass_quay"
+role = "head of the Salvors, runs the bar"
+
+[resource]
+script = ExtResource("1")
+id = "npc_captain_fenn"
+display_name = "Fenn Copperjaw"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "grand, sentimental, technically retired"
+want = "to be asked about the old days"
+source = "story/islands/villages/brass_quay.md"

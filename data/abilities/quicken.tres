@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "quicken"
+display_name = "Quicken"
+owner = "jen"
+learn_level = 20
+mp = 10
+target = "one_ally"
+element = "time"
+kind = "support"
+effect_text = "Gives haste for 4 turns."
+source = "story/characters/jen.md"

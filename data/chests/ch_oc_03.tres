@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_oc_03"
+map = "map_channel_towers"
+item = "it_storm_broth"
+count = 3
+needs = PackedStringArray("heavy_haul")
+how = "under rubble, `heavy_haul`"
+source = "story/islands/06_obsidian_channel.md"

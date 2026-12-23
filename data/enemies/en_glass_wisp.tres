@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_glass_wisp"
+display_name = "Glass Wisp"
+island = "crownhaven_atoll"
+level = 20
+role = "caster"
+max_hp = 216
+strength = 35
+magic = 62
+defense = 18
+resistance = 28
+speed = 25
+attack_element = "light"
+weak_to = PackedStringArray("physical")
+resists = PackedStringArray("light")
+ability_name = "Glare"
+ability_text = "30% blind on all"
+abilities = PackedStringArray()
+drop_item = "it_reef_tonic"
+drop_count = 1
+drop_percent = 12
+xp = 174
+marks = 108
+locked_party = PackedStringArray()
+source = "story/islands/04_crownhaven_atoll.md"

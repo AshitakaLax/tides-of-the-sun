@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_stray_crab_bot"
+display_name = "Stray Crab-Bot"
+island = "verbena_cay"
+level = 2
+role = "tank"
+max_hp = 78
+strength = 13
+magic = 7
+defense = 7
+resistance = 4
+speed = 7
+weak_to = PackedStringArray("water")
+resists = PackedStringArray("wind")
+ability_name = "Pinch"
+ability_text = "power 120"
+abilities = PackedStringArray()
+drop_item = "it_aloe_salve"
+drop_count = 1
+drop_percent = 10
+xp = 4
+marks = 14
+locked_party = PackedStringArray()
+source = "story/islands/01_verbena_cay.md"

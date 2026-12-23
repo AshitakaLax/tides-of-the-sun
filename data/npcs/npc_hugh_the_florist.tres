@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_kingsreach"
+settlement = "kingsreach"
+role = "florist"
+
+[resource]
+script = ExtResource("1")
+id = "npc_hugh_the_florist"
+display_name = "Hugh"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "translates flowers for the shy"
+want = "one tasteful customer"
+source = "story/islands/villages/kingsreach.md"

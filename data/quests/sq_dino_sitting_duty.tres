@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+map = "map_fernhollow"
+text = "Three baby raptors are chewing the solar cables. Bram has a net. Kate stands in front of it."
+done_when = "Kate volunteers"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+map = "map_fernhollow"
+text = "Play fetch: throw a stick so that each raptor lands away from a cable. Three throws."
+done_when = "three good throws"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+map = "map_fernhollow"
+text = "Each raptor likes a different mango: green, ripe, or squashed. Watch the tail to tell."
+done_when = "all three fed"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+map = "map_mossy_valley"
+text = "Walk them home. They stop when Kate stops and wander when she runs."
+done_when = "valley reached"
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+map = "map_mossy_valley"
+text = "The mother is large, real and standing right behind everyone. Kate says hello."
+done_when = "reward given"
+
+[resource]
+script = ExtResource("1")
+id = "sq_dino_sitting_duty"
+display_name = "Dino-Sitting Duty"
+island = "mistwood_isle"
+settlement = "fernhollow"
+giver = "npc_bram"
+opens_flag = "core_mistwood_lent"
+closes_flag = "point_of_no_return"
+done_flag = "sq_dino_sitting_duty_done"
+needs_party = PackedStringArray("kate")
+hope = 3
+recommended_level = 16
+reward_items = PackedStringArray("raptor_whistle")
+reward_notes = PackedStringArray("access to map_berry_grove")
+steps = Array[ExtResource("2")]([SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")])
+source = "story/islands/villages/fernhollow.md"

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+
+[resource]
+script = ExtResource("2")
+id = "caldera_heartstone"
+display_name = "Caldera Heartstone"
+slot = "accessory"
+tag = "any"
+wearers = PackedStringArray("kate")
+not_for = PackedStringArray()
+found = "sq_lava_lizard_friend"
+bonus = SubResource("3")
+resist = Dictionary[String, int]({
+"fire": 50
+})
+immune = PackedStringArray()
+teaches = "caldera_shockwave"
+effect_text = "Fire damage taken -50%; teaches caldera_shockwave"
+source = "story/characters/01_ability_and_gear_registry.md"

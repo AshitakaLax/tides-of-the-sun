@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_dart_frog"
+display_name = "Dart-Frog Mimic"
+island = "mistwood_isle"
+level = 13
+role = "caster"
+max_hp = 138
+strength = 25
+magic = 43
+defense = 12
+resistance = 19
+speed = 19
+attack_element = "nature"
+weak_to = PackedStringArray("wind")
+resists = PackedStringArray("nature")
+ability_name = "Lullaby"
+ability_text = "30% sleep"
+abilities = PackedStringArray()
+drop_item = "it_wake_up_bell"
+drop_count = 1
+drop_percent = 20
+xp = 78
+marks = 60
+locked_party = PackedStringArray()
+source = "story/islands/03_mistwood_isle.md"

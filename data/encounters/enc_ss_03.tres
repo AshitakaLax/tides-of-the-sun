@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EncounterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+enemy = "en_mirage_jelly"
+count = 2
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+enemy = "en_coral_golem"
+
+[resource]
+script = ExtResource("1")
+id = "enc_ss_03"
+map = "map_glass_grotto"
+times_placed = 2
+groups = Array[ExtResource("2")]([SubResource("3"), SubResource("4")])
+optional = true
+note = "side quest only"
+source = "story/islands/05_starlight_shoals.md"

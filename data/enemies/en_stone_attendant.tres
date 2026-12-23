@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_stone_attendant"
+display_name = "Stone Attendant"
+island = "mistwood_isle"
+level = 15
+max_hp = 199
+strength = 40
+magic = 24
+defense = 17
+resistance = 16
+speed = 22
+weak_to = PackedStringArray("light")
+resists = PackedStringArray("physical")
+ability_name = "Polite Shove"
+ability_text = "moves the target to last in the ATB queue"
+abilities = PackedStringArray()
+drop_item = "it_driftglass"
+drop_count = 1
+drop_percent = 12
+xp = 101
+marks = 73
+locked_party = PackedStringArray()
+source = "story/islands/03_mistwood_isle.md"

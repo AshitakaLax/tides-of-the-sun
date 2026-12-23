@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "trade_wind"
+display_name = "Trade Wind"
+owner = "ellie"
+learn_level = 9
+mp = 8
+target = "all_enemies"
+element = "wind"
+kind = "magic"
+power = 110
+effect_text = "A gust hits every enemy."
+source = "story/characters/ellie.md"

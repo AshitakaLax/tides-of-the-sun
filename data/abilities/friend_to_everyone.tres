@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "friend_to_everyone"
+display_name = "Friend to Everyone"
+owner = "kate"
+learn_type = "field"
+target = "field"
+element = "light"
+kind = "field"
+effect_text = "Opens extra dialogue with NPCs, creatures and statues."
+source = "story/characters/kate.md"

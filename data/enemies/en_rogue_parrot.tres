@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_rogue_parrot"
+display_name = "Rogue Clockwork Parrot"
+island = "port_brass"
+level = 6
+role = "swift"
+max_hp = 63
+strength = 19
+magic = 12
+defense = 6
+resistance = 6
+speed = 18
+attack_element = "wind"
+weak_to = PackedStringArray("physical")
+resists = PackedStringArray("wind")
+ability_name = "Repeat After Me"
+ability_text = "copies the last enemy ability"
+abilities = PackedStringArray()
+drop_item = "it_coconut_water"
+drop_count = 1
+drop_percent = 12
+xp = 20
+marks = 26
+locked_party = PackedStringArray()
+source = "story/islands/02_port_brass.md"

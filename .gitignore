@@ -1,0 +1,22 @@
+# Godot
+.godot/
+/android/
+
+# Builds and signing. Never commit a key.
+build/
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

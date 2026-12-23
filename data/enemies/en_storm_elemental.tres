@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_storm_elemental"
+display_name = "Storm Elemental"
+island = "starlight_shoals"
+level = 27
+max_hp = 382
+strength = 65
+magic = 40
+defense = 29
+resistance = 26
+speed = 32
+attack_element = "wind"
+weak_to = PackedStringArray("physical")
+resists = PackedStringArray("wind")
+ability_name = "Thunderclap"
+ability_text = "30% stun on all"
+abilities = PackedStringArray()
+drop_item = "it_storm_broth"
+drop_count = 1
+drop_percent = 6
+xp = 309
+marks = 168
+locked_party = PackedStringArray()
+source = "story/islands/05_starlight_shoals.md"

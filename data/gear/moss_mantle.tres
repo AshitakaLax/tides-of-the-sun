@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+defense = 13.0
+resistance = 17.0
+
+[resource]
+script = ExtResource("2")
+id = "moss_mantle"
+display_name = "Moss Mantle"
+slot = "armor"
+tag = "light"
+wearers = PackedStringArray()
+not_for = PackedStringArray()
+price = 980
+found = "mistwood_isle"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "defense +13, resistance +17"
+source = "story/islands/progression.md"

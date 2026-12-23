@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "brace"
+display_name = "Brace"
+owner = "caelen"
+learn_level = 3
+mp = 4
+target = "all_allies"
+element = "physical"
+kind = "support"
+effect_text = "Party takes 25% less physical damage until his next turn."
+source = "story/characters/caelen.md"

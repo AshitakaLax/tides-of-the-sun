@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "come_on_howl"
+display_name = "Come-On Howl"
+owner = "champ"
+learn_level = 10
+mp = 8
+target = "one_ally"
+element = "wind"
+kind = "support"
+effect_text = "Gives haste for 3 turns."
+source = "story/characters/champ.md"

@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shop_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/shop_entry.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+item = "brassrim_sunguard"
+price = 480
+from_flag = "port_brass_open"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+item = "brass_fangs"
+price = 420
+from_flag = "port_brass_open"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+item = "quilted_vest"
+price = 260
+from_flag = "port_brass_open"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+item = "riveted_mail"
+price = 320
+from_flag = "port_brass_open"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+item = "dockhand_harness"
+price = 300
+from_flag = "port_brass_open"
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+item = "copper_band"
+price = 250
+from_flag = "port_brass_open"
+
+[resource]
+script = ExtResource("1")
+id = "shop_brass_quay_brill_and_daughter"
+display_name = "Brill and Daughter"
+settlement = "brass_quay"
+stock = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")])
+source = "story/islands/villages/brass_quay.md"

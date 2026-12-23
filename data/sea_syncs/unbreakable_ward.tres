@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SeaSyncDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/sea_sync_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "unbreakable_ward"
+display_name = "Unbreakable Ward"
+partners = PackedStringArray("caelen", "ellie")
+unlock_quest = "sq_echoes_of_the_tide_lock"
+usable_from_beat = "b27"
+target = "all_allies"
+power = 300
+mp_percent_each = 25
+effect_text = "A living shield of light and leaves. Nobody can fall for 1 turn."
+source = "story/characters/01_ability_and_gear_registry.md"

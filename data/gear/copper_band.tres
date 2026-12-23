@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+max_hp = 25.0
+
+[resource]
+script = ExtResource("2")
+id = "copper_band"
+display_name = "Copper Band"
+slot = "accessory"
+tag = "any"
+wearers = PackedStringArray()
+not_for = PackedStringArray()
+price = 250
+found = "verbena_cay"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "max_hp +25"
+source = "story/islands/progression.md"

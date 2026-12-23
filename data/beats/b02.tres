@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b02"
+title = "Gran Goes Quiet"
+place = "lantern_cove"
+party = PackedStringArray("ellie", "champ", "sophie")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("static_seen")
+sets = PackedStringArray("gran_quieted", "compass_points")
+items_gained = PackedStringArray("tide_compass")
+items_lost = PackedStringArray()
+teaches = "town, shop, save point"
+objective = "Find out what is wrong with Gran, then follow the compass"
+source = "story/story_canon.md"

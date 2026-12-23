@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_dock_bandit"
+display_name = "Dockside Bandit"
+island = "port_brass"
+level = 7
+max_hp = 100
+strength = 23
+magic = 14
+defense = 9
+resistance = 8
+speed = 14
+weak_to = PackedStringArray("light")
+resists = PackedStringArray()
+ability_name = "Pickpocket"
+ability_text = "steals 30 marks, then tries to flee"
+abilities = PackedStringArray()
+drop_item = "it_smoke_shell"
+drop_count = 1
+drop_percent = 15
+xp = 25
+marks = 30
+locked_party = PackedStringArray()
+source = "story/islands/02_port_brass.md"

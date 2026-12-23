@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "show_off"
+display_name = "Show-Off"
+owner = "levi"
+learn_level = 19
+mp = 5
+target = "self"
+element = "physical"
+kind = "support"
+effect_text = "Draws attacks and raises strength 25% for 2 turns."
+source = "story/characters/levi.md"

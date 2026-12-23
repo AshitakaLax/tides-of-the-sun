@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "caldera_shockwave"
+display_name = "Caldera Shockwave"
+owner = "kate"
+learn_type = "quest"
+learn_quest = "sq_lava_lizard_friend"
+mp = 22
+target = "all_enemies"
+element = "fire"
+kind = "magic"
+power = 200
+effect_text = "Fire bursts behind the summoned dinosaur."
+source = "story/characters/kate.md"

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="IslandDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/island_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "port_brass"
+display_name = "Port Brass"
+order = 2
+beats = PackedStringArray("b06", "b07", "b08")
+level_in = 5
+level_out = 11
+settlements = PackedStringArray("brass_quay", "gullrest")
+dungeons = PackedStringArray("undertow_clockworks")
+boss = "boss_crane_colossus"
+core = "core_port_brass"
+side_quests = PackedStringArray("sq_great_canopy_race", "sq_clockwork_parrot_chorus")
+music = "mus_port_brass"
+palette = Dictionary[String, Color]({
+"brass": Color(0.7882353, 0.5882353, 0.18431373, 1),
+"cobble": Color(0.5568628, 0.52156866, 0.47058824, 1),
+"harbor_blue": Color(0.17254902, 0.49019608, 0.627451, 1),
+"neon_cyan": Color(0.3019608, 0.9098039, 1, 1),
+"neon_pink": Color(1, 0.37254903, 0.63529414, 1),
+"plaster_coral": Color(0.9137255, 0.5882353, 0.47843137, 1),
+"plaster_cream": Color(0.9607843, 0.8901961, 0.7529412, 1),
+"shutter_mint": Color(0.4862745, 0.76862746, 0.6431373, 1)
+})
+source = "story/islands/02_port_brass.md"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_ch_01"
+map = "map_crown_reef"
+marks = 700
+needs = PackedStringArray()
+how = "a sea chest from Levi's lost ship, washed in on the reef; he asks to carry it himself"
+source = "story/islands/04_crownhaven_atoll.md"

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="IslandDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/island_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "obsidian_channel"
+display_name = "The Obsidian Channel"
+order = 6
+act = 2
+beats = PackedStringArray("b17", "b18", "b19", "b20")
+level_in = 31
+level_out = 35
+settlements = PackedStringArray("last_light_rock")
+dungeons = PackedStringArray("tide_lock")
+boss = "boss_corin_catwalk"
+side_quests = PackedStringArray("sq_sunken_lighthouse")
+music = "mus_obsidian_channel"
+palette = Dictionary[String, Color]({
+"black_water": Color(0.0627451, 0.08627451, 0.12156863, 1),
+"far_sunset": Color(0.9098039, 0.5764706, 0.3529412, 1),
+"foam": Color(0.62352943, 0.6901961, 0.7372549, 1),
+"gem_gold": Color(1, 0.7607843, 0.23921569, 1),
+"obsidian": Color(0.16470589, 0.15294118, 0.2, 1),
+"old_bronze": Color(0.47843137, 0.38431373, 0.21960784, 1),
+"static_crimson": Color(0.8784314, 0.1882353, 0.2901961, 1),
+"storm_violet": Color(0.3529412, 0.23137255, 0.45490196, 1)
+})
+source = "story/islands/06_obsidian_channel.md"

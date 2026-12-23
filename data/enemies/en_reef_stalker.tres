@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_reef_stalker"
+display_name = "Armored Reef-Stalker"
+island = "crownhaven_atoll"
+level = 18
+role = "tank"
+max_hp = 385
+strength = 48
+magic = 28
+defense = 34
+resistance = 18
+speed = 17
+weak_to = PackedStringArray("nature")
+resists = PackedStringArray("water")
+ability_name = "Shell Guard"
+ability_text = "takes the next hit for an ally"
+abilities = PackedStringArray()
+drop_item = "it_golden_mango"
+drop_count = 1
+drop_percent = 12
+xp = 178
+marks = 116
+locked_party = PackedStringArray()
+source = "story/islands/04_crownhaven_atoll.md"

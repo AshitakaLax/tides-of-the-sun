@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_mossy_valley"
+
+[resource]
+script = ExtResource("2")
+id = "map_berry_grove"
+display_name = "Berry Grove"
+kind = "field"
+width = 20
+height = 20
+island = "mistwood_isle"
+links = Array[ExtResource("1")]([SubResource("3")])
+description = "reward area"
+source = "story/islands/03_mistwood_isle.md"

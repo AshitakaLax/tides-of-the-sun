@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_beaker_inn"
+settlement = "glasswater"
+role = "cook and innkeeper"
+
+[resource]
+script = ExtResource("1")
+id = "npc_osei"
+display_name = "Osei"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "the only one who sleeps"
+want = "clean plates returned"
+source = "story/islands/villages/glasswater.md"

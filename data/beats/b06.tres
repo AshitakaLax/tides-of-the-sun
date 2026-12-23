@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b06"
+title = "The Magpie of Brass Quay"
+place = "brass_quay"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen", "tessa", "corin")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("port_brass_open")
+sets = PackedStringArray("tessa_joined", "corin_joined", "magpie_beaten")
+items_gained = PackedStringArray("compass_chain")
+items_lost = PackedStringArray()
+boss = "miniboss_magpie"
+teaches = "party swapping, rooftop paths"
+objective = "Get the Tide-Compass back"
+source = "story/story_canon.md"

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+
+[resource]
+script = ExtResource("2")
+id = "raptor_whistle"
+display_name = "Raptor Whistle"
+slot = "accessory"
+tag = "any"
+wearers = PackedStringArray("kate")
+not_for = PackedStringArray()
+found = "sq_dino_sitting_duty"
+bonus = SubResource("3")
+immune = PackedStringArray()
+special = "Every Dino Call also gives the party haste for 1 turn"
+effect_text = "Every Dino Call also gives the party haste for 1 turn"
+source = "story/characters/01_ability_and_gear_registry.md"

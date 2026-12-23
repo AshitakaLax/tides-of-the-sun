@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_neon_moth"
+display_name = "Neon Moth"
+island = "port_brass"
+level = 8
+role = "swarm"
+max_hp = 56
+strength = 17
+magic = 15
+defense = 6
+resistance = 6
+speed = 17
+attack_element = "light"
+weak_to = PackedStringArray("nature")
+resists = PackedStringArray("light")
+ability_name = "Flicker"
+ability_text = "25% blind"
+abilities = PackedStringArray()
+drop_item = "it_aloe_salve"
+drop_count = 1
+drop_percent = 15
+xp = 16
+marks = 17
+locked_party = PackedStringArray()
+source = "story/islands/02_port_brass.md"

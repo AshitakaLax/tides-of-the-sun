@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_keepers_hall"
+settlement = "high_ceiba"
+role = "youngest at every meeting, 6"
+
+[resource]
+script = ExtResource("1")
+id = "npc_little_sefa"
+display_name = "Sefa"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "takes the job very seriously"
+want = "to be sure she understands"
+source = "story/islands/villages/high_ceiba.md"

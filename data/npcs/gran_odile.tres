@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_odile_cottage"
+settlement = "lantern_cove"
+role = "Ellie's grandmother, Wellkeeper"
+
+[resource]
+script = ExtResource("1")
+id = "gran_odile"
+display_name = "Gran Odile"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "brisk and loving; gives affection as orders"
+want = "her family around one table again"
+source = "story/islands/villages/lantern_cove.md"

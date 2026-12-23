@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+id = "jen_default"
+used = "whole game"
+change = "As the portrait"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+id = "jen_spent"
+used = "b20 to b21"
+change = "Hair down, orrery rings still **[new]**"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+max_hp = 50.0
+max_mp = 26.0
+strength = 6.0
+magic = 14.0
+defense = 7.0
+resistance = 11.0
+speed = 11.0
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+max_hp = 9.0
+max_mp = 4.0
+strength = 1.0
+magic = 2.5
+defense = 1.2
+resistance = 1.9
+speed = 0.9
+
+[resource]
+script = ExtResource("3")
+id = "jen"
+display_name = "Jen"
+role = "Sage: light and time magic, tactics, old-world tech"
+kind = "party"
+age = 22
+home = "glasswater"
+portrait = "Jen.jpeg"
+join_beat = "b11"
+join_level = 18
+kindled_by = "core_crownhaven"
+base_stats = SubResource("6")
+growth = SubResource("7")
+weak_to = PackedStringArray("static", "physical")
+resists = PackedStringArray("light", "time")
+weapon_tag = "orrery_staff"
+armor_tag = "light"
+starting_gear = PackedStringArray("court_orrery", "hourglass_robes")
+quest_gear = PackedStringArray("feather_boots", "festival_ribbon")
+abilities = PackedStringArray("second_reading", "light_lance", "slow_hour", "quicken", "read_weakness", "borrowed_minute", "dawn_array", "stopped_clock", "unwritten_hour", "decode")
+sea_syncs = PackedStringArray("royal_anchor", "deep_time")
+expressions = PackedStringArray("neutral", "hidden_smile", "raised_eyebrow", "focused", "regretful", "laughing", "tender")
+special_animations = PackedStringArray("open_spellbook", "spin_orrery", "hide_smile_behind_book", "write_note", "hand_squeeze")
+appearances = Array[ExtResource("1")]([SubResource("4"), SubResource("5")])
+palette = Dictionary[String, Color]({
+"crystal": Color(0.56078434, 0.9411765, 0.9607843, 1),
+"eyes": Color(0.41568628, 0.2901961, 0.1882353, 1),
+"gold": Color(0.8039216, 0.627451, 0.29803923, 1),
+"hair": Color(0.2901961, 0.20784314, 0.15294118, 1),
+"leather": Color(0.47843137, 0.29411766, 0.18039216, 1),
+"purple": Color(0.3529412, 0.2901961, 0.4862745, 1),
+"robe": Color(0.9372549, 0.9098039, 0.84705883, 1),
+"scarf": Color(0.6392157, 0.83137256, 0.7490196, 1),
+"skin": Color(0.9254902, 0.7411765, 0.5882353, 1),
+"teal": Color(0.12156863, 0.37254903, 0.4, 1)
+})
+music_theme = "mus_theme_jen"
+boss_fights = PackedStringArray()
+source = "story/characters/jen.md"

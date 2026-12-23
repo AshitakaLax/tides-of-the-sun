@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "it_smoke_shell"
+display_name = "Smoke Shell"
+price = 50
+target = "party"
+cures = PackedStringArray()
+escape = true
+effect_text = "escape any battle that is not a boss"
+source = "story/islands/progression.md"

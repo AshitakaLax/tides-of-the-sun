@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "miniboss_magpie"
+display_name = "The Magpie"
+island = "port_brass"
+level = 6
+role = "boss"
+max_hp = 420
+strength = 29
+magic = 20
+defense = 18
+resistance = 14
+speed = 16
+attack_element = "wind"
+weak_to = PackedStringArray("physical")
+resists = PackedStringArray("wind")
+abilities = PackedStringArray()
+drop_item = "it_smoke_shell"
+drop_count = 2
+drop_percent = 100
+drop_once = true
+xp = 300
+marks = 307
+locked_party = PackedStringArray()
+source = "story/islands/02_port_brass.md"

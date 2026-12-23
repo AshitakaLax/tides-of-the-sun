@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+id = "champ_unlit"
+used = "b01 to b03"
+change = "As the portrait, but the medallion and cuff lights are dark. They are old Tidewright pieces he dug up on the beach, and they light when he is Kindled in b04 **[new]**"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+id = "champ_default"
+used = "b04 onward"
+change = "As the portrait"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("1")
+id = "champ_searching"
+used = "b21"
+change = "Wet, tail down, nose to the sand"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+max_hp = 62.0
+max_mp = 8.0
+strength = 13.0
+magic = 3.0
+defense = 9.0
+resistance = 7.0
+speed = 15.0
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+max_hp = 11.0
+max_mp = 1.2
+strength = 2.1
+magic = 0.5
+defense = 1.4
+resistance = 1.1
+speed = 1.2
+
+[resource]
+script = ExtResource("3")
+id = "champ"
+display_name = "Champ"
+role = "Scout and fast striker"
+kind = "party"
+age = 5
+home = "lantern_cove"
+portrait = "Champ.jpeg"
+join_beat = "b01"
+join_level = 1
+kindled_by = "core_verbena"
+base_stats = SubResource("7")
+growth = SubResource("8")
+weak_to = PackedStringArray("static")
+resists = PackedStringArray("wind")
+weapon_tag = "dog_fang"
+armor_tag = "dog_harness"
+starting_gear = PackedStringArray("good_teeth", "compass_rose_harness")
+quest_gear = PackedStringArray("festival_ribbon")
+abilities = PackedStringArray("sidestep", "brindle_dash", "ankle_nip", "come_on_howl", "double_dash", "brindle_blur", "bowl_over", "lightning_dash", "scent_trail")
+sea_syncs = PackedStringArray("old_faithfuls", "dog_pile", "zoomies")
+expressions = PackedStringArray("tongue_out", "alert_ears", "head_tilt", "worried", "proud", "asleep")
+special_animations = PackedStringArray("sniff_trail", "point_with_paw", "dash_blur", "spin_before_lying", "tail_wag", "join_dog_pile")
+appearances = Array[ExtResource("1")]([SubResource("4"), SubResource("5"), SubResource("6")])
+palette = Dictionary[String, Color]({
+"bandana": Color(0.18431373, 0.5411765, 0.54901963, 1),
+"brass": Color(0.78039217, 0.6039216, 0.27058825, 1),
+"brindle_stripes": Color(0.2901961, 0.18431373, 0.1254902, 1),
+"coat": Color(0.6039216, 0.38431373, 0.21960784, 1),
+"cyan_glow": Color(0.49803922, 0.9411765, 0.91764706, 1),
+"eyes": Color(0.7882353, 0.4627451, 0.17254902, 1),
+"leather": Color(0.43137255, 0.2509804, 0.16470589, 1),
+"nose": Color(0.22745098, 0.1882353, 0.18431373, 1),
+"saddle_pack": Color(0.627451, 0.5411765, 0.38431373, 1),
+"white_markings": Color(0.9411765, 0.89411765, 0.83137256, 1),
+"wind_magic": Color(0.8117647, 0.9098039, 0.6901961, 1)
+})
+music_theme = "mus_theme_dogs"
+boss_fights = PackedStringArray()
+source = "story/characters/champ.md"

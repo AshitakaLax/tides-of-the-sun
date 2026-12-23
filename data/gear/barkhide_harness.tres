@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+defense = 15.0
+resistance = 8.0
+
+[resource]
+script = ExtResource("2")
+id = "barkhide_harness"
+display_name = "Barkhide Harness"
+slot = "armor"
+tag = "dog_harness"
+wearers = PackedStringArray()
+not_for = PackedStringArray()
+price = 700
+found = "mistwood_isle"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "defense +15, resistance +8"
+source = "story/islands/progression.md"

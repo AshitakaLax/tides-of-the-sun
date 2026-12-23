@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ribbon_parade"
+display_name = "Ribbon Parade"
+owner = "tessa"
+learn_level = 27
+mp = 18
+target = "all_allies"
+element = "light"
+kind = "heal"
+power = 90
+effect_text = "Heals and gives haste for 2 turns."
+source = "story/characters/tessa.md"

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+display_name = "The Admiral"
+max_hp = 2800
+abilities = PackedStringArray("null_decree", "harpoon_drag")
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+phase = 2
+display_name = "The Harness"
+max_hp = 3600
+abilities = PackedStringArray("null_decree", "static_lash", "iron_order", "total_silence")
+behavior = "set meter drops, static_lash removed"
+event = "corin_tears_out_relay"
+event_at_hp_percent = 50
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+phase = 3
+display_name = "The Last Order"
+max_hp = 2200
+abilities = PackedStringArray("harpoon_drag", "total_silence", "null_decree")
+behavior = "active party rotates each turn"
+
+[resource]
+script = ExtResource("2")
+id = "boss_varek_tide_engine"
+display_name = "Admiral Varek"
+level = 42
+role = "boss"
+max_hp = 8600
+strength = 140
+magic = 135
+defense = 110
+resistance = 95
+speed = 52
+weak_to = PackedStringArray("light", "nature")
+resists = PackedStringArray("static", "physical")
+abilities = PackedStringArray()
+phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+locked_party = PackedStringArray()
+source = "story/characters/varek.md"

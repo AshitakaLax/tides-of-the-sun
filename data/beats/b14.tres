@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b14"
+title = "Stars on the Bow"
+act = 2
+place = "windrunner"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen", "tessa", "corin", "kate", "levi", "jen")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("ship_storm_prow", "pier_saved", "jen_saw_corin", "corin_met_varek")
+sets = PackedStringArray("charm_given", "dario_known", "jen_warned_caelen", "starlight_open")
+items_gained = PackedStringArray("pier_charm")
+items_lost = PackedStringArray()
+teaches = "camp talks"
+objective = "Spend the voyage with the crew"
+source = "story/story_canon.md"

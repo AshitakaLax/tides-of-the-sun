@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+hp_to = 60
+abilities = PackedStringArray()
+behavior = "The hook grabs one party member, who cannot act until 150 damage is dealt to the hook."
+lesson = "change targets"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+phase = 2
+hp_from = 60
+hp_to = 25
+abilities = PackedStringArray()
+behavior = "The winch drops cargo on everyone every third turn, with a visible count of 3, 2, 1."
+lesson = "`brace` and `wild_call_sea_turtle`"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+phase = 3
+hp_from = 25
+abilities = PackedStringArray()
+behavior = "It swings faster and loses 50% defense. `harbor_rivals`, the Caelen and Corin Sea-Sync, is offered here for the first time."
+lesson = "Sea-Syncs"
+
+[resource]
+script = ExtResource("2")
+id = "boss_crane_colossus"
+display_name = "Crane Colossus"
+island = "port_brass"
+level = 10
+role = "boss"
+max_hp = 1180
+strength = 41
+magic = 31
+defense = 26
+resistance = 22
+speed = 21
+weak_to = PackedStringArray("wind")
+resists = PackedStringArray("physical")
+abilities = PackedStringArray()
+drop_item = "it_storm_broth"
+drop_count = 1
+drop_percent = 100
+drop_once = true
+xp = 740
+marks = 520
+phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+locked_party = PackedStringArray()
+source = "story/islands/02_port_brass.md"

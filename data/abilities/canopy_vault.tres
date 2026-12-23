@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "canopy_vault"
+display_name = "Canopy Vault"
+owner = "tessa"
+learn_type = "field"
+target = "field"
+element = "wind"
+kind = "field"
+effect_text = "Crosses gaps, awnings and zip-lines."
+source = "story/characters/tessa.md"

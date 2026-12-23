@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+strength = 40.0
+magic = 25.0
+defense = 22.0
+
+[resource]
+script = ExtResource("2")
+id = "returned_sunguard"
+display_name = "Returned Sunguard"
+tag = "shield_blade"
+wearers = PackedStringArray("caelen")
+not_for = PackedStringArray()
+found = "story b27"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "strength +40, magic +25, defense +22"
+source = "story/characters/01_ability_and_gear_registry.md"

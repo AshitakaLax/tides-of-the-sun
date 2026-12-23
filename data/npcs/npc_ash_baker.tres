@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_ashmere"
+settlement = "ashmere"
+role = "baker"
+
+[resource]
+script = ExtResource("1")
+id = "npc_ash_baker"
+display_name = "Corrado"
+spots = Array[ExtResource("2")]([SubResource("3")])
+pose = "handing over a loaf, mid-laugh"
+source = "story/islands/villages/ashmere.md"

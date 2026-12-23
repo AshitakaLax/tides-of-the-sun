@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_brass_sentry"
+display_name = "Brass Sentry"
+island = "crownhaven_atoll"
+level = 19
+max_hp = 255
+strength = 48
+magic = 29
+defense = 21
+resistance = 19
+speed = 25
+weak_to = PackedStringArray("water")
+resists = PackedStringArray("physical")
+ability_name = "Halt"
+ability_text = "25% stun"
+abilities = PackedStringArray()
+drop_item = "it_driftglass"
+drop_count = 1
+drop_percent = 12
+xp = 158
+marks = 100
+locked_party = PackedStringArray()
+source = "story/islands/04_crownhaven_atoll.md"

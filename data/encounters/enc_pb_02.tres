@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EncounterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+enemy = "en_rogue_parrot"
+count = 3
+
+[resource]
+script = ExtResource("1")
+id = "enc_pb_02"
+map = "map_port_brass_hills"
+times_placed = 2
+groups = Array[ExtResource("2")]([SubResource("3")])
+optional = true
+note = "optional"
+source = "story/islands/02_port_brass.md"

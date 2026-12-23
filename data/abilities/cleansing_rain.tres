@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "cleansing_rain"
+display_name = "Cleansing Rain"
+owner = "ellie"
+learn_level = 26
+mp = 14
+target = "all_allies"
+element = "water"
+kind = "support"
+effect_text = "Cures every status except bound."
+source = "story/characters/ellie.md"

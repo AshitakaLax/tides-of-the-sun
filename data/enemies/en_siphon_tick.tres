@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_siphon_tick"
+display_name = "Siphon Tick"
+island = "crownhaven_atoll"
+level = 21
+role = "swarm"
+max_hp = 143
+strength = 36
+magic = 32
+defense = 14
+resistance = 13
+speed = 30
+attack_element = "static"
+weak_to = PackedStringArray("nature")
+resists = PackedStringArray("static")
+ability_name = "Sip"
+ability_text = "drains 15 MP"
+abilities = PackedStringArray()
+drop_item = "it_coconut_water"
+drop_count = 1
+drop_percent = 20
+xp = 96
+marks = 58
+locked_party = PackedStringArray()
+source = "story/islands/04_crownhaven_atoll.md"

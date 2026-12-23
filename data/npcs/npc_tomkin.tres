@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_raft_inn"
+settlement = "driftlight"
+role = "innkeeper, 12, minding it for his aunt"
+
+[resource]
+script = ExtResource("1")
+id = "npc_tomkin"
+display_name = "Tomkin"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "very professional"
+want = "nobody to notice he burned the rice"
+source = "story/islands/villages/driftlight.md"

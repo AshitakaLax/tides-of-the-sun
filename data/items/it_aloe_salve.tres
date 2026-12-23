@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "it_aloe_salve"
+display_name = "Aloe Salve"
+price = 25
+cures = PackedStringArray("blind", "guard_break")
+effect_text = "cures blind and guard_break"
+source = "story/islands/progression.md"

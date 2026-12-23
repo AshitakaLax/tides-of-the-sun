@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+id = "ellie_default"
+used = "b01 to b13"
+change = "As the portrait, without Corin's chain until b06"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+id = "ellie_charm"
+used = "b14 onward"
+change = "Adds Caelen's carved wooden charm on a cord"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("1")
+id = "ellie_hollow"
+used = "b21 to b22"
+change = "Lantern unlit, fern fronds curled, shoulders low, **no compass brooch** (it is in her bag)"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("1")
+id = "ellie_voices"
+used = "b26 to b29"
+change = "Lantern bright, five faint colors turning around the compass"
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+max_hp = 52.0
+max_mp = 22.0
+strength = 6.0
+magic = 13.0
+defense = 7.0
+resistance = 10.0
+speed = 11.0
+
+[sub_resource type="Resource" id="9"]
+script = ExtResource("2")
+max_hp = 9.5
+max_mp = 3.6
+strength = 1.1
+magic = 2.3
+defense = 1.2
+resistance = 1.8
+speed = 0.9
+
+[resource]
+script = ExtResource("3")
+id = "ellie"
+display_name = "Ellie"
+role = "Nature mage, healer, lead"
+kind = "party"
+age = 13
+home = "lantern_cove"
+portrait = "Ellie.jpeg"
+join_beat = "b01"
+join_level = 1
+kindled_by = "core_verbena"
+base_stats = SubResource("8")
+growth = SubResource("9")
+weak_to = PackedStringArray("static")
+resists = PackedStringArray("nature", "water")
+weapon_tag = "staff"
+armor_tag = "light"
+starting_gear = PackedStringArray("lantern_branch", "cove_tunic")
+quest_gear = PackedStringArray("shell_charm", "feather_boots", "emerald_seed", "festival_ribbon")
+abilities = PackedStringArray("wild_call_seabird", "tide_mend", "moss_glow", "wild_call_sea_turtle", "trade_wind", "wild_call_monkeys", "living_current", "coral_haven", "cleansing_rain", "wild_call_manta", "spring_tide", "emerald_bloom", "wild_call_every_voice")
+sea_syncs = PackedStringArray("dog_pile", "unbreakable_ward", "ribbon_tempest")
+expressions = PackedStringArray("neutral", "bright_smile", "worried", "determined", "crying", "joyful_tears", "blushing", "hollow")
+special_animations = PackedStringArray("kneel_to_animal", "raise_staff", "call_wildlife", "clutch_charm", "run_and_hug")
+appearances = Array[ExtResource("1")]([SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
+palette = Dictionary[String, Color]({
+"embroidery": Color(0.8235294, 0.7058824, 0.37254903, 1),
+"eyes": Color(0.5411765, 0.44705883, 0.21960784, 1),
+"hair": Color(0.6901961, 0.5411765, 0.33333334, 1),
+"lantern_glow": Color(0.43529412, 0.8784314, 0.76862746, 1),
+"leather": Color(0.5411765, 0.3372549, 0.20392157, 1),
+"magic": Color(0.8509804, 0.9411765, 0.47843137, 1),
+"shawl": Color(0.84705883, 0.78431374, 0.6431373, 1),
+"skin": Color(0.9411765, 0.7647059, 0.60784316, 1),
+"tunic": Color(0.24705882, 0.47843137, 0.27058825, 1),
+"underskirt": Color(0.9372549, 0.9019608, 0.8156863, 1)
+})
+music_theme = "mus_theme_ellie"
+boss_fights = PackedStringArray()
+source = "story/characters/ellie.md"

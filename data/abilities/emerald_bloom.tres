@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "emerald_bloom"
+display_name = "Emerald Bloom"
+owner = "ellie"
+learn_type = "quest"
+learn_quest = "sq_tangled_aqueduct"
+mp = 14
+target = "all_enemies"
+element = "nature"
+kind = "magic"
+power = 150
+effect_text = "Vines erupt under every enemy."
+source = "story/characters/ellie.md"

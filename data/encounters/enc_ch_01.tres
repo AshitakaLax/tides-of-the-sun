@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EncounterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+enemy = "en_reef_stalker"
+count = 2
+
+[resource]
+script = ExtResource("1")
+id = "enc_ch_01"
+map = "map_crown_reef"
+times_placed = 4
+groups = Array[ExtResource("2")]([SubResource("3")])
+optional = true
+note = "optional"
+source = "story/islands/04_crownhaven_atoll.md"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b12"
+title = "The Causeway Vault"
+place = "causeway_vault"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen", "tessa", "corin", "kate", "levi", "jen")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("levi_joined", "jen_joined", "sun_key_legend", "siphons_linked")
+sets = PackedStringArray("core_crownhaven_awake", "kindled_crownhaven", "voice_crownhaven", "core_crownhaven_lent", "varek_named", "compass_is_needle", "kindling_understood", "relay_built", "ship_storm_prow")
+items_gained = PackedStringArray("core_crownhaven", "core_relay")
+items_lost = PackedStringArray()
+boss = "boss_warden_prime"
+teaches = "nine-member party, core switching"
+objective = "Save the Crownhaven core"
+source = "story/story_canon.md"

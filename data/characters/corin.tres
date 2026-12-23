@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+id = "corin_harbor"
+used = "b06 to b16"
+change = "**Before the betrayal.** Start from the portrait: same face, hair, compass and coat, with these changes. The coat is whole and unragged, no shoulder guard, plain steel hooks, no crimson anywhere, sash bright red and clean. The smile reaches his eyes"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+id = "corin_bound_arc"
+used = "b19 to b25"
+change = "As the portrait"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("1")
+id = "corin_unarmed"
+used = "b25 to b28"
+change = "Blades and shoulder guard gone. Hands burned from the relay after b28 **[new detail]**"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("1")
+id = "corin_home"
+used = "b30"
+change = "Plain sailor's shirt, hair cut badly, still wearing the compass"
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+max_hp = 66.0
+max_mp = 10.0
+strength = 13.0
+magic = 7.0
+defense = 10.0
+resistance = 8.0
+speed = 14.0
+
+[sub_resource type="Resource" id="9"]
+script = ExtResource("2")
+max_hp = 11.8
+max_mp = 1.6
+strength = 2.1
+magic = 1.2
+defense = 1.6
+resistance = 1.4
+speed = 1.1
+
+[resource]
+script = ExtResource("3")
+id = "corin"
+display_name = "Corin"
+role = "Rogue duelist: party member, then rival boss, then ally"
+kind = "party_then_boss"
+age = 15
+home = "brass_quay"
+portrait = "Corin.jpeg"
+join_beat = "b06"
+join_level = 6
+leave_beat = "b16"
+kindled_by = "core_port_brass"
+base_stats = SubResource("8")
+growth = SubResource("9")
+weak_to = PackedStringArray("light")
+resists = PackedStringArray("wind")
+weapon_tag = "twin_hooks"
+armor_tag = "light"
+starting_gear = PackedStringArray("dockside_hooks", "harbor_coat")
+quest_gear = PackedStringArray("feather_boots")
+abilities = PackedStringArray("hook_feint", "harbor_step", "twin_hook_flurry", "undertow", "keep_up", "rigging_drop", "crosscurrent", "harbor_shortcut", "bind_arc", "shadow_step", "crimson_flurry")
+sea_syncs = PackedStringArray("harbor_rivals")
+expressions = PackedStringArray("neutral", "crooked_grin", "wink", "guarded", "cold_smile", "stunned", "ashamed", "small_true_smile")
+special_animations = PackedStringArray("toss_compass_chain", "lean_on_post", "twirl_hooks", "take_vareks_hand", "shadow_step", "lower_blades", "tear_out_relay")
+appearances = Array[ExtResource("1")]([SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
+palette = Dictionary[String, Color]({
+"bind_arc": Color(1, 0.27058825, 0.3764706, 1),
+"coat": Color(0.13725491, 0.15294118, 0.18039216, 1),
+"compass": Color(0.7882353, 0.63529414, 0.2901961, 1),
+"eyes": Color(0.8392157, 0.6431373, 0.22745098, 1),
+"hair": Color(0.11764706, 0.105882354, 0.13333334, 1),
+"leather": Color(0.43137255, 0.2901961, 0.1882353, 1),
+"sash": Color(0.5411765, 0.16470589, 0.20392157, 1),
+"shoulder_plate": Color(0.3529412, 0.3529412, 0.36862746, 1),
+"skin": Color(0.8901961, 0.7058824, 0.5568628, 1),
+"trim": Color(0.18431373, 0.3529412, 0.3882353, 1),
+"vest": Color(0.24313726, 0.23921569, 0.26666668, 1)
+})
+music_theme = "mus_theme_corin"
+boss_fights = PackedStringArray("boss_corin_catwalk", "boss_corin_gate")
+source = "story/characters/corin.md"

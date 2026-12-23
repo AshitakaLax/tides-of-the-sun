@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_joss_house"
+settlement = "fernhollow"
+role = "storyteller, Kate's grandfather"
+
+[resource]
+script = ExtResource("1")
+id = "papa_joss"
+display_name = "Papa Joss"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "twinkling, slow, misses nothing"
+want = "Kate to see the world and also never leave"
+source = "story/islands/villages/fernhollow.md"

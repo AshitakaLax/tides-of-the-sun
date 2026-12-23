@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KeyItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/key_item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "emerald_seed"
+display_name = "Emerald Seed"
+description = "Teaches emerald_bloom"
+source = "story/characters/01_ability_and_gear_registry.md"

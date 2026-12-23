@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_cay_first_step"
+map = "map_cay_first_step"
+item = "it_pearl_dew"
+count = 2
+needs = PackedStringArray("sea_glass_map")
+how = "a Tidewright footprint in stone, child-sized"
+source = "story/islands/progression.md"

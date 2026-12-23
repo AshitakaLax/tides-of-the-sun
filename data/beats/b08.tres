@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b08"
+title = "The Windrunner"
+place = "gullrest"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen", "tessa", "corin")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("core_port_brass_lent")
+sets = PackedStringArray("ship_paddle_engine", "windrunner_gained", "corin_ship_story")
+items_gained = PackedStringArray()
+items_lost = PackedStringArray()
+teaches = "the ship, camp scenes, return travel"
+objective = "Find a ship that can cross open sea"
+source = "story/story_canon.md"

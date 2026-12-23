@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shop_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/shop_entry.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+item = "it_golden_mango"
+price = 80
+from_flag = "ship_reef_keel"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+item = "it_reef_tonic"
+price = 150
+from_flag = "ship_reef_keel"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+item = "it_wake_up_bell"
+price = 30
+from_flag = "ship_reef_keel"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+item = "it_driftglass"
+price = 60
+from_flag = "ship_reef_keel"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+item = "it_sun_pepper"
+price = 120
+from_flag = "ship_reef_keel"
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+item = "it_storm_broth"
+price = 320
+from_flag = "ship_reef_keel"
+
+[resource]
+script = ExtResource("1")
+id = "shop_kingsreach_flower_market"
+display_name = "flower market"
+settlement = "kingsreach"
+stock = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")])
+source = "story/islands/villages/kingsreach.md"

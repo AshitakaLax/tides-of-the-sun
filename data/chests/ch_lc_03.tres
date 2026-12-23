@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_lc_03"
+map = "map_lantern_cove"
+item = "it_golden_mango"
+count = 1
+needs = PackedStringArray("scent_trail")
+how = "buried under the net-shed, found with `scent_trail`"
+source = "story/islands/villages/lantern_cove.md"

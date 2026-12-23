@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_throne_room"
+settlement = "kingsreach"
+role = "Queen"
+
+[resource]
+script = ExtResource("1")
+id = "queen_seraphine"
+display_name = "Queen Seraphine"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "sharp, funny, runs everything"
+want = "her husband to sleep; her son to stop apologizing"
+source = "story/islands/villages/kingsreach.md"

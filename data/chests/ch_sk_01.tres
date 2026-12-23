@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_sk_01"
+map = "map_skein"
+item = "it_golden_mango"
+count = 3
+needs = PackedStringArray()
+how = "lowest platform, reached only from the highest"
+source = "story/islands/villages/skein.md"

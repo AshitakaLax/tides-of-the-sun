@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "stopped_clock"
+display_name = "Stopped Clock"
+owner = "jen"
+learn_level = 35
+mp = 24
+target = "all_enemies"
+element = "time"
+kind = "support"
+effect_text = "Stuns all; bosses lose half their ATB bar instead."
+source = "story/characters/jen.md"

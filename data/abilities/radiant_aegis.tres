@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "radiant_aegis"
+display_name = "Radiant Aegis"
+owner = "caelen"
+learn_type = "story"
+mp = 24
+target = "all_allies"
+element = "light"
+kind = "support"
+power = 200
+effect_text = "Learned in b27. Shields the party, clears bound and prevents it for 2 turns. Usable even while he is bound."
+source = "story/characters/caelen.md"

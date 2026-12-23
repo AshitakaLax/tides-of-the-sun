@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_kingsreach_harbor"
+settlement = "kingsreach"
+role = "Levi's sailors, all safe, home by ferry from the end of b12"
+
+[resource]
+script = ExtResource("1")
+id = "npc_levis_crew"
+display_name = "The Thirty"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "adore him, will not let him feel bad"
+want = "to buy him a drink"
+source = "story/islands/villages/kingsreach.md"

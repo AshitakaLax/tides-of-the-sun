@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_bell_tower"
+settlement = "brass_quay"
+role = "bell-keeper"
+
+[resource]
+script = ExtResource("1")
+id = "npc_professor_chime"
+display_name = "Professor Chime"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "hums instead of finishing sentences"
+want = "his birds in tune"
+source = "story/islands/villages/brass_quay.md"

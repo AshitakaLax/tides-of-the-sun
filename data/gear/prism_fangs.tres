@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+strength = 24.0
+speed = 4.0
+
+[resource]
+script = ExtResource("2")
+id = "prism_fangs"
+display_name = "Prism Fangs"
+tag = "dog_fang"
+wearers = PackedStringArray("champ")
+not_for = PackedStringArray()
+price = 2400
+found = "starlight_shoals shop"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "strength +24, speed +4"
+source = "story/characters/01_ability_and_gear_registry.md"

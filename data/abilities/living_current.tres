@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "living_current"
+display_name = "Living Current"
+owner = "ellie"
+learn_level = 17
+mp = 12
+target = "all_enemies"
+element = "water"
+kind = "magic"
+power = 140
+effect_text = "A wave hits every enemy; 25% chance of slow."
+source = "story/characters/ellie.md"

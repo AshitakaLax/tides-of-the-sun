@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_ironbound_marine"
+display_name = "Ironbound Marine"
+island = "obsidian_channel"
+level = 33
+max_hp = 490
+strength = 77
+magic = 48
+defense = 35
+resistance = 32
+speed = 38
+weak_to = PackedStringArray("light")
+resists = PackedStringArray("static")
+ability_name = "Close Ranks"
+ability_text = "raises defense of all allies"
+abilities = PackedStringArray()
+drop_item = "it_smoke_shell"
+drop_count = 1
+drop_percent = 15
+xp = 455
+marks = 230
+locked_party = PackedStringArray()
+source = "story/islands/06_obsidian_channel.md"

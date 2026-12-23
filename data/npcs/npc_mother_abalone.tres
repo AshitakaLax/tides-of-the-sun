@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_skein"
+settlement = "skein"
+role = "pearl diver, 60s"
+
+[resource]
+script = ExtResource("1")
+id = "npc_mother_abalone"
+display_name = "Mother Abalone"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "can hold her breath through any argument"
+want = "her grandson to come down for supper"
+source = "story/islands/villages/skein.md"

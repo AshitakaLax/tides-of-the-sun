@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "en_coral_golem"
+display_name = "Coral Golem"
+island = "starlight_shoals"
+level = 28
+role = "tank"
+max_hp = 639
+strength = 70
+magic = 41
+defense = 51
+resistance = 27
+speed = 23
+weak_to = PackedStringArray("light")
+resists = PackedStringArray("water")
+ability_name = "Brittle Hug"
+ability_text = "40% slow"
+abilities = PackedStringArray()
+drop_item = "it_reef_tonic"
+drop_count = 1
+drop_percent = 15
+xp = 414
+marks = 222
+locked_party = PackedStringArray()
+source = "story/islands/05_starlight_shoals.md"

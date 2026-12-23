@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="SettlementDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+label = "b09"
+state = "sparking"
+from_flag = "windrunner_gained"
+visible_change = "cables flicker; six neighbors Quieted on their porches; Bram runs from mast to mast"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+label = "b10 end"
+state = "cured"
+from_flag = "core_mistwood_lent"
+visible_change = "steady lamps; supper on the green; basket lift opens"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+label = "after sq_dino_sitting_duty"
+state = "charmed"
+from_flag = "sq_dino_sitting_duty_done"
+visible_change = "baby raptors visit at supper and are fed under the table"
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+label = "b17"
+state = "hushed"
+from_flag = "free_roam_open"
+visible_change = "supper is early and quiet; Papa Joss asks Kate for one promise, that she will come back and tell it properly"
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+label = "b30"
+state = "free"
+from_flag = "sun_key_released"
+visible_change = "Kate's parents are home for harvest"
+
+[resource]
+script = ExtResource("1")
+id = "fernhollow"
+display_name = "Fernhollow"
+island = "mistwood_isle"
+kind = "jungle town"
+beats = PackedStringArray("b09", "b10")
+services = PackedStringArray("inn", "general_shop", "armory", "save")
+side_quests = PackedStringArray("sq_dino_sitting_duty")
+first_visit_level = 11
+music = "mus_fernhollow"
+inn_name = "The Low Branch"
+inn_price = 80
+service_notes = Dictionary[String, String]({
+"inn": "The Low Branch, 80 marks",
+"save": "the story stump"
+})
+states = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
+source = "story/islands/villages/fernhollow.md"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b05"
+title = "A Voice for the Road"
+place = "lantern_cove"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("core_verbena_awake")
+sets = PackedStringArray("gran_cured", "voice_verbena", "core_verbena_lent", "port_brass_open")
+items_gained = PackedStringArray("core_verbena")
+items_lost = PackedStringArray()
+teaches = "the Hope Gauge, first sailing"
+objective = "Decide what to do next"
+source = "story/story_canon.md"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EncounterDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+enemy = "en_ironbound_marine"
+count = 3
+
+[resource]
+script = ExtResource("1")
+id = "enc_oc_04"
+map = "map_channel_towers"
+times_placed = 3
+groups = Array[ExtResource("2")]([SubResource("3")])
+note = "they retreat by rowboat when beaten"
+source = "story/islands/06_obsidian_channel.md"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wild_call_sea_turtle"
+display_name = "Wild Call: Sea Turtle"
+owner = "ellie"
+learn_level = 6
+mp = 8
+target = "all_allies"
+element = "water"
+kind = "support"
+power = 80
+effect_text = "Gives shielded; absorbs magic x 0.8 damage."
+source = "story/characters/ellie.md"

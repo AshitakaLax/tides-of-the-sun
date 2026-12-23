@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "dino_call_triceratops"
+display_name = "Dino Call: Triceratops"
+owner = "kate"
+learn_level = 14
+mp = 10
+target = "all_allies"
+element = "physical"
+kind = "support"
+power = 100
+effect_text = "Gives shielded to the party."
+source = "story/characters/kate.md"

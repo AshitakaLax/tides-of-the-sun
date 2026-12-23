@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_vc_05"
+map = "map_verbena_shallows"
+item = "it_reef_tonic"
+count = 1
+needs = PackedStringArray("sky_thruster_part")
+how = "shallow reef pocket, needs `sky_thruster_part`; return visit"
+source = "story/islands/01_verbena_cay.md"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/beat_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "b18"
+title = "The Edge of the Storm"
+act = 2
+place = "obsidian_channel"
+party = PackedStringArray("ellie", "champ", "sophie", "caelen", "tessa", "kate", "levi", "jen")
+must_be_active = PackedStringArray()
+needs = PackedStringArray("channel_open", "ship_storm_prow", "all_cores_gathered")
+sets = PackedStringArray("channel_reached", "point_of_no_return")
+items_gained = PackedStringArray()
+items_lost = PackedStringArray()
+teaches = "storm sailing"
+objective = "Reach the Tide-Lock"
+source = "story/story_canon.md"

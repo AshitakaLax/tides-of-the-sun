@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "princes_vow"
+display_name = "Prince's Vow"
+owner = "levi"
+learn_level = 28
+mp = 12
+target = "one_ally"
+element = "physical"
+kind = "support"
+effect_text = "If the ally would fall in the next 3 turns, they stay at 1 HP."
+source = "story/characters/levi.md"

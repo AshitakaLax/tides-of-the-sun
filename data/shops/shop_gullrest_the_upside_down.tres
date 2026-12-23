@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ShopDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shop_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/shop_entry.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+item = "it_cove_stew"
+price = 90
+from_flag = "core_port_brass_lent"
+
+[resource]
+script = ExtResource("1")
+id = "shop_gullrest_the_upside_down"
+display_name = "The Upside-Down"
+settlement = "gullrest"
+stock = Array[ExtResource("2")]([SubResource("3")])
+source = "story/islands/villages/gullrest.md"

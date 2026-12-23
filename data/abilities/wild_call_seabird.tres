@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wild_call_seabird"
+display_name = "Wild Call: Seabird"
+owner = "ellie"
+learn_level = 1
+mp = 4
+target = "one_enemy"
+element = "wind"
+kind = "magic"
+power = 130
+effect_text = "A seabird dives at the target."
+source = "story/characters/ellie.md"

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+hp_to = 55
+abilities = PackedStringArray()
+behavior = "Two root arms, left and right. Defeating one makes the other regrow it in 3 turns. Both must fall in the same window."
+lesson = "spread damage"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+phase = 2
+hp_from = 55
+abilities = PackedStringArray()
+behavior = "Wraps itself in vines that heal 5% a turn. Fire or wind strips them. Every fourth turn it raises an open palm: attacking then triggers a power 150 counter; waiting makes it lower its guard for a full turn."
+lesson = "`amber_spark`, and patience"
+
+[resource]
+script = ExtResource("2")
+id = "boss_rootbound_idol"
+display_name = "Rootbound Idol"
+island = "mistwood_isle"
+level = 16
+role = "boss"
+max_hp = 1890
+strength = 59
+magic = 42
+defense = 40
+resistance = 32
+speed = 28
+attack_element = "nature"
+weak_to = PackedStringArray("fire")
+resists = PackedStringArray("nature")
+abilities = PackedStringArray()
+drop_item = "it_pearl_dew"
+drop_count = 1
+drop_percent = 100
+drop_once = true
+xp = 1760
+marks = 911
+phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+locked_party = PackedStringArray()
+source = "story/islands/03_mistwood_isle.md"

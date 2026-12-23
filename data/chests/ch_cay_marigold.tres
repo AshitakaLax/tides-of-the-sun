@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_cay_marigold"
+map = "map_cay_marigold"
+item = "wellkeepers_sash"
+count = 1
+needs = PackedStringArray("sea_glass_map")
+how = "wild marigolds around a small lifebuoy"
+source = "story/islands/progression.md"

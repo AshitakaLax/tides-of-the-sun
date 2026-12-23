@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KeyItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/key_item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "amber_focus"
+display_name = "Kate's amber crystal"
+description = "Amber remembers living things. Her giant dinosaurs are golden memories. The babies in the hidden valley are real."
+source = "story/story_canon.md"

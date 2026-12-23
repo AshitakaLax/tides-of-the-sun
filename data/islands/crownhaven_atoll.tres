@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="IslandDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/island_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "crownhaven_atoll"
+display_name = "Crownhaven Atoll"
+order = 4
+beats = PackedStringArray("b11", "b12", "b13")
+level_in = 17
+level_out = 24
+settlements = PackedStringArray("kingsreach", "glasswater")
+dungeons = PackedStringArray("causeway_vault")
+boss = "boss_warden_prime"
+core = "core_crownhaven"
+side_quests = PackedStringArray("sq_kings_lost_shanty", "sq_rogue_blueprint")
+music = "mus_crownhaven"
+palette = Dictionary[String, Color]({
+"bougainvillea": Color(0.8392157, 0.25490198, 0.48235294, 1),
+"brass": Color(0.7490196, 0.5803922, 0.2509804, 1),
+"crystal_cyan": Color(0.49019608, 0.92156863, 1, 1),
+"glass_green": Color(0.42352942, 0.78039217, 0.6901961, 1),
+"lagoon": Color(0.20784314, 0.72156864, 0.7764706, 1),
+"palace_stone": Color(0.9019608, 0.8117647, 0.64705884, 1),
+"roof_red": Color(0.7254902, 0.32941177, 0.22745098, 1),
+"royal_blue": Color(0.15294118, 0.29803923, 0.5568628, 1)
+})
+source = "story/islands/04_crownhaven_atoll.md"

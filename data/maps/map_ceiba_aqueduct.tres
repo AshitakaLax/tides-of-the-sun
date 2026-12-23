@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_high_ceiba"
+
+[resource]
+script = ExtResource("2")
+id = "map_ceiba_aqueduct"
+display_name = "The Old Waterworks"
+kind = "dungeon"
+width = 40
+height = 30
+island = "mistwood_isle"
+settlement = "high_ceiba"
+links = Array[ExtResource("1")]([SubResource("3")])
+description = "wheels, sluice gate, conduits; site of sq_tangled_aqueduct"
+source = "story/islands/villages/high_ceiba.md"

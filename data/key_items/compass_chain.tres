@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KeyItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/key_item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "compass_chain"
+display_name = "Spare compass chain"
+description = "Corin gives it to Ellie in b06. It matches the chain on the small compass Dario left him. He still wears his after the betrayal, and she keeps hers."
+source = "story/story_canon.md"

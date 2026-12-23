@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/npc_spot.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+map = "map_lamp_floor"
+settlement = "last_light_rock"
+role = "cartographer, 50s"
+
+[resource]
+script = ExtResource("1")
+id = "npc_eudora_finch"
+display_name = "Eudora Finch"
+spots = Array[ExtResource("2")]([SubResource("3")])
+personality = "talkative after fourteen weeks alone, precise, brave without noticing"
+want = "to finish the map; also a biscuit"
+source = "story/islands/villages/last_light_rock.md"

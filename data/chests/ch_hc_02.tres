@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_hc_02"
+map = "map_ceiba_aqueduct"
+marks = 600
+needs = PackedStringArray()
+how = "drained channel after step 4"
+source = "story/islands/villages/high_ceiba.md"

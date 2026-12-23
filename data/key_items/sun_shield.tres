@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KeyItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/key_item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sun_shield"
+display_name = "Caelen's shield"
+description = "A Warden's shield with an amber sun gem, given to him by Bastian. It is the **Face**. It glows near the compass from b03, and everyone blames the nearest core."
+source = "story/story_canon.md"

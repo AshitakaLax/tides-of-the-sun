@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KeyItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/key_item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pier_charm"
+display_name = "Carved wooden charm"
+description = "Caelen wears one, carved from a plank of the pier he held up in b03. He gives Ellie its **twin** in b14."
+source = "story/story_canon.md"

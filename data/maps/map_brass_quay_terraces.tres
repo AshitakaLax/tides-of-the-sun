@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MapDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+map = "map_brass_quay_plaza"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+map = "map_odalys_shop"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("1")
+map = "map_port_brass_hills"
+
+[resource]
+script = ExtResource("2")
+id = "map_brass_quay_terraces"
+display_name = "The Terraces"
+kind = "town"
+width = 45
+height = 40
+island = "port_brass"
+settlement = "brass_quay"
+links = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+description = "homes, Dyers' street, rooftop route"
+source = "story/islands/villages/brass_quay.md"

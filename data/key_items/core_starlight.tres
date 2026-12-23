@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="KeyItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/key_item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "core_starlight"
+display_name = "Pearl Core"
+source = "story/story_canon.md"

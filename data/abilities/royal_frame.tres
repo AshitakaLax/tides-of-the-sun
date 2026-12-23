@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "royal_frame"
+display_name = "Royal Frame"
+owner = "levi"
+learn_type = "passive"
+target = "self"
+element = "physical"
+kind = "passive"
+effect_text = "Below 25% HP, strength rises 30%."
+source = "story/characters/levi.md"

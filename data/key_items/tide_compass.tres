@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KeyItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/key_item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "tide_compass"
+display_name = "Tide-Compass"
+description = "A brass compass brooch on Ellie's shawl, passed down by the Wellkeepers and left to her by Maren. It points to whatever is calling for help: the next core, then Caelen. It stores the First Voices. It is the **Needle**."
+source = "story/story_canon.md"

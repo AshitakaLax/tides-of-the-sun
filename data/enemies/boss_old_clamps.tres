@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+hp_to = 50
+abilities = PackedStringArray()
+behavior = "Alternates claws. The raised claw shows which party member it will hit."
+lesson = "Defend and Caelen's cover"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("1")
+phase = 2
+hp_from = 50
+abilities = PackedStringArray()
+behavior = "Tucks into its shell for 2 turns, taking 75% less damage, then opens with a power 160 slam."
+lesson = "`power_slam` causes guard_break and ends the tuck early"
+
+[resource]
+script = ExtResource("2")
+id = "boss_old_clamps"
+display_name = "Old Clamps"
+island = "verbena_cay"
+level = 4
+role = "boss"
+max_hp = 460
+strength = 22
+magic = 17
+defense = 13
+resistance = 12
+speed = 15
+weak_to = PackedStringArray("water")
+resists = PackedStringArray("physical")
+abilities = PackedStringArray()
+drop_item = "it_golden_mango"
+drop_count = 1
+drop_percent = 100
+drop_once = true
+xp = 152
+marks = 215
+phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+locked_party = PackedStringArray()
+source = "story/islands/01_verbena_cay.md"

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="GearDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("1")
+max_hp = 5.0
+max_mp = 5.0
+strength = 5.0
+magic = 5.0
+defense = 5.0
+resistance = 5.0
+speed = 5.0
+
+[resource]
+script = ExtResource("2")
+id = "wellkeepers_sash"
+display_name = "Wellkeeper's Sash"
+slot = "accessory"
+tag = "any"
+wearers = PackedStringArray()
+not_for = PackedStringArray()
+found = "cay_marigold"
+bonus = SubResource("3")
+immune = PackedStringArray()
+effect_text = "all stats +5"
+source = "story/islands/progression.md"

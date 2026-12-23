@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/boss_phase.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/enemy_def.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+id = "miniboss_magma_wyrm"
+display_name = "Magma Wyrm"
+island = "mount_ignis"
+level = 38
+role = "boss"
+max_hp = 2650
+strength = 123
+magic = 94
+defense = 88
+resistance = 72
+speed = 52
+attack_element = "fire"
+weak_to = PackedStringArray("water")
+resists = PackedStringArray("fire")
+abilities = PackedStringArray()
+drop_item = "it_pearl_dew"
+drop_count = 1
+drop_percent = 100
+drop_once = true
+xp = 9196
+marks = 3085
+locked_party = PackedStringArray()
+source = "story/islands/07_mount_ignis.md"

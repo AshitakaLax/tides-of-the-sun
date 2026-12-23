@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_mi_09"
+map = "map_caldera_rim"
+item = "first_tide_staff"
+count = 1
+needs = PackedStringArray()
+how = "growing out of the rock beside the bench; it lets go when Ellie asks"
+source = "story/islands/07_mount_ignis.md"

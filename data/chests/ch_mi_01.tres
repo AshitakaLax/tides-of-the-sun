@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/chest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ch_mi_01"
+map = "map_outer_slopes"
+item = "stormrunner_fangs"
+count = 1
+needs = PackedStringArray()
+how = "buried; Champ finds his own"
+source = "story/islands/07_mount_ignis.md"
