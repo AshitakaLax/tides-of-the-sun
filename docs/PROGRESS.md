@@ -5,7 +5,7 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | # | milestone | status | branch | suggested release |
 |---|---|---|---|---|
 | 0 | Foundation | done | `milestone-0-foundation` | none |
-| 1 | Verbena Cay | not started |  | v0.1.0 |
+| 1 | Verbena Cay | in progress | `milestone-1-verbena-cay` | v0.1.0 |
 | 2 | Port Brass | not started |  | v0.2.0 |
 | 3 | Mistwood Isle | not started |  | v0.3.0 |
 | 4 | Crownhaven Atoll | not started |  | v0.4.0 |
@@ -43,6 +43,22 @@ the strict asset checks for it, so do that last.
 - [x] Debug APK from the pull request's CI
 
 ## Milestone 1: Verbena Cay
+
+### Plan
+
+Each part leaves the game working and ends in a commit. Art and audio run beside the code and meet
+it through `docs/ASSET_LAYOUT.md`.
+
+1. **Rules without screens** (`scripts/party/`, `scripts/battle/`): party state, inventory, gear,
+   levels, statuses, the ATB battle as plain objects, saves, and the battle simulator.
+2. **Field** (`scripts/world/`, `tools/maps/`): the map builder, walking, collision, camera, exits,
+   touch controls, and all 16 maps to walk through.
+3. **Scenes** (`scripts/story/`): dialogue box, the list of cutscene steps, choices, story states.
+4. **Battle screen** (`scenes/battle/`): the rules of part 1 with menus, targets, effects and retry.
+5. **Menus**: status, gear, items, save slots, shop, inn, Hope Gauge.
+6. **Story**: b01 to b05, both quests, the moss, log, turtle and scent puzzles, first sailing.
+7. **Art and sound**: style guide and first set, then the rest of the island; synthesizer, then tracks.
+8. **Proof**: scripted player with and without quests, simulator runs, screenshots, pull request.
 
 ### Story beats
 

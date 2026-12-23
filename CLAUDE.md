@@ -46,7 +46,7 @@ All of these are repeatable: same input, same files. CI runs them and fails if g
 | `scripts/ui/`, `scripts/title/`, `scenes/` | Screens |
 | `data/` | Generated `.tres` files. Never edit or add one by hand: the builder removes it |
 | `text/` | Translation files. Player-facing text lives here, not in code |
-| `assets/` | Made by `tools/art/`. Listed in `docs/ASSETS.csv` |
+| `assets/` | Made by `tools/art/` and `tools/audio/`. Listed in `docs/ASSETS.csv`, laid out as in `docs/ASSET_LAYOUT.md` |
 | `tests/` | `unit`, `content`, `scenes`, and `self_check` (broken on purpose) |
 
 ## Ground rules

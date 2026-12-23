@@ -3,6 +3,14 @@
 Newest milestone first. Each entry says what was chosen and why. Story questions are at the end of
 each milestone, because they also go into its report.
 
+## Milestone 1: Verbena Cay
+
+- **Color is drained by a shader**, not by a second and third copy of each tileset. The Static can
+  then creep over a map, and in b04 color can spread outward from the cave mouth as the island
+  document describes. People keep drawn Quieted and Stilled looks, because their pose changes too.
+- **`docs/ASSET_LAYOUT.md` fixes frame order, tile files and loop points**, so that art, audio and
+  code can be made apart.
+
 ## Milestone 0: Foundation
 
 ### Project
