@@ -1,0 +1,239 @@
+// The sea cave and b04. The First Core. story_canon.md Part 2, 01_verbena_cay.md section 9.
+
+event cave_steps
+on enter map_sea_cave_mouth
+once
+  say ellie neutral Gran sweeps these steps every week. I carry the flowers. I've never been further than the arch.
+  say caelen neutral It's beautiful. It's also very wet.
+  say sophie calm *Sophie sits down in a puddle, to agree with him.*
+
+event cave_log
+on look map_sea_cave_mouth mouth_log
+if !used:mouth_log
+  say ellie neutral The spring storms washed that in. Sophie? Would you?
+  walk sophie 5 17 90
+  look sophie up
+  act sophie haul_log 1.2
+  sound hit_heavy
+  shake 0.4
+  use mouth_log
+  say sophie big_grin *Sophie puts the log where she wants it. Everyone agrees that this is where it belongs.*
+  gather
+
+event cave_log_after
+on look map_sea_cave_mouth mouth_log_moved
+  say caelen gentle_smile I would have needed a rope. And several people. And a different log.
+
+event cave_arch
+on look map_sea_cave_mouth old_arch
+  say - - *Waves are carved into the stone, and between them small round suns. The arch is older than the village. Nobody knows who made it.*
+  say ellie neutral Mama says whoever built this built the aqueduct too. She says you can tell by the corners.
+
+event gallery_enter
+on enter map_sea_cave_gallery
+if !used:moss_1,!core_verbena_awake
+once
+  say ellie worried Oh no. The moss has gone out. This whole room ought to be green.
+  say caelen neutral There's a clump beside the water. It looks asleep more than it looks dead.
+
+event moss_1_light
+on look map_sea_cave_gallery moss_1
+  act ellie kneel_to_animal 1.0
+  say ellie neutral Hey. It's only me. You don't have to do anything. I just wanted to say hello.
+  sound element_nature
+  use moss_1
+  effect moss_glow 15 26
+  say ellie bright_smile There you are!
+  camera 14 23 1.0
+  sound water_drip
+  wait 0.6
+  say - - *Two very large snails wake up, look at the light, and slide out to it across the pool. They stop halfway. Snails are in no hurry.*
+  camera_home 0.8
+  say caelen startled Are they... stepping snails? Is it polite to stand on them?
+  say ellie bright_smile They love it. It's like having your back scratched.
+
+event moss_1_done
+on look map_sea_cave_gallery moss_1_lit
+  say ellie bright_smile Glowing nicely. Good moss.
+
+event moss_2_light
+on look map_sea_cave_gallery moss_2
+  act ellie kneel_to_animal 1.0
+  say ellie neutral Wake up, sleepy. Your friend over there is already lit.
+  sound element_nature
+  use moss_2
+  effect moss_glow 12 20
+  camera 20 20 1.0
+  sound water_drip
+  wait 0.8
+  camera_home 0.8
+
+event moss_2_done
+on look map_sea_cave_gallery moss_2_lit
+  say champ tongue_out *Champ has tasted the moss. He would not do it again. He might do it again.*
+
+event moss_3_light
+on look map_sea_cave_gallery moss_3
+  act ellie kneel_to_animal 1.0
+  say ellie bright_smile Last one, I think. Good morning!
+  sound element_nature
+  use moss_3
+  effect moss_glow 28 18
+  camera 26 15 1.0
+  sound water_drip
+  wait 0.8
+  camera_home 0.8
+  say caelen gentle_smile You say good morning to everything.
+  say ellie neutral Everything likes to be asked how it is. You apologized to a crab.
+
+event moss_3_done
+on look map_sea_cave_gallery moss_3_lit
+  say sophie soft_eyes *A snail has gone to sleep against Sophie's foot. Sophie stands very still.*
+
+event gallery_gap
+on look map_sea_cave_gallery side_gap
+  act champ sniff_trail 1.0
+  say champ alert_ears *Champ sniffs the wall. He sneezes. Then he walks straight through it.*
+  use side_gap
+  say ellie bright_smile It isn't a wall. It's only hanging moss! Clever nose.
+
+event moss_4_light
+on look map_sea_cave_gallery moss_4
+  act ellie kneel_to_animal 1.0
+  say ellie neutral What are you doing all alone back here?
+  sound element_nature
+  use moss_4
+  effect moss_glow 5 28
+  sound door
+  shake 0.6
+  say - - *Close by, something heavy slides on stone.*
+
+event moss_4_done
+on look map_sea_cave_gallery moss_4_lit
+  say ellie neutral Somebody planted you here on purpose, didn't they?
+
+event gallery_slab
+on look map_sea_cave_gallery alcove_slab
+  say sophie stern *Sophie pushes the slab. The slab does not care.*
+  say ellie neutral There's a groove full of dry moss beside it. I think it wants a light, not a push.
+
+event gallery_lantern
+on look map_sea_cave_gallery shell_lantern
+if !used:shell_lantern_seen
+  say - - *A lantern made out of a shell. Somebody lit it a very long time ago, and somebody has kept it lit ever since.*
+  use shell_lantern_seen
+  save
+
+event gallery_pool
+on look map_sea_cave_gallery healing_pool
+  say - - *The water is as warm as a bath. Everybody gets their feet in.*
+  rest
+  say caelen gentle_smile Oh, that's nice. ...Champ, that's my sock.
+
+event gallery_mural
+on look map_sea_cave_gallery mural
+  say - - *A painting, worn almost smooth. A hand and a light. The hand is not holding on to the light. It is holding it out.*
+  say ellie neutral I always thought she was waving.
+
+event well_enter
+on enter map_sea_cave_well
+if !core_verbena_awake
+once
+  music -
+  camera 11 9 1.4
+  say - - *A round stone well, older than anything. A green crystal hangs above it in a cradle of rock. Something made of iron is biting into the crystal.*
+  say ellie worried It's all red lights and teeth. What *is* that?
+  say caelen resolute I don't know. But I don't think it was invited.
+  camera_home 0.8
+
+event b04_guardian
+on step map_sea_cave_well guardian
+if !core_verbena_awake
+  say ellie determined It's hurting it. Help me get it off.
+  sound hit_heavy
+  shake 1.0
+  place boss_old_clamps 19 10 left
+  walk boss_old_clamps 14 11 60
+  emote party surprise
+  if used:clamps_met again
+  say ellie bright_smile That's Old Clamps! He digs out the harbor. When I was little, we used to ride on him!
+  say caelen neutral Did he always have red eyes?
+  say ellie worried ...No.
+  say ellie worried Clamps? It's me. It's Ellie. You remember. You let me steer.
+  use clamps_met
+  label again
+  sound hit_heavy
+  shake 0.8
+  say caelen resolute Behind me, please!
+  tell The claw Old Clamps raises shows whom he will hit next. Defend with that one. If he hides in his shell, Sophie's Power Slam can get him out.
+  battle boss_old_clamps
+  place boss_old_clamps 14 11 left
+  music -
+  say - - *The red lights go out. One after another, the old green ones come back on.*
+  say ellie joyful_tears There you are. It wasn't your fault. You had something in your head that wasn't yours.
+  say - - *Old Clamps folds his claws, very carefully, and sits down.*
+  sound hit_heavy
+  shake 0.6
+  say - - *Behind him something cracks. The iron thing lets go of the well, drops to the floor and lies there ticking.*
+  flag siphon_seen
+  walk caelen 13 13
+  look caelen up
+  say caelen neutral There's a mark stamped on it. A ship's wheel, with an eye in the middle. And the eye is struck out.
+  say - - *Caelen copies the mark into a small damp notebook.*
+  say ellie worried So somebody *made* it. Somebody carried it all the way in here, past the flowers.
+  walk ellie 11 10
+  look ellie up
+  say ellie worried It's off. Why is the crystal still dark?
+  wait 0.8
+  say ellie neutral ...It looks lonely.
+  act ellie kneel_to_animal 1.0
+  say - - *Ellie puts her hand on it. There is no reason. It just seems like the thing to do.*
+  walk caelen 12 10
+  look caelen up
+  say caelen startled It's slipping. May I? I'll only hold the edge.
+  say champ head_tilt *Champ puts up one paw.*
+  say sophie big_grin *Sophie licks it.*
+  wait 0.8
+  sound core_wake
+  with effect core_verbena 11 8
+  drain 0.6 0.1
+  flag core_verbena_awake
+  heal_land 11 8 3.0
+  music mus_theme_ellie
+  say - - *It wakes. Warmth goes through all four of them, from their hands right down to their toes. And their paws.*
+  beat b04
+  say ellie joyful_tears Oh. *Oh.*
+  say caelen startled Did it just say thank you?
+  say ellie bright_smile I don't know. But you're welcome!
+  say champ proud *The old medallion on Champ's collar is glowing. He dug it up on the beach years ago. It has never glowed before.*
+  say ellie bright_smile Sophie's too! ...What did we do?
+  say caelen gentle_smile I'm not sure. I think we were nice to a rock.
+  say ellie determined If this one's awake... Gran! Come on!
+  fade out 0.8
+  goto map_cave_landing from_cave
+
+event b04_outside
+on enter map_cave_landing
+if core_verbena_awake,!gran_cured
+once
+  drain 0.6 0.1
+  camera 15 9 0.6
+  sound wind
+  heal_land 15 6 3.5
+  say - - *Color runs out of the cave mouth, over the sand and across the water, as if somebody had tipped over a paint box.*
+  say ellie bright_smile The wind's back! Listen to it!
+  say sophie calm *Sophie's ears blow inside out. She allows it.*
+  say ellie determined Home. Fast. Into the skiff!
+  camera_home 0.6
+
+event well_after
+on look map_sea_cave_well well_awake
+  say ellie bright_smile Good evening. You look much better.
+
+event well_lent_look
+on look map_sea_cave_well well_lent
+  say ellie neutral The cradle's empty, but the water's still warm. Lent, not taken. It really does know the difference.
+
+event siphon_look
+on look map_sea_cave_well siphon_cracked
+  say caelen neutral It's cold. Not cold like stone. Cold like a room that nobody lives in.

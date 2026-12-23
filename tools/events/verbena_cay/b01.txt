@@ -5,5 +5,128 @@ on enter map_verbena_shallows
 if !static_seen
 once
   title b01
-  look ellie left
+  look party left
+  say - - *Dawn, and the tide is out. Ellie is knee-deep at the far reef with a brush.*
   say ellie bright_smile Good morning, reef. Hold still. This won't tickle. ...It might tickle.
+  act champ sniff_trail 1.2
+  say champ tongue_out *Champ is digging a hole. There is no reason for the hole.*
+  look ellie sophie
+  say sophie big_grin *Sophie holds the bucket in her mouth. She is very proud of the bucket.*
+  say ellie bright_smile Thank you, Sophie. Best bucket holder on the whole cay.
+  look ellie left
+  say ellie worried Eight months ago all of this was orange. Now it's three patches. Three and a half.
+  say ellie neutral We'll brush them all, and then it's breakfast. Gran's making the lumpy porridge.
+  tell Walk with the stick or the arrow keys. A mark over Ellie's head means there is something to look at or somebody to talk to: press confirm.
+
+event b01_brush_north
+on look map_verbena_shallows brush_north
+if !used:brush_north
+  act ellie kneel_to_animal 1.0
+  say ellie bright_smile There you are. You were the brightest one last spring. I drew you, remember?
+  say - - *The compass brooch swings against her shawl. Her mother pinned it there three months ago.*
+  say ellie neutral "So it always finds home," she said. It only ever points north, Mama. I know where home is. It's you two who are lost.
+  use brush_north
+  call b01_check
+
+event b01_brush_middle
+on look map_verbena_shallows brush_middle
+if !used:brush_middle
+  act ellie kneel_to_animal 1.0
+  say ellie worried This one's gone grey all the way through. ...I'll come back tomorrow anyway.
+  say champ head_tilt *Champ sniffs the coral. He looks at Ellie, and then he sniffs it again.*
+  say ellie neutral I know. It doesn't smell of anything, does it?
+  use brush_middle
+  call b01_check
+
+event b01_brush_south
+on look map_verbena_shallows brush_south
+if !used:brush_south
+  act ellie kneel_to_animal 1.0
+  say ellie bright_smile Still warm! Good. You stay warm. That's your whole job.
+  say sophie side_eye *Sophie puts the bucket down on a crab, thinks about it, and moves the bucket.*
+  use brush_south
+  call b01_check
+
+event b01_check
+  if !used:brush_north more
+  if !used:brush_middle more
+  if !used:brush_south more
+  call b01_wave
+  end
+  label more
+  say ellie neutral Next one. The orange bits are the ones to brush.
+
+event b01_bucket
+on look map_verbena_shallows bucket
+  say sophie stern *Sophie watches the bucket. It is her bucket.*
+
+event b01_wave
+  wait 0.6
+  music -
+  emote champ surprise
+  say champ alert_ears *Champ has stopped digging.*
+  say ellie worried What is it? What do you hear?
+  look party left
+  camera 11 16 1.6
+  sound static_hum
+  effect static_tide 6 12
+  with drain 0.6 3.0
+  effect static_tide 9 18
+  say ellie worried ...Nothing. That's what you hear. The waves have stopped making any noise.
+  say - - *Something grey rolls in over the reef. It is as flat as paper, and where it passes the color goes out.*
+  place stranded_seabird 10 17 left
+  sound water_splash
+  emote ellie surprise
+  say ellie worried A bird! It's fallen in. It can't get up!
+  gather
+  walk ellie 13 16 110
+  gather
+  look ellie left
+  camera 11 16 0.4
+  say ellie determined Hey, hey. I know. That's a lot of water, isn't it? Hold on. I'm coming.
+  place en_tide_slime 9 15 right
+  place en_tide_slime-2 9 18 right
+  sound static_hum
+  emote party surprise
+  say ellie worried Oh. You're not supposed to look like that. What's *wrong* with you?
+  with walk en_tide_slime 11 15 40
+  walk en_tide_slime-2 11 18 40
+  say champ worried *Champ backs up until he is standing on Ellie's boots. He does not leave.*
+  say ellie determined I can't lift it and hold them off. I need... I need somebody up there. Anybody!
+  music mus_theme_ellie
+  act ellie call_wildlife 1.4
+  sound element_nature
+  say ellie determined Wild Call! Anyone up there who can help, please!
+  flag wild_call_awake
+  say - - *From every cliff on the cay, the seabirds answer.*
+  tell In battle everyone acts when their bar is full. Attack, use an Ability, eat an Item, or Defend to take half the damage. Tide-Slimes do not like wind.
+  battle enc_vc_01 safe
+  hide en_tide_slime
+  hide en_tide_slime-2
+  music -
+  walk ellie 11 17
+  act ellie kneel_to_animal 1.0
+  say ellie bright_smile There. Up you come. Shake it off. That's it.
+  act stranded_seabird flying 0.6
+  sound wind
+  walk stranded_seabird 11 9 90
+  walk stranded_seabird 11 15 90
+  say - - *The bird flies one circle over the reef. Then it comes back and sits down on Ellie's shoulder.*
+  say ellie blushing Did you two see that? I *asked*. And they came!
+  say sophie soft_eyes *Sophie leans on her until she stops shaking.*
+  camera 14 13 1.0
+  say ellie worried The bird's all right. The reef isn't. It's all gone. Every bit of it.
+  say ellie determined Gran will know. Gran always knows. Come on, run!
+  hide stranded_seabird
+  camera_home 0.6
+  beat b01
+
+event b01_grey_reef
+on look map_verbena_shallows grey_reef
+if static_seen,!core_verbena_awake
+  say ellie worried Grey. All of it. I'm coming back for you. I just need to find out how.
+
+event b05_reef
+on look map_verbena_shallows grey_reef
+if core_verbena_awake
+  say ellie neutral The water's blue again, but you're still asleep, aren't you? It's all right. Things grow back slowly.
