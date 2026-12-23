@@ -33,6 +33,7 @@ RAMPS: dict[str, list[str]] = {
     "brass": ["#57301c", "#a56a28", "#dba33c", "#f8d970", "#fff6c4"],
     "steel": ["#333650", "#6b738d", "#a7b1c2", "#e4ecf0", "#ffffff"],
     "iron": ["#2b2a40", "#4b4c66", "#73778f", "#a5abba"],
+    "iron_far": ["#2b2a40", "#393a54", "#4b4c66", "#5f617b"],
     "rock": ["#4a4056", "#857a86", "#b9ac9f", "#e2d6b8", "#f8f0d6"],
     "roof": ["#5a2430", "#96392f", "#c8603a", "#ec9258"],  # anchor: base
     # Dogs
@@ -44,6 +45,7 @@ RAMPS: dict[str, list[str]] = {
     "wet_sand": ["#74574f", "#a98463", "#c4a077", "#d6b98a"],
     "shallow": ["#1b7f96", "#2ea6b0", "#3fc1c0", "#86dfd1", "#e2faec"],  # anchor: base
     "deep": ["#123f69", "#1a5a88", "#1f6f9e", "#3a8fb6", "#8accd6"],  # anchor: base
+    "tide": ["#143a63", "#2169a0", "#3591c9", "#79d3e6", "#eafcff"],
     "leaf": ["#17353a", "#2a6643", "#4f9a4a", "#8cc454", "#cfe37c"],  # anchor: base
     "grass": ["#2a6643", "#418a48", "#5fac4e", "#86c456", "#b9dc6e"],
     "road": ["#6f5048", "#a57d5c", "#c39c70", "#dbb988"],
