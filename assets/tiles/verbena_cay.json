@@ -1,0 +1,45 @@
+{
+ "tiles": {
+  "deep": {"at": [0, 0], "frames": 4},
+  "shallow": {"at": [4, 0], "frames": 4},
+  "sand": {"at": [0, 1], "count": 4},
+  "grass": {"at": [4, 1], "count": 4},
+  "road": {"at": [8, 1], "count": 3},
+  "pier": {"at": [0, 2], "count": 3},
+  "cliff": {"at": [3, 2], "count": 4},
+  "cliff_top": {"at": [7, 2], "count": 3},
+  "stairs": {"at": [10, 2], "count": 1}
+ },
+ "edges": {
+  "shallow/deep": {"at": [0, 3], "frames": 4},
+  "sand/shallow": {"at": [0, 15], "frames": 4},
+  "grass/sand": {"at": [0, 27]},
+  "road/grass": {"at": [0, 30]},
+  "road/sand": {"at": [0, 33]},
+  "cliff_top/grass": {"at": [0, 36]},
+  "thicket/grass": {"at": [0, 39]}
+ },
+ "objects": {
+  "palm": {"at": [0, 42], "size": [3, 4], "frames": 4},
+  "arch": {"at": [0, 46], "size": [5, 5]},
+  "log": {"at": [5, 46], "size": [3, 1]},
+  "log_jam": {"at": [8, 46], "size": [3, 2]},
+  "pier_beam": {"at": [11, 46], "size": [3, 2]},
+  "sign": {"at": [0, 51], "size": [1, 2]},
+  "rope_ladder": {"at": [1, 51], "size": [1, 3]},
+  "trough": {"at": [2, 51], "size": [2, 1]},
+  "rock": {"at": [4, 51], "size": [1, 1]},
+  "rock_b": {"at": [5, 51], "size": [1, 1]},
+  "fence": {"at": [6, 51], "size": [1, 1]},
+  "bucket": {"at": [7, 51], "size": [1, 1]},
+  "flowers": {"at": [8, 51], "size": [1, 1]},
+  "tall_grass": {"at": [0, 54], "size": [1, 1], "frames": 4},
+  "coral": {"at": [4, 54], "size": [1, 1], "frames": 4},
+  "coral_b": {"at": [8, 54], "size": [1, 1], "frames": 4},
+  "grey_coral": {"at": [0, 55], "size": [1, 1]},
+  "grey_coral_b": {"at": [1, 55], "size": [1, 1]},
+  "chest": {"at": [2, 55], "size": [1, 1], "states": ["closed", "open"]},
+  "dig_spot": {"at": [3, 55], "size": [1, 1], "states": ["covered", "dug"]},
+  "sparkle": {"at": [4, 55], "size": [1, 1], "frames": 4}
+ }
+}
