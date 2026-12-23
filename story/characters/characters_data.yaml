@@ -1,0 +1,2267 @@
+# Generated from section 12 of each character document. If they differ, the character document is right.
+canon_version: '1.2'
+characters:
+- id: ellie
+  display_name: Ellie
+  role: Nature mage, healer, lead
+  age: 13
+  home: lantern_cove
+  home_note: null
+  portrait: Ellie.jpeg
+  kind: party
+  join_beat: b01
+  join_level: 1
+  leave_beat: null
+  return_beat: null
+  kindled_by: core_verbena
+  base_stats: {max_hp: 52, max_mp: 22, strength: 6, magic: 13, defense: 7, resistance: 10, speed: 11}
+  growth_per_level:
+    max_hp: 9.5
+    max_mp: 3.6
+    strength: 1.1
+    magic: 2.3
+    defense: 1.2
+    resistance: 1.8
+    speed: 0.9
+  weak_to: [static]
+  resists: [nature, water]
+  weapon_tag: staff
+  armor_tag: light
+  starting_gear: [lantern_branch, cove_tunic]
+  personal_gear:
+  - id: lantern_branch
+    name: Lantern Branch
+    slot: weapon
+    found: start
+    bonus: {magic: 4}
+  - id: fernheart_staff
+    name: Fernheart Staff
+    slot: weapon
+    found: mistwood_isle shop
+    bonus: {magic: 14}
+  - id: coral_crook
+    name: Coral Crook
+    slot: weapon
+    found: starlight_shoals chest
+    bonus: {magic: 26}
+  - id: first_tide_staff
+    name: First Tide Staff
+    slot: weapon
+    found: mount_ignis chest
+    bonus: {magic: 40, max_mp: 20}
+  - id: cove_tunic
+    name: Cove Tunic
+    slot: armor
+    found: start
+    bonus: {defense: 3, resistance: 3}
+  quest_gear: [shell_charm, feather_boots, emerald_seed, festival_ribbon]
+  story_items:
+  - id: tide_compass
+    note: null
+  - id: compass_chain
+    note: null
+  - id: pier_charm
+    note: twin, from b14
+  abilities:
+  - id: wild_call_seabird
+    name: 'Wild Call: Seabird'
+    learn_type: level
+    learn_value: 1
+    mp: 4
+    target: one_enemy
+    element: wind
+    kind: magic
+    power: 130
+    effect: A seabird dives at the target.
+  - id: tide_mend
+    name: Tide Mend
+    learn_type: level
+    learn_value: 2
+    mp: 4
+    target: one_ally
+    element: water
+    kind: heal
+    power: 120
+    effect: Heals one ally.
+  - id: moss_glow
+    name: Moss Glow
+    learn_type: level
+    learn_value: 4
+    mp: 5
+    target: one_ally
+    element: nature
+    kind: support
+    power: 0
+    effect: Gives regen for 3 turns.
+  - id: wild_call_sea_turtle
+    name: 'Wild Call: Sea Turtle'
+    learn_type: level
+    learn_value: 6
+    mp: 8
+    target: all_allies
+    element: water
+    kind: support
+    power: 80
+    effect: Gives shielded; absorbs magic x 0.8 damage.
+  - id: trade_wind
+    name: Trade Wind
+    learn_type: level
+    learn_value: 9
+    mp: 8
+    target: all_enemies
+    element: wind
+    kind: magic
+    power: 110
+    effect: A gust hits every enemy.
+  - id: wild_call_monkeys
+    name: 'Wild Call: Monkeys'
+    learn_type: level
+    learn_value: 13
+    mp: 9
+    target: random_enemies
+    element: nature
+    kind: magic
+    power: 60
+    effect: Four thrown-fruit hits on random enemies.
+  - id: living_current
+    name: Living Current
+    learn_type: level
+    learn_value: 17
+    mp: 12
+    target: all_enemies
+    element: water
+    kind: magic
+    power: 140
+    effect: A wave hits every enemy; 25% chance of slow.
+  - id: coral_haven
+    name: Coral Haven
+    learn_type: level
+    learn_value: 21
+    mp: 16
+    target: all_allies
+    element: water
+    kind: heal
+    power: 110
+    effect: Heals the whole party.
+  - id: cleansing_rain
+    name: Cleansing Rain
+    learn_type: level
+    learn_value: 26
+    mp: 14
+    target: all_allies
+    element: water
+    kind: support
+    power: 0
+    effect: Cures every status except bound.
+  - id: wild_call_manta
+    name: 'Wild Call: Manta'
+    learn_type: level
+    learn_value: 30
+    mp: 18
+    target: one_enemy
+    element: water
+    kind: magic
+    power: 260
+    effect: A great manta strikes one enemy.
+  - id: spring_tide
+    name: Spring Tide
+    learn_type: level
+    learn_value: 38
+    mp: 28
+    target: one_ally
+    element: nature
+    kind: heal
+    power: 200
+    effect: Revives one fallen ally and heals them.
+  - id: emerald_bloom
+    name: Emerald Bloom
+    learn_type: quest
+    learn_value: sq_tangled_aqueduct
+    mp: 14
+    target: all_enemies
+    element: nature
+    kind: magic
+    power: 150
+    effect: Vines erupt under every enemy.
+  - id: wild_call_every_voice
+    name: 'Wild Call: Every Voice'
+    learn_type: story
+    learn_value: null
+    mp: 0
+    target: all_allies
+    element: nature
+    kind: story
+    power: 0
+    effect: The finale ritual. Used once, by script.
+  sea_syncs: [dog_pile, unbreakable_ward, ribbon_tempest]
+  boss_fights: []
+  palette:
+    hair: '#b08a55'
+    eyes: '#8a7238'
+    skin: '#f0c39b'
+    tunic: '#3f7a45'
+    embroidery: '#d2b45f'
+    shawl: '#d8c8a4'
+    underskirt: '#efe6d0'
+    leather: '#8a5634'
+    lantern_glow: '#6fe0c4'
+    magic: '#d9f07a'
+  expressions: [neutral, bright_smile, worried, determined, crying, joyful_tears, blushing, hollow]
+  special_animations: [kneel_to_animal, raise_staff, call_wildlife, clutch_charm, run_and_hug]
+  voice_direction: Warm, quick, curious. Mid-high pitch.
+  music_theme:
+    id: mus_theme_ellie
+    description: wooden flute and soft steel pan
+  relationships:
+  - with: caelen
+    bond: first crush, best friend
+  - with: champ
+    bond: pack
+  - with: sophie
+    bond: pack
+  - with: corin
+    bond: betrayed friend, still a friend
+  - with: tessa
+    bond: friend
+  - with: kate
+    bond: big sister to her
+  - with: jen
+    bond: student
+  - with: levi
+    bond: big brother
+  - with: varek
+    bond: opponent and mirror
+  - with: gran_odile
+    bond: grandmother
+  - with: maren
+    bond: mother
+  - with: tomas
+    bond: father
+  story_states:
+  - from_beat: b01
+    state: Untrained magic. Brave because she has to be.
+  - from_beat: b04
+    state: Kindled. Wellkeeper of the crew.
+  - from_beat: b14
+    state: Happy. Wears the charm.
+  - from_beat: b16
+    state: Hurt by Corin. Keeps his chain.
+  - from_beat: b21
+    state: Hollow. Magic out of reach, compass in her bag.
+  - from_beat: b22
+    state: Magic and voice return, steadier than before.
+  - from_beat: b26
+    state: Leads the ritual.
+  - from_beat: b30
+    state: At peace, free to choose.
+- id: caelen
+  display_name: Caelen
+  role: Guardian squire
+  age: 15
+  home: lantern_cove
+  home_note: for nine days, raised by the Wardens
+  portrait: Caelen.jpeg
+  kind: party
+  join_beat: b03
+  join_level: 2
+  leave_beat: b20
+  return_beat: b27
+  kindled_by: core_verbena
+  base_stats: {max_hp: 70, max_mp: 12, strength: 12, magic: 8, defense: 13, resistance: 9, speed: 9}
+  growth_per_level:
+    max_hp: 12.5
+    max_mp: 1.8
+    strength: 2.0
+    magic: 1.4
+    defense: 2.2
+    resistance: 1.6
+    speed: 0.7
+  weak_to: [static]
+  resists: [light, physical]
+  weapon_tag: shield_blade
+  armor_tag: heavy
+  starting_gear: [squires_sunguard, sun_crest_cuirass]
+  personal_gear:
+  - id: squires_sunguard
+    name: Squire's Sunguard
+    slot: weapon
+    found: start
+    bonus: {strength: 4, defense: 3}
+  - id: brassrim_sunguard
+    name: Brassrim Sunguard
+    slot: weapon
+    found: port_brass shop
+    bonus: {strength: 10, defense: 6}
+  - id: causeway_sunguard
+    name: Causeway Sunguard
+    slot: weapon
+    found: crownhaven_atoll shop
+    bonus: {strength: 18, defense: 10}
+  - id: lagoon_sunguard
+    name: Lagoon Sunguard
+    slot: weapon
+    found: starlight_shoals shop
+    bonus: {strength: 24, defense: 14}
+  - id: returned_sunguard
+    name: Returned Sunguard
+    slot: weapon
+    found: story b27
+    bonus: {strength: 40, magic: 25, defense: 22}
+  - id: sun_crest_cuirass
+    name: Sun-Crest Cuirass
+    slot: armor
+    found: start
+    bonus: {defense: 5, resistance: 2}
+  quest_gear: [feather_boots, festival_ribbon]
+  story_items:
+  - id: sun_shield
+    note: null
+  - id: pier_charm
+    note: null
+  abilities:
+  - id: guardians_cover
+    name: Guardian's Cover
+    learn_type: passive
+    learn_value: null
+    mp: 0
+    target: one_ally
+    element: physical
+    kind: passive
+    power: 0
+    effect: Takes the hit for any ally below 30% HP, once per round.
+  - id: shield_bash
+    name: Shield Bash
+    learn_type: level
+    learn_value: 2
+    mp: 3
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 110
+    effect: 40% chance of stun.
+  - id: brace
+    name: Brace
+    learn_type: level
+    learn_value: 3
+    mp: 4
+    target: all_allies
+    element: physical
+    kind: support
+    power: 0
+    effect: Party takes 25% less physical damage until his next turn.
+  - id: ward_of_light
+    name: Ward of Light
+    learn_type: level
+    learn_value: 7
+    mp: 6
+    target: one_ally
+    element: light
+    kind: support
+    power: 140
+    effect: Gives shielded; absorbs magic x 1.4 damage.
+  - id: sun_blade
+    name: Sun Blade
+    learn_type: level
+    learn_value: 11
+    mp: 8
+    target: one_enemy
+    element: light
+    kind: physical
+    power: 170
+    effect: A light-charged slash.
+  - id: steady_ground
+    name: Steady Ground
+    learn_type: level
+    learn_value: 15
+    mp: 10
+    target: all_allies
+    element: light
+    kind: support
+    power: 0
+    effect: Party is immune to stun and slow for 3 turns.
+  - id: over_here
+    name: Over Here!
+    learn_type: level
+    learn_value: 20
+    mp: 6
+    target: self
+    element: physical
+    kind: support
+    power: 0
+    effect: Draws all single-target enemy attacks for 2 turns.
+  - id: dawn_ward
+    name: Dawn Ward
+    learn_type: level
+    learn_value: 27
+    mp: 18
+    target: all_allies
+    element: light
+    kind: support
+    power: 110
+    effect: Gives shielded and regen to the party.
+  - id: last_brace
+    name: The Last Brace
+    learn_type: story
+    learn_value: null
+    mp: 0
+    target: all_allies
+    element: light
+    kind: story
+    power: 0
+    effect: His stand at the Tide-Lock. Used once, by script.
+  - id: radiant_aegis
+    name: Radiant Aegis
+    learn_type: story
+    learn_value: null
+    mp: 24
+    target: all_allies
+    element: light
+    kind: support
+    power: 200
+    effect: Learned in b27. Shields the party, clears bound and prevents it for 2 turns. Usable even while he is bound.
+  sea_syncs: [unbreakable_ward, harbor_rivals, sun_and_anchor]
+  boss_fights: []
+  palette:
+    hair: '#a8854f'
+    eyes: '#5f93b8'
+    skin: '#ecc09a'
+    cape: '#2f4f86'
+    tunic: '#e6dcc4'
+    trim: '#5b7fa6'
+    cuirass: '#a8703f'
+    steel: '#a9a9a6'
+    gold: '#c79a45'
+    sun_gem: '#ffb43a'
+    boots: '#6a432b'
+  expressions: [neutral, gentle_smile, embarrassed, startled, resolute, pained, unafraid_smile, dazed]
+  special_animations: [bow, trip_and_recover, raise_shield, hold_beam, carve_wood, fade_to_gold, one_knee_landing]
+  voice_direction: Polite, soft, a beat late. Mid pitch, slight stumble.
+  music_theme:
+    id: mus_theme_caelen
+    description: solo horn over low strings
+  relationships:
+  - with: ellie
+    bond: first crush, best friend
+  - with: corin
+    bond: rival and friend
+  - with: bastian
+    bond: teacher
+  - with: jen
+    bond: shares her secret
+  - with: levi
+    bond: sparring partner
+  - with: tessa
+    bond: prank target
+  - with: kate
+    bond: carries her to bed
+  - with: champ
+    bond: friend
+  - with: sophie
+    bond: trusts her with Ellie
+  story_states:
+  - from_beat: b03
+    state: No charm yet. Bandaged cheek.
+  - from_beat: b06
+    state: Wears the charm he carved from the pier wood.
+  - from_beat: b14
+    state: Gives Ellie the twin charm.
+  - from_beat: b20
+    state: Vanishes into the tide-line.
+  - from_beat: b22
+    state: Known to be alive in the Heart. Not playable.
+  - from_beat: b27
+    state: Returns with the Returned Sunguard and Radiant Aegis.
+  - from_beat: b30
+    state: Home, by choice.
+- id: champ
+  display_name: Champ
+  role: Scout and fast striker
+  age: 5
+  home: lantern_cove
+  home_note: null
+  portrait: Champ.jpeg
+  kind: party
+  join_beat: b01
+  join_level: 1
+  leave_beat: null
+  return_beat: null
+  kindled_by: core_verbena
+  base_stats: {max_hp: 62, max_mp: 8, strength: 13, magic: 3, defense: 9, resistance: 7, speed: 15}
+  growth_per_level:
+    max_hp: 11
+    max_mp: 1.2
+    strength: 2.1
+    magic: 0.5
+    defense: 1.4
+    resistance: 1.1
+    speed: 1.2
+  weak_to: [static]
+  resists: [wind]
+  weapon_tag: dog_fang
+  armor_tag: dog_harness
+  starting_gear: [good_teeth, compass_rose_harness]
+  personal_gear:
+  - id: good_teeth
+    name: Good Teeth
+    slot: weapon
+    found: start
+    bonus: {strength: 3}
+  - id: brass_fangs
+    name: Brass Fangs
+    slot: weapon
+    found: port_brass shop
+    bonus: {strength: 9}
+  - id: prism_fangs
+    name: Prism Fangs
+    slot: weapon
+    found: starlight_shoals shop
+    bonus: {strength: 24, speed: 4}
+  - id: stormrunner_fangs
+    name: Stormrunner Fangs
+    slot: weapon
+    found: mount_ignis chest
+    bonus: {strength: 36, speed: 8}
+  - id: compass_rose_harness
+    name: Compass-Rose Harness
+    slot: armor
+    found: start
+    bonus: {defense: 2}
+  quest_gear: [festival_ribbon]
+  story_items:
+  - id: compass_rose_harness
+    note: null
+  abilities:
+  - id: sidestep
+    name: Sidestep
+    learn_type: passive
+    learn_value: null
+    mp: 0
+    target: self
+    element: physical
+    kind: passive
+    power: 0
+    effect: +15% evasion.
+  - id: brindle_dash
+    name: Brindle Dash
+    learn_type: level
+    learn_value: 1
+    mp: 3
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 120
+    effect: Always acts first in the queue.
+  - id: ankle_nip
+    name: Ankle Nip
+    learn_type: level
+    learn_value: 5
+    mp: 4
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 90
+    effect: 60% chance of slow.
+  - id: come_on_howl
+    name: Come-On Howl
+    learn_type: level
+    learn_value: 10
+    mp: 8
+    target: one_ally
+    element: wind
+    kind: support
+    power: 0
+    effect: Gives haste for 3 turns.
+  - id: double_dash
+    name: Double Dash
+    learn_type: level
+    learn_value: 16
+    mp: 10
+    target: random_enemies
+    element: physical
+    kind: physical
+    power: 100
+    effect: Two dashes on random enemies.
+  - id: brindle_blur
+    name: Brindle Blur
+    learn_type: level
+    learn_value: 23
+    mp: 8
+    target: self
+    element: wind
+    kind: support
+    power: 0
+    effect: +40% evasion for 3 turns; dodging triggers a counterattack.
+  - id: bowl_over
+    name: Bowl Over
+    learn_type: level
+    learn_value: 29
+    mp: 14
+    target: all_enemies
+    element: physical
+    kind: physical
+    power: 130
+    effect: Runs through the whole enemy line.
+  - id: lightning_dash
+    name: Lightning Dash
+    learn_type: level
+    learn_value: 36
+    mp: 18
+    target: one_enemy
+    element: wind
+    kind: physical
+    power: 280
+    effect: Cannot miss.
+  - id: scent_trail
+    name: Scent Trail
+    learn_type: field
+    learn_value: null
+    mp: 0
+    target: field
+    element: physical
+    kind: field
+    power: 0
+    effect: Reveals hidden paths and buried objects.
+  sea_syncs: [old_faithfuls, dog_pile, zoomies]
+  boss_fights: []
+  palette:
+    coat: '#9a6238'
+    brindle_stripes: '#4a2f20'
+    white_markings: '#f0e4d4'
+    nose: '#3a302f'
+    eyes: '#c9762c'
+    bandana: '#2f8a8c'
+    leather: '#6e402a'
+    brass: '#c79a45'
+    saddle_pack: '#a08a62'
+    cyan_glow: '#7ff0ea'
+    wind_magic: '#cfe8b0'
+  expressions: [tongue_out, alert_ears, head_tilt, worried, proud, asleep]
+  special_animations: [sniff_trail, point_with_paw, dash_blur, spin_before_lying, tail_wag, join_dog_pile]
+  voice_direction: Barks, huffs and one very long yawn. No words.
+  music_theme:
+    id: mus_theme_dogs
+    description: hand drum and plucked bass, quick version
+  relationships:
+  - with: ellie
+    bond: his person
+  - with: sophie
+    bond: sister
+  - with: tessa
+    bond: racing partner
+  - with: corin
+    bond: liked him first
+  - with: caelen
+    bond: supervises him
+  story_states:
+  - from_beat: b01
+    state: Never more than a few steps from Ellie.
+  - from_beat: b04
+    state: Kindled, one paw on the core.
+  - from_beat: b16
+    state: Growls at Corin for the first time.
+  - from_beat: b21
+    state: Lies across Ellie's feet.
+  - from_beat: b22
+    state: Gives Ellie the compass.
+  - from_beat: b27
+    state: Reaches Caelen half a second after Ellie.
+  - from_beat: b30
+    state: Asleep on the dock.
+- id: sophie
+  display_name: Sophie
+  role: Tank and armor breaker
+  age: 5
+  home: lantern_cove
+  home_note: null
+  portrait: Sophie.jpeg
+  kind: party
+  join_beat: b01
+  join_level: 1
+  leave_beat: null
+  return_beat: null
+  kindled_by: core_verbena
+  base_stats: {max_hp: 86, max_mp: 8, strength: 14, magic: 3, defense: 14, resistance: 8, speed: 7}
+  growth_per_level:
+    max_hp: 15
+    max_mp: 1.1
+    strength: 2.3
+    magic: 0.4
+    defense: 2.3
+    resistance: 1.2
+    speed: 0.5
+  weak_to: [static]
+  resists: [physical]
+  weapon_tag: dog_fang
+  armor_tag: dog_harness
+  starting_gear: [better_teeth, sunstone_harness]
+  personal_gear:
+  - id: better_teeth
+    name: Better Teeth
+    slot: weapon
+    found: start
+    bonus: {strength: 4}
+  - id: ruin_crushers
+    name: Ruin Crushers
+    slot: weapon
+    found: mistwood_isle chest
+    bonus: {strength: 16}
+  - id: reef_crushers
+    name: Reef Crushers
+    slot: weapon
+    found: starlight_shoals shop
+    bonus: {strength: 27}
+  - id: mountain_jaws
+    name: Mountain Jaws
+    slot: weapon
+    found: mount_ignis chest
+    bonus: {strength: 42, max_hp: 60}
+  - id: sunstone_harness
+    name: Sunstone Harness
+    slot: armor
+    found: start
+    bonus: {defense: 4}
+  quest_gear: [ironwood_collar, festival_ribbon]
+  story_items:
+  - id: sunstone_harness
+    note: null
+  abilities:
+  - id: stand_fast
+    name: Stand Fast
+    learn_type: passive
+    learn_value: null
+    mp: 0
+    target: self
+    element: physical
+    kind: passive
+    power: 0
+    effect: Immune to being knocked back or dragged; -10% damage taken.
+  - id: power_slam
+    name: Power Slam
+    learn_type: level
+    learn_value: 1
+    mp: 4
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 130
+    effect: 70% chance of guard_break.
+  - id: bone_cracker
+    name: Bone Cracker
+    learn_type: level
+    learn_value: 5
+    mp: 6
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 160
+    effect: Double damage to targets with guard_break.
+  - id: big_lean
+    name: Big Lean
+    learn_type: level
+    learn_value: 9
+    mp: 6
+    target: one_ally
+    element: physical
+    kind: support
+    power: 0
+    effect: Takes all damage aimed at one ally for 2 turns.
+  - id: ground_shaker
+    name: Ground Shaker
+    learn_type: level
+    learn_value: 15
+    mp: 12
+    target: all_enemies
+    element: physical
+    kind: physical
+    power: 110
+    effect: 30% chance of stun.
+  - id: iron_hide
+    name: Iron Hide
+    learn_type: level
+    learn_value: 22
+    mp: 8
+    target: self
+    element: physical
+    kind: support
+    power: 0
+    effect: Defense up 60% for 3 turns.
+  - id: avalanche_slam
+    name: Avalanche Slam
+    learn_type: level
+    learn_value: 30
+    mp: 18
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 270
+    effect: Removes shields, then hits.
+  - id: wall_of_sophie
+    name: Wall of Sophie
+    learn_type: level
+    learn_value: 36
+    mp: 20
+    target: all_allies
+    element: physical
+    kind: support
+    power: 0
+    effect: Takes every hit aimed at the party for 1 turn, at half damage.
+  - id: heavy_haul
+    name: Heavy Haul
+    learn_type: field
+    learn_value: null
+    mp: 0
+    target: field
+    element: physical
+    kind: field
+    power: 0
+    effect: Moves logs, boulders and wreckage.
+  sea_syncs: [old_faithfuls, dog_pile, dino_stampede]
+  boss_fights: []
+  palette:
+    coat: '#a8683c'
+    coat_shadow: '#74432a'
+    white_markings: '#ecd9c4'
+    nose: '#4a4040'
+    eyes: '#a8602a'
+    bandana: '#c4483c'
+    leather: '#6a3d28'
+    brass: '#c79a45'
+    leg_guard_iron: '#5a4c44'
+    ironwood_collar: '#5a3424'
+    amber_glow: '#ffb43a'
+  expressions: [calm, big_grin, side_eye, stern, soft_eyes, asleep]
+  special_animations: [lean_on_ally, haul_log, slam, plant_feet, sit_on_someone, join_dog_pile]
+  voice_direction: One low woof, used sparingly. Sighs and snores.
+  music_theme:
+    id: mus_theme_dogs
+    description: hand drum and plucked bass, slow version
+  relationships:
+  - with: ellie
+    bond: her heart
+  - with: champ
+    bond: brother
+  - with: kate
+    bond: official bed
+  - with: levi
+    bond: tug-of-war rival
+  - with: caelen
+    bond: fellow wall
+  - with: corin
+    bond: first to forgive
+  - with: varek
+    bond: growls
+  story_states:
+  - from_beat: b01
+    state: Stands between Ellie and the water.
+  - from_beat: b04
+    state: Kindled. Licked the core.
+  - from_beat: b09
+    state: Appointed official bed of Kate.
+  - from_beat: b16
+    state: Puts herself between Ellie and Corin.
+  - from_beat: b20
+    state: Carries Ellie to the ship.
+  - from_beat: b21
+    state: Will not leave Ellie's side.
+  - from_beat: b25
+    state: First to walk up to Corin afterwards.
+  - from_beat: b27
+    state: Completes the dog-pile.
+  - from_beat: b30
+    state: Asleep on Champ.
+- id: tessa
+  display_name: Tessa
+  role: Agility trickster and quick support
+  age: 11
+  home: brass_quay
+  home_note: null
+  portrait: Tessa.jpeg
+  kind: party
+  join_beat: b06
+  join_level: 6
+  leave_beat: null
+  return_beat: null
+  kindled_by: core_port_brass
+  base_stats: {max_hp: 48, max_mp: 16, strength: 10, magic: 10, defense: 7, resistance: 9, speed: 17}
+  growth_per_level:
+    max_hp: 9
+    max_mp: 2.6
+    strength: 1.7
+    magic: 1.8
+    defense: 1.2
+    resistance: 1.5
+    speed: 1.3
+  weak_to: [static]
+  resists: [light]
+  weapon_tag: ribbon_wand
+  armor_tag: light
+  starting_gear: [courier_ribbon, bell_and_star_vest]
+  personal_gear:
+  - id: courier_ribbon
+    name: Courier Ribbon
+    slot: weapon
+    found: start
+    bonus: {strength: 7, magic: 6}
+  - id: festival_streamer
+    name: Festival Streamer
+    slot: weapon
+    found: crownhaven_atoll shop
+    bonus: {strength: 18, magic: 16}
+  - id: shooting_star_wand
+    name: Shooting Star Wand
+    slot: weapon
+    found: starlight_shoals chest
+    bonus: {strength: 25, magic: 24}
+  - id: parade_marshal
+    name: Parade Marshal
+    slot: weapon
+    found: mount_ignis chest
+    bonus: {strength: 36, magic: 36, speed: 5}
+  - id: bell_and_star_vest
+    name: Bell-and-Star Vest
+    slot: armor
+    found: start
+    bonus: {defense: 6, resistance: 6}
+  quest_gear: [feather_boots, festival_ribbon]
+  story_items:
+  - id: delivery_slip
+    note: for the Bellmetal Core
+  abilities:
+  - id: canopy_step
+    name: Canopy Step
+    learn_type: passive
+    learn_value: null
+    mp: 0
+    target: self
+    element: wind
+    kind: passive
+    power: 0
+    effect: +20% evasion.
+  - id: quick_flick
+    name: Quick Flick
+    learn_type: level
+    learn_value: 6
+    mp: 3
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 70
+    effect: Hits twice.
+  - id: ribbon_call_kittens
+    name: 'Ribbon Call: Bow Kittens'
+    learn_type: level
+    learn_value: 6
+    mp: 6
+    target: all_allies
+    element: light
+    kind: heal
+    power: 60
+    effect: A quick small heal for the party.
+  - id: ribbon_call_teacup_bear
+    name: 'Ribbon Call: Teacup Bear'
+    learn_type: level
+    learn_value: 9
+    mp: 6
+    target: one_ally
+    element: light
+    kind: support
+    power: 0
+    effect: Attack and magic up 25% for 3 turns.
+  - id: ribbon_snare
+    name: Ribbon Snare
+    learn_type: level
+    learn_value: 11
+    mp: 7
+    target: one_enemy
+    element: wind
+    kind: support
+    power: 0
+    effect: 80% chance of slow; 40% on bosses.
+  - id: ribbon_call_star_sprite
+    name: 'Ribbon Call: Star-Sprite'
+    learn_type: level
+    learn_value: 13
+    mp: 6
+    target: one_ally
+    element: light
+    kind: support
+    power: 0
+    effect: Cures every status, including bound, on one ally. Not usable while Tessa herself is bound.
+  - id: cartwheel_combo
+    name: Cartwheel Combo
+    learn_type: level
+    learn_value: 19
+    mp: 11
+    target: random_enemies
+    element: physical
+    kind: physical
+    power: 55
+    effect: Five hits on random enemies.
+  - id: ribbon_parade
+    name: Ribbon Parade
+    learn_type: level
+    learn_value: 27
+    mp: 18
+    target: all_allies
+    element: light
+    kind: heal
+    power: 90
+    effect: Heals and gives haste for 2 turns.
+  - id: grand_ribbon_finale
+    name: Grand Ribbon Finale
+    learn_type: level
+    learn_value: 36
+    mp: 26
+    target: all_enemies
+    element: light
+    kind: magic
+    power: 210
+    effect: The whole critter squad charges.
+  - id: canopy_vault
+    name: Canopy Vault
+    learn_type: field
+    learn_value: null
+    mp: 0
+    target: field
+    element: wind
+    kind: field
+    power: 0
+    effect: Crosses gaps, awnings and zip-lines.
+  sea_syncs: [ribbon_tempest, zoomies]
+  boss_fights: []
+  palette:
+    hair: '#b07a45'
+    eyes: '#c98f35'
+    skin: '#f7d2b2'
+    vest: '#cf6673'
+    lapels: '#5fa3b5'
+    stars: '#e6b94f'
+    blouse: '#f3e8d6'
+    bows: '#eda5a8'
+    ribbon: '#d9a6d8'
+    leather: '#84502f'
+    boot_jewel: '#4fc3d9'
+  expressions: [neutral, huge_grin, wink, determined, pouting, teary, proud]
+  special_animations: [vault, cartwheel, ribbon_twirl, salute, stamp_slip, hop_in_place]
+  voice_direction: Fast, bright, clipped. High pitch.
+  music_theme:
+    id: mus_theme_tessa
+    description: accordion, hand claps and bells
+  relationships:
+  - with: ellie
+    bond: friend
+  - with: kate
+    bond: co-conspirator
+  - with: corin
+    bond: angriest at him
+  - with: odalys
+    bond: mother
+  - with: remy
+    bond: father
+  - with: champ
+    bond: racing partner
+  - with: levi
+    bond: cheering club
+  - with: jen
+    bond: cheering club
+  story_states:
+  - from_beat: b06
+    state: Courier on the job.
+  - from_beat: b07
+    state: Kindled. Signs for the core.
+  - from_beat: b16
+    state: Furious at Corin, then very quiet.
+  - from_beat: b21
+    state: Stops bouncing.
+  - from_beat: b22
+    state: Starts again, on purpose, for the others.
+  - from_beat: b24
+    state: Finds her father Stilled and keeps going.
+  - from_beat: b30
+    state: Delivers the core. Slip stamped.
+- id: kate
+  display_name: Kate
+  role: Dinosaur summoner, unpredictable hybrid
+  age: 9
+  home: fernhollow
+  home_note: null
+  portrait: Kate.jpeg
+  kind: party
+  join_beat: b09
+  join_level: 12
+  leave_beat: null
+  return_beat: null
+  kindled_by: core_mistwood
+  base_stats: {max_hp: 56, max_mp: 18, strength: 9, magic: 12, defense: 8, resistance: 8, speed: 12}
+  growth_per_level:
+    max_hp: 10
+    max_mp: 2.9
+    strength: 1.5
+    magic: 2.1
+    defense: 1.4
+    resistance: 1.4
+    speed: 0.95
+  weak_to: [static]
+  resists: [fire]
+  weapon_tag: amber_focus
+  armor_tag: light
+  starting_gear: [lucky_amber, explorers_coat]
+  personal_gear:
+  - id: lucky_amber
+    name: Lucky Amber
+    slot: weapon
+    found: start
+    bonus: {magic: 13}
+  - id: museum_amber
+    name: Museum Amber
+    slot: weapon
+    found: crownhaven_atoll shop
+    bonus: {magic: 20}
+  - id: storm_amber
+    name: Storm Amber
+    slot: weapon
+    found: starlight_shoals shop
+    bonus: {magic: 27}
+  - id: heart_of_the_volcano
+    name: Heart of the Volcano
+    slot: weapon
+    found: mount_ignis chest
+    bonus: {magic: 42}
+  - id: explorers_coat
+    name: Explorer's Coat
+    slot: armor
+    found: start
+    bonus: {defense: 10, resistance: 10}
+  quest_gear: [feather_boots, raptor_whistle, festival_ribbon, caldera_heartstone]
+  story_items:
+  - id: amber_focus
+    note: null
+  - id: volcano_map
+    note: null
+  abilities:
+  - id: hi_there
+    name: Hi There!
+    learn_type: passive
+    learn_value: null
+    mp: 0
+    target: self
+    element: light
+    kind: passive
+    power: 0
+    effect: 10% chance each battle that one normal enemy skips its first turn.
+  - id: amber_spark
+    name: Amber Spark
+    learn_type: level
+    learn_value: 12
+    mp: 4
+    target: one_enemy
+    element: fire
+    kind: magic
+    power: 120
+    effect: A spark from her amber crystal.
+  - id: dino_call_raptor
+    name: 'Dino Call: Raptor'
+    learn_type: level
+    learn_value: 12
+    mp: 8
+    target: one_enemy
+    element: physical
+    kind: magic
+    power: 140
+    effect: Also gives Kate haste for 1 turn.
+  - id: dino_call_triceratops
+    name: 'Dino Call: Triceratops'
+    learn_type: level
+    learn_value: 14
+    mp: 10
+    target: all_allies
+    element: physical
+    kind: support
+    power: 100
+    effect: Gives shielded to the party.
+  - id: dino_call_trex
+    name: 'Dino Call: T-Rex Roar'
+    learn_type: level
+    learn_value: 20
+    mp: 16
+    target: all_enemies
+    element: physical
+    kind: magic
+    power: 90
+    effect: 50% chance of stun; 25% on bosses.
+  - id: dino_call_pteranodon
+    name: 'Dino Call: Pteranodon'
+    learn_type: level
+    learn_value: 25
+    mp: 15
+    target: all_enemies
+    element: wind
+    kind: magic
+    power: 160
+    effect: A diving pass over the enemy line.
+  - id: dino_call_brachiosaurus
+    name: 'Dino Call: Brachiosaurus'
+    learn_type: level
+    learn_value: 32
+    mp: 24
+    target: one_enemy
+    element: physical
+    kind: magic
+    power: 290
+    effect: One enormous foot.
+  - id: caldera_shockwave
+    name: Caldera Shockwave
+    learn_type: quest
+    learn_value: sq_lava_lizard_friend
+    mp: 22
+    target: all_enemies
+    element: fire
+    kind: magic
+    power: 200
+    effect: Fire bursts behind the summoned dinosaur.
+  - id: bring_him_home
+    name: Bring Him Home!
+    learn_type: story
+    learn_value: null
+    mp: 0
+    target: all_allies
+    element: fire
+    kind: support
+    power: 0
+    effect: Learned in b23. Party strength and magic up 20% for 3 turns. Once per battle.
+  - id: friend_to_everyone
+    name: Friend to Everyone
+    learn_type: field
+    learn_value: null
+    mp: 0
+    target: field
+    element: light
+    kind: field
+    power: 0
+    effect: Opens extra dialogue with NPCs, creatures and statues.
+  sea_syncs: [dino_stampede, deep_time]
+  boss_fights: []
+  palette:
+    hair: '#dcb565'
+    skin: '#f3bd94'
+    jacket: '#c4512c'
+    cuffs: '#c79a62'
+    sweater: '#efe6d2'
+    trousers: '#66683c'
+    boots: '#46322a'
+    amber: '#f5a83a'
+    summon_glow: '#ffd37a'
+    raptor: '#3f9f8a'
+    triceratops: '#7f97ad'
+  expressions: [neutral, eyes_shut_laugh, amazed, fierce, thoughtful, teary, roaring]
+  special_animations: [arms_up_cheer, draw_on_map, raise_amber, talk_to_statue, sit_quietly, t_rex_impression]
+  voice_direction: Loud, fearless, no pauses. High pitch.
+  music_theme:
+    id: mus_theme_kate
+    description: brass band and big toms
+  relationships:
+  - with: ellie
+    bond: big sister
+  - with: sophie
+    bond: official bed
+  - with: tessa
+    bond: co-conspirator
+  - with: caelen
+    bond: dinosaur student
+  - with: corin
+    bond: saw his sadness
+  - with: jen
+    bond: endless questions
+  - with: levi
+    bond: climbing frame
+  - with: papa_joss
+    bond: grandfather
+  story_states:
+  - from_beat: b09
+    state: Volcano or bust.
+  - from_beat: b10
+    state: Kindled.
+  - from_beat: b20
+    state: Quiet for the first time in the game.
+  - from_beat: b21
+    state: Reaches the volcano and says nothing.
+  - from_beat: b22
+    state: Her voice returns.
+  - from_beat: b23
+    state: The rallying cry.
+  - from_beat: b30
+    state: Owns a signed volcano map.
+- id: levi
+  display_name: Levi
+  role: Royal bruiser
+  age: 23
+  home: kingsreach
+  home_note: null
+  portrait: Levi.jpeg
+  kind: party
+  join_beat: b11
+  join_level: 18
+  leave_beat: null
+  return_beat: null
+  kindled_by: core_crownhaven
+  base_stats: {max_hp: 84, max_mp: 9, strength: 16, magic: 4, defense: 12, resistance: 7, speed: 8}
+  growth_per_level:
+    max_hp: 14.5
+    max_mp: 1.3
+    strength: 2.5
+    magic: 0.7
+    defense: 2.0
+    resistance: 1.2
+    speed: 0.6
+  weak_to: [static, time]
+  resists: [physical, water]
+  weapon_tag: anchor_hammer
+  armor_tag: heavy
+  starting_gear: [harbor_anchor, princes_coat]
+  personal_gear:
+  - id: harbor_anchor
+    name: Harbor Anchor
+    slot: weapon
+    found: start
+    bonus: {strength: 22}
+  - id: reefbreaker
+    name: Reefbreaker
+    slot: weapon
+    found: starlight_shoals shop
+    bonus: {strength: 31}
+  - id: crown_anchor
+    name: Crown Anchor
+    slot: weapon
+    found: mount_ignis chest
+    bonus: {strength: 48}
+  - id: princes_coat
+    name: Prince's Coat
+    slot: armor
+    found: start
+    bonus: {defense: 20, resistance: 12}
+  quest_gear: [feather_boots, royal_signet, festival_ribbon]
+  story_items:
+  - id: harbor_anchor
+    note: null
+  - id: royal_signet
+    note: quest
+  abilities:
+  - id: royal_frame
+    name: Royal Frame
+    learn_type: passive
+    learn_value: null
+    mp: 0
+    target: self
+    element: physical
+    kind: passive
+    power: 0
+    effect: Below 25% HP, strength rises 30%.
+  - id: anchor_drop
+    name: Anchor Drop
+    learn_type: level
+    learn_value: 18
+    mp: 8
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 190
+    effect: 'Slow to start: his next ATB bar fills at half speed.'
+  - id: gauntlet_rush
+    name: Gauntlet Rush
+    learn_type: level
+    learn_value: 18
+    mp: 6
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 60
+    effect: Three quick punches.
+  - id: show_off
+    name: Show-Off
+    learn_type: level
+    learn_value: 19
+    mp: 5
+    target: self
+    element: physical
+    kind: support
+    power: 0
+    effect: Draws attacks and raises strength 25% for 2 turns.
+  - id: ground_swell
+    name: Ground Swell
+    learn_type: level
+    learn_value: 23
+    mp: 13
+    target: all_enemies
+    element: water
+    kind: physical
+    power: 140
+    effect: The hammer sends a wave through the line.
+  - id: princes_vow
+    name: Prince's Vow
+    learn_type: level
+    learn_value: 28
+    mp: 12
+    target: one_ally
+    element: physical
+    kind: support
+    power: 0
+    effect: If the ally would fall in the next 3 turns, they stay at 1 HP.
+  - id: last_anchor
+    name: Last Anchor
+    learn_type: level
+    learn_value: 38
+    mp: 26
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 330
+    effect: His strongest single blow.
+  - id: gatebreaker
+    name: Gatebreaker
+    learn_type: story
+    learn_value: null
+    mp: 18
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 240
+    effect: Learned in b23. Destroys shields and barriers.
+  - id: heavy_lift
+    name: Heavy Lift
+    learn_type: field
+    learn_value: null
+    mp: 0
+    target: field
+    element: physical
+    kind: field
+    power: 0
+    effect: Raises gates, pillars and sluices.
+  sea_syncs: [royal_anchor, sun_and_anchor]
+  boss_fights: []
+  palette:
+    hair: '#9a7446'
+    beard: '#a87c4a'
+    eyes: '#6d4a2a'
+    skin: '#d99a6b'
+    vest: '#2c4c8a'
+    shirt: '#efe7d6'
+    sash: '#2f8a8a'
+    bronze: '#a87840'
+    iron: '#55504c'
+    power_glow: '#6ff0f2'
+    boots: '#5a4232'
+  expressions: [neutral, big_grin, flexing_smirk, flustered, sincere, angry, speechless]
+  special_animations: [shoulder_hammer, flex, offer_flower, lift_pillar, kneel, strum_shanty]
+  voice_direction: Big, warm, theatrical. Low pitch.
+  music_theme:
+    id: mus_theme_levi
+    description: shanty tune on fiddle and low brass
+  relationships:
+  - with: jen
+    bond: smitten
+  - with: king_alaric
+    bond: father
+  - with: queen_seraphine
+    bond: mother
+  - with: caelen
+    bond: little brother
+  - with: ellie
+    bond: captain
+  - with: sophie
+    bond: tug-of-war rival
+  - with: corin
+    bond: walks beside him to the guards
+  story_states:
+  - from_beat: b11
+    state: Home early, sure he has failed.
+  - from_beat: b12
+    state: Kindled. Joins with a new purpose.
+  - from_beat: b21
+    state: Carries the bags in silence.
+  - from_beat: b23
+    state: Drops the act and makes his vow.
+  - from_beat: b30
+    state: Prince by choice, still carrying suitcases.
+- id: jen
+  display_name: Jen
+  role: 'Sage: light and time magic, tactics, old-world tech'
+  age: 22
+  home: glasswater
+  home_note: null
+  portrait: Jen.jpeg
+  kind: party
+  join_beat: b11
+  join_level: 18
+  leave_beat: null
+  return_beat: null
+  kindled_by: core_crownhaven
+  base_stats: {max_hp: 50, max_mp: 26, strength: 6, magic: 14, defense: 7, resistance: 11, speed: 11}
+  growth_per_level:
+    max_hp: 9
+    max_mp: 4.0
+    strength: 1.0
+    magic: 2.5
+    defense: 1.2
+    resistance: 1.9
+    speed: 0.9
+  weak_to: [static, physical]
+  resists: [light, time]
+  weapon_tag: orrery_staff
+  armor_tag: light
+  starting_gear: [court_orrery, hourglass_robes]
+  personal_gear:
+  - id: court_orrery
+    name: Court Orrery
+    slot: weapon
+    found: start
+    bonus: {magic: 22}
+  - id: lagoon_orrery
+    name: Lagoon Orrery
+    slot: weapon
+    found: starlight_shoals shop
+    bonus: {magic: 31}
+  - id: unwritten_orrery
+    name: Unwritten Orrery
+    slot: weapon
+    found: mount_ignis chest
+    bonus: {magic: 48, max_mp: 30}
+  - id: hourglass_robes
+    name: Hourglass Robes
+    slot: armor
+    found: start
+    bonus: {defense: 12, resistance: 20}
+  quest_gear: [feather_boots, festival_ribbon]
+  story_items:
+  - id: court_orrery
+    note: null
+  - id: spellbook
+    note: null
+  - id: core_relay
+    note: builder
+  abilities:
+  - id: second_reading
+    name: Second Reading
+    learn_type: passive
+    learn_value: null
+    mp: 0
+    target: self
+    element: time
+    kind: passive
+    power: 0
+    effect: The first spell she casts in a battle costs no MP.
+  - id: light_lance
+    name: Light Lance
+    learn_type: level
+    learn_value: 18
+    mp: 8
+    target: one_enemy
+    element: light
+    kind: magic
+    power: 170
+    effect: A beam from her orrery staff.
+  - id: slow_hour
+    name: Slow Hour
+    learn_type: level
+    learn_value: 18
+    mp: 9
+    target: all_enemies
+    element: time
+    kind: support
+    power: 0
+    effect: 60% chance of slow; 30% on bosses.
+  - id: quicken
+    name: Quicken
+    learn_type: level
+    learn_value: 20
+    mp: 10
+    target: one_ally
+    element: time
+    kind: support
+    power: 0
+    effect: Gives haste for 4 turns.
+  - id: read_weakness
+    name: Read Weakness
+    learn_type: level
+    learn_value: 22
+    mp: 5
+    target: one_enemy
+    element: light
+    kind: support
+    power: 0
+    effect: Shows HP and weakness; target takes 20% more damage for 3 turns.
+  - id: borrowed_minute
+    name: Borrowed Minute
+    learn_type: level
+    learn_value: 26
+    mp: 18
+    target: one_ally
+    element: time
+    kind: heal
+    power: 0
+    effect: Returns an ally's HP to its value two turns ago, if higher.
+  - id: dawn_array
+    name: Dawn Array
+    learn_type: level
+    learn_value: 30
+    mp: 22
+    target: all_enemies
+    element: light
+    kind: magic
+    power: 190
+    effect: Star diagrams open over the enemy line.
+  - id: stopped_clock
+    name: Stopped Clock
+    learn_type: level
+    learn_value: 35
+    mp: 24
+    target: all_enemies
+    element: time
+    kind: support
+    power: 0
+    effect: Stuns all; bosses lose half their ATB bar instead.
+  - id: unwritten_hour
+    name: Unwritten Hour
+    learn_type: level
+    learn_value: 40
+    mp: 40
+    target: all_allies
+    element: time
+    kind: heal
+    power: 100
+    effect: Revives and heals the whole party. Once per battle.
+  - id: decode
+    name: Decode
+    learn_type: field
+    learn_value: null
+    mp: 0
+    target: field
+    element: time
+    kind: field
+    power: 0
+    effect: Reads old-world panels, blueprints and signals.
+  sea_syncs: [royal_anchor, deep_time]
+  boss_fights: []
+  palette:
+    hair: '#4a3527'
+    eyes: '#6a4a30'
+    skin: '#ecbd96'
+    robe: '#efe8d8'
+    teal: '#1f5f66'
+    purple: '#5a4a7c'
+    scarf: '#a3d4bf'
+    gold: '#cda04c'
+    leather: '#7a4b2e'
+    crystal: '#8ff0f5'
+  expressions: [neutral, hidden_smile, raised_eyebrow, focused, regretful, laughing, tender]
+  special_animations: [open_spellbook, spin_orrery, hide_smile_behind_book, write_note, hand_squeeze]
+  voice_direction: Composed, dry, exact. Mid-low pitch.
+  music_theme:
+    id: mus_theme_jen
+    description: harp and glass bells in steady time
+  relationships:
+  - with: levi
+    bond: quietly just as smitten
+  - with: caelen
+    bond: trusts his judgment
+  - with: ellie
+    bond: student
+  - with: corin
+    bond: saw his secret
+  - with: kate
+    bond: favorite questioner
+  - with: king_alaric
+    bond: adviser and reader
+  - with: tessa
+    bond: reads the club minutes
+  story_states:
+  - from_beat: b11
+    state: Meets the man from the letters.
+  - from_beat: b12
+    state: Kindled. Builds the relay.
+  - from_beat: b14
+    state: Suspects Corin. Tells only Caelen.
+  - from_beat: b17
+    state: Admits it to everyone.
+  - from_beat: b22
+    state: Finds the proof that Caelen lives.
+  - from_beat: b30
+    state: Sunset, finally.
+- id: varek
+  display_name: Admiral Varek
+  role: Main villain, final boss
+  age: 48
+  home: kingsreach
+  home_note: former
+  portrait: Admiral_Varek.jpeg
+  kind: boss
+  join_beat: null
+  join_level: null
+  leave_beat: null
+  return_beat: null
+  kindled_by: null
+  base_stats: null
+  growth_per_level: null
+  weak_to: [light, nature]
+  resists: [static, physical]
+  weapon_tag: harpoon_blade
+  armor_tag: null
+  starting_gear: []
+  personal_gear: []
+  quest_gear: []
+  story_items:
+  - id: stopped_pocket_watch
+    note: null
+  - id: failed_key_copies
+    note: two brass keys
+  abilities:
+  - id: null_decree
+    name: Null Decree
+    learn_type: boss
+    learn_value: null
+    mp: 0
+    target: all_enemies
+    element: static
+    kind: support
+    power: 0
+    effect: Gives bound to the party for 2 turns and empties their ATB bars.
+  - id: harpoon_drag
+    name: Harpoon Drag
+    learn_type: boss
+    learn_value: null
+    mp: 0
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 180
+    effect: Drags the target forward; they take 25% more damage for 1 turn.
+  - id: static_lash
+    name: Static Lash
+    learn_type: boss
+    learn_value: null
+    mp: 0
+    target: all_enemies
+    element: static
+    kind: magic
+    power: 130
+    effect: Crimson lightning across the party.
+  - id: iron_order
+    name: Iron Order
+    learn_type: boss
+    learn_value: null
+    mp: 0
+    target: self
+    element: static
+    kind: support
+    power: 0
+    effect: Shields himself and one ally or device.
+  - id: total_silence
+    name: Total Silence
+    learn_type: boss
+    learn_value: null
+    mp: 0
+    target: all_enemies
+    element: static
+    kind: magic
+    power: 250
+    effect: Charged for 2 turns with a clear warning; a shield or Brace is expected.
+  sea_syncs: []
+  boss_fights:
+  - id: scripted_varek_first_meeting
+    beat: b16
+    level: 31
+    unwinnable: true
+    ends_after_rounds: 3
+    can_game_over: false
+    abilities: [null_decree, harpoon_drag]
+  - id: boss_varek_tide_engine
+    beat: b28
+    level: 42
+    strength: 140
+    magic: 135
+    defense: 110
+    resistance: 95
+    speed: 52
+    meter: set_meter, see story_canon 3.2
+    weak_to: [light, nature]
+    resists: [static, physical]
+    phases:
+    - phase: 1
+      name: The Admiral
+      max_hp: 2800
+      abilities: [null_decree, harpoon_drag]
+    - phase: 2
+      name: The Harness
+      max_hp: 3600
+      abilities: [null_decree, static_lash, iron_order, total_silence]
+      event_at_hp_percent: 50
+      event: corin_tears_out_relay
+      event_effect: set meter drops, static_lash removed
+    - phase: 3
+      name: The Last Order
+      max_hp: 2200
+      abilities: [harpoon_drag, total_silence, null_decree]
+      rule: active party rotates each turn
+  palette:
+    hair: '#6f6b6a'
+    eye: '#9db4c4'
+    skin: '#c9977a'
+    scars: '#9c4a3c'
+    coat: '#1d1917'
+    lining: '#6d1f23'
+    gold: '#a5813f'
+    plate: '#5a4a40'
+    patch: '#4a2f20'
+    static_glow: '#ff4a5e'
+  expressions: [neutral_stern, cold_amusement, contempt, listening, fury, shaken, empty]
+  special_animations: [raise_gauntlet_rune_ring, null_pulse, harpoon_throw, check_watch, hand_over_switch, drop_to_knees]
+  voice_direction: Low, unhurried, never raised. Speaks as if reading a log.
+  music_theme:
+    id: mus_theme_varek
+    description: low brass, chain hits, a clock that does not tick
+  relationships:
+  - with: ilse
+    bond: wife, lost
+  - with: mara
+    bond: daughter, lost
+  - with: king_alaric
+    bond: former friend
+  - with: corin
+    bond: recruit he lies to
+  - with: ellie
+    bond: opponent and mirror
+  - with: caelen
+    bond: obstacle
+  story_states:
+  - from_beat: b01
+    state: Unseen. His siphons are at work.
+  - from_beat: b05
+    state: Orders his ships to let Ellie pass.
+  - from_beat: b12
+    state: Named by King Alaric.
+  - from_beat: b13
+    state: Heard through the red beacon.
+  - from_beat: b16
+    state: Appears in person.
+  - from_beat: b18
+    state: Holds the Channel through Corin.
+  - from_beat: b26
+    state: Steps aside and lets the ritual run.
+  - from_beat: b28
+    state: Final battle.
+  - from_beat: b29
+    state: Asks for the key. Is offered a hand.
+  - from_beat: b30
+    state: Prisoner. Free to choose, and has not yet.
+- id: corin
+  display_name: Corin
+  role: 'Rogue duelist: party member, then rival boss, then ally'
+  age: 15
+  home: brass_quay
+  home_note: null
+  portrait: Corin.jpeg
+  kind: party_then_boss
+  join_beat: b06
+  join_level: 6
+  leave_beat: b16
+  return_beat: null
+  kindled_by: core_port_brass
+  base_stats: {max_hp: 66, max_mp: 10, strength: 13, magic: 7, defense: 10, resistance: 8, speed: 14}
+  growth_per_level:
+    max_hp: 11.8
+    max_mp: 1.6
+    strength: 2.1
+    magic: 1.2
+    defense: 1.6
+    resistance: 1.4
+    speed: 1.1
+  weak_to: [light]
+  resists: [wind]
+  weapon_tag: twin_hooks
+  armor_tag: light
+  starting_gear: [dockside_hooks, harbor_coat]
+  personal_gear:
+  - id: dockside_hooks
+    name: Dockside Hooks
+    slot: weapon
+    found: start
+    bonus: {strength: 8}
+  - id: gullrest_cutters
+    name: Gullrest Cutters
+    slot: weapon
+    found: mistwood_isle chest
+    bonus: {strength: 15}
+  - id: crosswind_hooks
+    name: Crosswind Hooks
+    slot: weapon
+    found: crownhaven_atoll shop
+    bonus: {strength: 22}
+  - id: harbor_coat
+    name: Harbor Coat
+    slot: armor
+    found: start
+    bonus: {defense: 6, resistance: 4}
+  quest_gear: [feather_boots]
+  story_items:
+  - id: darios_compass
+    note: null
+  - id: compass_chain
+    note: given to Ellie
+  - id: core_relay
+    note: b15 to b16
+  abilities:
+  - id: hook_feint
+    name: Hook Feint
+    learn_type: level
+    learn_value: 6
+    mp: 3
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 110
+    effect: Lowers the target's evasion for 2 turns.
+  - id: harbor_step
+    name: Harbor Step
+    learn_type: level
+    learn_value: 6
+    mp: 5
+    target: self
+    element: wind
+    kind: support
+    power: 0
+    effect: +30% evasion for 2 turns; the next hit does 50% more.
+  - id: twin_hook_flurry
+    name: Twin-Hook Flurry
+    learn_type: level
+    learn_value: 8
+    mp: 7
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 65
+    effect: Three hits.
+  - id: undertow
+    name: Undertow
+    learn_type: level
+    learn_value: 12
+    mp: 8
+    target: one_enemy
+    element: water
+    kind: physical
+    power: 140
+    effect: Hooks the target's feet; 50% chance of slow.
+  - id: keep_up
+    name: Keep Up!
+    learn_type: level
+    learn_value: 16
+    mp: 8
+    target: one_ally
+    element: wind
+    kind: support
+    power: 0
+    effect: Gives haste for 2 turns. Slightly longer (3) on Caelen.
+  - id: rigging_drop
+    name: Rigging Drop
+    learn_type: level
+    learn_value: 21
+    mp: 12
+    target: one_enemy
+    element: physical
+    kind: physical
+    power: 200
+    effect: A leap from above. Cannot miss.
+  - id: crosscurrent
+    name: Crosscurrent
+    learn_type: level
+    learn_value: 26
+    mp: 15
+    target: all_enemies
+    element: water
+    kind: physical
+    power: 140
+    effect: Slides through the whole enemy line.
+  - id: harbor_shortcut
+    name: Harbor Shortcut
+    learn_type: field
+    learn_value: null
+    mp: 0
+    target: field
+    element: physical
+    kind: field
+    power: 0
+    effect: Opens hidden routes in Port Brass.
+  - id: bind_arc
+    name: Bind-Arc
+    learn_type: boss
+    learn_value: null
+    mp: 0
+    target: one_enemy
+    element: static
+    kind: physical
+    power: 150
+    effect: 60% chance of bound for 2 turns.
+  - id: shadow_step
+    name: Shadow Step
+    learn_type: boss
+    learn_value: null
+    mp: 0
+    target: self
+    element: static
+    kind: support
+    power: 0
+    effect: Counters the next physical attack.
+  - id: crimson_flurry
+    name: Crimson Flurry
+    learn_type: boss
+    learn_value: null
+    mp: 0
+    target: one_enemy
+    element: static
+    kind: physical
+    power: 70
+    effect: Four hits.
+  sea_syncs: [harbor_rivals]
+  boss_fights:
+  - id: boss_corin_catwalk
+    beat: b19
+    level: 35
+    max_hp: 3200
+    strength: 112
+    magic: 70
+    defense: 85
+    resistance: 70
+    speed: 54
+    ends_at_hp_percent: 40
+    locked_party: [ellie, caelen]
+    abilities: [hook_feint, twin_hook_flurry, bind_arc, shadow_step]
+    weak_to: [light]
+    resists: [static]
+    reward: none, the scene continues into b20
+  - id: boss_corin_gate
+    beat: b25
+    level: 40
+    max_hp: 4200
+    strength: 128
+    magic: 80
+    defense: 95
+    resistance: 80
+    speed: 60
+    ends_at_hp_percent: 0
+    locked_party: [ellie]
+    abilities: [bind_arc, shadow_step, crimson_flurry, crosscurrent]
+    weak_to: [light, nature]
+    resists: [static]
+    reward: control_chamber_open
+  palette:
+    hair: '#1e1b22'
+    eyes: '#d6a43a'
+    skin: '#e3b48e'
+    coat: '#23272e'
+    trim: '#2f5a63'
+    vest: '#3e3d44'
+    sash: '#8a2a34'
+    shoulder_plate: '#5a5a5e'
+    leather: '#6e4a30'
+    compass: '#c9a24a'
+    bind_arc: '#ff4560'
+  expressions: [neutral, crooked_grin, wink, guarded, cold_smile, stunned, ashamed, small_true_smile]
+  special_animations: [toss_compass_chain, lean_on_post, twirl_hooks, take_vareks_hand, shadow_step, lower_blades, tear_out_relay]
+  voice_direction: Easy, teasing, quick. Flat and slow after b16. Mid pitch.
+  music_theme:
+    id: mus_theme_corin
+    description: fiddle jig; after b16 the same tune in a minor key without its last note
+  relationships:
+  - with: dario
+    bond: brother, lost
+  - with: caelen
+    bond: rival and friend
+  - with: ellie
+    bond: friend he hurts
+  - with: varek
+    bond: persuaded by him
+  - with: jen
+    bond: she saw
+  - with: tessa
+    bond: dockside acquaintance
+  - with: kate
+    bond: nearly answered her
+  - with: mags_bellamy
+    bond: keeps his ship
+  story_states:
+  - from_beat: b06
+    state: Plain steel hooks, no shoulder plate, no crimson. Friendly.
+  - from_beat: b12
+    state: Realizes who pays him.
+  - from_beat: b13
+    state: The red lantern.
+  - from_beat: b14
+    state: Tells the truth about Dario.
+  - from_beat: b16
+    state: Leaves with Varek.
+  - from_beat: b19
+    state: 'Portrait look: crimson blades, cracked shoulder plate.'
+  - from_beat: b25
+    state: Defeated. Opens the gate.
+  - from_beat: b28
+    state: Tears out the relay.
+  - from_beat: b30
+    state: Turns himself in to Crownhaven.
+sea_syncs:
+- id: old_faithfuls
+  name: Old Faithfuls
+  partners: [champ, sophie]
+  unlock: level 3
+  target: one_enemy
+  power: 220
+  mp_percent_each: 25
+  effect: Champ dashes, Sophie lands on top. Causes guard_break.
+- id: dog_pile
+  name: Dog Pile
+  partners: [ellie, champ, sophie]
+  unlock: level 8
+  target: all_allies
+  power: 140
+  mp_percent_each: 25
+  effect: Heals the party and gives regen.
+- id: unbreakable_ward
+  name: Unbreakable Ward
+  partners: [caelen, ellie]
+  unlock: quest sq_echoes_of_the_tide_lock; usable from b27
+  target: all_allies
+  power: 300
+  mp_percent_each: 25
+  effect: A living shield of light and leaves. Nobody can fall for 1 turn.
+- id: harbor_rivals
+  name: Harbor Rivals
+  partners: [caelen, corin]
+  unlock: level 10; gone once Corin leaves in b16
+  target: one_enemy
+  power: 240
+  mp_percent_each: 25
+  effect: Shield and hooks strike from both sides.
+- id: ribbon_tempest
+  name: Ribbon Tempest
+  partners: [tessa, ellie]
+  unlock: quest sq_clockwork_parrot_chorus
+  target: all_enemies
+  power: 210
+  mp_percent_each: 25
+  effect: Wind and ribbons sweep the field.
+- id: zoomies
+  name: Zoomies
+  partners: [tessa, champ]
+  unlock: level 14
+  target: random_enemies
+  power: 80
+  mp_percent_each: 25
+  effect: Six hits on random enemies.
+- id: dino_stampede
+  name: Dino-Stampede
+  partners: [kate, sophie]
+  unlock: level 16
+  target: all_enemies
+  power: 230
+  mp_percent_each: 25
+  effect: Sophie leads the herd.
+- id: royal_anchor
+  name: Royal Anchor
+  partners: [levi, jen]
+  unlock: level 22
+  target: one_enemy
+  power: 340
+  mp_percent_each: 25
+  effect: Jen freezes the moment before impact.
+- id: sun_and_anchor
+  name: Sun and Anchor
+  partners: [levi, caelen]
+  unlock: level 25
+  target: one_enemy
+  power: 300
+  mp_percent_each: 25
+  effect: Caelen launches Levi off his shield.
+- id: deep_time
+  name: Deep Time
+  partners: [kate, jen]
+  unlock: level 28
+  target: all_enemies
+  power: 260
+  mp_percent_each: 25
+  effect: Jen opens the past and Kate invites it in.
+quest_rewards:
+- id: shell_charm
+  name: Shell-Charm
+  slot: accessory
+  for: ellie
+  quest: sq_runaway_shell_bots
+  effect: healing +20%, magic +2
+- id: ironwood_collar
+  name: Ironwood Collar
+  slot: accessory
+  for: sophie
+  quest: sq_missing_bone_cracker
+  effect: defense +8
+- id: feather_boots
+  name: Feather-Boots
+  slot: accessory
+  for: anyone but the dogs
+  quest: sq_great_canopy_race
+  effect: speed +6, evasion +8%
+- id: harmonic_tuner
+  name: Harmonic Tuner
+  slot: key_item
+  for: party
+  quest: sq_clockwork_parrot_chorus
+  effect: Unlocks ribbon_tempest
+- id: raptor_whistle
+  name: Raptor Whistle
+  slot: accessory
+  for: kate
+  quest: sq_dino_sitting_duty
+  effect: Every Dino Call also gives the party haste for 1 turn
+- id: emerald_seed
+  name: Emerald Seed
+  slot: key_item
+  for: ellie
+  quest: sq_tangled_aqueduct
+  effect: Teaches emerald_bloom
+- id: royal_signet
+  name: Royal Signet
+  slot: accessory
+  for: levi
+  quest: sq_kings_lost_shanty
+  effect: strength +12
+- id: sky_thruster_part
+  name: Sky-Thruster Part
+  slot: key_item
+  for: windrunner
+  quest: sq_rogue_blueprint
+  effect: Glide over shallow reefs
+- id: starlight_lantern
+  name: Starlight Lantern
+  slot: key_item
+  for: party
+  quest: sq_messages_in_neon_bottles
+  effect: Party is immune to blind and sleep
+- id: festival_ribbon
+  name: Festival Ribbon
+  slot: accessory
+  for: anyone
+  quest: sq_zip_line_showdown
+  effect: Restores 3% MP each turn
+- id: sea_glass_map
+  name: Sea-Glass Map
+  slot: key_item
+  for: windrunner
+  quest: sq_sunken_lighthouse
+  effect: Reveals hidden treasure cays
+- id: caldera_heartstone
+  name: Caldera Heartstone
+  slot: accessory
+  for: kate
+  quest: sq_lava_lizard_friend
+  effect: Fire damage taken -50%; teaches caldera_shockwave
+- id: unbreakable_shield
+  name: Unbreakable Shield
+  slot: key_item
+  for: party
+  quest: sq_echoes_of_the_tide_lock
+  effect: Unlocks unbreakable_ward (usable from b27)
