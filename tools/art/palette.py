@@ -82,3 +82,17 @@ for _name in ("hair_brown", "blue", "cream"):
 def keys(**ramps: str) -> dict[str, str]:
     """Letters for `pixel.grid`. `keys(abcd="skin")` gives the ramp's shades to a, b, c and d."""
     return {letter: shade for letters, name in ramps.items() for letter, shade in zip(letters, RAMPS[name])}
+
+
+# Houses and rooms: sun-bleached paint, whitewash, warm plaster and the boards of a floor.
+for _name, _ramp in {
+    "paint_teal": ["#1d3f4c", "#3a7c80", "#5fa9a0", "#9dd3bd"],
+    "paint_coral": ["#6a2c3c", "#b5605a", "#db8a76", "#f4b898"],
+    "limewash": ["#5f5670", "#b3a9ae", "#ddd5c8", "#f6f1e4"],  # anchor: light, the mills
+    "plaster": ["#6b4438", "#cba06e", "#e8c68e", "#f7e2b2"],
+    "boards": ["#7d5846", "#ab7d58", "#c39568", "#d5ab7c"],
+    "indoor_dark": ["#1d1a30", "#2a2139", "#3d2d42", "#57404a"],
+}.items():
+    RAMPS[_name] = _ramp
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])

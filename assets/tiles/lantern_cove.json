@@ -1,0 +1,24 @@
+{
+ "tiles": {
+
+ },
+ "edges": {
+
+ },
+ "objects": {
+  "cottage": {"at": [0, 0], "size": [5, 5]},
+  "hammock_house": {"at": [5, 0], "size": [5, 5]},
+  "net_and_needle": {"at": [10, 0], "size": [5, 5]},
+  "house_teal": {"at": [0, 5], "size": [4, 4]},
+  "house_coral": {"at": [4, 5], "size": [4, 4]},
+  "net_shed": {"at": [8, 5], "size": [3, 3]},
+  "boat": {"at": [11, 5], "size": [3, 2]},
+  "lighthouse": {"at": [0, 9], "size": [4, 10], "frames": 4},
+  "lantern_line": {"at": [0, 19], "size": [5, 2], "frames": 3},
+  "long_table": {"at": [0, 21], "size": [3, 2], "states": ["bare", "supper"]},
+  "net_rack": {"at": [3, 21], "size": [2, 1]},
+  "harbor_bell": {"at": [5, 21], "size": [1, 1], "frames": 4},
+  "lantern_post": {"at": [0, 25], "size": [1, 1], "frames": 4},
+  "home_lanterns": {"at": [4, 25], "size": [1, 1], "frames": 4}
+ }
+}
