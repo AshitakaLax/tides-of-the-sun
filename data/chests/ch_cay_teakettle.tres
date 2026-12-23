@@ -9,5 +9,6 @@ map = "map_cay_teakettle"
 item = "it_pearl_dew"
 count = 1
 needs = PackedStringArray("ship_glider_sails")
+needs_party = PackedStringArray()
 how = "a rock that whistles"
 source = "story/islands/progression.md"

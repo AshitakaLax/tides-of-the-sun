@@ -8,6 +8,7 @@ id = "radiant_aegis"
 display_name = "Radiant Aegis"
 owner = "caelen"
 learn_type = "story"
+learn_beat = "b27"
 mp = 24
 target = "all_allies"
 element = "light"

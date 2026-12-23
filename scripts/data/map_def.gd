@@ -11,6 +11,8 @@ extends Resource
 @export var settlement: String = ""
 ## Ship upgrade or key item needed to reach the map at all.
 @export var needs: String = ""
+## The map is closed until this quest has been accepted.
+@export var opens_with_quest: String = ""
 @export var links: Array[MapLink] = []
 @export_multiline var description: String = ""
 @export var source: String = ""

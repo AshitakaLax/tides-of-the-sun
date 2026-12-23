@@ -8,5 +8,6 @@ id = "ch_mw_02"
 map = "map_temple_steps"
 marks = 350
 needs = PackedStringArray()
+needs_party = PackedStringArray("kate")
 how = "Kate asks a statue nicely"
 source = "story/islands/03_mistwood_isle.md"

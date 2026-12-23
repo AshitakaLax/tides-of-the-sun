@@ -9,6 +9,7 @@ map = "map_berry_grove"
 item = "it_storm_broth"
 count = 2
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 from_flag = "sq_dino_sitting_duty_done"
 how = "after sq_dino_sitting_duty"
 source = "story/islands/03_mistwood_isle.md"

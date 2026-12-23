@@ -9,5 +9,6 @@ map = "map_temple_right_hand"
 item = "barkhide_harness"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "behind a mirror"
 source = "story/islands/03_mistwood_isle.md"

@@ -9,5 +9,6 @@ map = "map_citadel_docks"
 item = "parade_marshal"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray("tessa")
 how = "crane cab, Tessa"
 source = "story/islands/07_mount_ignis.md"

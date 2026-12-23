@@ -9,5 +9,6 @@ map = "map_old_mill"
 item = "it_coconut_water"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "loft ladder"
 source = "story/islands/villages/windmill_rise.md"

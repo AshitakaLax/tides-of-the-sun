@@ -8,5 +8,6 @@ id = "ch_oc_01"
 map = "map_channel_north"
 marks = 2000
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "salvage inside a whirlpool, storm prow"
 source = "story/islands/06_obsidian_channel.md"

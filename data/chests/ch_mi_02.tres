@@ -9,5 +9,6 @@ map = "map_outer_slopes"
 item = "it_storm_broth"
 count = 2
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "behind a cinder drift"
 source = "story/islands/07_mount_ignis.md"

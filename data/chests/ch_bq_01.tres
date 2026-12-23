@@ -8,5 +8,6 @@ id = "ch_bq_01"
 map = "map_brass_quay_terraces"
 marks = 150
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "awning route"
 source = "story/islands/villages/brass_quay.md"

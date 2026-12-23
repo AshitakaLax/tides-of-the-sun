@@ -9,5 +9,6 @@ map = "map_outer_slopes"
 item = "stormrunner_fangs"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray("champ")
 how = "buried; Champ finds his own"
 source = "story/islands/07_mount_ignis.md"

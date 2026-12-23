@@ -14,7 +14,12 @@ each milestone, because they also go into its report.
   blocks, not `island_data.json`, because a document beats a file generated from it. The two agreed
   when compared. `tests/content/test_documents.gd` reads the documents a second time with its own
   small parser, so a converter mistake cannot hide.
-- **The converter stops on anything it does not understand** instead of guessing.
+- **The converter stops on anything it does not understand** instead of guessing. A review found
+  conditions written in prose that it had passed over: several battles in one quest step, an enemy at
+  another level, a chest that opens during a quest, a price in a sentence, a map that stays closed.
+  They are read now, and `tests/content/test_conditions.gd` looks for them in the documents.
+- **Hand-written resources live outside `data/`**, because the builder removes every file there that
+  it did not write.
 - **A test fails if Godot logs any error while it runs**, or if it checks nothing. The tests in
   `tests/self_check` are broken on purpose, and CI makes sure they fail.
 - **`ui_*` actions use the same keys and buttons as the game's own actions**, so menus and the field
@@ -39,6 +44,10 @@ each milestone, because they also go into its report.
   fill it are revealed in b10, b12 and b22.
 - **Continue is disabled until a save exists.** Cancel or Android's back button moves to Exit first
   and leaves on the second press.
+- **The game pauses when its window loses focus**, as well as when Android pauses it: a call or the
+  notification shade should not cost a turn. Keys pressed during a fade do nothing.
+- **A touch row is at least 48dp and at most 48 game pixels high**, so three buttons still fit on a
+  small phone with a very dense screen.
 - **There is no sound yet.** The title track is planned with the rest of the first island's music in
   milestone 1, once the synthesizer exists.
 
@@ -54,11 +63,21 @@ each milestone, because they also go into its report.
 - The Cinder Landing shop opens at `ellie_magic_restored`, when the steward wakes.
 - The four treasure cays have no map or chest ids in the documents. They are one-screen maps,
   `map_cay_*`, 20x15, with chests `ch_cay_*`.
-- Ability and enemy effects are prose. They are kept as `effect_text`, and the milestone that first
-  uses one writes its behavior by hand. The phases of `miniboss_magpie` and `miniboss_magma_wyrm`
-  are prose too.
-- Six tracks the prompt or the documents ask for have no id: `mus_title`, `mus_battle`, `mus_boss`,
-  `mus_victory`, `mus_defeat` and `mus_final_battle`.
+- Ability and enemy effects are prose. They are kept as `effect_text`, and what a document says
+  about a boss outside its phase table as `fight_text`. The milestone that first uses one writes its
+  behavior by hand.
+- Nine tracks have no id of their own: `mus_title`, `mus_battle`, `mus_boss`, `mus_victory`,
+  `mus_defeat`, `mus_final_battle`, the dogs' slow version `mus_theme_dogs_slow`, Corin's theme after
+  b16 `mus_theme_corin_minor`, and the waltz with its ending, `mus_lantern_waltz_finished`.
+- Shop stock marked "b12" (the moss mantle in High Ceiba, the ground pin in Glasswater) appears when
+  b12 starts, at `crownhaven_reached`. "b12 end" is a different label with its own flag.
+- A gate written on one side of a way holds on both: the cliff below North Point, and the diving bell.
+- "Three battles: A, B" is the same battle three times. "Two battles: A and B" is one of each.
+- The first fight with Varek uses the weaknesses in his own data block, since its table gives none.
+- An ability belongs to the milestone whose "reached" level in `progression.md` covers it. The dogs'
+  first Sea-Sync is ready at level 3, but Sea-Syncs are taught in b07, so it waits for milestone 2.
+- Ilse and Mara get no picture: `supporting_cast.md` says they are never shown.
+- `corin_harbor` gets its own faces, because the portrait shows him after the betrayal.
 
 ### Where the documents disagree or leave a gap
 
@@ -71,5 +90,26 @@ None of these change the story.
   The shop price is used.
 - **Caelen in b20.** The beat's data block leaves him out of `party`, though the text has the player
   hold the beam as him, alone. The game will treat it as his solo scene.
+- **Red night in Driftlight** has almost no length as a story state: Varek arrives and Corin leaves
+  within b16, and the next state begins there. It is built as part of the b16 scene.
+- **Glasswater "bright" and "night"** both begin inside b12, at `core_crownhaven_lent` and
+  `relay_built`. Milestone 4 has to leave time between the two, or the bright city is never seen.
+- **The empty workshop** is locked in Glasswater's state for b14, but the chest `ch_gw_03` inside it
+  opens "from b14" and has Jen react. The chest keeps its flag; milestone 5 has to settle who opens
+  the door.
 - **The *Windrunner*** is a place in b14 and b17 but has no map id. Milestone 2 will name its deck
   and cabin.
+
+### Left in the documents for later milestones
+
+`data/` does not hold these. Each milestone reads its own documents for them.
+
+- Dialogue and staging, room-by-room dungeon descriptions, and where save points stand.
+- Story gates on travel: the skiff in b02, Gullrest before b08, High Ceiba's stair in b10, the tent
+  in b22, the way down in b26, and which map each ship landing uses.
+- Rewards in words: 15% off in Port Brass, free rests and drinks, cosmetic sails, Kate's letters,
+  50 marks for each museum case, +5 from the Tide-Core Shard.
+- Quest versions without Corin, and lines that depend on finished quests.
+- The rates of the Set meter, the magma gates' 1500 HP, and the timing of the hold in b20.
+- `ship_upgrades`, `sites`, `level_curve` and `marks_table` are in `content.json` for the tools and
+  tests, but are not built into `data/`.

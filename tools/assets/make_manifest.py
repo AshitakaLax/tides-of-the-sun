@@ -36,7 +36,39 @@ STATUSES = "stun slow haste regen shielded guard_break blind sleep bound".split(
 
 # People of the cast file who appear in a scene but stand on no map of their own.
 SCENE_PEOPLE = {"dario": (5, "Corin's brother, in the telling of b14"), "remy": (7, "Tessa's father, found in b24"),
-                "ilse_and_mara": (7, "Varek's wife and daughter, in memory"), "ironbound_sailor": (5, "Varek's crew")}
+                "ironbound_sailor": (5, "Varek's crew"), "lantern_man": (2, "The man with a covered lantern, b08"),
+                "villager_a": (1, "Unnamed villagers, first set"), "villager_b": (1, "Unnamed villagers, second set"),
+                "stilled_ferryman": (7, "Ferrymen at the citadel docks, Stilled, with cargo"),
+                "kates_parents": (8, "Home for harvest in b30")}
+# Ilse and Mara have no row: supporting_cast.md says they are never shown.
+
+# Animals, machines and vehicles that are neither enemies nor people.
+PROPS = [("stranded_seabird", 1, "The bird of b01, caught in the grey water, then flying"),
+         ("sea_turtle", 1, "Lifts Caelen clear in b03 and waits in Spring Cave"),
+         ("shell_bots", 1, "Bastian's shell-bots, running loose and at work"),
+         ("skiff", 1, "Ellie's skiff on the water, 4 directions"),
+         ("note_birds", 2, "The three glowing notes of the Parrot Chorus"),
+         ("windrunner", 2, "The Windrunner from outside, plain and with the four cosmetic sails"),
+         ("tram", 2, "The trams of Brass Quay and Crownhaven, moving and stuck"),
+         ("raptor_family", 3, "Three baby raptors and their mother"),
+         ("levis_rowboat", 4, "Levi's rowboat, b11"),
+         ("hover_cart", 4, "Pim's hover-cart"),
+         ("diving_bell", 5, "Brass diving bell and its winch"),
+         ("iron_vow", 5, "Varek's flagship"),
+         ("magma_gecko", 7, "Hiding, and asleep on a boot"),
+         ("golden_memories", 7, "Three golden shapes, and the scenes they show"),
+         ("magma_gate", 7, "A gate of the citadel, shut, cracked and broken")]
+
+# Looks that are only seen in scenes without a battle.
+NO_BATTLE = {"ellie_hollow", "champ_searching", "sophie_guard", "tessa_still", "jen_spent", "kate_quiet",
+             "caelen_spirit", "corin_home", "levi_suitcases"}
+
+# Animations and faces that belong to a scene later than the one their owner first appears in.
+LATER = {"ellie": {"clutch_charm": 5, "run_and_hug": 8, "hollow": 7}, "champ": {"join_dog_pile": 2},
+         "sophie": {"join_dog_pile": 2},
+         "caelen": {"fade_to_gold": 6, "one_knee_landing": 8, "unafraid_smile": 6, "dazed": 8},
+         "corin": {"take_vareks_hand": 5, "shadow_step": 6, "lower_blades": 7, "tear_out_relay": 8},
+         "varek": {"hand_over_switch": 8, "drop_to_knees": 8, "fury": 8, "shaken": 8, "empty": 8}}
 
 TITLE_ART = {"back": ("640x240", "Dawn over Verbena Cay"), "glints": ("640x424", "Sun on the water, 4 frames"),
              "skiff": ("72x66", "Ellie's skiff with Ellie and the dogs"),
@@ -64,6 +96,7 @@ INTERFACE = [("logo", 0, "260x63", "Title lettering with the sun emblem", "asset
              ("battle_gauges", 1, "", "HP, MP and ATB gauges", ""),
              ("save_slot", 1, "", "Save slot frame with party faces", ""),
              ("hope_gauge", 1, "", "Hope Gauge", ""),
+             ("air_gauge", 5, "", "Air left outside the diving bell", ""),
              ("sync_gauge", 2, "", "Sea-Sync prompt and gauge", ""),
              ("sea_chart", 2, "640x240", "Sea chart of the seven islands, revealed island by island", ""),
              ("held_button", 6, "", "The held button of b20", ""),
@@ -74,13 +107,13 @@ SOUNDS = [(1, "menu_move menu_confirm menu_cancel menu_error text_tick save_bell
               "miss heal revive defeat_enemy flee champ_bark champ_sniff champ_whine sophie_bark sophie_growl "
               "sophie_huff dogs_snore water_splash water_drip surf wind windmill bell_harbor static_hum "
               "core_wake"),
-          (2, "step_metal gears winch neon_buzz coin sea_sync sails"),
+          (2, "step_metal gears winch neon_buzz coin sea_sync sails bells tram ship_horn"),
           (3, "rain frogs kids_cheer dino_roar vines"),
-          (4, "glass_hum tram shutter vault_door"),
+          (4, "glass_hum shutter vault_door beacon_hum"),
           (5, "diving_bell lantern_rise varek_null relay"),
           (6, "thunder lock_groan catwalk hold_breath"),
           (7, "ash_wind lava anvil magma_gate"),
-          (8, "engine voices key_release")]
+          (8, "engine voices key_release watch_ticking")]
 
 
 def milestones() -> dict[str, int]:
@@ -132,20 +165,37 @@ def rows() -> list[dict[str, object]]:
             what = f"{who['display_name']}, {look['used']}".replace("`", "").replace("**", "")
             add(f"field_{look['id']}", "field_sprite", f"{folder}/field_{look['id']}.png", field, when[look["id"]],
                 f"{what}: {FIELD}")
-            add(f"battle_{look['id']}", "battle_sprite", f"{folder}/battle_{look['id']}.png", battle,
-                when[look["id"]], f"{what}: {BATTLE}")
+            if look["id"] not in NO_BATTLE:
+                add(f"battle_{look['id']}", "battle_sprite", f"{folder}/battle_{look['id']}.png", battle,
+                    when[look["id"]], f"{what}: {BATTLE}")
+        later = LATER.get(name, {})
+        if unknown := set(later) - set(who["special_animations"]) - set(who["expressions"]):
+            sys.exit(f"{name} has no animation or face called {', '.join(sorted(unknown))}")
         add(f"anim_{name}", "battle_sprite", f"{folder}/special.png", battle, when[name],
-            "Special animations: " + ", ".join(who["special_animations"]))
-        for face in who["expressions"]:
-            add(f"bust_{name}_{face}", "bust", f"{folder}/bust_{face}.png", "64x64", when[name],
-                f"{who['display_name']}, {face.replace('_', ' ')}, from portraits/{who['portrait']}")
-        add(f"status_{name}", "status_art", f"{folder}/status.png", "96x128", when[name],
-            f"Status screen picture from portraits/{who['portrait']}")
+            "Special animations: " + ", ".join(x for x in who["special_animations"] if x not in later))
+        for move in who["special_animations"]:
+            if move in later:
+                add(f"anim_{name}_{move}", "battle_sprite", f"{folder}/special_{move}.png", battle, later[move],
+                    f"Special animation: {move}")
+        # The portrait shows Corin after the betrayal, so his faces are drawn twice.
+        looks = [("", when[name], f"from portraits/{who['portrait']}")]
+        if name == "corin":
+            looks = [("", when[name], "from portraits/Corin.jpeg with the changes of corin_harbor"),
+                     ("bound_arc_", when["corin_bound_arc"], "from portraits/Corin.jpeg as drawn")]
+        for prefix, milestone, source in looks:
+            for face in who["expressions"]:
+                add(f"bust_{name}_{prefix}{face}", "bust", f"{folder}/bust_{prefix}{face}.png", "64x64",
+                    later.get(face, milestone), f"{who['display_name']}, {face.replace('_', ' ')}, {source}")
+            add(f"status_{name}_{prefix}".rstrip("_"), "status_art", f"{folder}/status_{prefix}".rstrip("_") + ".png",
+                "96x128", milestone, f"Status screen picture {source}")
     for person in data["npcs"]:
         add(f"npc_sprite_{person['id'].removeprefix('npc_')}", "villager", f"assets/people/{person['id']}.png", "16x24",
             when[person["id"]], f"{person['display_name']}, {person['spots'][0]['role']}: {VILLAGER}")
     for name, (milestone, what) in SCENE_PEOPLE.items():
         add(f"npc_sprite_{name}", "villager", f"assets/people/{name}.png", "16x24", milestone, what)
+
+    for name, milestone, what in PROPS:
+        add(f"prop_{name}", "field_sprite", f"assets/props/{name}.png", "", milestone, what)
 
     # Enemies, and one effect for each one's own ability.
     for enemy in data["enemies"]:
@@ -162,6 +212,9 @@ def rows() -> list[dict[str, object]]:
         if enemy["ability_name"]:
             add(f"fx_{name}", "effect", f"assets/effects/{name}.png", "", when[name],
                 f"{enemy['display_name']}: {enemy['ability_name']}")
+        elif boss:
+            add(f"fx_{name}", "effect", f"assets/effects/{name}.png", "", when[name],
+                f"{enemy['display_name']}: the attacks its document describes")
 
     # Places.
     for island in data["islands"]:
@@ -184,13 +237,14 @@ def rows() -> list[dict[str, object]]:
     # Battle backgrounds: every map where a battle can start.
     maps = {place["id"]: place for place in data["maps"]}
     fights = {encounter["map"] for encounter in data["encounters"]}
-    fights |= {step["map"] for quest in data["quests"] for step in quest["steps"] if step["battle"]}
+    fights |= {step["map"] for quest in data["quests"] for step in quest["steps"] if step["battles"]}
     fights |= {name for name, place in maps.items() if place["kind"] == "boss room"}
-    fights |= {"map_brass_quay_plaza", "map_driftlight", "map_citadel_bridges"}  # Magpie, Varek and the wyrm.
+    fights |= {"map_brass_quay_terraces", "map_driftlight_long_dock", "map_citadel_bridges"}  # Magpie, Varek, wyrm.
     for name, place in maps.items():
         if name in fights:
             add(f"bg_{name.removeprefix('map_')}", "battle_background", f"assets/backgrounds/{name.removeprefix('map_')}.png",
-                "640x240", when[name], f"Battle background: {place['display_name']}")
+                "640x240", when[name],
+                f"Battle background: {place['display_name']}" + (", from the ship's deck" if place["kind"] == "sea" else ""))
 
     # Effects.
     for ability in data["abilities"]:
@@ -216,6 +270,9 @@ def rows() -> list[dict[str, object]]:
     for milestone, names in SOUNDS:
         for name in names.split():
             add(f"sfx_{name}", "sound", f"assets/sounds/{name}.ogg", "", milestone, name.replace("_", " "))
+    for group, names in (("element", ELEMENTS), ("status", STATUSES)):
+        for name in names:
+            add(f"sfx_{group}_{name}", "sound", f"assets/sounds/{group}_{name}.ogg", "", 1, f"{group.capitalize()}: {name}")
     return out
 
 

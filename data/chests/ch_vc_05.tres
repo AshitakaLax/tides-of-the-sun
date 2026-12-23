@@ -9,5 +9,6 @@ map = "map_verbena_shallows"
 item = "it_reef_tonic"
 count = 1
 needs = PackedStringArray("sky_thruster_part")
+needs_party = PackedStringArray()
 how = "shallow reef pocket, needs `sky_thruster_part`; return visit"
 source = "story/islands/01_verbena_cay.md"

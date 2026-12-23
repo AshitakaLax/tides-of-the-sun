@@ -9,5 +9,6 @@ map = "map_guild_hall"
 item = "it_smoke_shell"
 count = 2
 needs = PackedStringArray("harbor_shortcut")
+needs_party = PackedStringArray()
 how = "Corin's `harbor_shortcut` behind the bar"
 source = "story/islands/villages/brass_quay.md"

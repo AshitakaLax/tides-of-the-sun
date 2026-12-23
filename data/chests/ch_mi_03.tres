@@ -9,5 +9,6 @@ map = "map_ember_ridge"
 item = "heart_of_the_volcano"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray("kate")
 how = "cracked vent; Kate has to be lifted up"
 source = "story/islands/07_mount_ignis.md"

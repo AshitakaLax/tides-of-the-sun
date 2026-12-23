@@ -15,5 +15,5 @@ id = "maren"
 display_name = "Maren"
 spots = Array[ExtResource("2")]([SubResource("3")])
 personality = "see the journal"
-want = "reaching for the tent flap"
+pose = "reaching for the tent flap"
 source = "story/islands/villages/cinder_landing.md"

@@ -58,6 +58,7 @@ music = "mus_verbena_cay"
 inn_name = "The Hammock House"
 inn_price = 10
 inn_free_after = "sq_missing_bone_cracker_done"
+inn_free_from = "core_verbena_lent"
 service_notes = Dictionary[String, String]({
 "inn": "The Hammock House, 10 marks. Free for good after sq_missing_bone_cracker. Restores HP and MP.",
 "save": "the harbor bell on the pier",

@@ -8,5 +8,7 @@ id = "ch_sk_02"
 map = "map_relay_top"
 marks = 1000
 needs = PackedStringArray()
+needs_party = PackedStringArray()
+from_flag = "sq_zip_line_showdown_done"
 how = "after the quest, with lines running both ways"
 source = "story/islands/villages/skein.md"

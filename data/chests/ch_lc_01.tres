@@ -9,5 +9,6 @@ map = "map_cove_lighthouse"
 item = "it_mango"
 count = 2
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "top of the stair"
 source = "story/islands/villages/lantern_cove.md"

@@ -9,5 +9,6 @@ map = "map_way_station"
 item = "it_pearl_dew"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "Brindlewick has been keeping it for the tenth guest"
 source = "story/islands/villages/cinder_landing.md"

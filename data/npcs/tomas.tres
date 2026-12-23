@@ -15,5 +15,5 @@ id = "tomas"
 display_name = "Tomas"
 spots = Array[ExtResource("2")]([SubResource("3")])
 personality = "see the journal"
-want = "pencil in hand, mid-joke"
+pose = "pencil in hand, mid-joke"
 source = "story/islands/villages/cinder_landing.md"

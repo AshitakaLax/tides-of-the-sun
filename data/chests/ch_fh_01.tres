@@ -9,5 +9,6 @@ map = "map_joss_house"
 item = "it_golden_mango"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "under drawing number 212, which is upside down"
 source = "story/islands/villages/fernhollow.md"

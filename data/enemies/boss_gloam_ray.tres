@@ -51,5 +51,6 @@ drop_once = true
 xp = 5820
 marks = 2160
 phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+fight_text = "A storm elemental in the shape of a great ray, dark except for its edges."
 locked_party = PackedStringArray()
 source = "story/islands/05_starlight_shoals.md"

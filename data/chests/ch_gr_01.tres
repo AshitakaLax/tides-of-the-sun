@@ -9,5 +9,6 @@ map = "map_bellamy_yard"
 item = "it_reef_tonic"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "inside the half-broken ferry"
 source = "story/islands/villages/gullrest.md"

@@ -8,6 +8,7 @@ id = "ch_gw_03"
 map = "map_empty_workshop"
 marks = 100
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 from_flag = "starlight_open"
 how = "from b14: the purse Corin left. Taking it makes Jen go quiet."
 source = "story/islands/villages/glasswater.md"

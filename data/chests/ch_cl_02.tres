@@ -7,5 +7,6 @@ script = ExtResource("1")
 id = "ch_cl_02"
 map = "map_surveyors_tent"
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "a parcel with Ellie's name on it, for her birthday. She leaves it shut until b30."
 source = "story/islands/villages/cinder_landing.md"

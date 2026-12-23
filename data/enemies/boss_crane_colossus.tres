@@ -50,5 +50,6 @@ drop_once = true
 xp = 740
 marks = 520
 phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+fight_text = "A dock crane whose hook, winch and lamp each act separately."
 locked_party = PackedStringArray()
 source = "story/islands/02_port_brass.md"

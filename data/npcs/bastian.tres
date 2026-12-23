@@ -20,6 +20,6 @@ script = ExtResource("1")
 id = "bastian"
 display_name = "Bastian"
 spots = Array[ExtResource("2")]([SubResource("3"), SubResource("4")])
-personality = "few words, long pauses, dry"
+personality = "few words, long pauses, dry; apologizes to furniture, which is how he and Caelen got along at once"
 want = "to have done right by the boy"
 source = "story/islands/villages/lantern_cove.md"

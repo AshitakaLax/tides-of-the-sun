@@ -8,6 +8,7 @@ id = "gatebreaker"
 display_name = "Gatebreaker"
 owner = "levi"
 learn_type = "story"
+learn_beat = "b23"
 mp = 18
 target = "one_enemy"
 element = "physical"

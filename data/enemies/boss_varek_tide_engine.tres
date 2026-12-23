@@ -43,5 +43,11 @@ weak_to = PackedStringArray("light", "nature")
 resists = PackedStringArray("static", "physical")
 abilities = PackedStringArray()
 phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+fight_text = "Numbers and phases are in `characters/varek.md` section 12. This is what the arena does.
+| phase | the arena | the Set meter |
+| 1. The Admiral | the stone balcony in front of the Engine; clear floor | rises 1% each round |
+| 2. The Harness | cables lift Varek into the Engine; five lights for five cores shine on him; at half health Corin tears out the relay, and the lights go out one at a time as each island's tune plays | rises 2% each round, falls 15% when the relay breaks |
+| 3. The Last Order | the floor is breaking into rings; the sky is getting light | rises 2% each round, falls 1% for each different member who acts |
+The starting value comes from the Hope Gauge (canon 3.2). The rises and falls in this table are starting values for tuning. At 100% the battle is lost and can be retried from its beginning."
 locked_party = PackedStringArray()
 source = "story/characters/varek.md"

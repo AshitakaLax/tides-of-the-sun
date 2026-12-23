@@ -73,6 +73,7 @@ func test_enemies_and_encounters() -> void:
 			_one("items", enemy.drop_item, id)
 		_all("abilities", enemy.abilities, id)
 		_all("characters", enemy.locked_party, id)
+		_flag(enemy.friendly_after, id)
 		_elements(enemy.weak_to, id)
 		_elements(enemy.resists, id)
 		for phase: BossPhase in enemy.phases:
@@ -90,6 +91,10 @@ func test_treasure_and_shops() -> void:
 		if chest.item != "":
 			check(_is_thing(chest.item), "%s: unknown item %s" % [id, chest.item])
 		_flag(chest.from_flag, id)
+		_all("characters", chest.needs_party, id)
+		if chest.from_quest != "":
+			_one("quests", chest.from_quest, id)
+			check(chest.from_step in range(1, Content.quest(chest.from_quest).steps.size() + 1), id + ": quest step")
 		for need: String in chest.needs:
 			check(Content.has("abilities", need) or Content.has("key_items", need) or need.begins_with("ship_"),
 					"%s: unknown requirement %s" % [id, need])
@@ -121,12 +126,17 @@ func test_quests_and_beats() -> void:
 			check(_is_thing(reward), "%s: unknown reward %s" % [id, reward])
 		for step: QuestStep in quest.steps:
 			_one("maps", step.map, id)
-			_groups(step.battle, id)
+			for battle: QuestBattle in step.battles:
+				check(not battle.groups.is_empty(), id + ": a battle has enemies")
+				_groups(battle.groups, id)
 	for id: String in Content.ids("beats"):
 		var beat := Content.beat(id)
 		_all("characters", beat.party, id)
 		_all("key_items", beat.items_gained, id)
 		_all("key_items", beat.items_lost, id)
+		check(not beat.maps.is_empty() or id == "b30", id + " has a place to happen")
+		for map: String in beat.maps:
+			check(map == "windrunner" or Content.has("maps", map), "%s: unknown map %s" % [id, map])
 		if beat.boss != "":
 			_one("enemies", beat.boss, id)
 		if beat.optional_encounter != "":

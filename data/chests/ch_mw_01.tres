@@ -9,5 +9,6 @@ map = "map_mistwood_trail"
 item = "it_golden_mango"
 count = 2
 needs = PackedStringArray()
+needs_party = PackedStringArray("tessa")
 how = "rope-bridge ledge, Tessa"
 source = "story/islands/03_mistwood_isle.md"

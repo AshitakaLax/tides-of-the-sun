@@ -26,5 +26,6 @@ drop_percent = 100
 drop_once = true
 xp = 300
 marks = 307
+fight_text = "A clockwork bird the size of a cart, on the terraces in b06. It hops between three awnings and dives. Attack the awning it is about to land on to make it fall and lose a turn. Tessa joins the battle in the second round."
 locked_party = PackedStringArray()
 source = "story/islands/02_port_brass.md"

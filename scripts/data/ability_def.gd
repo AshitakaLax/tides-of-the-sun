@@ -9,6 +9,7 @@ extends Resource
 @export_enum("level", "passive", "field", "quest", "story", "boss") var learn_type: String = "level"
 @export var learn_level: int = 0
 @export var learn_quest: String = ""
+@export var learn_beat: String = ""
 @export var mp: int = 0
 @export var target: String = ""
 @export var element: String = ""

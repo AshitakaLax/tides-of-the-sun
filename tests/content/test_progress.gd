@@ -6,7 +6,7 @@ const KINDS: PackedStringArray = ["beats", "quests", "maps", "chests", "encounte
 		"shops", "characters", "abilities", "sea_syncs", "enemies", "items", "gear", "key_items"]
 ## Tracks the documents describe but do not name.
 const UNNAMED_TRACKS: PackedStringArray = ["mus_title", "mus_battle", "mus_boss", "mus_victory", "mus_defeat",
-		"mus_final_battle"]
+		"mus_final_battle", "mus_theme_dogs_slow", "mus_theme_corin_minor", "mus_lantern_waltz_finished"]
 
 
 func test_every_id_has_one_milestone() -> void:
@@ -29,6 +29,49 @@ func test_beats_come_in_story_order() -> void:
 			if Content.has("beats", id):
 				order.append(id)
 	equal(order, Content.ids("beats"), "beats across the milestones")
+
+
+## An ability belongs to the milestone in which a player can first learn it.
+func test_abilities_come_when_they_are_learned() -> void:
+	var when: Dictionary[String, int] = {}
+	for milestone: int in range(1, 9):
+		for id: String in assigned(milestone):
+			when[id] = milestone
+	var reached := PackedInt32Array()
+	for row: Dictionary in DesignDoc.new("story/islands/progression.md").rows(["island", "enter at", "reached"]):
+		reached.append(int(row["reached"]))
+	equal(reached.size(), 7, "islands in the level table")
+	for id: String in Content.ids("abilities"):
+		var ability := Content.ability(id)
+		if ability.learn_beat != "":
+			equal(when[id], when[ability.learn_beat], "%s is learned in %s" % [id, ability.learn_beat])
+		elif ability.learn_level > 0:
+			var first := 1
+			while first <= reached.size() and reached[first - 1] < ability.learn_level:
+				first += 1
+			equal(when[id], maxi(first, when[ability.owner]), "%s is learned at level %d" % [id, ability.learn_level])
+
+
+## Nothing may ask for a map, an item or a person that comes in a later milestone.
+func test_nothing_comes_too_late() -> void:
+	var when: Dictionary[String, int] = {}
+	for milestone: int in range(1, 9):
+		for id: String in assigned(milestone):
+			when[id] = milestone
+	for id: String in Content.ids("beats"):
+		for map: String in Content.beat(id).maps:
+			check(when.get(map, 0) <= when[id], "%s needs %s" % [id, map])
+	for id: String in Content.ids("quests"):
+		for step: QuestStep in Content.quest(id).steps:
+			check(when[step.map] <= when[id], "%s needs %s" % [id, step.map])
+		for reward: String in Content.quest(id).reward_items:
+			check(when[reward] <= when[id], "%s gives %s" % [id, reward])
+	for id: String in Content.ids("chests"):
+		var chest := Content.chest(id)
+		var needed := chest.needs + chest.needs_party
+		needed.append_array([chest.item, chest.from_quest, chest.from_flag.trim_suffix("_done")])
+		for need: String in needed:
+			check(when.get(need, 0) <= when[id], "%s needs %s" % [id, need])
 
 
 func test_status_table() -> void:

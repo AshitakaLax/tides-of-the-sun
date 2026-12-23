@@ -8,5 +8,6 @@ id = "ch_kr_01"
 map = "map_kingsreach"
 marks = 500
 needs = PackedStringArray("canopy_vault")
+needs_party = PackedStringArray()
 how = "third terrace, `canopy_vault`"
 source = "story/islands/villages/kingsreach.md"

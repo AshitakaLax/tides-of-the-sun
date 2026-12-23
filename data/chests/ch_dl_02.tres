@@ -8,5 +8,6 @@ id = "ch_dl_02"
 map = "map_driftlight"
 marks = 900
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "under the Eye, during the diving-bell ride"
 source = "story/islands/villages/driftlight.md"

@@ -9,5 +9,6 @@ map = "map_prism_shelf"
 item = "it_storm_broth"
 count = 2
 needs = PackedStringArray()
+needs_party = PackedStringArray("champ")
 how = "side vent, Champ"
 source = "story/islands/05_starlight_shoals.md"

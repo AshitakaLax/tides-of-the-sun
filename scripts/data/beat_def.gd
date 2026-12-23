@@ -6,6 +6,8 @@ extends Resource
 @export var title: String = ""
 @export var act: int = 1
 @export var place: String = ""
+## Where it plays, from the island document. `windrunner` is the ship.
+@export var maps: PackedStringArray = []
 @export var party: PackedStringArray = []
 @export var must_be_active: PackedStringArray = []
 @export var needs: PackedStringArray = []
@@ -17,4 +19,6 @@ extends Resource
 @export var teaches: String = ""
 @export var playable: String = ""
 @export_multiline var objective: String = ""
+@export_multiline var staging: String = ""
+@export_multiline var learns: String = ""
 @export var source: String = ""

@@ -8,5 +8,6 @@ id = "ch_gw_02"
 map = "map_test_vault"
 marks = 600
 needs = PackedStringArray("heavy_lift")
+needs_party = PackedStringArray()
 how = "behind the cart, `heavy_lift`"
 source = "story/islands/villages/glasswater.md"

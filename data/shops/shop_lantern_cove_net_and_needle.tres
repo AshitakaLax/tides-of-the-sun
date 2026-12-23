@@ -27,10 +27,16 @@ item = "it_sun_pepper"
 price = 120
 from_flag = "core_verbena_lent"
 
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+item = "it_cove_stew"
+price = 90
+from_flag = "sq_runaway_shell_bots_done"
+
 [resource]
 script = ExtResource("1")
 id = "shop_lantern_cove_net_and_needle"
 display_name = "Net and Needle"
 settlement = "lantern_cove"
-stock = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6")])
+stock = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7")])
 source = "story/islands/villages/lantern_cove.md"

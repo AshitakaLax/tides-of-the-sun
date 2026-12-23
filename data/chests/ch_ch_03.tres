@@ -9,5 +9,6 @@ map = "map_vault_ring"
 item = "glass_clasp_harness"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "behind the door that closes when you open the main one"
 source = "story/islands/04_crownhaven_atoll.md"

@@ -9,5 +9,6 @@ map = "map_citadel_works"
 item = "mountain_jaws"
 count = 1
 needs = PackedStringArray()
+needs_party = PackedStringArray("sophie")
 how = "under the pump block, Sophie"
 source = "story/islands/07_mount_ignis.md"

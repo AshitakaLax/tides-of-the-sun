@@ -8,5 +8,6 @@ id = "ch_vc_04"
 map = "map_sea_cave_gallery"
 marks = 80
 needs = PackedStringArray()
+needs_party = PackedStringArray()
 how = "on the main path"
 source = "story/islands/01_verbena_cay.md"

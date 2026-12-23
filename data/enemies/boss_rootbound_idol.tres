@@ -42,5 +42,6 @@ drop_once = true
 xp = 1760
 marks = 911
 phases = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+fight_text = "Holding back when it offers an open hand is the temple's lesson in battle form."
 locked_party = PackedStringArray()
 source = "story/islands/03_mistwood_isle.md"
