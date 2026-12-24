@@ -19,7 +19,7 @@ from growth import flower, strand
 from growth import leaf as big_leaf
 from make_effects_enemies import cracks
 from make_effects_enemies_port_brass import NOTE, PAIR, thing
-from make_enemies_mistwood import FROG, C as SNAKE_FRAME, LINE, cable, plug
+from make_enemies_mistwood import FROG, LINE, cable, plug
 from palette import RAMPS
 
 SIZE = (S, S)

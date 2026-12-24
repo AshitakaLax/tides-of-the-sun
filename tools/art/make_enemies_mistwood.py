@@ -13,7 +13,6 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-import palette
 import pixel
 import steady
 from clockwork import LINE, RAMP, ball, bulk, flat, lined, poly, polar, sparks, stamp, tube, turned
@@ -36,13 +35,6 @@ def rounded(size: tuple[int, int], points: list[Point]) -> np.ndarray:
     n = len(points)
     line, _ = smooth([points[-2], points[-1], *points, points[0], points[1]], [1] * (n + 4), 5)
     return poly(size, line[10:-10])
-
-
-def on(mask: np.ndarray, layer: np.ndarray) -> np.ndarray:
-    """Only what lies on the mask."""
-    out = layer.copy()
-    out[~mask] = 0
-    return out
 
 
 def flying(out: np.ndarray, leaves: tuple[tuple[float, float, float], ...], ramp: str = "fern") -> None:
