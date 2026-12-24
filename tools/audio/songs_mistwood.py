@@ -7,7 +7,7 @@ And Kate never takes a breath.
 
 from __future__ import annotations
 
-from fractions import Fraction
+from dataclasses import replace
 
 from motifs import MISTWOOD_TUNE, VERBENA_CHORDS
 from score import Channel, Part, Song, bass, chords, drums, hold, pick, rest, tune
@@ -171,4 +171,50 @@ def mus_fernhollow() -> Song:
     return s
 
 
-SONGS = (mus_mistwood, mus_fernhollow)
+def turned(part: Part, beats: int) -> Part:
+    """The same part, that many beats later. What passes the end goes on at the start, as in a loop."""
+    late = [replace(n, start=(n.start + beats) % part.length) for n in part.notes]
+    return Part(tuple(sorted(late, key=lambda n: n.start)), part.length)
+
+
+# The round of High Ceiba: four phrases over the same eight bars. The step before each phrase belongs
+# to whoever comes in, so every voice begins while the one before is still singing.
+ROUND_CHORDS = "C | Em | F | C | Am | Dm7 | F | G"
+ROUND_BARS = 8  # how much later the next voice begins
+ROUND = """C5:1 E5:1.5 D5:.5 | G5:2.5 -:.5 | F5:1.5 E5:.5 C5:1 | E5:2 -:1 | C5:1 E5:1 A5:1 | F5:2 D5:1 | C5:2 A4:1 | B4:2 -:1 |
+    G4:2 A4:1 | B4:3 | A4:2 C5:1 | C5:2 G4:1 | E4:3 | D4:3 | F4:1 A4:1 C5:1 | G4:2 -:1 |
+    E5:3 | E5:1.5 D5:.5 E5:1 | C5:1 D5:1 E5:1 | G5:3 | A5:6 | F5:2 E5:1 | D5:2 -:1 |
+    C5:.5 D5:.5 E5:1 C5:1 | G5:.5 A5:.5 G5:2 | A5:1 F5:1 G5:1 | E5:1 D5:.5 C5:.5 E5:1 | C5:1.5 D5:.5 C5:1 |
+    F5:1.5 E5:.5 D5:1 | A4:1 C5:2 | B4:2 -:1"""
+
+
+def mus_high_ceiba() -> Song:
+    """A child begins, a woman follows, a man comes last and an octave lower. All three sing the same."""
+    s = Song("mus_high_ceiba", 78, -1, "B major", "intro 2, one voice 8, two 8, three 8, three 8, two 8, one 8", {
+        "child": Channel("child_voice", 0, -0.35, 0.5, True),
+        "woman": Channel("woman_voice", 0, 0.35, 0.45, True),
+        "man": Channel("man_voice", 0, 0.0, 0.4, True),
+        "guitar": Channel("nylon_guitar", -8, -0.15, 0.35),
+        "bass": Channel("plucked_bass", -9, 0.0, 0.15),
+        "strings": Channel("strings", -13, 0.2, 0.4),
+        "bell": Channel("hand_bell", -13, 0.6, 0.9),
+    }, beats=3, echo_time=0.385, room=2.0)
+
+    h = chords(ROUND_CHORDS, 3)
+    harp, plain = pick(h, "0 1 2 3 2 3", "C3").vel(0.9), pick(h, "0 . 2 . 3 .", "C3").vel(0.8)
+    low, pad = bass(h, "R . . . 5 .", "C2"), hold(h, 1, "G3")
+    lead_in = tune("-:2 G4:1", 3)
+    s.add("C | G", intro=True, child=rest(1, 3) + lead_in, guitar=pick(chords("C | G", 3), "0 1 2 3 2 3", "C3").vel(0.8),
+          bell=tune("G6:3 | D6:3", 3).vel(0.8))
+
+    # One singer has four phrases and two rests, six times eight bars. The others are one and two rests behind
+    first = tune(ROUND, 3) + rest(15, 3) + lead_in
+    late = ROUND_BARS * 3
+    s.add(" | ".join([ROUND_CHORDS] * 6), child=first, woman=turned(first, late), man=turned(first, 2 * late).up(-12),
+          guitar=plain + harp * 4 + plain, bass=rest(8, 3) + low * 4 + low.vel(0.7),
+          strings=rest(8, 3) + pad.grow(0.5, 0.9) + pad * 2 + pad.grow(0.9, 0.5) + rest(8, 3),
+          bell=(tune("G6:3", 3) + rest(6, 3) + tune("B6:3", 3)) * 6)
+    return s
+
+
+SONGS = (mus_mistwood, mus_fernhollow, mus_high_ceiba)
