@@ -1690,6 +1690,146 @@ frames = 4
 states = PackedStringArray("still", "turning")
 corner = Vector2(0, 2176)
 
+[node name="porthole_1" type="Sprite2D" parent="Stands"]
+position = Vector2(128, 272)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -48)
+region_enabled = true
+region_rect = Rect2(16, 2496, 32, 48)
+script = ExtResource("4")
+id = "porthole_1"
+kind = "stand"
+area = Rect2i(7, 14, 2, 3)
+condition = "night"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+glows = true
+states = PackedStringArray()
+corner = Vector2(16, 2496)
+
+[node name="porthole_2" type="Sprite2D" parent="Stands"]
+position = Vector2(192, 272)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -48)
+region_enabled = true
+region_rect = Rect2(16, 2496, 32, 48)
+script = ExtResource("4")
+id = "porthole_2"
+kind = "stand"
+area = Rect2i(11, 14, 2, 3)
+condition = "night"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+glows = true
+states = PackedStringArray()
+corner = Vector2(16, 2496)
+
+[node name="porthole_3" type="Sprite2D" parent="Stands"]
+position = Vector2(256, 272)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -48)
+region_enabled = true
+region_rect = Rect2(16, 2496, 32, 48)
+script = ExtResource("4")
+id = "porthole_3"
+kind = "stand"
+area = Rect2i(15, 14, 2, 3)
+condition = "night"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+glows = true
+states = PackedStringArray()
+corner = Vector2(16, 2496)
+
+[node name="porthole_4" type="Sprite2D" parent="Stands"]
+position = Vector2(320, 272)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -48)
+region_enabled = true
+region_rect = Rect2(16, 2496, 32, 48)
+script = ExtResource("4")
+id = "porthole_4"
+kind = "stand"
+area = Rect2i(19, 14, 2, 3)
+condition = "night"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+glows = true
+states = PackedStringArray()
+corner = Vector2(16, 2496)
+
+[node name="porthole_5" type="Sprite2D" parent="Stands"]
+position = Vector2(448, 272)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -48)
+region_enabled = true
+region_rect = Rect2(16, 2496, 32, 48)
+script = ExtResource("4")
+id = "porthole_5"
+kind = "stand"
+area = Rect2i(27, 14, 2, 3)
+condition = "night"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+glows = true
+states = PackedStringArray()
+corner = Vector2(16, 2496)
+
 [node name="sail_1" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(80, 48)
@@ -2082,7 +2222,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-8, -32)
 region_enabled = true
-region_rect = Rect2(16, 2496, 16, 32)
+region_rect = Rect2(48, 2496, 16, 32)
 script = ExtResource("4")
 id = "bucket"
 kind = "prop"
@@ -2100,7 +2240,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(16, 2496)
+corner = Vector2(48, 2496)
 
 [node name="mast" type="Sprite2D" parent="Stands"]
 use_parent_material = true

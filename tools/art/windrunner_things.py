@@ -385,6 +385,13 @@ def stern_lantern() -> np.ndarray:
                   f.paint((14, 3, 4, 4, BRASS[2]), (14, 3, 4, 1, BRASS[4])), f.paint((9, 28, 14, 3, BRASS[2]), (9, 28, 14, 1, BRASS[4]))])
 
 
+def porthole_light() -> np.ndarray:
+    """Lamplight in a porthole of the ship's side, for the night."""
+    f = Room(2, 3)
+    glass = f.oval(16, 17, 3.4, 3.4)
+    return f.fill((glass, AMBER[3]), (glass & (f.xx + f.yy < 32), AMBER[4]), line=False)
+
+
 def windlass() -> np.ndarray:
     """The drum that lifts the anchor, with the chain around it."""
     f = Room(3, 2)
@@ -678,6 +685,7 @@ def furnish(page: Page) -> None:
     put("stern_lantern_light", *[lamp_light(16, 21, k, columns=2, rows=3, half=(2.6, 4), reach=8) for k in four], frames=4, glow=True)
     page.new_row()
     put("ship_bell", ship_bell())
+    put("porthole_light", porthole_light(), glow=True)
     put("bucket", bucket())
     page.new_row()
 

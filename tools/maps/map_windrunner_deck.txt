@@ -70,6 +70,11 @@ stand foam_9 34 8 4 9 foam_bow_b
 stand foam_10 38 8 2 4 foam_bow_c
 stand paddle_near 23 13 4 4 paddle_near:turning if=ship_paddle_engine
 stand paddle_near_still 23 13 4 4 paddle_near:still if=!ship_paddle_engine
+stand porthole_1 7 14 2 3 porthole_light if=night
+stand porthole_2 11 14 2 3 porthole_light if=night
+stand porthole_3 15 14 2 3 porthole_light if=night
+stand porthole_4 19 14 2 3 porthole_light if=night
+stand porthole_5 27 14 2 3 porthole_light if=night
 // Up in the rigging
 stand sail_1 3 0 4 3 main_sail_a
 stand sail_2 7 0 4 3 main_sail_b
