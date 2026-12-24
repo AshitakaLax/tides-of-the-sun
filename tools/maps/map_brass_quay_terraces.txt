@@ -1,0 +1,311 @@
+// The Terraces of Brass Quay. story/islands/villages/brass_quay.md section 2.
+family brass_quay verbena_cay
+music mus_port_brass
+dark_when night
+
+ground
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBR,fkkk,,,,,
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB,,,kkk,f,P,
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB,P,kkk,,,,,
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB,,,kkk,,,,f
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBf,,kkk,,P,,
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB,,,kkk,;,,R
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+BBBHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHBBBB
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+BBBHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+~~~HHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~HHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+objects
+spawn from_plaza 4 37 up
+spawn from_ribbons 28 17 down
+spawn from_hills 38 2 down
+spawn tram 9 9 down
+exit to_plaza 3 39 4 1 map_brass_quay_plaza from_terraces
+exit to_hills 37 0 3 1 map_port_brass_hills from_city
+exit ribbon_door 28 16 1 1 map_odalys_shop door
+trigger chase_terraces 22 27 1 8 if=port_brass_open,!magpie_beaten
+stand tunnel 0 5 4 1 tram_tunnel
+stand tunnel_light 0 5 4 1 tram_tunnel_lit if=night
+prop home_0 5 5 5 1 house_mint
+stand home_0_light 5 5 5 1 house_mint_lit if=night
+prop home_1 11 5 4 1 house_white
+stand home_1_light 11 5 4 1 house_white_lit if=night
+prop home_2 16 5 5 1 house_coral
+stand home_2_light 16 5 5 1 house_coral_lit if=night
+prop home_3 22 5 6 1 house_arcade
+stand home_3_light 22 5 6 1 house_arcade_lit if=night
+prop home_4 29 5 4 1 house_cream
+stand home_4_light 29 5 4 1 house_cream_lit if=night
+flat rails_1 1 6 4 3 rails_bend
+flat rails_2 4 8 5 1 rails
+flat rails_3 8 8 5 1 rails
+stand rails_end 13 8 1 1 buffer_stop
+look tram 7 8 4 2
+prop tram 7 8 4 1 tram:run if=!corin_joined
+prop tram 7 8 4 1 tram:stuck if=corin_joined,!core_port_brass_lent
+prop tram 7 8 4 1 tram:run if=core_port_brass_lent
+prop tram_stop 12 7 1 1 tram_stop
+prop telescope 26 9 1 1 telescope
+look telescope 26 9 1 1
+prop bench_1 23 9 2 1 bench
+prop bench_2 28 9 2 1 bench
+prop orange_1 32 9 2 1 orange_tree
+prop orange_2 15 9 2 1 orange_tree
+prop sign_post 35 7 2 1 sign_post
+stand flags_1 14 7 8 1 bunting
+stand cat_1 20 9 1 1 cat
+flat puddle_1 18 7 3 2 puddle_big
+flat rail_0 7 10 4 1 balustrade
+flat rail_1 11 10 4 1 balustrade
+flat rail_2 15 10 4 1 balustrade
+flat rail_3 19 10 4 1 balustrade
+flat rail_4 23 10 4 1 balustrade
+flat rail_5 27 10 4 1 balustrade
+flat rail_6 31 10 4 1 balustrade
+flat rail_7 35 10 4 1 balustrade
+flat rail_8 39 10 4 1 balustrade
+flat rail_9 41 10 4 1 balustrade
+prop dyer_1 8 16 4 1 house_white
+stand dyer_1_light 8 16 4 1 house_white_lit if=night
+prop dyer_2 17 16 5 1 house_mint
+stand dyer_2_light 17 16 5 1 house_mint_lit if=night
+prop ribbon_shop 27 16 6 1 ribbon_shop
+stand ribbon_shop_light 27 16 6 1 ribbon_shop_lit if=night
+prop dyer_3 38 16 5 1 house_coral
+stand dyer_3_light 38 16 5 1 house_coral_lit if=night
+look ribbon_window 29 16 4 1
+prop rack_1 13 16 4 1 dye_rack:warm
+prop rack_2 34 16 4 1 dye_rack:cool
+prop vat_1 8 17 2 1 dye_vat:rose
+prop vat_2 12 17 2 1 dye_vat:saffron
+prop vat_3 17 17 2 1 dye_vat:indigo
+look dye_vats 8 17 11 1
+stand bloom_1 0 14 3 1 creeper
+stand bloom_2 1 16 2 1 creeper_long
+stand bloom_3 7 14 2 1 creeper_long
+stand bloom_4 43 14 2 1 creeper_long
+stand bloom_5 33 13 3 1 creeper_gold
+stand washing 22 18 5 1 washing_ribbons
+look washing 22 18 5 1
+hum note_two 24 18 note_2 14 if=quest:sq_clockwork_parrot_chorus=2
+stand drain 1 16 2 1 wall_fountain
+look wall_fountain 1 16 2 1
+flat puddle_2 30 19 2 1 puddle
+stand cat_2 42 18 1 1 cat_red
+flat gutter_0_0 0 20 4 1 gutter:indigo if=!corin_joined
+flat gutter_0_1 4 20 4 1 gutter:indigo if=!corin_joined
+flat gutter_0_2 8 20 4 1 gutter:indigo if=!corin_joined
+flat gutter_0_3 12 20 4 1 gutter:indigo if=!corin_joined
+flat gutter_0_4 16 20 4 1 gutter:indigo if=!corin_joined
+flat gutter_0_5 20 20 4 1 gutter:indigo if=!corin_joined
+flat gutter_0_6 24 20 4 1 gutter:indigo if=!corin_joined
+flat gutter_0_7 28 20 4 1 gutter:indigo if=!corin_joined
+flat gutter_0_8 32 20 4 1 gutter:indigo if=!corin_joined
+flat gutter_0_9 36 20 4 1 gutter:indigo if=!corin_joined
+flat gutter_0_10 40 20 4 1 gutter:indigo if=!corin_joined
+flat gutter_0_9 41 20 4 1 gutter:indigo if=!corin_joined
+flat gutter_1_0 0 20 4 1 gutter:saffron if=corin_joined,!core_port_brass_lent
+flat gutter_1_1 4 20 4 1 gutter:saffron if=corin_joined,!core_port_brass_lent
+flat gutter_1_2 8 20 4 1 gutter:saffron if=corin_joined,!core_port_brass_lent
+flat gutter_1_3 12 20 4 1 gutter:saffron if=corin_joined,!core_port_brass_lent
+flat gutter_1_4 16 20 4 1 gutter:saffron if=corin_joined,!core_port_brass_lent
+flat gutter_1_5 20 20 4 1 gutter:saffron if=corin_joined,!core_port_brass_lent
+flat gutter_1_6 24 20 4 1 gutter:saffron if=corin_joined,!core_port_brass_lent
+flat gutter_1_7 28 20 4 1 gutter:saffron if=corin_joined,!core_port_brass_lent
+flat gutter_1_8 32 20 4 1 gutter:saffron if=corin_joined,!core_port_brass_lent
+flat gutter_1_9 36 20 4 1 gutter:saffron if=corin_joined,!core_port_brass_lent
+flat gutter_1_10 40 20 4 1 gutter:saffron if=corin_joined,!core_port_brass_lent
+flat gutter_1_9 41 20 4 1 gutter:saffron if=corin_joined,!core_port_brass_lent
+flat gutter_2_0 0 20 4 1 gutter:rose if=core_port_brass_lent
+flat gutter_2_1 4 20 4 1 gutter:rose if=core_port_brass_lent
+flat gutter_2_2 8 20 4 1 gutter:rose if=core_port_brass_lent
+flat gutter_2_3 12 20 4 1 gutter:rose if=core_port_brass_lent
+flat gutter_2_4 16 20 4 1 gutter:rose if=core_port_brass_lent
+flat gutter_2_5 20 20 4 1 gutter:rose if=core_port_brass_lent
+flat gutter_2_6 24 20 4 1 gutter:rose if=core_port_brass_lent
+flat gutter_2_7 28 20 4 1 gutter:rose if=core_port_brass_lent
+flat gutter_2_8 32 20 4 1 gutter:rose if=core_port_brass_lent
+flat gutter_2_9 36 20 4 1 gutter:rose if=core_port_brass_lent
+flat gutter_2_10 40 20 4 1 gutter:rose if=core_port_brass_lent
+flat gutter_2_9 41 20 4 1 gutter:rose if=core_port_brass_lent
+flat deck_cream 2 22 7 2 roof_deck_7
+bridge floor_cream 2 22 7 2 -
+stand front_cream 2 26 7 1 roof_front_cream
+stand front_cream_light 2 26 7 1 roof_front_cream_lit if=night
+flat deck_mint 16 22 6 2 roof_deck_6
+bridge floor_mint 16 22 6 2 -
+stand front_mint 16 26 6 1 roof_front_mint
+stand front_mint_light 16 26 6 1 roof_front_mint_lit if=night
+flat deck_coral 29 22 7 2 roof_deck_7
+bridge floor_coral 29 22 7 2 -
+stand front_coral 29 26 7 1 roof_front_coral
+stand front_coral_light 29 26 7 1 roof_front_coral_lit if=night
+flat deck_rose 41 22 4 2 roof_deck_4
+bridge floor_rose 41 22 4 2 -
+stand front_rose 41 26 4 1 roof_front_rose
+stand front_rose_light 41 26 4 1 roof_front_rose_lit if=night
+flat yard_1 9 22 7 5 courtyard
+flat yard_2 22 22 7 5 courtyard
+flat awning_1 11 22 3 2 awning_deck:pink
+bridge awning_floor_1 11 22 3 2 -
+flat awning_2 24 22 3 2 awning_deck:teal
+bridge awning_floor_2 24 22 3 2 -
+stand niche 0 26 2 1 cellar_door
+vault roof_up 4 20 1 1 4 22 all
+vault roof_back 4 22 1 1 4 20 all
+vault roof_1 8 22 1 2 12 22 all
+vault roof_1_back 11 22 1 2 7 22 all
+vault roof_2 13 22 1 2 17 22 all
+vault roof_2_back 16 22 1 2 12 22 all
+vault roof_3 21 22 1 2 25 22 all
+vault roof_3_back 24 22 1 2 20 22 all
+vault roof_4 26 22 1 2 30 22 all
+vault roof_4_back 29 22 1 2 25 22 all
+vault roof_5 35 22 1 2 42 22 all
+vault roof_5_back 41 22 1 2 34 22 all
+vault roof_down 32 23 1 1 32 28 all
+vault roof_down_far 43 23 1 1 43 28 all
+stand peg_0 5 20 1 1 ribbon_peg
+stand peg_1 8 22 1 1 ribbon_peg
+stand peg_2 16 22 1 1 ribbon_peg
+stand peg_3 21 22 1 1 ribbon_peg
+stand peg_4 29 22 1 1 ribbon_peg
+stand peg_5 35 22 1 1 ribbon_peg
+stand peg_6 41 22 1 1 ribbon_peg
+stand peg_7 32 23 1 1 ribbon_peg
+chest ch_bq_01 44 22 if=tessa_joined
+stand loft 18 22 2 1 pigeon_loft
+prop loft_foot 18 22 2 1 -
+look pigeon_loft 18 22 2 2 if=tessa_joined
+stand vane 6 22 1 1 weather_vane
+prop vane_foot 6 22 1 1 -
+stand garden 31 22 2 1 roof_garden
+prop garden_foot 31 22 2 1 -
+look roof_garden 31 22 2 2 if=tessa_joined
+stand awning_low_0 13 28 5 1 street_awning:pink
+stand awning_low_1 19 28 5 1 street_awning:teal
+stand awning_low_2 25 28 5 1 street_awning:gold
+look awnings 14 27 3 1
+prop hoist 32 33 5 1 hoist
+look hoist 32 34 5 1
+person corin 31 33 left if=port_brass_open,!corin_joined,by_scene
+prop crates_1 41 33 2 1 crates
+prop barrels_1 43 34 2 1 barrels
+prop tub_1 8 34 2 1 flower_tub
+prop tub_2 1 34 2 1 flower_tub
+prop bench_3 11 34 2 1 bench
+prop sacks_1 9 27 2 1 sacks
+prop table_1 1 30 3 1 cafe_table:teal
+stand pigeons 37 32 2 1 pigeons
+flat puddle_3 9 31 3 2 puddle_big
+flat puddle_4 27 33 2 1 puddle
+stand sign_1 7 27 2 1 sign_teapot
+stand neon_1 7 27 2 1 neon_teapot if=night
+stand sign_2 34 27 2 1 sign_fruit
+stand neon_2 34 27 2 1 neon_fruit if=night
+flat pool_1 6 27 5 3 light_pool:pink if=night
+flat pool_2 33 27 5 3 light_pool:cyan if=night
+flat pool_low_0 13 28 5 3 light_pool:pink if=night
+flat pool_low_1 19 28 5 3 light_pool:cyan if=night
+flat pool_low_2 25 28 5 3 light_pool:pink if=night
+flat rail_low_0 7 35 4 1 balustrade
+flat rail_low_1 11 35 4 1 balustrade
+flat rail_low_2 15 35 4 1 balustrade
+flat rail_low_3 19 35 4 1 balustrade
+flat rail_low_4 23 35 4 1 balustrade
+flat rail_low_5 27 35 4 1 balustrade
+flat rail_low_6 31 35 4 1 balustrade
+flat rail_low_7 35 35 4 1 balustrade
+flat rail_low_8 39 35 4 1 balustrade
+flat rail_low_9 41 35 4 1 balustrade
+flat roofs_0 0 39 3 1 rooftops_half
+flat roofs_1 7 39 8 1 rooftops_b
+flat roofs_2 15 39 8 1 rooftops
+flat roofs_3 23 39 8 1 rooftops_b
+flat roofs_4 31 39 8 1 rooftops
+flat roofs_5 39 39 4 1 rooftops_b_half
+flat roofs_6 41 39 4 1 rooftops_b_half
+prop lamp_0 14 6 1 1 lamp_post
+stand lamp_light_0 14 6 1 1 lamp_light if=night
+flat lamp_pool_0 12 5 5 3 light_pool:amber if=night
+prop lamp_1 21 9 1 1 lamp_post
+stand lamp_light_1 21 9 1 1 lamp_light if=night
+flat lamp_pool_1 19 8 5 3 light_pool:amber if=night
+prop lamp_2 33 7 1 1 lamp_post
+stand lamp_light_2 33 7 1 1 lamp_light if=night
+flat lamp_pool_2 31 6 5 3 light_pool:amber if=night
+prop lamp_3 2 18 1 1 lamp_post
+stand lamp_light_3 2 18 1 1 lamp_light if=night
+flat lamp_pool_3 0 17 5 3 light_pool:amber if=night
+prop lamp_4 26 17 1 1 lamp_post
+stand lamp_light_4 26 17 1 1 lamp_light if=night
+flat lamp_pool_4 24 16 5 3 light_pool:amber if=night
+prop lamp_5 36 18 1 1 lamp_post
+stand lamp_light_5 36 18 1 1 lamp_light if=night
+flat lamp_pool_5 34 17 5 3 light_pool:amber if=night
+prop lamp_6 11 28 1 1 lamp_post
+stand lamp_light_6 11 28 1 1 lamp_light if=night
+flat lamp_pool_6 9 27 5 3 light_pool:amber if=night
+prop lamp_7 31 28 1 1 lamp_post
+stand lamp_light_7 31 28 1 1 lamp_light if=night
+flat lamp_pool_7 29 27 5 3 light_pool:amber if=night
+prop lamp_8 2 28 1 1 lamp_post
+stand lamp_light_8 2 28 1 1 lamp_light if=night
+flat lamp_pool_8 0 27 5 3 light_pool:amber if=night
+prop lamp_9 42 28 1 1 lamp_post
+stand lamp_light_9 42 28 1 1 lamp_light if=night
+flat lamp_pool_9 40 27 5 3 light_pool:amber if=night
+prop lamp_10 7 34 1 1 lamp_post
+stand lamp_light_10 7 34 1 1 lamp_light if=night
+flat lamp_pool_10 5 33 5 3 light_pool:amber if=night
+prop lamp_11 14 34 1 1 lamp_post
+stand lamp_light_11 14 34 1 1 lamp_light if=night
+flat lamp_pool_11 12 33 5 3 light_pool:amber if=night
+person villager_e 10 18 down if=!core_port_brass_lent
+person villager_e-2 19 18 down if=!core_port_brass_lent
+person villager_a 33 18 down if=!core_port_brass_lent
+person villager_b 40 18 down if=!core_port_brass_lent
+person villager_h 20 7 left if=!corin_joined
+person villager_c 12 31 right if=!corin_joined
+person villager_f 30 7 right if=!corin_joined
+person villager_h 20 7 down if=corin_joined,!core_port_brass_lent
+person villager_c 12 31 down if=corin_joined,!core_port_brass_lent
+person villager_e 15 18 right if=core_port_brass_lent
+person villager_e-2 16 18 left if=core_port_brass_lent
+person villager_a 33 18 right if=core_port_brass_lent
+person villager_b 34 18 left if=core_port_brass_lent
+person villager_h 20 7 left if=core_port_brass_lent
+person villager_f 30 7 right if=core_port_brass_lent
+person villager_c 12 31 right if=core_port_brass_lent
+person villager_d 13 31 left if=core_port_brass_lent
+person villager_a-2 38 30 down if=core_port_brass_lent
