@@ -74,3 +74,12 @@ CORIN_TUNE_B = f"""C6:2 A5:1 E5:1 A5:1 C6:1 | B5:2 G5:1 E5:3 | A5:2 F5:1 C5:1 F5
 # `mus_fernhollow` hums it.
 MISTWOOD_TUNE = """G4:.5 C5:.5 E5:1.5 D5:.5 G5:1 | A4:.5 C5:.5 F5:1.5 E5:.5 A5:1 | G5:2.5 E5:.5 C5:1 | D5:3 -:1 |
     C5:.5 E5:.5 A5:1.5 G5:.5 E6:1 | C6:1.5 A5:.5 F5:1 A5:1 | G5:1 C6:1 D6:1.5 B5:.5 | C6:3 -:1"""
+
+# Kate jumps over the note she wants and lands one step too high, on D, before she comes back to C.
+# "Hi! I'm Kate!" are the first three notes, and the kazoo plays them. The tune after them has a rest
+# only where somebody else has to breathe, and there the kazoo goes on talking.
+KATE_HOOK = "E5:.5! G5:.5! D6:1! C6:1"
+KATE_CHORDS = "C | C | Dm7 | G7 | F | C/E | Dm7 G7 | C"
+KATE_TUNE = f"""{KATE_HOOK} G5:1 | G5:.5 E5:.5 A5:.5 G5:.5 C5:1 -:1 | F5:.5! A5:.5! E6:1! D6:1 A5:1 |
+    B5:.5 A5:.5 G5:.5 F5:.5 D5:1 -:1 | A5:.5 B5:.5 C6:.5 A5:.5 F5:1 A5:1 | G5:.5 A5:.5 G5:.5 E5:.5 C5:1 E5:1 |
+    D5:.5 F5:.5 A5:.5 C6:.5 B5:1 D6:1 | C6:1! G5:.5! G5:.5! C5:1! -:1"""

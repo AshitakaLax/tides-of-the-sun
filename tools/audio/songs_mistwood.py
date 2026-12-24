@@ -10,12 +10,14 @@ from __future__ import annotations
 from dataclasses import replace
 from fractions import Fraction
 
-from motifs import HOME, HOME_RETURN, MISTWOOD_TUNE, VERBENA_CHORDS
+from motifs import (HOME, HOME_RETURN, KATE_CHORDS, KATE_HOOK, KATE_TUNE, MISTWOOD_TUNE, VERBENA_CHORDS)
 from score import Channel, Note, Part, Song, bass, chords, drums, hold, pick, pitch, rest, tune
 
 SEEDS = {"x": ("shake", 0.9), "o": ("brush", 0.5)}
 HANDS = {"P": ("claps", 1.0), "p": ("claps", 0.5)}
 SKINS = {"L": ("low", 1.0), "l": ("low", 0.6), "H": ("open", 0.85), "h": ("tap", 0.5), "S": ("slap", 0.8)}
+STOMPS = {"B": ("tom_big", 1.0), "b": ("tom_big", 0.6), "T": ("tom", 0.9), "t": ("tom", 0.5), "S": ("tom_small", 0.9)}
+PARADE = {"S": ("snare", 0.9), "s": ("snare", 0.4), "C": ("crash", 0.9)}
 
 # Frogs, sixteen signs to the bar. 0 and 1 are fat frogs on the ground, who take the second and the
 # fourth beat, where a drummer would have the snare. 7 and 8 are tree frogs with two notes each.
@@ -298,4 +300,83 @@ def mus_temple() -> Song:
     return s
 
 
-SONGS = (mus_mistwood, mus_fernhollow, mus_high_ceiba, mus_temple)
+def mus_theme_kate() -> Song:
+    """First a kazoo, all alone and very sure of itself. Then the whole brass band, and the biggest drums."""
+    s = Song("mus_theme_kate", 144, -2, "B flat major", "intro 4 (kazoo and toms), A 8, A' 8, B 8 (something large walks), "
+             "break 4, C 8 (tender), A'' 8", {
+                 "kazoo": Channel("kazoo", -3, -0.25, 0.25, True),
+                 "trumpet": Channel("trumpet", 0, 0.2, 0.25, True),
+                 "trombone": Channel("trombone", -5, -0.45, 0.2, True),
+                 "horn": Channel("horn", -6, 0.4, 0.25),
+                 "horn_low": Channel("horn", -9, -0.1, 0.25),
+                 "tuba": Channel("tuba", -5, 0.0, 0.08),
+                 "toms": Channel("drums", -3, 0.0, 0.15),
+                 "kit": Channel("drums", -9, 0.35, 0.15),
+             }, swing=0.12, echo_time=0.208)
+
+    def band(text: str, bars: int, toms: str = "B..tB.T.B..tT.S.", roll: str = "B.tTB.tTB.TTSSSS") -> dict[str, Part]:
+        h = chords(text)
+        return {"tuba": bass(h, "R . 5 . R . 5 .", "C2").short("3/4"),
+                "horn": pick(h, "x 2 x 2 x 2 x 2", "E4").short("1/2").vel(0.85),
+                "horn_low": pick(h, "x 1 x 1 x 1 x 1", "E4").short("1/2").vel(1.2),
+                "toms": drums(toms, STOMPS, bars, fill=roll),
+                "kit": drums("C.s.S.s...s.S.ss", PARADE, 1) + drums("..s.S.s...s.S.ss", PARADE, bars - 1, fill="..s.S.s.S.S.SSSS")}
+
+    # "Hi! I'm Kate!" The drums say boom. "This is Biscuit!" Boom
+    s.add("C | C | Dm7 | G7", intro=True,
+          kazoo=tune(f"{KATE_HOOK} G5:1 | -:4 | F5:.5! A5:.5! E6:1! D6:1 A5:1 | -:2 G5:.5 A5:.5 B5:.5 D6:.5"),
+          toms=drums("................B...B...b.TTB... ................B.B.b.b.TTTTSSSS", STOMPS, 4, 16).vel(1.5),
+          kit=rest(3) + drums("........s.s.SsSS", PARADE, 1), tuba=rest(3) + tune("-:2 G2:1! B2:1!"))
+
+    a = KATE_CHORDS
+    chatter = tune("""-:4 | -:3 G5:.5 C6:.5 | -:4 | -:3 G5:.5 B5:.5 | -:4 | -:4 | -:4 | -:3 G5:.5! E5:.5!""")
+    s.add(a, **band(a, 8), trumpet=tune(KATE_TUNE), kazoo=chatter, trombone=tune(
+        """-:2 G3:1 C4:1 | E4:2 C4:1 -:1 | -:2 A3:1 D4:1 | F4:2 D4:1 -:1 | C4:2 A3:2 | G3:2 C4:2 | A3:2 D4:1 F4:1 |
+        E4:1! C4:.5! C4:.5! G3:1! -:1"""))
+    s.add(a, **band(a, 8), kazoo=tune(KATE_TUNE).vel(1.2), trumpet=tune(
+        """C5:.5! E5:.5! G5:1! E5:1 E5:1 | E5:.5 C5:.5 F5:.5 E5:.5 G4:1 -:1 | D5:.5! F5:.5! C6:1! A5:1 F5:1 |
+        G5:.5 F5:.5 D5:.5 D5:.5 B4:1 -:1 | F5:.5 F5:.5 A5:.5 F5:.5 C5:1 F5:1 | E5:.5 F5:.5 E5:.5 C5:.5 G4:1 C5:1 |
+        A4:.5 D5:.5 F5:.5 A5:.5 G5:1 B5:1 | E5:1! E5:.5! E5:.5! E5:1! -:1""").vel(0.65),
+        trombone=tune("""C4:2 G3:2 | C4:1 G3:1 E3:1 G3:.5 A3:.5 | D4:2 A3:2 | D4:1 B3:1 G3:1 B3:1 | A3:2 C4:2 |
+        G3:1 C4:1 E4:1 C4:1 | D4:2 G3:1 F4:1 | E4:1! C4:.5! C4:.5! C4:1! -:1"""))
+
+    # A foot. Another foot. Everybody else runs up the trumpet
+    b = "Am | Am | F | F | Am | Am | D7 | G7"
+    walk = tune("""A2:1! C3:1! E3:1! C3:1! | A2:1! -:1 E3:.5! E3:.5! A2:1! | F2:1! A2:1! C3:1! A2:1! | F2:1! -:1 C3:.5! C3:.5! F2:1! |
+        A2:1! C3:1! E3:1! C3:1! | A2:1! -:1 E3:.5! E3:.5! A2:1! | D3:1! F#3:1! A3:1! F#3:1! | G3:1! D3:1! B2:1! G2:1!""")
+    s.add(b, tuba=walk, trombone=walk.up(12), toms=drums("B...B...B...B... B.......S.S.B...", STOMPS, 8, fill="B...B...B.TTSSSS").vel(1.15),
+          kit=drums("C............... ................", PARADE, 8, fill="....S...S.S.SSSS"),
+          horn=hold(chords(b), 2, "E4").vel(0.7), horn_low=hold(chords(b), 1, "E4"),
+          trumpet=tune("""-:4 | -:2 A5:.5! G5:.5 E5:.5 C5:.5 | -:4 | -:2 C6:.5! A5:.5 F5:.5 A5:.5 | -:4 | -:2 E6:.5! D6:.5 C6:.5 A5:.5 |
+          -:1 A5:1 C6:1 D6:1 | B5:.5! D6:.5! B5:.5! G5:.5! F5:1! D5:1!""").vel(0.85),
+          kazoo=tune("""-:4 | -:2.5 E6:.5! E6:.5! -:.5 | -:4 | -:2.5 C6:.5! C6:.5! -:.5 | -:4 | -:2.5 E6:.5! E6:.5! -:.5 | -:4 |
+          -:2 D6:.5! B5:.5! G5:1!"""))
+
+    # "Good game! You were very scary!"
+    c = "C | F | C | G7"
+    s.add(c, toms=drums("B.tTS.tTB.TTS.S. B.tTS.tTB.B.S.S.", STOMPS, 4, fill="BBTTSSTTBBTTSSSS").vel(1.1),
+          kit=drums("C.......S......." + "....S.......S..." * 2, PARADE, 3) + drums("....S...S.S.S.S.", PARADE, 1),
+          tuba=tune("C3:.5! -:3.5 | F2:.5! -:3.5 | C3:.5! -:3.5 | G2:1! -:3"),
+          kazoo=tune("""E5:.5! G5:.5! D6:1! C6:1 -:1 | A5:.5! C6:.5! G6:1! F6:1 -:1 | -:2 E6:.5! C6:.5 G5:.5 E5:.5 | D5:1.5! -:2.5"""),
+          trumpet=tune("""E5:.5! -:3.5 | A5:.5! -:3.5 | G5:.5! -:3.5 | B5:.5! -:3.5"""),
+          trombone=tune("""C4:.5! -:2.5 G3:.5 B3:.5 | C4:.5! -:2.5 A3:.5 B3:.5 | C4:.5! -:3.5 | F4:1.5! -:2.5"""))
+
+    # Brave people get sad, too. The hook in notes twice as long, and a horn that knows what she means
+    d = "Cadd9 | Am7 | F | Fm | C/E | Am | Dm7 | Gsus4 G"
+    h = chords(d)
+    s.add(d, horn=tune("""E4:1 G4:1 D5:2 | C5:2 G4:2 | A4:1 C5:1 F5:1.5 E5:.5 | C5:3 Ab4:1 | G4:1 C5:1 E5:2 | C5:1.5 B4:.5 A4:2 |
+          F4:1 A4:1 D5:1 C5:1 | C5:2 B4:2"""), horn_low=hold(h, 0, "E3").vel(1.1),
+          trombone=hold(h, 1, "G3").vel(0.45), tuba=bass(h, "R . . . 5 . . .", "C2").vel(0.5),
+          kazoo=tune("""-:4 | -:3 E5:.5 G5:.5 | -:4 | -:2.5 F5:.5 Ab5:1 | -:4 | -:4 | -:2.5 F5:.5 A5:.5 C6:.5 | G5:1 -:3""").vel(0.5),
+          toms=drums("b...............", STOMPS, 6).vel(0.6) + drums("b.......b...b...b.b.t.t.TTTTSSSS", STOMPS, 2).grow(0.5, 1.2),
+          kit=rest(7) + drums("........s.s.SSSS", PARADE, 1))
+
+    s.add(a, **band(a, 8, "B.tTB.T.B.tTT.S.", "B...B.B.B...SSSS"), trumpet=tune(KATE_TUNE).vel(1.1), kazoo=tune(
+        """-:2 E6:1 C6:1 | -:3 G5:.5 C6:.5 | -:2 F6:1 D6:1 | -:3 G5:.5 B5:.5 | F6:2 C6:2 | E6:2 G5:1 C6:1 | F6:2 D6:1 F6:1 |
+        E6:1! E6:.5! E6:.5! C6:1! G5:.5! C6:.5!"""),
+        trombone=tune("""C4:1 E4:1 G3:1 E4:1 | C4:1 G3:1 E3:1 G3:.5 A3:.5 | D4:1 F4:1 A3:1 F4:1 | D4:1 B3:1 G3:1 B3:1 |
+        A3:1 C4:1 F4:1 C4:1 | G3:1 C4:1 E4:1 C4:1 | D4:1 A3:1 G3:1 F4:1 | E4:1! C4:.5! C4:.5! C4:1! -:1"""))
+    return s
+
+
+SONGS = (mus_mistwood, mus_fernhollow, mus_high_ceiba, mus_temple, mus_theme_kate)
