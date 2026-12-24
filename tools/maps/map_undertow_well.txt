@@ -31,9 +31,9 @@ exit to_canal 12 19 2 1 map_undertow_canal from_well
 trigger boss_line 10 15 6 1 if=corin_joined,!core_port_brass_awake
 
 flat seal 9 10 8 5 seal
-prop cradle_asleep 12 8 2 1 cradle:asleep if=!core_port_brass_awake
-prop cradle_awake 12 8 2 1 cradle:awake if=core_port_brass_awake,!core_port_brass_lent
-prop cradle_empty 12 8 2 1 cradle:empty if=core_port_brass_lent
+stand cradle_asleep 12 8 2 1 cradle:asleep if=!core_port_brass_awake
+stand cradle_awake 12 8 2 1 cradle:awake if=core_port_brass_awake,!core_port_brass_lent
+stand cradle_empty 12 8 2 1 cradle:empty if=core_port_brass_lent
 stand siphon_running 12 8 2 1 siphon:running if=!core_port_brass_awake
 stand siphon_broken 12 8 2 1 siphon:broken if=core_port_brass_awake
 stand crane 2 8 8 1 crane:watching if=!core_port_brass_awake
