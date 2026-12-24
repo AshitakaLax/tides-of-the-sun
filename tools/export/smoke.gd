@@ -32,6 +32,7 @@ func _run() -> void:
 	OS.low_processor_usage_mode_sleep_usec = 1
 	var session := root.get_node("GameSession")
 	session.set("save_dir", "user://smoke_saves")
+	DirAccess.make_dir_recursive_absolute("user://smoke_saves")
 	# With a save from an earlier run the title would begin on Continue.
 	for file: String in DirAccess.get_files_at("user://smoke_saves"):
 		DirAccess.remove_absolute("user://smoke_saves/" + file)

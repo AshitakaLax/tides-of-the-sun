@@ -73,5 +73,6 @@ func _run() -> void:
 
 ## No test may see what another one saved.
 func _forget_saves() -> void:
+	DirAccess.make_dir_recursive_absolute("user://test_saves")
 	for file: String in DirAccess.get_files_at("user://test_saves"):
 		DirAccess.remove_absolute("user://test_saves/" + file)
