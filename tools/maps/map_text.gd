@@ -7,6 +7,8 @@ extends RefCounted
 ##     music_when mus_theme_dogs quest:sq_runaway_shell_bots=1
 ##     dark_when night
 ##     levels canal_water canal_low canal canal_high
+##     traps from_steps !kate_joined
+##     weather mist !mistwood_reached
 ##
 ##     ground
 ##     ~~~---...
@@ -23,6 +25,9 @@ extends RefCounted
 ##
 ## `dark_when` says when it is night on this map. `levels` names a dial of `GameSession` and the
 ## three looks of the ground `canal`, for the dial at 0, 1 and 2. At 0 people can walk on its bed.
+## `traps` names the spawn to which a step on a `trap_tile` sends people back, and when it does.
+## `weather` is mist, sun, showers or cloud, always or while its conditions are met. A map may have
+## several.
 
 ## Ground character to [name, can be walked on].
 const GROUND: Dictionary[String, Array] = {
@@ -36,6 +41,8 @@ const GROUND: Dictionary[String, Array] = {
 	# The Undertow: iron floor, brick wall, the water of the canal with its rim, and the depth under the gears.
 	"g": ["grating", true], "G": ["brick_wall", false], "u": ["canal", false], "U": ["canal_rim", false],
 	"v": ["pit", false],
+	# The Temple of Two Hands: a floor plate that puffs dust while the map's traps are set.
+	"x": ["trap_tile", true],
 	# The Windrunner.
 	"d": ["deck", true], "O": ["hull", false],
 	" ": ["nothing", false],
@@ -45,6 +52,7 @@ const SCATTER: Dictionary[String, Array] = {
 	"P": ["palm", false], "R": ["rock", false], "C": ["coral", false], "c": ["grey_coral", false],
 	"f": ["flowers", true], ";": ["tall_grass", true], "F": ["fence", false],
 	"S": ["stalagmite", false], "*": ["crystal", false],
+	"Y": ["tree", false], "y": ["fern", true], "b": ["bush", false], "i": ["orchid", true],
 }
 ## Kind to the words after its column and row. `w` and `h` are its size on the ground.
 const KINDS: Dictionary[String, Array] = {
@@ -81,6 +89,7 @@ const KINDS: Dictionary[String, Array] = {
 	## A sound that is louder the closer Ellie is, heard from `reach` cells away.
 	"hum": ["sound", "reach"],
 }
+const WEATHER: PackedStringArray = ["mist", "sun", "showers", "cloud"]
 const SOLID: PackedStringArray = ["person", "chest", "prop", "save", "lever"]
 const SIDES: PackedStringArray = ["down", "left", "up", "right"]
 
@@ -93,6 +102,11 @@ var music_when: Dictionary[String, String] = {}
 var dark_when: String = ""
 ## The dial of the water and the three looks of the canal, or empty.
 var levels: PackedStringArray = []
+## Where the traps send people, and when they are set.
+var traps_to: String = ""
+var traps_when: String = ""
+## Kind of weather to its conditions.
+var weather: Dictionary[String, String] = {}
 var rows: PackedStringArray = []
 ## Each has kind, name, area (Rect2i), if (String) and the words of its kind.
 var objects: Array[Dictionary] = []
@@ -129,6 +143,11 @@ static func read(map_id: String) -> RefCounted:
 				map.dark_when = words[1]
 			elif words[0] == "levels" and words.size() == 5:
 				map.levels = words.slice(1)
+			elif words[0] == "traps" and [2, 3].has(words.size()):
+				map.traps_to = words[1]
+				map.traps_when = words[2] if words.size() == 3 else ""
+			elif words[0] == "weather" and [2, 3].has(words.size()) and WEATHER.has(words[1]):
+				map.weather[words[1]] = words[2] if words.size() == 3 else ""
 			else:
 				map.problems.append("unknown line: " + line)
 	map._check_grid()
@@ -177,11 +196,13 @@ func ground_is_free(cell: Vector2i) -> bool:
 
 
 ## Whether a player can stand on a cell. `there` says which objects are present, and `dials` what
-## the levers are set to.
+## the levers are set to. Nobody stays on a trap that is set.
 func can_walk(cell: Vector2i, there: Callable, dials: Dictionary[String, int] = {}) -> bool:
 	var free := ground_is_free(cell)
 	if not levels.is_empty() and ground(cell) == "canal":
 		free = dials.get(levels[0], 0) == 0
+	if traps_to != "" and ground(cell) == "trap_tile":
+		free = not there.call({"if": traps_when})
 	for thing: Dictionary in objects:
 		if not (thing["area"] as Rect2i).has_point(cell) or not there.call(thing):
 			continue
@@ -243,6 +264,8 @@ func _add_object(words: PackedStringArray) -> void:
 
 
 func _check_grid() -> void:
+	if traps_to != "" and of_kind("spawn").all(func(thing: Dictionary) -> bool: return thing["name"] != traps_to):
+		problems.append("the traps lead to '%s', which is no spawn" % traps_to)
 	for y: int in rows.size():
 		if rows[y].length() != rows[0].length():
 			problems.append("row %d has %d columns, not %d" % [y, rows[y].length(), rows[0].length()])

@@ -125,3 +125,51 @@ func test_joining() -> void:
 	equal(party.bench().size(), 1, "one waits")
 	party.gain_xp(Balance.xp_to_next(9))
 	equal(party.member("tessa").level, 10, "the bench gets full XP")
+
+
+func test_two_teams() -> void:
+	var party := _seven()
+	party.swap(0, 5)
+	var order := _names(party.members)
+	party.split(PackedStringArray(["ellie", "sophie", "corin", "champ"]))
+	equal(_names(party.walkers()), PackedStringArray(["ellie", "corin", "champ", "sophie"]), "Ellie leads her team")
+	equal(_names(party.others()), PackedStringArray(["caelen", "tessa", "kate"]), "the others wait")
+	check(party.bench().is_empty(), "nobody rests while there are two teams")
+	check(party.is_here("corin") and not party.is_here("kate"), "Kate is elsewhere")
+	party.call_up("kate")
+	check(not party.is_here("kate"), "nobody can call somebody over from the other team")
+	party.change_team()
+	equal(_names(party.walkers()), PackedStringArray(["kate", "caelen", "tessa"]), "Kate leads the other one")
+	equal(party.active().size(), 3, "three fight")
+	party.gain_xp(Balance.xp_to_next(party.member("ellie").level))
+	check(party.member("ellie").level > 12, "both teams learn from a battle")
+	party.unite()
+	equal(_names(party.members), order, "everybody stands where they stood before")
+	equal(party.active().size(), 4, "four fight again")
+
+
+func test_two_teams_in_a_save() -> void:
+	var party := _seven()
+	party.split(PackedStringArray(["ellie", "champ", "sophie"]))
+	party.change_team()
+	var again := Party.from_save(party.to_save())
+	check(again.split_from_save(party.split_to_save()), "the split can be read")
+	equal(_names(again.active()), _names(party.active()), "the same team is led")
+	again.unite()
+	party.unite()
+	equal(_names(again.members), _names(party.members), "and the old order is known")
+	equal(party.split_to_save(), {}, "nothing to save while everybody is together")
+	for broken: Dictionary in [{"team": 0, "before": []}, {"team": 7, "before": []}, {"team": 3}]:
+		check(not again.split_from_save(broken), "refused: %s" % broken)
+
+
+func _seven() -> Party:
+	var party := Party.new()
+	for id: String in ["ellie", "champ", "sophie", "caelen", "tessa", "corin", "kate"]:
+		party.join(id)
+		party.member(id).level = 12
+	return party
+
+
+func _names(who: Array[PartyMember]) -> PackedStringArray:
+	return PackedStringArray(who.map(func(one: PartyMember) -> String: return one.id))

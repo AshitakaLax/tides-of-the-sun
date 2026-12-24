@@ -7,7 +7,7 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 0 | Foundation | done | `milestone-0-foundation` | none |
 | 1 | Verbena Cay | partial | `milestone-1-verbena-cay` | v0.1.0 |
 | 2 | Port Brass | partial | `milestone-2-port-brass` | v0.2.0 |
-| 3 | Mistwood Isle | not started |  | v0.3.0 |
+| 3 | Mistwood Isle | in progress | `milestone-3-mistwood-isle` | v0.3.0 |
 | 4 | Crownhaven Atoll | not started |  | v0.4.0 |
 | 5 | Starlight Shoals | not started |  | v0.5.0 |
 | 6 | Last sail and the Channel | not started |  | v0.6.0 |
@@ -15,7 +15,7 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 8 | Finale | not started |  | v0.9.0 |
 | 9 | Finish | not started |  | v1.0.0 |
 
-What comes next: milestone 3, once the follow-up to milestone 2 (an easier Crane Colossus and one repaired test) is merged. Milestones 1 and
+What comes next: milestone 3 is being made, see its plan below. Milestones 1 and
 2 are `partial` for one reason only: nobody has listened to their music and sounds yet.
 
 Status is `not started`, `in progress`, `partial` or `done`. Marking a milestone `done` switches on
@@ -256,6 +256,20 @@ chorus and `sea_sync`. When they are right, set the rows to `final` in `docs/ASS
 - [x] Cosmetic sails, and 15% off in Port Brass after the race
 
 ## Milestone 3: Mistwood Isle
+
+### Plan
+
+Art, maps and audio run beside the code, one lane each, and meet it through `docs/ASSET_LAYOUT.md`,
+`tools/maps/map_text.gd` and the list of assets. Each part leaves the game working.
+
+1. **Formats**: trap tiles, weather and new plants in the map texts; enemies of the two hands two
+   levels lower; colors, extra assets and the layout of their files.
+2. **Engine**: the party split in two teams, each on its own map; weather; befriending; the five
+   enemies, the Rootbound Idol, the new abilities and Sea-Syncs; pictures in scenes; the raptors.
+3. **Lanes**: forest, Fernhollow, High Ceiba, temple, rooms, scenery, Kate, enemies, effects, people, audio.
+4. **Story**: b09, b10, Dino-Sitting Duty, everybody's lines, signs, journal.
+5. **Play it**: scripted playthroughs with and without the quest, saves of milestone 2, balance at the
+   levels people really arrive with, screenshots of every place and scene, documents, pull request.
 
 ### Story beats
 

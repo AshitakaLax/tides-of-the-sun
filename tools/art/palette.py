@@ -278,3 +278,49 @@ UNDERTOW = {
     "bellmetal": ["#5c3312", "#b87620", "#f0b23c", "#ffe07a", "#fffbe0"],
 }
 _add(UNDERTOW)
+
+
+# Mistwood Isle, shared by the forest, both villages, the temple and the rooms.
+MISTWOOD = {
+    "jungle": ["#12302b", "#1a4633", "#1f5b3a", "#34804a", "#63a857"],  # anchor: base
+    "fern": ["#1d4a37", "#3a7d43", "#5fae4e", "#8fcf63", "#cdea8c"],  # anchor: base
+    "mossy": ["#33502e", "#6b8a3c", "#9bbf4a", "#c4dc72", "#ecf4b0"],  # anchor: base
+    "wet_stone": ["#32393c", "#5a625f", "#7a7f73", "#a0a591", "#d3d8c4"],  # anchor: base
+    "temple_stone": ["#3a3a40", "#6b6a63", "#928f7e", "#b9b49b", "#e2dcc0"],
+    "mist": ["#8fa8a8", "#b5cac7", "#d8e8e2", "#ecf5f0", "#ffffff"],  # anchor: base
+    "amber_glow": ["#7a3b17", "#cf7a1f", "#ffb03b", "#ffd57c", "#fff4d0"],  # anchor: base
+    "cable_cyan": ["#13505c", "#259fab", "#56e0e0", "#a8f6ee", "#f1ffff"],  # anchor: base
+    "orchid": ["#4d2057", "#8f3f94", "#c86bc9", "#e8a5e2", "#fbe2f7"],  # anchor: base
+    "hearth": ["#5f2720", "#aa4a2a", "#e8783a", "#f8ab66", "#ffe0ac"],  # anchor: base
+    "dawn_pink": ["#6b3a48", "#c67f79", "#f4b6a6", "#fcd8c8", "#fff3ea"],  # anchor: base
+    "black_sand": ["#23232e", "#383844", "#4e4d57", "#6a6a70", "#a6abac"],
+    "jungle_earth": ["#3a2828", "#64483a", "#86654a", "#a98862", "#d2b98a"],
+    "jungle_bark": ["#2b2226", "#4a3a34", "#6e5846", "#93795d", "#bfa680"],
+    "jungle_water": ["#10424a", "#1c6a6e", "#2f918c", "#63bcae", "#cdf0de"],
+    "woven": ["#59402f", "#957046", "#c39c62", "#dfc188", "#f6e6b8"],
+    "thatch": ["#3f3a2a", "#6f6a3c", "#9a9450", "#c0ba70", "#e6e0a2"],
+}
+_add(MISTWOOD)
+
+
+# Colors that belong to one group of Mistwood's pictures only.
+KATE: dict[str, list[str]] = {}
+_add(KATE)
+MISTWOOD_PEOPLE: dict[str, list[str]] = {}
+_add(MISTWOOD_PEOPLE)
+MISTWOOD_ENEMIES: dict[str, list[str]] = {}
+_add(MISTWOOD_ENEMIES)
+MISTWOOD_EFFECTS: dict[str, list[str]] = {}
+_add(MISTWOOD_EFFECTS)
+FOREST: dict[str, list[str]] = {}
+_add(FOREST)
+FERNHOLLOW: dict[str, list[str]] = {}
+_add(FERNHOLLOW)
+HIGH_CEIBA: dict[str, list[str]] = {}
+_add(HIGH_CEIBA)
+TEMPLE: dict[str, list[str]] = {}
+_add(TEMPLE)
+MISTWOOD_ROOMS: dict[str, list[str]] = {}
+_add(MISTWOOD_ROOMS)
+MISTWOOD_SCENERY: dict[str, list[str]] = {}
+_add(MISTWOOD_SCENERY)

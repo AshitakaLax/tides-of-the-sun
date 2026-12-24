@@ -300,7 +300,7 @@ func _on_stage(who: String) -> Array[Walker]:
 	var walker := find(who)
 	if walker != null:
 		return [walker]
-	if not GameSession.party.has(who):
+	if not GameSession.party.is_here(who):
 		push_error("Nobody called '%s' is here" % who)
 	return []
 

@@ -73,7 +73,16 @@ One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
 | `port_brass_interior` | floor, rug, ladder, stairs, grating, pit, and the looks below |
 | `undertow_clockworks` | grating, brick_wall, canal, canal_low, canal_high, canal_rim, pit, ladder, stairs, pool |
 | `windrunner` | deck, hull, deep, floor, wall, ladder |
+| `mistwood_isle` | deep, shallow, sand (black), grass, road, paving (old mossy slabs), pier (rope bridges and planks), cliff, cliff_top, stairs, thicket, pit (depth full of mist) |
+| `fernhollow` | grass, road, paving, pier (walks between the trees), cliff, cliff_top, stairs, ladder, thicket, deep, shallow |
+| `high_ceiba` | grass, road, cobble, paving, terrace, stairs, thicket, pit (the cloud below the ridge), deep, shallow, canal, canal_rim |
+| `temple_of_two_hands` | paving, trap_tile, grass, wall, stairs, ladder, deep, shallow, pit, pool, thicket, cliff, cliff_top |
+| `mistwood_isle_interior` | floor, rug, wall, ladder, stairs, paving, terrace, deck, brick_wall: looks of rooms, see below |
 
+- In `mistwood_isle_interior`: `wall` is woven reed over posts, `terrace` the carved stone of High Ceiba,
+  `brick_wall` the inside of a living tree; `floor` is split bamboo, `paving` worn stone, `deck` tree wood.
+- The four outdoor families of Mistwood use the same ramps of `palette.py` (`MISTWOOD`), so that a player
+  walks from one to the next without seeing a border.
 - In `port_brass_interior` a ground name means one look of a room. Walls: `wall` coral plaster, `terrace`
   cream, `cliff` mint, `brick_wall` the bare tower, `cave_wall` the inside of a hull. Floors: `floor`
   parquet, `paving` glazed tiles, `cobble` flagstones, `deck` old ship's boards.
@@ -100,6 +109,21 @@ Each has a `.json` with `frame` and, where it has more than one row, `states`.
 | `enemies/miniboss_magpie_awning` | 64x40 | whole, marked, torn |
 | `enemies/boss_crane_colossus_hook` | 32x96 | idle, reach, hold, hurt, broken |
 | `enemies/boss_crane_colossus_cargo` | 32x32 | crate, barrel, anchor, broken |
+
+| `props/raptor_family` | 24x24 | for each of `biscuit`, `crumb`, `toast`: `_chew`, `_sit`, `_happy`, `_tail_up`, `_tail_twitch`, `_tail_curl`, `_eat`; facing left |
+| `props/raptor_mother` | 64x64 | idle, bow, nuzzle; facing left |
+| `props/stick` | 16x16 | fly, lie |
+| `props/basket_lift` | 48x64 | still, moving: the basket on its rope, big enough for somebody to stand in |
+| `ui/throw_mark` | 24x16 | one row, 2 frames |
+| `enemies/boss_rootbound_idol` | 128x112 | five looks of four rows (idle, attack, hurt, defeat): with its arms, wrapped in vines, without them, open palm raised, bowed with its guard down |
+| `enemies/boss_rootbound_idol_left_arm`, `_right_arm` | 64x96 | idle, attack, fallen, growing |
+
+`people/raptor_*` and `people/dino_professor` are laid out like villagers, in 24x24: they walk.
+
+Weather lies over the map: `effects/weather_mist` 256x128 and `weather_rain` 128x128 repeat in both
+directions, `weather_splash` has 4 frames of 16x16, `weather_sun` is 320x240, `weather_cloud` has three
+wisps of 96x16 below one another. They are drawn in one to three flat, fully opaque shades with hard edges. The game
+lays each over the map with one even transparency, as old consoles did.
 
 The Magpie has one phase and four rows. The Crane Colossus has three phases and twelve rows.
 Actors of the race, `special_join_dog_pile` and all other special animations face left in battle.

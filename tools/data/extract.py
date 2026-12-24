@@ -766,9 +766,15 @@ class Extractor:
         out = []
         for iid in ISLANDS:
             doc = self.docs[iid]
+            lower = re.search(r"enemies there are set (\w+) levels lower", doc.text)
+            levels = {r["id"]: int(r["level"]) for r in doc.table("10.", "attack element").rows}
             for r in doc.table("10.", "enc_id").rows:
+                groups = enemy_groups(r["enemies"], r["enc_id"])
+                if r["note"].startswith("team "):
+                    for group in groups:
+                        group["level"] = levels[group["enemy"]] - WORDS[lower[1]]
                 out.append({"id": r["enc_id"], "map": r["map_id"], "times_placed": int(r["times placed"]),
-                            "groups": enemy_groups(r["enemies"], r["enc_id"]),
+                            "groups": groups,
                             "optional": r["note"].startswith("optional") or r["note"] == "side quest only",
                             "note": r["note"], "source": doc.rel})
         return out

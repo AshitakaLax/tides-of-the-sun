@@ -16502,11 +16502,13 @@
    "groups": [
     {
      "enemy": "en_cable_snake",
-     "count": 2
+     "count": 2,
+     "level": 12
     },
     {
      "enemy": "en_vine_golem",
-     "count": 1
+     "count": 1,
+     "level": 10
     }
    ],
    "optional": false,
@@ -16520,7 +16522,8 @@
    "groups": [
     {
      "enemy": "en_stone_attendant",
-     "count": 2
+     "count": 2,
+     "level": 13
     }
    ],
    "optional": false,

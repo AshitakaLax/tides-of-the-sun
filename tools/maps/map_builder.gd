@@ -20,15 +20,17 @@ const SURROUND: Dictionary[String, Color] = {
 	"port_brass_interior": Color("#2A2139"), "undertow_clockworks": Color("#1D2A33"), "windrunner": Color("#1A5A88"),
 	# Gullrest's small maps lie in the harbor.
 	"port_brass": Color("#2C7DA0"),
+	"mistwood_isle_interior": Color("#1B2A24"), "temple_of_two_hands": Color("#16241F"),
+	"mistwood_isle": Color("#163A2A"),
 }
 ## Under the open sky the ground goes on past the edge of a map that is narrower than the widest
 ## display, so nobody sees where it ends. It is only drawn: nobody can go there.
-const OUTDOORS: PackedStringArray = ["verbena_cay", "port_brass"]
+const OUTDOORS: PackedStringArray = ["verbena_cay", "port_brass", "mistwood_isle"]
 const WIDEST: int = 40
 const FOOTING: Dictionary[String, String] = {
 	"sand": "s", "grass": "g", "road": "g", "cliff_top": "g", "pier": "w", "floor": "w", "rug": "w",
 	"ladder": "w", "stairs": "t", "cave_floor": "t", "shallow": "~", "cobble": "t", "paving": "t", "deck": "w",
-	"grating": "m", "canal": "~",
+	"grating": "m", "canal": "~", "trap_tile": "x",
 }
 const WHEEL := "res://assets/props/gear_wheel.png"
 ## Art that no family has may be a sheet of its own with a .json beside it, such as the Windrunner.
@@ -73,6 +75,9 @@ func _build(id: String) -> void:
 	map.music = text.music
 	map.music_when = text.music_when
 	map.dark_when = text.dark_when
+	map.traps_to = text.traps_to
+	map.traps_when = text.traps_when
+	map.weather = text.weather
 	map.surround = SURROUND.get(text.families[0], map.surround)
 	map.cells = text.size()
 	map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

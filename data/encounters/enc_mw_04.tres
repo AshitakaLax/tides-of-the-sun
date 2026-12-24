@@ -7,10 +7,12 @@
 script = ExtResource("2")
 enemy = "en_cable_snake"
 count = 2
+level = 12
 
 [sub_resource type="Resource" id="4"]
 script = ExtResource("2")
 enemy = "en_vine_golem"
+level = 10
 
 [resource]
 script = ExtResource("1")

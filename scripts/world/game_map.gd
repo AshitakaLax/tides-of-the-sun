@@ -13,10 +13,15 @@ const SOLID: PackedStringArray = ["person", "chest", "prop", "save", "lever"]
 @export var dark_when: String = ""
 ## The dial that sets the water of the canal, if there is one.
 @export var level_dial: String = ""
+## The spawn to which a trap sends whoever steps on it, and when the traps are set.
+@export var traps_to: String = ""
+@export var traps_when: String = ""
+## Kind of weather to the conditions under which it is seen.
+@export var weather: Dictionary[String, String] = {}
 @export var cells: Vector2i
 ## One byte for each cell, row by row: 1 where the ground alone can be walked on.
 @export var open_ground: PackedByteArray
-## One letter for each cell, for the sound of steps: sand, grass, wood, stone or water.
+## One letter for each cell, for the sound of steps: sand, grass, wood, stone or water. An x is a trap.
 @export var footing: String = ""
 ## What lies around a room that is smaller than the screen.
 @export var surround := Color("#0F1B33")
@@ -99,6 +104,11 @@ func gear_at(cell: Vector2i) -> GearWheel:
 		if wheel.area.has_point(cell):
 			return wheel
 	return null
+
+
+## Whether somebody who steps on this cell sets off a puff of dust.
+func is_trap(cell: Vector2i) -> bool:
+	return traps_to != "" and footing_at(cell) == "x" and Conditions.met(traps_when)
 
 
 func is_dark() -> bool:
