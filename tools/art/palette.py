@@ -126,3 +126,25 @@ RAMPS |= CAVES
 for _ramp in CAVES.values():
     for _shade in _ramp:
         LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# Lane "city", Brass Quay: painted plaster, wet cobbles, harbor water, terrace stone, neon.
+CITY = {
+    "wall_coral": ["#6c2b3c", "#c2665c", "#e9967a", "#f9bf9d"],  # anchor: base
+    "wall_cream": ["#6d4a48", "#d0ab84", "#f5e3c0", "#fff5de"],  # anchor: base
+    "wall_mint": ["#1f4650", "#4f9488", "#7cc4a4", "#b2e6c6"],  # anchor: base
+    "wall_rose": ["#5b2146", "#b1507e", "#dd7fa0", "#f8b4c4"],
+    "wall_white": ["#5c5474", "#b7b2c4", "#e9e4e2", "#fffcf4"],
+    "cobble": ["#443c4a", "#6f6665", "#8e8578", "#a9a08e", "#c6d2cf"],  # anchor: base
+    "paving": ["#6a5559", "#a8917d", "#c9b598", "#dfcfb0", "#f1e6cc"],
+    "terrace": ["#4b3c4a", "#8f7a70", "#b8a184", "#d6c39d", "#efe2be"],
+    "timber": ["#40293a", "#77544a", "#a27c61", "#c6a07b", "#e2c59d"],
+    "harbor": ["#133f5e", "#1f6285", "#2c7da0", "#4d9fb8", "#a9e2e2"],  # anchor: base
+    "neon_pink": ["#6a1f4e", "#c23a7c", "#ff5fa2", "#ff9fca", "#fff0f6"],  # anchor: base
+    "neon_cyan": ["#12506a", "#1f9dbd", "#4de8ff", "#a9f6ff", "#f2ffff"],  # anchor: base
+    "bougain": ["#4f1b46", "#a23478", "#d9559a", "#f893c2"],
+}
+RAMPS |= CITY
+for _ramp in CITY.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
