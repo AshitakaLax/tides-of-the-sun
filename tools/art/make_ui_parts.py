@@ -299,7 +299,7 @@ ed...ed.
 
 def battle_gauges() -> None:
     """Six bars of 48x5. Shading runs from top to bottom only, because the game cuts any width."""
-    fills = (("#0f1b3a", DEEP, "#1d3463"),
+    fills = (("#0f1b3a", DEEP, DEEP),
              (R["grass"][4], R["grass"][3], R["grass"][1]),
              (R["red"][3], palette.mix(R["red"][2], R["amber"][2], 0.35), R["red"][1]),
              (R["lantern_blue"][3], R["lantern_blue"][2], R["lantern_blue"][1]),
