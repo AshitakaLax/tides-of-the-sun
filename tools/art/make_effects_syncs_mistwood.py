@@ -135,11 +135,11 @@ def zoomies() -> list[np.ndarray]:
     out = []
     # 0: legs first. The rest of them will follow in a moment.
     img = field()
-    for x, y, foot, turn, kind in ((330, 156, PAW_FOOT, 10, "wind"), (318, 134, BOOT_FOOT, 40, "ribbon")):
+    for x, y, foot, turn, kind in ((312, 158, PAW_FOOT, 10, "wind"), (298, 135, BOOT_FOOT, 40, "ribbon")):
         wheel(img, x, y, foot, turn, kind)
         for k in range(3):
             small(img, x + 17 + k * 8, y + 7 - k * 3, puff, 5 - k)
-    big_silk(img, [(330 + t * 34, 128 - steady.sin(t * 7) * 6 - t * 6) for t in along(0, 1, 30)], 5, 3)
+    big_silk(img, [(306 + t * 32, 128 - steady.sin(t * 7) * 6 - t * 6) for t in along(0, 1, 30)], 5, 3)
     out.append(img)
     laps = (
         # his start, his end, her start, her end, reach, lift
