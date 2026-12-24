@@ -477,8 +477,8 @@ def lift_station(turning: int) -> np.ndarray:
 
 
 def lift_wheel(frame: int) -> np.ndarray:
-    """The upper right of the station with the wheel turned a little further: laid over it while the lift runs."""
-    return lift_station(frame)[16:64, 64:96]
+    """The right side of the station with the wheel turned a little further: laid over it while the lift runs."""
+    return lift_station(frame)[16:112, 64:96]
 
 
 # Water ---------------------------------------------------------------------------------------------
