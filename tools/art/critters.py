@@ -80,6 +80,23 @@ wrRrrrRrvw.wv...
 """,
 }
 BEAR = {
+    "crouch": """
+.bb......bb...
+bccb....bccb..
+bcabbbbbbacb..
+.abccccbbba...
+.bcccccbbbba..
+bcccccbbbbba..
+bcecccbebbba..
+bceddddebbba..
+bPddeeddPbba..
+.bddddddbba...
+bcazyyyxacba..
+byyyzyyyyyba..
+.bayyyyxaba...
+cdbyxbyxbcda..
+cdca.aa.acda..
+""",
     "sit": """
 .bb......bb...
 bccb....bccb..
