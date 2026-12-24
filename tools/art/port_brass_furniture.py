@@ -16,7 +16,7 @@ from rooms import AMBER, BRASS, CANVAS, CREAM, DARK, INK, IRON, LEATHER, RED, RO
 from tiles import Page
 
 CORAL, LIME, MINT, SALT, BRICK, HULL, DECK = (RAMP[n] for n in ("room_coral", "room_lime", "room_mint", "room_cream", "room_brick", "old_hull", "old_deck"))
-PINK, NEON, GLOW = RAMP["room_raspberry"], RAMP["neon_cyan"], RAMP["neon_pink"]
+PINK, NEON, GLOW = RAMP["room_raspberry"], RAMP["room_neon_cyan"], RAMP["room_neon_pink"]
 MAHOGANY, BLUE, PLUM, LEAF, WHITE = RAMP["ship_hull"], RAMP["blue"], RAMP["plum"], RAMP["leaf"], RAMP["white"]
 YELLOW = ["#7a4a1e", "#c8922a", "#f3c13a", "#ffe07a"]
 # Ribbons of every color the Dyers have.
@@ -305,7 +305,7 @@ NOTE_BIRD = """
 def note_bird(name: str, frame: int) -> np.ndarray:
     """One of the three notes that flew away: a small bird of light whose tail is a musical note."""
     f = Room(1, 2)
-    r = {"one": RAMP["neon_cyan"], "two": RAMP["neon_pink"], "three": ["#7a4a1e", "#e09a2a", "#ffd050", "#fff0a8", "#fffdf0"]}[name]
+    r = {"one": RAMP["room_neon_cyan"], "two": RAMP["room_neon_pink"], "three": ["#7a4a1e", "#e09a2a", "#ffd050", "#fff0a8", "#fffdf0"]}[name]
     hop = frame % 2
     ink = {"k": r[1], "l": r[4], "m": r[2], "e": r[0], "y": AMBER[2], "f": r[1]}
     return f.raw([f.rays(8, 11 - hop, 6.6, frame * 2, r[2]), f.grid(NOTE_BIRD, ink, 2, 8 - hop, line=False)])

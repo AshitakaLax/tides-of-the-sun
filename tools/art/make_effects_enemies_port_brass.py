@@ -19,7 +19,7 @@ from make_enemies_port_brass import LOWER, LOWER_IN, UPPER, UPPER_IN, tube_glow
 from palette import RAMPS
 
 SIZE = (S, S)
-for _name in ("toy_red", "toy_green", "toy_blue", "brass", "neon_pink", "neon_cyan", "magpie_sheen", "magpie_ink"):
+for _name in ("toy_red", "toy_green", "toy_blue", "brass", "tube_pink", "tube_cyan", "magpie_sheen", "magpie_ink"):
     FX[_name] = RAMPS[_name]
 NOTE = "..oo.\n..ooo\n..o.o\n..o..\n.oo..\nooo..\noo..."
 PAIR = "..oooo\n..o..o\n..o..o\n.oo.oo\nooo.oo\noo...."
@@ -205,7 +205,7 @@ def flicker() -> list[np.ndarray]:
     out = []
 
     def sign(img: np.ndarray, size: float, open_: float, glow: str) -> None:
-        for loop, name, wide in ((LOWER, "neon_cyan", 2.6), (UPPER, "neon_pink", 2.6), ([*LOWER_IN, LOWER_IN[0]], "neon_pink", 1.6), ([*UPPER_IN, UPPER_IN[0]], "neon_cyan", 1.6)):
+        for loop, name, wide in ((LOWER, "tube_cyan", 2.6), (UPPER, "tube_pink", 2.6), ([*LOWER_IN, LOWER_IN[0]], "tube_pink", 1.6), ([*UPPER_IN, UPPER_IN[0]], "tube_cyan", 1.6)):
             if wide < 2 and open_ < 0.6:
                 continue
             for side in (-1, 1):
@@ -218,12 +218,12 @@ def flicker() -> list[np.ndarray]:
         sign(img, size, open_, glow)
         if i >= 2:
             for k, (x, y) in enumerate(((5, 8), (59, 10), (8, 52), (57, 50))):
-                mote(img, x, y, 1 + (k + i) % 2, "neon_pink" if k % 2 else "neon_cyan")
+                mote(img, x, y, 1 + (k + i) % 2, "tube_pink" if k % 2 else "tube_cyan")
         out.append(img)
     for i in range(4):  # what the eyes still see
         img = frame()
         for k, (x, y, r) in enumerate(((21, 21, 10), (44, 24, 9), (31, 39, 8))):
-            name = ("neon_pink", "neon_cyan", "neon_pink")[k]
+            name = ("tube_pink", "tube_cyan", "tube_pink")[k]
             r = r - i * 1.4
             y -= i * 1.6
             wide = 2.4 - i * 0.4

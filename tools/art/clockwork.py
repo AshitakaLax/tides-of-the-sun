@@ -124,7 +124,7 @@ def blade(size: Size, base: Point, angle: float, long: float, wide: float, ramp:
     return lined(img)
 
 
-def beam(size: Size, a: Point, b: Point, wide: float, ramp: str = "timber", bands: tuple[float, ...] = (), grain: int = 0) -> np.ndarray:
+def beam(size: Size, a: Point, b: Point, wide: float, ramp: str = "crane_timber", bands: tuple[float, ...] = (), grain: int = 0) -> np.ndarray:
     """A squared timber with a lit upper edge, a few long grain lines and iron bands at parts of its length."""
     colors = RAMP[ramp]
     dx, dy = b[0] - a[0], b[1] - a[1]
@@ -147,7 +147,7 @@ def beam(size: Size, a: Point, b: Point, wide: float, ramp: str = "timber", band
         off = h * (0.35 - 0.55 * (k % 2))
         line = tube(size, [(a[0] + ux * t + px * off, a[1] + uy * t + py * off) for t in (t0, t0 + n * 0.16)], [0.9, 0.9])
         pixel.paint(img, line & mask, colors[1 if k % 3 else 3])
-    iron = RAMP["iron" if ramp == "timber" else "iron_far"]
+    iron = RAMP["iron" if ramp == "crane_timber" else "iron_far"]
     for t in bands:
         band = quad(n * t - 2, n * t + 2, h + 0.8, -h - 0.8)
         pixel.paint(img, band, iron[2])

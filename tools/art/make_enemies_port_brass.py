@@ -295,7 +295,7 @@ def moth(p: Moth) -> np.ndarray:
     out = pixel.new(*N)
 
     def wing(side: int, far: bool) -> None:
-        for points, inner, name in ((LOWER, LOWER_IN, "neon_cyan"), (UPPER, UPPER_IN, "neon_pink")):
+        for points, inner, name in ((LOWER, LOWER_IN, "tube_cyan"), (UPPER, UPPER_IN, "tube_pink")):
             shaped = []
             for loop in (points, inner):
                 shaped.append([(x * side * p.flap * (0.62 if far else 1.06), y * p.down) for x, y in loop])
@@ -307,7 +307,7 @@ def moth(p: Moth) -> np.ndarray:
             pixel.paint(out, net & (out[..., 3] == 0), RAMP["iron_far"][2] if not far else RAMP["iron_far"][1])
             tube_glow(out, tube(N, place[0], [2.2] * len(points)), name, p.glow, far)
             if p.flap > 0.45:
-                tube_glow(out, tube(N, [*place[1], place[1][0]], [1.5] * (len(inner) + 1)), "neon_cyan" if name == "neon_pink" else "neon_pink", p.glow, far)
+                tube_glow(out, tube(N, [*place[1], place[1][0]], [1.5] * (len(inner) + 1)), "tube_cyan" if name == "tube_pink" else "tube_pink", p.glow, far)
 
     wing(1, True)
     f = []
@@ -326,7 +326,7 @@ def moth(p: Moth) -> np.ndarray:
     for a, b in ((-1.6, -4), (2, 4.4)):
         feeler = tube(N, [(head[0] + a, head[1] - 3), (head[0] + b * 0.8, head[1] - 9), (head[0] + b * 1.7, head[1] - 11)], [1.2, 1.2, 1.2])
         img = pixel.new(*N)
-        tube_glow(img, feeler, "neon_cyan", p.glow)
+        tube_glow(img, feeler, "tube_cyan", p.glow)
         f.append(img)
     f.append(lined(bulk(ball(N, head, 5.2), RAMP["limewash"], deep=2, lit=1)))
     looks = {"on": "kkk.kk\nkWk.Wk\nkkk.kk", "off": "......\n......\nkkk.kk", "hurt": "k....k\n.k..k.\nk....k"}[p.eye]
@@ -336,7 +336,7 @@ def moth(p: Moth) -> np.ndarray:
     f = [lined(bulk(ball(N, (cx - 1.4, cy), 2.6), BRASS, deep=1, lit=1))]
     pixel.over(out, pixel.stack(f, LINE))
     for k, spot in enumerate(p.glints):
-        sparks(out, (spot,), "neon_pink" if k % 2 else "neon_cyan")
+        sparks(out, (spot,), "tube_pink" if k % 2 else "tube_cyan")
     if p.crack:
         pixel.paint(out, tube(N, [(cx - 17, cy - 9), (cx - 14, cy - 7), (cx - 15, cy - 4)], [1, 1, 1]), "#ffffff")
     sparks(out, p.sparks)
@@ -784,13 +784,13 @@ def moth_field() -> list[np.ndarray]:
         img = pixel.new(*F)
         cx, cy = 12.5, 12.5 + dy
         for side, far in ((1, True), (-1, False)):
-            for loop, name in ((LOWER, "neon_cyan"), (UPPER, "neon_pink")):
+            for loop, name in ((LOWER, "tube_cyan"), (UPPER, "tube_pink")):
                 points = [(cx + side * (0.8 + x * 0.46 * flap * (0.8 if far else 1)), cy + y * 0.5) for x, y in loop]
                 tube_glow(img, tube(F, points, [1.5] * len(points)), name, "on", far)
         body = [lined(bulk(tube(F, [(cx, cy - 1), (cx - 0.4, cy + 5)], [4, 2.4]), IRON, deep=1, lit=1)), lined(bulk(ball(F, (cx + 0.6, cy - 3), 2.9), RAMP["limewash"], deep=1, lit=1)),
                 stamp(F, "X.X", {"X": IRON[0]}, cx, cy - 3, line=False)]
         for a, b in ((-0.6, -2.6), (1.8, 3.8)):
-            body.insert(0, flat(tube(F, [(cx + a, cy - 5), (cx + b, cy - 9)], [1, 1]), RAMP["neon_cyan"][2]))
+            body.insert(0, flat(tube(F, [(cx + a, cy - 5), (cx + b, cy - 9)], [1, 1]), RAMP["tube_cyan"][2]))
         pixel.over(img, pixel.stack(body, LINE))
         out.append(img)
     return out

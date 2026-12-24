@@ -14,7 +14,7 @@ from make_tiles_verbena_interior import Room as SmallRoom
 from tiles import PAD, T
 
 OWN = ("room_coral", "room_cream", "room_mint", "room_lime", "room_brick", "parquet", "cement_tile", "flagstone", "old_deck",
-       "old_hull", "ship_deck", "ship_hull", "room_raspberry", "neon_pink", "neon_cyan")
+       "old_hull", "ship_deck", "ship_hull", "room_raspberry", "room_neon_pink", "room_neon_cyan")
 for _name in OWN:
     for _shade in RAMP[_name]:
         LINE[pixel.rgb(_shade)] = RAMP[_name][0]

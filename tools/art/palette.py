@@ -75,9 +75,24 @@ RAMPS: dict[str, list[str]] = {
 
 # The dark outline that belongs to every shade.
 LINE_OF: dict[tuple[int, int, int], str] = {}
-for _ramp in RAMPS.values():
-    for _shade in _ramp:
-        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+def _outline(ramps: dict[str, list[str]]) -> None:
+    for ramp in ramps.values():
+        for shade in ramp:
+            LINE_OF.setdefault(rgb(shade), ramp[0])
+
+
+def _add(ramps: dict[str, list[str]], with_line: bool = True) -> None:
+    """More ramps, for some of the pictures. A name can be given only once."""
+    twice = RAMPS.keys() & ramps.keys()
+    assert not twice, f"two ramps have the same name: {twice}"
+    RAMPS.update(ramps)
+    if with_line:
+        _outline(ramps)
+
+
+_outline(RAMPS)
 
 
 def mix(a: str, b: str, part: float) -> str:
@@ -122,10 +137,7 @@ CAVES = {
     "turtle_shell": ["#44302e", "#7a5a35", "#a98446", "#d3b566", "#ece0a8"],
     "moss_dark": ["#26343f", "#3b4d53", "#566964", "#788a7c"],
 }
-RAMPS |= CAVES
-for _ramp in CAVES.values():
-    for _shade in _ramp:
-        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+_add(CAVES)
 
 
 # The people of Port Brass: dark brown skin, copper, and oilskins in signal yellow.
@@ -134,10 +146,7 @@ HARBOR_PEOPLE = {
     "copper": ["#53241f", "#a04a2b", "#d97b45", "#ffb884", "#ffe9cc"],
     "oilskin": ["#5b371f", "#b57a26", "#f3c13a", "#ffe58a"],  # anchor: base, signal yellow of Gullrest
 }
-RAMPS |= HARBOR_PEOPLE
-for _ramp in HARBOR_PEOPLE.values():
-    for _shade in _ramp:
-        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+_add(HARBOR_PEOPLE)
 
 
 # Corin: his hair, sailor's coat and its embroidery, vest and trousers. No crimson before b16.
@@ -148,10 +157,7 @@ CORIN = {
     "harbor_vest": ["#231e2b", "#46424f", "#65606d", "#8d8893"],
     "harbor_slops": ["#241d28", "#3e343c", "#574a50", "#776a6c"],
 }
-RAMPS |= CORIN
-for _ramp in CORIN.values():
-    for _shade in _ramp:
-        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+_add(CORIN)
 
 
 # Tessa's ribbon runs from pink to lilac, her teacup bear is honey brown, and the
@@ -164,13 +170,10 @@ RIBBONS = {
     "quay_cream": ["#6d5550", "#cdb28c", "#f5e3c0", "#fff7e2"],  # anchor: base
     "quay_mint": ["#24545a", "#549780", "#7cc4a4", "#b4e6ca"],  # anchor: base
 }
-RAMPS |= RIBBONS
-for _ramp in RIBBONS.values():
-    for _shade in _ramp:
-        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+_add(RIBBONS)
 
 
-# Lane tessa: her hair, vest, bows, lapels and the ribbon that runs from pink to lilac.
+# Tessa: her hair, vest, bows, lapels and the ribbon that runs from pink to lilac.
 TESSA = {
     "hair_caramel": ["#4d2623", "#8f5630", "#c28547", "#e6b36a", "#f9dc9f"],
     "raspberry": ["#571a3a", "#a93560", "#dc5c7f", "#f799a6", "#ffcfd0"],
@@ -178,10 +181,7 @@ TESSA = {
     "ribbon": ["#54357c", "#a56bc4", "#dc9fe0", "#fbd3f0", "#fff3fb"],
     "lapel": ["#1f3f5c", "#3a7a9c", "#62b0c6", "#a9e2e4"],
 }
-RAMPS |= TESSA
-for _ramp in TESSA.values():
-    for _shade in _ramp:
-        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+_add(TESSA)
 
 
 # The enemies of Port Brass: tin and enamel of the Magpie, faded toy paint, neon tubes, timber of the crane.
@@ -192,19 +192,16 @@ BRASS_ENEMIES = {
     "toy_red": ["#4a1a2e", "#93374a", "#c65a55", "#e88f74", "#ffd2ae"],
     "toy_green": ["#1c3b3f", "#3a7261", "#68a57c", "#a4cf98", "#e2f3c4"],
     "toy_blue": ["#23305c", "#43639c", "#6d97c4", "#a5cbe0", "#e4f6f6"],
-    "neon_pink": ["#6b1f5c", "#c22f85", "#ff5fa2", "#ffa6cb", "#fff0f6"],  # anchor: base
-    "neon_cyan": ["#134f78", "#1b9cc4", "#4de8ff", "#aef6ff", "#f2ffff"],  # anchor: base
-    "timber": ["#2e1a26", "#5a3530", "#8a5638", "#b98150", "#e0b27c"],
+    "tube_pink": ["#6b1f5c", "#c22f85", "#ff5fa2", "#ffa6cb", "#fff0f6"],  # anchor: base
+    "tube_cyan": ["#134f78", "#1b9cc4", "#4de8ff", "#aef6ff", "#f2ffff"],  # anchor: base
+    "crane_timber": ["#2e1a26", "#5a3530", "#8a5638", "#b98150", "#e0b27c"],
     "timber_far": ["#2e1a26", "#452a2c", "#653f32", "#85583c"],
     "dark_brass": ["#38202a", "#6f4426", "#a8722f", "#d6a349", "#f8dd8c"],
 }
-RAMPS |= BRASS_ENEMIES
-for _ramp in BRASS_ENEMIES.values():
-    for _shade in _ramp:
-        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+_add(BRASS_ENEMIES)
 
 
-# Lane coast: Port Brass outside the city, Gullrest and the Windrunner.
+# Port Brass outside the city, Gullrest and the Windrunner.
 COAST = {
     "harbor_deep": ["#143c5e", "#1f6087", "#2c7da0", "#519fbd", "#a9d8df"],  # anchor: base
     "harbor_shallow": ["#2a7a92", "#3f9bab", "#5cb6b9", "#97d6ca", "#e8f8ea"],
@@ -224,10 +221,7 @@ COAST = {
     "straw": ["#6f5b36", "#9f8646", "#c6ab5d", "#e1cd84", "#f5eab8"],
     "sailcloth": ["#5a4f57", "#a89d94", "#d3c9b5", "#efe7d2", "#fffaf0"],
 }
-RAMPS |= COAST
-for _ramp in COAST.values():
-    for _shade in _ramp:
-        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+_add(COAST)
 
 
 # Brass Quay: painted plaster, wet cobbles, harbor water, terrace stone, neon.
@@ -246,13 +240,12 @@ CITY = {
     "neon_cyan": ["#12506a", "#1f9dbd", "#4de8ff", "#a9f6ff", "#f2ffff"],  # anchor: base
     "bougain": ["#4f1b46", "#a23478", "#d9559a", "#f893c2"],
 }
-RAMPS |= CITY
-for _ramp in CITY.values():
-    for _shade in _ramp:
-        LINE_OF.setdefault(rgb(_shade), _ramp[0])
-# Lane rooms: the rooms of Port Brass and the Windrunner. `rooms.py` gives their shades an outline, so
+_add(CITY)
+
+
+# The rooms of Port Brass and the Windrunner. `rooms.py` gives their shades an outline, so
 # that no picture depends on the order in which ramps are added here.
-RAMPS |= {
+ROOMS = {
     "room_coral": ["#6a2d3b", "#c56f5d", "#ea977b", "#f8bfa2"],
     "room_cream": ["#7b5f57", "#cfb48f", "#f4e2be", "#fff5dc"],
     "room_mint": ["#24504c", "#569b81", "#7dc5a3", "#b5e5c9"],
@@ -266,6 +259,7 @@ RAMPS |= {
     "ship_deck": ["#5e3d38", "#a9754f", "#c79465", "#ddb07c"],
     "ship_hull": ["#2d1a28", "#55302f", "#7c4736", "#a76847", "#cd9060"],
     "room_raspberry": ["#4b1a38", "#96355c", "#cf5f7c", "#f09aa4"],
-    "neon_pink": ["#7a1f55", "#d93c86", "#ff62a4", "#ffb3d2", "#fff0f7"],
-    "neon_cyan": ["#155070", "#22a3c8", "#4fe6fb", "#b6f8ff", "#f4ffff"],
+    "room_neon_pink": ["#7a1f55", "#d93c86", "#ff62a4", "#ffb3d2", "#fff0f7"],
+    "room_neon_cyan": ["#155070", "#22a3c8", "#4fe6fb", "#b6f8ff", "#f4ffff"],
 }
+_add(ROOMS, with_line=False)

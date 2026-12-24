@@ -24,7 +24,7 @@ from rig import Point, between
 W, H = 160, 160
 SIZE = (W, H)
 GROUND = H - 2
-TIMBER, BRASS, DARK, IRON, FAR, STEEL, ROCK = (RAMP[n] for n in ("timber", "brass", "dark_brass", "iron", "iron_far", "steel", "rock"))
+TIMBER, BRASS, DARK, IRON, FAR, STEEL, ROCK = (RAMP[n] for n in ("crane_timber", "brass", "dark_brass", "iron", "iron_far", "steel", "rock"))
 MINT = ["#1f3d45", "#4b8478", "#7cc4a4", "#a9dfc0", "#d6f3dc"]
 for shade in MINT:
     LINE.setdefault(pixel.rgb(shade), MINT[0])
@@ -104,7 +104,7 @@ def leg(hip: Point, foot: Point, far: bool) -> list[np.ndarray]:
     d = math.dist(hip, foot)
     side = -1 if foot[0] < hip[0] else 1
     knee = between(hip, foot, -side * math.sqrt(max(18.5 ** 2 - (d / 2) ** 2, 1.5)))
-    ramp = "timber_far" if far else "timber"
+    ramp = "timber_far" if far else "crane_timber"
     fx, fy = foot
     metal = FAR if far else IRON
     layers = [beam(SIZE, hip, knee, 8 if far else 10, ramp, grain=0 if far else 2), beam(SIZE, knee, (fx, fy - 5), 7 if far else 9, ramp, grain=0 if far else 2),
@@ -125,8 +125,8 @@ def lattice(a: tuple[Point, Point], b: tuple[Point, Point], rail: float, brace: 
         layers.append(beam(SIZE, way(a, t0), way(b, t1), brace, "timber_far"))
         layers.append(beam(SIZE, way(b, t0), way(a, t1), brace, "timber_far"))
     bands = tuple(i / count for i in range(1, count))
-    layers.append(beam(SIZE, *b, rail, "timber", bands, grain=2))
-    layers.append(beam(SIZE, *a, rail, "timber", bands, grain=3))
+    layers.append(beam(SIZE, *b, rail, "crane_timber", bands, grain=2))
+    layers.append(beam(SIZE, *a, rail, "crane_timber", bands, grain=3))
     return layers
 
 
@@ -638,7 +638,7 @@ def small(i: int) -> np.ndarray:
     turn = i * 18
     at = lambda x, y: (x, y + dy)
     layers = []
-    for x0, x1, ramp in ((9, 14, "timber"), (18, 23, "timber")):
+    for x0, x1, ramp in ((9, 14, "crane_timber"), (18, 23, "crane_timber")):
         layers.append(beam(F, (x0, -4), at(x1, 21), 3.4, ramp))
     layers.insert(0, beam(F, (9, 2), at(22, 12), 2, "timber_far"))
     layers.insert(0, beam(F, (19, 2), at(12, 14), 2, "timber_far"))
@@ -646,7 +646,7 @@ def small(i: int) -> np.ndarray:
     for hip, foot in (((18, 40), (18, 44)), ((29, 40), (31, 44))):
         layers.append(beam(F, at(*hip), foot, 3, "timber_far"))
         layers.append(lined(flat(tube(F, [(foot[0] - 2, foot[1]), (foot[0] + 2, foot[1])], [2.4, 2.4]), FAR[2])))
-    layers.append(beam(F, at(22, 20), at(43, 5), 3, "timber"))
+    layers.append(beam(F, at(22, 20), at(43, 5), 3, "crane_timber"))
     layers.append(beam(F, at(28, 20), at(44, 8), 2.4, "timber_far"))
     sway = (0, -1, -1, 0)[i]
     layers.append(rope(F, [at(44.4, 6), (44 + sway * 0.6, 14 + dy)], 1.2))
@@ -671,7 +671,7 @@ def small(i: int) -> np.ndarray:
     layers.append(lined(flat(ball(F, c, 5.4), DARK[2])))
     layers.append(stamp(F, ".k.k.kR\nk....R.\n..wwR.k\nkwkRkw.\n..Rww.k\n.R.....\nR.k.k.k", {"k": DARK[0], "w": RAMP["cream"][3], "R": RED[2]}, c[0] - 3.5, c[1] - 3.5, line=False))
     for hip, knee, foot in (((14, 41), (9, 42), (9, 46)), ((33, 41), (37.4, 42), (38, 46))):
-        layers.append(beam(F, at(*hip), knee, 3.6, "timber"))
+        layers.append(beam(F, at(*hip), knee, 3.6, "crane_timber"))
         layers.append(lined(bulk(tube(F, [knee, foot], [3, 3]), TIMBER, deep=1, lit=0)))
         layers.append(lined(flat(poly(F, [(foot[0] - 3.4, 44), (foot[0] + 3.4, 44), (foot[0] + 4.4, 47), (foot[0] - 4.4, 47)]), IRON[2])))
         layers.append(lined(flat(ball(F, knee, 2), IRON[3])))

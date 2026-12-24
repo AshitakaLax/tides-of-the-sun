@@ -1,0 +1,20 @@
+{
+ "frame": [
+  64,
+  48
+ ],
+ "rows": [
+  "verbena_cay",
+  "port_brass",
+  "mistwood_isle",
+  "crownhaven_atoll",
+  "starlight_shoals",
+  "obsidian_channel",
+  "mount_ignis"
+ ],
+ "columns": [
+  "hidden",
+  "known",
+  "chosen"
+ ]
+}
