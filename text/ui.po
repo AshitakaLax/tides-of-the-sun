@@ -247,6 +247,21 @@ msgstr "Asleep"
 msgid "status.bound"
 msgstr "Bound"
 
+msgid "menu.party"
+msgstr "Party"
+
+msgid "party.pick"
+msgstr "Four can fight. Pick two to change places."
+
+msgid "party.with_whom"
+msgstr "Who changes places with {name}?"
+
+msgid "party.active"
+msgstr "In battle"
+
+msgid "party.bench"
+msgstr "On the bench"
+
 msgid "menu.items"
 msgstr "Items"
 
@@ -414,6 +429,24 @@ msgstr "Leave"
 
 msgid "shop.have"
 msgstr "You have {count}."
+
+msgid "shop.buy"
+msgstr "Buy"
+
+msgid "shop.sell"
+msgstr "Sell"
+
+msgid "shop.nothing_to_sell"
+msgstr "Nothing in the bag that a shop would buy."
+
+msgid "shop.worn_by"
+msgstr "{name} wears it"
+
+msgid "shop.no_change"
+msgstr "no change"
+
+msgid "shop.discount"
+msgstr "{count} marks  (15% off)"
 
 msgid "goal.sq_runaway_shell_bots.0"
 msgstr "Hear what Marrow and Bastian have to say in the pumpkin field."

@@ -9,7 +9,9 @@ const LOOKS: Dictionary[String, Array] = {
 	"champ": [["champ_unlit", "!kindled_verbena"], ["champ_default", ""]],
 	"sophie": [["sophie_unlit", "!kindled_verbena"], ["sophie_ironwood", "sq_missing_bone_cracker_done"],
 			["sophie_default", ""]],
-	"caelen": [["caelen_pier", ""]],
+	"caelen": [["caelen_default", "port_brass_open"], ["caelen_pier", ""]],
+	"tessa": [["tessa_default", ""]],
+	"corin": [["corin_harbor", ""]],
 }
 const SPECIAL := "res://assets/characters/%s/special.png"
 const TALL := Vector2i(32, 48)

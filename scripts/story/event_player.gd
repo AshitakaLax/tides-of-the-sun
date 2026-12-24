@@ -80,7 +80,7 @@ func _end_scene() -> void:
 	world.scene_drain = null
 	world.scene_night = null
 	world.refresh()
-	if world.party.size() != GameSession.party.active().size():
+	if not world.walks_as_it_should():
 		world.gather(world.ellie().position, world.ellie().facing)
 	await world.curtain(0.0, RESTS["fade"])
 

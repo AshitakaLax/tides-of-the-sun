@@ -223,12 +223,18 @@ func is_busy() -> bool:
 	return _busy > 0
 
 
+## False after somebody joined, left or changed places with the bench.
+func walks_as_it_should() -> bool:
+	var ids := party.map(func(walker: Walker) -> String: return walker.id)
+	return ids == GameSession.party.walkers().map(func(member: PartyMember) -> String: return member.id)
+
+
 ## Puts the whole party on one spot, Ellie in front.
 func gather(point: Vector2, facing: String) -> void:
 	for walker: Walker in party:
 		walker.queue_free()
 	party.clear()
-	for member: PartyMember in GameSession.party.active():
+	for member: PartyMember in GameSession.party.walkers():
 		var walker := Walker.new(member.id)
 		walker.set_sheet(CastArt.field(member.id))
 		walker.position = point
@@ -602,6 +608,8 @@ func open_menu() -> void:
 	if leaving[0]:
 		left_for_title.emit()
 		return
+	if not walks_as_it_should():
+		gather(ellie().position, ellie().facing)
 	unlock()
 
 

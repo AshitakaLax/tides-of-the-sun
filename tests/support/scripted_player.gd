@@ -178,6 +178,6 @@ func _beside(thing: MapThing) -> Vector2i:
 
 func _shop(screen: ShopScreen) -> void:
 	for entry: ShopEntry in screen.on_sale():
-		if shopping.has(entry.item) and not bought.has(entry.item) and ShopScreen.buy(entry):
+		if shopping.has(entry.item) and not bought.has(entry.item) and screen.buy(entry):
 			bought.append(entry.item)
 	screen.closed.emit()
