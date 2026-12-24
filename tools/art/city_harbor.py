@@ -132,11 +132,11 @@ def crane(right: bool) -> np.ndarray:
     return f.done(layers, (45, 157, 34, 3))
 
 
-def crane_gear(frame: int, right: bool) -> np.ndarray:
+def crane_gear(frame: int) -> np.ndarray:
     """The big wheel beside a crane's king post, which never stops. Its picture is laid over the crane:
     two columns in from the left for `crane`, three for `crane_left`."""
     f = Town(3, 7)
-    return f.done([f.brass_gear(25 if right else 23, 14, 13, 12, frame * 30 / 4 * (1 if right else -1))])
+    return f.done([f.brass_gear(24, 14, 13, 12, frame * 30 / 4)])
 
 
 def _dots(f: Town, a: tuple[float, float], b: tuple[float, float], color: str) -> np.ndarray:
