@@ -35,25 +35,26 @@ def tumbao(text: str) -> Part:
 
 def guajeo(text: str, pattern: str = ". 2 . 1 . 3 . 2 3 . 1 2 . 3 . 4") -> Part:
     """What the tres plays all day long: broken chords around the clave, a little early as well."""
-    return pick(chords(text), pattern, "C4", "1/4", "1/4").short("1/2")
+    line = pick(chords(text), pattern, "C4", "1/4", "1/4").short("1/2")
+    return line.accents("...x.x..x....x.x", "1/4", 1.2, 0.85)
 
 
 def mus_port_brass() -> Song:
     """A quick son with trumpet and tres, and a clock that keeps the time. No bells: they are silent."""
     s = Song("mus_port_brass", 118, -7, "F major", "intro 4, A 8, A' 8, B 8, break 4, C 16, A'' 8", {
         "trumpet": Channel("trumpet", 0, 0.1, 0.3, True),
-        "mute": Channel("muted_trumpet", -5, -0.45, 0.35, True),
-        "tres": Channel("tres", -4, 0.4, 0.2),
+        "mute": Channel("muted_trumpet", -6, -0.45, 0.35, True),
+        "tres": Channel("tres", -6, 0.4, 0.2),
         "guitar": Channel("nylon_guitar", -10, -0.4, 0.15),
         "bass": Channel("plucked_bass", -4, 0.0, 0.05),
         "bongo": Channel("drums", -9, -0.2, 0.12),
-        "clock": Channel("drums", -10, 0.55, 0.12),
+        "clock": Channel("drums", -8, 0.55, 0.12),
         "wood": Channel("drums", -12, -0.6, 0.2),
     }, echo_time=0.19)
 
     def band(text: str, bars: int, wood: str = CLAVE, fill: str = "", clock: str = "tsTstsTs") -> dict[str, Part]:
         return {"tres": guajeo(text), "bass": tumbao(text),
-                "guitar": pick(chords(text), "x 1 2 1 x 2 3 2", "C4").short("1/2"),
+                "guitar": pick(chords(text), "x 1 2 2 x 2 3 1", "C4").short("1/2"),
                 "bongo": drums("H.hhH.lhH.hhH.Lh", BONGO, bars, fill=fill),
                 "clock": drums(clock * 2, CLOCK, bars), "wood": drums(wood, WOOD, bars)}
 
@@ -75,7 +76,7 @@ def mus_port_brass() -> Song:
 
     # The street in the shade: the tres sings, the clock is close, the trumpets answer over the wall
     b = PORT_BRASS_CHORDS_B
-    s.add(b, tres=tune(PORT_BRASS_TUNE_B).vel(1.35), guitar=pick(chords(b), "0 1 2 3 2 1 2 3", "E3").vel(1.2),
+    s.add(b, tres=tune(PORT_BRASS_TUNE_B).vel(1.7), guitar=pick(chords(b), "0 1 2 3 2 1 2 3", "E3").vel(1.2),
           bass=bass(chords(b), "R . . 5 . . 8 .", "C2"), bongo=drums("h...h.l.h...h.L.", BONGO, 8, fill="h.h.H.h.HhHhLlSS"),
           clock=drums("t.T.t.T.t.T.t.T.", CLOCK, 8).vel(1.2), wood=drums(CLAVE, WOOD, 8).vel(0.6),
           mute=tune("""-:4 | -:2.5 G#5:.5 B5:.5 D6:.5 | C6:1.5 -:2.5 | -:2.5 G5:.5 B5:.5 D6:.5 | C6:1.5 -:2.5 |
@@ -101,7 +102,7 @@ def mus_port_brass() -> Song:
     c = " | ".join([ask] * 4)
     answer = "E5:.75 G5:.75 A5:1 F5:.5 C6:1 | B5:.75 G5:.75 A5:1.5 -:1"
     below = "C5:.75 E5:.75 F5:1 C5:.5 A5:1 | G5:.75 D5:.75 F5:1.5 -:1"
-    calls = ["G5:.5 C6:.5 E6:1 C6:.5 A5:.5 C6:1 | D6:1.5 C6:.5 A5:1 -:1",
+    calls = ["G5:.5 C6:.5 E6:1 C6:.5 A5:.5 C6:1 | D6:1.5 B5:.5 A5:1 -:1",
              "E6:.75! E6:.75! C6:.5 A5:.5 C6:.5 F5:1 | B5:.5 D6:1 B5:.5 C6:1 -:1",
              "C6:.5! C6:.25 C6:.25 E6:.5 C6:.5 F6:1 C6:.5 A5:.5 | D6:.5! D6:.25 D6:.25 B5:.5 G5:.5 A5:1 -:1",
              "E5:.5 G5:.5 C6:.5 E6:.5 F6:1.5! E6:.5 | D6:1.5! B5:.5 C6:1 -:1"]
@@ -123,11 +124,11 @@ def mus_gullrest() -> Song:
     """The same tune, slow, on an accordion on somebody's porch. Gulls, water and a hammer far away."""
     s = Song("mus_gullrest", 74, -10, "D major", "intro 2, A 8, B 8, A' 8, coda 4", {
         "accordion": Channel("accordion", 0, 0.1, 0.35, True),
-        "second": Channel("accordion", -9, -0.3, 0.4, True),
+        "second": Channel("accordion", -7, -0.3, 0.4, True),
         "guitar": Channel("nylon_guitar", -6, 0.35, 0.3),
         "bass": Channel("plucked_bass", -6, 0.0, 0.15),
         "drum": Channel("drums", -14, -0.2, 0.3),
-        "yard": Channel("drums", -19, 0.7, 1.4),
+        "yard": Channel("drums", -15, 0.7, 1.4),
         "sea": Channel("drums", -17, -0.6, 0.5),
     }, echo_time=0.33, room=1.5)
 
@@ -174,7 +175,7 @@ def mus_undertow() -> Song:
     s = Song("mus_undertow", 132, -2, "C Dorian", "intro 4, A 8, A' 8, B 8, break 4, C 8 (A backwards), A'' 8", {
         "clarinet": Channel("clarinet", 0, -0.1, 0.4, True),
         "box": Channel("music_box", -3, 0.4, 0.5, True),
-        "wheel": Channel("marimba", -5, 0.25, 0.25),
+        "wheel": Channel("marimba", -7, 0.25, 0.25),
         "small": Channel("tres", -10, -0.55, 0.25),
         "bass": Channel("plucked_bass", -5, 0.0, 0.1),
         "strings": Channel("strings", -13, -0.3, 0.35),
@@ -190,14 +191,12 @@ def mus_undertow() -> Song:
 
     # One wheel after another begins to turn
     one = "Dm | Dm | Dm | Dm"
-    turning = _wheels(one)
     s.add(one, intro=True, teeth=teeth(4), cogs=rest(1, 5) + cogs(3),
           wheel=rest(2, 5) + _wheels("Dm | Dm")["wheel"], small=rest(3, 5) + _wheels("Dm")["small"],
           bass=rest(3, 5) + _wheels("Dm")["bass"])
-    del turning
 
     a = "Dm | Dm | G/D | Dm | F | C | Bb | A7"
-    question = tune("""A4:1.5 D5:.5 C5:1 A4:2 | F4:1 A4:1 G4:1 D4:2 | B4:1.5 D5:.5 C5:1 B4:2 | A4:3 -:2 |
+    question = tune("""A4:1.5 D5:.5 C5:1 A4:2 | F4:1 A4:1 G4:1 D4:2 | B4:1.5 D5:.5 E5:1 D5:2 | A4:3 -:2 |
         A4:1.5 C5:.5 D5:1 C5:2 | G4:1 C5:1 D5:1 E5:2 | F5:1.5 D5:.5 Bb4:1 F4:2 | E4:1 G4:1 C#5:1 E5:2""", 5)
     s.add(a, **_wheels(a), cogs=cogs(8), teeth=teeth(8, "t.tTt.tTr."), clarinet=question.up(-12))
     counter = tune("""-:3 F5:.5 E5:.5 D5:1 | -:3 A5:.5 G5:.5 F5:1 | -:3 G5:.5 F5:.5 D5:1 | -:2 D5:.5 E5:.5 F5:1 A5:1 |
@@ -210,8 +209,8 @@ def mus_undertow() -> Song:
     h = chords(b, 5)
     s.add(b, wheel=pick(h, "0 1 2 3 2 1 2 3 2 1", "D4").accents("x..x..x.x."), bass=bass(h, "R . 3 . 5 . R . 5 .", "D2"),
           strings=hold(h, 1, "D3"), cogs=cogs(8, "K..k..C..."), teeth=teeth(8, "t.tTr....."),
-          clarinet=tune("""F5:1 E5:.5 D5:.5 C5:1 A4:2 | B4:1.5 D5:.5 F5:1 D5:2 | E5:1 D5:.5 C5:.5 B4:1 G4:2 |
-          A4:1.5 C5:.5 E5:1 C5:2 | D5:1 C5:.5 Bb4:.5 A4:1 F4:2 | G4:1.5 Bb4:.5 D5:1 Bb4:2 |
+          clarinet=tune("""F5:1 E5:.5 D5:.5 C5:1 A4:2 | B4:1.5 D5:.5 F5:1 D5:2 | E5:1 D5:.5 C5:.5 A4:1 G4:2 |
+          A4:1.5 C5:.5 E5:1 C5:2 | D5:1 C5:.5 Bb4:.5 G4:1 F4:2 | G4:1.5 Bb4:.5 D5:1 Bb4:2 |
           C#5:1 B4:.5 A4:.5 G4:1 E4:2 | D4:3 -:2""", 5),
           box=tune("""-:5 | -:5 | -:5 | -:3 C6:.5 A5:.5 F5:1 | -:5 | -:3 Bb5:.5 G5:.5 E5:1 | -:5 | -:3 A5:.5 F5:.5 D5:1""", 5))
 
@@ -242,11 +241,11 @@ def mus_theme_tessa() -> Song:
     s = Song("mus_theme_tessa", 152, -3, "A major", "intro 2, A 8, A' 8, B 8, C 8 (tender), A'' 8", {
         "accordion": Channel("accordion", 0, 0.1, 0.25, True),
         "second": Channel("accordion", -8, -0.4, 0.3, True),
-        "bells": Channel("hand_bell", -7, 0.45, 0.4, True),
+        "bells": Channel("hand_bell", -6, 0.45, 0.4, True),
         "chop": Channel("nylon_guitar", -9, -0.3, 0.15),
         "chop_high": Channel("nylon_guitar", -10, 0.3, 0.15),
         "bass": Channel("plucked_bass", -4, 0.0, 0.05),
-        "claps": Channel("drums", -8, -0.55, 0.25),
+        "claps": Channel("drums", -6, -0.55, 0.25),
         "drum": Channel("drums", -9, 0.15, 0.12),
     }, swing=0.24, echo_time=0.2)
 
@@ -326,8 +325,7 @@ def mus_theme_corin() -> Song:
         C5:2 E5:1 C5:1 G4:1 G4:1 | F5:2 C5:1 A5:1 G5:1 F5:1 | E5:1 C5:1 G4:1 B4:1 D5:1 G4:1 | E4:3 -:3""", 6))
 
     # The first time, the tres answers the open end with the hook, as if to ask: are you coming?
-    first = jig(CORIN_CHORDS_B)
-    s.add(CORIN_CHORDS_B, **first, fiddle=tune(CORIN_TUNE_B, 6),
+    s.add(CORIN_CHORDS_B, **jig(CORIN_CHORDS_B), fiddle=tune(CORIN_TUNE_B, 6),
           accordion=hold(chords(CORIN_CHORDS_B, 6), 1, "G4"),
           answer=tune(f"""A4:3 C5:3 | G4:3 B4:3 | A4:3 F4:3 | E4:3 G4:3 | A4:3 D5:3 | B4:3 D5:3 | C5:3 G4:3 | {CORIN_HOOK}""", 6))
 

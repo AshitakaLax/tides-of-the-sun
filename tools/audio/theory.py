@@ -7,8 +7,9 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from motifs import DOG_TUNE_A, DOG_TUNE_B, HOME, SHIELD, VERBENA_TUNE
-from score import Chord, Note, Song, tune
+from motifs import (CORIN_HOOK, CORIN_LEAN, DOG_TUNE_A, DOG_TUNE_B, HOME, PORT_BRASS_TUNE, SHIELD, TESSA_TUNE,
+                    VERBENA_CHORDS, VERBENA_TUNE)
+from score import Channel, Chord, Note, Song, tune
 
 SCALE = {0, 2, 4, 5, 7, 9, 11}
 STRONG = {3: (0,), 4: (0, 2), 5: (0, 3), 6: (0, 3)}  # beats to the bar: where the weight falls
@@ -126,6 +127,39 @@ def _opening(song: Song, channel: str, count: int, skip: Fraction = Fraction(0))
     return [n for n in song.notes[channel] if n.start >= skip][:count]
 
 
+def _port_brass_faults(songs: dict[str, Song]) -> list[str]:
+    out = []
+    city, yard, gears = songs["mus_port_brass"], songs["mus_gullrest"], songs["mus_undertow"]
+    tessa, corin = songs["mus_theme_tessa"], songs["mus_theme_corin"]
+    for song, channel, text, beats in ((city, "trumpet", PORT_BRASS_TUNE, 4), (yard, "accordion", PORT_BRASS_TUNE, 4),
+                                       (tessa, "accordion", TESSA_TUNE, 4), (corin, "fiddle", CORIN_HOOK, 6)):
+        want = list(tune(text, beats).notes)
+        if _shape(_opening(song, channel, len(want), song.intro)) != _shape(want):
+            out.append(f"motif: {song.name} does not open with its tune")
+    if yard.bpm >= city.bpm * 0.75:
+        out.append("motif: Gullrest is not slow")
+
+    # In b26 the tunes of the islands sound together, so they may not rub against each other
+    both = Song("the tunes of Verbena Cay and Port Brass", 108, 0, "C", "8", {
+        "pan": Channel("steel_pan", 0, melodic=True), "trumpet": Channel("trumpet", 0, melodic=True)})
+    both.add(VERBENA_CHORDS, pan=tune(VERBENA_TUNE), trumpet=tune(PORT_BRASS_TUNE))
+    out += [f"motif: {fault}" for fault in faults(both)[0]]
+
+    # The band is home, on C, and Corin stays on the note above it
+    last = corin.notes["fiddle"][-6:]
+    if _shape(last) != _shape(list(tune(f"{CORIN_HOOK} | {CORIN_LEAN}", 6).notes)):
+        out.append("motif: mus_theme_corin does not close with its hook and the open note")
+    if corin.harmony[-1].root != 0 or last[-1].pitch % 12 != 2:
+        out.append("motif: Corin's last note resolves")
+
+    # After the lever, the tune of the Undertow runs backwards
+    forward = [n for n in gears.notes["clarinet"] if 60 <= n.start < 100]
+    backward = [n for n in gears.notes["box"] if 160 <= n.start < 200]
+    if [(n.pitch % 12, n.length) for n in reversed(forward)] != [(n.pitch % 12, n.length) for n in backward]:
+        out.append("motif: the Undertow does not turn around")
+    return out
+
+
 def motif_faults(songs: dict[str, Song]) -> list[str]:
     home, shield = list(tune(HOME + " -:2.5").notes), list(tune(SHIELD + ":4").notes)
     out = []
@@ -167,4 +201,4 @@ def motif_faults(songs: dict[str, Song]) -> list[str]:
     same("mus_theme_dogs_slow lost its tune", _opening(slow, "bass_tune", len(both)), both)
     if slow.bpm >= quick.bpm * 0.75:
         out.append("motif: the slow dogs are not slow")
-    return out
+    return out + _port_brass_faults(songs)

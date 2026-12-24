@@ -212,7 +212,7 @@ def solo_fiddle(f: float, n: int, vel: float) -> np.ndarray:
         if f * k < 9500:
             tone += np.sin(k * angle + start[k]) / k ** 0.95
     body = dsp.shaped(tone, dsp.peak(290, 2.0, 4.0), dsp.peak(480, 2.0, 4.0), dsp.peak(1150, 1.6, 3.0),
-                      dsp.peak(2700, 1.2, 4.0 + 2.0 * vel), dsp.low(5600))
+                      dsp.peak(2700, 1.2, 1.0 + 2.0 * vel), dsp.low(4600))
     hair = noise(n, dsp.band(2700, 0.7), dsp.high(900), seed="bow hair")
     bite = 0.7 + 0.3 * np.exp(-times(n) / 0.08)
     return (body * bite + hair * (0.05 + 0.3 * vel * np.exp(-times(n) / 0.016))) * rise(n, 0.016)
@@ -486,7 +486,7 @@ def render(song: Song) -> tuple[np.ndarray, int]:
         send += sides * channel.echo
     wet = echoed(send, song.echo_time)
     if song.room:
-        wet = wet + roomed(send, song.room)
+        wet = wet + 0.6 * roomed(send, song.room)
     # A little presence, then the soft top of an old console
     mix = dsp.shaped(dry + wet, dsp.high(35), dsp.peak(4200, 0.6, 5.0),
                      dsp.low(11000))
