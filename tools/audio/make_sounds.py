@@ -1,11 +1,15 @@
 """Makes every sound effect: assets/sounds/*.ogg, and assets/sounds/loops.json for the loops.
 
+    python tools/audio/make_sounds.py                every sound
+    python tools/audio/make_sounds.py coin kitten    only these; the others stay as they are
+
 Each function below is one sound, named like its file. Tuned effects use the notes of D major,
 the home key of the game, so that they sit inside most of the music.
 """
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 
@@ -610,6 +614,351 @@ def status_bound() -> np.ndarray:
                (0.36, 0.7 * thump(0.2, 230, 130, 0.045)), (0.36, 0.7 * burst(0.1, 900, 1, 0.025, "knot")))
 
 
+# --- Port Brass: iron and clockwork -------------------------------------------------------
+
+def _iron(freq: float, seconds: float, ringing: float) -> np.ndarray:
+    """A struck piece of iron. Its partials do not belong to any chord."""
+    n = size(seconds)
+    bar = decaying(freq, n, [(1, 1, ringing), (1.58, 0.7, ringing * 0.8), (2.24, 0.6, ringing * 0.7),
+                             (2.92, 0.4, ringing * 0.5), (4.16, 0.35, ringing * 0.35), (5.43, 0.2, ringing * 0.2)])
+    return bar * rise(n, 0.0008) * closing(n)
+
+
+def _tooth(freq: float, strength: float) -> np.ndarray:
+    """One tooth of a wheel falls into its gap."""
+    return strength * mix((0, thump(0.16, freq * 1.5, freq, 0.035, 0.6)), (0, 0.4 * _iron(freq * 4.1, 0.16, 0.035)),
+                          (0, 0.5 * burst(0.08, 1500, 0.8, 0.008, f"tooth {freq}")))
+
+
+def step_metal() -> np.ndarray:
+    # A grating: it rings a little and rattles in its frame
+    return mix((0, 0.5 * _iron(540, 0.15, 0.03)), (0, 0.8 * thump(0.12, 230, 150, 0.018)),
+               (0, 0.3 * burst(0.05, 3300, 1, 0.005, "sole")), (0.035, 0.16 * _iron(830, 0.09, 0.016)))
+
+
+def gears() -> np.ndarray:
+    """A wheel as big as a house turns by a quarter: teeth, a groan, and the stop."""
+    n = size(0.48)
+    groan = np.tanh(2 * (glide(n, 72, 98, 90, 66) + 0.7 * glide(n, 109, 148, 135, 100)))
+    groan = dsp.shaped(groan, dsp.high(160), dsp.band(560, 0.6), dsp.low(1900)) * curve(n, 0, 0.9, 1, 0.8, 0.3)
+    teeth = [(at, _tooth(142 - 6 * i, 0.45 + 0.05 * i)) for i, at in enumerate((0.0, 0.115, 0.215, 0.31, 0.4))]
+    return mix((0, 1.2 * groan), (0.02, 0.5 * creak(n, 22, 34, "big axle") * hump(n, 0.5)), *teeth,
+               (0.49, thump(0.21, 170, 84, 0.05, 0.9)), (0.49, 0.6 * _iron(390, 0.21, 0.06)),
+               (0.49, 0.6 * burst(0.12, 900, 0.8, 0.03, "stop")))
+
+
+def winch() -> np.ndarray:
+    """A drum with a catch winds up a rope that would rather stay where it is."""
+    n = size(1.25)
+    clicks = [(0.012 + 0.103 * i, (0.8 if i % 2 else 1.0) * mix(
+        (0, 0.6 * _iron(1180 + 22 * i, 0.07, 0.014)), (0, 0.5 * thump(0.06, 330, 220, 0.012)))) for i in range(12)]
+    rope = creak(n, 30, 48, "winch rope") * curve(n, 0.2, 1, 0.7, 1, 0.4)
+    drum = ring_noise(n, dsp.band(240, 0.9), seed="winch drum") * curve(n, 0, 1, 1, 0.9, 0)
+    return mix((0, 0.35 * rope), (0, 0.13 * drum), *clicks)
+
+
+def neon_buzz() -> np.ndarray:
+    """A tube flickers twice, catches and hums. Short, so that a sign may repeat it."""
+    n = size(1.0)
+    t = times(n)
+    hum = sum(np.sin(2 * np.pi * 120 * k * t + k * k) / k ** 0.75 * (1.0 if k % 2 else 0.45) for k in range(1, 34))
+    gas = noise(n, dsp.band(5200, 1.2), seed="gas") * (0.5 + 0.5 * np.sin(2 * np.pi * 120 * t))
+    lit = np.zeros(n)
+    for start, end in ((0.0, 0.045), (0.11, 0.17), (0.25, 1.0)):
+        lit[size(start):size(end)] = 1
+    lit = np.convolve(lit, np.hanning(260) / np.hanning(260).sum(), mode="same")
+    tube = dsp.shaped(hum + 0.5 * gas, dsp.high(200), dsp.peak(2400, 1.0, 6)) * lit * curve(n, 1, 1, 0.8, 0.55, 0)
+    pings = [(at, level * _iron(2650, 0.12, 0.02)) for at, level in ((0.0, 0.9), (0.11, 0.7), (0.25, 1.1))]
+    return mix((0, 0.32 * tube), *pings)
+
+
+def lever() -> np.ndarray:
+    n = size(0.2)
+    return mix((0, 0.3 * burst(0.05, 2100, 2, 0.006, "grip")), (0.01, 0.4 * creak(n, 44, 85, "lever") * hump(n, 0.6)),
+               (0.21, thump(0.22, 220, 105, 0.05, 0.7)), (0.21, 0.55 * _iron(610, 0.28, 0.06)),
+               (0.21, 0.5 * burst(0.08, 1700, 0.8, 0.012, "clack")), (0.29, 0.25 * _iron(860, 0.12, 0.025)))
+
+
+def valve() -> np.ndarray:
+    """A stiff hand wheel gives way in two turns, and water starts to hiss in the pipe."""
+    n, m = size(0.3), size(0.85)
+    squeal = sum(glide(n, f * 0.94, f, f * 1.05, f * 0.97) * g for f, g in ((910, 1), (1385, 0.7), (2290, 0.4)))
+    turn = squeal * (0.6 + 0.4 * np.sin(angle(curve(n, 30, 42)))) * hump(n, 0.55) + 0.8 * creak(n, 38, 60,
+                                                                                                "valve") * hump(n, 0.5)
+    pipe = sweep(m, 900, 2100, 2600, 1900, width=1.0, seed="pipe") * curve(m, 0, 0.5, 1, 0.5, 0)
+    return mix((0, 0.45 * turn), (0.31, 0.5 * turn), (0.1, 0.9 * pipe), (0.62, 0.4 * _iron(470, 0.25, 0.05)))
+
+
+def race_tick() -> np.ndarray:
+    return mix((0, _iron(1900, 0.055, 0.011)), (0, 0.5 * strike("marimba", "D6", 0.055)))
+
+
+def coin() -> np.ndarray:
+    """A coin comes down on a counter, dances and lies still."""
+    def tink(strength: float, seconds: float) -> np.ndarray:
+        n = size(seconds)
+        disc = decaying(3150, n, [(1, 1, 0.09), (1.007, 0.6, 0.08), (1.62, 0.6, 0.05), (2.41, 0.3, 0.03)])
+        return strength * disc * rise(n, 0.0006) * closing(n) + 0.25 * strength * burst(seconds, 1500, 1, 0.004,
+                                                                                        "counter")
+    dance = [(at, tink(0.75 - 0.08 * i, 0.12)) for i, at in enumerate((0.17, 0.28, 0.35, 0.4, 0.435, 0.462))]
+    return mix((0, tink(1.0, 0.3)), *dance)
+
+
+def tram() -> np.ndarray:
+    """The hill tram rolls past: two strokes on its bell, wheels over the joints of the rail."""
+    n = size(2.0)
+    passing = curve(n, 0.15, 0.6, 1, 0.7, 0.25, 0)
+    rails = ring_noise(n, dsp.band(210, 0.8), seed="rails") + 0.35 * ring_noise(n, dsp.band(850, 1.2), seed="flange")
+    whine = np.sin(angle(curve(n, 300, 345, 330, 290))) + 0.6 * np.sin(angle(curve(n, 604, 690, 655, 577)))
+    joints = [(at + gap, 0.8 * level * _tooth(125, 1.0)) for at, level in ((0.35, 0.6), (0.8, 1.0), (1.25, 0.8))
+              for gap in (0.0, 0.1)]
+    return mix((0, (0.28 * rails + 0.12 * whine) * passing), *joints,
+               (0.02, 0.6 * _bell("A5", 0.7, 0.8)), (0.24, 0.6 * _bell("A5", 0.9, 0.8)))
+
+
+def crane_hook() -> np.ndarray:
+    """A chain runs out, link by link, and the hook closes."""
+    links, at = [], 0.0
+    rng = seeded("chain")
+    for i in range(20):
+        links.append((at, rng.uniform(0.5, 1) * 0.55 * _iron(rng.uniform(1250, 2300), 0.09, 0.016)))
+        at += 0.052 * 0.965 ** i
+    n = size(at)
+    fall_down = sweep(n, 500, 900, 1500, width=1.0, seed="hook falls") * hump(n, 0.85)
+    grab = mix((0, thump(0.35, 190, 74, 0.08, 0.7)), (0, 0.9 * _iron(440, 0.5, 0.13)),
+               (0.03, 0.5 * _iron(660, 0.45, 0.1)),
+               (0, 0.8 * burst(0.12, 2000, 0.7, 0.02, "jaw")))
+    return mix((0, 0.5 * fall_down), *links, (at + 0.03, 1.3 * grab))
+
+
+# --- Port Brass: the harbor ---------------------------------------------------------------
+
+def cargo() -> np.ndarray:
+    """Crates come down. The biggest one is first, and one plank is late."""
+    def crate(low: float, seed: str) -> np.ndarray:
+        n = size(0.4)
+        boards = decaying(low, n, [(1, 1, 0.05), (1.83, 0.7, 0.04), (2.9, 0.5, 0.03), (4.4, 0.3, 0.02)]) * rise(n,
+                                                                                                                0.001)
+        return mix((0, 0.8 * thump(0.3, low * 1.1, low * 0.6, 0.06, 0.8)), (0, 0.9 * boards * closing(n)),
+                   (0, 1.6 * burst(0.35, 1100, 0.5, 0.06, seed)),
+                   (0.02, 0.7 * burst(0.3, 2700, 0.7, 0.07, seed + " splinters")))
+    n = size(0.7)
+    splinters = grains(n, 60, 1200, 4200, 0.004, "splinters") * curve(n, 1, 0.6, 0.2, 0)
+    return mix((0, 1.2 * crate(190, "crate 1")), (0.17, 0.75 * crate(265, "crate 2")),
+               (0.31, 0.95 * crate(220, "crate 3")),
+               (0.2, 0.4 * splinters), (0.7, 0.6 * step_wood()), (0.83, 0.4 * step_wood()), (0.92, 0.25 * step_wood()))
+
+
+def sails() -> np.ndarray:
+    """Heavy cloth falls, flaps and fills with wind."""
+    def flap(level: float, seed: str) -> np.ndarray:
+        return level * mix((0, 0.7 * thump(0.2, 210, 95, 0.04)), (0, burst(0.2, 900, 0.6, 0.03, seed)),
+                           (0.01, 0.4 * burst(0.15, 2600, 0.8, 0.02, seed + " edge")))
+    n, m = size(1.5), size(0.7)
+    gust = sweep(n, 350, 700, 1200, 700, 420, width=0.8, seed="sail wind") * curve(n, 0.1, 0.5, 1, 0.6, 0.3, 0)
+    ropes = creak(m, 26, 44, "sail ropes") * hump(m, 0.5)
+    return mix((0, 0.9 * gust), (0.05, flap(0.5, "flap 1")), (0.21, flap(0.7, "flap 2")), (0.36, flap(0.55, "flap 3")),
+               (0.56, flap(1.3, "full")), (0.56, 0.7 * thump(0.45, 130, 70, 0.12)), (0.62, 0.25 * ropes))
+
+
+def bells() -> np.ndarray:
+    """The tower wakes up. The bells ring the first notes of the city's own tune, on its own
+    rhythm (PORT_BRASS_TUNE), and then all of them at once."""
+    beat = 60 / 118
+    hook = [(at * beat, 0.62 * _bell(note, 2.6, 0.9)) for at, note in
+            ((0, "F#5"), (0.75, "A5"), (1.5, "F#5"), (2.5, "D5"), (3, "B5"))]
+    under = [(0, 0.55 * _bell("D4", 2.4, 0.8)), (3 * beat, 0.5 * _bell("G4", 2.0, 0.8))]
+    peal = [(4 * beat + late, level * _bell(note, 2.75 - late, 1.0)) for late, note, level in
+            ((0, "D4", 0.95), (0, "D3", 0.7), (0.02, "A4", 0.6), (0.05, "D5", 0.6), (0.09, "F#5", 0.5),
+             (0.13, "A5", 0.45), (0.75 * beat, "D6", 0.35), (1.5 * beat, "A5", 0.35), (2.5 * beat, "F#5", 0.3),
+             (3 * beat, "D5", 0.3))]
+    return mix(*under, *hook, *peal)
+
+
+def ship_horn() -> np.ndarray:
+    """A steam horn across the harbor, and the hills give it back."""
+    n = size(1.5)
+    t = times(n)
+    tone = np.zeros(n)
+    for note, level in (("D3", 1.0), ("A3", 0.7)):
+        for cents in (-5, 6):
+            turn = angle(hz(note) * 2 ** (cents / 1200) * (1 - 0.04 * np.exp(-t / 0.07)) * np.ones(n))
+            tone += level * sum(np.sin(k * turn + k) / k ** 0.7 / (1 + (k * hz(note) / 1700) ** 2) for k in range(1,
+                                                                                                                  18))
+    tone = dsp.shaped(tone, dsp.peak(620, 0.8, 6))
+    steam = noise(n, dsp.band(1900, 0.7), seed="steam") * 0.9
+    horn = (tone + steam * (0.12 + 0.5 * np.exp(-t / 0.05))) * rise(n, 0.07) * np.clip((1.5 - t) / 0.22, 0, 1)
+    far = dsp.shaped(horn, dsp.low(900))
+    return mix((0, horn), (0.42, 0.2 * far), (0.93, 0.1 * far))
+
+
+def water_level() -> np.ndarray:
+    """A lock fills or empties: a deep gurgle that swells and dies down, the same in both directions."""
+    n = size(1.15)
+    rush = sweep(n, 380, 760, 900, 700, 360, width=0.7, seed="lock") * curve(n, 0.2, 0.9, 1, 0.7, 0)
+    deep = ring_noise(n, dsp.band(170, 1.0), seed="lock deep") * curve(n, 0, 1, 1, 0.6, 0)
+    rng = seeded("gurgle")
+    bubbles = []
+    for i in range(17):
+        m = size(rng.uniform(0.05, 0.1))
+        f = rng.uniform(260, 720)
+        bubbles.append((0.03 + 0.058 * i + rng.uniform(0, 0.02),
+                        rng.uniform(0.35, 0.8) * glide(m, f, f * 1.7) * hump(m, 0.25)))
+    return mix((0, rush), (0, 0.14 * deep), *bubbles)
+
+
+def fountain() -> np.ndarray:
+    """A whole Warden falls into a stone basin, and it rains for a moment."""
+    n = size(1.45)
+    body = sweep(n, 380, 1300, 1700, 1100, 700, width=0.6, seed="fountain") * rise(n, 0.004) \
+        * curve(n, 1, 0.9, 0.5, 0.22, 0.08, 0.02, 0)
+    spray = noise(n, dsp.band(4300, 0.7), seed="spray") * curve(n, 0.3, 0.9, 0.5, 0.2, 0.08, 0)
+    rng = seeded("fountain drops")
+    drops = [(0.3 + 0.95 * (i / 22) ** 1.3 + rng.uniform(0, 0.02), rng.uniform(0.2, 0.55) * (1 - i / 34)
+              * strike("drip", ("A4", "D5", "F#5", "B5", "A5", "D6", "E5", "F#4")[i % 8], 0.11)) for i in range(22)]
+    slosh = sweep(size(0.6), 300, 620, 340, width=0.8, seed="slosh") * hump(size(0.6), 0.45)
+    return mix((0, 1.2 * body), (0.03, 0.4 * spray), (0, thump(0.35, 170, 60, 0.09, 0.6)), (0.55, 0.5 * slosh), *drops)
+
+
+# --- Port Brass: animals and people -------------------------------------------------------
+
+def kitten() -> np.ndarray:
+    """A mew: the mouth opens from m to ee and closes on ow."""
+    n = size(0.42)
+    line = curve(n, 610, 900, 930, 860, 760, 650, 540)
+    closed = _throat(line, 0.05, ((700, 2, 1), (1300, 3, 0.3)), 0.04, "mew")
+    wide = _throat(line, 0.05, ((950, 2.5, 0.7), (2700, 3, 1), (3600, 4, 0.5)), 0.08, "mew")
+    mouth = curve(n, 0, 0.9, 1, 0.45, 0)
+    return (closed * (1 - mouth) + wide * mouth) * curve(n, 0, 0.9, 1, 0.8, 0.6, 0.35, 0)
+
+
+def parrot() -> np.ndarray:
+    """A clockwork parrot: the spring clicks, then a squawk through a brass throat."""
+    n = size(0.36)
+    line = curve(n, 620, 1050, 940, 700, 760, 520) * (1 + 0.05 * np.sin(angle(curve(n, 38, 52))))
+    squawk = _throat(line, 0.7, ((1150, 3, 1), (2350, 4, 0.9), (3900, 4, 0.4)), 0.25, "parrot")
+    brass = squawk * (0.65 + 0.35 * np.sin(2 * np.pi * 173 * times(n)))
+    clicks = [(0.028 * i, 0.3 * _iron(1650 + 60 * i, 0.04, 0.007)) for i in range(4)]
+    return mix(*clicks, (0.1, brass * curve(n, 0, 1, 0.8, 0.9, 0.6, 0)), (0.47, 0.3 * _iron(1900, 0.08, 0.014)))
+
+
+def _chirps(notes: tuple[tuple[float, float, float], ...], scoop: float, partials: tuple[float, ...],
+            shiver: float, glow: float, slide: float = 0.022) -> np.ndarray:
+    """A glowing bird: (start, pitch, seconds) for each chirp, and a bell that stays in the air."""
+    parts = []
+    for at, f, seconds in notes:
+        n = size(seconds)
+        line = f * (1 - scoop * np.exp(-times(n) / slide)) * (1 + 0.012 * np.sin(2 * np.pi * 7 * times(n)))
+        turn = angle(line)
+        tone = sum(g * np.sin(k * turn) for k, g in enumerate(partials, 1))
+        beat = 1 - shiver * (0.5 - 0.5 * np.cos(2 * np.pi * 21 * times(n)))
+        parts.append((at, tone * beat * np.minimum(1, times(n) / 0.008) * closing(n) * fall(n, seconds)))
+        m = size(seconds + 0.16)
+        parts.append((at, glow * decaying(f * 2, m, [(1, 1, 0.11), (1.5, 0.35, 0.07)]) * rise(m, 0.004) * closing(m)))
+    return mix(*parts)
+
+
+# The three lost notes of the bell tower. Together, D, B and F sharp, they go up like a question that
+# gets its answer. Bird one sings once, bird two twice and bird three three times, and each has a voice
+# of its own: a round hoot, a shivering reed, a glass whistle.
+
+def note_1() -> np.ndarray:
+    return _chirps(((0, hz("D5"), 0.5),), 0.2, (1, 0.22, 0.05), 0.0, 0.08, 0.05)
+
+
+def note_2() -> np.ndarray:
+    return _chirps(((0, hz("B5"), 0.17), (0.2, hz("B5"), 0.34)), -0.05, (1, 0.12, 0.62, 0.08, 0.34, 0.05, 0.16), 0.75,
+                   0.06, 0.012)
+
+
+def note_3() -> np.ndarray:
+    return _chirps(((0, hz("F#6"), 0.09), (0.115, hz("F#6"), 0.09), (0.23, hz("F#6"), 0.3)), 0.3, (1, 0.03), 0.0, 0.4,
+                   0.012)
+
+
+def cheer() -> np.ndarray:
+    """A dozen people who are happy for somebody: "hey!", some late, some high, and a few hands."""
+    rng, parts = seeded("cheer"), []
+    vowels = (((560, 2.5, 1), (1750, 4, 0.7), (2550, 5, 0.35)),   # hey
+              ((690, 2.5, 1), (1150, 3, 0.8), (2500, 5, 0.3)),    # ah
+              ((420, 2.5, 1), (900, 3, 0.7), (2400, 5, 0.2)))     # oh
+    for i in range(14):
+        base = (118, 150, 196, 220, 262, 294, 330)[i % 7] * rng.uniform(0.95, 1.06)
+        n = size(rng.uniform(1.0, 1.55))
+        line = curve(n, base * 0.88, base * 1.32, base * 1.38, base * 1.2, base * 0.92)
+        line = line * (1 + 0.012 * np.sin(2 * np.pi * rng.uniform(4.5, 6) * times(n) + i))
+        voice = _throat(line, 0.18, vowels[i % 3], 0.22, f"person {i}")
+        parts.append((0.02 + 0.03 * (i % 5) + rng.uniform(0, 0.09),
+                      rng.uniform(0.55, 1) * voice * curve(n, 0, 1, 0.95, 0.7, 0.35, 0)))
+    for i in range(34):
+        at = 0.35 + 1.4 * rng.random()
+        hand = burst(0.05, rng.uniform(1100, 1900), 1.0, 0.009, f"hand {i}")
+        parts.append((at, rng.uniform(0.35, 0.8) * (1.15 - 0.5 * at) * hand))
+    return mix(*parts)
+
+
+# --- Port Brass: ribbons, parcels and roofs -----------------------------------------------
+
+def sea_sync() -> np.ndarray:
+    """Two partners join: two lines run up side by side, a wave lifts them, and they land together."""
+    one, two = ("D5", "F#5", "A5", "D6"), ("A4", "D5", "F#5", "A5")
+    runs = [(0.075 * i, 0.7 * strike("steel_pan", note, 0.3)) for i, note in enumerate(one)]
+    runs += [(0.075 * i + 0.0375, 0.6 * strike("marimba", note, 0.25)) for i, note in enumerate(two)]
+    n = size(0.42)
+    lift = sweep(n, 500, 1200, 2900, width=1.0, seed="sync wave") * hump(n, 0.85)
+    chord = [(0.36, 0.42 * strike("trumpet", "D5", 0.75)), (0.36, 0.38 * strike("trumpet", "A4", 0.75)),
+             (0.36, 0.4 * strike("horn", "F#4", 0.75)), (0.36, 0.8 * strike("steel_pan", "D6", 0.95)),
+             (0.42, 0.4 * strike("hand_bell", "F#6", 0.8)), (0.49, 0.4 * strike("hand_bell", "A6", 0.8)),
+             (0.56, 0.35 * strike("hand_bell", "D7", 0.7))]
+    return mix((0, 0.5 * lift), *runs, *chord, (0.36, 0.9 * thump(0.4, 170, 73, 0.1, 0.6)),
+               (0.36, 0.5 * burst(0.8, 5200, 0.6, 0.22, "sync spray")))
+
+
+def vault() -> np.ndarray:
+    """A jump in an arc. The ribbon follows and snaps, and the bells in her hair ring once."""
+    n, m = size(0.36), size(0.2)
+    arc = sweep(n, 500, 1100, 1900, 1500, 800, width=1.4, seed="vault") * hump(n, 0.45)
+    ribbon = sweep(m, 1800, 4200, 6000, width=2.2, seed="ribbon") * hump(m, 0.8)
+    return mix((0, 0.5 * thump(0.1, 200, 330, 0.03)), (0.01, arc), (0.17, 0.8 * ribbon),
+               (0.345, 0.55 * burst(0.05, 3700, 0.9, 0.007, "ribbon snaps")),
+               (0.06, 0.22 * strike("hand_bell", "A6", 0.25)), (0.2, 0.26 * strike("hand_bell", "D7", 0.3)))
+
+
+def awning_bounce() -> np.ndarray:
+    """Tight cloth throws her up again."""
+    n = size(0.38)
+    turn = angle(curve(n, 235, 270, 400, 640) * (1 + 0.1 * np.sin(2 * np.pi * 17 * times(n)) * fall(n, 0.12)))
+    spring = (np.sin(turn) + 0.45 * np.sin(2 * turn) + 0.25 * np.sin(3.4 * turn)) * curve(n, 0.9, 1, 0.55, 0)
+    return mix((0, 0.8 * spring * rise(n, 0.004)), (0, 0.8 * burst(0.15, 750, 0.7, 0.025, "cloth")),
+               (0, 0.6 * thump(0.15, 210, 140, 0.03)))
+
+
+def awning_tear() -> np.ndarray:
+    """Cloth rips: thread after thread, faster and faster."""
+    n = size(0.5)
+    rate = curve(n, 26, 60, 190)
+    threads = np.diff(np.floor(np.cumsum(rate) / RATE), prepend=0.0) * (0.5 + 0.5 * seeded("thread", n).random(n))
+    snaps = sum(g * dsp.shaped(threads, dsp.band(f, q)) for f, q, g in ((1300, 2, 1), (2600, 2, 1), (4600, 1.5, 0.8)))
+    air = sweep(n, 1500, 2500, 4200, width=1.0, seed="rip") * curve(n, 0.3, 0.7, 1, 0)
+    return mix((0, 0.8 * snaps / np.abs(snaps).max() * curve(n, 0.8, 1, 1, 0.4)), (0, 0.13 * air),
+               (0.47, 0.5 * burst(0.12, 700, 0.7, 0.025, "falls open")))
+
+
+def parcel() -> np.ndarray:
+    # Paper and string land in two hands, and all is well
+    return mix((0, 0.8 * thump(0.16, 240, 130, 0.032)), (0, 0.9 * burst(0.12, 850, 0.8, 0.02, "box")),
+               (0.004, 0.35 * grains(size(0.14), 26, 2200, 6500, 0.002, "paper") * hump(size(0.14), 0.25)),
+               (0.09, 0.45 * strike("marimba", "A5", 0.16)), (0.15, 0.5 * strike("marimba", "D6", 0.22)))
+
+
+def stamp() -> np.ndarray:
+    # The ink pad, and then the paper: delivered
+    return mix((0, 0.35 * thump(0.08, 260, 190, 0.012)), (0, 0.4 * burst(0.06, 900, 1, 0.01, "pad")),
+               (0.17, 0.8 * thump(0.18, 260, 125, 0.032, 0.9)), (0.17, 1.1 * burst(0.12, 1250, 0.8, 0.016, "stamp")),
+               (0.17, 0.8 * decaying(390, size(0.18), [(1, 1, 0.032), (2.4, 0.5, 0.018)]) * closing(size(0.18))),
+               (0.25, 0.12 * grains(size(0.09), 14, 2500, 6000, 0.002, "slip")))
+
+
 # --- list ---------------------------------------------------------------------------------
 
 SOUNDS: tuple[Callable[[], np.ndarray], ...] = (
@@ -619,7 +968,10 @@ SOUNDS: tuple[Callable[[], np.ndarray], ...] = (
     sophie_huff, dogs_snore, water_splash, water_drip, surf, wind, windmill, bell_harbor, static_hum,
     core_wake, element_physical, element_nature, element_water, element_wind, element_fire, element_light,
     element_time, element_static, status_stun, status_slow, status_haste, status_regen, status_shielded,
-    status_guard_break, status_blind, status_sleep, status_bound)
+    status_guard_break, status_blind, status_sleep, status_bound,
+    step_metal, gears, winch, neon_buzz, coin, sea_sync, sails, bells, tram, ship_horn, lever, valve, water_level,
+    kitten, parrot, note_1, note_2, note_3, awning_bounce, awning_tear, parcel, stamp, crane_hook, cargo, cheer,
+    race_tick, fountain, vault)
 
 LOOPS = {"dogs_snore", "water_drip", "surf", "wind", "windmill", "static_hum"}
 
@@ -629,7 +981,12 @@ QUIETER = {"text_tick": -26.0, "menu_move": -20.0, "menu_cancel": -17.0, "menu_c
            "step_sand": -23.0, "step_grass": -23.0, "step_stone": -23.0, "step_wood": -23.0, "step_water": -21.0,
            "door": -18.0, "champ_sniff": -20.0, "sophie_huff": -18.0, "miss": -17.0,
            "surf": -24.0, "wind": -26.0, "windmill": -24.0, "water_drip": -24.0, "dogs_snore": -23.0,
-           "static_hum": -28.0}
+           "static_hum": -28.0,
+           "step_metal": -23.0, "race_tick": -20.0, "neon_buzz": -25.0, "note_1": -17.0, "note_2": -17.0,
+           "note_3": -17.0, "coin": -17.0, "gears": -16.0, "winch": -17.0, "lever": -17.0, "valve": -18.0,
+           "water_level": -17.0, "tram": -18.0, "sails": -17.0, "ship_horn": -16.0, "kitten": -17.0,
+           "parrot": -16.0, "stamp": -16.0, "parcel": -16.0, "vault": -17.0, "awning_bounce": -16.0,
+           "cheer": -16.0}
 
 
 def target(name: str) -> float:
@@ -674,8 +1031,13 @@ def make(index: int) -> tuple[str, float]:
 
 
 if __name__ == "__main__":
+    names = [sound.__name__ for sound in SOUNDS]
+    only = sys.argv[1:] or names
+    unknown = [name for name in only if name not in names]
+    if unknown:
+        sys.exit(f"no such sound: {', '.join(unknown)}")
     with ProcessPoolExecutor() as pool:
-        for made, seconds in pool.map(make, range(len(SOUNDS))):
+        for made, seconds in pool.map(make, [names.index(name) for name in only]):
             print(f"{made}: {seconds:.2f} s")
     # The name of the file without .ogg, and the second to jump back to: these loop as a whole
     dsp.save_loops("sounds/loops.json", {name: 0.0 for name in LOOPS})

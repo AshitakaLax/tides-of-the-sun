@@ -63,6 +63,23 @@ class Part:
     def vel(self, factor: float) -> Part:
         return Part(tuple(replace(n, velocity=n.velocity * factor) for n in self.notes), self.length)
 
+    def short(self, most: str) -> Part:
+        """Lets no note ring longer than `most` beats."""
+        return Part(tuple(replace(n, length=min(n.length, Fraction(most))) for n in self.notes), self.length)
+
+    def accents(self, grid: str, step: str = "1/2", strong: float = 1.3, weak: float = 0.8) -> Part:
+        """Notes on an `x` of the repeating grid play louder, the others softer."""
+        signs = grid.replace(" ", "")
+
+        def at(n: Note) -> float:
+            return n.velocity * (strong if signs[int(n.start / Fraction(step)) % len(signs)] == "x" else weak)
+        return Part(tuple(replace(n, velocity=at(n)) for n in self.notes), self.length)
+
+    def backwards(self) -> Part:
+        """The same notes from the end to the start."""
+        return Part(tuple(replace(n, start=self.length - n.start - n.length) for n in reversed(self.notes)),
+                    self.length)
+
     def grow(self, first: float, last: float) -> Part:
         """Gets louder or softer from the first note to the end."""
         def at(n: Note) -> float:
@@ -118,31 +135,35 @@ def _ladder(chord: Chord, lowest: int) -> list[int]:
     return [p for p in range(lowest, lowest + 36) if p % 12 in chord.tones]
 
 
-def _steps(harmony: list[Chord], pattern: str,
-           step: Fraction) -> Iterator[tuple[Chord, str, Fraction, Fraction]]:
-    """Walks a repeating pattern: chord, sign, start, length up to the next sign."""
+def _steps(harmony: list[Chord], pattern: str, step: Fraction,
+           early: str = "0") -> Iterator[tuple[Chord, str, Fraction, Fraction]]:
+    """Walks a repeating pattern: chord, sign, start, length up to the next sign.
+
+    With `early`, a note already belongs to the chord that comes so many beats later, as in a son.
+    """
     total = harmony[-1].start + harmony[-1].length
     signs = pattern.replace(" ", "")
     hits = [i for i in range(int(total / step)) if signs[i % len(signs)] != "."]
     for n, i in enumerate(hits):
         start = i * step
         end = hits[n + 1] * step if n + 1 < len(hits) else total
-        chord = next(c for c in harmony if c.start <= start < c.start + c.length)
+        heard = start + Fraction(early) if start + Fraction(early) < total else start
+        chord = next(c for c in harmony if c.start <= heard < c.start + c.length)
         yield chord, signs[i % len(signs)], start, end - start
 
 
-def pick(harmony: list[Chord], pattern: str, lowest: str, step: str = "1/2") -> Part:
+def pick(harmony: list[Chord], pattern: str, lowest: str, step: str = "1/2", early: str = "0") -> Part:
     """Broken chords. A digit is a chord tone counted up from `lowest`, `x` a rest."""
     notes = [Note(start, length, _ladder(chord, pitch(lowest))[int(sign)])
-             for chord, sign, start, length in _steps(harmony, pattern, Fraction(step))
+             for chord, sign, start, length in _steps(harmony, pattern, Fraction(step), early)
              if sign != "x"]
     return Part(tuple(notes), harmony[-1].start + harmony[-1].length)
 
 
-def bass(harmony: list[Chord], pattern: str, lowest: str, step: str = "1/2") -> Part:
+def bass(harmony: list[Chord], pattern: str, lowest: str, step: str = "1/2", early: str = "0") -> Part:
     """R root, 5 fifth, 3 third, 8 octave, x rest. The root lies in the octave above `lowest`."""
     low, notes = pitch(lowest), []
-    for chord, sign, start, length in _steps(harmony, pattern, Fraction(step)):
+    for chord, sign, start, length in _steps(harmony, pattern, Fraction(step), early):
         if sign == "x":
             continue
         root = low + (chord.bass - low) % 12
@@ -203,6 +224,7 @@ class Song:
     beats: int = 4
     swing: float = 0.0  # how late the second half of a beat falls, 0 to 0.33
     echo_time: float = 0.21
+    room: float = 0.0  # seconds a room rings on; 0 plays without one
     loops: bool = True
     exceptions: tuple[tuple[int, str, str], ...] = ()  # bar, channel, reason
     notes: dict[str, list[Note]] = field(default_factory=dict)

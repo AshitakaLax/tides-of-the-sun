@@ -26,9 +26,9 @@ import songs
 import theory
 from dsp import RATE
 
-MILESTONE = "1"
+MILESTONES = ("1", "2")
 MUSIC_WINDOW, SOUND_WINDOW = 1.0, 1.5  # LU to both sides of the target
-MOST_BYTES = 12_000_000
+MOST_BYTES = {"1": 12_000_000, "2": 8_000_000}  # for all sound of a milestone together
 
 
 @dataclass
@@ -37,6 +37,7 @@ class File:
     music: bool
     path: Path
     loop_start: int | None  # in samples
+    milestone: str = "1"
 
 
 def expected() -> list[File]:
@@ -47,11 +48,11 @@ def expected() -> list[File]:
     out = []
     with (dsp.ROOT / "docs" / "ASSETS.csv").open(encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):
-            if row["kind"] in ("music", "sound") and row["milestone"] == MILESTONE:
+            if row["kind"] in ("music", "sound") and row["milestone"] in MILESTONES:
                 path = dsp.ROOT / row["file"]
                 start = loops[path.parent.name].get(path.stem)
                 out.append(File(path.stem, row["kind"] == "music", path,
-                                None if start is None else round(start * RATE)))
+                                None if start is None else round(start * RATE), row["milestone"]))
     return out
 
 
@@ -230,11 +231,13 @@ def main() -> int:
         for line, found in pool.map(check, files):
             print(line)
             faults += found
-    total = sum(f.path.stat().st_size for f in files if f.path.exists())
-    if total > MOST_BYTES:
-        faults.append(f"all audio together is {total / 1e6:.1f} MB")
-    print(f"{sum(f.music for f in files)} tracks and {sum(not f.music for f in files)} sounds, "
-          f"{total / 1e6:.2f} MB")
+    for milestone in MILESTONES:
+        made = [f for f in files if f.milestone == milestone]
+        total = sum(f.path.stat().st_size for f in made if f.path.exists())
+        if total > MOST_BYTES[milestone]:
+            faults.append(f"all audio of milestone {milestone} together is {total / 1e6:.1f} MB")
+        print(f"milestone {milestone}: {sum(f.music for f in made)} tracks and {sum(not f.music for f in made)} "
+              f"sounds, {total / 1e6:.2f} MB")
     for fault in faults:
         print(f"FAULT: {fault}")
     print("audio check failed" if faults else "audio check passed")

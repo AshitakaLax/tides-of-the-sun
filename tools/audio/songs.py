@@ -1,4 +1,5 @@
-"""The music of milestone 1 as note data. Every tune here was written for this game.
+"""The music of milestone 1 as note data, and the list of all tracks. Every tune here was written
+for this game. Later milestones have a file of their own, such as songs_port_brass.py.
 
 Section names in a form: capital letters are melodies, a mark such as A' is a variation.
 """
@@ -10,6 +11,7 @@ from fractions import Fraction
 
 from motifs import (DOG_CHORDS_A, DOG_CHORDS_B, DOG_TUNE_A, DOG_TUNE_B, HOME, HOME_RETURN, SHIELD,
                     VERBENA_CHORDS, VERBENA_TUNE)
+import songs_port_brass
 from score import Channel, Part, Song, bass, chords, drums, hold, pick, rest, tune
 
 HAND = {"L": ("low", 1.0), "l": ("low", 0.6), "H": ("open", 0.85), "h": ("tap", 0.5),
@@ -558,4 +560,5 @@ def mus_defeat() -> Song:
 
 
 SONGS = (mus_title, mus_verbena_cay, mus_verbena_quiet, mus_sea_cave, mus_theme_ellie, mus_theme_caelen,
-         mus_theme_dogs, mus_theme_dogs_slow, mus_battle, mus_boss, mus_victory, mus_defeat)
+         mus_theme_dogs, mus_theme_dogs_slow, mus_battle, mus_boss, mus_victory, mus_defeat,
+         *songs_port_brass.SONGS)
