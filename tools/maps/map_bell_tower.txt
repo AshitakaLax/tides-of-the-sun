@@ -70,10 +70,13 @@ flat lamp_2_light 12 25 1 2 wall_lamp_light
 flat doormat 6 32 2 1 doormat_wide
 prop palm_1 4 31 1 1 palm_city
 prop palm_2 9 31 1 1 palm_city
+prop cracked_bell 1 28 2 1 cracked_bell
+prop register 8 28 1 1 register
+flat coil 12 30 1 1 rope_coil
 person npc_professor_chime 4 21 down
 prop bench 1 20 4 1 chime_bench
 prop cot 12 21 1 2 cot
-prop music_stand 6 22 1 1 music_stand
+prop music_stand 8 21 1 1 music_stand
 prop crate 1 23 1 1 candle_crate
 flat parrots_mute 9 17 4 2 parrots:mute if=!sq_clockwork_parrot_chorus_done
 flat parrots_singing 9 17 4 2 parrots:singing if=sq_clockwork_parrot_chorus_done

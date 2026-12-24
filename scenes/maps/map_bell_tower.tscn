@@ -39,7 +39,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-16, -32)
 region_enabled = true
-region_rect = Rect2(112, 1440, 32, 32)
+region_rect = Rect2(112, 1488, 32, 32)
 script = ExtResource("4")
 id = "hatch_shut"
 kind = "flat"
@@ -58,7 +58,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray("shut", "open")
-corner = Vector2(112, 1440)
+corner = Vector2(112, 1488)
 
 [node name="hatch_open" type="Sprite2D" parent="Flat"]
 use_parent_material = true
@@ -67,7 +67,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-16, -32)
 region_enabled = true
-region_rect = Rect2(112, 1472, 32, 32)
+region_rect = Rect2(112, 1520, 32, 32)
 script = ExtResource("4")
 id = "hatch_open"
 kind = "flat"
@@ -86,7 +86,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray("shut", "open")
-corner = Vector2(112, 1440)
+corner = Vector2(112, 1488)
 
 [node name="pipes_art" type="Sprite2D" parent="Flat"]
 use_parent_material = true
@@ -95,7 +95,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-32, -32)
 region_enabled = true
-region_rect = Rect2(0, 1584, 64, 32)
+region_rect = Rect2(0, 1632, 64, 32)
 script = ExtResource("4")
 id = "pipes_art"
 kind = "flat"
@@ -114,7 +114,7 @@ numbers = Dictionary[String, int]({
 })
 frames = 4
 states = PackedStringArray()
-corner = Vector2(0, 1584)
+corner = Vector2(0, 1632)
 
 [node name="clockwork_art" type="Sprite2D" parent="Flat"]
 use_parent_material = true
@@ -123,7 +123,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-32, -32)
 region_enabled = true
-region_rect = Rect2(0, 1344, 64, 32)
+region_rect = Rect2(0, 1392, 64, 32)
 script = ExtResource("4")
 id = "clockwork_art"
 kind = "flat"
@@ -142,7 +142,7 @@ numbers = Dictionary[String, int]({
 })
 frames = 4
 states = PackedStringArray()
-corner = Vector2(0, 1344)
+corner = Vector2(0, 1392)
 
 [node name="ropes_art" type="Sprite2D" parent="Flat"]
 use_parent_material = true
@@ -151,7 +151,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -32)
 region_enabled = true
-region_rect = Rect2(192, 1312, 48, 32)
+region_rect = Rect2(192, 1360, 48, 32)
 script = ExtResource("4")
 id = "ropes_art"
 kind = "flat"
@@ -169,7 +169,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(192, 1312)
+corner = Vector2(192, 1360)
 
 [node name="lamp_1" type="Sprite2D" parent="Flat"]
 use_parent_material = true
@@ -308,6 +308,33 @@ numbers = Dictionary[String, int]({
 states = PackedStringArray()
 corner = Vector2(80, 528)
 
+[node name="coil" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(200, 496)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -16)
+region_enabled = true
+region_rect = Rect2(64, 1200, 16, 16)
+script = ExtResource("4")
+id = "coil"
+kind = "flat"
+area = Rect2i(12, 30, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(64, 1200)
+
 [node name="parrots_mute" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(176, 304)
@@ -315,7 +342,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-32, -32)
 region_enabled = true
-region_rect = Rect2(0, 1376, 64, 32)
+region_rect = Rect2(0, 1424, 64, 32)
 script = ExtResource("4")
 id = "parrots_mute"
 kind = "flat"
@@ -335,7 +362,7 @@ numbers = Dictionary[String, int]({
 })
 frames = 4
 states = PackedStringArray("mute", "singing")
-corner = Vector2(0, 1376)
+corner = Vector2(0, 1424)
 
 [node name="parrots_singing" type="Sprite2D" parent="Flat"]
 use_parent_material = true
@@ -344,7 +371,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-32, -32)
 region_enabled = true
-region_rect = Rect2(0, 1408, 64, 32)
+region_rect = Rect2(0, 1456, 64, 32)
 script = ExtResource("4")
 id = "parrots_singing"
 kind = "flat"
@@ -364,7 +391,7 @@ numbers = Dictionary[String, int]({
 })
 frames = 4
 states = PackedStringArray("mute", "singing")
-corner = Vector2(0, 1376)
+corner = Vector2(0, 1424)
 
 [node name="window_art" type="Sprite2D" parent="Flat"]
 use_parent_material = true
@@ -455,7 +482,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-8, -16)
 region_enabled = true
-region_rect = Rect2(192, 1440, 16, 16)
+region_rect = Rect2(192, 1488, 16, 16)
 script = ExtResource("4")
 id = "initials_art"
 kind = "flat"
@@ -473,7 +500,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(192, 1440)
+corner = Vector2(192, 1488)
 
 [node name="arch_harbor" type="Sprite2D" parent="Flat"]
 use_parent_material = true
@@ -482,7 +509,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-32, -32)
 region_enabled = true
-region_rect = Rect2(0, 1312, 64, 32)
+region_rect = Rect2(0, 1360, 64, 32)
 script = ExtResource("4")
 id = "arch_harbor"
 kind = "flat"
@@ -500,7 +527,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(0, 1312)
+corner = Vector2(0, 1360)
 
 [node name="arch_sea" type="Sprite2D" parent="Flat"]
 use_parent_material = true
@@ -509,7 +536,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-32, -32)
 region_enabled = true
-region_rect = Rect2(64, 1312, 64, 32)
+region_rect = Rect2(64, 1360, 64, 32)
 script = ExtResource("4")
 id = "arch_sea"
 kind = "flat"
@@ -527,7 +554,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(64, 1312)
+corner = Vector2(64, 1360)
 
 [node name="arch_hills" type="Sprite2D" parent="Flat"]
 use_parent_material = true
@@ -536,7 +563,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-32, -32)
 region_enabled = true
-region_rect = Rect2(128, 1312, 64, 32)
+region_rect = Rect2(128, 1360, 64, 32)
 script = ExtResource("4")
 id = "arch_hills"
 kind = "flat"
@@ -554,7 +581,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(128, 1312)
+corner = Vector2(128, 1360)
 
 [node name="Stands" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -723,7 +750,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-16, -32)
 region_enabled = true
-region_rect = Rect2(144, 1440, 32, 32)
+region_rect = Rect2(144, 1488, 32, 32)
 script = ExtResource("4")
 id = "barrels"
 kind = "prop"
@@ -741,7 +768,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(144, 1440)
+corner = Vector2(144, 1488)
 
 [node name="candle" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -750,7 +777,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-8, -16)
 region_enabled = true
-region_rect = Rect2(176, 1440, 16, 16)
+region_rect = Rect2(176, 1488, 16, 16)
 script = ExtResource("4")
 id = "candle"
 kind = "prop"
@@ -768,7 +795,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(176, 1440)
+corner = Vector2(176, 1488)
 
 [node name="clockwork" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -866,6 +893,60 @@ numbers = Dictionary[String, int]({
 states = PackedStringArray()
 corner = Vector2(160, 528)
 
+[node name="cracked_bell" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(32, 464)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(112, 1200, 32, 32)
+script = ExtResource("4")
+id = "cracked_bell"
+kind = "prop"
+area = Rect2i(1, 28, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(112, 1200)
+
+[node name="register" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(136, 464)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -32)
+region_enabled = true
+region_rect = Rect2(144, 1200, 16, 32)
+script = ExtResource("4")
+id = "register"
+kind = "prop"
+area = Rect2i(8, 28, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(144, 1200)
+
 [node name="npc_professor_chime" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(72, 352)
@@ -895,7 +976,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-32, -32)
 region_enabled = true
-region_rect = Rect2(0, 1440, 64, 32)
+region_rect = Rect2(0, 1488, 64, 32)
 script = ExtResource("4")
 id = "bench"
 kind = "prop"
@@ -913,7 +994,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(0, 1440)
+corner = Vector2(0, 1488)
 
 [node name="cot" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -922,7 +1003,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-8, -32)
 region_enabled = true
-region_rect = Rect2(64, 1440, 16, 32)
+region_rect = Rect2(64, 1488, 16, 32)
 script = ExtResource("4")
 id = "cot"
 kind = "prop"
@@ -940,20 +1021,20 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(64, 1440)
+corner = Vector2(64, 1488)
 
 [node name="music_stand" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(104, 368)
+position = Vector2(136, 352)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-8, -32)
 region_enabled = true
-region_rect = Rect2(240, 1312, 16, 32)
+region_rect = Rect2(240, 1360, 16, 32)
 script = ExtResource("4")
 id = "music_stand"
 kind = "prop"
-area = Rect2i(6, 22, 1, 1)
+area = Rect2i(8, 21, 1, 1)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -967,7 +1048,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(240, 1312)
+corner = Vector2(240, 1360)
 
 [node name="crate" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -976,7 +1057,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-8, -16)
 region_enabled = true
-region_rect = Rect2(176, 1440, 16, 16)
+region_rect = Rect2(176, 1488, 16, 16)
 script = ExtResource("4")
 id = "crate"
 kind = "prop"
@@ -994,7 +1075,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(176, 1440)
+corner = Vector2(176, 1488)
 
 [node name="parrots" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -1024,7 +1105,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -64)
 region_enabled = true
-region_rect = Rect2(0, 1184, 48, 64)
+region_rect = Rect2(0, 1232, 48, 64)
 script = ExtResource("4")
 id = "bell_left"
 kind = "stand"
@@ -1044,7 +1125,7 @@ numbers = Dictionary[String, int]({
 })
 frames = 4
 states = PackedStringArray("still", "ringing")
-corner = Vector2(0, 1184)
+corner = Vector2(0, 1232)
 
 [node name="bell_right" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -1053,7 +1134,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -64)
 region_enabled = true
-region_rect = Rect2(0, 1184, 48, 64)
+region_rect = Rect2(0, 1232, 48, 64)
 script = ExtResource("4")
 id = "bell_right"
 kind = "stand"
@@ -1073,7 +1154,7 @@ numbers = Dictionary[String, int]({
 })
 frames = 4
 states = PackedStringArray("still", "ringing")
-corner = Vector2(0, 1184)
+corner = Vector2(0, 1232)
 
 [node name="bell_left_ringing" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -1082,7 +1163,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -64)
 region_enabled = true
-region_rect = Rect2(0, 1248, 48, 64)
+region_rect = Rect2(0, 1296, 48, 64)
 script = ExtResource("4")
 id = "bell_left_ringing"
 kind = "stand"
@@ -1102,7 +1183,7 @@ numbers = Dictionary[String, int]({
 })
 frames = 4
 states = PackedStringArray("still", "ringing")
-corner = Vector2(0, 1184)
+corner = Vector2(0, 1232)
 
 [node name="bell_right_ringing" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -1111,7 +1192,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -64)
 region_enabled = true
-region_rect = Rect2(0, 1248, 48, 64)
+region_rect = Rect2(0, 1296, 48, 64)
 script = ExtResource("4")
 id = "bell_right_ringing"
 kind = "stand"
@@ -1131,7 +1212,7 @@ numbers = Dictionary[String, int]({
 })
 frames = 4
 states = PackedStringArray("still", "ringing")
-corner = Vector2(0, 1184)
+corner = Vector2(0, 1232)
 
 [node name="race_start" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -1247,7 +1328,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-16, -32)
 region_enabled = true
-region_rect = Rect2(80, 1440, 32, 32)
+region_rect = Rect2(80, 1488, 32, 32)
 script = ExtResource("4")
 id = "crystal_stand"
 kind = "prop"
@@ -1266,7 +1347,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray("empty", "tuned")
-corner = Vector2(80, 1440)
+corner = Vector2(80, 1488)
 
 [node name="crystal_stand2" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -1275,7 +1356,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-16, -32)
 region_enabled = true
-region_rect = Rect2(80, 1472, 32, 32)
+region_rect = Rect2(80, 1520, 32, 32)
 script = ExtResource("4")
 id = "crystal_stand"
 kind = "prop"
@@ -1294,7 +1375,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray("empty", "tuned")
-corner = Vector2(80, 1440)
+corner = Vector2(80, 1488)
 
 [node name="crystal_light" type="Sprite2D" parent="Stands"]
 position = Vector2(112, 80)
@@ -1302,7 +1383,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-16, -32)
 region_enabled = true
-region_rect = Rect2(0, 1504, 32, 32)
+region_rect = Rect2(0, 1552, 32, 32)
 script = ExtResource("4")
 id = "crystal_light"
 kind = "stand"
@@ -1323,7 +1404,7 @@ numbers = Dictionary[String, int]({
 glows = true
 frames = 4
 states = PackedStringArray()
-corner = Vector2(0, 1504)
+corner = Vector2(0, 1552)
 
 [node name="town_tribute" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -1332,7 +1413,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -48)
 region_enabled = true
-region_rect = Rect2(0, 1536, 48, 48)
+region_rect = Rect2(0, 1584, 48, 48)
 script = ExtResource("4")
 id = "town_tribute"
 kind = "prop"
@@ -1351,7 +1432,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(0, 1536)
+corner = Vector2(0, 1584)
 
 [node name="town_tribute_light" type="Sprite2D" parent="Stands"]
 position = Vector2(40, 112)
@@ -1359,7 +1440,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -48)
 region_enabled = true
-region_rect = Rect2(48, 1536, 48, 48)
+region_rect = Rect2(48, 1584, 48, 48)
 script = ExtResource("4")
 id = "town_tribute_light"
 kind = "stand"
@@ -1380,7 +1461,7 @@ numbers = Dictionary[String, int]({
 glows = true
 frames = 4
 states = PackedStringArray()
-corner = Vector2(48, 1536)
+corner = Vector2(48, 1584)
 
 [node name="ch_bq_03" type="Sprite2D" parent="Stands"]
 use_parent_material = true

@@ -31,6 +31,9 @@ prop bed 1 4 1 2 hull_bed_a
 prop bed 1 7 1 2 hull_bed_b
 prop bed 1 9 1 2 hull_bed_a
 prop accordion 13 9 1 1 accordion
+prop gull 4 10 1 1 gull
+prop crab_pots 14 7 2 1 crab_pots
+flat coil 13 4 1 1 rope_coil
 flat rib_1 2 1 1 2 rib
 flat rib_2 8 1 1 2 rib
 flat rib_3 13 1 1 2 rib

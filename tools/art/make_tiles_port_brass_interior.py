@@ -206,9 +206,8 @@ def stairs() -> np.ndarray:
     r, img = BRICK, pixel.new(T, T)
     for y in range(0, T, 4):
         pixel.rect(img, 0, y, T, 1, r[3])
-        pixel.rect(img, 0, y + 1, T, 1, r[2])
-        pixel.rect(img, 0, y + 2, T, 1, blend(r[2], r[1], 0.6))
-        pixel.rect(img, 0, y + 3, T, 1, r[1])
+        pixel.rect(img, 0, y + 1, T, 2, r[2])
+        pixel.rect(img, 0, y + 3, T, 1, blend(r[2], r[1], 0.8))
     return img
 
 

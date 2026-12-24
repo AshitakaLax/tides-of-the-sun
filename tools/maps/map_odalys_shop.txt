@@ -41,6 +41,7 @@ prop loft_1 8 5 1 1 loft_edge
 prop loft_2 9 5 1 1 loft_edge_ribbons
 prop loft_3 10 5 1 1 loft_edge
 prop loft_4 11 5 1 1 loft_edge_ribbons
+flat steps_art 12 5 1 1 loft_steps
 prop parcels 8 6 2 1 parcels
 prop family_table 9 9 3 1 family_table
 prop palm 12 10 1 1 palm_city

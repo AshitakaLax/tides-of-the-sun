@@ -66,16 +66,23 @@ def doormat(columns: int, colors: tuple[list[str], list[str]] = (PINK, PINK)) ->
     return f.end([f.layer(img)])
 
 
+def leaf(f: Room, x: float, y: float, angle: float, long: float, wide: float, tone: int) -> np.ndarray:
+    """One broad leaf from its stalk to its tip, with a lit half and a midrib."""
+    a = math.radians(angle)
+    c, n = math.cos(a), math.sin(a)
+    at = lambda t, side: (x + c * long * t - n * wide * side, y + n * long * t + c * wide * side)
+    half = lambda side: [at(0, 0), at(0.25, side * 0.8), at(0.5, side), at(0.78, side * 0.66), at(1, 0)]
+    whole, upper = f.shape(half(1) + half(-1)[::-1]), f.shape(half(1 if c < 0 else -1))
+    return f.fill((whole, LEAF[tone]), (whole & upper, LEAF[tone + 1]), (whole & f.stroke(at(0.05, 0), at(0.85, 0)), LEAF[tone - 1]))
+
+
 def palm(ramp: str) -> np.ndarray:
-    """A parlor palm in a glazed pot. The fronds rise, bend and hang."""
+    """A pot with broad leaves, as every hall in the city has."""
     f = Room(1, 2)
-    layers = []
-    for mid, tip, tone in (((3, 9), (0.8, 16), 1), ((13, 9), (15.2, 16), 1), ((4, 5), (1, 9), 2), ((12, 5), (15, 9), 2), ((6, 3), (3.4, 2), 2), ((10, 3), (12.6, 2), 2), ((5, 12), (2.6, 18), 3), ((11, 12), (13.4, 18), 3), ((8, 7), (8.4, 1.4), 3)):
-        mask = f.limb_mask([(8, 19), mid, tip], [1.2, 2.8, 1.0])
-        layers.append(f.fill((mask, LEAF[tone]), (mask & ~pixel.shift(mask, 0, 1), LEAF[min(tone + 1, 4)]), (mask & ((f.xx + f.yy) % 4 == 0) & pixel.shift(mask, 0, 1), LEAF[tone - 1])))
+    leaves = [leaf(f, 8, 19, angle, long, 2.7, tone) for angle, long, tone in ((-150, 9, 1), (-30, 9, 1), (-122, 14, 1), (-58, 14, 1), (172, 8, 2), (8, 8, 2), (-90, 17.6, 2), (-136, 10, 2), (-44, 10, 2))]
     r = RAMP[ramp]
     pot = f.shape([(3, 20), (13, 20), (11.4, 30), (4.6, 30)])
-    return f.end(layers + [f.fill((pot, r[2]), (pot & (f.xx < 6), r[3]), (pot & (f.xx > 9), r[1])), f.paint((2, 19, 12, 3, r[2]), (2, 19, 12, 1, r[3]), (12, 20, 2, 2, r[1]), (5, 25, 6, 1, r[3]))], (10, 30, 7, 1.8))
+    return f.end(leaves + [f.fill((pot, r[2]), (pot & (f.xx < 6), r[3]), (pot & (f.xx > 9), r[1])), f.paint((2, 19, 12, 3, r[2]), (2, 19, 12, 1, r[3]), (12, 20, 2, 2, r[1]), (5, 25, 6, 1, r[3]))], (10, 30, 7, 1.8))
 
 
 def bottle(f: Room, x: int, low: int, tall: int, r: list[str]) -> np.ndarray:
@@ -161,7 +168,7 @@ def bar_shelf() -> np.ndarray:
 
 # Eight by nine. `l` light, `m` middle, `k` dark.
 EMBLEMS = {
-    "couriers": "........\nl......l\nmlllllll\n.lkllkl.\nmllkkllm\n.llllll.\n.mmmmmm.\n........",
+    "couriers": "........\nllllllll\nlkllllkl\nllkllkll\nlllkklll\nllllllll\nmmmmmmmm\n........",
     "cranewrights": "..ll....\n..mm....\nm.mm.m..\n.mmmm...\n...mm.l.\n.l..mm.l\n.ll.mm.l\n..llll..",
     "dyers": "...l....\n..llm...\n..lmm...\n.lmmmm..\n.lmmmk..\n.mmmkk..\n..mkk...\n........",
     "pilots": "...ll...\n.l.mm.l.\n..mllm..\nlmlkklml\nlmlkklml\n..mllm..\n.l.mm.l.\n...ll...",
@@ -210,7 +217,7 @@ def contract_desk() -> np.ndarray:
         f.bench(1, 13, 46, 7, "wood", "ship_hull"),
         f.fill((f.box(18, 21, 12, 8), MAHOGANY[1]), (f.box(19, 22, 10, 6), CREAM[3]), line=False),
         f.paint((23, 23, 1, 4, INK), (24, 22, 2, 2, INK), (21, 26, 5, 1, RED[2]), line=False),
-        *[f.paper(4, 14 - k, 10, 4) for k in range(5)],
+        f.paint((4, 8, 9, 9, "#fff8e4"), *[(4, y, 9, 1, "#e9d9b4") for y in range(10, 17, 2)], (12, 8, 1, 9, "#e9d9b4")), f.scribble(5, 8, 7, 1),
         f.paper(17, 13, 14, 6, 2), f.paint((27, 17, 2, 2, RED[2]), line=False),
         f.paint((14, 6, 1, 9, CREAM[3]), (15, 5, 1, 4, WHITE[2])), f.paint((13, 14, 3, 3, BLUE[1]), (13, 14, 2, 1, BLUE[3])),
         f.paint((31, 11, 2, 5, RED[2]), (31, 11, 1, 5, RED[3]), (31, 10, 1, 1, AMBER[3])), press,
@@ -301,7 +308,7 @@ def note_bird(name: str, frame: int) -> np.ndarray:
     r = {"one": RAMP["neon_cyan"], "two": RAMP["neon_pink"], "three": ["#7a4a1e", "#e09a2a", "#ffd050", "#fff0a8", "#fffdf0"]}[name]
     hop = frame % 2
     ink = {"k": r[1], "l": r[4], "m": r[2], "e": r[0], "y": AMBER[2], "f": r[1]}
-    return f.raw([f.halo(8, 11 - hop, 8, r[2]), f.grid(NOTE_BIRD, ink, 2, 8 - hop, line=False)])
+    return f.raw([f.rays(8, 11 - hop, 6.6, frame * 2, r[2]), f.grid(NOTE_BIRD, ink, 2, 8 - hop, line=False)])
 
 
 # The Salt Cellar -------------------------------------------------------------------------------------
@@ -522,7 +529,8 @@ def price_board() -> np.ndarray:
         pixel.rect(img, 23, y + 1, 5, 1, "#d9dcd6")
         pixel.rect(img, 23, y + 3, 3, 1, "#9aa3ae")
         pixel.over(img, f.words(price, 30 if len(price) == 3 else 34, y, "#fffaf0"))
-    return f.end([f.paint((2, 5, 46 - 2, 23, WOOD[2]), (2, 5, 44, 1, WOOD[4]), (2, 27, 44, 1, WOOD[1]), (4, 7, 40, 19, "#2c3a48")), f.layer(img, line=False)])
+    legs = f.paint((6, 26, 3, 6, WOOD[2]), (39, 26, 3, 6, WOOD[1]))
+    return f.end([legs, f.paint((2, 5, 44, 23, WOOD[2]), (2, 5, 44, 1, WOOD[4]), (2, 27, 44, 1, WOOD[1]), (4, 7, 40, 19, "#2c3a48")), f.layer(img, line=False)])
 
 
 def dog_shape(f: Room, dx: int, dy: int, r: list[str], bust: bool = False) -> np.ndarray:
@@ -611,6 +619,20 @@ def forge(frame: int) -> np.ndarray:
 def anvil() -> np.ndarray:
     f = Room(1, 1)
     return f.end([f.paint((3, 9, 10, 6, WOOD[2]), (3, 9, 10, 1, WOOD[4]), (3, 13, 10, 1, IRON[1])), f.paint((2, 3, 12, 3, IRON[3]), (0, 3, 3, 1, IRON[3]), (2, 5, 12, 1, IRON[1]), (5, 6, 6, 3, IRON[2]), (2, 3, 12, 1, STEEL[3])), f.paint((9, 1, 5, 2, STEEL[1]), (9, 1, 5, 1, STEEL[2]))], (9, 14.6, 7, 1.4))
+
+
+def dog_scale() -> np.ndarray:
+    """A platform with a ruler and four painted paws: stand here. Nettie has asked Sophie twice."""
+    f = Room(2, 2)
+    ruler = f.paint((25, 1, 5, 26, WOOD[3]), (25, 1, 1, 26, WOOD[4]), *[(27, y, 3 if y % 6 == 2 else 2, 1, WOOD[0]) for y in range(5, 26, 3)], (20, 7, 6, 2, RED[2]), (20, 7, 6, 1, RED[3]))
+    paw = "p.p\n.p.\nppp"
+    return f.end([f.paint((1, 18, 28, 9, CANVAS[2]), (1, 18, 28, 1, CANVAS[3]), (1, 27, 28, 3, WOOD[2]), (1, 29, 28, 1, WOOD[1])), *[f.grid(paw, {"p": LEATHER[1]}, x, y, line=False) for x, y in ((4, 20), (4, 23), (16, 20), (16, 23))], ruler])
+
+
+def ingots() -> np.ndarray:
+    f = Room(1, 1)
+    bar = lambda x, y, r: f.paint((x, y, 7, 3, r[2]), (x, y, 7, 1, r[3]), (x, y + 2, 7, 1, r[1]))
+    return f.end([bar(1, 12, IRON), bar(8, 12, IRON), bar(4, 8, BRASS), bar(1, 8, IRON), bar(5, 4, BRASS)], (9, 14.8, 7, 1.2))
 
 
 # Odalys's Ribbons ------------------------------------------------------------------------------------
@@ -804,6 +826,22 @@ def loft_edge(piece: str) -> np.ndarray:
     return img
 
 
+def loft_steps() -> np.ndarray:
+    """Three wooden steps. The middle one is worn on the left, where Tessa pushes off."""
+    f = Room(1, 1)
+    img = pixel.new(f.w, f.h)
+    for k in range(3):
+        y = k * 5
+        pixel.rect(img, 0, y, 16, 3, WOOD[3])
+        pixel.rect(img, 0, y, 16, 1, WOOD[4])
+        pixel.rect(img, 0, y + 3, 16, 2, WOOD[1])
+        pixel.rect(img, 0, y + 4, 16, 1, WOOD[0])
+    pixel.rect(img, 3, 5, 4, 2, WOOD[4])
+    pixel.rect(img, 0, 15, 16, 1, WOOD[0])
+    pixel.rect(img, 0, 0, 1, 16, WOOD[0])
+    return img
+
+
 # The Upside-Down -------------------------------------------------------------------------------------
 
 def rib(side: str) -> np.ndarray:
@@ -851,7 +889,7 @@ def hull_table() -> np.ndarray:
 def hull_bench() -> np.ndarray:
     f = Room(3, 1)
     r = DECK
-    return f.end([f.paint((1, 5, 46, 4, r[3]), (1, 8, 46, 2, r[1]), (5, 10, 3, 5, r[1]), (40, 10, 3, 5, r[1]), (12, 6, 20, 1, r[2]), (1, 5, 46, 1, "#ddd6c6"))], (25, 14.6, 22, 1.4))
+    return f.end([f.paint((1, 5, 46, 4, r[3]), (1, 8, 46, 2, r[1]), (5, 10, 3, 5, r[1]), (40, 10, 3, 5, r[1]), (12, 6, 20, 1, r[2]), (1, 5, 46, 1, "#ddd6c6"))])
 
 
 def galley_stove(frame: int) -> np.ndarray:
@@ -935,6 +973,45 @@ def accordion() -> np.ndarray:
     return f.end([f.paint((2, 9, 12, 6, WOOD[2]), (2, 9, 12, 1, WOOD[4]), (2, 12, 12, 1, WOOD[1])), f.grid(ACCORDION, {"k": WOOD[0], "R": RED[3], "r": RED[2], "w": BRASS[3], "l": "#fffaf0"}, 0, 1, line=False)], (9, 14.6, 7, 1.4))
 
 
+GULL = """
+...ww.....
+..wwkw....
+.oowww....
+...wwwww..
+...wwggggk
+...wwwggkk
+....www...
+.....o....
+....oo....
+"""
+
+
+def gull(frame: int) -> np.ndarray:
+    """A gull that lives here too, whatever Dogwatch says. Now and then it blinks."""
+    f = Room(1, 1)
+    rows = GULL if frame < 3 else GULL.replace("..wwkw....", "..wwww....")
+    return f.end([f.grid(rows, {"w": "#fffaf0", "g": STEEL[2], "k": WOOD[0], "o": YELLOW[2]}, 3, 5)], (9, 14.4, 5, 1.2))
+
+
+def crab_pots() -> np.ndarray:
+    """Two wicker pots and a float, one part of it painted very bright."""
+    f = Room(2, 2)
+    layers = []
+    for x, y, w, h in ((3, 6, 17, 11), (1, 17, 19, 13)):
+        box = f.box(x, y, w, h)
+        layers.append(f.fill((box, DECK[1]), (box & (((f.xx - x) % 4 == 0) | ((f.yy - y) % 4 == 0)), DECK[3]), (box & ((f.yy == y) | (f.yy == y + h - 1)), DECK[2])))
+        layers.append(f.fill((f.oval(x + w / 2, y + h / 2, 3, 2.6), HULL[0]), line=False))
+    layers.append(f.fill((f.oval(25, 24, 5.4, 6), YELLOW[2]), (f.oval(24, 22, 3, 3), YELLOW[3]), (f.box(19, 24, 13, 2) & f.oval(25, 24, 5.4, 6), RED[2])))
+    layers.append(f.limb([(25, 18), (27, 13), (22, 11)], [1.6, 1.6, 1.4], "canvas"))
+    return f.end(layers)
+
+
+def rope_coil() -> np.ndarray:
+    f = Room(1, 1)
+    ring = lambda y, rx: f.fill((f.oval(8, y, rx, rx * 0.45), CANVAS[1]), (f.oval(8, y - 0.8, rx, rx * 0.45), CANVAS[2]), (f.oval(8, y - 1.2, rx - 1.6, rx * 0.45 - 0.9), CANVAS[3]), (f.oval(8, y - 0.8, rx - 3, rx * 0.45 - 1.4), CANVAS[0]))
+    return f.end([ring(11.4, 6.6), ring(9, 6), ring(6.8, 5.4), f.limb([(13, 12), (15, 14)], [1.6, 1.4], "canvas")])
+
+
 # The Bell Tower --------------------------------------------------------------------------------------
 
 def bell(f: Room, cx: float, top: float, r: float, lean: float = 0.0) -> np.ndarray:
@@ -965,6 +1042,21 @@ def hanging_bell(state: str, frame: int) -> np.ndarray:
     wheel = f.fill((f.oval(24, 10, 5, 5), IRON[1]), (f.oval(24, 10, 3.4, 3.4), IRON[2]), (f.oval(24, 10, 1.4, 1.4), BRASS[3]))
     rope = f.limb([(36, 12), (36 + round(lean * 5), 63)], [1.6, 1.6], "canvas")
     return f.end([rope, beam, bell(f, 24, 13, 13, lean), wheel])
+
+
+def cracked_bell() -> np.ndarray:
+    """The bell from before these bells. It cracked on a feast day when everybody rang at once, and nobody could melt it."""
+    f = Room(2, 2)
+    crack = f.fill((f.stroke((20, 26), (18, 21)) | f.stroke((18, 21), (21, 17)) | f.stroke((21, 17), (19, 13)), BRASS[0]), line=False)
+    flowers = f.paint((25, 26, 3, 3, GLOW[2]), (26, 26, 1, 1, YELLOW[3]), (28, 28, 3, 3, YELLOW[2]), (24, 29, 4, 2, LEAF[2]))
+    return f.end([f.paint((3, 27, 26, 4, WOOD[2]), (3, 27, 26, 1, WOOD[4])), bell(f, 16, 4, 12.4), f.paint((13, 2, 7, 3, IRON[2]), (13, 2, 7, 1, IRON[3])), crack, flowers])
+
+
+def register() -> np.ndarray:
+    """The visitors' book of the tower. Half of the names are the same small hand."""
+    f = Room(1, 2)
+    return f.end([f.paint((6, 20, 4, 10, WOOD[2]), (3, 29, 10, 2, WOOD[1])), f.paint((1, 13, 14, 8, WOOD[3]), (1, 13, 14, 1, WOOD[4]), (1, 20, 14, 1, WOOD[1])), f.paper(2, 12, 12, 7, 3),
+                  f.paint((8, 12, 1, 7, "#e9d9b4"), (12, 8, 1, 6, CREAM[3]), line=False)], (9, 30, 7, 1.4))
 
 
 def belfry_arch(kind: str) -> np.ndarray:
@@ -1118,9 +1210,8 @@ def crystal_stand(state: str) -> np.ndarray:
 
 def crystal_light(frame: int) -> np.ndarray:
     f = Room(2, 2)
-    grow = (0, 1, 2, 1)[frame]
     mask = f.shape([(16, 3), (19, 8), (17.6, 18), (14.4, 18), (13, 8)])
-    return f.raw([f.halo(16, 10, 10 + grow, NEON[2]), f.fill((mask, NEON[3]), (mask & (f.xx < 16), NEON[4]), line=False)])
+    return f.raw([f.rays(16, 10, 9.6, frame, NEON[2]), f.fill((mask, NEON[3]), (mask & (f.xx < 16), NEON[4]), line=False)])
 
 
 def tribute() -> np.ndarray:
@@ -1145,8 +1236,7 @@ def tribute_light(frame: int) -> np.ndarray:
     for k, r in enumerate((GLOW, NEON, ["", "", "#ffd050", "#fff0a8", ""])):
         pixel.paint(img, arch & (lane % 3 == k), r[2])
         pixel.paint(img, arch & (lane % 3 == k) & ((lane + frame) % 4 == 0), r[3])
-    ring = (d > 20.5) & (d < 23) & (f.yy < 26) & (f.xx % 2 == 0) & (f.yy % 2 == 0)
-    pixel.paint(img, ring, GLOW[2] if frame % 2 else NEON[2])
+    pixel.paint(img, (d > 21) & (d < 22.4) & (f.yy < 26) & (np.mod(a + frame * 6, 24) < 5), NEON[3])
     return img
 
 
@@ -1180,7 +1270,7 @@ def hatch(state: str) -> np.ndarray:
     pixel.rect(lid, 15, 5, 2, 22, i[1])
     for x, y in ((6, 7), (13, 7), (18, 7), (25, 7), (6, 24), (13, 24), (18, 24), (25, 24)):
         pixel.put(lid, x, y, i[3])
-    chain = [f.limb([(5, 9), (27, 23)], [1.8, 1.8], "steel"), f.limb([(27, 9), (5, 23)], [1.8, 1.8], "steel")]
+    chain = [f.limb([(5, 8), (27, 24)], [2.6, 2.6], "steel"), f.limb([(27, 8), (5, 24)], [2.6, 2.6], "steel")]
     seals = [f.fill((f.oval(x, y, 2.4, 2.4), r[2]), (f.oval(x - 0.6, y - 0.6, 1.1, 1.1), r[3])) for x, y, r in ((9, 12, PINK), (23, 12, RAMP["rust"]), (16, 16, BRASS), (9, 20, TEAL), (23, 20, BLUE))]
     return f.raw([rim, f.layer(lid), *chain, *seals])
 
@@ -1289,8 +1379,10 @@ def furnish(page: Page) -> None:
     put("armor_mail", armor_stand("mail"))
     put("armor_vest", armor_stand("vest"))
     put("anvil", anvil())
+    put("ingots", ingots())
     page.new_row()
     put("forge", *[forge(k) for k in range(4)], frames=4)
+    put("dog_scale", dog_scale())
     page.new_row()
 
     for color in DYES:
@@ -1302,7 +1394,7 @@ def furnish(page: Page) -> None:
     page.new_row()
     put("ribbon_line_short", ribbon_line(2, 2))
     put("ribbon_curtain", ribbon_curtain())
-    put("table_lantern_light", *[lamp_light(5.5, 13.5, k, half=(1.4, 2.4), reach=8) for k in range(4)], frames=4, glow=True)
+    put("table_lantern_light", *[lamp_light(5.5, 13.5, k, half=(1.4, 2.4), reach=5) for k in range(4)], frames=4, glow=True)
     put("doormat_boat", doormat(1, (YELLOW, YELLOW)))
     page.new_row()
     put("ribbon_counter", ribbon_counter())
@@ -1311,6 +1403,8 @@ def furnish(page: Page) -> None:
     put("tessa_bed", tessa_bed())
     put("roof_map", roof_map())
     put("parcels", parcels())
+    page.new_row()
+    put("loft_steps", loft_steps())
     put("loft_edge", loft_edge("plain"))
     put("loft_edge_ribbons", loft_edge("ribbons"))
     page.new_row()
@@ -1326,6 +1420,12 @@ def furnish(page: Page) -> None:
     put("galley_stove", *[galley_stove(k) for k in range(4)], frames=4)
     put("hull_bench", hull_bench())
     put("accordion", accordion())
+    page.new_row()
+    put("gull", *[gull(k) for k in range(4)], frames=4)
+    put("rope_coil", rope_coil())
+    put("crab_pots", crab_pots())
+    put("cracked_bell", cracked_bell())
+    put("register", register())
     page.new_row()
 
     put("great_bell", *[hanging_bell(s, k) for s in ("still", "ringing") for k in range(4)], states=["still", "ringing"], frames=4)

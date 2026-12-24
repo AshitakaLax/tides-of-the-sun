@@ -28,11 +28,13 @@ flat shields 5 1 3 2 shield_wall
 prop price_labels 1 8 3 1 price_board
 prop forge 1 10 2 1 forge
 prop anvil 4 10 1 1 anvil
+prop ingots 5 10 1 1 ingots
 prop armor_1 8 4 1 1 armor_mail
 prop armor_2 9 4 1 1 armor_vest
 person npc_nettie_brill 11 6 down
 prop dog_form 12 6 2 1 dog_form
-prop sewing_table 11 9 3 1 sewing_table
+prop sewing_table 12 9 3 1 sewing_table
+prop dog_scale 9 9 2 1 dog_scale
 flat drawings_art 8 1 3 2 dog_drawings
 look dog_drawings 8 2 3 1
 flat harness_art 11 1 4 2 harness_rack

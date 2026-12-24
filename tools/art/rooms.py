@@ -100,11 +100,13 @@ class Room(SmallRoom):
             pixel.over(img, self.scribble(x + 1, y + 1, w - 2, rows))
         return self.layer(img)
 
-    def halo(self, cx: float, cy: float, r: float, color: str) -> np.ndarray:
-        """Sparse points of light around a lamp, without an outline."""
-        d = np.hypot(self.xx + 0.5 - cx, self.yy + 0.5 - cy)
+    def rays(self, cx: float, cy: float, r: float, frame: int, color: str) -> np.ndarray:
+        """Eight short rays around a light. The upright ones and the slanted ones shine by turns."""
         img = pixel.new(self.w, self.h)
-        pixel.paint(img, (d <= r) & (self.xx % 2 == 0) & (self.yy % 2 == 0), color)
+        for k in range(8):
+            a, bright = k * np.pi / 4, k % 2 == frame // 2
+            for step in (r + 1, r) if bright else (r,):
+                pixel.put(img, int(cx + np.cos(a) * step), int(cy + np.sin(a) * step), color)
         return img
 
     def raw(self, layers: list[np.ndarray]) -> np.ndarray:
@@ -225,14 +227,14 @@ def wall_lamp() -> np.ndarray:
     return f.end([f.grid(WALL_LAMP, {"b": BRASS[2], "B": BRASS[4], "k": BRASS[1], "g": "#c9b48a", "G": "#e9d6a2"}, 4, 7)])
 
 
-def lamp_light(cx: float, cy: float, frame: int, color: str = "amber", columns: int = 1, rows: int = 2, half: tuple[float, float] = (1.6, 2.4), reach: float = 6.5) -> np.ndarray:
+def lamp_light(cx: float, cy: float, frame: int, color: str = "amber", columns: int = 1, rows: int = 2, half: tuple[float, float] = (1.6, 2.4), reach: float = 4.6) -> np.ndarray:
     """A flame that breathes: the heart of a lamp and a few points of light around it."""
     f = Room(columns, rows)
     r = RAMP[color]
     grow = (0.5, 0.0, -0.4, 0.0)[frame]
     flame = f.oval(cx, cy, half[0] + grow, half[1] + grow)
     core = f.oval(cx, cy + 0.6, max(0.8, half[0] * 0.55), half[1] * 0.55 + grow / 2)
-    return f.raw([f.halo(cx, cy, reach + grow * 2, r[2]), f.fill((flame, r[3]), (core, r[4]), line=False)])
+    return f.raw([f.rays(cx, cy, reach, frame, r[2]), f.fill((flame, r[3]), (core, r[4]), line=False)])
 
 
 # Colors ----------------------------------------------------------------------------------------------
