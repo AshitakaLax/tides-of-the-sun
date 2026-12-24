@@ -52,10 +52,21 @@ static func create(members: Array[PartyMember], groups: Array[EnemyGroup], bag: 
 			battle._boss = BossScript.of(one)
 	if battle._boss != null:
 		battle._boss.start(battle)
+	battle._say_hello()
 	# Everyone starts a little apart, so that turns do not all come at once.
 	for one: Fighter in battle.everyone():
 		one.atb = battle.rng.randf_range(0.0, 40.0)
 	return battle
+
+
+## Kate's Hi There!: now and then a normal enemy is too surprised to begin.
+func _say_hello() -> void:
+	var normal := enemies.filter(func(one: Fighter) -> bool: return not one.is_boss and not one.is_part)
+	for one: Fighter in party:
+		for ability: String in one.abilities:
+			var chance: int = AbilityEffects.of(ability).get("greets", 0)
+			if chance > 0 and not one.is_down() and not normal.is_empty() and rng.randi_range(1, 100) <= chance:
+				pick(normal).greeted = true
 
 
 func everyone() -> Array[Fighter]:
@@ -311,6 +322,15 @@ func _begin_turn(who: Fighter, events: Array[BattleEvent]) -> void:
 	who.covered_this_round = false
 	if who.has_status("regen"):
 		_heal(who, who, maxi(1, who.stats["max_hp"] * Balance.REGEN_PERCENT / 100), events, "regen")
+	var regrows: int = (EnemyMoves.TABLE.get(who.id, {}) as Dictionary).get("regrows", 0) if who.is_enemy else 0
+	if regrows > 0 and not who.withered and who.hp < who.stats["max_hp"]:
+		_heal(who, who, maxi(1, who.stats["max_hp"] * regrows / 100), events, who.id)
+	who.withered = false
+	if who.greeted:
+		who.greeted = false
+		events.append(BattleEvent.make("skip", who, who, 0, "greeted"))
+		_end_turn(who, events)
+		return
 	if who.mp_regen > 0 and who.mp < who.stats["max_mp"]:
 		who.mp = mini(who.mp + maxi(1, who.stats["max_mp"] * who.mp_regen / 100), who.stats["max_mp"])
 	for status: String in ["stun", "sleep"]:
@@ -476,6 +496,11 @@ func _use_ability(who: Fighter, ability: AbilityDef, chosen: Array[Fighter], eve
 			if i == 0 or not target.is_down():
 				_use_on(who, ability, effect, target, events)
 	who.next_blow = maxi(who.next_blow, effect.get("next_blow", 0))
+	if effect.has("self_status"):
+		_give_status(who, who, effect["self_status"], events)
+	if ability.id.begins_with("dino_call_") and who.worn.has(AbilityEffects.WHISTLE):
+		for one: Fighter in standing(side_of(who)):
+			_give_status(who, one, AbilityEffects.WHISTLE_STATUS, events)
 
 
 ## One hit, or one share of the help.
@@ -517,16 +542,26 @@ func _use_sync(command: BattleCommand, events: Array[BattleEvent]) -> void:
 	for one: Fighter in command.ready:
 		one.mp -= SeaSyncs.cost(def, one)
 		magic += one.force("magic")
+	if effect.has("hits"):
+		for i: int in int(effect["hits"]):
+			var left := choices(command.who, def.target)
+			if not left.is_empty():
+				var one := command.ready[i % command.ready.size()]
+				_strike(one, pick(whole(left)), _better_stat(one), def.power, SeaSyncs.element(def.id, one), events, true)
+		return
 	for target: Fighter in _aim(command.who, command.targets, def.target):
 		if def.target.ends_with("allies"):
 			_heal(command.who, target, Balance.healing(magic, def.power), events, def.id)
 		else:
 			for one: Fighter in command.ready:
 				if not target.is_down():
-					var stat_name := "strength" if one.force("strength") >= one.force("magic") else "magic"
-					_strike(one, target, stat_name, def.power, SeaSyncs.element(def.id, one), events, true)
+					_strike(one, target, _better_stat(one), def.power, SeaSyncs.element(def.id, one), events, true)
 		if effect.has("status"):
 			_give_status(command.who, target, effect, events)
+
+
+func _better_stat(who: Fighter) -> String:
+	return "strength" if who.force("strength") >= who.force("magic") else "magic"
 
 
 func _use_item(who: Fighter, item: ItemDef, chosen: Array[Fighter], events: Array[BattleEvent]) -> void:
@@ -569,6 +604,19 @@ func _use_move(who: Fighter, move: Dictionary, chosen: Array[Fighter], events: A
 			marks -= taken
 			who.stolen += taken
 			events.append(BattleEvent.make("steal", who, target, taken))
+		if landed and move.has("shove") and not target.is_down():
+			_send_to_the_end(target, events)
+
+
+## After you, please: everybody else comes first now.
+func _send_to_the_end(who: Fighter, events: Array[BattleEvent]) -> void:
+	for one: Fighter in everyone():
+		if one != who and not one.is_down():
+			who.atb = minf(who.atb, one.atb)
+	var waiting := _queue.filter(func(command: BattleCommand) -> bool: return command.who == who)
+	_queue = _queue.filter(func(command: BattleCommand) -> bool: return command.who != who)
+	_queue.append_array(waiting)
+	events.append(BattleEvent.make("shove", who, who))
 
 
 ## A blow that a boss script decided on.
@@ -578,6 +626,11 @@ func strike_for_boss(who: Fighter, chosen: Array[Fighter], power: int, target_ki
 	for target: Fighter in _aim(who, chosen, target_kind):
 		if _strike(who, target, stat_name, power, element, events) and effect.has("status"):
 			_give_status(who, target, effect, events)
+
+
+func heal_boss(who: Fighter, amount: int, events: Array[BattleEvent]) -> void:
+	if who.hp < who.stats["max_hp"]:
+		_heal(who, who, amount, events, who.id)
 
 
 func _attack_stat(who: Fighter) -> String:
@@ -617,11 +670,15 @@ func _strike(who: Fighter, target: Fighter, stat_name: String, power: int, eleme
 		damage *= _boss.damage_taken(target)
 		if _boss.damage_taken(target) < 1.0 and _boss.shrug() != "":
 			note = _boss.shrug()
-	_hurt(who, target, maxi(1, roundi(damage)), note, events)
+	if ["fire", "wind"].has(element):
+		target.withered = true
+	_hurt(who, target, maxi(1, roundi(damage)), note, events, stat_name == "strength")
+	if _boss != null and (target.is_boss or target.is_part) and not target.is_down():
+		_boss.after_blow(self, who, target, element, events)
 	return true
 
 
-func _hurt(who: Fighter, target: Fighter, amount: int, note: String, events: Array[BattleEvent]) -> void:
+func _hurt(who: Fighter, target: Fighter, amount: int, note: String, events: Array[BattleEvent], by_hand: bool = false) -> void:
 	var soaked := mini(target.shield, amount)
 	target.shield -= soaked
 	target.hp = maxi(1 if safe and not target.is_enemy else 0, target.hp - (amount - soaked))
@@ -639,7 +696,13 @@ func _hurt(who: Fighter, target: Fighter, amount: int, note: String, events: Arr
 		target.next_blow = 0
 		target.leans_for = null
 		drop_turn(target, events)
+		var shock: int = (EnemyMoves.TABLE.get(target.id, {}) as Dictionary).get("discharge", 0) if target.is_enemy and by_hand else 0
+		if shock > 0:
+			events.append(BattleEvent.make("burst", target, who))
 		events.append(BattleEvent.make("fall", who, target))
+		if shock > 0:
+			for one: Fighter in standing(party):
+				_strike(target, one, "magic", shock, target.attack_element, events)
 	elif target.is_boss and _boss != null:
 		_boss.after_hit(self, target, events)
 

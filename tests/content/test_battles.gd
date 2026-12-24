@@ -14,6 +14,7 @@ const CARRIED: int = 1
 const CARRIED_PREPARED: int = 3
 const THREE: PackedStringArray = ["ellie", "champ", "sophie"]
 const FOUR: PackedStringArray = ["ellie", "champ", "sophie", "caelen"]
+const WITH_KATE: PackedStringArray = ["ellie", "sophie", "caelen", "kate"]
 const CHILDREN: PackedStringArray = ["ellie", "caelen", "tessa", "corin"]
 
 ## Encounter, who is there, their level.
@@ -36,6 +37,19 @@ const FIGHTS: Array[Array] = [
 	["enc_pb_05", CHILDREN, 8],
 	["enc_pb_06", FOUR, 8],
 	["enc_pb_06", CHILDREN, 8],
+	["enc_mw_01", FOUR, 11],
+	["enc_mw_01", CHILDREN, 11],
+	["enc_mw_02", FOUR, 11],
+	["enc_mw_02", CHILDREN, 11],
+	["enc_mw_03", FOUR, 12],
+	["enc_mw_03", WITH_KATE, 12],
+	# Each hand of the temple has to be won by three.
+	["enc_mw_04", ["ellie", "champ", "tessa"], 12],
+	["enc_mw_04", ["ellie", "sophie", "corin", "champ"], 12],
+	["enc_mw_05", ["kate", "caelen", "corin"], 12],
+	["enc_mw_05", ["kate", "champ", "tessa"], 12],
+	["enc_mw_06", WITH_KATE, 13],
+	["enc_mw_06", FOUR, 13],
 ]
 ## Quest, step, level.
 const QUEST_FIGHTS: Array[Array] = [
@@ -50,6 +64,7 @@ const BOSSES: Array[Array] = [
 	# Level 9 needs every enemy of the Undertow, and they can be walked around. The scripted player
 	# misses two and comes at level 8.
 	["boss_crane_colossus", FOUR, 8, 9],
+	["boss_rootbound_idol", WITH_KATE, 14, 15],
 ]
 
 

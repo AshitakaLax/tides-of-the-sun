@@ -14,6 +14,9 @@ const TABLE: Dictionary[String, Dictionary] = {
 	"dog_pile": {"status": "regen", "turns": 3},
 	"harbor_rivals": {"elements": {"caelen": "light", "corin": "wind"}},
 	"ribbon_tempest": {"elements": {"tessa": "wind", "ellie": "wind"}},
+	# The partners take turns, one hit each, on somebody at random.
+	"zoomies": {"hits": 6},
+	"dino_stampede": {},
 }
 
 

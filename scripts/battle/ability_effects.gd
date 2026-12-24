@@ -14,6 +14,8 @@ extends RefCounted
 ##     next_blow               percent that the user's next blow is stronger
 ##     lean                    turns for which the user takes every blow meant for the target
 ##     cures                   statuses it ends
+##     self_status             a status for the user, whatever the ability does to others
+##     greets                  percent of battles in which one normal enemy skips its first turn
 
 const HOBBLES: Array[String] = ["stun", "slow"]
 const EVERY_STATUS: Array[String] = ["stun", "slow", "guard_break", "blind", "sleep", "bound"]
@@ -45,7 +47,16 @@ const TABLE: Dictionary[String, Dictionary] = {
 	"twin_hook_flurry": {"hits": 3},
 	"undertow": {"status": "slow", "chance": 50},
 	"keep_up": {"status": "haste", "turns": 2, "turns_on": {"caelen": 3}},
+	"living_current": {"status": "slow", "chance": 25},
+	"hi_there": {"greets": 10},
+	"dino_call_raptor": {"self_status": {"status": "haste", "turns": 1}},
+	"dino_call_triceratops": {"shield": 1.0},
 }
+
+
+## What the Raptor Whistle adds to every Dino Call: haste for the whole party.
+const WHISTLE: String = "raptor_whistle"
+const WHISTLE_STATUS: Dictionary = {"status": "haste", "turns": 1}
 
 
 static func of(ability: String) -> Dictionary:

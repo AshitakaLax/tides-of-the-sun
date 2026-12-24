@@ -25,6 +25,8 @@ const SPARED := Color("#A9B4C8")
 ## Status effects shown over a fighter while the battle tells about them.
 const NOTES: Dictionary[String, String] = {"weak": "battle.weak", "resisted": "battle.resisted", "shielded": "battle.shielded",
 		"high_up": "battle.high_up"}
+## What one hears when a boss changes.
+const CHANGES: Dictionary[String, String] = {"palm_up": "idol_palm", "wraps": "vines", "arm_back": "vines", "arms_back": "vines"}
 
 @onready var _field: Node2D = $Field
 @onready var _picture: Sprite2D = $Field/Picture
@@ -201,6 +203,10 @@ func _show_act(event: BattleEvent, actors: Array[FighterView]) -> void:
 		actor.show_rest()
 		await _pause(0.25)
 		return
+	if event.who.is_part and actor.has_pose("attack") and event.target != null:
+		await actor.play("attack", 0.3)
+		await _show_effect(actor.fighter.id.get_slice("_left_", 0).get_slice("_right_", 0), event.target, "one_enemy", event.who.attack_element)
+		return
 	if event.who.is_part or event.note == "flee":
 		await _pause(0.2)
 		return
@@ -360,10 +366,19 @@ func _show_event(event: BattleEvent, at_once: bool = false) -> void:
 		"sync_off":
 			_say("battle.sync_off", {"name": Content.sea_sync(event.id).display_name})
 			await _pause(0.6)
+		"shove":
+			view.show_text(tr("battle.shove"), SPARED)
+			await _pause(0.4)
+		"burst":
+			_say("battle.burst", {"name": Content.enemy(event.who.id).ability_name})
+			if not battle.standing(battle.party).is_empty():
+				await _show_effect(event.who.id, battle.standing(battle.party)[0], "all_enemies", event.who.attack_element)
 		"skip":
 			view.show_text(tr("status." + event.id), SPARED)
 			await _pause(0.4)
 		"phase":
+			if CHANGES.has(event.id):
+				Sound.play(CHANGES[event.id])
 			_say("battle.%s.%s" % [event.who.id, event.id])
 			await _pause(1.0)
 		"fall":
