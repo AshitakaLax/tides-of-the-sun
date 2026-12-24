@@ -9,7 +9,14 @@ extends RefCounted
 ##     brace                   percent of physical damage the party is spared
 ##     first                   goes before every action that is already waiting
 ##     double_on               double damage to a target with this status
+##     hits                    blows on the same target, or each on somebody at random
+##     boost, turns            percent added to strength, magic, defense or evasion; immune to statuses
+##     next_blow               percent that the user's next blow is stronger
+##     lean                    turns for which the user takes every blow meant for the target
+##     cures                   statuses it ends
 
+const HOBBLES: Array[String] = ["stun", "slow"]
+const EVERY_STATUS: Array[String] = ["stun", "slow", "guard_break", "blind", "sleep", "bound"]
 const TABLE: Dictionary[String, Dictionary] = {
 	"moss_glow": {"status": "regen", "turns": 3},
 	"wild_call_sea_turtle": {"shield": 0.8},
@@ -21,8 +28,30 @@ const TABLE: Dictionary[String, Dictionary] = {
 	"bone_cracker": {"double_on": "guard_break"},
 	"shield_bash": {"status": "stun", "chance": 40, "turns": 1},
 	"brace": {"brace": 25},
+	"wild_call_monkeys": {"hits": 4},
+	"come_on_howl": {"status": "haste", "turns": 3},
+	"double_dash": {"hits": 2},
+	"big_lean": {"lean": 2},
+	"ground_shaker": {"status": "stun", "chance": 30, "turns": 1},
+	"ward_of_light": {"shield": 1.4},
+	"steady_ground": {"boost": {"immune": HOBBLES}, "turns": 3},
+	"canopy_step": {"evasion": 20},
+	"quick_flick": {"hits": 2},
+	"ribbon_call_teacup_bear": {"boost": {"strength": 25, "magic": 25}, "turns": 3},
+	"ribbon_snare": {"status": "slow", "chance": 80},
+	"ribbon_call_star_sprite": {"cures": EVERY_STATUS},
+	"hook_feint": {"boost": {"evasion": -30}, "turns": 2},
+	"harbor_step": {"boost": {"evasion": 30}, "turns": 2, "next_blow": 50},
+	"twin_hook_flurry": {"hits": 3},
+	"undertow": {"status": "slow", "chance": 50},
+	"keep_up": {"status": "haste", "turns": 2, "turns_on": {"caelen": 3}},
 }
 
 
 static func of(ability: String) -> Dictionary:
 	return TABLE.get(ability, {})
+
+
+## Whether what it changes is meant to hurt.
+static func lowers(ability: String) -> bool:
+	return (of(ability).get("boost", {}) as Dictionary).values().any(func(by: Variant) -> bool: return by is int and by < 0)

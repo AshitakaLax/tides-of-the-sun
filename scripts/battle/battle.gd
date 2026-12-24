@@ -17,11 +17,21 @@ var safe: bool = false
 ## won, lost, escaped, or empty while the battle goes on.
 var result: String = ""
 var rng := RandomNumberGenerator.new()
+## The last ability used by anyone but a parrot, for the parrots to repeat. An enemy move is written
+## as its owner's id.
+var last_move: String = ""
+## Sea-Syncs that are open in this battle whatever the partners' level.
+var offered: PackedStringArray = []
 
 var _bag: Bag
 var _boss: BossScript
+var _has_flag: Callable
 var _choosing: Array[Fighter] = []
 var _queue: Array[BattleCommand] = []
+## Sea-Syncs that wait for a partner.
+var _waiting: Array[BattleCommand] = []
+## What happened between two ticks.
+var _aside: Array[BattleEvent] = []
 
 
 static func create(members: Array[PartyMember], groups: Array[EnemyGroup], bag: Bag, has_flag: Callable,
@@ -31,6 +41,7 @@ static func create(members: Array[PartyMember], groups: Array[EnemyGroup], bag: 
 	battle._bag = bag
 	battle.items = bag.items.duplicate()
 	battle.marks = bag.marks
+	battle._has_flag = has_flag
 	for member: PartyMember in members:
 		battle.party.append(Fighter.from_member(member, has_flag))
 	for group: EnemyGroup in groups:
@@ -72,6 +83,33 @@ func pick(from: Array[Fighter]) -> Fighter:
 	return from[rng.randi_range(0, from.size() - 1)]
 
 
+## Without the parts of a boss, unless nothing else is left.
+func whole(from: Array[Fighter]) -> Array[Fighter]:
+	var out := from.filter(func(one: Fighter) -> bool: return not one.is_part)
+	return out if not out.is_empty() else from
+
+
+## A number the boss counts down, or 0.
+func boss_count() -> int:
+	return _boss.count() if _boss != null else 0
+
+
+func parts_behind() -> bool:
+	return _boss != null and _boss.parts_behind()
+
+
+func boss_spot(part: Fighter = null) -> Vector2:
+	return Vector2.ZERO if _boss == null else _boss.own_spot() if part == null else _boss.spot_of(part)
+
+
+## Somebody joins while the battle goes on.
+func join(member: PartyMember, events: Array[BattleEvent]) -> void:
+	var one := Fighter.from_member(member, _has_flag)
+	one.atb = Balance.ATB_FULL * 0.5
+	party.append(one)
+	events.append(BattleEvent.make("join", one, one))
+
+
 ## The party member whose command is needed now, or null.
 func chooser() -> Fighter:
 	return _choosing[0] if not _choosing.is_empty() else null
@@ -80,7 +118,13 @@ func chooser() -> Fighter:
 ## Lets time pass. Returns what happened, at most one action at a time.
 func tick(delta: float) -> Array[BattleEvent]:
 	var events: Array[BattleEvent] = []
-	if result != "" or (wait and chooser() != null):
+	if result != "":
+		return events
+	if not _aside.is_empty():
+		events.append_array(_aside)
+		_aside.clear()
+		return events
+	if wait and chooser() != null:
 		return events
 	if not _queue.is_empty():
 		_queue[0].delay -= delta
@@ -88,7 +132,7 @@ func tick(delta: float) -> Array[BattleEvent]:
 			_resolve(_queue.pop_front(), events)
 			return events
 	for one: Fighter in everyone():
-		if one.is_down() or _is_busy(one):
+		if one.is_down() or _is_busy(one) or one.held_by != null or (one.is_part and not one.acts):
 			continue
 		one.atb += Balance.atb_gain(one.speed(), delta)
 		if one.atb >= Balance.ATB_FULL:
@@ -131,6 +175,11 @@ func problem_with(command: BattleCommand) -> String:
 			if who.mp < ability.mp:
 				return "no_mp"
 			target_kind = ability.target
+		"sync":
+			var problem := sync_problem(who, command.id)
+			if problem != "":
+				return problem
+			target_kind = Content.sea_sync(command.id).target
 		"item":
 			if items.get(command.id, 0) < 1:
 				return "no_item"
@@ -153,11 +202,68 @@ func give(command: BattleCommand) -> bool:
 	if problem_with(command) != "":
 		return false
 	_choosing.erase(command.who)
+	if command.kind == "sync":
+		_waiting.append(command)
+		command.ready.append(command.who)
+		for partner: Fighter in partners(command.id):
+			if _choosing.has(partner):
+				_choosing.erase(partner)
+				command.ready.append(partner)
+		_begin_syncs(_aside)
+		if _waiting.has(command):
+			_aside.append(BattleEvent.make("sync_wait", command.who, null, 0, command.id))
+		return true
 	if command.kind == "ability" and AbilityEffects.of(command.id).get("first", false):
 		_queue.push_front(command)
 	else:
 		_queue.append(command)
 	return true
+
+
+## The members who make a Sea-Sync together, as far as they are here.
+func partners(sync: String) -> Array[Fighter]:
+	var names := Content.sea_sync(sync).partners
+	return party.filter(func(one: Fighter) -> bool: return names.has(one.id))
+
+
+## The Sea-Syncs a member knows with the others who are here.
+func syncs_of(who: Fighter) -> PackedStringArray:
+	var out := PackedStringArray()
+	for id: String in Content.ids("sea_syncs"):
+		var def := Content.sea_sync(id)
+		if not def.partners.has(who.id):
+			continue
+		var all := partners(id)
+		if SeaSyncs.is_learned(def, all, _has_flag) or (offered.has(id) and all.size() == def.partners.size()):
+			out.append(id)
+	return out
+
+
+## Why a Sea-Sync cannot be begun now, or an empty text.
+func sync_problem(who: Fighter, sync: String) -> String:
+	if not syncs_of(who).has(sync):
+		return "unknown"
+	for partner: Fighter in partners(sync):
+		if partner.is_down() or partner.held_by != null or _waiting.any(func(one: BattleCommand) -> bool:
+				return one.ready.has(partner) or partners(one.id).has(partner)):
+			return "no_partner"
+		if partner.has_status("bound"):
+			return "bound"
+		if partner.mp < SeaSyncs.cost(Content.sea_sync(sync), partner):
+			return "no_mp"
+	return ""
+
+
+## The Sea-Sync that is waiting and how full the slowest partner's bar is, from 0 to 1. Empty when
+## there is none.
+func waiting_sync() -> Dictionary:
+	if _waiting.is_empty():
+		return {}
+	var share := 1.0
+	for partner: Fighter in partners(_waiting[0].id):
+		if not _waiting[0].ready.has(partner):
+			share = minf(share, partner.atb / Balance.ATB_FULL)
+	return {"id": _waiting[0].id, "share": share}
 
 
 ## Hands the outcome over: HP, MP, items, XP, marks and drops. Call it once, after winning or
@@ -177,6 +283,8 @@ func finish(whole_party: Party, once_done: Callable = func(_id: String) -> bool:
 	if result == "escaped":
 		return out
 	for one: Fighter in enemies:
+		if one.is_part or one.gone:
+			continue
 		out["xp"] += one.enemy.xp
 		out["marks"] += one.enemy.marks
 		var gets := rng.randi_range(1, 100) <= one.enemy.drop_percent
@@ -193,7 +301,8 @@ func finish(whole_party: Party, once_done: Callable = func(_id: String) -> bool:
 
 
 func _is_busy(who: Fighter) -> bool:
-	return _choosing.has(who) or _queue.any(func(command: BattleCommand) -> bool: return command.who == who)
+	return _choosing.has(who) or (_queue + _waiting).any(func(command: BattleCommand) -> bool:
+		return command.who == who or command.ready.has(who))
 
 
 func _begin_turn(who: Fighter, events: Array[BattleEvent]) -> void:
@@ -210,16 +319,64 @@ func _begin_turn(who: Fighter, events: Array[BattleEvent]) -> void:
 			_end_turn(who, events)
 			return
 	if who.is_enemy:
-		var command := _boss.choose(self, who) if who.is_boss and _boss != null else EnemyMoves.choose(self, who)
+		var command := _boss.choose(self, who) if (who.is_boss or who.is_part) and _boss != null else EnemyMoves.choose(self, who)
 		command.delay = Balance.ENEMY_WINDUP
 		_queue.append(command)
-	else:
-		_choosing.append(who)
+		return
+	for command: BattleCommand in _waiting:
+		if partners(command.id).has(who):
+			command.ready.append(who)
+			_begin_syncs(events)
+			return
+	_choosing.append(who)
+
+
+## Sends off the Sea-Syncs whose partners are all ready.
+func _begin_syncs(events: Array[BattleEvent]) -> void:
+	for command: BattleCommand in _waiting.duplicate():
+		if command.ready.size() < partners(command.id).size():
+			continue
+		_waiting.erase(command)
+		if command.ready.all(func(one: Fighter) -> bool:
+				return one.mp >= SeaSyncs.cost(Content.sea_sync(command.id), one) and not one.has_status("bound")):
+			_queue.append(command)
+		else:
+			_call_off(command, events)
+
+
+## A Sea-Sync that cannot happen gives everybody who waited their turn back.
+func _call_off(command: BattleCommand, events: Array[BattleEvent]) -> void:
+	_waiting.erase(command)
+	_queue.erase(command)
+	events.append(BattleEvent.make("sync_off", command.who, null, 0, command.id))
+	for one: Fighter in command.ready:
+		if not one.is_down() and one.held_by == null:
+			_choosing.append(one)
+
+
+## Takes someone out of whatever they were about to do: they fell, or something holds them.
+func drop_turn(who: Fighter, events: Array[BattleEvent]) -> void:
+	who.atb = 0.0
+	who.bracing = 0
+	_choosing.erase(who)
+	for command: BattleCommand in _waiting + _queue:
+		if command.kind == "sync" and partners(command.id).has(who):
+			command.ready.erase(who)
+			_call_off(command, events)
+	_queue = _queue.filter(func(command: BattleCommand) -> bool: return command.who != who)
 
 
 func _end_turn(who: Fighter, events: Array[BattleEvent]) -> void:
 	who.atb = 0.0
 	who.turns_taken += 1
+	if who.lean_turns > 0:
+		who.lean_turns -= 1
+		if who.lean_turns == 0:
+			who.leans_for = null
+	for ability: String in who.boosts.keys():
+		who.boosts[ability] -= 1
+		if who.boosts[ability] <= 0:
+			who.boosts.erase(ability)
 	for status: String in who.statuses.keys():
 		who.statuses[status] -= 1
 		if who.statuses[status] <= 0:
@@ -241,15 +398,28 @@ func _resolve(command: BattleCommand, events: Array[BattleEvent]) -> void:
 		"defend":
 			who.defending = true
 		"ability":
+			last_move = command.id
 			_use_ability(who, Content.ability(command.id), command.targets, events)
+		"sync":
+			_use_sync(command, events)
 		"item":
 			_use_item(who, Content.item(command.id), command.targets, events)
 		"move":
+			last_move = command.id
 			_use_move(who, EnemyMoves.TABLE[command.id], command.targets, events)
+		"repeat":
+			if Content.has("abilities", command.id):
+				_use_ability(who, Content.ability(command.id), command.targets, events)
+			else:
+				_use_move(who, EnemyMoves.TABLE[command.id], command.targets, events)
+		"flee":
+			who.gone = rng.randi_range(1, 100) <= Balance.FLEE_PERCENT
+			events.append(BattleEvent.make("fled" if who.gone else "flee_failed", who, who, who.stolen))
 		"boss":
 			_boss.act(self, command, events)
 	if result == "":
-		_end_turn(who, events)
+		for one: Fighter in (command.ready if command.kind == "sync" else [who] as Array[Fighter]):
+			_end_turn(one, events)
 	_check_end(events)
 
 
@@ -262,18 +432,19 @@ func _aim(who: Fighter, chosen: Array[Fighter], target_kind: String) -> Array[Fi
 		return possible
 	var still_there := chosen.filter(func(one: Fighter) -> bool: return possible.has(one))
 	if still_there.is_empty() and target_kind == "one_enemy":
-		still_there = [pick(possible)] as Array[Fighter]
+		still_there = [pick(whole(possible))] as Array[Fighter]
 	return still_there
 
 
 func _check_end(events: Array[BattleEvent]) -> void:
 	if result != "":
 		return
-	if standing(enemies).is_empty():
+	if standing(enemies).all(func(one: Fighter) -> bool: return one.is_part):
 		result = "won"
 		for one: Fighter in enemies:
-			marks += one.stolen
-			one.stolen = 0
+			if not one.gone:
+				marks += one.stolen
+				one.stolen = 0
 	elif standing(party).is_empty():
 		result = "lost"
 	if result != "":
@@ -284,30 +455,78 @@ func _check_end(events: Array[BattleEvent]) -> void:
 
 
 func _use_ability(who: Fighter, ability: AbilityDef, chosen: Array[Fighter], events: Array[BattleEvent]) -> void:
-	who.mp -= ability.mp
+	# A parrot that repeats an ability has no MP to pay with.
+	who.mp = maxi(0, who.mp - ability.mp)
 	var effect := AbilityEffects.of(ability.id)
 	if effect.has("brace"):
 		who.bracing = effect["brace"]
+	var hits: int = effect.get("hits", 1)
+	if ability.target == "random_enemies":
+		for i: int in hits:
+			var left := choices(who, ability.target)
+			if left.is_empty():
+				break
+			_use_on(who, ability, effect, pick(whole(left)), events)
+		return
 	var targets := _aim(who, chosen, ability.target)
 	if targets.is_empty():
 		events.append(BattleEvent.make("no_effect", who, null, 0, ability.id))
 	for target: Fighter in targets:
-		var landed := true
-		match ability.kind:
-			"physical", "magic":
-				var stat_name := "strength" if ability.kind == "physical" else "magic"
-				var power := ability.power
-				if target.has_status(effect.get("double_on", "")):
-					power *= 2
-				landed = _strike(who, target, stat_name, power, ability.element, events)
-			"heal":
-				var amount := Balance.healing(who.stats["magic"], ability.power)
-				_heal(who, target, roundi(amount * (100 + who.healing_bonus) / 100.0), events, ability.id)
-		if effect.has("shield"):
-			target.shield = maxi(target.shield, roundi(who.stats["magic"] * float(effect["shield"])))
-			events.append(BattleEvent.make("shield", who, target, target.shield, ability.id))
-		if landed and effect.has("status"):
-			_give_status(who, target, effect, events)
+		for i: int in hits:
+			if i == 0 or not target.is_down():
+				_use_on(who, ability, effect, target, events)
+	who.next_blow = maxi(who.next_blow, effect.get("next_blow", 0))
+
+
+## One hit, or one share of the help.
+func _use_on(who: Fighter, ability: AbilityDef, effect: Dictionary, target: Fighter, events: Array[BattleEvent]) -> void:
+	var landed := true
+	match ability.kind:
+		"physical", "magic":
+			var stat_name := "strength" if ability.kind == "physical" else "magic"
+			var power := ability.power
+			if target.has_status(effect.get("double_on", "")):
+				power *= 2
+			landed = _strike(who, target, stat_name, power, ability.element, events)
+		"heal":
+			var amount := Balance.healing(who.force("magic"), ability.power)
+			_heal(who, target, roundi(amount * (100 + who.healing_bonus) / 100.0), events, ability.id)
+	if effect.has("shield"):
+		target.shield = maxi(target.shield, roundi(who.force("magic") * float(effect["shield"])))
+		events.append(BattleEvent.make("shield", who, target, target.shield, ability.id))
+	if landed and effect.has("status"):
+		_give_status(who, target, effect, events)
+	if landed and effect.has("boost") and not target.is_part:
+		# As with statuses, the turn in which somebody helps themselves does not count.
+		target.boosts[ability.id] = int(effect["turns"]) + (1 if target == who else 0)
+		events.append(BattleEvent.make("boost", who, target, 0, ability.id))
+	if effect.has("lean") and target != who:
+		who.leans_for = target
+		who.lean_turns = int(effect["lean"]) + 1
+		events.append(BattleEvent.make("boost", who, target, 0, ability.id))
+	for status: String in effect.get("cures", []):
+		if target.statuses.erase(status):
+			events.append(BattleEvent.make("cured", who, target, 0, status))
+
+
+## All partners at once. See `SeaSyncs` for how their strength adds up.
+func _use_sync(command: BattleCommand, events: Array[BattleEvent]) -> void:
+	var def := Content.sea_sync(command.id)
+	var effect := SeaSyncs.of(command.id)
+	var magic := 0
+	for one: Fighter in command.ready:
+		one.mp -= SeaSyncs.cost(def, one)
+		magic += one.force("magic")
+	for target: Fighter in _aim(command.who, command.targets, def.target):
+		if def.target.ends_with("allies"):
+			_heal(command.who, target, Balance.healing(magic, def.power), events, def.id)
+		else:
+			for one: Fighter in command.ready:
+				if not target.is_down():
+					var stat_name := "strength" if one.force("strength") >= one.force("magic") else "magic"
+					_strike(one, target, stat_name, def.power, SeaSyncs.element(def.id, one), events, true)
+		if effect.has("status"):
+			_give_status(command.who, target, effect, events)
 
 
 func _use_item(who: Fighter, item: ItemDef, chosen: Array[Fighter], events: Array[BattleEvent]) -> void:
@@ -354,26 +573,30 @@ func _use_move(who: Fighter, move: Dictionary, chosen: Array[Fighter], events: A
 
 ## A blow that a boss script decided on.
 func strike_for_boss(who: Fighter, chosen: Array[Fighter], power: int, target_kind: String,
-		events: Array[BattleEvent]) -> void:
+		events: Array[BattleEvent], stat_name: String = "strength", element: String = who.attack_element,
+		effect: Dictionary = {}) -> void:
 	for target: Fighter in _aim(who, chosen, target_kind):
-		_strike(who, target, "strength", power, who.attack_element, events)
+		if _strike(who, target, stat_name, power, element, events) and effect.has("status"):
+			_give_status(who, target, effect, events)
 
 
 func _attack_stat(who: Fighter) -> String:
-	return "magic" if who.is_enemy and who.enemy.role == "caster" else "strength"
+	return "magic" if who.enemy != null and who.enemy.role == "caster" else "strength"
 
 
-## One blow. Returns false when it misses.
+## One blow. Returns false when it misses. A `sure` one cannot.
 func _strike(who: Fighter, target: Fighter, stat_name: String, power: int, element: String,
-		events: Array[BattleEvent]) -> bool:
+		events: Array[BattleEvent], sure: bool = false) -> bool:
 	target = _covered(who, target, events)
-	if stat_name == "strength":
-		var miss := target.evasion + (Balance.BLIND_MISS_PERCENT if who.has_status("blind") else 0)
+	if stat_name == "strength" and not sure and not target.is_part:
+		var miss := target.dodges() + (Balance.BLIND_MISS_PERCENT if who.has_status("blind") else 0)
 		if not target.has_status("sleep") and rng.randi_range(1, 100) <= miss:
 			events.append(BattleEvent.make("miss", who, target))
 			return false
 	var guard_stat := "defense" if stat_name == "strength" else "resistance"
-	var damage := float(Balance.damage(who.stats[stat_name], power, target.guard(guard_stat)))
+	var damage := float(Balance.damage(who.force(stat_name), power, target.guard(guard_stat)))
+	damage *= 1.0 + who.next_blow / 100.0
+	who.next_blow = 0
 	var note := ""
 	if target.weak_to.has(element):
 		damage *= Balance.WEAK
@@ -392,6 +615,8 @@ func _strike(who: Fighter, target: Fighter, stat_name: String, power: int, eleme
 			damage *= 1.0 - ally.bracing / 100.0
 	if target.is_boss and _boss != null:
 		damage *= _boss.damage_taken(target)
+		if _boss.damage_taken(target) < 1.0 and _boss.shrug() != "":
+			note = _boss.shrug()
 	_hurt(who, target, maxi(1, roundi(damage)), note, events)
 	return true
 
@@ -405,25 +630,35 @@ func _hurt(who: Fighter, target: Fighter, amount: int, note: String, events: Arr
 	events.append(event)
 	if target.statuses.erase("sleep"):
 		events.append(BattleEvent.make("cured", who, target, 0, "sleep"))
-	if target.is_down():
+	if target.is_part:
+		_boss.after_hit(self, target, events)
+	elif target.is_down():
 		target.statuses.clear()
+		target.boosts.clear()
 		target.shield = 0
-		target.atb = 0.0
-		target.bracing = 0
-		_choosing.erase(target)
-		_queue = _queue.filter(func(command: BattleCommand) -> bool: return command.who != target)
+		target.next_blow = 0
+		target.leans_for = null
+		drop_turn(target, events)
 		events.append(BattleEvent.make("fall", who, target))
 	elif target.is_boss and _boss != null:
 		_boss.after_hit(self, target, events)
 
 
-## Guardian's Cover: once per round, Caelen takes a blow meant for a badly hurt friend.
+## Big Lean takes every blow meant for one friend. Guardian's Cover: once per round, Caelen takes a
+## blow meant for a badly hurt friend.
 func _covered(who: Fighter, target: Fighter, events: Array[BattleEvent]) -> Fighter:
-	if target.is_enemy == who.is_enemy or target.hp_percent() >= 30.0:
+	if target.is_enemy == who.is_enemy:
 		return target
-	for ally: Fighter in standing(side_of(target)):
-		if (ally != target and ally.abilities.has("guardians_cover") and not ally.covered_this_round
-				and not ally.has_status("stun") and not ally.has_status("sleep")):
+	var able := standing(side_of(target)).filter(func(one: Fighter) -> bool:
+		return one != target and one.held_by == null and not one.has_status("stun") and not one.has_status("sleep"))
+	for ally: Fighter in able:
+		if ally.leans_for == target:
+			events.append(BattleEvent.make("cover", ally, target))
+			return ally
+	if target.hp_percent() >= 30.0:
+		return target
+	for ally: Fighter in able:
+		if ally.abilities.has("guardians_cover") and not ally.covered_this_round:
 			ally.covered_this_round = true
 			events.append(BattleEvent.make("cover", ally, target))
 			return ally
@@ -438,7 +673,7 @@ func _heal(who: Fighter, target: Fighter, amount: int, events: Array[BattleEvent
 
 func _give_status(who: Fighter, target: Fighter, effect: Dictionary, events: Array[BattleEvent]) -> void:
 	var status: String = effect["status"]
-	if target.is_down() or target.immune.has(status):
+	if target.is_down() or target.is_immune(status):
 		return
 	var chance := float(effect.get("chance", 100))
 	if target.is_boss and ["stun", "sleep", "slow", "blind"].has(status):
@@ -446,7 +681,7 @@ func _give_status(who: Fighter, target: Fighter, effect: Dictionary, events: Arr
 	if rng.randf_range(0.0, 100.0) >= chance:
 		return
 	# The turn in which a fighter gives itself something does not count.
-	var turns: int = effect.get("turns", Balance.STATUS_TURNS)
+	var turns: int = (effect.get("turns_on", {}) as Dictionary).get(target.id, effect.get("turns", Balance.STATUS_TURNS))
 	target.statuses[status] = maxi(target.statuses.get(status, 0), turns + (1 if target == who else 0))
 	events.append(BattleEvent.make("status", who, target, turns, status))
 	if target.is_boss and _boss != null:

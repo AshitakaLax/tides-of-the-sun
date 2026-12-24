@@ -74,10 +74,13 @@ def tilt(img: np.ndarray, share: float, pivot: int) -> np.ndarray:
     return out
 
 
-def save(who: str, states: list[tuple[str, list[np.ndarray]]]) -> None:
-    """The sheet, one row per animation, and the file that tells the game its frame size and rows."""
+def save(who: str, states: list[tuple[str, list[np.ndarray]]], looks: list[str] | None = None) -> None:
+    """The sheet, one row per animation, and the file that tells the game its frame size and rows.
+    With `looks`, `states` holds the same animations once for each look, one look after the other."""
     rows = [frames for _, frames in states]
     h, w = rows[0][0].shape[:2]
     pixel.save(pixel.sheet(rows, max(map(len, rows))), f"characters/{who}/special.png")
-    info = json.dumps({"frame": [w, h], "states": [name for name, _ in states]})
+    names = [name for name, _ in states]
+    note = {"frame": [w, h], "states": names[:len(names) // len(looks)], "looks": looks} if looks else {"frame": [w, h], "states": names}
+    info = json.dumps(note)
     (pixel.ASSETS / f"characters/{who}/special.json").write_text(info + "\n", encoding="utf-8")

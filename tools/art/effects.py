@@ -34,6 +34,10 @@ FX: dict[str, list[str]] = {
     "edge": RAMPS["static_edge"] + ["#f6b7ae"],
     "dream": RAMPS["dream"],
     "rose": RAMPS["coral_pink"] + ["#fff0dc"],
+    "ribbon": RAMPS["ribbon_pink"],
+    "lilac": RAMPS["ribbon_lilac"],
+    "hook": [RAMPS["blue"][0], RAMPS["blue"][1], RAMPS["slate"][3], RAMPS["steel"][3], "#ffffff"],
+    "gold": RAMPS["brass"],
 }
 
 RIG = Rig(S, S)

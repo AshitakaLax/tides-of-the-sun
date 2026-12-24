@@ -147,3 +147,53 @@ RAMPS |= {
     "neon_pink": ["#7a1f55", "#d93c86", "#ff62a4", "#ffb3d2", "#fff0f7"],
     "neon_cyan": ["#155070", "#22a3c8", "#4fe6fb", "#b6f8ff", "#f4ffff"],
 }
+# The people of Port Brass: dark brown skin, copper, and oilskins in signal yellow.
+HARBOR_PEOPLE = {
+    "skin_deep": ["#2a1520", "#5e352e", "#8c5440", "#b67d5a"],
+    "copper": ["#53241f", "#a04a2b", "#d97b45", "#ffb884", "#ffe9cc"],
+    "oilskin": ["#5b371f", "#b57a26", "#f3c13a", "#ffe58a"],  # anchor: base, signal yellow of Gullrest
+}
+RAMPS |= HARBOR_PEOPLE
+for _ramp in HARBOR_PEOPLE.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# Corin: his hair, sailor's coat and its embroidery, vest and trousers. No crimson before b16.
+CORIN = {
+    "hair_ink": ["#13111c", "#252331", "#383649", "#5a5873", "#8f90b0"],
+    "harbor_coat": ["#111a28", "#1f2f3d", "#304656", "#4c6a7a"],
+    "harbor_teal": ["#122f3a", "#255662", "#377c84", "#7fc8bd"],
+    "harbor_vest": ["#231e2b", "#46424f", "#65606d", "#8d8893"],
+    "harbor_slops": ["#241d28", "#3e343c", "#574a50", "#776a6c"],
+}
+RAMPS |= CORIN
+for _ramp in CORIN.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# Tessa's ribbon runs from pink to lilac, her teacup bear is honey brown, and the
+# walls of Port Brass are coral, cream and mint.
+RIBBONS = {
+    "ribbon_pink": ["#6b2f5c", "#c05a92", "#ee93b8", "#ffc9d8", "#fff4f6"],
+    "ribbon_lilac": ["#47397a", "#8566bd", "#bd98e2", "#e0cbf8", "#fbf5ff"],
+    "honey_bear": ["#56301f", "#9a6234", "#c98d4e", "#e9b978", "#f8e0b0"],
+    "quay_coral": ["#6f2f38", "#c06a57", "#e9967a", "#f9bfa0"],  # anchor: base
+    "quay_cream": ["#6d5550", "#cdb28c", "#f5e3c0", "#fff7e2"],  # anchor: base
+    "quay_mint": ["#24545a", "#549780", "#7cc4a4", "#b4e6ca"],  # anchor: base
+}
+RAMPS |= RIBBONS
+for _ramp in RIBBONS.values():
+# Lane tessa: her hair, vest, bows, lapels and the ribbon that runs from pink to lilac.
+TESSA = {
+    "hair_caramel": ["#4d2623", "#8f5630", "#c28547", "#e6b36a", "#f9dc9f"],
+    "raspberry": ["#571a3a", "#a93560", "#dc5c7f", "#f799a6", "#ffcfd0"],
+    "bow": ["#7a2f54", "#d56f93", "#f6a3b4", "#ffd9dc", "#fff4f2"],
+    "ribbon": ["#54357c", "#a56bc4", "#dc9fe0", "#fbd3f0", "#fff3fb"],
+    "lapel": ["#1f3f5c", "#3a7a9c", "#62b0c6", "#a9e2e4"],
+}
+RAMPS |= TESSA
+for _ramp in TESSA.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])

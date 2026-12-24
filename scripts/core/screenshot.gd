@@ -39,7 +39,9 @@ func _open(screen: String) -> void:
 			var card := Main.PLACE_CARD.instantiate() as PlaceCard
 			await _main.change_to(card)
 			card.show_beat(_option("beat") if _option("beat") != "" else "b01")
-		"menu", "shop", "save":
+		"race":
+			await _open_race()
+		"menu", "shop", "save", "chart", "bells", "sailing":
 			await _open_map()
 			await _open_overlay(screen)
 		"battle":
@@ -53,7 +55,8 @@ func _open(screen: String) -> void:
 			push_error("No screen called '%s'" % screen)
 
 
-## `--beats=b01,b02 --quests=sq_x=2 --used=name`: the story up to here.
+## `--beats=b01,b02 --quests=sq_x=2 --used=name --dials=night=1 --front=corin,tessa`: the story up to
+## here, and who is to be among the four.
 func _live_beats() -> void:
 	GameSession.new_game()
 	for beat: String in _option("beats").split(",", false):
@@ -67,6 +70,10 @@ func _live_beats() -> void:
 			GameSession.set_flag(Content.quest(quest.get_slice("=", 0)).done_flag)
 	for name: String in _option("used").split(",", false):
 		GameSession.used[name] = true
+	for dial: String in _option("dials").split(",", false):
+		GameSession.dials[dial.get_slice("=", 0)] = dial.get_slice("=", 1).to_int()
+	for who: String in _option("front").split(",", false):
+		GameSession.party.call_up(who, _option("front").split(","))
 
 
 ## `--page=gear` shows that page of the menu, `--press=5` presses its sixth button, and `--shop=<id>`
@@ -92,6 +99,22 @@ func _open_overlay(screen: String) -> void:
 				await _main.get_tree().process_frame
 		"shop":
 			world.open_shop(_option("shop"))
+			await _main.get_tree().process_frame
+			var shop := world.overlay.get_child(0) as ShopScreen
+			if _option("page") == "sell":
+				shop._switch(true)
+			shop._focus(_option("press").to_int())
+		"chart":
+			world.open_chart()
+			await _main.get_tree().process_frame
+			if _option("press") != "":
+				(world.overlay.get_child(0) as ChartScreen)._show(_option("press"))
+		"bells":
+			world.play_bells("213")
+		"sailing":
+			var sailing := WorldScreen.SAILING.instantiate() as SailingScreen
+			world.overlay.add_child(sailing)
+			sailing.sail(world.map.is_dark())
 		"save":
 			for slot: String in ["slot_1", "slot_3"]:
 				GameSession.save(slot)
@@ -121,6 +144,20 @@ func _open_battle() -> void:
 	if ["ability", "item"].has(_option("show")):
 		battle._menu._on_command(_option("show"))
 		await _main.get_tree().process_frame
+
+
+## `--shot=race --wait=20`: the race after that many seconds, run by nobody. `--tile=60` starts there.
+func _open_race() -> void:
+	_live_beats()
+	var race := WorldScreen.RACE.instantiate() as RaceScreen
+	if _option("tile") != "":
+		for piece: RaceRun.Piece in race.run.pieces:
+			if piece.right > _option("tile").to_int() * RaceRun.TILE:
+				race.run.place = Vector2(maxf(piece.left + 8.0, _option("tile").to_float() * RaceRun.TILE), piece.top)
+				break
+		race.run.seconds = race.run.place.x / RaceRun.SPEED
+	await _main.change_to(race)
+	await _main.get_tree().create_timer(_option("wait").to_float()).timeout
 
 
 ## `--shot=map --map=map_lantern_cove --at=30,20 --beats=b01,b02 --quests=sq_x=2`: a place as it

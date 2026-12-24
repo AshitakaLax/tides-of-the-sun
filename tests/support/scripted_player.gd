@@ -16,6 +16,8 @@ var answers: Dictionary[String, int] = {}
 var shopping: PackedStringArray = []
 var bought: PackedStringArray = []
 var problems: PackedStringArray = []
+## The island to choose on the sea chart. Nothing means to close it.
+var sail_to: String = ""
 ## The game hangs. Nothing more is tried, so that the test ends and tells where.
 var stuck: bool = false
 var fights: int = 0
@@ -62,6 +64,12 @@ func _process(_delta: float) -> void:
 			_shop(screen as ShopScreen)
 		elif screen is SaveScreen and not screen.is_queued_for_deletion():
 			(screen as SaveScreen).choose("slot_1")
+		elif screen is ChartScreen and not screen.is_queued_for_deletion():
+			(screen as ChartScreen).chosen.emit(sail_to)
+		elif screen is RaceScreen and not (screen as RaceScreen).run.finished:
+			RacePlayer.new((screen as RaceScreen).run).finish()
+		elif screen is BellPad and not screen.is_queued_for_deletion():
+			(screen as BellPad).over.emit(true)
 
 
 ## Waits until the player could walk again.
@@ -178,6 +186,6 @@ func _beside(thing: MapThing) -> Vector2i:
 
 func _shop(screen: ShopScreen) -> void:
 	for entry: ShopEntry in screen.on_sale():
-		if shopping.has(entry.item) and not bought.has(entry.item) and ShopScreen.buy(entry):
+		if shopping.has(entry.item) and not bought.has(entry.item) and screen.buy(entry):
 			bought.append(entry.item)
 	screen.closed.emit()
