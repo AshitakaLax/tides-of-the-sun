@@ -6,7 +6,7 @@ extends Node
 ## Pixels per step, and steps per frame.
 const STEP: float = 8.0
 const STEPS: int = 12
-const PATIENCE: int = 20000
+const PATIENCE: int = 3000
 
 var world: WorldScreen
 ## Part of a question to the number of the answer. Other questions get the first answer.
@@ -62,7 +62,8 @@ func idle() -> void:
 		quiet = quiet + 1 if not world.is_busy() and world.overlay.get_child_count() == 0 else 0
 		if quiet >= 3:
 			return
-	problems.append("%s: the game never came back from a scene (%s)" % [world.map.id, world.player.played])
+	problems.append("%s: the game never came back (last scenes: %s; open: %s; dialogue: %s)" % [world.map.id,
+			world.player.played.slice(-3), world.overlay.get_children(), world.dialogue.visible])
 
 
 ## Walks to a cell. Fights and scenes on the way are played.
