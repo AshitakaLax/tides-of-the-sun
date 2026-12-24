@@ -269,14 +269,14 @@ def temple_left_hand() -> np.ndarray:
     water_wheel(img, cx, cy, r, 11, wood, RAMP["dark_brass"], 14, 0.3, rng)
     fall(img, cx - r + 2, 8, top + 9, 9, foam, rng, 0.3)
     pixel.rect(img, cx - r - 4, 7, 10, 2, foam[4])
-    for way in (-1, 1):
-        solid(img, PAPER.limb_mask([(cx + way * 2, cy + 3), (cx + way * 19, 114)], [6, 7]) & (YY > cy + 9), BARK, 2)
-    solid(img, pixel.disc(W, H, cx, cy, 5), RAMP["dark_brass"], 2)
     for x, rx in ((cx - r + 6, 20), (hx + 1, 24)):
         ring = np.hypot((XX - x) / rx, (YY - 109) / 5.4)
         pixel.paint(img, water & (ring < 1) & ((XX * 3 + YY * 5) % 7 < 4), foam[3])
         pixel.paint(img, water & (ring < 0.62), foam[4])
         pixel.paint(img, water & (np.abs(ring - 1.35) < 0.12) & (XX % 9 < 6), foam[2])
+    for way in (-1, 1):
+        solid(img, PAPER.limb_mask([(cx + way * 2, cy + 3), (cx + way * 19, 114)], [6, 7]) & (YY > cy + 9), BARK, 2)
+    solid(img, pixel.disc(W, H, cx, cy, 5), RAMP["dark_brass"], 2)
     for x, y, rx, stem, flower in ((38, 108, 24, 0, True), (100, 112, 18, 0, False), (322, 112, 19, 0, True), (352, 105, 13, 0, False), (462, 113, 17, 0, False), (520, 108, 22, 0, True), (586, 113, 24, 0, False),
                                    (132, 92, 20, 18, False), (552, 88, 21, 20, True)):
         lily(img, x, y, rx, rng, stem, flower)
