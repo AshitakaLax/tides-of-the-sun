@@ -292,10 +292,6 @@ def band(path: list[Point], widths: list[float]) -> np.ndarray:
     return FIELD.limb_mask(path, widths)
 
 
-def far_mote(img: np.ndarray, x: float, y: float, size: int, kind: str) -> None:
-    mote(img, x, y, size, kind)
-
-
 def big_silk(img: np.ndarray, path: list[Point], wide: float, twists: float, phase: float = 0.0) -> None:
     """The ribbon at full length, with glitter on its folds."""
     n = len(path)
@@ -414,7 +410,7 @@ def ribbon_tempest() -> list[np.ndarray]:
         far_leaf(img, x, y, k)
     confetti(img, scatter(34, 12, 100, 366, 22, 172), 1)
     for x, y, size in ((112, 60, 3), (352, 78, 3), (236, 24, 3), (146, 158, 2), (326, 160, 2), (270, 94, 2)):
-        far_mote(img, x, y, size, "gold")
+        mote(img, x, y, size, "gold")
     out.append(img)
     # 4: it lets go.
     img = sky()
@@ -434,7 +430,7 @@ def ribbon_tempest() -> list[np.ndarray]:
         far_leaf(img, x, y, k)
     confetti(img, scatter(34, 15, 84, 384, 30, 178), 2)
     for x, y, size in ((104, 90, 2), (366, 96, 2), (300, 44, 2), (210, 70, 1), (256, 132, 1)):
-        far_mote(img, x, y, size, "gold")
+        mote(img, x, y, size, "gold")
     out.append(img)
     # 5: and what is left comes down like the end of a parade.
     img = sky()
@@ -446,7 +442,7 @@ def ribbon_tempest() -> list[np.ndarray]:
     for x, y in ((118, 128), (326, 156), (160, 50)):  # where the critters were
         for k in range(6):
             a = k * math.pi / 3
-            far_mote(img, x + math.cos(a) * 9, y - 6 + math.sin(a) * 9, 1, ("ribbon", "lilac", "gold")[k % 3])
+            mote(img, x + math.cos(a) * 9, y - 6 + math.sin(a) * 9, 1, ("ribbon", "lilac", "gold")[k % 3])
     return out + [img]
 
 

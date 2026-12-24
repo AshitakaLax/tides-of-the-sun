@@ -15,7 +15,7 @@ import critters
 import pixel
 from effects import (C, FEET, FX, RIG, S, arc, around, burst, disc, drop, flat, frame, lay, leaf, light, mote, petals, puff, ribbon, ring, shrink, spokes,
                      streak, swell, turned)
-from make_effects_abilities import PAW, ROWS
+from make_effects_abilities import ROWS
 from make_effects_status import HEART, WING, letters, picture
 from make_effects_story import rays
 from palette import RAMPS
@@ -738,7 +738,7 @@ def hook_feint() -> list[np.ndarray]:
     for i in range(3):  # the marked one is easier to hit now
         img = frame()
         r = (22, 17, 17)[i]
-        aim = ring(C, 34, r, r, 2.2 if i < 2 else 1.2, 4, 0.68 if i < 2 else 0.3, (0.16, 0.16 - 0.125, 0.16 - 0.125)[i] + 0.0)
+        aim = ring(C, 34, r, r, 2.2 if i < 2 else 1.2, 4, 0.68 if i < 2 else 0.3, (0.16, 0.035, 0.035)[i])
         for k in range(4):
             a = math.radians(45 + k * 90) if i == 0 else math.radians(k * 90)
             aim |= streak((C + math.cos(a) * (r + 4), 34 + math.sin(a) * (r + 4)), (C + math.cos(a) * (r - 5), 34 + math.sin(a) * (r - 5)), 2.6, 0.5) if i < 2 else np.zeros((S, S), bool)
