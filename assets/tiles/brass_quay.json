@@ -52,6 +52,22 @@
   "warehouse": {"at": [0, 113], "size": [6, 8]},
   "warehouse_lit": {"at": [6, 113], "size": [6, 8], "glow": true},
   "bell_tower": {"at": [0, 121], "size": [6, 15]},
-  "bell_tower_lit": {"at": [6, 121], "size": [6, 15], "glow": true}
+  "bell_tower_lit": {"at": [6, 121], "size": [6, 15], "glow": true},
+  "tall_ship": {"at": [0, 136], "size": [16, 14]},
+  "crane": {"at": [0, 150], "size": [8, 10]},
+  "crane_left": {"at": [8, 150], "size": [8, 10]},
+  "crane_gear": {"at": [0, 160], "size": [3, 7], "frames": 4},
+  "memorial": {"at": [12, 160], "size": [3, 5]},
+  "crane_gear_left": {"at": [0, 167], "size": [3, 7], "frames": 4},
+  "fishing_boat": {"at": [0, 174], "size": [5, 6], "frames": 3},
+  "rowboat": {"at": [0, 180], "size": [3, 2], "frames": 4, "states": ["oars", "flowers", "pots"]},
+  "quay_wall": {"at": [0, 186], "size": [4, 1], "frames": 4},
+  "gutter": {"at": [0, 187], "size": [4, 1], "frames": 4, "states": ["rose", "indigo", "saffron"]},
+  "dye_in_water": {"at": [0, 190], "size": [4, 3], "frames": 4},
+  "gutter_down": {"at": [0, 193], "size": [1, 4], "frames": 4, "states": ["rose", "indigo", "saffron"]},
+  "spout": {"at": [4, 193], "size": [1, 2], "frames": 4, "states": ["rose", "indigo", "saffron"]},
+  "hoist": {"at": [8, 193], "size": [5, 7]},
+  "skiff": {"at": [13, 193], "size": [2, 2]},
+  "pier_posts": {"at": [0, 205], "size": [3, 1], "frames": 4}
  }
 }
