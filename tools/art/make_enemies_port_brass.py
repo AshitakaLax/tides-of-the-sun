@@ -668,12 +668,179 @@ def brute_poses() -> list[list[np.ndarray]]:
     return [[brute(p) for p in row] for row in (idle, attack, hurt, defeat)]
 
 
+# On the map ----------------------------------------------------------------------------------------
+# 24x24, four frames of waiting. All of them look to the right.
+
+F = (24, 24)
+FR = Rig(*F)
+PARROT_SMALL = """
+..........gB........
+.........BBrsr......
+.yyy.....rssrrr.....
+yYzzy...rrwwrrzz....
+yzooy...rrwXwzzzz...
+yzoozy..rrwwwyzzyy..
+.yyyzy.qrrrrrq.yyy..
+....yzrrrrrr...yy...
+....rBYzrrrss..y....
+...rBBzyrrsss.......
+...bBBggrrsss.......
+..bBBgggrrsss.......
+..bBBggrrrss........
+.rrbBqrrrrs.........
+rrr..qqrrq..........
+rr...y..y...........
+.....yy.yy..........
+"""
+THIEF_SMALL = """
+...g...jji........
+...gg.jjiiih......
+....gjjiigih......
+..z.jiiiiiih..z...
+..iyzyyyyyyyyyi...
+...hiiiiiiiiih....
+....ffbXbbXbb.....
+.mm.fabXbbXbbb....
+mllmfabbbbbbb.....
+lllkmrsssrr.......
+lllllkrrrrv.......
+lppllkwwrwv.......
+lppllkrrrrq.......
+klllkkwwwwv.......
+.kkkk.tttttt......
+......gggGG.......
+"""
+THIEF_LEGS = """
+.....gg..GG...
+.....nn..nn...
+.....nnn.nnn..
+"""
+BRUTE_SMALL = """
+.......ssrrr........
+......ssrrrrr.......
+.....qqqqqqqqq......
+......hbXbbXb.......
+......habXbbXbb.....
+......hiiihiih......
+.....tThiiiihTT.....
+....TtTwhiihwTTT....
+....TtTwwhhwwtTT....
+....tTTwwwwwwvTT....
+....tTTwwwwwwvTT....
+.....TTwwwwwvvT.....
+.....llllYyllll.....
+.....ggggyyggg......
+"""
+CASK_SMALL = """
+.ixxxxxxi..
+uiwwwwwwiu.
+xiwwwwwwiw.
+xivvvvvviw.
+wiwwwwwwiw.
+wivvvvvviv.
+.iuuuuuui..
+"""
+BRUTE_LEGS = """
+.....gggg..gggg.....
+.....nnnn..nnnn.....
+.....nnnnn.nnnnn....
+"""
+
+
+def parrot_field() -> list[np.ndarray]:
+    red, green, blue = RAMP["toy_red"], RAMP["toy_green"], RAMP["toy_blue"]
+    ink = dict(zip("qrs", red[1:])) | {"g": green[2], "B": blue[2], "b": blue[1], "w": ENAMEL[2], "X": AMBER[2], "y": BRASS[2], "z": BRASS[3], "Y": BRASS[4], "o": BRASS[1]}
+    out = []
+    for i, dy in enumerate((0, 1, 1, 0)):
+        rows = PARROT_SMALL.strip("\n").split("\n")
+        if i == 2:
+            rows[4] = rows[4].replace("X", "k")
+        legs = "\n".join(rows[-2:])
+        body = "\n".join(rows[:-2])
+        out.append(pixel.stack([FR.grid(legs, ink, 2, 21), FR.grid(body, ink | {"k": ENAMEL[0]}, 2, 6 + dy)], LINE))
+    return out
+
+
+def mite_field() -> list[np.ndarray]:
+    out = []
+    for i, dy in enumerate((0, 1, 1, 0)):
+        turn = i * 11.25
+        layers = []
+        for hip, foot, ramp in ((6, 5.5, "iron_far"), (13, 13.5, "iron_far"), (4, 2.5, "iron"), (10, 10.5, "iron"), (17, 18.5, "iron")):
+            knee = ((hip + foot) / 2 + (1 if foot > hip else -1), 18 + dy)
+            layers.append(lined(flat(tube(F, [(hip, 15 + dy), knee, (foot, 21.6)], [1.6, 1.6, 1.4]), RAMP[ramp][3])))
+        layers.append(lined(flat(tube(F, [(18, 11 + dy), (20, 7 + dy)], [1.1, 1.1]) | tube(F, [(16.4, 11 + dy), (16, 7 + dy)], [1.1, 1.1]), DARK[3])))
+        layers.append(gear(F, (8.5, 11.5 + dy), 7.6, 9, turn, "brass", deep=1.8))
+        layers += lens(F, (8.5, 11.5 + dy), 2.6, PALE, "iron", 0.4)
+        layers.append(gear(F, (17.6, 14 + dy), 4.6, 7, 10 - turn, "dark_brass", deep=1.4))
+        layers += lens(F, (18, 14 + dy), 2, PALE, "iron", 0.3)
+        out.append(pixel.stack(layers, LINE))
+    return out
+
+
+def moth_field() -> list[np.ndarray]:
+    out = []
+    for flap, dy in ((1, 0), (0.72, -1), (0.42, -1), (0.72, 0)):
+        img = pixel.new(*F)
+        cx, cy = 12.5, 12.5 + dy
+        for side, far in ((1, True), (-1, False)):
+            for loop, name in ((LOWER, "neon_cyan"), (UPPER, "neon_pink")):
+                points = [(cx + side * (0.8 + x * 0.46 * flap * (0.8 if far else 1)), cy + y * 0.5) for x, y in loop]
+                tube_glow(img, tube(F, points, [1.5] * len(points)), name, "on", far)
+        body = [lined(bulk(tube(F, [(cx, cy - 1), (cx - 0.4, cy + 5)], [4, 2.4]), IRON, deep=1, lit=1)), lined(bulk(ball(F, (cx + 0.6, cy - 3), 2.9), RAMP["limewash"], deep=1, lit=1)),
+                stamp(F, "X.X", {"X": IRON[0]}, cx, cy - 3, line=False)]
+        for a, b in ((-0.6, -2.6), (1.8, 3.8)):
+            body.insert(0, flat(tube(F, [(cx + a, cy - 5), (cx + b, cy - 9)], [1, 1]), RAMP["neon_cyan"][2]))
+        pixel.over(img, pixel.stack(body, LINE))
+        out.append(img)
+    return out
+
+
+def thief_field() -> list[np.ndarray]:
+    plum, canvas = RAMP["plum"], RAMP["canvas"]
+    ink = dict(zip("hij", plum[1:])) | dict(zip("klm", canvas[1:])) | {
+        "g": RAMP["olive"][2], "G": RAMP["olive"][1], "f": RAMP["redbrown"][2], "a": FAIR[1], "b": FAIR[2], "X": RAMP["eye"][0], "y": BRASS[2], "z": BRASS[3], "p": RAMP["toy_blue"][2],
+        "q": RAMP["red"][1], "r": RAMP["red"][2], "s": RAMP["red"][3], "w": RAMP["cream"][2], "v": RAMP["cream"][1], "t": canvas[1], "n": RAMP["umber"][2]}
+    out = []
+    for i, dy in enumerate((0, 0, 1, 1)):
+        layers = [FR.grid(THIEF_LEGS, ink, 3, 20, line=False), FR.grid(THIEF_SMALL, ink, 2, 4 + dy)]
+        layers.append(FR.limb([(10.4, 15.4 + dy), (13, 17.4 + dy)], [2.6, 2.6], "cream", lit=0, dark=0))
+        layers.append(FR.limb([(15, 16.6 + dy)], [2.4], "skin", lit=0, dark=0))
+        img = pixel.stack(layers, LINE)
+        spot = ((17, 14), (18, 10), (19, 7), (18, 12))[i]  # his coin goes up and comes down
+        pixel.over(img, pixel.outline(stamp(F, "zY\nyz", {"Y": BRASS[4], "z": BRASS[3], "y": BRASS[2]}, *spot, line=False), LINE))
+        out.append(img)
+    return out
+
+
+def brute_field() -> list[np.ndarray]:
+    teal, black = RAMP["teal"], RAMP["hair_black"]
+    ink = {"q": RAMP["red"][1], "r": RAMP["red"][2], "s": RAMP["red"][3], "h": black[1], "i": black[2], "a": TAN[1], "b": TAN[2], "X": RAMP["eye"][0], "t": teal[3], "T": teal[2],
+           "w": RAMP["cream"][2], "v": RAMP["cream"][1], "l": RAMP["leather"][1], "Y": BRASS[3], "y": BRASS[2], "g": RAMP["umber"][2], "n": RAMP["leather"][2],
+           "u": RAMP["wood"][1], "v": RAMP["wood"][1], "x": RAMP["wood"][3]}
+    wood = ink | {"i": IRON[3], "w": RAMP["wood"][2]}
+    out = []
+    for i, dy in enumerate((0, 1, 1, 0)):
+        rows = BRUTE_SMALL.replace("X", "a") if i == 2 else BRUTE_SMALL
+        layers = [FR.grid(BRUTE_LEGS, ink, 2, 20, line=False), FR.limb([(18, 13 + dy), (19.6, 17 + dy)], [3.6, 3.4], "skin_tan", lit=0)]
+        layers.append(FR.grid(CASK_SMALL, wood, 1, 5 + dy))
+        layers.append(FR.grid(rows, ink, 2, 6 + dy))
+        layers.append(FR.limb([(7, 14.6 + dy), (4.6, 15.4 + dy), (4.4, 12.6 + dy)], [3.8, 3.6, 3.2], "skin_tan"))
+        out.append(pixel.stack(layers, LINE))
+    return out
+
+
 def main() -> None:
     save("en_rogue_parrot", parrot_poses())
     save("en_gear_mite", mite_poses())
     save("en_neon_moth", moth_poses())
     save("en_dock_bandit", thief_poses())
     save("en_bandit_bruiser", brute_poses())
+    save("field_en_rogue_parrot", [parrot_field()])
+    save("field_en_gear_mite", [mite_field()])
+    save("field_en_neon_moth", [moth_field()])
+    save("field_en_dock_bandit", [thief_field()])
+    save("field_en_bandit_bruiser", [brute_field()])
 
 
 if __name__ == "__main__":
