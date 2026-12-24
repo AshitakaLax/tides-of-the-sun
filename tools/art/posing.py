@@ -44,19 +44,18 @@ class Stage(Rig):
         return out
 
 
-def look(rows: str, eyes: str) -> str:
-    """A side view with its one eye open, soft (half shut) or shut to a short line."""
-    if eyes == "open":
+def look(rows: str, eyes: str, lid: str = "b", half: str = "a") -> str:
+    """A side view with its one eye open, soft (half shut) or shut to a short line. `lid` and `half` are the
+    letters of the shut and the half shut lid. An eye of a single row has no half."""
+    lines = rows.strip("\n").split("\n")
+    spots = [y for y, row in enumerate(lines) if "X" in row]
+    if eyes == "open" or not spots:
         return rows
-    seen = False
-    out = []
-    for row in rows.strip("\n").split("\n"):
-        if "X" in row:
-            x = row.index("X")
-            row = row[:x] + ("XX" + row[x + 2:] if seen and eyes == "shut" else "X" + row[x + 1:] if seen else "a" + row[x + 1:] if eyes == "soft" else "b" + row[x + 1:])
-            seen = True
-        out.append(row)
-    return "\n".join(out)
+    for y in spots:
+        x = lines[y].index("X")
+        mark = "XX" if y == spots[-1] and eyes == "shut" else "X" if y == spots[-1] else half if eyes == "soft" else lid
+        lines[y] = lines[y][:x] + mark + lines[y][x + len(mark):]
+    return "\n".join(lines)
 
 
 def lean(img: np.ndarray, share: float, foot: int) -> np.ndarray:
