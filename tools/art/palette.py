@@ -126,3 +126,19 @@ RAMPS |= CAVES
 for _ramp in CAVES.values():
     for _shade in _ramp:
         LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# Lane "effects": Tessa's ribbon runs from pink to lilac, her teacup bear is honey brown, and the
+# walls of Port Brass are coral, cream and mint.
+RIBBONS = {
+    "ribbon_pink": ["#6b2f5c", "#c05a92", "#ee93b8", "#ffc9d8", "#fff4f6"],
+    "ribbon_lilac": ["#47397a", "#8566bd", "#bd98e2", "#e0cbf8", "#fbf5ff"],
+    "honey_bear": ["#56301f", "#9a6234", "#c98d4e", "#e9b978", "#f8e0b0"],
+    "quay_coral": ["#6f2f38", "#c06a57", "#e9967a", "#f9bfa0"],  # anchor: base
+    "quay_cream": ["#6d5550", "#cdb28c", "#f5e3c0", "#fff7e2"],  # anchor: base
+    "quay_mint": ["#24545a", "#549780", "#7cc4a4", "#b4e6ca"],  # anchor: base
+}
+RAMPS |= RIBBONS
+for _ramp in RIBBONS.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
