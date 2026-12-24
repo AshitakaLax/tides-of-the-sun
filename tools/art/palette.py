@@ -128,7 +128,7 @@ for _ramp in CAVES.values():
         LINE_OF.setdefault(rgb(_shade), _ramp[0])
 
 
-# Lane "people", the people of Port Brass: dark brown skin, copper, and oilskins in signal yellow.
+# The people of Port Brass: dark brown skin, copper, and oilskins in signal yellow.
 HARBOR_PEOPLE = {
     "skin_deep": ["#2a1520", "#5e352e", "#8c5440", "#b67d5a"],
     "copper": ["#53241f", "#a04a2b", "#d97b45", "#ffb884", "#ffe9cc"],
@@ -136,7 +136,11 @@ HARBOR_PEOPLE = {
 }
 RAMPS |= HARBOR_PEOPLE
 for _ramp in HARBOR_PEOPLE.values():
-# Lane "corin": his hair, sailor's coat and its embroidery, vest and trousers. No crimson before b16.
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# Corin: his hair, sailor's coat and its embroidery, vest and trousers. No crimson before b16.
 CORIN = {
     "hair_ink": ["#13111c", "#252331", "#383649", "#5a5873", "#8f90b0"],
     "harbor_coat": ["#111a28", "#1f2f3d", "#304656", "#4c6a7a"],

@@ -33,7 +33,8 @@ VILLAGER = "4 directions, idle and walk; normal, Quieted and Stilled looks"
 TALL = {"varek": ("24x32", "48x64"), "levi": ("20x28", "40x52")}
 DOGS = {"champ", "sophie"}
 # Two people who are always together share a picture, and a goat is wider than a miller.
-WIDE_PEOPLE = {"npc_ines_and_cal": "32x24", "npc_pip_and_dot": "32x24", "npc_duchess": "24x24"}
+WIDE_PEOPLE = {"npc_ines_and_cal": "32x24", "npc_pip_and_dot": "32x24", "npc_duchess": "24x24",
+               "npc_salt_and_lime": "32x24"}
 
 ELEMENTS = "physical nature water wind fire light time static".split()
 STATUSES = "stun slow haste regen shielded guard_break blind sleep bound".split()
@@ -42,6 +43,9 @@ STATUSES = "stun slow haste regen shielded guard_break blind sleep bound".split(
 SCENE_PEOPLE = {"dario": (5, "Corin's brother, in the telling of b14"), "remy": (7, "Tessa's father, found in b24"),
                 "ironbound_sailor": (5, "Varek's crew"), "lantern_man": (2, "The man with a covered lantern, b08"),
                 "villager_a": (1, "Unnamed villagers, first set"), "villager_b": (1, "Unnamed villagers, second set"),
+                "villager_c": (2, "Hawker with a tray"), "villager_d": (2, "Dock hand with a coil of rope"),
+                "villager_e": (2, "Dyer with yarn on a pole"), "villager_f": (2, "Runner of nine with a huge parcel"),
+                "villager_g": (2, "Salvager of Gullrest in oilskins"), "villager_h": (2, "Old lady with a parasol"),
                 "stilled_ferryman": (7, "Ferrymen at the citadel docks, Stilled, with cargo"),
                 "kates_parents": (8, "Home for harvest in b30")}
 # Ilse and Mara have no row: supporting_cast.md says they are never shown.
