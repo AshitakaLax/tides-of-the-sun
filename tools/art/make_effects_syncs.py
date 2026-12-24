@@ -135,20 +135,33 @@ def old_faithfuls() -> list[np.ndarray]:
 # Dog Pile ------------------------------------------------------------------------------------------
 
 
-def limb_end(img: np.ndarray, root: Point, tip: Point, ramp: str, sock: str) -> None:
-    """A paw that sticks out of the pile."""
-    mid = ((root[0] + tip[0]) / 2, (root[1] + tip[1]) / 2)
-    leg = RIG.limb([root, mid, tip], [5.4, 5, 5], ramp)
-    foot = RIG.limb([(mid[0] * 0.35 + tip[0] * 0.65, mid[1] * 0.35 + tip[1] * 0.65), tip], [5, 5.8], sock)
-    toes = RIG.dots([(tip[0] - 1.5, tip[1] - 1.5, RAMPS[sock][0]), (tip[0] + 0.9, tip[1] - 1.5, RAMPS[sock][0])])
-    lay(img, [leg, foot, toes])
+SOLE = """
+..ff.ff..
+fffffffff
+fpfpfpfpf
+fpfpfpfpf
+fffffffff
+fffpppfff
+ffpppppff
+.ffpppff.
+..fffff..
+"""
+
+
+def limb_end(img: np.ndarray, root: Point, tip: Point, ramp: str, sock: str, pad: str) -> None:
+    """A leg that sticks out of the pile, with its pads to the sky."""
+    small = pixel.new(S, S)
+    pixel.grid(small, round(tip[0]) - 4, round(tip[1]) - 5, SOLE, {"f": RAMPS[sock][2], "p": pad})
+    fur = small[..., 3] > 0
+    lit = fur & ~pixel.shift(fur, 1, 1) & (small[..., 0] == pixel.rgb(RAMPS[sock][2])[0])
+    pixel.paint(small, lit, RAMPS[sock][3])
+    lay(img, [RIG.limb([root, tip], [5.6, 5], ramp), RIG.layer(small)])
 
 
 def tail(img: np.ndarray, root: Point, lean: float, long: float, ramp: str, wide: float) -> None:
     """Wagging, of course."""
-    tip = (root[0] + lean, root[1] - long)
-    mid = (root[0] + lean * 0.25, root[1] - long * 0.55)
-    lay(img, [RIG.limb([root, mid, tip], [wide, wide * 0.9, wide * 0.5], ramp)])
+    path = [(root[0] + lean * t * t, root[1] - long * (1 - (1 - t) ** 1.6)) for t in along(0, 1, 9)]
+    lay(img, [RIG.limb(path, [wide * (1 - 0.55 * t) for t in along(0, 1, 9)], ramp)])
 
 
 def dog_pile() -> list[np.ndarray]:
@@ -163,8 +176,8 @@ def dog_pile() -> list[np.ndarray]:
         img = frame()
         wag = (-1, 1)[i % 2]
         if i < 4:
-            tail(img, (9, 50), -3 + wag * 3.4, 19, "brindle", 4)
-            tail(img, (56, 52), 2 - wag * 3, 13, "redbrown", 5.4)
+            tail(img, (10, 52), -3 + wag * 5, 17, "brindle", 4.4)
+            tail(img, (55, 53), 3 - wag * 4, 13, "redbrown", 5.6)
         if i >= 1:  # the light that heals climbs around the body
             y, r = ((FEET, 24), (46, 26), (34, 26), (22, 25))[i - 1]
             band = ring(C, y, r, r * 0.27, 3, 0 if i < 4 else 9, 1 if i < 4 else 0.62) & (ROWS > y - 2 if i > 1 else ROWS >= 0)
@@ -173,10 +186,10 @@ def dog_pile() -> list[np.ndarray]:
             if i < 4 or k < 4:
                 puff(img, x + (wag if k % 2 else -wag) * 0.8 + (i == 4) * (x - C) * 0.12, y - (i == 4) * 2, r if i < 3 else r * (0.86 if i == 3 else 0.55))
         if i < 4:
-            limb_end(img, (18, 55), (11 + wag, 43 - wag), "brindle", "white")
-            limb_end(img, (47, 56), (54 + wag, 44 + wag), "redbrown", "redbrown")
-            limb_end(img, (30, 60), (25 - wag, 51 + (wag > 0)), "redbrown", "redbrown")
-            limb_end(img, (38, 60), (41 - wag, 51 - (wag > 0)), "brindle", "white")
+            dark, pink = RAMPS["umber"][1], RAMPS["coral_pink"][2]
+            limb_end(img, (20, 58), (17 + wag, 46 - wag), "brindle", "white", pink)
+            limb_end(img, (45, 58), (47 + wag, 46 + wag), "redbrown", "redbrown", dark)
+            limb_end(img, (32, 63), (31 - wag, 54 + wag), "brindle" if i % 4 < 2 else "redbrown", "white" if i % 4 < 2 else "redbrown", pink if i % 4 < 2 else dark)
         for k, (x, y0) in enumerate(((13, 34), (52, 32), (22, 38), (44, 36), (7, 26), (57, 22))):
             age = i - k * 0.5
             if 0 <= age < 4.5:
@@ -317,30 +330,33 @@ def gale(img: np.ndarray, tail_x: float, head: float, y: float, wide: float, cur
     light(img, band(path, widths), "wind")
 
 
-LEVELS = ((168, 34), (150, 52), (128, 70), (103, 88), (76, 104), (50, 116))
-
-
 def tempest(img: np.ndarray, turn: float, grow: float) -> None:
-    """The storm itself: wind and ribbon take turns from the ground to the sky. Its far side is thin and dark,
-    so that whoever stands inside can still be seen."""
-    yy, xx = np.mgrid[0:H, 0:W]
-    for k, (y, r) in enumerate(LEVELS):
-        r *= grow
-        cx = EYE + math.sin(turn + k * 0.8) * 7
-        out = ((xx + 0.5 - cx) / r) ** 2 + ((yy + 0.5 - y) / (r * 0.24)) ** 2
-        line = (out <= 1) & (((xx + 0.5 - cx) / (r - 1.6)) ** 2 + ((yy + 0.5 - y) / (r * 0.24 - 1.4)) ** 2 > 1) & (yy < y)
-        line &= (xx + k * 17 + int(turn * 30)) % 46 < 34
-        flat(img, line, FX["lilac"][1] if k % 2 else FX["wind"][1])
-    for k, (y, r) in enumerate(LEVELS):
-        r *= grow
-        cx = EYE + math.sin(turn + k * 0.8) * 7
-        start = 6 + (math.degrees(turn) * 1.3 + k * 47) % 44
-        span = 128
-        path = [(cx + math.cos(math.radians(start + span * t)) * r, y + math.sin(math.radians(start + span * t)) * r * 0.24) for t in along(0, 1, 60)]
-        if k % 2:
-            big_silk(img, path, 9 + k * 0.5, 2, turn * 0.4)
-        else:
-            light(img, band(path, [1 + (6 + k) * swell(t, 0.55) for t in along(0, 1, 60)]), "wind")
+    """The storm itself: a line of wind and a ribbon climb it side by side, narrow on the ground and wide in the
+    sky. Its far side is thin and dark, so that whoever stands inside can still be seen."""
+    front = []
+    for cloth, lag in ((False, 0.0), (True, math.pi)):
+        turns, run, last = 3.4, [], None
+        for t in along(0, 1, 400):
+            a = turn + lag + t * turns * 2 * math.pi
+            r = (30 + 88 * t ** 0.9) * grow
+            here = math.sin(a) > -0.12
+            if last is not None and here != last:
+                front.append((last, cloth, run))
+                run = run[-1:]
+            run.append((EYE + math.sin(turn + t * 5) * 6 + math.cos(a) * r, 176 - t * 132 + math.sin(a) * r * 0.23))
+            last = here
+        front.append((last, cloth, run))
+    for near, cloth, run in front:
+        if not near and len(run) > 4:
+            flat(img, band(run, [2.2] * len(run)), FX["lilac" if cloth else "wind"][1])
+            flat(img, band(run, [1.0] * len(run)), FX["lilac" if cloth else "wind"][2])
+    for near, cloth, run in sorted(front, key=lambda f: -f[2][0][1]):
+        if near and len(run) > 4:
+            size = 5 + (176 - run[0][1]) / 24
+            if cloth:
+                big_silk(img, run[::2], size + 1.5, 2, turn * 0.4)
+            else:
+                light(img, band(run[::2], [1.2 + size * swell(t, 0.55) for t in along(0, 1, len(run[::2]))]), "wind")
 
 
 def far_leaf(img: np.ndarray, x: float, y: float, look: int) -> None:
@@ -368,9 +384,9 @@ def ribbon_tempest() -> list[np.ndarray]:
     # 1: and falls upon the other side.
     img = sky()
     gale(img, 430, 196, 60, 10, 15, True)
-    gale(img, 380, 150, 108, 9, 14, False)
+    gale(img, 336, 150, 108, 9, 14, False)
     gale(img, 350, 214, 150, 7, 11, True)
-    big_silk(img, [(440 - 320 * t, 70 + math.sin(t * 8.4) * 24 + t * 52) for t in along(0, 1, 90)], 10, 7)
+    big_silk(img, [(440 - 320 * t, 70 - math.sin(t * 8.4) * 18 + max(t - 0.25, 0) * 70) for t in along(0, 1, 90)], 10, 7)
     critters.draw(img, "star", "down", 112, 116)
     critters.draw(img, "kitten", "jump", 330, 66, True)
     for k, (x, y) in enumerate(scatter(10, 5, 130, 420, 36, 160)):
@@ -391,7 +407,7 @@ def ribbon_tempest() -> list[np.ndarray]:
     img = sky()
     tempest(img, 2.3, 1.08)
     critters.draw(img, "kitten", "jump", 124, 92, True)
-    critters.draw(img, "bear", "cheer", 338, 128)
+    critters.draw(img, "bear", "cheer", 326, 122)
     critters.draw(img, "star", "down", 190, 36)
     critters.draw(img, "kitten", "crouch", 306, 58)
     for k, (x, y) in enumerate(scatter(8, 11, 104, 366, 26, 172)):
@@ -402,16 +418,17 @@ def ribbon_tempest() -> list[np.ndarray]:
     out.append(img)
     # 4: it lets go.
     img = sky()
-    for k, (y, r) in enumerate(LEVELS):
-        r *= 1.26
-        for a in (k * 53 % 60 + 10, k * 53 % 60 + 100):
-            path = [(EYE - 8 + math.cos(math.radians(a + 40 * t)) * r, y - 4 + math.sin(math.radians(a + 40 * t)) * r * 0.24) for t in along(0, 1, 24)]
+    for k, (y, r) in enumerate(((164, 52), (142, 74), (118, 96), (92, 118), (66, 134), (42, 146))):
+        for a in (k * 53 % 50 - 20, k * 53 % 50 + 76, k * 53 % 50 + 150):
+            path = [(EYE - 8 + math.cos(math.radians(a + 44 * t)) * r, y - 4 + math.sin(math.radians(a + 44 * t)) * r * 0.24) for t in along(0, 1, 24)]
+            if max(x for x, _ in path) > 346 and y > 88:  # not into the party
+                continue
             if k % 2:
-                big_silk(img, path, 5, 1, 0.3)
+                big_silk(img, path, 6, 1, 0.3)
             else:
-                light(img, band(path, [1 + 3.4 * swell(t, 0.5) for t in along(0, 1, 24)]), "wind", heart=1)
+                light(img, band(path, [1 + 4 * swell(t, 0.5) for t in along(0, 1, 24)]), "wind", heart=1)
     critters.draw(img, "kitten", "sit", 118, 132, True)
-    critters.draw(img, "bear", "cheer", 344, 150)
+    critters.draw(img, "bear", "cheer", 326, 160)
     critters.draw(img, "star", "up", 160, 58)
     for k, (x, y) in enumerate(scatter(8, 14, 90, 380, 40, 178)):
         far_leaf(img, x, y, k)
@@ -426,7 +443,7 @@ def ribbon_tempest() -> list[np.ndarray]:
     for k, (x, y) in enumerate(scatter(6, 17, 90, 390, 70, 184)):
         far_leaf(img, x, y, k)
     confetti(img, scatter(24, 18, 84, 388, 60, 184))
-    for x, y in ((118, 128), (344, 142), (160, 50)):  # where the critters were
+    for x, y in ((118, 128), (326, 156), (160, 50)):  # where the critters were
         for k in range(6):
             a = k * math.pi / 3
             far_mote(img, x + math.cos(a) * 9, y - 6 + math.sin(a) * 9, 1, ("ribbon", "lilac", "gold")[k % 3])
