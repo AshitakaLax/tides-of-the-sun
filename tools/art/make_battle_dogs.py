@@ -1,4 +1,4 @@
-"""Champ and Sophie in battle: 32x32 frames, facing left, unlit and lit."""
+"""Champ and Sophie in battle: 32x32 frames, facing left, unlit and lit, and Sophie in the Ironwood Collar."""
 
 from __future__ import annotations
 
@@ -172,12 +172,18 @@ def draw(p: Dog, who: str, colors: dict[str, str]) -> np.ndarray:
     # Bandana around the neck, knotted behind, with two loose ends.
     hx, hy = p.head
     neck = (hx + (10.5 if champ else 11.5), hy + 11)
+    collar, drop = "a" in colors, 0
+    if collar:  # the bandana sits below it
+        cy, drop = cy + 1.6, 2.4
+        neck = add(neck, 2.4, 1.6)
     lift = p.fur.get("scarf", 0)
     layers.append(F.limb([(hx + 8, hy + 10), (cx - 0.5, cy - 1)], [7 if champ else 9, 9.5 if champ else 12], coat, line=False, lit=0, dark=0))
     for dy in (0, 3):
         layers.append(F.limb([add(neck, 1, 0), add(neck, 4, -1.6 + dy - lift * 0.5), add(neck, 6.6, -0.4 + dy * 1.4 - lift)], [2.0, 2.8, 1.4], scarf))
-    kerchief = [(hx + 2, hy + 11.5), (neck[0] + 1.6, neck[1] - 1.8), (neck[0] + 2, neck[1] + 2), (cx + 1, cy + 0.6), (cx - 3 * out, cy + (3.4 if champ else 2.0)), (cx - 5.6 * out, cy - 0.6)]
+    kerchief = [(hx + 2, hy + 11.5), (neck[0] + 1.6, neck[1] - 1.8), (neck[0] + 2, neck[1] + 2), (cx + 1, cy + 0.6 + drop), (cx - 3 * out, cy + (3.4 if champ else 2.0) + drop), (cx - 5.6 * out, cy - 0.6 + drop)]
     layers.append(F.cloth(kerchief, scarf, folds=[((hx + 5, hy + 14), (neck[0], neck[1] + 1)), ((cx - 3, cy), (cx + 1, cy - 1.6))], lights=[((hx + 4, hy + 12.4), (neck[0], neck[1] - 0.6))]))
+    if collar:
+        layers += ironwood(hx, hy, colors)
     if champ:
         layers.append(F.grid(MEDAL, colors, cx - 4.5, cy + 0.2))
     else:
@@ -186,6 +192,22 @@ def draw(p: Dog, who: str, colors: dict[str, str]) -> np.ndarray:
     out_img = pixel.stack(layers, palette.LINE_OF)
     pixel.over(out_img, F.dots(p.fur.get("sparks", [])))
     return out_img
+
+
+def ironwood(hx: float, hy: float, colors: dict[str, str]) -> list[np.ndarray]:
+    """The Ironwood Collar: a wide dark band under the jaw, carved with a groove, with brass bars and a stud."""
+    curve = [(hx + 2.4, hy + 14), (hx + 6.4, hy + 16), (hx + 11, hy + 15.2), (hx + 14.6, hy + 11.6), (hx + 15.6, hy + 8.4)]
+    mask = F.limb_mask(curve, [4.6, 5, 5.4, 5.4, 4.6])
+    band = F.tone(mask, RAMP["ironwood"], lit=0, dark=1)
+    yy, xx = np.mgrid[0:H, 0:W]
+    x, y = xx - round(hx), yy - round(hy)
+    groove = F.limb_mask([(a + 0.4, b + 0.2) for a, b in curve], [1.4] * len(curve))
+    pixel.paint(band, groove & ((x + y) % 5 != 0), colors["a"])
+    pixel.paint(band, pixel.shift(groove, 0, 1) & mask & ~groove, colors["c"])
+    for bar in (4, 9):
+        pixel.paint(band, mask & (x == bar), colors["t"])
+        pixel.paint(band, mask & (x == bar) & ~pixel.shift(mask, 0, 1), colors["T"])
+    return [F.layer(band), F.grid(".t.\ntTt\n.ts", colors, hx + 13, hy + 12)]
 
 
 def face(who: str, eyes: str, mouth: str) -> str:
@@ -307,6 +329,8 @@ def main() -> None:
         for version, lit in (("unlit", False), ("default", True)):
             colors = ink(*look, lit) | {"Y": "#e08a2e", "W": "#fffaf0"}
             pixel.save(pixel.sheet(poses(who, colors), 4), f"characters/{who}/battle_{who}_{version}.png")
+    colors = ink("redbrown", "red", "iron", "amber", True, collar=True) | {"Y": "#e08a2e", "W": "#fffaf0"}
+    pixel.save(pixel.sheet(poses("sophie", colors), 4), "characters/sophie/battle_sophie_ironwood.png")
 
 
 if __name__ == "__main__":
