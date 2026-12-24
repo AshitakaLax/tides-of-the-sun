@@ -1,0 +1,48 @@
+// Odalys's Ribbons. story/islands/villages/brass_quay.md sections 2 and 7, story/characters/tessa.md section 5.
+// Tessa's room is the raised floor on the right, behind a curtain of ribbons.
+family port_brass_interior
+music mus_port_brass
+
+ground
+BBBBBBBBBBBBBB
+BBBBBBBBBBBBBB
+BBBBBBBBBBBBBB
+BKKKKKKK_____B
+BKKKKKKK_____B
+BKKKKKKKKKKKHB
+BKKKKKKKKKKKKB
+BKKKKKKKKKKKKB
+BKKKKKKKKKKKKB
+BKKKKKKKKKKKKB
+BKKKKKKKKKKKKB
+BBBBBBKBBBBBBB
+
+objects
+spawn door 6 10 up
+exit to_street 6 11 1 1 map_brass_quay_terraces from_ribbons
+person odalys 3 4 down
+stand counter_art 2 5 4 1 ribbon_counter
+prop ribbon_pile 4 5 1 1 ribbon_pile:same if=!core_port_brass_awake
+prop ribbon_pile 4 5 1 1 ribbon_pile:mixed if=core_port_brass_awake
+prop counter 2 5 4 1 -
+flat rack_art 1 1 4 2 ribbon_rack_a
+look ribbon_rack 1 2 4 1
+flat line_art 5 1 2 2 ribbon_line_short
+prop curtain 7 3 1 2 ribbon_curtain
+prop vats 1 8 2 1 vat_raspberry
+prop vats 1 10 2 1 vat_gold
+prop vats 3 10 2 1 vat_cyan
+prop tessa_bed 8 3 1 2 tessa_bed
+flat roof_map_art 9 1 2 2 roof_map
+look roof_map 9 2 2 1
+flat window_art 11 1 2 2 window_open
+look tessa_window 11 2 2 1
+prop loft_1 8 5 1 1 loft_edge
+prop loft_2 9 5 1 1 loft_edge_ribbons
+prop loft_3 10 5 1 1 loft_edge
+prop loft_4 11 5 1 1 loft_edge_ribbons
+flat steps_art 12 5 1 1 loft_steps
+prop parcels 8 6 2 1 parcels
+prop family_table 9 9 3 1 family_table
+prop palm 12 10 1 1 palm_city
+flat doormat 6 11 1 1 doormat

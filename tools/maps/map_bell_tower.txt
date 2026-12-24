@@ -1,0 +1,105 @@
+// The Bell Tower. story/islands/villages/brass_quay.md sections 2, 9 and 10, beat b07.
+// From the bottom: the sealed cellar, the ground floor with the works of the clock, the Professor
+// and his parrots, the shaft with the great bells, the belfry. G is brick, d are old boards.
+family port_brass_interior
+music mus_port_brass
+
+ground
+GGGGGGGGGGGGGG
+GGGGGGGGGGGGGG
+GGGGGGGGGGGGGG
+GddddddddddddG
+GddddddddddddG
+GddddddddddddG
+GddddddddddddG
+GddddddddddddG
+GGGGGHHHHGGGGG
+GvvvGHHHHGvvvG
+GvvvGHHHHGvvvG
+GvvvGHHHHGvvvG
+GvvvGHHHHGvvvG
+GvvvGHHHHGvvvG
+GvvvGHHHHGvvvG
+GvvvGHHHHGvvvG
+GGGGGHHHHGGGGG
+GGGGGHHHHGGGGG
+GGGGGHHHHGGGGG
+GddddddddddddG
+GddddddddddddG
+GddddddddddddG
+GddddddddddddG
+GddddddddddddG
+GGGGGGGGGGHHGG
+GGGGGGGGGGHHGG
+GGGGGGGGGGHHGG
+GkkkkkkkkkkkkG
+GkkkkkkkkkkkkG
+GkkkkkkkkkkkkG
+GkkkkkkkkkkkkG
+GkkkkkkkkkkkkG
+GHHGGGkkGGGGGG
+GHHGGGGGGGGGGG
+GHHGGGGGGGGGGG
+GHHGGGGGGGGGGG
+GkkkkkkkkkkkkG
+GkkkkkkkkkkkkG
+GkkkkkkkkkkkkG
+GGGGGGGGGGGGGG
+
+objects
+spawn door 6 31 up
+spawn from_undertow 6 38 down
+exit to_plaza 6 32 2 1 map_brass_quay_plaza from_tower
+exit cellar 6 36 2 2 map_undertow_entry from_tower if=used:tower_hatch
+flat hatch_shut 6 36 2 2 hatch:shut if=!used:tower_hatch
+flat hatch_open 6 36 2 2 hatch:open if=used:tower_hatch
+prop hatch 6 36 2 2 - if=corin_joined,!used:tower_hatch
+prop hatch_before 6 36 2 2 - if=!corin_joined,!used:tower_hatch
+flat pipes_art 9 34 4 2 cellar_pipes
+look pipes 9 35 4 1
+prop barrels 11 38 2 1 old_barrels
+prop candle 4 36 1 1 candle_crate
+flat clockwork_art 1 25 4 2 clockwork
+look clockwork 1 26 4 1
+flat ropes_art 6 25 3 2 bell_ropes
+look ropes 6 26 3 1
+flat lamp_1 5 25 1 2 wall_lamp
+flat lamp_1_light 5 25 1 2 wall_lamp_light
+flat lamp_2 12 25 1 2 wall_lamp
+flat lamp_2_light 12 25 1 2 wall_lamp_light
+flat doormat 6 32 2 1 doormat_wide
+prop palm_1 4 31 1 1 palm_city
+prop palm_2 9 31 1 1 palm_city
+prop cracked_bell 1 28 2 1 cracked_bell
+prop register 8 28 1 1 register
+flat coil 12 30 1 1 rope_coil
+person npc_professor_chime 4 21 down
+prop bench 1 20 4 1 chime_bench
+prop cot 12 21 1 2 cot
+prop music_stand 8 21 1 1 music_stand
+prop crate 1 23 1 1 candle_crate
+flat parrots_mute 9 17 4 2 parrots:mute if=!sq_clockwork_parrot_chorus_done
+flat parrots_singing 9 17 4 2 parrots:singing if=sq_clockwork_parrot_chorus_done
+look parrots 9 18 4 1
+flat window_art 2 17 2 2 window
+flat lamp_3 4 17 1 2 wall_lamp
+flat lamp_3_light 4 17 1 2 wall_lamp_light
+stand bell_left 1 9 3 4 great_bell:still if=!used:bells_ring
+stand bell_right 10 9 3 4 great_bell:still if=!used:bells_ring
+stand bell_left_ringing 1 9 3 4 great_bell:ringing if=used:bells_ring
+stand bell_right_ringing 10 9 3 4 great_bell:ringing if=used:bells_ring
+trigger race_start 5 18 4 1 if=quest:sq_clockwork_parrot_chorus=4
+trigger race_top 5 8 4 1 if=quest:sq_clockwork_parrot_chorus=4
+flat initials_art 6 8 1 1 initials
+look initials 5 8 4 1
+flat arch_harbor 1 1 4 2 belfry_harbor
+flat arch_sea 5 1 4 2 belfry_sea
+flat arch_hills 9 1 4 2 belfry_hills
+look view_harbor 1 2 4 1
+look view_hills 9 2 4 1
+prop crystal_stand 6 4 2 1 crystal_stand:empty if=!sq_clockwork_parrot_chorus_done
+prop crystal_stand 6 4 2 1 crystal_stand:tuned if=sq_clockwork_parrot_chorus_done
+stand crystal_light 6 4 2 1 crystal_light if=sq_clockwork_parrot_chorus_done
+prop town_tribute 1 6 3 1 town_tribute if=sq_clockwork_parrot_chorus_done
+stand town_tribute_light 1 6 3 1 town_tribute_light if=sq_clockwork_parrot_chorus_done
+chest ch_bq_03 11 4 if=sq_clockwork_parrot_chorus_done

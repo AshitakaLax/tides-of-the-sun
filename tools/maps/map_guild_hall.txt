@@ -1,0 +1,75 @@
+// The Guild Hall. story/islands/villages/brass_quay.md sections 2, 9 and 10.
+// Behind the bar is a storeroom. Its only way in is the back door between two banners. The door opens
+// for good once `back_door` is used. Until then Corin has to know about it.
+family port_brass_interior
+music mus_port_brass
+
+ground
+WWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWW
+W______________________W
+W______________________W
+W____________W_________W
+W____________WWWWWWWWWWW
+W____________WWWWWWWWWWW
+W____________WWWWWWWWWWW
+W______________________W
+W_________rrrr_________W
+W_________rrrr_________W
+W_________rrrr_________W
+W_________rrrr_________W
+W_________rrrr_________W
+W_________rrrr_________W
+W______________________W
+WWWWWWWWWWW__WWWWWWWWWWW
+
+objects
+spawn door 11 16 up
+exit to_plaza 11 17 2 1 map_brass_quay_plaza from_guild
+stand long_bar 1 5 12 1 long_bar
+prop note_three 9 5 1 1 note_birds:three if=quest:sq_clockwork_parrot_chorus=3
+prop counter 1 5 12 1 -
+person npc_captain_fenn 6 4 down
+flat bar_shelf 1 1 6 2 bar_shelf
+flat anchor_art 8 1 2 2 wall_anchor
+look anchor 8 2 2 1
+prop kegs 11 3 2 1 kegs
+prop stores_1 14 3 2 1 old_barrels
+prop stores_2 17 3 2 1 kegs
+flat store_lamp 16 1 1 2 wall_lamp
+flat store_lamp_light 16 1 1 2 wall_lamp_light
+chest ch_bq_02 21 3
+look back_door 19 8 1 1 if=!used:back_door
+bridge back_way 19 6 1 3 - if=used:back_door
+flat back_door_shut 19 7 1 2 back_door:shut if=!used:back_door
+flat back_door_open 19 7 1 2 back_door:open if=used:back_door
+flat board_art 13 7 3 2 notice_board
+look notice_board 13 8 3 1
+flat banner_1 16 7 1 2 banner_couriers
+flat banner_2 17 7 1 2 banner_cranewrights
+flat banner_3 18 7 1 2 banner_dyers
+flat banner_4 20 7 1 2 banner_pilots
+flat banner_5 21 7 1 2 banner_salvors
+look banners 16 8 3 1
+look banners 20 8 2 1
+flat lamp_1 22 7 1 2 wall_lamp
+flat lamp_1_light 22 7 1 2 wall_lamp_light
+prop contract_desk 18 12 3 1 contract_desk
+prop stool_1 2 6 1 1 stool
+prop stool_2 4 6 1 1 stool
+prop stool_3 8 6 1 1 stool
+prop stool_4 11 6 1 1 stool
+prop card_table 3 10 2 1 round_table_cards
+prop stool_5 2 10 1 1 stool
+prop stool_6 5 10 1 1 stool
+prop deal_table 6 14 2 1 round_table_deal
+prop stool_7 5 14 1 1 stool
+prop stool_8 8 14 1 1 stool
+prop table_4 16 15 2 1 round_table_cards
+prop stool_9 15 15 1 1 stool
+prop stool_10 18 15 1 1 stool
+prop palm_1 22 9 1 1 palm_city
+prop palm_2 22 16 1 1 palm_city
+prop palm_3 1 16 1 1 palm_city
+flat doormat 11 17 2 1 doormat_wide

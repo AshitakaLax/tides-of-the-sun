@@ -1,0 +1,64 @@
+// Below deck on the Windrunner. Beats b08 and b14. Bunks in the side of the ship, one table for all.
+// Corin's bunk is really two: the second pillow is Dario's.
+family windrunner
+music mus_gullrest
+
+ground
+WWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWLWW
+WWWWWWWWWWWWWWWWWLWW
+W__________________W
+W__________________W
+W__________________W
+W__________________W
+W__________________W
+W__________________W
+W__________________W
+W__________________W
+WWWWWWWWWWWWWWWWWWWW
+
+objects
+flat shell_1 0 0 4 1 shell_corner_a
+flat shell_2 4 0 4 1 shell_top
+flat shell_3 8 0 4 1 shell_top
+flat shell_4 12 0 4 1 shell_top
+flat shell_5 16 0 4 1 shell_corner_b
+flat shell_6 0 1 1 5 shell_left
+flat shell_7 0 6 1 5 shell_left
+flat shell_8 19 1 1 5 shell_right
+flat shell_9 19 6 1 5 shell_right
+flat shell_10 0 11 4 1 shell_corner_c
+flat shell_11 4 11 4 1 shell_bottom
+flat shell_12 8 11 4 1 shell_bottom
+flat shell_13 12 11 4 1 shell_bottom
+flat shell_14 16 11 4 1 shell_corner_d
+spawn from_deck 17 4 down
+exit up 17 1 1 1 map_windrunner_deck from_cabin
+flat hatch_art 17 0 1 1 hatch_up
+flat day_patch 17 3 1 2 day_patch
+// The far side: four bunks and the chart
+flat bunk_ellie_art 1 1 3 2 bunk_ellie
+look bunk_ellie 1 2 3 1
+flat bunk_caelen_art 4 1 3 2 bunk_caelen
+look bunk_caelen 4 2 3 1
+flat chart_art 7 1 4 2 chart_wall
+look chart 7 2 4 1
+flat bunk_tessa_art 11 1 3 2 bunk_tessa
+look bunk_tessa 11 2 3 1
+flat bunk_corin_art 14 1 3 2 bunk_corin
+look bunk_corin 14 2 3 1
+flat window 18 1 1 2 round_window
+prop chart_table 7 4 3 1 chart_table
+// The galley
+prop galley_table 7 7 5 1 galley_table
+prop bench_1 7 6 5 1 bench
+prop bench_2 7 9 5 1 bench
+stand table_lantern 9 6 1 1 table_lantern
+stand table_lantern_light 9 6 1 1 table_lantern_light
+prop stove 1 6 2 1 stove
+prop sacks 1 10 2 1 sacks
+prop hammock 3 10 3 1 hammock_a
+prop sea_chest 13 10 2 1 sea_chest
+flat dog_corner_art 14 6 4 2 dog_corner
+look dog_corner 14 6 4 2
+prop hammock 16 10 3 1 hammock_b
