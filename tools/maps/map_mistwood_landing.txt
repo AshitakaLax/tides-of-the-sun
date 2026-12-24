@@ -1,0 +1,102 @@
+// Mistwood Landing. story/islands/03_mistwood_isle.md sections 3 and 7.
+family mistwood_isle
+music mus_mistwood
+weather mist !kate_joined
+weather showers
+
+ground
+TTTTTTTTTTTTTTTTTTTTTTTT,:::,TTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTT,:::,TTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTT,:::,TTTTTT
+##################TTTTTT,:::,TTTTTT
+##################TT,,y,,:::,,TTTTT
+--------------------,,,,,:::,,,TTTT
+~~~~~~~~~~~~~~~~~---,,,,,:::,,iTTTT
+~~~~~~~~~~~~~~~~~---,,,,,:::,,,TTTT
+~~~~~~~~~~~~~~~~---......:::...TTTT
+~~~~~~~~~~~~~~~~---......:::...TTTT
+~~~~~~~~~~~~~~~~---............TTTT
+~~~~~~~~~~~~~~~~---............TTTT
+~~~=================...........TTTT
+~~~=================...........TTTT
+~~~=================-..........TTTT
+~~~~~~~~~~~~~~~-------..--.....TTTT
+~~~~~~~~~~~~~~~--------------TTTTTT
+~~~~~~~~~~~~~~~--------------TTTTTT
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTT
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTT
+
+objects
+// Ways in and out.
+spawn from_ship 11 12 down
+spawn from_trail 26 1 down
+exit to_trail 25 0 3 1 map_mistwood_trail from_landing
+// The ship with the sails that the dial says.
+prop windrunner_plain 3 11 12 1 windrunner:plain if=dial:sails=0
+prop windrunner_orange 3 11 12 1 windrunner:orange if=dial:sails=1
+prop windrunner_blue 3 11 12 1 windrunner:blue if=dial:sails=2
+prop windrunner_green 3 11 12 1 windrunner:green if=dial:sails=3
+prop windrunner_violet 3 11 12 1 windrunner:violet if=dial:sails=4
+stand windrunner_shining 3 11 12 1 windrunner_lights if=night
+// The way aboard: a plank from the jetty.
+stand gangplank 6 12 2 1 gangplank
+look gangway 6 12 2 1
+// On the beach.
+prop beach_stone 21 9 2 1 waystone_b
+stand beach_stone_light 21 9 2 1 waystone_b_lights
+prop rowboat 21 16 4 1 rowboat
+prop driftwood 28 12 3 1 driftwood
+prop driftwood_2 24 14 2 1 driftwood_b
+prop landing_sign 23 7 1 1 signpost
+prop landing_lantern 20 11 1 1 lantern
+stand landing_lantern_light 20 11 1 1 lantern_light
+flat landing_lantern_shine 19 11 3 2 lantern_shine
+flat tide_pool 25 11 3 2 puddle_b
+look tide_pool 25 11 3 2
+flat first_footprints 27 14 3 2 tracks
+look three_toes 27 14 3 2
+prop sunning_frog 30 9 1 1 frog_c
+prop old_hand 29 7 3 1 stone_hand
+stand old_hand_light 29 7 3 1 stone_hand_lights
+prop snail 23 10 1 1 snail
+look mist_line 3 14 2 1
+prop palm_1 24 12 1 1 -
+stand palm_1_top 24 12 1 1 palm
+// In the bay and on the rocks, out of reach.
+stand bay_fall 11 6 2 1 waterfall
+stand bay_fall_2 12 6 2 1 waterfall
+flat bay_ripples 11 7 3 1 ripples
+stand bay_rock_1 1 7 2 1 bay_rock
+stand bay_rock_2 0 14 2 1 bay_rock
+stand bay_rock_3 13 16 2 1 bay_rock
+stand bay_rock_4 28 18 2 1 bay_rock
+stand bay_rock_5 7 18 2 1 bay_rock
+stand bay_rock_6 16 6 2 1 bay_rock
+flat bay_mist_1 1 17 6 2 mist_bank
+flat bay_mist_2 9 18 4 2 mist_bank_b
+flat bay_mist_3 17 18 6 2 mist_bank
+flat bay_mist_4 23 19 4 1 mist_bank_b
+flat bay_mist_5 0 9 3 1 mist_bank_c
+stand shore_palm 19 9 1 1 palm
+stand wall_cable 4 4 1 1 cable_down
+stand wall_cable_light 4 4 1 1 cable_down_lights
+stand wall_cable_2 15 4 1 1 cable_down
+stand wall_cable_2_light 15 4 1 1 cable_down_lights
+stand wall_block 7 2 3 1 temple_block_b
+// All the frogs, after the core has woken.
+hum frogs_1 30 9 frogs 7 if=core_mistwood_awake
+// Trees and the roof of leaves.
+stand umbrella_tree_1 18 4 2 1 umbrella_tree
+stand canopy_1 32 10 2 1 canopy
+stand canopy_d_1 34 18 1 1 canopy_d
+stand canopy_d_2 31 2 1 1 canopy_d
+stand palm_top_1 32 16 1 1 palm_top
+stand canopy_d_3 33 5 1 1 canopy_d
+stand canopy_d_4 4 0 1 1 canopy_d
+stand palm_top_2 1 1 1 1 palm_top
+stand canopy_d_5 33 13 1 1 canopy_d
+stand canopy_d_6 22 1 1 1 canopy_d
+stand canopy_d_7 30 0 1 1 canopy_d
+stand canopy_d_8 34 3 1 1 canopy_d
+stand canopy_d_9 31 19 1 1 canopy_d
+stand canopy_d_10 34 1 1 1 canopy_d
