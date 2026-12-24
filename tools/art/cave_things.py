@@ -372,33 +372,6 @@ def turtle(frame: int) -> np.ndarray:
     return shadow(out, 26, 28.6, 20, 3)
 
 
-SHELL_BOT = """
-................
-......3333......
-....33222233....
-...3222111221...
-..322133331221..
-..321322221321..
-.32132211321321.
-.32132132221321.
-.32132211113221.
-.32113333332210.
-.bbbbbbbbbbbbbb.
-.tkkkkkttttmttt.
-..kgGkkktttttt..
-...kkk.tttttt...
-..s..s...s..s...
-.ss..s...s..ss..
-"""
-
-
-def shell_bot(frame: int) -> np.ndarray:
-    """One of Bastian's garden robots: a terracotta snail shell on a tin body, one round eye, four short legs."""
-    b, s = RAMP["brass"], RAMP["steel"]
-    ink = {str(i): c for i, c in enumerate(RAMP["roof"])} | {"b": b[2], "t": s[2], "m": s[1], "k": RAMP["cyan"][0], "g": RAMP["cyan"][3] if frame % 4 != 3 else RAMP["cyan"][1], "G": RAMP["cyan"][2], "s": s[1]}
-    return cay.small(SHELL_BOT, ink, dy=0)
-
-
 # What the Tidewrights built ------------------------------------------------------------------------
 
 BUILT = RAMP["rock"]

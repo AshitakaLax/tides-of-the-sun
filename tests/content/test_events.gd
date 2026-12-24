@@ -1,0 +1,188 @@
+extends TestCase
+## Reads every built story event and checks that everything it names exists, that nobody is
+## without something to say, and that every line fits into the dialogue box.
+
+const MapText := preload("res://tools/maps/map_text.gd")
+## The states of the story on Verbena Cay, as flags, finished quest steps and used things.
+const MOMENTS: Array[Dictionary] = [
+	{"name": "before the Static", "beats": []},
+	{"name": "after b01", "beats": ["b01"]},
+	{"name": "after b02", "beats": ["b01", "b02"]},
+	{"name": "after b03", "beats": ["b01", "b02", "b03"]},
+	{"name": "quests begun", "beats": ["b01", "b02", "b03"],
+			"quests": {"sq_runaway_shell_bots": 0, "sq_missing_bone_cracker": 1}},
+	{"name": "quests half done", "beats": ["b01", "b02", "b03"],
+			"quests": {"sq_runaway_shell_bots": 2, "sq_missing_bone_cracker": 2}},
+	{"name": "quests almost done", "beats": ["b01", "b02", "b03"],
+			"quests": {"sq_runaway_shell_bots": 4, "sq_missing_bone_cracker": 4}},
+	{"name": "quests done early", "beats": ["b01", "b02", "b03"],
+			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5}},
+	{"name": "after b05", "beats": ["b01", "b02", "b03", "b04", "b05"]},
+	{"name": "after b05, all quests", "beats": ["b01", "b02", "b03", "b04", "b05"],
+			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5}},
+]
+
+var _known: Dictionary[String, Array] = {}
+
+
+func test_everything_named_exists() -> void:
+	for event: StoryEvent in _events():
+		var at := "%s: " % event.id
+		check(Conditions.problems(event.condition).is_empty(), at + "condition " + event.condition)
+		_check_start(event, at)
+		var labels := PackedStringArray()
+		for step: PackedStringArray in event.steps:
+			if step[0] == "label":
+				labels.append(step[1])
+		for step: PackedStringArray in event.steps:
+			_check_step(step.slice(1) if step[0] == "with" else step, labels, at)
+
+
+func _check_start(event: StoryEvent, at: String) -> void:
+	var words := event.on.split(" ")
+	match words[0]:
+		"enter":
+			check(Content.has("maps", words[1]), at + event.on)
+		"look", "step", "leave":
+			check(Content.has("maps", words[1]), at + event.on)
+			check(_thing_names(words[1]).has(words[2]), at + "nothing is called so: " + event.on)
+		"talk":
+			check(Content.has("npcs", words[1]) or words[1].begins_with("villager_"), at + event.on)
+
+
+func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String) -> void:
+	var word := step[1] if step.size() > 1 else ""
+	match step[0]:
+		"say", "ask":
+			if CastArt.is_cast(word):
+				check(Content.character(word).expressions.has(step[2]), "%s%s has no mood '%s'" % [at, word, step[2]])
+			else:
+				check(step[2] == "-", "%s%s has no moods" % [at, word])
+				check(word == "-" or CastArt.name_of(word) != "speaker." + word, at + word + " has no name")
+		"if":
+			check(Conditions.problems(word).is_empty(), at + "condition " + word)
+			check(labels.has(step[2]), at + "label " + step[2])
+		"jump", "option":
+			check(labels.has(word), at + "label " + word)
+		"still":
+			check(labels.has(step[2]), at + "label " + step[2])
+		"act":
+			if CastArt.is_cast(word):
+				check(Content.character(word).special_animations.has(step[2]), at + word + " cannot " + step[2])
+		"emote":
+			check(Steps.EMOTES.has(step[2]), at + "emote " + step[2])
+		"effect":
+			check(ResourceLoader.exists("res://assets/effects/%s.png" % word), at + "effect " + word)
+		"sound":
+			check(ResourceLoader.exists("res://assets/sounds/%s.ogg" % word), at + "sound " + word)
+		"music":
+			check(word == "-" or ResourceLoader.exists("res://assets/music/%s.ogg" % word), at + "music " + word)
+		"flag":
+			check(Content.index().flags.has(word), at + "flag " + word)
+		"title", "beat":
+			check(Content.has("beats", word), at + "beat " + word)
+		"join":
+			check(Content.has("characters", word), at + word)
+		"give", "take":
+			check(Content.has("items", word) or Content.has("key_items", word) or Content.has("gear", word), at + word)
+		"open":
+			check(Content.has("chests", word), at + word)
+		"quest":
+			check(Content.has("quests", word) and step[2].to_int() <= Content.quest(word).steps.size(), at + word)
+		"shop":
+			check(Content.has("shops", word), at + word)
+		"goto":
+			check(_thing_names(word).has(step[2]), at + "spawn " + step[2])
+		"call":
+			check(_events().any(func(event: StoryEvent) -> bool: return event.id == word), at + "event " + word)
+
+
+## Whoever stands on a map in any state of the story answers when spoken to.
+func test_everybody_has_something_to_say() -> void:
+	for moment: Dictionary in MOMENTS:
+		_live(moment)
+		for id: String in Content.ids("maps"):
+			if Content.map(id).island != "verbena_cay":
+				continue
+			GameSession.map = id
+			for thing: Dictionary in _things(id):
+				if thing["kind"] == "person" and Conditions.met(thing["if"]):
+					check(_book().find("talk " + thing["name"]) != null, "%s, %s: %s is silent" % [moment["name"], id, thing["name"]])
+
+
+## Nobody is in two places at once.
+func test_people_are_in_one_place() -> void:
+	for moment: Dictionary in MOMENTS:
+		_live(moment)
+		var seen: Dictionary[String, String] = {}
+		for id: String in Content.ids("maps"):
+			if Content.map(id).island != "verbena_cay":
+				continue
+			GameSession.map = id
+			for thing: Dictionary in _things(id):
+				if thing["kind"] == "person" and Conditions.met(thing["if"]) and not thing["name"].begins_with("villager_"):
+					check(not seen.has(thing["name"]), "%s: %s is on %s and on %s" % [moment["name"], thing["name"], seen.get(thing["name"], ""), id])
+					seen[thing["name"]] = id
+
+
+## Looks and triggers that no event answers would be dead spots on the map.
+func test_every_look_and_trigger_has_an_event() -> void:
+	var starts := PackedStringArray()
+	for event: StoryEvent in _events():
+		starts.append(event.on)
+	for id: String in Content.ids("maps"):
+		if Content.map(id).island == "verbena_cay":
+			for thing: Dictionary in _things(id):
+				if thing["kind"] == "look":
+					check(starts.has("look %s %s" % [id, thing["name"]]), "%s: nothing happens at %s" % [id, thing["name"]])
+				elif thing["kind"] == "trigger":
+					check(starts.has("step %s %s" % [id, thing["name"]]), "%s: nothing happens at %s" % [id, thing["name"]])
+
+
+func test_every_line_fits_the_box() -> void:
+	for event: StoryEvent in _events():
+		for step: PackedStringArray in event.steps:
+			if not ["say", "tell", "ask", "option"].has(step[0]):
+				continue
+			var text := tr(step[-1])
+			check(text != step[-1], step[-1] + " has no text")
+			check(text.count("*") % 2 == 0, "%s: a * is missing in: %s" % [step[-1], text])
+			var has_face := step[0] != "tell" and CastArt.is_cast(step[1])
+			var width := DialogueText.WIDTH_WITH_FACE if has_face else DialogueText.WIDTH
+			for page: String in DialogueText.pages(text, width):
+				check(DialogueText.rows(page, width) <= DialogueText.ROWS, "%s: a sentence is too long: %s" % [step[-1], page])
+
+
+func _live(moment: Dictionary) -> void:
+	GameSession.new_game()
+	for beat: String in moment["beats"]:
+		for who: String in Content.beat(beat).party:
+			GameSession.party.join(who)
+		for flag: String in Content.beat(beat).sets:
+			GameSession.set_flag(flag)
+	var quests: Dictionary = moment.get("quests", {})
+	for quest: String in quests:
+		GameSession.quest_steps[quest] = quests[quest]
+		if quests[quest] == Content.quest(quest).steps.size():
+			GameSession.set_flag(Content.quest(quest).done_flag)
+
+
+func _book() -> EventBook:
+	return load("res://events/verbena_cay.tres") as EventBook
+
+
+func _events() -> Array[StoryEvent]:
+	return _book().events
+
+
+func _things(map: String) -> Array[Dictionary]:
+	if not _known.has(map):
+		_known[map] = MapText.read(map).objects
+	return _known[map]
+
+
+func _thing_names(map: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for thing: Dictionary in _things(map):
+		out.append(thing["name"])
+	return out

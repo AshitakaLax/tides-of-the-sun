@@ -189,7 +189,10 @@ func _tile_set(family: String) -> TileSet:
 	return tiles
 
 
+## Two edges may use the same tiles.
 func _create_tile(source: TileSetAtlasSource, at: Vector2i, frames: int, columns: int, gap: Vector2i) -> void:
+	if source.has_tile(at):
+		return
 	source.create_tile(at)
 	if frames > 1:
 		source.set_tile_animation_columns(at, columns)

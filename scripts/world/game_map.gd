@@ -52,13 +52,16 @@ func is_free(cell: Vector2i) -> bool:
 	if not inside(cell):
 		return false
 	var open := open_ground[cell.y * cells.x + cell.x] == 1
+	var solid := false
 	for thing: MapThing in things:
 		if thing.present and thing.area.has_point(cell):
-			if thing.kind == "bridge" or thing.kind == "exit":
+			if thing.kind == "exit":
+				# A door is part of a house, and the house is solid.
+				return true
+			if thing.kind == "bridge":
 				open = true
-			elif SOLID.has(thing.kind):
-				return false
-	return open
+			solid = solid or SOLID.has(thing.kind)
+	return open and not solid
 
 
 ## The first thing of these kinds on a cell, or null.

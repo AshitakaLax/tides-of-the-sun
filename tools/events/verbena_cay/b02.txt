@@ -14,7 +14,7 @@ if static_seen,!gran_quieted
 once
   walk ellie 10 6 100
   look ellie up
-  say ellie worried Gran! The tide came in all grey, and it didn't make a sound, and there was a bird, and I called and...
+  say ellie worried Gran! The tide came in all grey! It didn't make a sound! And there was a bird, and I called, and...
   say gran_odile - As you like.
   emote ellie question
   say ellie worried ...Gran? There's nothing in your pot.

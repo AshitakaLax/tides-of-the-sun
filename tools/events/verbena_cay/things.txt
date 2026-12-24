@@ -1,0 +1,240 @@
+// Signs, furniture and small discoveries on Verbena Cay.
+
+// ----- Lantern Cove -----
+
+event shed_smell
+on step map_lantern_cove shed_smell
+once
+  act champ sniff_trail 1.0
+  say champ alert_ears *Champ stops beside the net-shed. He puts his nose to the sand. It is quite clear that this sand is different from the other sand.*
+  use shed_scent
+
+event shed_dig
+on look map_lantern_cove buried_spot
+  act champ sniff_trail 0.8
+  say champ tongue_out *Champ digs like a dog who has waited all his life for exactly this.*
+  open ch_lc_03
+  say ellie neutral A golden mango? Under the *shed*? ...Champ, did you put that there?
+  say champ head_tilt *Champ looks at the sky.*
+
+event home_lanterns_two
+on look map_lantern_cove home_lanterns
+if !core_verbena_lent
+  say ellie neutral Mama's and Papa's lanterns. I lit them the day they sailed. You're not allowed to light your own.
+  say ellie worried Three months. They've never once gone out.
+
+event home_lanterns_three
+on look map_lantern_cove home_lanterns
+  say ellie bright_smile Three lanterns. That one's mine. Somebody else lit it, so now I *have* to come back.
+
+event long_table_bare
+on look map_lantern_cove long_table
+  say ellie neutral The long table. Everybody eats out here when the weather's nice. Nobody's allowed to argue until after the pudding.
+
+event long_table_supper
+on look map_lantern_cove long_table_set
+  say sophie big_grin *There are leftovers. There were leftovers.*
+
+event net_rack
+on look map_lantern_cove net_rack
+if !sq_runaway_shell_bots_done
+  say ellie neutral Nets waiting to be mended. More holes than net, if you ask me.
+
+event net_rack_mended
+on look map_lantern_cove net_rack
+  say caelen startled The shell-bots mended these? Every knot is exactly the same. It's a little bit frightening.
+
+event boat_one
+on look map_lantern_cove boat_1
+  say ellie neutral This one leaks. Everybody knows it leaks. It's called the *Leak*.
+
+event boat_two
+on look map_lantern_cove boat_2
+  say ellie neutral No name on it yet. Ines and Cal have been painting it since spring.
+
+// ----- Inside the houses -----
+
+event odile_window
+on look map_odile_cottage window
+  say ellie neutral You can see the whole bay from here. Gran says that's why she never needs a newspaper.
+
+event odile_chart_table
+on look map_odile_cottage chart_table
+  say ellie neutral Papa's chart table. There's a pencil line that goes south from the cay. It goes right to the edge of the paper and stops.
+  say ellie worried There's a question mark at the end. That's Papa's writing. He makes them like fish hooks.
+
+event odile_stove_quiet
+on look map_odile_cottage stove
+if static_seen,!core_verbena_awake
+  say ellie worried The fire's out. Gran's stirring a cold, empty pot.
+
+event odile_stove
+on look map_odile_cottage stove
+  say ellie bright_smile Porridge. With lumps. Gran says the lumps are the good part.
+
+event odile_shelf
+on look map_odile_cottage shelf
+  say ellie neutral Jars of beans, jars of buttons, and one jar that says NOT BEANS OR BUTTONS. Nobody has ever dared.
+
+event odile_bed
+on look map_odile_cottage ellies_bed
+  say ellie neutral My bed. Sophie sleeps in the middle. I get the edge.
+
+event odile_dog_beds
+on look map_odile_cottage dog_beds
+  say sophie side_eye *Two dog beds, as good as new. They are for guests.*
+
+event odile_piggy
+on look map_odile_cottage ch_lc_02
+  say ellie worried Sorry, Pig. It's an emergency. I'll put it all back. I'll put back *more*.
+
+event shop_shelf
+on look map_net_and_needle shelf_1
+  say ellie neutral Thread, hooks, corks, candles. And buttons. Eighteen of them.
+
+event shop_shelf_two
+on look map_net_and_needle shelf_2
+  say ellie neutral Philippa keeps the toffees up here, where only grown-ups can reach. They're too tall to see the ones that fall down.
+
+event inn_guitar
+on look map_hammock_house guitar
+  say ellie bright_smile Papa taught Benno three chords. He's written forty songs with them.
+
+event inn_pot
+on look map_hammock_house stew_pot
+  say sophie calm *Sophie has decided that she will wait here.*
+
+event light_hook
+on look map_cove_lighthouse shield_hook
+if !caelen_joined
+  say ellie neutral An empty hook on the wall. The paint around it is shaped like a shield.
+
+event light_hook_caelen
+on look map_cove_lighthouse shield_hook
+  say caelen gentle_smile This is where it hung. He took it down on my first day and said, "Hold this." I thought he wanted to clean the wall.
+
+event light_lamp
+on look map_cove_lighthouse lamp
+if static_seen,!core_verbena_awake
+  say ellie worried The big lamp is out. I've never seen it out. The glass is still warm.
+
+event light_lamp_lit
+on look map_cove_lighthouse lamp
+  say ellie neutral Papa says you can see it for eighteen miles. So wherever they are, they only have to get within eighteen miles.
+
+event light_window
+on look map_cove_lighthouse lamp_window
+if core_verbena_lent
+  say caelen neutral The fog is a long way out. Your needle points straight into it.
+
+event light_window_before
+on look map_cove_lighthouse lamp_window
+  say ellie neutral Water, water, water, fog. Everything interesting is on the other side of the fog.
+
+event light_shelf
+on look map_cove_lighthouse shelf
+  say - - *Forty years of lighthouse logs. Nearly every page says the same thing: "Lit the lamp. Nobody lost."*
+
+event shed_bench
+on look map_bastian_shed workbench
+  say - - *A half-built shell-bot, a tin of mint polish and a card in small neat writing: "Sorry about your leg. Tuesday."*
+
+event shed_parts
+on look map_bastian_shed robot_parts
+  say - - *Legs, spouts and springs, all from Port Brass by the ferry. The box says HANDLE WITH CARE. Somebody has written "Yes" under it.*
+
+event mill_stone_still
+on look map_old_mill grindstone
+if static_seen,!core_verbena_awake
+  say ellie worried The millstone isn't turning. You can hear the mice. Even *they're* whispering.
+
+event mill_stone
+on look map_old_mill grindstone
+  say ellie neutral It goes round and round, and flour comes out. Tilde says that's all anybody needs to know about it.
+
+event mill_window
+on look map_old_mill mill_window
+  say ellie neutral You can see our roof from up here. And the reef, on a clear day.
+
+// ----- Out of doors -----
+
+event road_dry
+on look map_verbena_hill_road dry_channel
+  say ellie neutral The old aqueduct. There's not a drop in it. It's supposed to run all the way down to the cove.
+
+event road_running
+on look map_verbena_hill_road running_channel
+  say ellie bright_smile Listen to that! All the way down to the cove, and only a bit of it on Caelen.
+
+event road_log_west_moved
+on look map_verbena_hill_road log_west_moved
+  say sophie calm *That is where the log lives now.*
+
+event path_cliff
+on look map_verbena_north_path cliff_edge
+  say ellie neutral The landing's right down there. It's too steep to climb, though. We'll have to take the skiff.
+
+event path_grapes
+on look map_verbena_north_path grape_gap
+  act champ sniff_trail 1.0
+  say champ alert_ears *Champ pushes his nose into the sea-grapes. Then his shoulders. Then there is only a tail.*
+  use grape_gap
+  say ellie bright_smile A way through! You'd never see it if you didn't have a nose.
+
+event landing_beam
+on look map_cave_landing beam_west
+  say ellie worried That's what's left of the pier. It stood there for sixty years.
+
+event landing_beam_east
+on look map_cave_landing beam_east
+  say caelen embarrassed I did say I was sorry. To the pier. When nobody was listening.
+
+event landing_baskets
+on look map_cave_landing baskets
+  say ellie neutral Moss baskets. They'd only just started to fill them.
+
+event rise_view
+on look map_windmill_rise view
+  say ellie neutral You can see everything from here. The bay, the reef, the cave point. And the fog, all the way round, like a wall.
+
+event rise_spiral
+on look map_windmill_rise spiral
+  say caelen gentle_smile It's a perfect spiral. I walked around it, and I ended up in the middle, and I felt very calm.
+
+event rise_triangle
+on look map_windmill_rise triangle_2
+if sq_runaway_shell_bots_done
+  say ellie bright_smile Marrow's favorite triangle. It has its own little fence now.
+
+event rise_triangle_one
+on look map_windmill_rise triangle_1
+  say ellie bright_smile It *is* a very good triangle. Don't tell Marrow I said so.
+
+event rise_bot_home
+on look map_windmill_rise bots_home_1
+  say - - *The shell-bot waters Ellie's left boot, checks its work and waters it again.*
+
+event spring_pool
+on look map_spring_cave spring
+  say ellie neutral The hill spring. All our water starts here. It tastes like stones. *Good* stones.
+
+// ----- The first voyage -----
+
+event voyage_out
+  say - - *The core sits in Ellie's fishing basket, on top of the socks. Its light lies on the water like a path.*
+  say ellie determined Follow the green. Nice and steady. Everybody comfortable?
+  say sophie calm *Sophie is most of the boat.*
+  tell Steer the skiff along the green glints. The light gets weaker when you drift away from them.
+
+event voyage_fog
+  say caelen neutral It's very quiet in here. I can't hear the cove any more.
+  say ellie worried Me neither. ...Wait. Hold the compass up to your ear.
+  say - - *"Come home when you're ready," says the compass, very softly. "The door's open."*
+  say caelen gentle_smile Then we know which way back is. That makes forward much easier.
+  say champ alert_ears *Champ stands in the bow with one paw up. He smells coal smoke. And frying onions.*
+
+event voyage_arrival
+  say ellie joyful_tears Oh! Look at it! Look at all those *chimneys!*
+  say caelen startled There are more boats in that harbor than there are people on the cay.
+  say sophie big_grin *Onions. Sophie is quite sure of it now.*
+  say ellie determined Port Brass. All right, needle. Show us who needs help.

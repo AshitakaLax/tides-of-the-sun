@@ -43,7 +43,8 @@ func _draw() -> void:
 
 
 func _bar(at: Vector2, width: float, share: float, fill: Fill) -> void:
-	draw_texture_rect_region(SHEET, Rect2(at, Vector2(width, BAR.y)), Rect2(0, 0, width, BAR.y))
+	draw_texture_rect_region(SHEET, Rect2(at, Vector2(width - 1, BAR.y)), Rect2(0, 0, width - 1, BAR.y))
+	draw_texture_rect_region(SHEET, Rect2(at + Vector2(width - 1, 0), Vector2(1, BAR.y)), Rect2(BAR.x - 1, 0, 1, BAR.y))
 	var filled := roundf((width - 2.0) * clampf(share, 0.0, 1.0))
 	if filled > 0.0:
 		draw_texture_rect_region(SHEET, Rect2(at + Vector2(1, 0), Vector2(filled, BAR.y)),

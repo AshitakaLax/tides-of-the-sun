@@ -42,6 +42,10 @@ func pick(saving: bool) -> String:
 	return await _picked
 
 
+func choose(slot: String) -> void:
+	_picked.emit(slot)
+
+
 func show_damaged(slot: String) -> void:
 	Sound.play("menu_error")
 	_title.text = tr("load.damaged").format({"slot": tr("save." + slot)})

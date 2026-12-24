@@ -327,3 +327,33 @@ msgstr "Leave"
 
 msgid "shop.have"
 msgstr "You have {count}."
+
+msgid "goal.sq_runaway_shell_bots.0"
+msgstr "Hear what Marrow and Bastian have to say in the pumpkin field."
+
+msgid "goal.sq_runaway_shell_bots.1"
+msgstr "Follow the smell of oil and mint from shell-bot to shell-bot."
+
+msgid "goal.sq_runaway_shell_bots.2"
+msgstr "The turtle in Spring Cave is afraid. She needs peace and quiet."
+
+msgid "goal.sq_runaway_shell_bots.3"
+msgstr "Something is buried in Spring Cave. Champ can smell it."
+
+msgid "goal.sq_runaway_shell_bots.4"
+msgstr "Tell Marrow at Windmill Rise that the shell-bots are home."
+
+msgid "goal.sq_missing_bone_cracker.0"
+msgstr "Talk to Tilde in the old mill."
+
+msgid "goal.sq_missing_bone_cracker.1"
+msgstr "Clear the three logs from the arches on Aqueduct Road."
+
+msgid "goal.sq_missing_bone_cracker.2"
+msgstr "Only the tangle behind the logs is left."
+
+msgid "goal.sq_missing_bone_cracker.3"
+msgstr "Something nests behind the tangle. Try it again."
+
+msgid "goal.sq_missing_bone_cracker.4"
+msgstr "Tell Tilde in the old mill that the water is back."

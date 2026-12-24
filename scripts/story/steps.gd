@@ -15,6 +15,8 @@ const KNOWN: Dictionary[String, Array] = {
 	"label": ["label"], "jump": ["label"], "end": [],
 	"if": ["condition", "label"],
 	"wait": ["seconds"],
+	# Waits until nobody has touched anything for that long. Any key or tap leads to the label.
+	"still": ["seconds", "label"],
 	# People
 	"place": ["who", "col", "row", "dir"],
 	"hide": ["who"],
@@ -37,9 +39,11 @@ const KNOWN: Dictionary[String, Array] = {
 	# The game
 	"flag": ["flag"], "beat": ["beat"], "use": ["name"], "join": ["who"],
 	"give": ["item", "count?"], "take": ["item", "count?"], "earn": ["marks"],
+	"pay": ["marks"], "open": ["chest"],
 	"quest": ["quest", "steps"],
 	"battle": ["fight", "how?"],
 	"goto": ["map", "spawn"],
+	"sail": [],
 	"rest": [], "tea": ["hp"], "respawn": [],
 	"shop": ["shop"], "inn": ["settlement"], "save": [],
 	"call": ["event"],

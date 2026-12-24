@@ -9,6 +9,7 @@ const BATTLE := preload("res://scenes/battle/battle_screen.tscn")
 const MENU := preload("res://scenes/menu/menu_screen.tscn")
 const SAVE := preload("res://scenes/menu/save_screen.tscn")
 const SHOP := preload("res://scenes/menu/shop_screen.tscn")
+const VOYAGE := preload("res://scenes/voyage/voyage_screen.tscn")
 const RUN_SPEED: float = 120.0
 ## Half of the box around the feet that has to fit between solid cells.
 const FOOT := Vector2(5, 3)
@@ -41,6 +42,9 @@ var party: Array[Walker] = []
 ## Where the camera looks, in map pixels, while a scene has it. Otherwise it follows Ellie.
 var camera: Variant = null
 var shake: float = 0.0
+## Music and drained color a scene asked for. Until it ends they win over what the map would have.
+var scene_music: Variant = null
+var scene_drain: Variant = null
 ## The scripted player's way of fighting. The game leaves it empty and asks the player.
 var strategy: Callable
 
@@ -117,6 +121,8 @@ func set_map(map_id: String, spawn: String) -> void:
 	_stand_people()
 	GameSession.map = map_id
 	GameSession.spawn = spawn
+	if Content.map(map_id).kind == "field":
+		_forget_visit()
 	var start := map.spawn_point(spawn)
 	gather(GameMap.point_of(start.area.position), start.facing)
 	camera = null
@@ -135,8 +141,17 @@ func refresh() -> void:
 		if thing.walker != null and thing.kind == "person":
 			thing.walker.first_row = 4 if is_quieted(thing.id) else 0
 			thing.walker.look(thing.walker.facing)
-	set_drain(STATIC_DRAIN if is_drained() else 0.0)
-	Sound.music(QUIET_MUSIC.get(map.music, map.music) if is_drained() else map.music)
+	var drain := STATIC_DRAIN if is_drained() else 0.0
+	set_drain(scene_drain if scene_drain != null else drain)
+	var music: String = QUIET_MUSIC.get(map.music, map.music) if is_drained() else map.music
+	Sound.music(scene_music if scene_music != null else music)
+
+
+## What may happen once per visit to a settlement may happen again after leaving it.
+func _forget_visit() -> void:
+	for name: String in GameSession.used.keys():
+		if name.begins_with("visit_"):
+			GameSession.used.erase(name)
 
 
 func is_drained() -> bool:
@@ -299,9 +314,12 @@ func _arrive(cell: Vector2i) -> void:
 ## The way out, unless the story has something to say first. Such an event ends the trip.
 func _leave(exit: MapThing) -> void:
 	if has_event("leave %s %s" % [map.id, exit.id]):
+		var here := map
 		lock()
 		await play_event("leave %s %s" % [map.id, exit.id])
 		unlock()
+		if map != here or not is_inside_tree():
+			return
 		# One step back, so that Ellie does not stand in the doorway.
 		var back := -Vector2(Walker.DIRECTIONS[ellie().facing]) * GameMap.TILE
 		if _fits(ellie().position + back):
@@ -323,7 +341,8 @@ func interact() -> void:
 	if thing == null:
 		return
 	if thing.kind == "chest":
-		await _open_chest(thing)
+		await play_event("look %s %s" % [map.id, thing.id])
+		await open_chest(thing.id)
 	elif thing.kind == "person":
 		var before := thing.walker.facing
 		if not is_quieted(thing.id):
@@ -378,10 +397,10 @@ func _does_something(thing: MapThing) -> bool:
 	return has_event("look %s %s" % [map.id, thing.id])
 
 
-func _open_chest(thing: MapThing) -> void:
+func open_chest(id: String) -> void:
 	lock()
-	var chest := Content.chest(thing.id)
-	GameSession.used[thing.id] = true
+	var chest := Content.chest(id)
+	GameSession.used[id] = true
 	Sound.play("chest_open")
 	map.refresh()
 	if chest.marks > 0:
@@ -478,6 +497,18 @@ func open_shop(shop: String) -> void:
 	screen.open(shop)
 	await screen.closed
 	screen.queue_free()
+
+
+## Out through the fog in the skiff. Afterward the party is back on the map it left.
+func sail() -> void:
+	await curtain(1.0, 0.5)
+	var voyage := VOYAGE.instantiate() as VoyageScreen
+	overlay.add_child(voyage)
+	voyage.hurry = player.hurry
+	await curtain(0.0, 0.5)
+	await voyage.sail(self)
+	await curtain(1.0, 0.8)
+	voyage.queue_free()
 
 
 ## Gives every person and enemy of the map a body.

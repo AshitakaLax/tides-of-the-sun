@@ -1,0 +1,399 @@
+// What the people of Verbena Cay say, for each state of the story up to the end of b05.
+// The first event that fits is played, so special cases stand above general ones. Files are read
+// in the order of their names, so the lines in quests.txt come before these.
+
+// ----- Lantern Cove, before the Static -----
+
+event odile_before
+on talk gran_odile
+if !static_seen
+  say gran_odile - The reef won't brush itself, and porridge won't eat itself. In that order.
+  say ellie bright_smile Yes, Gran.
+  say gran_odile - Is that my good bucket the big one's carrying? ...She may keep it.
+
+event siro_before
+on talk npc_old_siro
+if !static_seen
+  say npc_old_siro - Tide's low, wind's fair, and my knee says trouble. My knee's been wrong twice. In sixty years.
+  say ellie neutral What did it say those two times?
+  say npc_old_siro - Trouble. It was a very nice day. Both times.
+
+event wren_before
+on talk npc_wren
+if !static_seen
+  say npc_wren - I've got a brush too! And a bucket! And I'm going to have a bird!
+  say ellie bright_smile Which bird?
+  say npc_wren - I haven't asked it yet.
+  say npc_wren - Can I come on the skiff? Not today. *Tomorrow*. Or today.
+
+event ines_before
+on talk npc_ines_and_cal
+if !static_seen
+  say npc_ines_and_cal - We're naming the boat! It's going to be the *Morning*... / ...*Haddock*. / ...*Star*, Cal. The *Morning Star*.
+  say npc_ines_and_cal - There are a hundred *Morning Stars*. / There's a reason for that! / Nobody forgets a haddock.
+
+event cove_villager_before
+on talk villager_a
+if !static_seen,map:map_lantern_cove
+  say villager_a - The nets came up empty again. Third time this week. The fish have gone somewhere else, and they haven't said where.
+
+event philippa_before
+on talk npc_philippa
+if !static_seen
+  say npc_philippa - Seventeen, eighteen... Good morning, Ellie. Eighteen. I shall open when I know what I have.
+  say npc_philippa - Seventeen, eighteen. There. One can't be too careful with buttons.
+
+event benno_before
+on talk npc_benno
+if !static_seen
+  say npc_benno - You're up early! There's stew. There's always stew. Nobody's ever seen the bottom of that pot, and I'd so like to.
+  ask npc_benno - A hammock is ten marks, if you're tired. You don't look tired. The dogs look tired.
+  option rest Ten marks. Good night!
+  option stay Not now, thank you
+  label rest
+  if marks:10 paid
+  say npc_benno - Come back when you've ten marks. Or when you're so tired that I can't look at it any more.
+  end
+  label paid
+  pay 10
+  inn lantern_cove
+  say npc_benno - Slept well? The hammock on the left snores. It isn't you.
+  end
+  label stay
+  say npc_benno - Off you go, then. Mind the tide.
+
+event bastian_before
+on talk bastian
+if !static_seen
+  say bastian - ...Ellie.
+  say ellie neutral Good morning, Bastian!
+  say bastian - Sea's quiet. ...Too quiet. I've written it down.
+  say bastian - There's a boy here now, to learn the light. He bows to the kettle. ...He'll do.
+
+// ----- Lantern Cove, half of it Quieted -----
+
+event odile_quiet
+on talk gran_odile
+if static_seen,!core_verbena_awake
+  say gran_odile - As you like.
+  say ellie worried I'll be back soon, Gran. ...Don't let the pot burn. If you can.
+
+event siro_quiet_first
+on talk npc_old_siro
+if static_seen,!core_verbena_awake
+once
+  say - - *Siro looks past Ellie, at the seabird on the roof behind her. Slowly, he takes off his hat to it.*
+  say ellie worried Siro? What does your knee say?
+  say npc_old_siro - As you like.
+  say ellie worried Your knee *never* says that.
+
+event siro_quiet
+on talk npc_old_siro
+if static_seen,!core_verbena_awake
+  say npc_old_siro - As you like.
+
+event ines_quiet
+on talk npc_ines_and_cal
+if static_seen,!core_verbena_awake
+  say npc_ines_and_cal - Any name will do. / Any name will do.
+  say ellie worried They're *agreeing*. That's the worst thing I've seen all day.
+
+event cove_villager_quiet
+on talk villager_a
+if static_seen,!core_verbena_awake,map:map_lantern_cove
+  say villager_a - It's no trouble. Nothing is any trouble.
+  say champ worried *Champ drops a stick on their foot. They look at the stick. They go on looking at it.*
+
+event cove_villager_b_quiet
+on talk villager_b
+if static_seen,!core_verbena_awake,map:map_lantern_cove
+  say villager_b - Was I going somewhere? It doesn't matter. I can stand here.
+
+event philippa_quiet
+on talk npc_philippa
+if static_seen,!core_verbena_awake
+  say npc_philippa - Some buttons. There are some buttons.
+  say ellie worried You always count them twice, Philippa.
+  say npc_philippa - Some is enough.
+
+event wren_shop
+on talk npc_wren
+if static_seen,!core_verbena_awake,used:wren_met
+  ask npc_wren - Shop's open! I only know what mangoes cost. Do you want a mango?
+  option buy Show me the mangoes
+  option leave Not now, Wren
+  label buy
+  shop shop_lantern_cove_net_and_needle
+  label leave
+  say npc_wren - I counted the buttons for her. Twice. In case she asks.
+
+event wren_shop_first
+on talk npc_wren
+if static_seen,!core_verbena_awake
+  say npc_wren - I asked Mama if I could have cake for supper and she said yes. She just said *yes*. Ellie, I don't want it.
+  say ellie worried I know. Gran's the same. I'm going to find out what did it.
+  say npc_wren - I'm minding the shop, because nobody else is. I only know what mangoes cost.
+  say sophie soft_eyes *Sophie puts her whole head in Wren's lap. It takes up all of the lap.*
+  use wren_met
+  shop shop_lantern_cove_net_and_needle
+  say ellie determined You're doing everything right, Wren. Keep the shop open. I'll bring everyone back.
+
+event benno_quiet
+on talk npc_benno
+if static_seen,!core_verbena_awake
+  say npc_benno - Sit anywhere. Or don't. It's all the same stew.
+  ask ellie worried The hammocks are still here, at least. We could leave ten marks on the counter.
+  option rest Rest until we feel better
+  option stay Not now
+  label rest
+  if marks:10 paid
+  say ellie neutral We haven't got ten marks. It wouldn't be right to just take it.
+  end
+  label paid
+  pay 10
+  inn lantern_cove
+  say ellie neutral Thank you, Benno. The money's on the counter. ...You're supposed to say something about the stew.
+  end
+  label stay
+
+// ----- Lantern Cove, cured -----
+
+event odile_after
+on talk gran_odile
+if core_verbena_lent
+  say gran_odile - Still here? Good. Then you've time to eat something.
+  rest
+  say gran_odile - The core's warm? Then the well's warm. That's all it is, child. The rest is only sailing.
+  say gran_odile - Go when you're ready. I'll see to the lanterns.
+
+event siro_after_first
+on talk npc_old_siro
+if core_verbena_lent
+once
+  say npc_old_siro - Where was I? The knee. I was right about the knee.
+  ask ellie neutral You were! ...Siro, have you got one more story?
+  option listen Sit down and listen
+  option later Later, I promise
+  label listen
+  say npc_old_siro - Hah! One more. Tide's out, wind's west, year's... never mind the year. I put a question in a bottle and threw it in, right here.
+  say npc_old_siro - It was for a girl in Fernhollow. She had a laugh like a loose shutter. That's fifty years ago.
+  say ellie bright_smile What did she say?
+  say npc_old_siro - Hasn't come back yet. It's a slow tide. ...Thank you for asking. People stop asking.
+  end
+  label later
+  say npc_old_siro - I'm not going anywhere. That's what's wrong with the story.
+
+event siro_after
+on talk npc_old_siro
+if core_verbena_lent
+  say npc_old_siro - Tide's fair, wind's fair. The knee says nothing at all. I don't trust it when it's quiet.
+
+event wren_after
+on talk npc_wren
+if core_verbena_lent
+  say npc_wren - Mama said *no* to cake! She said no three times! It was *wonderful!*
+  say npc_wren - When you come back, can I go on the skiff?
+  say ellie bright_smile When I come back, you can *steer* the skiff.
+  say npc_wren - I'm going to sit here until you come back.
+
+event ines_after
+on talk npc_ines_and_cal
+if core_verbena_lent
+  say npc_ines_and_cal - The *Haddock Star!* / It's a compromise. / It's a terrible name. / It's a terrible name and we *both* hate it!
+
+event cove_villager_after
+on talk villager_a
+if core_verbena_lent,map:map_lantern_cove
+  say villager_a - It was like being asleep with your eyes open. I'd sooner be cross and awake. I *am* cross. It's lovely.
+
+event cove_villager_b_after
+on talk villager_b
+if core_verbena_lent,map:map_lantern_cove
+  say villager_b - I was on that pier. I counted us off: nine, ten, eleven. That boy of Bastian's never once said it was heavy.
+  say caelen embarrassed It was a little heavy.
+
+event philippa_after
+on talk npc_philippa
+if core_verbena_lent
+  ask npc_philippa - Welcome to the Net and Needle! I've counted everything twice, and there's a proper amount of it.
+  option buy Let's have a look
+  option leave Just saying hello
+  label buy
+  shop shop_lantern_cove_net_and_needle
+  say npc_philippa - And one for the road, for the dogs. I didn't write that one down.
+  label leave
+
+event benno_after_free
+on talk npc_benno
+if core_verbena_lent,sq_missing_bone_cracker_done
+  ask npc_benno - The water-bringers! Put that purse away. Tilde told me all about it, with her hands, for half an hour. Hammocks?
+  option rest Good night, Benno!
+  option stay Not now, thank you
+  label rest
+  inn lantern_cove
+  say npc_benno - Up already? There's stew. We're nearly at the bottom. I can *feel* it.
+  end
+  label stay
+  say npc_benno - They're yours whenever you like. For good. I had it written on the wall.
+
+event benno_after
+on talk npc_benno
+if core_verbena_lent
+  ask npc_benno - I burned the stew while I was... away. So I made more stew! A hammock's ten marks. What do you say?
+  option rest Ten marks. Good night!
+  option stay Not now, thank you
+  label rest
+  if marks:10 paid
+  say npc_benno - Oh. Well. Come back when you've ten marks. Take some bread, at least.
+  end
+  label paid
+  pay 10
+  inn lantern_cove
+  say npc_benno - Good morning! Sophie ate the bread. And the basket.
+  end
+  label stay
+  say npc_benno - The pot's on if you change your mind. The pot's always on.
+
+event bastian_light
+on talk bastian
+if core_verbena_lent,map:map_cove_lighthouse
+  say bastian - All packed?
+  say caelen neutral Yes, sir. ...Sir, the shield glowed. In the cave, and before that, at the pier.
+  say bastian - Hm. It was old when I got it.
+  wait 0.6
+  say bastian - ...That's all I know about it. I'd tell you, if there were more.
+  say bastian - Write. You needn't write much. "Still here" will do.
+
+// ----- Windmill Rise -----
+
+event marrow_before
+on talk npc_marrow
+if !static_seen
+  say npc_marrow - Ellie! Lovely morning! Mind the pumpkins! And run along home, your gran's got porridge on, I can smell it from here!
+
+event marrow_worried
+on talk npc_marrow
+if static_seen,!caelen_joined
+  say npc_marrow - The sails have stopped. All at once, in the middle of a *turn*. And the two in the field say "as you like" to my face!
+  say npc_marrow - I said, "Shall I set fire to the barn?" *As you like!* I haven't even *got* a barn!
+
+event marrow_shop
+on talk npc_marrow
+if sq_runaway_shell_bots_done
+  ask npc_marrow - Pumpkin loaf, still warm! From round pumpkins, in a *spiral!* It makes all the difference to the crust.
+  option buy One loaf, please
+  option leave It's a beautiful spiral
+  label buy
+  shop shop_windmill_rise_marrow
+  end
+  label leave
+  say npc_marrow - *Isn't* it?
+
+event marrow_quest_wait
+on talk npc_marrow
+if quest:sq_runaway_shell_bots>=1
+  say npc_marrow - Any sign of them? If one asks you what a rhombus is, you say *nothing*.
+
+event marrow_plain
+on talk npc_marrow
+  say npc_marrow - One pumpkin. One pumpkin that the goat hasn't touched. Is that so much to ask of life?
+
+event tilde_before
+on talk npc_tilde
+if !static_seen
+  say npc_tilde - *(signs)* Good wind today. You are early. Go home, your grandmother worries. She says she does not.
+
+event tilde_worried
+on talk npc_tilde
+if static_seen,!caelen_joined
+  say npc_tilde - *(signs)* The wind stopped. It has never stopped. I do not like it.
+  say ellie worried *(signs)* Me neither. I'm going to find out why.
+
+event tilde_done
+on talk npc_tilde
+if sq_missing_bone_cracker_done,!core_verbena_awake
+  say npc_tilde - *(signs)* Water, but no wind yet. Half is better than none. The collar suits her.
+
+event tilde_after
+on talk npc_tilde
+  say npc_tilde - *(signs)* Do you feel it in the floor? The stones are turning. I had forgotten how much I missed being shaken.
+
+event twins_before
+on talk npc_pip_and_dot
+if !static_seen
+  say npc_pip_and_dot - Hello, Ellie! / Mama says go home, it's early! / Mama didn't say that. / Mama *looked* it.
+
+event twins_worried
+on talk npc_pip_and_dot
+if static_seen,!core_verbena_awake
+  say npc_pip_and_dot - Mama says the wind's gone. / Mama says don't be scared. / Mama says we can have a robot. / Mama did *not* say that.
+
+event twins_after
+on talk npc_pip_and_dot
+  say npc_pip_and_dot - Mama says thank you. / Mama also says you should give us the dogs.
+  say champ tongue_out *Champ considers the offer.*
+  say sophie side_eye *Sophie does not.*
+
+event duchess_tidy
+on talk npc_duchess
+if sq_runaway_shell_bots_done
+  say npc_duchess - *Duchess is looking at the spiral. She has a plan. It begins at the outside.*
+
+event duchess_first
+on talk npc_duchess
+if !used:duchess_met
+  say npc_duchess - *Duchess has won the weighing three times. She did it by eating the competition.*
+  say sophie calm *Sophie and Duchess look at each other. Something is agreed. Nobody else will ever know what.*
+  use duchess_met
+
+event duchess
+on talk npc_duchess
+  say npc_duchess - *Meh.*
+
+event rise_villager_before
+on talk villager_a
+if !static_seen
+  say villager_a - Morning, Ellie! Off home with you! Wet boots all over my clover!
+
+event rise_villager_quiet
+on talk villager_a
+if static_seen,!core_verbena_awake
+  say villager_a - I was pulling this weed. Or the other one. It's all green.
+  say ellie worried It isn't. That's just it. It isn't green at all.
+
+event rise_villager_after
+on talk villager_a
+  say villager_a - Somebody pulled up half my carrots while I was Quieted. It was me. I've had a word with myself.
+
+event rise_villager_b_quiet
+on talk villager_b
+if static_seen,!core_verbena_awake
+  say villager_b - The sails? Did they turn? I suppose they did.
+
+event rise_villager_b_after
+on talk villager_b
+  say villager_b - Hear that creak? I used to hate that creak.
+
+event bastian_tea
+on talk bastian
+if static_seen,map:map_bastian_shed,!used:visit_tea
+  if caelen_joined known
+  say bastian - The robots are gone, the wind's gone, and my pupil's down at the landing. ...Sit. I'll make tea.
+  jump tea
+  label known
+  say bastian - Sit down. ...I'll make tea.
+  label tea
+  use visit_tea
+  sound water_drip
+  tea 30
+  say - - *It is very strong tea. Everybody feels better, and everybody is wide awake.*
+
+event bastian_tea_again
+on talk bastian
+if map:map_bastian_shed
+  say bastian - One cup a visit. ...Any more and you'd see through walls.
+
+event bastian_field
+on talk bastian
+if map:map_windmill_rise
+  say bastian - Oil and mint. ...The little one will find them. He has the look.

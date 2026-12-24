@@ -10,6 +10,7 @@ signal closed
 @onready var _about: Label = $Safe/Window/Lines/About
 
 var _prices: Dictionary[ListButton, int] = {}
+var _shop: ShopDef
 
 
 func _ready() -> void:
@@ -24,6 +25,10 @@ static func stock(shop: ShopDef) -> Array[ShopEntry]:
 				and (entry.until_flag == "" or not GameSession.has_flag(entry.until_flag))))
 
 
+func on_sale() -> Array[ShopEntry]:
+	return stock(_shop)
+
+
 static func buy(entry: ShopEntry) -> bool:
 	if GameSession.bag.count_of(entry.item) >= Bag.MOST or not GameSession.bag.pay(entry.price):
 		return false
@@ -33,6 +38,7 @@ static func buy(entry: ShopEntry) -> bool:
 
 func open(id: String) -> void:
 	var shop := Content.shop(id)
+	_shop = shop
 	_title.text = shop.display_name
 	for entry: ShopEntry in stock(shop):
 		var kind := "items" if Content.has("items", entry.item) else "gear"

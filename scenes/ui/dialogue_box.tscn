@@ -1,6 +1,52 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/dialogue_box.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/dialogue_window.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="window_picture"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="window"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+texture = SubResource("window_picture")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="AtlasTexture" id="tab_picture"]
+atlas = ExtResource("2")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="tab"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+texture = SubResource("tab_picture")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="AtlasTexture" id="frame_picture"]
+atlas = ExtResource("2")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="frame"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("frame_picture")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
 
 [node name="DialogueBox" type="Control"]
 layout_mode = 3
@@ -29,27 +75,41 @@ offset_top = -84.0
 offset_right = 156.0
 offset_bottom = -4.0
 mouse_filter = 2
+theme_override_styles/panel = SubResource("window")
 
 [node name="Row" type="HBoxContainer" parent="Safe/Panel"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Bust" type="TextureRect" parent="Safe/Panel/Row"]
-custom_minimum_size = Vector2(64, 64)
+[node name="Frame" type="PanelContainer" parent="Safe/Panel/Row"]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
+theme_override_styles/panel = SubResource("frame")
 
-[node name="Text" type="Label" parent="Safe/Panel/Row"]
-custom_minimum_size = Vector2(218, 0)
+[node name="Bust" type="TextureRect" parent="Safe/Panel/Row/Frame"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+flip_h = true
+
+[node name="Edge" type="Control" parent="Safe/Panel/Row"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Text" type="RichTextLabel" parent="Safe/Panel/Row"]
+custom_minimum_size = Vector2(212, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/line_separation = 5
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
 autowrap_mode = 2
-max_lines_visible = 3
 visible_characters_behavior = 1
-theme_override_constants/line_spacing = 5
 
 [node name="More" type="Label" parent="Safe/Panel"]
 layout_mode = 2
@@ -70,6 +130,7 @@ offset_top = -104.0
 offset_right = -108.0
 offset_bottom = -78.0
 mouse_filter = 2
+theme_override_styles/panel = SubResource("tab")
 
 [node name="Name" type="Label" parent="Safe/Tab"]
 layout_mode = 2

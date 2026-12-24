@@ -16,6 +16,8 @@ var first_row: int = 0
 
 var _sprite := Sprite2D.new()
 var _emote := Sprite2D.new()
+## The picture for standing and walking, to come back to after a special animation.
+var _sheet: Texture2D
 var _frame := Vector2i(16, 24)
 var _walked: float = 0.0
 var _prop_frames: int = 0
@@ -36,13 +38,14 @@ func _init(who: String = "") -> void:
 
 ## Every picture has five columns, so the width of a frame follows from the file.
 func set_sheet(sheet: Texture2D, rows: int = 4) -> void:
-	_sprite.texture = sheet
+	_sheet = sheet
 	_frame = Vector2i(sheet.get_width() / COLUMNS, sheet.get_height() / rows)
 	_show(0)
 
 
 ## Anything that is not a person: a turtle, a skiff, a slime. The rows are its states, and the
-## file beside the picture tells its size and their names. It moves by itself.
+## file beside the picture tells its size and their names. It moves by itself. A state named like
+## a direction is what it looks like when it faces there; other pictures face left.
 func set_prop(path: String) -> void:
 	_sprite.texture = load(path) as Texture2D
 	var about := SheetInfo.of(path, Vector2i(24, 24))
@@ -130,8 +133,11 @@ func cell() -> Vector2i:
 
 func _show(column: int) -> void:
 	if is_prop():
-		_sprite.flip_h = facing == "right"
+		if _states.has(facing):
+			set_state(facing)
+		_sprite.flip_h = facing == "right" and not _states.has(facing)
 		return
+	_sprite.texture = _sheet
 	var row := first_row + DIRECTIONS.keys().find(facing)
 	_sprite.region_rect = Rect2(Vector2(column, row) * Vector2(_frame), _frame)
 	_sprite.position = Vector2(-_frame.x / 2.0, -_frame.y)
