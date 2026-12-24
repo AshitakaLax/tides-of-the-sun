@@ -1,9 +1,9 @@
-"""Champ and Sophie on the map, unlit (b01 to b03) and lit (b04 onward).
+"""Champ and Sophie on the map, unlit (b01 to b03) and lit (b04 onward), and Sophie in the Ironwood Collar.
 
 Champ is lean, striped and high-tailed; Sophie is a solid red-brown block with a low tail.
 
 Letters: def coat (d is Champ's stripe), uvw white fur, ghi bandana, pqr leather, st brass (T bright),
-mno saddle pack or iron, yzZ lights, X eye, N nose, K tongue, D coat line.
+mno saddle pack or iron, yzZ lights, X eye, N nose, K tongue, D coat line, abc carved ironwood (a bright).
 """
 
 from __future__ import annotations
@@ -18,11 +18,13 @@ GROUPS = {"coat": "Ddef", "white": "Uuvw", "scarf": "Gghi", "leather": "Ppqr", "
 BOB = (0, 0, -1, 0, -1)
 
 
-def ink(coat: str, scarf: str, pack: str, glow: str, lit: bool) -> dict[str, str]:
+def ink(coat: str, scarf: str, pack: str, glow: str, lit: bool, collar: bool = False) -> dict[str, str]:
     chosen = {"coat": coat, "white": "white", "scarf": scarf, "leather": "leather", "brass": "brass", "pack": pack}
     out = {"X": palette.RAMPS["eye"][0], "N": "#3a2233", "K": "#f08a86", "k": "#b4495a"}
     for group, letters in GROUPS.items():
         out |= dict(zip(letters, palette.RAMPS[chosen[group]]))
+    if collar:
+        out |= dict(zip("cba", palette.RAMPS["ironwood"][1:]))
     return out | dict(zip("yzZ", palette.RAMPS[glow][2:] if lit else palette.RAMPS["iron"]))
 
 
@@ -442,6 +444,44 @@ SOPHIE = {
     },
 }
 
+# The Ironwood Collar, with the bandana moved out from under it: first row and picture, laid over the body.
+# It is wide, so she holds her head one pixel higher.
+COLLAR = {
+    "left": (7, """
+..............ab........
+.............babbh......
+.............bbabhhg....
+............bTtbchhg....
+............btsbchhg....
+...........babbchhg.....
+.........bbabbchhg......
+.....bbabbabbcihg.......
+.....cbbabbccihg........
+........ihhhg...........
+"""),
+    "down": (11, """
+..bbbb............bbbb..
+...babab........babab...
+..hbTtab........batTbg..
+..hbttbab......babttbg..
+..ihbbabbab..babbabbgh..
+..eihhbabbabbabbabgghe..
+..efeihhbabbbbabgghefe..
+...eeeihhtyzzytggheee...
+...ddevvqtzZZztqvvedd...
+..........tyyt..........
+"""),
+    "up": (9, """
+......bbabbabbabbb......
+.....cbTtbabbabtTbc.....
+.....ccbtsbbabbstbcc....
+......cghhiihhhhgc......
+.......gghihhhhgg.......
+.........ghhhhg.........
+..........ghhg..........
+"""),
+}
+
 
 def grid(rows: str, colors: dict[str, str], y: int, line: bool = False) -> np.ndarray:
     img = pixel.new(W, H)
@@ -451,8 +491,9 @@ def grid(rows: str, colors: dict[str, str], y: int, line: bool = False) -> np.nd
     return pixel.inner_line(img, palette.LINE_OF) if line else img
 
 
-def frames(dog: dict, facing: str, colors: dict[str, str]) -> list[np.ndarray]:
-    view = dog["left" if facing == "right" else facing]
+def frames(dog: dict, facing: str, colors: dict[str, str], collar: bool = False) -> list[np.ndarray]:
+    side = "left" if facing == "right" else facing
+    view = dog[side]
     out = []
     for i, bob in enumerate(BOB):
         legs = view["legs"][(0, 1, 2, 3, 2)[i]]
@@ -466,6 +507,10 @@ def frames(dog: dict, facing: str, colors: dict[str, str]) -> list[np.ndarray]:
             "head": grid(head, colors, head_y + bob, line=True),
         }
         order = view.get("order", ("tail", "legs", "body", "head"))
+        if collar:
+            collar_y, rows = COLLAR[side]
+            layers["head"] = grid(head, colors, head_y - 1 + bob, line=True)
+            pixel.over(layers["body"], grid(rows, colors, collar_y + bob, line=True))
         out.append(pixel.stack([layers[k] for k in order], palette.LINE_OF))
     return [pixel.flip(f) for f in out] if facing == "right" else out
 
@@ -477,6 +522,9 @@ def main() -> None:
             colors = ink(*look, lit)
             rows = [frames(dog, facing, colors) for facing in ("down", "left", "right", "up")]
             pixel.save(pixel.sheet(rows, 5), f"characters/{name}/field_{name}_{version}.png")
+    colors = ink("redbrown", "red", "iron", "amber", True, collar=True)
+    rows = [frames(SOPHIE, facing, colors, collar=True) for facing in ("down", "left", "right", "up")]
+    pixel.save(pixel.sheet(rows, 5), "characters/sophie/field_sophie_ironwood.png")
 
 
 if __name__ == "__main__":
