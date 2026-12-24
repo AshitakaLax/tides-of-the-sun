@@ -638,13 +638,13 @@ def step_metal() -> np.ndarray:
 
 def gears() -> np.ndarray:
     """A wheel as big as a house turns by a quarter: teeth, a groan, and the stop."""
-    n = size(0.56)
-    groan = np.tanh(2 * (glide(n, 62, 84, 78, 58) + 0.7 * glide(n, 93, 127, 116, 88)))
-    groan = dsp.shaped(groan, dsp.band(330, 0.7), dsp.low(1500)) * curve(n, 0, 0.9, 1, 0.8, 0.3)
-    teeth = [(at, _tooth(108 - 5 * i, 0.45 + 0.05 * i)) for i, at in enumerate((0.0, 0.13, 0.245, 0.355, 0.47))]
-    return mix((0, 0.9 * groan), (0.02, 0.3 * creak(n, 22, 34, "big axle") * hump(n, 0.5)), *teeth,
-               (0.585, thump(0.24, 150, 72, 0.06, 0.7)), (0.585, 0.35 * _iron(390, 0.24, 0.07)),
-               (0.585, 0.4 * burst(0.12, 900, 0.8, 0.03, "stop")))
+    n = size(0.48)
+    groan = np.tanh(2 * (glide(n, 72, 98, 90, 66) + 0.7 * glide(n, 109, 148, 135, 100)))
+    groan = dsp.shaped(groan, dsp.high(160), dsp.band(560, 0.6), dsp.low(1900)) * curve(n, 0, 0.9, 1, 0.8, 0.3)
+    teeth = [(at, _tooth(142 - 6 * i, 0.45 + 0.05 * i)) for i, at in enumerate((0.0, 0.115, 0.215, 0.31, 0.4))]
+    return mix((0, 1.2 * groan), (0.02, 0.5 * creak(n, 22, 34, "big axle") * hump(n, 0.5)), *teeth,
+               (0.49, thump(0.21, 170, 84, 0.05, 0.9)), (0.49, 0.6 * _iron(390, 0.21, 0.06)),
+               (0.49, 0.6 * burst(0.12, 900, 0.8, 0.03, "stop")))
 
 
 def winch() -> np.ndarray:
@@ -735,12 +735,12 @@ def cargo() -> np.ndarray:
     def crate(low: float, seed: str) -> np.ndarray:
         n = size(0.4)
         boards = decaying(low, n, [(1, 1, 0.05), (1.83, 0.7, 0.04), (2.9, 0.5, 0.03), (4.4, 0.3, 0.02)]) * rise(n, 0.001)
-        return mix((0, thump(0.4, low * 0.9, low * 0.42, 0.09, 0.6)), (0, 0.6 * boards * closing(n)),
-                   (0, 1.1 * burst(0.35, 1100, 0.5, 0.05, seed)), (0.02, 0.5 * burst(0.3, 2700, 0.7, 0.07, seed + " splinters")))
+        return mix((0, 0.8 * thump(0.3, low * 1.1, low * 0.6, 0.06, 0.8)), (0, 0.9 * boards * closing(n)),
+                   (0, 1.6 * burst(0.35, 1100, 0.5, 0.06, seed)), (0.02, 0.7 * burst(0.3, 2700, 0.7, 0.07, seed + " splinters")))
     n = size(0.7)
     splinters = grains(n, 60, 1200, 4200, 0.004, "splinters") * curve(n, 1, 0.6, 0.2, 0)
-    return mix((0, 1.2 * crate(150, "crate 1")), (0.15, 0.75 * crate(205, "crate 2")), (0.27, 0.9 * crate(170, "crate 3")),
-               (0.2, 0.3 * splinters), (0.62, 0.5 * step_wood()), (0.74, 0.32 * step_wood()), (0.82, 0.2 * step_wood()))
+    return mix((0, 1.2 * crate(190, "crate 1")), (0.17, 0.75 * crate(265, "crate 2")), (0.31, 0.95 * crate(220, "crate 3")),
+               (0.2, 0.4 * splinters), (0.7, 0.6 * step_wood()), (0.83, 0.4 * step_wood()), (0.92, 0.25 * step_wood()))
 
 
 def sails() -> np.ndarray:
@@ -777,7 +777,8 @@ def ship_horn() -> np.ndarray:
     for note, level in (("D3", 1.0), ("A3", 0.7)):
         for cents in (-5, 6):
             turn = angle(hz(note) * 2 ** (cents / 1200) * (1 - 0.04 * np.exp(-t / 0.07)) * np.ones(n))
-            tone += level * sum(np.sin(k * turn + k) / k ** 0.7 / (1 + (k * hz(note) / 1300) ** 2) for k in range(1, 18))
+            tone += level * sum(np.sin(k * turn + k) / k ** 0.7 / (1 + (k * hz(note) / 1700) ** 2) for k in range(1, 18))
+    tone = dsp.shaped(tone, dsp.peak(620, 0.8, 6))
     steam = noise(n, dsp.band(1900, 0.7), seed="steam") * 0.9
     horn = (tone + steam * (0.12 + 0.5 * np.exp(-t / 0.05))) * rise(n, 0.07) * np.clip((1.5 - t) / 0.22, 0, 1)
     far = dsp.shaped(horn, dsp.low(900))
@@ -816,11 +817,11 @@ def fountain() -> np.ndarray:
 def kitten() -> np.ndarray:
     """A mew: the mouth opens from m to ee and closes on ow."""
     n = size(0.42)
-    line = curve(n, 640, 860, 900, 820, 610)
+    line = curve(n, 610, 900, 930, 860, 760, 650, 540)
     closed = _throat(line, 0.05, ((700, 2, 1), (1300, 3, 0.3)), 0.04, "mew")
     wide = _throat(line, 0.05, ((950, 2.5, 0.7), (2700, 3, 1), (3600, 4, 0.5)), 0.08, "mew")
     mouth = curve(n, 0, 0.9, 1, 0.45, 0)
-    return (closed * (1 - mouth) + wide * mouth) * curve(n, 0, 0.8, 1, 0.75, 0.4, 0)
+    return (closed * (1 - mouth) + wide * mouth) * curve(n, 0, 0.9, 1, 0.8, 0.6, 0.35, 0)
 
 
 def parrot() -> np.ndarray:
@@ -834,12 +835,12 @@ def parrot() -> np.ndarray:
 
 
 def _chirps(notes: tuple[tuple[float, float, float], ...], scoop: float, partials: tuple[float, ...],
-            shiver: float, glow: float) -> np.ndarray:
+            shiver: float, glow: float, slide: float = 0.022) -> np.ndarray:
     """A glowing bird: (start, pitch, seconds) for each chirp, and a bell that stays in the air."""
     parts = []
     for at, f, seconds in notes:
         n = size(seconds)
-        line = f * (1 - scoop * np.exp(-times(n) / 0.022)) * (1 + 0.012 * np.sin(2 * np.pi * 7 * times(n)))
+        line = f * (1 - scoop * np.exp(-times(n) / slide)) * (1 + 0.012 * np.sin(2 * np.pi * 7 * times(n)))
         turn = angle(line)
         tone = sum(g * np.sin(k * turn) for k, g in enumerate(partials, 1))
         beat = 1 - shiver * (0.5 - 0.5 * np.cos(2 * np.pi * 21 * times(n)))
@@ -854,7 +855,7 @@ def _chirps(notes: tuple[tuple[float, float, float], ...], scoop: float, partial
 # of its own: a round hoot, a shivering reed, a glass whistle.
 
 def note_1() -> np.ndarray:
-    return _chirps(((0, hz("D5"), 0.5),), 0.16, (1, 0.22, 0.05), 0.0, 0.08)
+    return _chirps(((0, hz("D5"), 0.5),), 0.2, (1, 0.22, 0.05), 0.0, 0.08, 0.05)
 
 
 def note_2() -> np.ndarray:
@@ -914,9 +915,9 @@ def vault() -> np.ndarray:
 
 def awning_bounce() -> np.ndarray:
     """Tight cloth throws her up again."""
-    n = size(0.36)
-    spring = np.sin(angle(curve(n, 150, 175, 260, 400) * (1 + 0.1 * np.sin(2 * np.pi * 17 * times(n)) * fall(n, 0.12))))
-    spring = (spring + 0.35 * np.sin(2.6 * angle(curve(n, 150, 175, 260, 400)))) * curve(n, 1, 0.8, 0.45, 0)
+    n = size(0.38)
+    turn = angle(curve(n, 235, 270, 400, 640) * (1 + 0.1 * np.sin(2 * np.pi * 17 * times(n)) * fall(n, 0.12)))
+    spring = (np.sin(turn) + 0.45 * np.sin(2 * turn) + 0.25 * np.sin(3.4 * turn)) * curve(n, 0.9, 1, 0.55, 0)
     return mix((0, 0.8 * spring * rise(n, 0.004)), (0, 0.8 * burst(0.15, 750, 0.7, 0.025, "cloth")),
                (0, 0.6 * thump(0.15, 210, 140, 0.03)))
 
@@ -924,11 +925,11 @@ def awning_bounce() -> np.ndarray:
 def awning_tear() -> np.ndarray:
     """Cloth rips: thread after thread, faster and faster."""
     n = size(0.5)
-    rate = curve(n, 45, 120, 260)
+    rate = curve(n, 26, 60, 190)
     threads = np.diff(np.floor(np.cumsum(rate) / RATE), prepend=0.0) * (0.5 + 0.5 * seeded("thread", n).random(n))
     snaps = sum(g * dsp.shaped(threads, dsp.band(f, q)) for f, q, g in ((1300, 2, 1), (2600, 2, 1), (4600, 1.5, 0.8)))
     air = sweep(n, 1500, 2500, 4200, width=1.0, seed="rip") * curve(n, 0.3, 0.7, 1, 0)
-    return mix((0, 0.8 * snaps / np.abs(snaps).max() * curve(n, 0.7, 1, 1, 0.3)), (0, 0.5 * air),
+    return mix((0, 0.8 * snaps / np.abs(snaps).max() * curve(n, 0.8, 1, 1, 0.4)), (0, 0.13 * air),
                (0.47, 0.5 * burst(0.12, 700, 0.7, 0.025, "falls open")))
 
 
@@ -941,9 +942,9 @@ def parcel() -> np.ndarray:
 
 def stamp() -> np.ndarray:
     # The ink pad, and then the paper: delivered
-    return mix((0, 0.35 * thump(0.08, 260, 190, 0.012)), (0, 0.25 * burst(0.06, 900, 1, 0.01, "pad")),
-               (0.17, thump(0.2, 230, 92, 0.04, 0.7)), (0.17, 0.8 * burst(0.12, 1250, 0.8, 0.014, "stamp")),
-               (0.17, 0.4 * decaying(330, size(0.18), [(1, 1, 0.03), (2.4, 0.5, 0.018)]) * closing(size(0.18))),
+    return mix((0, 0.35 * thump(0.08, 260, 190, 0.012)), (0, 0.4 * burst(0.06, 900, 1, 0.01, "pad")),
+               (0.17, 0.8 * thump(0.18, 260, 125, 0.032, 0.9)), (0.17, 1.1 * burst(0.12, 1250, 0.8, 0.016, "stamp")),
+               (0.17, 0.8 * decaying(390, size(0.18), [(1, 1, 0.032), (2.4, 0.5, 0.018)]) * closing(size(0.18))),
                (0.25, 0.12 * grains(size(0.09), 14, 2500, 6000, 0.002, "slip")))
 
 
