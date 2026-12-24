@@ -306,7 +306,20 @@ _add(MISTWOOD)
 # Colors that belong to one group of Mistwood's pictures only.
 KATE: dict[str, list[str]] = {}
 _add(KATE)
-MISTWOOD_PEOPLE: dict[str, list[str]] = {}
+MISTWOOD_PEOPLE: dict[str, list[str]] = {
+    "hair_dark": ["#1f1620", "#36272f", "#4f3b41", "#785c5c"],
+    "hair_silver": ["#3c3a4c", "#74758b", "#a3a5b5", "#d2d4da"],
+    # The dinosaurs of the Mossy Valley.
+    "raptor_teal": ["#123a42", "#1f7a76", "#36ab98", "#82dfb8"],
+    "raptor_crest": ["#1a2c5a", "#22609a", "#3f8fd0", "#8fc8ea"],
+    "raptor_sand": ["#5f4028", "#b98a4e", "#e3bf78", "#f9e6ac"],
+    "raptor_toast": ["#3f1d1e", "#8a3f2e", "#c06942", "#e8a26c"],
+    "raptor_dam": ["#1e2d33", "#3d5c5a", "#628c7c", "#a0c4a6"],
+    "raptor_dam_far": ["#1e2d33", "#2f4749", "#476a64", "#5b8276"],
+    "raptor_belly": ["#6a5a56", "#cbbf9c", "#f3ebce", "#fffbea"],
+    "trike_blue": ["#26324f", "#4f6a94", "#7b9ac0", "#b6cde2"],
+    "trike_frill": ["#33345a", "#6a6fa3", "#94a3cc", "#c3cfe8"],
+}
 _add(MISTWOOD_PEOPLE)
 MISTWOOD_ENEMIES: dict[str, list[str]] = {}
 _add(MISTWOOD_ENEMIES)
