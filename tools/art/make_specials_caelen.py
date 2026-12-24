@@ -1,6 +1,7 @@
 """Caelen's special animations on the map, facing left. The last frame of each stays on the screen.
 
 He is clumsy with everything except the shield: compare `trip_and_recover` with `raise_shield` and `hold_beam`.
+The sheet holds the five rows twice: soaked, as he is in b03 to b05, and below them dry.
 """
 
 from __future__ import annotations
@@ -11,12 +12,13 @@ import numpy as np
 
 import palette
 import pixel
-from make_caelen import BODY, HEAD, HEM, INK, LEGS, SHIELD
+from make_caelen import BODY, HEAD, HEM, INK, INKS, LEGS, SHIELD
 from posing import Spot, Stage, lean, look, save
 
 RAMP = palette.RAMPS
 WOOD = dict(zip("1234", RAMP["wood"][1:]))
 C = Stage(24, 32, INK | WOOD | {"K": "#8e3a3f", "P": "#ee8d7c"}, (4, 8))  # K an open mouth, P a blush
+OWN = {name: ink | WOOD | {"K": "#8e3a3f", "P": "#ee8d7c"} for name, ink in INKS.items()}
 STAND, WIDE = LEGS["side"][0], LEGS["side"][1]
 DROP = RAMP["shallow"][3]
 
@@ -133,16 +135,17 @@ def drops(*spots: tuple[float, float]) -> list[Spot]:
     return [(x, y, DROP) for x, y in spots]
 
 
-def bow() -> list[np.ndarray]:
-    """Deep, correct and a little too long. Water runs out of his hair."""
+def bow(wet: bool = True) -> list[np.ndarray]:
+    """Deep, correct and a little too long. Water runs out of his hair when he is soaked."""
     low = dict(face=BOWED, cloth=BENT, arm="chest", legs="....rqq.rqqp....", hem=-1)
+    run = drops if wet else lambda *spots: []
     return [
-        caelen(over=drops((17, 29))),
+        caelen(over=run((17, 29))),
         caelen(eyes="shut", arm="chest", arm_at=(4, 12), shield=(12, 11)),
         caelen(head=(-2, 2), body=(0, 1), eyes="shut", arm="chest", arm_at=(3, 14), shield=(13, 12)),
         caelen(head=(-4, 7), body=(-1, 3), **low, arm_at=(3, 18), shield=(12, 11)),
-        caelen(head=(-5, 9), body=(-1, 3), **low, arm_at=(3, 18), shield=(12, 11), over=drops((1, 28), (4, 29))),
-        caelen(head=(-5, 9), body=(-1, 3), **low, arm_at=(3, 18), shield=(12, 11), over=drops((2, 30))),
+        caelen(head=(-5, 9), body=(-1, 3), **low, arm_at=(3, 18), shield=(12, 11), over=run((1, 28), (4, 29))),
+        caelen(head=(-5, 9), body=(-1, 3), **low, arm_at=(3, 18), shield=(12, 11), over=run((2, 30))),
     ]
 
 
@@ -176,8 +179,8 @@ def splash(img: np.ndarray, tall: float) -> np.ndarray:
     return out
 
 
-def trip_and_recover() -> list[np.ndarray]:
-    """One step back, to do it properly. There is a tide pool behind him."""
+def trip_and_recover(wet: bool = True) -> list[np.ndarray]:
+    """One step back, to do it properly. There is a tide pool behind him, or a fountain."""
     step = """
 ....wwv.........
 ...wwvvv........
@@ -201,7 +204,8 @@ rqq.qqp.........
     sit = dict(cloth=SITTING, legs=".", hem=-1)
     back = [pond(11, True)]
     first = caelen(head=(1, 0), body=(1, 0), face=STARTLED, legs=step, arm="flail", arm_at=(-1, 11), shield=(12, 9), hem=1)
-    fall = caelen(head=(0, 1), body=(0, 1), face=STARTLED, legs=kick, arm="flail", arm_at=(-1, 10), shield=(9, 9), hem=2, lean_by=0.24, over=drops((1, 9), (3, 6)))
+    fall = caelen(head=(0, 1), body=(0, 1), face=STARTLED, legs=kick, arm="flail", arm_at=(-1, 10), shield=(9, 9), hem=2, lean_by=0.24, over=drops((1, 9), (3, 6)) if wet else [])
+    C.ink = OWN["pier"]  # from here on he is wet in any case
     sunk = C.stack(back + [C.part(legs_up, 0, 13), C.part(look(STARTLED, "shut"), 3, 8, line=True)])
     return [
         first,
@@ -294,7 +298,12 @@ def carve_wood() -> list[np.ndarray]:
 
 
 def main() -> None:
-    save("caelen", [("bow", bow()), ("trip_and_recover", trip_and_recover()), ("raise_shield", raise_shield()), ("hold_beam", hold_beam()), ("carve_wood", carve_wood())])
+    rows = []
+    for look, wet in (("pier", True), ("default", False)):
+        for name, animation in (("bow", lambda: bow(wet)), ("trip_and_recover", lambda: trip_and_recover(wet)), ("raise_shield", raise_shield), ("hold_beam", hold_beam), ("carve_wood", carve_wood)):
+            C.ink = OWN[look]
+            rows.append((name, animation()))
+    save("caelen", rows, ["caelen_pier", "caelen_default"])
 
 
 if __name__ == "__main__":

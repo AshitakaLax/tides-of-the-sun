@@ -1,1 +1,1 @@
-{"frame": [24, 32], "states": ["bow", "trip_and_recover", "raise_shield", "hold_beam", "carve_wood"]}
+{"frame": [24, 32], "states": ["bow", "trip_and_recover", "raise_shield", "hold_beam", "carve_wood"], "looks": ["caelen_pier", "caelen_default"]}

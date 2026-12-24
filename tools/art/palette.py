@@ -126,3 +126,17 @@ RAMPS |= CAVES
 for _ramp in CAVES.values():
     for _shade in _ramp:
         LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# Lane tessa: her hair, vest, bows, lapels and the ribbon that runs from pink to lilac.
+TESSA = {
+    "hair_caramel": ["#4d2623", "#8f5630", "#c28547", "#e6b36a", "#f9dc9f"],
+    "raspberry": ["#571a3a", "#a93560", "#dc5c7f", "#f799a6", "#ffcfd0"],
+    "bow": ["#7a2f54", "#d56f93", "#f6a3b4", "#ffd9dc", "#fff4f2"],
+    "ribbon": ["#54357c", "#a56bc4", "#dc9fe0", "#fbd3f0", "#fff3fb"],
+    "lapel": ["#1f3f5c", "#3a7a9c", "#62b0c6", "#a9e2e4"],
+}
+RAMPS |= TESSA
+for _ramp in TESSA.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
