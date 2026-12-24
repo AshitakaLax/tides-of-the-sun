@@ -1,0 +1,32 @@
+{
+ "tiles": {
+  "grating": {"at": [0, 0], "count": 12},
+  "brick_wall": {"at": [12, 0], "count": 4},
+  "brick_wall_face": {"at": [0, 1], "count": 8},
+  "brick_wall_foot": {"at": [8, 1], "count": 8},
+  "canal": {"at": [0, 2], "frames": 4, "count": 4},
+  "canal_high": {"at": [0, 3], "frames": 4, "count": 4},
+  "pool": {"at": [0, 4], "frames": 4, "count": 4},
+  "canal_low": {"at": [0, 5], "count": 8},
+  "pit": {"at": [8, 5], "count": 6},
+  "canal_rim": {"at": [0, 6], "count": 1},
+  "stairs": {"at": [1, 6], "count": 1},
+  "ladder": {"at": [2, 6], "count": 1}
+ },
+ "edges": {
+  "grating/pit": {"at": [0, 7]},
+  "grating/canal_rim": {"at": [0, 10]},
+  "grating/pool": {"at": [0, 13], "frames": 4},
+  "canal_rim/canal": {"at": [0, 25]},
+  "brick_wall/grating": {"at": [0, 28]},
+  "brick_wall/pit": {"at": [0, 28]},
+  "brick_wall/canal": {"at": [0, 28]},
+  "brick_wall/canal_rim": {"at": [0, 28]},
+  "brick_wall/pool": {"at": [0, 28]},
+  "brick_wall/stairs": {"at": [0, 28]},
+  "brick_wall/ladder": {"at": [0, 28]}
+ },
+ "objects": {
+
+ }
+}

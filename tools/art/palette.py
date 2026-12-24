@@ -126,3 +126,21 @@ RAMPS |= CAVES
 for _ramp in CAVES.values():
     for _shade in _ramp:
         LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# The Undertow of Port Brass: iron floors, old wet brick, the depth under the wheels, the canal, copper pipes.
+UNDERTOW = {
+    "grate": ["#17242d", "#364650", "#4b5d67", "#667c86", "#9ab2b6"],
+    "old_brick": ["#2b1f2b", "#54373e", "#7a4f49", "#a06d5a", "#cda07f"],
+    "under_top": ["#101a22", "#1d2a33", "#273841", "#3a525a", "#5e7f80"],
+    "pit": ["#08111a", "#0d1922", "#13242e", "#1b333e", "#294853"],
+    "canal": ["#0d2f40", "#154a5c", "#1f6878", "#3f949b", "#b0e4d8"],
+    "silt": ["#263033", "#424d49", "#5a655a", "#75806c", "#a9b296"],
+    "quay_stone": ["#22313a", "#46595f", "#6b8083", "#93a8a3", "#c6d6c8"],
+    "copper": ["#43202a", "#85422f", "#bd683d", "#e69b61", "#ffd8a8"],
+    "bellmetal": ["#5c3312", "#b87620", "#f0b23c", "#ffe07a", "#fffbe0"],
+}
+RAMPS |= UNDERTOW
+for _ramp in UNDERTOW.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
