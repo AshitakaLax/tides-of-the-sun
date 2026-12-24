@@ -275,7 +275,7 @@ RUG = Bank(1, [0] * 16, 2.4)
 
 
 def rug_tile() -> np.ndarray:
-    r, img = RAMP["raspberry"], pixel.new(T, T)
+    r, img = RAMP["room_raspberry"], pixel.new(T, T)
     pixel.rect(img, 0, 0, T, T, r[1])
     yy, xx = np.mgrid[0:T, 0:T]
     d = np.abs(xx - 7.5) + np.abs(yy - 7.5)
@@ -286,7 +286,7 @@ def rug_tile() -> np.ndarray:
 
 
 def rug_edge(base: np.ndarray, shade: str):
-    r = RAMP["raspberry"]
+    r = RAMP["room_raspberry"]
 
     def paint(mask: int, frame: int, number: int) -> np.ndarray:
         d = RUG.distance(mask)

@@ -16,7 +16,7 @@ from rooms import AMBER, BRASS, CANVAS, CREAM, DARK, INK, IRON, LEATHER, RED, RO
 from tiles import Page
 
 CORAL, LIME, MINT, SALT, BRICK, HULL, DECK = (RAMP[n] for n in ("room_coral", "room_lime", "room_mint", "room_cream", "room_brick", "old_hull", "old_deck"))
-PINK, NEON, GLOW = RAMP["raspberry"], RAMP["neon_cyan"], RAMP["neon_pink"]
+PINK, NEON, GLOW = RAMP["room_raspberry"], RAMP["neon_cyan"], RAMP["neon_pink"]
 MAHOGANY, BLUE, PLUM, LEAF, WHITE = RAMP["ship_hull"], RAMP["blue"], RAMP["plum"], RAMP["leaf"], RAMP["white"]
 YELLOW = ["#7a4a1e", "#c8922a", "#f3c13a", "#ffe07a"]
 # Ribbons of every color the Dyers have.
@@ -96,7 +96,7 @@ def mug(f: Room, x: int, y: int, r: list[str] = STEEL) -> np.ndarray:
     return f.grid(MUG, {"w": "#fffaf0", "W": r[3], "b": r[2], "B": r[1], "h": r[1]}, x, y)
 
 
-def stool(ramp: str = "raspberry") -> np.ndarray:
+def stool(ramp: str = "room_raspberry") -> np.ndarray:
     f = Room(1, 1)
     r = RAMP[ramp]
     return f.end([f.paint((4, 8, 2, 7, WOOD[2]), (10, 8, 2, 7, WOOD[1]), (7, 10, 2, 5, WOOD[1])),
@@ -174,7 +174,7 @@ EMBLEMS = {
     "pilots": "...ll...\n.l.mm.l.\n..mllm..\nlmlkklml\nlmlkklml\n..mllm..\n.l.mm.l.\n...ll...",
     "salvors": "k..ll..k\nmk.ll.km\n.mkmmkm.\n..kllk..\n..mllm..\nl.kllk.l\nllmllmll\n.llllll.",
 }
-GUILDS = {"couriers": ("raspberry", "white"), "cranewrights": ("rust", "brass"), "dyers": ("teal", "coral_gold"), "pilots": ("blue", "white"), "salvors": ("hair_black", "brass")}
+GUILDS = {"couriers": ("room_raspberry", "white"), "cranewrights": ("rust", "brass"), "dyers": ("teal", "coral_gold"), "pilots": ("blue", "white"), "salvors": ("hair_black", "brass")}
 
 
 def banner(guild: str) -> np.ndarray:
@@ -750,7 +750,7 @@ def ribbon_pile(state: str) -> np.ndarray:
         for k, (x, y, w) in enumerate(((2, 13, 9), (4, 11, 10), (2, 9, 8), (5, 7, 8))):
             r = RIBBONS[(k * 5 + 2) % len(RIBBONS)]
             layers.append(f.paint((x, y, w, 2, r[2]), (x, y, w, 1, r[3]), (x + w - 1, y, 1, 2, r[1])))
-        layers.append(f.limb([(11, 8), (14, 11), (12, 15)], [1.6, 1.6, 1.4], "raspberry"))
+        layers.append(f.limb([(11, 8), (14, 11), (12, 15)], [1.6, 1.6, 1.4], "room_raspberry"))
     return f.end(layers)
 
 
@@ -1328,7 +1328,7 @@ def furnish(page: Page) -> None:
     put("doormat_split", doormat(1, (SALT, LIME)))
     put("palm_salt", palm("blue"))
     put("palm_lime", palm("green"))
-    put("palm_city", palm("raspberry"))
+    put("palm_city", palm("room_raspberry"))
     page.new_row()
 
     put("long_bar", long_bar())

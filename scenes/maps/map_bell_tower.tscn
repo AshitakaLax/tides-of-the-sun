@@ -90,7 +90,7 @@ corner = Vector2(112, 1488)
 
 [node name="pipes_art" type="Sprite2D" parent="Flat"]
 use_parent_material = true
-position = Vector2(160, 576)
+position = Vector2(176, 576)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-32, -32)
@@ -99,7 +99,7 @@ region_rect = Rect2(0, 1632, 64, 32)
 script = ExtResource("4")
 id = "pipes_art"
 kind = "flat"
-area = Rect2i(8, 34, 4, 2)
+area = Rect2i(9, 34, 4, 2)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -724,11 +724,11 @@ states = PackedStringArray()
 
 [node name="pipes" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(160, 576)
+position = Vector2(176, 576)
 script = ExtResource("4")
 id = "pipes"
 kind = "look"
-area = Rect2i(8, 35, 4, 1)
+area = Rect2i(9, 35, 4, 1)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

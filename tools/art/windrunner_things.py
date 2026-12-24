@@ -18,7 +18,7 @@ from rooms import AMBER, BRASS, CANVAS, CREAM, DARK, INK, IRON, LEATHER, RED, RO
 from tiles import Page
 
 HULL, DECK, COPPER, BLUE, LEAF, WHITE = (RAMP[n] for n in ("ship_hull", "ship_deck", "roof", "blue", "leaf", "white"))
-PINK, GREEN, NAVY, VIOLET, SAIL = (RAMP[n] for n in ("raspberry", "green", "hair_black", "violet", "room_cream"))
+PINK, GREEN, NAVY, VIOLET, SAIL = (RAMP[n] for n in ("room_raspberry", "green", "hair_black", "violet", "room_cream"))
 GOLD = ("#8a5a1c", "#e0a02c", "#ffd050", "#fff0a8", "#fffdf0")
 
 
@@ -56,7 +56,7 @@ def mast(marks: bool, rows: int = 9) -> np.ndarray:
     foot = f.paint((x - 2, low - 7, wide + 4, 6, IRON[1]), (x - 2, low - 7, wide + 4, 1, IRON[3]))
     layers = [pole, grain, hoops, foot]
     # The rail with its pins and hanging coils stands behind the marks, a little to each side.
-    rail = [f.paint((3, low - 18, 11, 3, HULL[3]), (3, low - 18, 11, 1, HULL[4]), (4, low - 15, 2, 13, HULL[2]), (34, low - 18, 11, 3, HULL[3]), (34, low - 18, 11, 1, HULL[4]), (42, low - 15, 2, 13, HULL[1]))]
+    rail = [f.paint((3, low - 18, 17, 3, HULL[3]), (3, low - 18, 17, 1, HULL[4]), (4, low - 15, 2, 13, HULL[2]), (28, low - 18, 17, 3, HULL[3]), (28, low - 18, 17, 1, HULL[4]), (42, low - 15, 2, 13, HULL[1]))]
     for px in (8, 12, 36, 40):
         rail.append(f.paint((px, low - 21, 2, 8, WOOD[4])))
     for px in (9, 38):
@@ -183,9 +183,9 @@ def core_light(frame: int) -> np.ndarray:
     """The gold of the core, and what it does to the brass around it."""
     f = Room(4, 4)
     glow = f.fill((f.oval(32, 17, 5.4, 6.4), GOLD[2]), (f.oval(31, 15.4, 3.8, 4.2), GOLD[3]), (f.oval(30.6, 14.6, 2, 2.4), GOLD[4]), line=False)
-    band = f.paint((26 + frame * 3, 18, 3, 2, GOLD[4]), line=False)
+    band = f.fill((f.box(26 + frame * 3, 18, 3, 2) & f.oval(32, 17, 5.4, 6.4), GOLD[4]), line=False)
     rays = f.rays(32, 16, 12, frame, GOLD[2])
-    drops = f.dots([(x, y, GOLD[3]) for x, y in ((21, 9 - frame), (43, 6 - frame), (32, 3 - frame))], ) if hasattr(f, "dots") else rays
+    drops = f.dots([(x, y, GOLD[3]) for x, y in ((21, 9 - frame), (43, 6 - frame), (32, 3 - frame))])
     return f.raw([rays, drops, glow, band])
 
 
@@ -604,6 +604,13 @@ def day_patch() -> np.ndarray:
     return img
 
 
+def hatch_up() -> np.ndarray:
+    """The square of sky at the top of the ladder."""
+    f = Room(1, 1)
+    return f.raw([f.paint((0, 0, 16, 16, HULL[0]), (1, 2, 14, 14, HULL[3]), (1, 2, 14, 1, HULL[4]), (3, 4, 10, 12, "#a5dce8"), (3, 4, 10, 3, "#8accde"), (6, 8, 6, 2, "#fffaf0"), (5, 9, 4, 1, "#fffaf0"), line=False),
+                  f.paint((3, 13, 10, 1, WOOD[4]), (3, 14, 10, 1, WOOD[2]), line=False)])
+
+
 def round_window() -> np.ndarray:
     """A porthole just above the water."""
     f = Room(1, 2)
@@ -676,7 +683,7 @@ def furnish(page: Page) -> None:
 
     put("bunk_ellie", bunk("green", "leaf", ellie_things))
     put("bunk_caelen", bunk("blue", "white", caelen_things))
-    put("bunk_tessa", bunk("raspberry", "coral_gold", tessa_things))
+    put("bunk_tessa", bunk("room_raspberry", "coral_gold", tessa_things))
     put("bunk_corin", bunk("hair_black", "rust", corin_things))
     put("chart_wall", chart_wall())
     page.new_row()
@@ -696,6 +703,7 @@ def furnish(page: Page) -> None:
     put("table_lantern_light", *[lamp_light(8, 20.5, k, half=(1.8, 2.4), reach=6) for k in four], frames=4, glow=True)
     put("day_patch", day_patch())
     put("round_window", round_window())
+    put("hatch_up", hatch_up())
     page.new_row()
 
     for name in glowing:

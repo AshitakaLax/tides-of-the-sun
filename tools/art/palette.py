@@ -128,25 +128,6 @@ for _ramp in CAVES.values():
         LINE_OF.setdefault(rgb(_shade), _ramp[0])
 
 
-# Lane rooms: the rooms of Port Brass and the Windrunner. `rooms.py` gives their shades an outline, so
-# that no picture depends on the order in which ramps are added here.
-RAMPS |= {
-    "room_coral": ["#6a2d3b", "#c56f5d", "#ea977b", "#f8bfa2"],
-    "room_cream": ["#7b5f57", "#cfb48f", "#f4e2be", "#fff5dc"],
-    "room_mint": ["#24504c", "#569b81", "#7dc5a3", "#b5e5c9"],
-    "room_lime": ["#4a5c2c", "#8fae4e", "#bcd678", "#dcefa6"],
-    "room_brick": ["#565063", "#b1a7a6", "#ded6c6", "#f3eddd"],
-    "parquet": ["#5a3436", "#93624a", "#b27b5a", "#c78f69"],
-    "cement_tile": ["#77655f", "#cdb795", "#e5d2ae", "#f0e1c3"],
-    "flagstone": ["#4e4a5c", "#8d8689", "#aca49c", "#c3bbac"],
-    "old_deck": ["#4b444c", "#948a7f", "#b7ab99", "#cac0ad"],
-    "old_hull": ["#2e2730", "#5a5051", "#80746c", "#a4978a"],
-    "ship_deck": ["#5e3d38", "#a9754f", "#c79465", "#ddb07c"],
-    "ship_hull": ["#2d1a28", "#55302f", "#7c4736", "#a76847", "#cd9060"],
-    "raspberry": ["#4b1a38", "#96355c", "#cf5f7c", "#f09aa4"],
-    "neon_pink": ["#7a1f55", "#d93c86", "#ff62a4", "#ffb3d2", "#fff0f7"],
-    "neon_cyan": ["#155070", "#22a3c8", "#4fe6fb", "#b6f8ff", "#f4ffff"],
-}
 # The people of Port Brass: dark brown skin, copper, and oilskins in signal yellow.
 HARBOR_PEOPLE = {
     "skin_deep": ["#2a1520", "#5e352e", "#8c5440", "#b67d5a"],
@@ -185,6 +166,10 @@ RIBBONS = {
 }
 RAMPS |= RIBBONS
 for _ramp in RIBBONS.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
 # Lane tessa: her hair, vest, bows, lapels and the ribbon that runs from pink to lilac.
 TESSA = {
     "hair_caramel": ["#4d2623", "#8f5630", "#c28547", "#e6b36a", "#f9dc9f"],
@@ -197,3 +182,24 @@ RAMPS |= TESSA
 for _ramp in TESSA.values():
     for _shade in _ramp:
         LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# Lane rooms: the rooms of Port Brass and the Windrunner. `rooms.py` gives their shades an outline, so
+# that no picture depends on the order in which ramps are added here.
+RAMPS |= {
+    "room_coral": ["#6a2d3b", "#c56f5d", "#ea977b", "#f8bfa2"],
+    "room_cream": ["#7b5f57", "#cfb48f", "#f4e2be", "#fff5dc"],
+    "room_mint": ["#24504c", "#569b81", "#7dc5a3", "#b5e5c9"],
+    "room_lime": ["#4a5c2c", "#8fae4e", "#bcd678", "#dcefa6"],
+    "room_brick": ["#565063", "#b1a7a6", "#ded6c6", "#f3eddd"],
+    "parquet": ["#5a3436", "#93624a", "#b27b5a", "#c78f69"],
+    "cement_tile": ["#77655f", "#cdb795", "#e5d2ae", "#f0e1c3"],
+    "flagstone": ["#4e4a5c", "#8d8689", "#aca49c", "#c3bbac"],
+    "old_deck": ["#4b444c", "#948a7f", "#b7ab99", "#cac0ad"],
+    "old_hull": ["#2e2730", "#5a5051", "#80746c", "#a4978a"],
+    "ship_deck": ["#5e3d38", "#a9754f", "#c79465", "#ddb07c"],
+    "ship_hull": ["#2d1a28", "#55302f", "#7c4736", "#a76847", "#cd9060"],
+    "room_raspberry": ["#4b1a38", "#96355c", "#cf5f7c", "#f09aa4"],
+    "neon_pink": ["#7a1f55", "#d93c86", "#ff62a4", "#ffb3d2", "#fff0f7"],
+    "neon_cyan": ["#155070", "#22a3c8", "#4fe6fb", "#b6f8ff", "#f4ffff"],
+}

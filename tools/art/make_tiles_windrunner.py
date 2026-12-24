@@ -143,7 +143,7 @@ def ladder() -> np.ndarray:
 
 W, H = 640, 288
 STERN, MIDDLE, TIP, STEM = 50, 480, 606, 592
-CENTER, HALF, RAIL, INNER, SIDE = 129.0, 87.0, 5, 23, 39
+CENTER, HALF, RAIL, INNER, SIDE = 129.0, 87.0, 5, 22, 39
 
 
 class Ship(Room):
@@ -175,8 +175,9 @@ class Ship(Room):
         depth = y - far - RAIL
         pixel.paint(img, wall, blend(h[3], h[2], 0.35))
         for seam in (5, 11):
-            pixel.paint(img, wall & (depth == seam), h[1])
-            pixel.paint(img, wall & (depth == seam + 1), h[3])
+            # Where the rail turns steeply, the seams would only flicker.
+            pixel.paint(img, wall & (depth == seam) & (self.xx < 572), h[1])
+            pixel.paint(img, wall & (depth == seam + 1) & (self.xx < 556), h[3])
         pixel.paint(img, wall & (depth < 2), h[1])
         post = self.xx % 32
         pixel.paint(img, wall & (post > 12) & (post < 18), h[2])
@@ -227,7 +228,7 @@ class Ship(Room):
             pixel.paint(img, turn & (img[..., :3] == pixel.rgb(old)).all(axis=2), new)
         pixel.paint(img, plank & (self.xx >= TIP - 4), h[4])
         # Portholes of the cabin.
-        for cx in range(96, 480, 64):
+        for cx in range(128, 480, 64):
             cy = self.near[cx] + RAIL + 20
             ring, glass = self.oval(cx, cy, 5, 5), self.oval(cx, cy, 3.4, 3.4)
             pixel.paint(img, ring, BRASS[1])
@@ -245,7 +246,7 @@ class Ship(Room):
         slide = (x + frame * 4) % 16
         wave = np.array([0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, -1, -1, -1, 0, 0])[slide]
         water = np.where(self.x < STERN, self.water[STERN], self.water)
-        bow = np.clip((x - 520) / 70, 0, 1) * 5
+        bow = np.clip((x - 530) / 60, 0, 1) * 2
         on = (x >= STERN - 6) & (x < STEM + 10)
         line = y - water
         pixel.paint(img, on & (line >= -1 - bow / 2) & (line < 2 + wave + bow), FOAM)
@@ -257,9 +258,9 @@ class Ship(Room):
         pixel.paint(img, self.along & (crest >= 3) & (crest < 6) & (slide < 4), FROTH)
         # The bow wave stands off from the stem.
         d = np.hypot((x - 604) / 1.1, y - 160)
-        ring = (d > 13 + wave * 0.6) & (d < 17 + wave) & (x > 596) & (y > 142)
+        ring = (d > 13 + wave * 0.6) & (d < 15.4 + wave * 0.6) & (x > 606) & (y > 158)
         pixel.paint(img, ring, FOAM)
-        pixel.paint(img, (d >= 19 + wave) & (d < 21 + wave) & (x > 600) & (y > 146) & (slide > 5), FROTH)
+        pixel.paint(img, (d >= 18 + wave) & (d < 19.6 + wave) & (x > 604) & (y > 164) & (slide > 5), FROTH)
         for px, py in (((612, 150), (618, 158), (608, 143)), ((615, 146), (621, 160), (610, 141)), ((611, 144), (619, 153), (606, 141)), ((614, 151), (622, 156), (609, 146)))[frame]:
             pixel.rect(img, px, py, 2, 2, FOAM)
         # The wake.
@@ -279,10 +280,10 @@ def cut(img: np.ndarray, col: int, row: int, w: int, h: int) -> np.ndarray:
 
 
 # Pieces: name, column, row, width, height. The middle pieces are laid from column 6 to 29.
-FLAT = (("hull_stern", 2, 2, 4, 12), ("hull_middle", 6, 2, 4, 2), ("hull_bow", 30, 2, 8, 12))
+FLAT = (("hull_stern", 2, 2, 4, 12), ("hull_middle", 6, 2, 4, 3), ("hull_bow", 30, 2, 8, 12))
 FRONT = (("side_stern", 2, 12, 4, 5), ("side_middle", 6, 13, 4, 4), ("side_bow", 30, 7, 8, 10))
-WATER = (("foam_stern", 2, 14, 4, 3), ("foam_middle", 6, 15, 4, 2), ("foam_bow_a", 30, 14, 4, 3), ("foam_bow_b", 34, 8, 4, 8),
-         ("foam_wake_a", 0, 1, 3, 6), ("foam_wake_b", 0, 7, 3, 6), ("foam_wake_c", 0, 13, 3, 5), ("foam_far", 6, 2, 4, 1), ("foam_far_bow", 34, 3, 4, 5), ("foam_far_turn", 30, 1, 4, 3))
+WATER = (("foam_stern", 2, 14, 4, 3), ("foam_middle", 6, 15, 4, 2), ("foam_bow_a", 30, 14, 4, 3), ("foam_bow_b", 34, 8, 4, 9),
+         ("foam_wake_a", 0, 1, 3, 6), ("foam_wake_b", 0, 7, 3, 6), ("foam_wake_c", 0, 13, 3, 5), ("foam_bow_c", 38, 8, 2, 4), ("foam_far", 6, 2, 4, 1), ("foam_far_bow", 34, 3, 4, 5), ("foam_far_turn", 30, 1, 4, 3))
 
 
 def cells(ship: Ship) -> None:
@@ -311,7 +312,7 @@ def shell(frame: int) -> np.ndarray:
     return img
 
 
-SHELL = (("shell_top", 0, 0, 4, 1), ("shell_bottom", 0, 11, 4, 1), ("shell_left", 0, 1, 1, 5), ("shell_right", 19, 1, 1, 5))
+SHELL = (("shell_top", 4, 0, 4, 1), ("shell_bottom", 4, 11, 4, 1), ("shell_left", 0, 1, 1, 5), ("shell_right", 19, 1, 1, 5))
 
 
 def build() -> Page:
@@ -333,7 +334,10 @@ def build() -> Page:
     ship = Ship()
     flat, front, foam = ship.flat(), ship.front(), [ship.foam(k) for k in range(4)]
     for name, *box in FLAT:
-        page.thing(name, cut(flat, *box))
+        piece = cut(flat, *box).copy()
+        if name == "hull_middle":
+            piece[2 * T + 3:] = 0  # of the deck, only the shade under the rail
+        page.thing(name, piece)
     page.new_row()
     for name, *box in FRONT:
         page.thing(name, cut(front, *box))
