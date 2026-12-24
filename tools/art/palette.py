@@ -68,6 +68,7 @@ RAMPS: dict[str, list[str]] = {
     "olive": ["#29382f", "#566c3c", "#86a052", "#bfcc7c"],
     "olive_far": ["#29382f", "#40543a", "#556b3d", "#6d8549"],
     "imp": ["#35215c", "#6549a0", "#977fd4", "#c9b8f1", "#f3edff"],
+    "dredge": ["#45272a", "#8c5a30", "#c79244", "#e9c26c", "#f9e6ab"],
 }
 
 # The dark outline that belongs to every shade.
