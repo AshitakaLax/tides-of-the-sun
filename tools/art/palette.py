@@ -316,7 +316,16 @@ FOREST: dict[str, list[str]] = {}
 _add(FOREST)
 FERNHOLLOW: dict[str, list[str]] = {}
 _add(FERNHOLLOW)
-HIGH_CEIBA: dict[str, list[str]] = {}
+HIGH_CEIBA: dict[str, list[str]] = {
+    "ceiba_bark": ["#4a3440", "#84695f", "#b29a82", "#d3bf9f", "#efe2c2"],
+    "ceiba_leaf": ["#17382f", "#266140", "#418d49", "#78b852", "#c3e07a"],
+    "village_cobble": ["#474d49", "#858c79", "#aaae95", "#c3c5aa", "#e0e1c8"],
+    "village_slab": ["#55504a", "#9b947c", "#c4bda1", "#dad3b7", "#f1ebcf"],
+    "village_wood": ["#3c2530", "#76503d", "#a67850", "#cc9f6c", "#e9ca94"],
+    "village_shingle": ["#3f313c", "#705f63", "#97847d", "#b9a799", "#dccdb9"],
+    "cloud_sea": ["#7f9bb0", "#a3bcc8", "#c2d5da", "#e2ecea", "#fff6ee"],
+    "dry_bed": ["#4a4440", "#8b7f68", "#b0a382", "#c9bd9a", "#e5dcbc"],
+}
 _add(HIGH_CEIBA)
 TEMPLE: dict[str, list[str]] = {}
 _add(TEMPLE)
