@@ -2,15 +2,16 @@ class_name BattleEvent
 extends RefCounted
 ## Something that happened, for the battle screen to show. The rules never wait for it.
 
-## act, damage, miss, heal, mp, shield, status, cured, fall, revive, cover, skip, steal, aim,
-## phase, no_effect, escaped, won or lost.
+## act, damage, miss, heal, mp, shield, status, boost, cured, fall, revive, cover, skip, steal, fled,
+## flee_failed, aim, phase, part, hop, grab, release, join, sync_wait, sync_off, no_effect, escaped,
+## won or lost.
 var kind: String
 var who: Fighter
 var target: Fighter
 var amount: int = 0
 ## The ability, item, status or phase it is about.
 var id: String = ""
-## weak or resisted, for damage.
+## weak, resisted, shielded or high_up, for damage.
 var note: String = ""
 
 

@@ -23,6 +23,11 @@ const STATUS_TURNS: int = 3
 const BOSS_STATUS_CHANCE: float = 0.5
 ## A boss stands alone against four, so its bar fills faster than its speed says.
 const BOSS_PACE: float = 1.4
+## Percent of blows that a kind of enemy dodges. The documents call some enemies swift and give Corin a
+## feint that lowers evasion, but they write no evasion down.
+const ROLE_EVASION: Dictionary[String, int] = {"swift": 10}
+## How often a thief gets away with what it took.
+const FLEE_PERCENT: int = 60
 ## Seconds between an enemy deciding and striking. Brindle Dash can slip in before the blow.
 const ENEMY_WINDUP: float = 0.5
 const HOPE_MAX: int = 100

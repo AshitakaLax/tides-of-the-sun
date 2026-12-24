@@ -248,6 +248,8 @@ ui_sea_chart,interface,assets/ui/sea_chart.png,640x240,2,todo,"Sea chart of the 
 ui_sea_chart_islands,interface,assets/ui/sea_chart_islands.png,64x48,2,todo,"Islands of the sea chart: hidden, known and chosen",
 pic_ship_deck,picture,assets/story/ship_deck.png,640x240,2,todo,"The Windrunner's deck, for camp scenes and voyages",
 pic_canopy_race,picture,assets/story/canopy_race.png,640x240,2,todo,"Roofs, harbor and sky behind the Great Canopy Race, repeats sideways",
+icon_status_boost,icon,assets/icons/statuses/boost.png,12x12,2,todo,Something is stronger for a while,
+icon_status_drop,icon,assets/icons/statuses/drop.png,12x12,2,todo,Something is weaker for a while,
 icon_it_storm_broth,icon,assets/icons/items/it_storm_broth.png,16x16,2,todo,Storm Broth,
 icon_it_reef_tonic,icon,assets/icons/items/it_reef_tonic.png,16x16,2,todo,Reef Tonic,
 icon_it_wake_up_bell,icon,assets/icons/items/it_wake_up_bell.png,16x16,2,todo,Wake-Up Bell,

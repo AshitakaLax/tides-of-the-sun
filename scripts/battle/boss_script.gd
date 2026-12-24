@@ -11,6 +11,10 @@ static func of(boss: Fighter) -> BossScript:
 	match boss.id:
 		"boss_old_clamps":
 			return OldClamps.new()
+		"miniboss_magpie":
+			return Magpie.new()
+		"boss_crane_colossus":
+			return CraneColossus.new()
 	return null
 
 
@@ -31,6 +35,26 @@ func shows_aim() -> bool:
 	return aimed_at != null
 
 
+## A number the boss counts down for everyone to see, or 0.
+func count() -> int:
+	return 0
+
+
+## Where a part stands on the battle screen, between its feet.
+func spot_of(_part: Fighter) -> Vector2:
+	return Vector2.ZERO
+
+
+## Whether the parts are drawn behind the boss.
+func parts_behind() -> bool:
+	return false
+
+
+## Where the boss itself stands, or zero for the usual place.
+func own_spot() -> Vector2:
+	return Vector2.ZERO
+
+
 ## Which of its looks the boss has now. 0 is the first.
 func look() -> int:
 	return 0
@@ -39,6 +63,11 @@ func look() -> int:
 ## Multiplies every blow the boss takes.
 func damage_taken(_who: Fighter) -> float:
 	return 1.0
+
+
+## What the screen says to a blow that the boss takes lightly.
+func shrug() -> String:
+	return ""
 
 
 func after_hit(_battle: Battle, _who: Fighter, _events: Array[BattleEvent]) -> void:

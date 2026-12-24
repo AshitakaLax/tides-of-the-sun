@@ -83,7 +83,7 @@ func _on_command(command: String) -> void:
 		"defend":
 			chosen.emit(BattleCommand.make("defend", _who))
 		"ability":
-			_open_list(_ability_ids(), "ability")
+			_open_list(_ability_ids(), "ability", _screen.battle.syncs_of(_who))
 		"item":
 			_open_list(_item_ids(), "item")
 
@@ -104,10 +104,13 @@ func _item_ids() -> PackedStringArray:
 	return out
 
 
-func _open_list(ids: PackedStringArray, kind: String) -> void:
+## Sea-Syncs stand above the member's own abilities.
+func _open_list(ids: PackedStringArray, kind: String, syncs: PackedStringArray = []) -> void:
 	for old: Node in _entries.get_children():
 		_entries.remove_child(old)
 		old.queue_free()
+	for id: String in syncs:
+		_add_sync(id)
 	for id: String in ids:
 		var ability := Content.ability(id) if kind == "ability" else null
 		var name := ability.display_name if ability != null else Content.item(id).display_name
@@ -120,7 +123,7 @@ func _open_list(ids: PackedStringArray, kind: String) -> void:
 			_about.text = ListButton.sentence(ability.effect_text if ability != null else Content.item(id).effect_text))
 		entry.pressed.connect(_on_entry.bind(kind, id, usable))
 		_entries.add_child(entry)
-	if ids.is_empty():
+	if ids.is_empty() and syncs.is_empty():
 		_about.text = tr("battle.nothing")
 		var back := ListButton.make(tr("menu.back"), "", null, true)
 		back.pressed.connect(_go_back)
@@ -129,12 +132,31 @@ func _open_list(ids: PackedStringArray, kind: String) -> void:
 	(_entries.get_child(0) as Button).grab_focus()
 
 
+func _add_sync(id: String) -> void:
+	var def := Content.sea_sync(id)
+	var problem := _screen.battle.sync_problem(_who, id)
+	var entry := ListButton.make(def.display_name, str(SeaSyncs.cost(def, _who)),
+			load("res://assets/icons/elements/water.png") as Texture2D, problem == "")
+	entry.add_theme_color_override("font_color", Color("#7FE3F5"))
+	var names := PackedStringArray()
+	for partner: Fighter in _screen.battle.partners(id):
+		if partner != _who:
+			names.append(partner.display_name)
+	entry.focus_entered.connect(func() -> void:
+		_about.text = tr("battle.sync_with").format({"names": " + ".join(names)}) + " " + (
+				ListButton.sentence(def.effect_text) if problem == "" else tr("battle.sync_" + problem)))
+	entry.pressed.connect(_on_entry.bind("sync", id, problem == ""))
+	_entries.add_child(entry)
+
+
 func _on_entry(kind: String, id: String, usable: bool) -> void:
 	if not usable:
 		Sound.play("menu_error")
 		return
 	Sound.play("menu_confirm")
-	if kind == "ability":
+	if kind == "sync":
+		_aim(BattleCommand.make("sync", _who, [], id), Content.sea_sync(id).target)
+	elif kind == "ability":
 		_aim(BattleCommand.make("ability", _who, [], id), Content.ability(id).target)
 	else:
 		var item := Content.item(id)
@@ -151,6 +173,8 @@ func _on_entry(kind: String, id: String, usable: bool) -> void:
 
 func _aim(command: BattleCommand, target_kind: String, revives: bool = false) -> void:
 	_possible = _screen.battle.choices(_who, target_kind, revives)
+	if target_kind == "random_enemies":
+		_possible = _screen.battle.whole(_possible)
 	if _possible.is_empty():
 		Sound.play("menu_error")
 		return

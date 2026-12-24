@@ -171,6 +171,8 @@ def rows() -> list[dict[str, object]]:
         add(f"icon_element_{name}", "icon", f"assets/icons/elements/{name}.png", "12x12", 1, f"Element: {name}")
     for name in STATUSES:
         add(f"icon_status_{name}", "icon", f"assets/icons/statuses/{name}.png", "12x12", 1, f"Status: {name}")
+    for name, what in (("boost", "Something is stronger for a while"), ("drop", "Something is weaker for a while")):
+        add(f"icon_status_{name}", "icon", f"assets/icons/statuses/{name}.png", "12x12", 2, what)
     for kind in ("items", "gear", "key_items"):
         for thing in data[kind]:
             add(f"icon_{thing['id']}", "icon", f"assets/icons/{kind}/{thing['id']}.png", "16x16", when[thing["id"]],
