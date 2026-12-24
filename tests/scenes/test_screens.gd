@@ -208,6 +208,16 @@ func test_dialogue_does_not_cover_ellie() -> void:
 		await tree.process_frame
 
 
+func test_a_quest_changes_the_music_of_a_place() -> void:
+	var world := await _world()
+	world.set_map("map_windmill_rise", "from_road")
+	equal(world.map.special_music(), "", "the usual track")
+	GameSession.quest_steps["sq_runaway_shell_bots"] = 1
+	equal(world.map.special_music(), "mus_theme_dogs", "while Champ follows the smell")
+	GameSession.quest_steps["sq_runaway_shell_bots"] = 2
+	equal(world.map.special_music(), "", "and not after it")
+
+
 ## Item, gear and ability texts of the finished milestones read like sentences.
 func test_effects_read_like_sentences() -> void:
 	var texts: Dictionary[String, String] = {}

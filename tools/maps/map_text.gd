@@ -4,6 +4,7 @@ extends RefCounted
 ##
 ##     family verbena_cay lantern_cove
 ##     music mus_verbena_cay
+##     music_when mus_theme_dogs quest:sq_runaway_shell_bots=1
 ##
 ##     ground
 ##     ~~~---...
@@ -63,6 +64,8 @@ var id: String
 ## Tile families, the ground's first.
 var families: PackedStringArray = []
 var music: String
+## Conditions to the track that plays instead while they are met.
+var music_when: Dictionary[String, String] = {}
 var rows: PackedStringArray = []
 ## Each has kind, name, area (Rect2i), if (String) and the words of its kind.
 var objects: Array[Dictionary] = []
@@ -93,6 +96,8 @@ static func read(map_id: String) -> RefCounted:
 				map.families = words.slice(1)
 			elif words[0] == "music":
 				map.music = words[1]
+			elif words[0] == "music_when" and words.size() == 3:
+				map.music_when[words[2]] = words[1]
 			else:
 				map.problems.append("unknown line: " + line)
 	map._check_grid()

@@ -62,8 +62,35 @@ Each ramp is `line, shade, base, light` and sometimes `glint`. Take colors from 
 | lantern_blue | `#26397a` `#3f72c4` `#6fb7ff` `#c8e8ff` |  |
 | static | `#454757` `#686c79` `#8a8f98` `#b6babf` | the Static Tide and what it has touched |
 | static_edge | `#4d1630` `#7f2a40` `#b63a4b` `#e27a7c` |  |
+| hair_black | `#1d1a2e` `#332f4a` `#4f4b69` `#7e7b98` | villagers and their clothes |
+| plum | `#371d42` `#653568` `#955390` `#c78abb` |  |
+| rose | `#54233f` `#924562` `#c76f7f` `#eda9a0` |  |
+| dusk | `#2a2b56` `#4a5290` `#7683bd` `#a9b7de` |  |
+| olive | `#29382f` `#566c3c` `#86a052` `#bfcc7c` |  |
+| olive_far | `#29382f` `#40543a` `#556b3d` `#6d8549` |  |
+| rust | `#3d1c22` `#6d2f28` `#a04b30` `#cc7a45` `#eba868` | Old Clamps, the Wind-Imp and Sophie's Ironwood |
+| verdigris | `#173f45` `#2b6d68` `#519a86` `#8ccbaa` `#d3f0d2` |  |
+| dredge | `#45272a` `#8c5a30` `#c79244` `#e9c26c` `#f9e6ab` |  |
+| imp | `#35215c` `#6549a0` `#977fd4` `#c9b8f1` `#f3edff` |  |
+| ironwood | `#2f1820` `#43251f` `#5a3424` `#a8744a` |  |
+| paint_teal | `#1d3f4c` `#3a7c80` `#5fa9a0` `#9dd3bd` | houses and rooms |
+| paint_coral | `#6a2c3c` `#b5605a` `#db8a76` `#f4b898` |  |
+| limewash | `#5f5670` `#b3a9ae` `#ddd5c8` `#f6f1e4` |  |
+| plaster | `#6b4438` `#cba06e` `#e8c68e` `#f7e2b2` |  |
+| boards | `#7d5846` `#ab7d58` `#c39568` `#d5ab7c` |  |
+| indoor_dark | `#1d1a30` `#2a2139` `#3d2d42` `#57404a` |  |
+| cave | `#2b3355` `#576a8a` `#839ba9` `#b1cabe` `#ecf2d4` | the caves of Verbena Cay; violet for crystals |
+| cave_top | `#17243b` `#1f3049` `#273c56` `#33506a` `#4a7083` |  |
+| cave_floor | `#5e5a68` `#988f85` `#b9b198` `#d0c8aa` `#eee6c6` |  |
+| cave_pool | `#0e3d52` `#156076` `#1c8493` `#45b9b4` `#c6f8e4` |  |
+| violet | `#3b2a63` `#6a55a8` `#9d8bdc` `#d8ceff` `#ffffff` |  |
+| moss_dark | `#26343f` `#3b4d53` `#566964` `#788a7c` |  |
+| turtle | `#2c4a4a` `#5f8f7c` `#93bf9c` `#cfe6bd` | the turtle in Spring Cave |
+| turtle_shell | `#44302e` `#7a5a35` `#a98446` `#d3b566` `#ece0a8` |  |
+| dream | `#33264f` `#5a4687` `#8b74bd` `#c0b0e4` `#f1eafc` | effects of sleep, slow and blind |
+| iron_far | `#2b2a40` `#393a54` `#4b4c66` `#5f617b` | iron behind other iron |
 
-Colors fixed by the island documents are marked `# anchor` in `palette.py`.
+The `_wet` ramps are the same cloth and hair a step darker. Colors fixed by the island documents are marked `# anchor` in `palette.py`.
 
 ## Bodies
 
@@ -75,6 +102,9 @@ Colors fixed by the island documents are marked `# anchor` in `palette.py`.
 | dogs in battle | 32x32 | 14 or 15 rows | - | - | face three-quarter to the left, both eyes visible |
 | small enemies | 32x32 battle, 24x24 map | - | - | - | the tide-slime |
 | heavy enemies | 48x48 battle, 24x24 map | - | - | - | the crab-bot; bosses are larger |
+
+| busts | 64x64 | about 45 rows | shoulders | - | near eye 10x10, far eye 7x10; face turned to the text |
+| status pictures | 96x128 | - | - | - | the whole person, as on the portrait |
 
 - Heads are about two fifths of a person. Hands are 2x2 on the map and 4x4 in battle.
 - Feet stand on the bottom row, in the middle. Only the body moves over them, by one pixel in a walk.
@@ -115,7 +145,8 @@ Colors fixed by the island documents are marked `# anchor` in `palette.py`.
 ## Battle backgrounds
 
 - Horizon near y = 92, ground from y = 120. The middle 320 pixels hold one landmark and make sense alone.
-- Keep the ground pale and calm from y = 150 to 225. Put detail at the far edge and in the bottom corners.
+- Fighters stand with their feet between y = 145 and 167, and menus cover what is below that.
+- Keep the ground pale and calm from y = 140 to 225. Put detail at the far edge and in the bottom corners.
 - Far things lose contrast: mix every shade 20 to 45 percent toward the sky's color at the horizon.
 - The enemies' side may show the trouble and the party's side what is worth saving.
 

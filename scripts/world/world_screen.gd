@@ -147,7 +147,9 @@ func refresh() -> void:
 			thing.walker.look(thing.walker.facing)
 	var drain := STATIC_DRAIN if is_drained() else 0.0
 	set_drain(scene_drain if scene_drain != null else drain)
-	var music: String = QUIET_MUSIC.get(map.music, map.music) if is_drained() else map.music
+	var music := map.special_music()
+	if music == "":
+		music = QUIET_MUSIC.get(map.music, map.music) if is_drained() else map.music
 	Sound.music(scene_music if scene_music != null else music)
 
 

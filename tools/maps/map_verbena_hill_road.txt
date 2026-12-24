@@ -1,6 +1,8 @@
 // Aqueduct Road. story/islands/01_verbena_cay.md section 3, villages/windmill_rise.md section 9.
 family verbena_cay
 music mus_verbena_cay
+// Sophie moves the logs.
+music_when mus_theme_dogs_slow quest:sq_missing_bone_cracker>=1,!quest:sq_missing_bone_cracker>=4
 
 ground
 TTTTTTTTTTTTTT::TTTTTTTTTTTTTT

@@ -7,6 +7,8 @@ const SOLID: PackedStringArray = ["person", "chest", "prop", "save"]
 
 @export var id: String = ""
 @export var music: String = ""
+## Conditions to the track that plays instead while they are met.
+@export var music_when: Dictionary[String, String] = {}
 @export var cells: Vector2i
 ## One byte for each cell, row by row: 1 where the ground alone can be walked on.
 @export var open_ground: PackedByteArray
@@ -43,6 +45,14 @@ func refresh() -> void:
 	for y: int in cells.y:
 		for x: int in cells.x:
 			_way.set_point_solid(Vector2i(x, y), not is_free(Vector2i(x, y)))
+
+
+## The track of this place at this point of the story, or an empty text when it has its usual one.
+func special_music() -> String:
+	for condition: String in music_when:
+		if Conditions.met(condition):
+			return music_when[condition]
+	return ""
 
 
 func inside(cell: Vector2i) -> bool:

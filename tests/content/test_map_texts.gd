@@ -25,6 +25,9 @@ func test_maps_can_be_read() -> void:
 		equal(map.problems, PackedStringArray(), id)
 		equal(map.size(), Vector2i(Content.map(id).width, Content.map(id).height), id + ": size")
 		check(not map.families.is_empty() and map.music.begins_with("mus_"), id + " has a tile family and music")
+		for condition: String in map.music_when:
+			equal(Conditions.problems(condition), PackedStringArray(), id + ": music")
+			check(ResourceLoader.exists("res://assets/music/%s.ogg" % map.music_when[condition]), id + " has the track")
 		for thing: Dictionary in map.objects:
 			equal(Conditions.problems(thing["if"]), PackedStringArray(), "%s: %s" % [id, thing["name"]])
 

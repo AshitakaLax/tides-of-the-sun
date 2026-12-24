@@ -5,7 +5,7 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | # | milestone | status | branch | suggested release |
 |---|---|---|---|---|
 | 0 | Foundation | done | `milestone-0-foundation` | none |
-| 1 | Verbena Cay | in progress | `milestone-1-verbena-cay` | v0.1.0 |
+| 1 | Verbena Cay | partial | `milestone-1-verbena-cay` | v0.1.0 |
 | 2 | Port Brass | not started |  | v0.2.0 |
 | 3 | Mistwood Isle | not started |  | v0.3.0 |
 | 4 | Crownhaven Atoll | not started |  | v0.4.0 |
@@ -14,6 +14,8 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 7 | Mount Ignis | not started |  | v0.7.0 |
 | 8 | Finale | not started |  | v0.9.0 |
 | 9 | Finish | not started |  | v1.0.0 |
+
+What comes next: the person merges milestone 1, plays it on a phone and listens to it. Then milestone 2.
 
 Status is `not started`, `in progress`, `partial` or `done`. Marking a milestone `done` switches on
 the strict asset checks for it, so do that last.
@@ -60,84 +62,91 @@ it through `docs/ASSET_LAYOUT.md`.
 7. **Art and sound**: style guide and first set, then the rest of the island; synthesizer, then tracks.
 8. **Proof**: scripted player with and without quests, simulator runs, screenshots, pull request.
 
+### What is left
+
+Everything below is in the game and tested. The status is `partial` for one reason: nobody has
+listened to the 12 tracks and 55 sounds, so they are `draft` in `docs/ASSETS.csv`. When the person
+has heard them, set those rows to `final` and this milestone to `done`. Milestone 2 does not have to
+wait for that; it starts when the pull request is merged.
+
 ### Story beats
 
-- [ ] `b01` The Reef and the Bird
-- [ ] `b02` Gran Goes Quiet
-- [ ] `b03` The Boy Under the Pier
-- [ ] `b04` The First Core
-- [ ] `b05` A Voice for the Road
+- [x] `b01` The Reef and the Bird
+- [x] `b02` Gran Goes Quiet
+- [x] `b03` The Boy Under the Pier
+- [x] `b04` The First Core
+- [x] `b05` A Voice for the Road
 
 ### Side quests
 
-- [ ] `sq_runaway_shell_bots` The Runaway Shell-Bots
-- [ ] `sq_missing_bone_cracker` Sophie's Missing Bone-Cracker
+- [x] `sq_runaway_shell_bots` The Runaway Shell-Bots
+- [x] `sq_missing_bone_cracker` Sophie's Missing Bone-Cracker
 
 ### Maps, with their people, chests and encounters
 
-- [ ] `map_verbena_shallows` The Far Reef: encounters `enc_vc_01`
-- [ ] `map_verbena_hill_road` Aqueduct Road: encounters `enc_vc_03`
-- [ ] `map_verbena_north_path` North Point Path: chests `ch_vc_01`; encounters `enc_vc_02`
-- [ ] `map_cave_landing` Cave Landing
-- [ ] `map_sea_cave_mouth` Sea Cave: The Mouth: chests `ch_vc_02`; encounters `enc_vc_04`
-- [ ] `map_sea_cave_gallery` Sea Cave: Moss Gallery: chests `ch_vc_03`, `ch_vc_04`; encounters `enc_vc_05`, `enc_vc_06`
-- [ ] `map_sea_cave_well` Sea Cave: The Tide-Well
-- [ ] `map_lantern_cove` Lantern Cove: people `npc_old_siro`, `npc_wren`, `npc_ines_and_cal`; chests `ch_lc_03`
-- [ ] `map_odile_cottage` Gran Odile's Cottage: people `gran_odile`; chests `ch_lc_02`
-- [ ] `map_hammock_house` The Hammock House: people `npc_benno`
-- [ ] `map_net_and_needle` Net and Needle: people `npc_philippa`
-- [ ] `map_cove_lighthouse` Cove Lighthouse: people `bastian`; chests `ch_lc_01`
-- [ ] `map_windmill_rise` Windmill Rise: people `npc_marrow`, `npc_pip_and_dot`, `npc_duchess`
-- [ ] `map_old_mill` The Old Mill: people `npc_tilde`; chests `ch_wr_01`
-- [ ] `map_bastian_shed` Bastian's Garden Shed
-- [ ] `map_spring_cave` Spring Cave: chests `ch_wr_02`
+- [x] `map_verbena_shallows` The Far Reef: encounters `enc_vc_01`
+- [x] `map_verbena_hill_road` Aqueduct Road: encounters `enc_vc_03`
+- [x] `map_verbena_north_path` North Point Path: chests `ch_vc_01`; encounters `enc_vc_02`
+- [x] `map_cave_landing` Cave Landing
+- [x] `map_sea_cave_mouth` Sea Cave: The Mouth: chests `ch_vc_02`; encounters `enc_vc_04`
+- [x] `map_sea_cave_gallery` Sea Cave: Moss Gallery: chests `ch_vc_03`, `ch_vc_04`; encounters `enc_vc_05`, `enc_vc_06`
+- [x] `map_sea_cave_well` Sea Cave: The Tide-Well
+- [x] `map_lantern_cove` Lantern Cove: people `npc_old_siro`, `npc_wren`, `npc_ines_and_cal`; chests `ch_lc_03`
+- [x] `map_odile_cottage` Gran Odile's Cottage: people `gran_odile`; chests `ch_lc_02`
+- [x] `map_hammock_house` The Hammock House: people `npc_benno`
+- [x] `map_net_and_needle` Net and Needle: people `npc_philippa`
+- [x] `map_cove_lighthouse` Cove Lighthouse: people `bastian`; chests `ch_lc_01`
+- [x] `map_windmill_rise` Windmill Rise: people `npc_marrow`, `npc_pip_and_dot`, `npc_duchess`
+- [x] `map_old_mill` The Old Mill: people `npc_tilde`; chests `ch_wr_01`
+- [x] `map_bastian_shed` Bastian's Garden Shed
+- [x] `map_spring_cave` Spring Cave: chests `ch_wr_02`
 
 ### Places and how they change
 
-- [ ] Island: `verbena_cay`
-- [ ] Settlements: `lantern_cove`, `windmill_rise`
-- [ ] Shops: `shop_lantern_cove_net_and_needle`, `shop_windmill_rise_marrow`
-- [ ] Story states: `lantern_cove/ordinary`, `lantern_cove/Quieted`, `lantern_cove/cured`, `windmill_rise/ordinary`, `windmill_rise/becalmed`, `windmill_rise/busy`, `windmill_rise/cured`, `windmill_rise/tidy`, `windmill_rise/watered`
+- [x] Island: `verbena_cay`
+- [x] Settlements: `lantern_cove`, `windmill_rise`
+- [x] Shops: `shop_lantern_cove_net_and_needle`, `shop_windmill_rise_marrow`
+- [x] Story states: `lantern_cove/ordinary`, `lantern_cove/Quieted`, `lantern_cove/cured`, `windmill_rise/ordinary`, `windmill_rise/becalmed`, `windmill_rise/busy`, `windmill_rise/cured`, `windmill_rise/tidy`, `windmill_rise/watered`
 
 ### Cast, battle and items
 
-- [ ] Characters: `ellie`, `champ`, `sophie`, `caelen`
-- [ ] Looks: `ellie_default`, `champ_unlit`, `champ_default`, `sophie_unlit`, `sophie_default`, `sophie_ironwood`, `caelen_pier`
-- [ ] Abilities: `wild_call_seabird`, `tide_mend`, `moss_glow`, `sidestep`, `brindle_dash`, `ankle_nip`, `scent_trail`, `stand_fast`, `power_slam`, `bone_cracker`, `heavy_haul`, `guardians_cover`, `shield_bash`, `brace`, `wild_call_sea_turtle`
-- [ ] Enemies: `en_tide_slime`, `en_stray_crab_bot`, `en_wind_imp`, `en_grey_gull`
-- [ ] Bosses: `boss_old_clamps`
-- [ ] Items: `it_mango`, `it_golden_mango`, `it_pumpkin_loaf`, `it_coconut_water`, `it_aloe_salve`, `it_sun_pepper`, `it_cove_stew`
-- [ ] Gear: `lantern_branch`, `cove_tunic`, `squires_sunguard`, `sun_crest_cuirass`, `good_teeth`, `compass_rose_harness`, `better_teeth`, `sunstone_harness`, `copper_band`, `shell_charm`, `ironwood_collar`
-- [ ] Key items: `tide_compass`, `sun_shield`, `core_verbena`
+- [x] Characters: `ellie`, `champ`, `sophie`, `caelen`
+- [x] Looks: `ellie_default`, `champ_unlit`, `champ_default`, `sophie_unlit`, `sophie_default`, `sophie_ironwood`, `caelen_pier`
+- [x] Abilities: `wild_call_seabird`, `tide_mend`, `moss_glow`, `sidestep`, `brindle_dash`, `ankle_nip`, `scent_trail`, `stand_fast`, `power_slam`, `bone_cracker`, `heavy_haul`, `guardians_cover`, `shield_bash`, `brace`, `wild_call_sea_turtle`
+- [x] Enemies: `en_tide_slime`, `en_stray_crab_bot`, `en_wind_imp`, `en_grey_gull`
+- [x] Bosses: `boss_old_clamps`
+- [x] Items: `it_mango`, `it_golden_mango`, `it_pumpkin_loaf`, `it_coconut_water`, `it_aloe_salve`, `it_sun_pepper`, `it_cove_stew`
+- [x] Gear: `lantern_branch`, `cove_tunic`, `squires_sunguard`, `sun_crest_cuirass`, `good_teeth`, `compass_rose_harness`, `better_teeth`, `sunstone_harness`, `copper_band`, `shell_charm`, `ironwood_collar`
+- [x] Key items: `tide_compass`, `sun_shield`, `core_verbena`
 
 ### Music
 
-- [ ] `mus_title`, `mus_verbena_cay`, `mus_verbena_quiet`, `mus_sea_cave`, `mus_theme_ellie`, `mus_theme_caelen`, `mus_theme_dogs`, `mus_battle`, `mus_boss`, `mus_victory`, `mus_defeat`, `mus_theme_dogs_slow`
+- [x] `mus_title`, `mus_verbena_cay`, `mus_verbena_quiet`, `mus_sea_cave`, `mus_theme_ellie`, `mus_theme_caelen`, `mus_theme_dogs`, `mus_battle`, `mus_boss`, `mus_victory`, `mus_defeat`, `mus_theme_dogs_slow`
 
 Named here, because the documents describe these tracks without an id: mus_title, mus_battle, mus_boss, mus_victory, mus_defeat, mus_theme_dogs_slow.
 
 ### Systems and work
 
-- [ ] docs/ART_STYLE.md, agreed before anything is mass-produced
-- [ ] Tasks T002 to T009 of the reference, with real content
-- [ ] Field movement, collision, camera, map changes and spawn points
-- [ ] Touch controls: stick, confirm, cancel, menu, all through the input actions
-- [ ] Dialogue box, cutscene step list, choices
-- [ ] Party, inventory, gear, levels and the status screens
-- [ ] ATB battles with Attack, Ability, Item and Defend, wait mode, retry
-- [ ] Field skills: scent trail, heavy haul, moss glow
-- [ ] Saves: three slots, autosave, versioned, replace-on-write
-- [ ] Text for every beat, person, story state, shop and sign
-- [ ] Audio player with separate music and sound volumes
-- [ ] Scripted player: one run that skips every quest, one that does them all
-- [ ] Battle simulator with fixed seeds
-- [ ] First sailing, to the edge of Port Brass
-- [ ] Map builder from text grids, and the music synthesizer with its checks
-- [ ] Debug jump to any map, beat or battle
-- [ ] A basic shop, the inn, save points and the healing pool
-- [ ] Hope Gauge, counting from the first quest
-- [ ] Moss Gallery: dark moss to relight, and snails as stepping stones
-- [ ] The turtle in Spring Cave, calmed by waiting; the logs moved in the right order; Bastian's tea
+- [x] docs/ART_STYLE.md, agreed before anything is mass-produced
+- [x] Tasks T002 to T009 of the reference, with real content
+- [x] Field movement, collision, camera, map changes and spawn points
+- [x] Touch controls: stick, confirm, cancel, menu, all through the input actions
+- [x] Dialogue box, cutscene step list, choices
+- [x] Party, inventory, gear, levels and the status screens
+- [x] ATB battles with Attack, Ability, Item and Defend, wait mode, retry
+- [x] Field skills: scent trail, heavy haul, moss glow
+- [x] Saves: three slots, autosave, versioned, replace-on-write
+- [x] Text for every beat, person, story state, shop and sign
+- [x] Audio player with separate music and sound volumes
+- [x] Scripted player: one run that skips every quest, one that does them all
+- [x] Battle simulator with fixed seeds
+- [x] First sailing, to the edge of Port Brass
+- [x] Map builder from text grids, and the music synthesizer with its checks
+- [x] Debug jump to any map, beat or battle
+- [x] A basic shop, the inn, save points and the healing pool
+- [x] Hope Gauge, counting from the first quest
+- [x] Moss Gallery: dark moss to relight, and snails as stepping stones
+- [x] The turtle in Spring Cave, calmed by waiting; the logs moved in the right order; Bastian's tea
 
 ## Milestone 2: Port Brass
 

@@ -13,14 +13,31 @@ row are empty, and the game counts the filled ones.
 | `field_*` of the cast | from the list | idle, walk 1 to 4 | down, left, right, up |
 | `npc_sprite_*` | 16x24 | idle, walk 1 to 4 | down, left, right, up in normal color, then the same four Quieted, then Stilled |
 | `battle_*` of the cast | from the list | up to 4 frames | idle, ready, attack, cast, hurt, defend, low health, fallen, victory |
-| `anim_*` | same as the battle sprite | up to 6 frames | one row per animation, in the order the list names them |
+| `special*` of the cast | field size plus 8 each way: 24x32, dogs 32x32 | up to 6 frames | one row per animation, named in the `.json` beside it |
 | `battle_en_*`, bosses | one size per file | up to 4 frames | idle, attack, hurt, defeat, and for a boss the same four again for each later phase |
 | `field_en_*`, `prop_*` | one size per file | up to 4 frames | idle, then any other states the list names |
 | `fx_*` | 64x64, or 640x240 for a whole screen | up to 8 frames | one |
 
 - The party stands on the right and faces left. Enemies stand on the left and face right.
 - Feet rest on the bottom row of the frame, in the middle. A frame never moves the feet by itself.
-- When a file has frames of an unlisted size, a `.json` beside it says `{"frame": [w, h]}`.
+- When a file has frames of an unlisted size, a `.json` beside it says `{"frame": [w, h]}`. It may
+  also name its rows: `"states": ["idle", "swim"]`. `scripts/core/sheet_info.gd` reads it.
+- Two people who are always together, and the goat, have wider frames: see `WIDE_PEOPLE` in
+  `tools/assets/make_manifest.py`.
+
+## Interface
+
+| file | size | what is where |
+|---|---|---|
+| `window`, `button*` | 24x24, 16x16 | nine-patches |
+| `dialogue_window` | 72x24 | three nine-patches of 24x24: the box, the frame of the face, the name tab |
+| `save_slot` | 48x24 | two nine-patches of 24x24: plain, chosen |
+| `battle_gauges` | 48x30 | rows of 5: empty bar, HP, low HP, MP, ATB filling, ATB full |
+| `battle_shadow` | 96x24 | rows of 8: small, medium and large fighters |
+| `hope_gauge` | 128x24 | rows of 12: empty, full |
+| `emotes` | 144x16 | surprise, question, dots, heart, sweat, note, anger, sleep, and the mark over things to look at |
+| `touch_stick` | 128x64 | base, thumb |
+| `touch_buttons` | 96x32 | confirm, cancel, menu |
 
 ## Tiles
 
@@ -50,7 +67,8 @@ One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
 ## Pictures
 
 Battle backgrounds and story pictures are 640x240. The middle 320 pixels must make sense alone,
-because a narrow screen shows only those. In a battle background the ground starts at y = 120.
+because a narrow screen shows only those. In a battle background the ground starts at y = 120, and people
+stand on it from y = 145 to 167. Story pictures are in `assets/story/`.
 
 ## Sound
 

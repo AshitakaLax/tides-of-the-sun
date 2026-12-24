@@ -1,6 +1,8 @@
 // Windmill Rise. story/islands/villages/windmill_rise.md section 2.
 family verbena_cay windmill_rise
 music mus_verbena_cay
+// Champ follows the smell of mint.
+music_when mus_theme_dogs quest:sq_runaway_shell_bots=1
 
 ground
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT

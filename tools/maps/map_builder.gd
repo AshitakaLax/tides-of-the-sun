@@ -56,6 +56,7 @@ func _build(id: String) -> void:
 	map.name = id.trim_prefix("map_").to_pascal_case()
 	map.id = id
 	map.music = text.music
+	map.music_when = text.music_when
 	map.surround = SURROUND.get(text.families[0], map.surround)
 	map.cells = text.size()
 	map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
