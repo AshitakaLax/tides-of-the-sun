@@ -547,11 +547,11 @@ def hook(p: Hook) -> np.ndarray:
 
 def hook_rows() -> list[tuple[str, list[np.ndarray]]]:
     a = Hook()
-    held = Hook(rope="taut", light="bright", latch=2)
+    held = Hook(x=2, turn=-2, rope="taut", light="bright", latch=2)
     return [("idle", [hook(p) for p in (a, replace(a, x=1, turn=-3, y=1), replace(a, y=1), replace(a, x=-1, turn=3, y=1))]),
             ("reach", [hook(p) for p in (replace(a, x=5, y=-14, turn=17, latch=50, light="bright"), replace(a, x=-4, y=-5, turn=-14, latch=66, light="bright", lines=2),
                                          replace(a, x=-6, y=3, turn=-21, latch=70, light="bright", lines=4), replace(a, x=-1, y=1, turn=-5, latch=2, light="bright"))]),
-            ("hold", [hook(p) for p in (held, replace(held, x=0.6, turn=-1.4), replace(held, y=1), replace(held, x=-0.6, turn=1.4))]),
+            ("hold", [hook(p) for p in (held, replace(held, x=1.4, turn=-0.8), replace(held, y=1), replace(held, x=2.4, turn=-3))]),
             ("hurt", [hook(p) for p in (replace(a, x=6, y=-3, turn=21, latch=60, sparks=((26, 60), (5, 74), (24, 40))), replace(a, x=-3, y=0, turn=-9, latch=24, sparks=((27, 70),)))]),
             ("broken", [hook(p) for p in (replace(a, rope="torn", fallen=-2, light="on", turn=10, x=3, latch=40, sparks=((16, 36), (24, 30), (9, 41))), replace(a, rope="torn", x=6, fallen=12, light="off", turn=18, latch=60),
                                           replace(a, rope="torn", x=4, fallen=34, light="off", turn=28, latch=70), replace(a, rope="torn", x=-2, fallen=90, light="off"))])]

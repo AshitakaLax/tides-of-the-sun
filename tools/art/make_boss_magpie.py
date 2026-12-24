@@ -490,18 +490,19 @@ def awning(state: str, i: int) -> np.ndarray:
         for ramp in CLOTH:
             for k in (2, 3):
                 same = (sheet[..., :3] == pixel.rgb(ramp[k])).all(axis=2) & dark & (sheet[..., 3] > 0)
-                pixel.paint(sheet, same, palette.mix(ramp[1], ramp[0], 0.45))
+                pixel.paint(sheet, same, palette.mix(ramp[1], ramp[0], 0.6))
     layers.append(lined(sheet))
     layers.append(lined(bulk(tube(A, [(10 + shake, 7), (54 + shake, 7)], [2.6, 2.6]), RAMP["wood"], deep=1, lit=1, glint=False)))
     out = pixel.stack(layers, LINE)
     if state == "marked":
-        far = (0, 1, 2, 1)[i]
-        for x, lean in ((14, -2), (24, -1), (40, 1), (50, 2)):  # short lines: here it comes
-            a, b = (x + lean * (1 + far * 0.4), 3 - far * 0.6), (x + lean * 2.2, -1)
-            for k in range(4):
-                px, py = round(x + lean * k * 0.6), 3 - k - (far > 1)
-                pixel.put(out, px, py, RAMP["brass"][4])
-                pixel.put(out, px + 1, py, RAMP["brass"][3])
+        lines = pixel.new(*A)
+        for x, lean in ((4, -2), (17, -1), (45, 1), (58, 2)):  # short lines: here it comes
+            for k in range(3 + i % 2):
+                pixel.put(lines, x + round(lean * k * 0.7), 4 - k + (i % 2 and abs(lean) == 2), RAMP["brass"][4])
+                pixel.put(lines, x + 1 + round(lean * k * 0.7), 4 - k + (i % 2 and abs(lean) == 2), RAMP["brass"][3])
+        behind = pixel.outline(lines, LINE)
+        pixel.over(behind, out)
+        out = behind
     return out
 
 
