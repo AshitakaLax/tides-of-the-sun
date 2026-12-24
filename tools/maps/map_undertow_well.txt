@@ -1,0 +1,60 @@
+// Undertow: the Tide-Well. story/islands/02_port_brass.md section 9, room 4.
+// Whoever comes in has to pass the neck of the room, and so `boss_line`. Behind it there is room for everybody.
+family undertow_clockworks
+music mus_undertow
+
+ground
+GGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGggppppppppggGGGGGGG
+GGGGGgggppppppppppgggGGGGG
+GGGGggggppppppppppggggGGGG
+GGGgggggppppppppppgggggGGG
+GGGgggggppppppppppgggggGGG
+GGGggggggppppppppggggggGGG
+GGGggggggggggggggggggggGGG
+GGGggggggggggggggggggggGGG
+GGGGggggggggggggggggggGGGG
+GGGGGggggggggggggggggGGGGG
+GGGGGGGggggggggggggGGGGGGG
+GGGGGGGGGGggggggGGGGGGGGGG
+GGGGGGGGGGggggggGGGGGGGGGG
+GGGGGGGGGGGGggGGGGGGGGGGGG
+GGGGGGGGGGGGggGGGGGGGGGGGG
+GGGGGGGGGGGGggGGGGGGGGGGGG
+
+objects
+spawn from_canal 12 17 up
+exit to_canal 12 19 2 1 map_undertow_canal from_well
+trigger boss_line 10 15 6 1 if=corin_joined,!core_port_brass_awake
+
+flat seal 9 10 8 5 seal
+stand cradle_asleep 12 8 2 1 cradle:asleep if=!core_port_brass_awake
+stand cradle_awake 12 8 2 1 cradle:awake if=core_port_brass_awake,!core_port_brass_lent
+stand cradle_empty 12 8 2 1 cradle:empty if=core_port_brass_lent
+stand siphon_running 12 8 2 1 siphon:running if=!core_port_brass_awake
+stand siphon_broken 12 8 2 1 siphon:broken if=core_port_brass_awake
+stand crane 2 8 8 1 crane:watching if=!core_port_brass_awake
+stand crane_eye 2 8 8 1 crane_eye if=!core_port_brass_awake
+stand crane_still 2 8 8 1 crane:still if=core_port_brass_awake
+look siphon_mark 12 9 2 1
+look well_water 14 9 3 1
+prop fallen_vault 5 6 2 1 rubble
+flat floor_pipe 19 8 3 1 floor_pipe
+flat puddle_a 5 11 2 1 puddle
+flat moss_a 18 12 2 1 moss
+flat moss_b 3 8 2 1 moss_b
+flat puddle_b 13 16 1 1 puddle_b
+stand lamp_a 21 5 1 1 lamp
+stand lamp_a_light 21 5 1 1 lamp_light
+stand lamp_b 4 5 1 1 lamp
+stand lamp_b_light 4 5 1 1 lamp_light
+
+prop post_a 7 13 1 1 lamp_post
+stand post_a_light 7 13 1 1 post_light
+prop post_b 18 13 1 1 lamp_post
+stand post_b_light 18 13 1 1 post_light
+
+prop riser_a 20 5 1 1 riser

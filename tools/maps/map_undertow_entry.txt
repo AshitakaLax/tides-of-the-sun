@@ -1,0 +1,80 @@
+// Undertow: the Bell Cellar. story/islands/02_port_brass.md section 9, room 1.
+// The iron stair comes down from the bell tower. Two ways lead from it to the pump room: through the door, or
+// around through the store. Parrots sit in both, and a third flock can be left alone.
+family undertow_clockworks
+music mus_undertow
+
+ground
+GGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGG
+GGggggggggGGgggggggggggGG
+GGggggggggGGgggggggggggGG
+GGgggggggggggggvvvvggggGG
+GGgggggggggggggvvvvgggggg
+GGgggggggggggggvvvvgggggg
+GGggggggggGGgggvvvvggggGG
+GGggggggggGGgggggggggggGG
+GGGGgggGGGGGGGGGGGGgggGGG
+GGGGgggGGGGGGGGGGGGgggGGG
+GGGGgggGGGGGGGGGGGGgggGGG
+GGGgggggggggggggggggggGGG
+GGGgggggggggggggggggggGGG
+GGGgggggggggggggggggggGGG
+GGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGG
+
+objects
+spawn from_tower 4 9 down
+spawn from_gears 23 9 left
+exit to_tower 4 8 1 1 map_bell_tower from_undertow
+exit to_gears 24 8 1 2 map_undertow_gears from_entry
+
+flat sump_wheel 15 7 4 4 deep_gear_small
+prop iron_stair 3 7 3 1 iron_stair
+prop bell_ropes 7 5 3 1 bell_ropes
+prop pump 13 5 4 1 pump
+prop boiler 18 5 4 1 boiler
+stand boiler_glow 18 5 4 1 boiler_light
+stand gauges 17 4 1 1 gauges
+stand pipes_a 5 4 4 1 pipes
+stand steam_a 21 3 1 1 steam
+stand lamp_a 2 4 1 1 lamp
+stand lamp_a_light 2 4 1 1 lamp_light
+stand lamp_b 12 4 1 1 lamp
+stand lamp_b_light 12 4 1 1 lamp_light
+
+prop post_a 14 11 1 1 lamp_post
+stand post_a_light 14 11 1 1 post_light
+prop post_b 19 7 1 1 lamp_post
+stand post_b_light 19 7 1 1 post_light
+
+stand pipes_c 9 14 4 1 pipes
+stand pipes_d 13 14 3 1 pipes_knot
+stand wall_wheel 16 14 2 1 wall_gear_small
+prop broken_wall 7 15 2 1 broken_wall
+prop crates_a 9 17 2 1 crates
+prop barrel_a 3 17 1 1 barrel
+prop barrel_b 4 17 1 1 barrel
+prop barrel_c 21 11 1 1 barrel
+prop riser_a 22 5 1 1 riser
+prop barrel_d 2 11 1 1 barrel
+prop tool_box 18 15 1 1 tools
+stand lamp_d 12 14 1 1 lamp
+stand lamp_d_light 12 14 1 1 lamp_light
+stand lamp_e 18 14 1 1 lamp
+stand lamp_e_light 18 14 1 1 lamp_light
+
+flat puddle_a 7 10 2 1 puddle
+flat puddle_b 14 16 2 1 puddle
+flat puddle_c 20 13 1 1 puddle_b
+flat moss_a 2 5 2 1 moss
+flat moss_b 5 16 2 1 moss_b
+flat moss_c 20 17 2 1 moss
+flat floor_pipe 15 17 3 1 floor_pipe
+
+fight enc_pb_03 11 8
+fight enc_pb_03 12 16
+fight enc_pb_03 21 6
