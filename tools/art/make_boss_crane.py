@@ -1,6 +1,7 @@
 """The Crane Colossus: a harbor crane that has reached down through the ceiling of the Tide-Well.
 
-Its mast comes in at the top of the frame, so the picture is as tall as the floor of a battle is low. A lamp
+Its mast comes in at the top of the frame, which reaches the top of the screen. The end of its jib is where
+the rope of the hook begins: the hook is a fighter of its own and hangs at (154, 24) of this frame. A lamp
 is its eye, a gull has kept its nest on the roof of the winch house, and the door of the winch has the mark
 that is on every siphon. In battle it faces right. Rows: idle, attack, hurt and defeat, three times:
 shut; with the winch open and cargo on the rope; and tilted, steaming and without its armor. When it is
@@ -33,6 +34,18 @@ GLASS = {"red": RED, "hot": [RAMP["red"][1], RAMP["red"][2], RAMP["amber"][2], R
          "off": [IRON[0], FAR[1], FAR[2], IRON[2], IRON[3]], "gold": RAMP["amber"]}
 PIVOT = (56, 108)  # the middle of the winch house
 
+FLAKE = """
+..xxx...
+.xxxxxx.
+xxyyxxxx
+.xxxyy..
+..xx....
+"""
+FLAKE_SMALL = """
+.xx..
+xxxxx
+.yxx.
+"""
 NEST = """
 ..................
 ..n..n.nn..n..n...
@@ -68,9 +81,9 @@ class Crane:
     phase: int = 0
     move: Point = (0, 0)
     tilt: float = 0  # how far the winch house leans, nose down
-    tip: Point = (134, 28)  # the end of the jib
-    load: Point | None = (135, 86)  # what hangs from it: an iron weight, or a crate in phase 1
-    crate: bool | None = None
+    tip: Point = (146, 24)  # the end of the jib
+    load: Point = (121, 60)  # what hangs from its second pulley
+    kind: str = "weight"  # weight, crate, empty or frayed
     slack: bool = False  # the rope hangs loose
     lamp: Point = (0, 0)  # moved from its place
     glass: str = "red"
@@ -134,7 +147,7 @@ def draw(p: Crane) -> np.ndarray:
     # Legs, ballast and the far side.
     layers += leg(at(42, 126), (46, GROUND - 4), True) + leg(at(78, 124), (84, GROUND - 4), True)
     x0, y0 = at(58, 128)
-    stone = poly(SIZE, [(x0 - 13, y0), (x0 + 13, y0), (x0 + 12, y0 + 16), (x0 - 12, y0 + 16)])
+    stone = poly(SIZE, [(x0 - 13, y0), (x0 + 13, y0), (x0 + 12, min(y0 + 16, GROUND)), (x0 - 12, min(y0 + 16, GROUND))])
     block = bulk(stone, ROCK, deep=3, lit=2)
     layers.append(lined(block))
     layers.append(beam(SIZE, (x0 - 14, y0 + 8), (x0 + 14, y0 + 8), 3, "iron"))
@@ -146,7 +159,10 @@ def draw(p: Crane) -> np.ndarray:
     layers.append(gear(SIZE, at(22, 83), 9.4, 10, -p.turn * 1.6, "dark_brass", deep=2.4))
 
     layers += house(p, at)
-    layers += leg(at(34, 126), (24, GROUND), False) + leg(at(84, 125), (100, GROUND), False)
+    for hip, foot in ((at(34, 126), (24, GROUND)), (at(84, 125), (100, GROUND))):
+        layers += leg(hip, foot, False)
+        layers.append(lined(bulk(ball(SIZE, hip, 6), DARK, deep=2, lit=1)))
+        layers.append(bolts(SIZE, [(hip[0] - 1, hip[1] - 1)]))
     layers += head(p, at)
 
     out = pixel.stack(layers, LINE)
@@ -159,32 +175,41 @@ def jib(p: Crane, at) -> list[np.ndarray]:
     layers = []
     tx, ty = p.tip
     layers += lattice((at(56, 70), (tx - 3, ty - 2)), (at(78, 72), (tx + 2, ty + 5)), 5, 2.8, 4)
-    # The rope runs up from the winch, over the pulley and down.
+    # One rope runs from the winch to the end of the jib, another down from its second pulley.
     layers.append(rope(SIZE, [at(52, 68), (tx - 2, ty - 7)], 1.8))
-    if p.load:
-        lx, ly = p.load
-        crate = p.phase == 1 if p.crate is None else p.crate
-        end = (lx, ly - (13 if crate else 10))
-        mid = [((tx + 6 + end[0]) / 2 + 5, (ty + end[1]) / 2 + 3)] if p.slack else []
-        layers.append(rope(SIZE, [(tx + 6, ty + 1), *mid, end], 2))
-        layers += cargo_box((lx, ly), end) if crate else weight((lx, ly))
+    layers += pulley(p.tip, 8, p.turn * 1.4)
+    root = at(67, 71)
+    px, py = root[0] + (tx - root[0]) * 0.66, root[1] + (ty - root[1]) * 0.66
+    lx, ly = p.load
+    end = (lx, ly - {"weight": 9, "crate": 14, "empty": 4, "frayed": 0}[p.kind])
+    line = [(px, py), ((px + end[0]) / 2 + 5, (py + end[1]) / 2 + 3), end] if p.slack else [(px, py), end]
+    layers.append(rope(SIZE, line, 2))
+    if p.kind == "weight":
+        layers += weight(p.load)
+    elif p.kind == "crate":
+        layers += cargo_box(p.load, end)
+    elif p.kind == "empty":
+        layers.append(lined(flat(ball(SIZE, (lx, ly - 1), 3.4) & ~ball(SIZE, (lx, ly - 1), 1.6), STEEL[2])))
     else:
-        end = (tx + 5 + (p.turn % 7), ty + 34)
-        layers.append(rope(SIZE, [(tx + 6, ty + 1), (tx + 8, ty + 18), end], 2))
-        for dx in (-2, 0, 2):  # frayed
-            layers.append(flat(tube(SIZE, [end, (end[0] + dx, end[1] + 4)], [1, 1]), RAMP["canvas"][3]))
-    layers.append(gear(SIZE, (tx, ty), 8.4, 10, p.turn * 1.4, "brass", deep=2, hub="steel"))
-    layers.append(lined(bulk(tube(SIZE, [(tx - 5, ty + 6), (tx, ty), (tx + 4, ty - 5)], [3, 5, 3]), IRON, deep=1, lit=1)))
-    layers.append(bolts(SIZE, [(tx - 1, ty - 1)]))
+        for dx in (-3, -1, 1, 3):
+            layers.append(flat(tube(SIZE, [end, (end[0] + dx, end[1] + 4 - abs(dx) * 0.5)], [1, 1]), RAMP["canvas"][3]))
+    layers += pulley((px, py), 6, -p.turn)
     return layers
+
+
+def pulley(c: Point, r: float, turn: float) -> list[np.ndarray]:
+    x, y = c
+    big = r > 7
+    return [gear(SIZE, c, r, 10 if big else 8, turn, "brass", deep=2 if big else 1.6, hub="steel"),
+            lined(bulk(tube(SIZE, [(x - r * 0.6, y + r * 0.7), (x, y), (x + r * 0.5, y - r * 0.6)], [3, 4.6, 3]), IRON, deep=1, lit=1)), bolts(SIZE, [(x - 1, y - 1)])]
 
 
 def weight(c: Point) -> list[np.ndarray]:
     """An iron weight, as heavy as three people."""
-    mask = ball(SIZE, c, 10)
+    mask = ball(SIZE, c, 8.4)
     img = bulk(mask, IRON, deep=4, lit=2)
-    pixel.paint(img, ball(SIZE, (c[0] - 4, c[1] - 4), 2), STEEL[3])
-    ring = ball(SIZE, (c[0], c[1] - 11), 3.6) & ~ball(SIZE, (c[0], c[1] - 11), 1.7)
+    pixel.paint(img, ball(SIZE, (c[0] - 3.4, c[1] - 3.4), 1.7), STEEL[3])
+    ring = ball(SIZE, (c[0], c[1] - 9.4), 3.4) & ~ball(SIZE, (c[0], c[1] - 9.4), 1.6)
     band = mask & (np.abs(np.arange(H)[:, None] + 0.5 - c[1] - 1.5) < 2)
     pixel.paint(img, band, DARK[2])
     pixel.paint(img, band & ~pixel.shift(band, 0, 1), DARK[3])
@@ -195,7 +220,7 @@ def weight(c: Point) -> list[np.ndarray]:
 def cargo_box(c: Point, hang: Point) -> list[np.ndarray]:
     """A crate in a sling."""
     lean = (c[0] - hang[0]) * 1.2
-    corners = turned([(-10, -8), (10, -8), (10, 9), (-10, 9)], c, -lean)
+    corners = turned([(-9.6, -8), (9.6, -8), (9.6, 8.6), (-9.6, 8.6)], c, -lean)
     mask = poly(SIZE, corners)
     wood = RAMP["wood"]
     img = bulk(mask, wood, deep=2, lit=1)
@@ -234,10 +259,10 @@ def house(p: Crane, at) -> list[np.ndarray]:
     else:
         layers.append(lined(img))
         layers += plate(go([(78, 78), (95, 76), (98, 100), (96, 129), (82, 130), (79, 104)]), [at(82, 82), at(91, 81), at(83, 125), at(92, 124), at(82, 104)])
+        glow = {"red": RED[2], "hot": RED[2], "dim": RED[1], "gold": RAMP["amber"][3], "off": INSIDE}[p.glass]
         for k in range(3):  # a grille below the lamp, like teeth
-            a, b = at(84, 107 + k * 5), at(94, 106.4 + k * 5)
-            layers.append(flat(tube(SIZE, [a, b], [2.2, 2.2]), INSIDE))
-            layers.append(flat(tube(SIZE, [(a[0] + 1, a[1]), (b[0] - 1, b[1])], [1, 1]), {"red": RED[2], "hot": RED[2], "dim": RED[1], "gold": RAMP["amber"][3], "off": INSIDE}[p.glass]))
+            x, y = at(84, 105 + k * 5)
+            layers.append(stamp(SIZE, "kkkkkkkkkk\nkrrrrrrrrk\nkkkkkkkkkk", {"k": INSIDE, "r": glow}, x, y, line=False))
     if p.plates > 1:
         layers += plate(go([(22, 78), (36, 78), (34, 92), (23, 94)]), [at(25, 82), at(32, 81), at(25, 90)])
         layers += plate(go([(23, 118), (34, 116), (40, 131), (24, 133)]), [at(26, 121), at(27, 129), at(35, 128)])
@@ -253,10 +278,10 @@ def house(p: Crane, at) -> list[np.ndarray]:
     pixel.paint(img, eave, MINT[1])
     pixel.paint(img, roof & ~pixel.shift(roof, 0, 2), MINT[3])
     pixel.paint(img, roof & ~pixel.shift(roof, 0, 1), MINT[4])
-    for x, y, r in ((40, 78, 3.4), (76, 70, 3), (22, 84, 2.4), (93, 77, 2.6)):  # bare wood where paint has flaked
-        flake = ball(SIZE, at(x, y), r) & roof
-        pixel.paint(img, flake, TIMBER[2])
-        pixel.paint(img, flake & ~pixel.shift(flake, 1, 1), TIMBER[1])
+    for x, y, rows in ((38, 76, FLAKE), (70, 67, FLAKE_SMALL), (90, 73, FLAKE_SMALL), (22, 80, FLAKE_SMALL)):  # bare wood where paint has flaked
+        flake = stamp(SIZE, rows, {"x": TIMBER[2], "y": TIMBER[1]}, *at(x, y), line=False)
+        flake[~roof] = 0
+        pixel.over(img, flake)
     layers.append(lined(img))
     if p.gull:
         nx, ny = at(34, 68)
@@ -279,7 +304,7 @@ def plate(points: list[Point], rivets: list[Point]) -> list[np.ndarray]:
 def door_face(c: Point, r: float) -> list[np.ndarray]:
     face = ball(SIZE, c, r)
     img = bulk(face, DARK, deep=2, lit=2, glint=False)
-    return [lined(img), mark(SIZE, c, r * 0.56, DARK[0], RED[2])]
+    return [lined(img), mark(SIZE, c, r * 0.6, DARK[0], RED[2])]
 
 
 def winch(p: Crane, at) -> list[np.ndarray]:
@@ -359,7 +384,7 @@ def extras(out: np.ndarray, p: Crane, at) -> None:
     if p.trail:
         mask = np.zeros((H, W), bool)
         n = len(p.trail)
-        mask |= tube(SIZE, list(p.trail), [1 + 6 * (i / (n - 1)) for i in range(n)])
+        mask |= tube(SIZE, list(p.trail), [1 + 7 * (i / (n - 1)) for i in range(n)])
         free = mask & (out[..., 3] == 0)
         pixel.paint(out, free, RAMP["cream"][3])
         pixel.paint(out, free & ~pixel.shift(mask, 1, 2), RAMP["coral_gold"][3])
@@ -398,11 +423,54 @@ def squashed(img: np.ndarray, c: Point, dx: float, by: float) -> np.ndarray:
 
 
 def poses() -> list[list[Crane]]:
-    rows: list[list[Crane]] = []
     a = Crane()
-    rows.append([a, replace(a, move=(0, 1), tip=(134, 29), load=(138, 87), turn=6, lamp=(0, 1)), replace(a, move=(0, 2), tilt=1, tip=(134, 30), load=(136, 89), turn=12, lamp=(1, 1)),
-                 replace(a, move=(0, 1), tip=(134, 29), load=(132, 88), turn=18, lamp=(1, 0))])
+    idle = [a, replace(a, move=(0, 1), load=(123, 60), turn=6, lamp=(0, 1)), replace(a, move=(0, 2), tilt=1, load=(122, 61), turn=12, lamp=(1, 1)), replace(a, move=(0, 1), load=(119, 60), turn=18, lamp=(1, 0))]
+    attack = [replace(a, move=(-6, 1), tilt=-6, tip=(142, 20), load=(94, 40), turn=30, lamp=(-3, -2)),
+              replace(a, move=(1, 2), tilt=3, tip=(148, 28), load=(140, 84), turn=60, lamp=(2, 0), lid="wide", trail=((92, 60), (108, 76), (124, 84), (140, 84))),
+              replace(a, move=(7, 4), tilt=8, tip=(151, 34), load=(146, 147), turn=80, lamp=(2, 3), burst=(146, 15), trail=((143, 74), (149, 92), (150, 112), (147, 132)), gull="up"),
+              replace(a, move=(3, 2), tilt=3, tip=(148, 27), load=(140, 92), turn=88, lamp=(1, 2))]
+    hurt = [replace(a, move=(-7, -1), tilt=-8, tip=(140, 20), load=(134, 50), turn=-8, lamp=(-5, -4), lid="shut", gull="up", sparks=((122, 66), (74, 84), (30, 118), (104, 112)), flying=((134, 96, 30), (126, 112, -50))),
+            replace(a, move=(-3, 1), tilt=-3, tip=(144, 23), load=(114, 60), turn=-4, lamp=(-2, 0), gull="up", sparks=((112, 72),))]
+    rows = [idle, attack, hurt, defeat(a)]
+
+    # The winch stands open and cargo swings on the rope.
+    b = replace(a, phase=1, door="open", kind="crate", load=(116, 62))
+    rows.append([b, replace(b, move=(0, 1), load=(123, 63), turn=16, lamp=(0, 1)), replace(b, move=(1, 2), tilt=1, load=(128, 61), turn=32, lamp=(1, 1)), replace(b, move=(0, 1), load=(122, 63), turn=48, lamp=(1, 0))])
+    rows.append([replace(b, move=(-5, 1), tilt=-6, tip=(142, 20), load=(106, 44), turn=80, lamp=(-3, -3), lid="wide"),
+                 replace(b, move=(2, 2), tilt=3, tip=(148, 28), load=(140, 66), turn=120, lamp=(1, 0), trail=((104, 62), (116, 72), (128, 74), (138, 68))),
+                 replace(b, move=(6, 3), tilt=6, tip=(150, 31), load=(130, 44), kind="empty", slack=True, turn=170, lamp=(3, 2), gull="up"),
+                 replace(b, move=(3, 2), tilt=3, tip=(148, 27), load=(126, 64), kind="empty", turn=200, lamp=(2, 1))])
+    rows.append([replace(b, move=(-7, -1), tilt=-8, tip=(140, 20), load=(136, 54), turn=-20, lamp=(-5, -4), lid="shut", gull="up", sparks=((122, 66), (60, 92), (30, 118), (104, 112)), flying=((134, 96, 30), (120, 116, -50), (18, 74, 70))),
+                 replace(b, move=(-3, 1), tilt=-3, tip=(144, 23), load=(108, 60), turn=-10, lamp=(-2, 0), gull="up", sparks=((112, 72),))])
+    rows.append(defeat(b))
+
+    # Tilted and hot, its armor gone, the rope torn.
+    c = replace(a, phase=2, door="open", kind="frayed", glass="hot", plates=0, tilt=7, move=(2, 3), load=(118, 62), gull="up")
+    rows.append([replace(c, steam=clouds(0)), replace(c, move=(4, 5), tilt=8, load=(125, 60), turn=25, lamp=(1, 2), steam=clouds(1), gull="sit"), replace(c, move=(2, 6), tilt=6, load=(121, 63), turn=50, lamp=(3, 1), steam=clouds(2)),
+                 replace(c, move=(0, 4), tilt=5, load=(112, 61), turn=75, lamp=(0, -1), steam=clouds(3), gull="sit")])
+    rows.append([replace(c, move=(-8, 0), tilt=-9, tip=(132, 12), load=(104, 46), turn=110, lamp=(-4, -5), lid="wide", steam=clouds(1)),
+                 replace(c, move=(5, 5), tilt=9, tip=(155, 74), load=(142, 66), turn=150, lamp=(-2, 2), steam=clouds(2), trail=((134, 6), (148, 22), (156, 42), (157, 62))),
+                 replace(c, move=(9, 8), tilt=14, tip=(148, 146), load=(130, 142), slack=True, turn=180, lamp=(-10, -6), burst=(146, 21), steam=clouds(3), sparks=((156, 122), (134, 128))),
+                 replace(c, move=(5, 6), tilt=9, tip=(152, 84), load=(134, 92), turn=190, lamp=(-2, 0), steam=clouds(0))])
+    rows.append([replace(c, move=(-6, 1), tilt=-3, tip=(140, 20), load=(130, 56), turn=-20, lamp=(-6, -5), lid="shut", sparks=((122, 66), (60, 92), (84, 104), (30, 118), (108, 116)), steam=clouds(2), flying=((134, 96, 30), (120, 116, -50), (18, 74, 70))),
+                 replace(c, move=(-1, 4), tilt=3, tip=(144, 23), load=(108, 60), turn=-10, lamp=(-3, 0), sparks=((112, 72), (82, 112)), steam=clouds(3))])
+    rows.append(defeat(c))
     return rows
+
+
+def clouds(k: int) -> tuple[tuple[float, float, float], ...]:
+    """Steam from its joints, which rises and grows over four frames."""
+    return tuple((x + math.sin(k + i) * 2, y - (k * 5 + i * 7) % 20, 2 + ((k * 5 + i * 7) % 20) * 0.16) for i, (x, y) in enumerate(((8, 84), (13, 80), (100, 62), (105, 58), (62, 58))))
+
+
+def defeat(a: Crane) -> list[Crane]:
+    """A last jerk, then the knees give way, the jib comes down and the door with the mark falls off."""
+    few = min(a.plates, 1)
+    down = replace(a, move=(0, 19), tilt=3, tip=(150, 148), kind="frayed", load=(130, 150), slack=True, turn=20, lamp=(6, 18), glass="dim", lid="sad", door="down", plates=few, gull=None, steam=((90, 74, 3), (94, 66, 2.4)))
+    return [replace(a, move=(-4, 0), tilt=-5, tip=(144, 22), turn=-16, lamp=(-3, -6), glass="dim", lid="wide", gull="up", sparks=((116, 70), (70, 80), (28, 108), (96, 118), (140, 34)), steam=((100, 66, 4), (106, 56, 3))),
+            replace(a, move=(3, 11), tilt=8, tip=(154, 90), kind="frayed", load=(136, 112), slack=True, turn=-30, lamp=(2, 10), glass="off", lid="shut", door="falling", plates=few, gull=None,
+                    sparks=((116, 82), (40, 88), (90, 112)), flying=((20, 72, 40), (140, 124, -30), (108, 60, 70)), steam=((14, 88, 4), (100, 70, 5))),
+            down, replace(down, glass="gold", lid="calm", gull="sit", steam=())]
 
 
 def main() -> None:

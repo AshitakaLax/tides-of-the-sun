@@ -193,11 +193,13 @@ def mark(size: Size, at: Point, r: float, ink: str, strike: str) -> np.ndarray:
     pixel.paint(img, wheel, ink)
     yy, xx = np.mgrid[0:size[1], 0:size[0]]
     dx, dy = xx + 0.5 - at[0], yy + 0.5 - at[1]
-    lid = np.clip(1 - (np.abs(dx) / (r * 0.68)) ** 1.7, 0, 1)
-    eye = (lid > 0) & (np.abs(dy) <= r * 0.44 * lid)
+    lid = np.clip(1 - (np.abs(dx) / (r * 0.72)) ** 1.8, 0, 1)
+    eye = (lid > 0) & (np.abs(dy) <= r * 0.48 * lid)
+    pixel.paint(img, eye, RAMP["cream"][3])
     pixel.paint(img, eye & ~(pixel.shift(eye, 0, 1) & pixel.shift(eye, 0, -1)), ink)
-    pixel.paint(img, ball(size, at, max(r * 0.2, 1)), ink)
-    pixel.paint(img, tube(size, [polar(at, 135, r + 2.4), polar(at, -45, r + 2.4)], [1.7, 1.7]), strike)
+    pixel.paint(img, ball(size, at, max(r * 0.24, 1)), ink)
+    for wide, color in ((3.4, ink), (1.7, strike)):
+        pixel.paint(img, tube(size, [polar(at, 135, r + 2.4), polar(at, -45, r + 2.4)], [wide, wide]), color)
     return img
 
 
