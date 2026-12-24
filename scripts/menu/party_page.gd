@@ -50,6 +50,6 @@ func _choose(i: int) -> void:
 	else:
 		GameSession.party.swap(_chosen, i)
 		_chosen = -1
-		Sound.play("equip")
+		Sound.play("menu_confirm")
 	rebuild()
 	(find_child(GameSession.party.members[i].id, true, false) as Button).grab_focus()

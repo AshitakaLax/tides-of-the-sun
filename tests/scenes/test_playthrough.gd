@@ -51,6 +51,38 @@ func test_the_story_with_every_quest() -> void:
 	_check_everything_seen(player, "port_brass", [])
 
 
+## Saves that milestone 1 wrote, in the middle of Verbena Cay and after its end, with and without
+## the quests. Each goes on from where it was, and the two finished ones go on to Port Brass.
+func test_saves_from_milestone_1_go_on() -> void:
+	for slot: String in ["slot_1", "slot_2", "slot_3"]:
+		var old := SaveFile.read("res://tests/saves/milestone_1", slot)
+		var was := GameSession.save_dir
+		GameSession.save_dir = "res://tests/saves/milestone_1"
+		check(GameSession.load_save(slot), slot + " loads")
+		GameSession.save_dir = was
+		equal(GameSession.map, old["map"], slot + " is where it was")
+		equal(GameSession.bag.marks, int(old["bag"]["marks"]), slot + " has its marks")
+		equal(GameSession.flags.size(), (old["flags"] as Array).size(), slot + " has its flags")
+		equal(GameSession.party.members.size(), 4, slot + " has everybody")
+		for i: int in 4:
+			equal(GameSession.party.members[i].level, int(old["party"][i]["level"]), slot + " has their levels")
+		var player := show(ScriptedPlayer.new()) as ScriptedPlayer
+		await player.begin()
+		if slot == "slot_1":
+			await player.enter("skiff")
+			equal(player.world.map.id, "map_cave_landing", "the story goes on")
+		else:
+			if player.world.map.id != "map_lantern_cove":
+				await player.enter("skiff")
+			player.answers["Where to?"] = 1
+			await player.enter("skiff")
+			await _the_chase(player)
+			check(GameSession.party.has("tessa"), slot + " has met Tessa")
+		equal(player.problems, PackedStringArray(), slot)
+		player.queue_free()
+		await tree.process_frame
+
+
 func _check_everything_seen(player: ScriptedPlayer, island: String, later: Array[String]) -> void:
 	for id: String in Content.ids("chests"):
 		if Content.map(Content.chest(id).map).island == island and not later.has(id):
