@@ -136,5 +136,15 @@ HARBOR_PEOPLE = {
 }
 RAMPS |= HARBOR_PEOPLE
 for _ramp in HARBOR_PEOPLE.values():
+# Lane "corin": his hair, sailor's coat and its embroidery, vest and trousers. No crimson before b16.
+CORIN = {
+    "hair_ink": ["#13111c", "#252331", "#383649", "#5a5873", "#8f90b0"],
+    "harbor_coat": ["#111a28", "#1f2f3d", "#304656", "#4c6a7a"],
+    "harbor_teal": ["#122f3a", "#255662", "#377c84", "#7fc8bd"],
+    "harbor_vest": ["#231e2b", "#46424f", "#65606d", "#8d8893"],
+    "harbor_slops": ["#241d28", "#3e343c", "#574a50", "#776a6c"],
+}
+RAMPS |= CORIN
+for _ramp in CORIN.values():
     for _shade in _ramp:
         LINE_OF.setdefault(rgb(_shade), _ramp[0])
