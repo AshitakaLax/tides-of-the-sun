@@ -1,0 +1,206 @@
+// Temple of Two Hands: the Left Hand, water and vines. story/islands/03_mistwood_isle.md section 9, room 3.
+//
+// Three water wheels, turned by hand once; then the stream keeps them going. Each has a sign, and everything in the
+// other hand that belongs to it wears the same one:
+//   wheel_1 wave   the lily pads to the first bridge;  Right Hand: gate_1, crystal_1
+//   wheel_2 leaf   all pads of the basin stay up;      Right Hand: gate_2, crystal_2
+//   wheel_3 sun    the lily pads to the last bridge;   Right Hand: gate_3, crystal_3, and the mirrors let go again
+// The bridges are vines that grow when the light of the Right Hand reaches their seed pod: vine_bridge_1 to 3.
+// In the basin before wheel_2 one dial, `pads`, holds two rows of pads: 1 lifts the right one, 0 the left one. There is a
+// hand wheel for it on the bank and one on the island.
+// Nothing that somebody can stand on ever goes away: a mirror whose light has woken a pod holds fast, and
+// both pad wheels are farther from the pads than the party is long.
+family temple_of_two_hands
+music mus_temple
+
+ground
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWW~~~~~KKKKKKKKKKKKKKKKKKK~~~~~WWW
+WWW~~~~~KKKKKKKKKKKKKKKKKKK~~~~~WWW
+WWW~~~~~KKKKKKKKKKKKKKKKKKK~~~~~WWW
+WWWWWWWWWWWW~~~~~~~~~~~~WWWWWWWWWWW
+WWWWWWWWWWWW~~~~~~~~~~~~WWWWWWWWWWW
+WWWWWWWWWWWW~~~~~~~~~~~~WWWWWWWWWWW
+WWWWWWWWWWWW~~~~~~~~~~~~WWWWWWWWWWW
+WWWKKKKKKKKK~~~KKKKK~~~~KKKKKKKKWWW
+WWWKKKKKKKKK~~~KKKKK~~~~KKKKKKKKWWW
+WWWKKKKKKKKK~~~~~~~~~~~~KKKKKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWW~~~~~WWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWW~~~~~WWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWW~~~~~WWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWW~~~~~WWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWKKKKKKKK~~~~~~~~~~~~~~~~KKKKKWWW
+WWWKKKKKKKK~~~~KKKKKK~~~~~~KKKKKWWW
+WWWKKKKKKKK~~~~KKKKKK~~~~~~KKKKKWWW
+WWWKKKKKKKK~~~~KKKKKK~~~~~~KKKKKWWW
+WWWKKKKKKKK~~~~KKKKKK~~~~~~KKKKKWWW
+WWWKKKKKKKK~~~~KKKKKK~~~~~~KKKKKWWW
+WWWKKKKKKKK~~~~~~~~~~~~~~~~KKKKKWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWW~~~~~WWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWW~~~~~WWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWW~~~~~WWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWW~~~~~WWW
+WWWKKKKKKKKKKKKKKKKKK~~~~~~KKKKKWWW
+WWWKKKKKKKKKKKKKKKKKK~~~~~~KKKKKWWW
+WWWKKKKKKKKKKKKKKKKKK~~~~~~KKKKKWWW
+WWWKKKKKKKKKKKKKKKKKK~~~~~~KKKKKWWW
+WWW~~~~KKKKKKKKKKKKKK~~~~~~KKKKKWWW
+WWW~~~~KKKKKKKKKKKKKK~~~~~~KKKKKWWW
+WWW~~~~KKKKKKKKKKKKKK~~~~~~KKKKKWWW
+WWW~~~~KKKKKKKKKKKKKK~~~~~~~~~~~WWW
+WWW~~~~KKKKKKKKKKKKKK~~~~~~~~~~~WWW
+WWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWW
+
+objects
+spawn from_hall 17 37 up
+spawn from_mural 17 3 down
+exit to_hall 16 39 3 1 map_temple_hall from_left
+exit to_mural 16 2 3 1 map_temple_mural from_left if=dial:wheel_3=1,dial:mirror_1=1,dial:mirror_2=1,dial:mirror_4=2
+
+// Where the bridges will hang.
+flat vine_end_1a 28 26 3 1 vine_stub:far
+flat vine_end_1b 28 29 3 1 vine_stub:near
+flat vine_end_2a 4 15 3 1 vine_stub:far
+flat vine_end_2b 4 18 3 1 vine_stub:near
+flat vine_end_3a 16 6 3 1 vine_stub:far
+flat vine_end_3b 16 9 3 1 vine_stub:near
+
+lever wheel_1 10 30 3 1 wheel_wave wheel_1 1 up
+flat pad_1a 21 34 2 2 lily_pad:low if=dial:wheel_1=0
+flat pad_1b 23 34 2 2 lily_pad:low if=dial:wheel_1=0
+flat pad_1c 25 34 2 2 lily_pad:low if=dial:wheel_1=0
+bridge pads_1a 21 34 2 2 lily_pad:high if=dial:wheel_1=1
+bridge pads_1b 23 34 2 2 lily_pad:high if=dial:wheel_1=1
+bridge pads_1c 25 34 2 2 lily_pad:high if=dial:wheel_1=1
+bridge vine_bridge_1 28 26 3 4 vine_bridge if=dial:wheel_1=1,dial:mirror_1=2,dial:wheel_2=0
+bridge vine_bridge_1 28 26 3 4 vine_bridge if=dial:wheel_2=1
+
+lever pads_right 31 23 1 1 pad_wheel pads 1 next if=dial:wheel_2=0
+lever pads_left 17 24 1 1 pad_wheel pads 1 next if=dial:wheel_2=0
+prop pads_right 31 23 1 1 pad_wheel:0 if=dial:wheel_2=1
+prop pads_left 17 24 1 1 pad_wheel:0 if=dial:wheel_2=1
+flat pad_2a 21 20 2 2 lily_pad:low if=dial:pads=0,dial:wheel_2=0
+flat pad_2b 23 20 2 2 lily_pad:low if=dial:pads=0,dial:wheel_2=0
+flat pad_2c 25 20 2 2 lily_pad:low if=dial:pads=0,dial:wheel_2=0
+bridge pads_2a 21 20 2 2 lily_pad:high if=dial:pads=1,dial:wheel_2=0
+bridge pads_2b 23 20 2 2 lily_pad:high if=dial:pads=1,dial:wheel_2=0
+bridge pads_2c 25 20 2 2 lily_pad:high if=dial:pads=1,dial:wheel_2=0
+bridge pads_2a 21 20 2 2 lily_pad:high if=dial:wheel_2=1
+bridge pads_2b 23 20 2 2 lily_pad:high if=dial:wheel_2=1
+bridge pads_2c 25 20 2 2 lily_pad:high if=dial:wheel_2=1
+flat pad_2d 11 20 2 2 lily_pad:low if=dial:pads=1,dial:wheel_2=0
+flat pad_2e 13 20 2 2 lily_pad:low if=dial:pads=1,dial:wheel_2=0
+bridge pads_2d 11 20 2 2 lily_pad:high if=dial:pads=0,dial:wheel_2=0
+bridge pads_2e 13 20 2 2 lily_pad:high if=dial:pads=0,dial:wheel_2=0
+bridge pads_2d 11 20 2 2 lily_pad:high if=dial:wheel_2=1
+bridge pads_2e 13 20 2 2 lily_pad:high if=dial:wheel_2=1
+lever wheel_2 8 19 3 1 wheel_leaf wheel_2 1 up
+bridge vine_bridge_2 4 15 3 4 vine_bridge if=dial:wheel_2=1,dial:mirror_2=2,dial:mirror_3=2,dial:wheel_3=0
+bridge vine_bridge_2 4 15 3 4 vine_bridge if=dial:wheel_3=1
+
+lever wheel_3 26 10 3 1 wheel_sun wheel_3 1 up
+flat pad_3a 20 10 2 2 lily_pad:low if=dial:wheel_3=0
+flat pad_3b 22 10 2 2 lily_pad:low if=dial:wheel_3=0
+bridge pads_3a 20 10 2 2 lily_pad:high if=dial:wheel_3=1
+bridge pads_3b 22 10 2 2 lily_pad:high if=dial:wheel_3=1
+bridge vine_bridge_3 16 6 3 4 vine_bridge if=dial:wheel_3=1,dial:mirror_1=1,dial:mirror_2=1,dial:mirror_4=2
+
+chest ch_mw_03 31 10 if=used:wheel_lifted
+prop fallen_wheel 30 10 2 1 fallen_wheel if=!used:wheel_lifted
+look heavy_wheel 30 10 2 1 if=!used:wheel_lifted
+fight enc_mw_04 18 31
+fight enc_mw_04 9 11
+fight enc_mw_04 30 12
+
+// Signs beside each wheel, and at each bridge the sign of the light it waits for.
+prop bridge_stone_1 27 30 1 1 stone_wave:dark
+stand bridge_stone_1_light 27 30 1 1 stone_wave_light if=dial:wheel_1=1,dial:mirror_1=2,dial:wheel_2=0
+stand bridge_stone_1_light 27 30 1 1 stone_wave_light if=dial:wheel_2=1
+prop bridge_stone_2 7 20 1 1 stone_leaf:dark
+stand bridge_stone_2_light 7 20 1 1 stone_leaf_light if=dial:wheel_2=1,dial:mirror_2=2,dial:mirror_3=2,dial:wheel_3=0
+stand bridge_stone_2_light 7 20 1 1 stone_leaf_light if=dial:wheel_3=1
+prop bridge_stone_3 15 11 1 1 stone_sun:dark
+stand bridge_stone_3_light 15 11 1 1 stone_sun_light if=dial:wheel_3=1,dial:mirror_1=1,dial:mirror_2=1,dial:mirror_4=2
+
+// To look at.
+stand bather 4 36 2 1 statue_bather
+look bather 6 35 1 2
+look clear_water 21 32 1 1
+look old_pads 21 24 1 1
+look last_gap 13 12 3 1
+
+// The door that both teams open together, and what else is on the walls and on the floor.
+stand door_mural 16 2 3 1 door_hands:shut
+stand door_mural 16 2 3 1 door_hands:open if=dial:wheel_3=1,dial:mirror_1=1,dial:mirror_2=1,dial:mirror_4=2
+stand cable_wall_1 3 2 4 1 cable_wall
+stand cable_wall_1_on 3 2 4 1 cable_wall_light
+stand relief_sun_2 9 2 3 1 relief_sun
+stand wall_light_3 14 2 1 1 wall_light
+stand wall_light_3_on 14 2 1 1 wall_light_on
+stand wall_light_4 20 2 1 1 wall_light
+stand wall_light_4_on 20 2 1 1 wall_light_on
+stand relief_wheel_5 23 2 3 1 relief_wheel
+stand cable_wall_6 28 2 4 1 cable_wall
+stand cable_wall_6_on 28 2 4 1 cable_wall_light
+stand cable_wall_7 3 9 4 1 cable_wall
+stand cable_wall_7_on 3 9 4 1 cable_wall_light
+stand relief_hands_8 8 9 3 1 relief_hands
+stand wall_light_9 24 9 1 1 wall_light
+stand wall_light_9_on 24 9 1 1 wall_light_on
+stand roots_wall_10 29 9 3 1 roots_wall
+stand wall_light_11 12 18 1 1 wall_light
+stand wall_light_11_on 12 18 1 1 wall_light_on
+stand relief_sun_12 15 18 3 1 relief_sun
+stand wall_light_13 20 18 1 1 wall_light
+stand wall_light_13_on 20 18 1 1 wall_light_on
+stand cable_wall_14 22 18 4 1 cable_wall
+stand cable_wall_14_on 22 18 4 1 cable_wall_light
+stand roots_wall_15 28 18 3 1 roots_wall
+stand cable_wall_16 4 29 4 1 cable_wall
+stand cable_wall_16_on 4 29 4 1 cable_wall_light
+stand wall_light_17 9 29 1 1 wall_light
+stand wall_light_17_on 9 29 1 1 wall_light_on
+stand relief_hands_18 14 29 3 1 relief_hands
+stand wall_light_19 19 29 1 1 wall_light
+stand wall_light_19_on 19 29 1 1 wall_light_on
+stand roots_wall_20 23 29 3 1 roots_wall
+flat sun_patch_0 12 33 4 3 sun_patch
+flat sun_patch_1 5 21 4 3 sun_patch_b
+flat sun_patch_2 5 11 4 3 sun_patch
+flat sun_patch_3 27 22 4 3 sun_patch_b
+flat cable_floor_4 17 14 3 1 cable_floor
+prop amber_leaf 27 25 1 1 amber_leaf
+prop amber_beetle 3 13 1 1 amber_beetle
+flat plant_0 9 3 1 1 tall_grass
+flat plant_1 24 3 1 1 orchid_b
+flat plant_2 10 5 1 1 orchid_b
+flat plant_3 11 5 1 1 tall_grass
+flat plant_4 12 5 1 1 flowers
+flat plant_5 25 5 1 1 fern
+flat plant_6 3 14 1 1 fern
+flat plant_7 4 14 1 1 tall_grass
+flat plant_8 22 14 1 1 tall_grass
+flat plant_9 24 14 1 1 flowers
+flat plant_10 30 14 1 1 flowers
+flat plant_11 31 14 1 1 fern
+flat plant_12 3 19 1 1 fern
+flat plant_13 16 20 1 1 flowers
+flat plant_14 15 24 1 1 tall_grass
+flat plant_15 20 24 1 1 fern
+flat plant_16 3 25 1 1 orchid
+flat plant_17 9 25 1 1 tall_grass
+flat plant_18 31 25 1 1 orchid
+flat plant_19 3 30 1 1 orchid_b
+flat plant_20 4 30 1 1 fern
+flat plant_21 8 30 1 1 flowers
+flat plant_22 18 30 1 1 tall_grass
+flat plant_23 31 30 1 1 fern
+flat plant_24 27 36 1 1 flowers
+flat plant_25 31 36 1 1 tall_grass
+flat plant_26 7 38 1 1 fern
+flat plant_27 8 38 1 1 tall_grass
+flat plant_28 18 38 1 1 orchid

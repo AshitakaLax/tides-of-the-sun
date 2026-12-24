@@ -369,7 +369,15 @@ FERNHOLLOW: dict[str, list[str]] = {}
 _add(FERNHOLLOW)
 HIGH_CEIBA: dict[str, list[str]] = {}
 _add(HIGH_CEIBA)
-TEMPLE: dict[str, list[str]] = {}
+TEMPLE: dict[str, list[str]] = {
+    "slab": ["#514a41", "#867c67", "#afa68b", "#c9c1a1", "#ebe4c8"],
+    "carved": ["#35363a", "#5f6057", "#85826f", "#a9a48a", "#d3ceb0"],
+    "temple_top": ["#0e1916", "#16241f", "#1f3329", "#2d4a38", "#4c7048"],
+    "temple_pit": ["#0a1718", "#112425", "#193332", "#254a43", "#3c6b5c"],
+    "clear_water": ["#12484f", "#1f6d70", "#2d8a86", "#55b0a1", "#c9f0df"],
+    "clear_shallow": ["#1f6d70", "#3b9c93", "#62bfac", "#96dcc6", "#e6fbee"],
+    "well_amber": ["#6e3418", "#a45a1c", "#c67a26", "#eda136", "#ffcb69"],
+}
 _add(TEMPLE)
 MISTWOOD_ROOMS: dict[str, list[str]] = {
     "room_shade": ["#0f1a18", "#1b2a24", "#2c4035", "#47604d"],  # the tops of the walls, darker than any room

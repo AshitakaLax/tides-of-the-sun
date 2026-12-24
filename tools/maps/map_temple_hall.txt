@@ -1,0 +1,200 @@
+// Temple of Two Hands: the Hall of Traps. story/islands/03_mistwood_isle.md section 9, room 2.
+//
+// The plates puff dust until Kate has joined, and send everybody back to the door. There is one way of 46 steps over plain
+// stone: at every fork Kate's muddy boots show the right branch. The wider prints are those of a young raptor. He is so
+// light that no plate minds him, and his trail runs over plates where the stone ends. That can be seen from the last safe cell.
+// Above the plates is Kate's camp: `meet_kate` lies across the opening, and rows 12 to 16 have room for everybody.
+// Above that is the landing of the two doors with `two_doors` across its opening.
+family temple_of_two_hands
+music mus_temple
+weather sun
+traps from_steps !kate_joined
+
+ground
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWKKKKKKKKKKKKKKKKKKKKKKKKKKKWWWW
+WWWWKKKKKKKKKKKKKKKKKKKKKKKKKKKWWWW
+WWWWKKKKKKKKKKKKKKKKKKKKKKKKKKKWWWW
+WWWWKKKKKKKKKKKKKKKKKKKKKKKKKKKWWWW
+WWWWWWWWWWWWWWKKKKKKKWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWKKKKKKKWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWKKKKKKKWWWWWWWWWWWWWW
+WWWKKKKKKKKKKKKKKKKKKKKKK,,,,,,,WWW
+WWWKKKKKKKKKKKKKKKKKKKKK,,,,,,,,WWW
+WWWKKKKKKKKKKKKKKKKKKKKK,,,,,,,,WWW
+WWWKKKKKKKKKKKKKKKKKKKKKK,,,,,,,WWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWWWWWWWWWWWWWKKKKKWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWKKKKKWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWKKKKKWWWWWWWWWWWWWWW
+WWWxxxKKxxxxxxxxxKxxxxxxxxxxxxxxWWW
+WWWxxxKxxxxxxxxxxKxxxxxxxxxxxxxxWWW
+WWWxxxKKKKKKKKKKKKxxxxxxxxxxxxxxWWW
+WWWxxxKxxxxxxxxxxxxxKKKxxxxxxxxxWWW
+WWWxxxKxxxxxxxxxxxxxKxxxxxxxxxxxWWW
+WWWxxxKKKKKKKKKKKKKKKxxxxxxxxxxxWWW
+WWWxxxxxxxxxxxxxxxxxKxxxxKKKKxxxWWW
+WWWxxxxxxKKKKKKKKKKKKxxxxKxxxxxxWWW
+WWWxxxxxxKxxxxxxxxxxxxxxxKxxxxxxWWW
+WWWxxxxxxKxxxxxxxxxxxxxxxKxxxxxxWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWW
+
+objects
+spawn from_steps 17 33 up
+spawn from_left 11 3 down
+spawn from_right 22 3 down
+exit to_steps 16 34 3 1 map_temple_steps from_hall
+exit to_left 10 2 4 1 map_temple_left_hand from_hall if=kate_joined
+exit to_right 21 2 4 1 map_temple_right_hand from_hall if=kate_joined
+trigger meet_kate 15 17 5 1
+trigger two_doors 14 6 7 1
+
+stand door_left 10 2 4 1 door_left:shut
+stand door_right 21 2 4 1 door_right:shut
+stand door_left 10 2 4 1 door_left:open if=kate_joined
+stand door_right 21 2 4 1 door_right:open if=kate_joined
+look left_door 10 2 4 1 if=!kate_joined
+look right_door 21 2 4 1 if=!kate_joined
+
+// The camp. She sits on the stool when she tells the statue about her day.
+prop listener 12 11 2 1 statue_listener
+prop stool 11 13 1 1 stool
+flat blanket 5 12 3 2 blanket
+prop pack 4 12 1 1 pack
+prop mango 8 11 1 1 mango
+flat mango_peel 8 14 1 1 mango_peel
+flat drawings 5 15 3 2 drawings
+flat chalk_circle 21 14 3 3 chalk_circle
+look blanket 5 12 3 2
+look mango_peel 8 14 1 1
+look drawings 5 15 3 2
+look chalk_circle 21 14 3 3
+prop hand_switch 21 17 1 1 hand_switch:on if=!kate_joined
+prop hand_switch 21 17 1 1 hand_switch:off if=kate_joined
+look first_plate 17 30 1 1
+prop hall_tree 28 12 1 1 tree
+flat sun_patch_a 25 14 4 3 sun_patch
+flat sun_patch_b 15 11 4 3 sun_patch_b
+flat sun_patch_c 7 4 4 3 sun_patch
+flat sun_patch_d 22 4 4 3 sun_patch_b
+prop amber_beetle 30 16 1 1 amber_beetle
+flat cable_floor_a 9 17 3 1 cable_floor
+flat cable_floor_b 26 33 3 1 cable_floor
+
+prop column_a 5 5 1 1 column
+prop column_b 29 5 1 1 column
+prop column_c 15 5 1 1 column_broken
+prop column_d 19 5 1 1 column
+prop column_e 4 33 1 1 column
+prop column_f 30 33 1 1 column_broken
+flat rubble_a 27 32 2 1 rubble
+flat plant_a 25 10 1 1 orchid
+flat plant_b 31 11 1 1 orchid_b
+flat plant_c 30 13 1 1 fern
+flat plant_d 25 13 1 1 flowers
+flat plant_e 26 12 1 1 fern
+flat plant_f 31 13 1 1 tall_grass
+flat plant_g 3 17 1 1 fern
+flat plant_h 3 10 1 1 orchid
+flat plant_i 31 17 1 1 fern
+flat plant_j 4 6 1 1 fern
+flat plant_k 30 6 1 1 orchid_b
+flat plant_l 5 31 1 1 tall_grass
+flat plant_m 31 31 1 1 fern
+flat plant_n 3 31 1 1 orchid_b
+flat plant_o 18 14 1 1 tall_grass
+flat plant_p 10 6 1 1 flowers
+
+// Boots on the way, claws on their own way.
+flat boots_0 17 33 1 1 footprint:up
+flat boots_1 16 32 1 1 footprint:left
+flat boots_2 14 32 1 1 footprint:left
+flat boots_3 12 32 1 1 footprint:left
+flat boots_4 10 32 1 1 footprint:left
+flat boots_5 9 31 1 1 footprint:up
+flat boots_6 9 30 1 1 footprint:up
+flat boots_7 9 28 1 1 footprint:right
+flat boots_8 11 28 1 1 footprint:right
+flat boots_9 13 28 1 1 footprint:right
+flat boots_10 15 28 1 1 footprint:right
+flat boots_11 17 28 1 1 footprint:right
+flat boots_12 19 28 1 1 footprint:right
+flat boots_13 20 28 1 1 footprint:up
+flat boots_14 20 27 1 1 footprint:up
+flat boots_15 20 26 1 1 footprint:left
+flat boots_16 19 26 1 1 footprint:left
+flat boots_17 17 26 1 1 footprint:left
+flat boots_18 15 26 1 1 footprint:left
+flat boots_19 13 26 1 1 footprint:left
+flat boots_20 11 26 1 1 footprint:left
+flat boots_21 9 26 1 1 footprint:left
+flat boots_22 7 26 1 1 footprint:left
+flat boots_23 6 26 1 1 footprint:up
+flat boots_24 6 25 1 1 footprint:up
+flat boots_25 6 23 1 1 footprint:right
+flat boots_26 8 23 1 1 footprint:right
+flat boots_27 10 23 1 1 footprint:right
+flat boots_28 12 23 1 1 footprint:right
+flat boots_29 14 23 1 1 footprint:right
+flat boots_30 16 23 1 1 footprint:right
+flat boots_31 17 23 1 1 footprint:up
+flat boots_32 17 22 1 1 footprint:up
+flat boots_33 17 19 1 1 footprint:up
+flat boots_34 17 17 1 1 footprint:up
+flat boots_35 15 15 1 1 footprint:left
+flat boots_36 13 14 1 1 footprint:left
+flat claws_37 19 32 1 1 raptor_print:right
+flat claws_38 21 32 1 1 raptor_print:right
+flat claws_39 23 32 1 1 raptor_print:right
+flat claws_40 25 31 1 1 raptor_print:up
+flat claws_41 25 29 1 1 raptor_print:up
+flat claws_42 25 27 1 1 raptor_print:right
+flat claws_43 27 27 1 1 raptor_print:right
+flat claws_44 28 25 1 1 raptor_print:up
+flat claws_45 27 23 1 1 raptor_print:left
+flat claws_46 25 22 1 1 raptor_print:left
+flat claws_47 22 22 1 1 raptor_print:left
+flat claws_48 19 21 1 1 raptor_print:left
+flat claws_49 18 18 1 1 raptor_print:up
+flat claws_50 19 27 1 1 raptor_print:up
+flat claws_51 13 25 1 1 raptor_print:left
+flat claws_52 5 24 1 1 raptor_print:up
+
+// On the walls.
+stand relief_sun_0 5 2 3 1 relief_sun
+stand wall_light_1 9 2 1 1 wall_light
+stand wall_light_1_on 9 2 1 1 wall_light_on
+stand wall_light_2 14 2 1 1 wall_light
+stand wall_light_2_on 14 2 1 1 wall_light_on
+stand relief_hands_3 16 2 3 1 relief_hands
+stand wall_light_4 20 2 1 1 wall_light
+stand wall_light_4_on 20 2 1 1 wall_light_on
+stand wall_light_5 25 2 1 1 wall_light
+stand wall_light_5_on 25 2 1 1 wall_light_on
+stand relief_wheel_6 27 2 3 1 relief_wheel
+stand cable_wall_7 4 9 4 1 cable_wall
+stand cable_wall_7_on 4 9 4 1 cable_wall_light
+stand relief_wheel_8 9 9 3 1 relief_wheel
+stand wall_light_9 13 9 1 1 wall_light
+stand wall_light_9_on 13 9 1 1 wall_light_on
+stand wall_light_10 21 9 1 1 wall_light
+stand wall_light_10_on 21 9 1 1 wall_light_on
+stand relief_sun_11 23 9 3 1 relief_sun
+stand roots_wall_12 27 9 3 1 roots_wall
+stand roots_wall_13 3 20 3 1 roots_wall
+stand relief_hands_14 8 20 3 1 relief_hands
+stand wall_light_15 13 20 1 1 wall_light
+stand wall_light_15_on 13 20 1 1 wall_light_on
+stand wall_light_16 21 20 1 1 wall_light
+stand wall_light_16_on 21 20 1 1 wall_light_on
+stand relief_wheel_17 23 20 3 1 relief_wheel
+stand cable_wall_18 27 20 4 1 cable_wall
+stand cable_wall_18_on 27 20 4 1 cable_wall_light
