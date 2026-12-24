@@ -1,4 +1,5 @@
-"""Caelen in battle. `pier` is the soaked look of b03 to b05: dark wet cloth, drips, no charm."""
+"""Caelen in battle. `pier` is the soaked look of b03 to b05: dark wet cloth, drips, no charm. `default` is
+the look of the portrait: dry, with the charm on its cord."""
 
 from __future__ import annotations
 
@@ -13,8 +14,19 @@ from fighter import GROUND, Fighter, Pose, head
 from rig import Point, add
 
 RAMP = palette.RAMPS
-INK = walker.colors(hair="hair_brown_wet", main="blue_wet", second="cream_wet", third="steel", wood="umber", glow="amber") | {
-    "B": "#ecd9b4", "Y": "#3f7fc8", "K": "#c4615e", "T": RAMP["brass"][3]}
+INK: dict[str, str] = {}
+CLOTH: dict[str, str] = {}
+
+
+def wear(look: str) -> None:
+    """Everything drawn from here on is in this look."""
+    wet = "_wet" if look == "pier" else ""
+    CLOTH.update({name: name + wet for name in ("hair_brown", "blue", "cream")}, look=look)
+    INK.update(walker.colors(hair=CLOTH["hair_brown"], main=CLOTH["blue"], second=CLOTH["cream"], third="steel", wood="umber", glow="amber"))
+    INK.update({"B": "#ecd9b4", "Y": "#3f7fc8", "K": "#c4615e", "T": RAMP["brass"][3], "C": RAMP["wood"][4], "D": RAMP["wood"][2]})
+
+
+wear("pier")
 
 HEAD = """
 ......e..ff.....
@@ -66,6 +78,11 @@ ttttsss
 .onnmm.
 .tttss.
 """
+CHARM = """
+.C.
+DCD
+.D.
+"""
 F = Fighter(INK)
 F_DROP = RAMP["shallow"][3]
 
@@ -91,24 +108,24 @@ def draw(p: Pose) -> np.ndarray:
     foot_y = p.extra.get("hem", hy + 12)
     cloak = [(cx - 4, cy - 1), (cx + 5, cy - 1.5), (cx + 9.5, cy + 5), (hx + 11.5 + s, foot_y - 5), (hx + 13 + s * 1.4, foot_y),
              (hx + 10.5 + s, foot_y - 1), (hx + 8.5 + s, foot_y + 2.4), (hx + 5 + s * 0.6, foot_y - 0.4), (hx + 1 + s * 0.4, foot_y + 2), (hx - 4, foot_y), (cx - 6.5, cy + 8)]
-    layers.append(F.cloth(cloak, "blue_wet", lit=1, dark=2,
+    layers.append(F.cloth(cloak, CLOTH["blue"], lit=1, dark=2,
                           folds=[((cx + 5, cy + 5), (hx + 6 + s, foot_y + 1)), ((cx + 8, cy + 6), (hx + 10.5 + s, foot_y)), ((cx + 1, cy + 6), (hx + 2 + s * 0.5, foot_y + 1))],
                           lights=[((cx + 7, cy + 4), (hx + 8.6 + s, foot_y - 1))]))
     layers += F.leg((hx - 2, hy + 1), p.far_foot, p.bend[0], "umber", "leather", 4.6, 0.5)
     layers += F.leg((hx + 2.6, hy + 1), p.near_foot, p.bend[1], "umber", "leather", 4.6, 0.5)
     blade = sword(*p.tool)
-    far_arm = F.arm((cx - 4.5, cy + 3), p.far_hand, p.bend[2], "cream_wet", "leather", "leather", 4.4)
+    far_arm = F.arm((cx - 4.5, cy + 3), p.far_hand, p.bend[2], CLOTH["cream"], "leather", "leather", 4.4)
     if not p.extra.get("sword_front"):
         layers += blade + far_arm
     # Tunic with its blue border, breastplate with a rising sun, belt and pouch.
     sway = s * 0.4
     skirt = [(hx - 4.4, hy - 3), (hx + 5, hy - 3), (hx + 6.6 + sway, hy + 5.6), (hx + 1 + sway, hy + 6.4), (hx + 0.4 + sway, hy + 3), (hx - 0.6 + sway, hy + 6.4), (hx - 5.8 + sway, hy + 5.6)]
-    img = F.cloth(skirt, "cream_wet", folds=[((hx + 3, hy), (hx + 4 + sway, hy + 6))])
+    img = F.cloth(skirt, CLOTH["cream"], folds=[((hx + 3, hy), (hx + 4 + sway, hy + 6))])
     mask = img[..., 3] == 255
     yy = np.arange(48)[:, None]
-    pixel.paint(img, mask & ~pixel.shift(mask, 0, -2) & (yy > hy + 1), RAMP["blue_wet"][3])
+    pixel.paint(img, mask & ~pixel.shift(mask, 0, -2) & (yy > hy + 1), RAMP[CLOTH["blue"]][3])
     layers.append(img)
-    layers.append(F.cloth([(cx - 4.6, cy), (cx + 5.4, cy), (hx + 4.8, hy - 2), (hx - 4.2, hy - 2)], "cream_wet", line=False))
+    layers.append(F.cloth([(cx - 4.6, cy), (cx + 5.4, cy), (hx + 4.8, hy - 2), (hx - 4.2, hy - 2)], CLOTH["cream"], line=False))
     layers.append(F.cloth([(cx - 5, cy), (cx + 5.6, cy), (cx + 5.2, cy + 6), (cx + 1, cy + 7.4), (cx - 4.6, cy + 6)], "leather", lit=1, dark=1))
     layers.append(F.dots([(cx - 3 + i, cy + 4 + (i in (0, 4)), RAMP["brass"][2 + (i == 2)]) for i in range(5)] + [(cx - 1, cy + 3, RAMP["brass"][3])]))
     layers.append(F.limb([(hx - 4.2, hy - 1.2), (hx + 4.8, hy - 1.0)], [1.9, 1.9], "leather", line=False, lit=0, dark=1))
@@ -117,12 +134,15 @@ def draw(p: Pose) -> np.ndarray:
     layers.append(F.grid(GUARD, INK, cx - 9, cy - 1))
     if p.extra.get("sword_front"):
         layers += blade + far_arm[-1:]
-    near_arm = F.arm((cx + 5.4, cy + 3), p.near_hand, p.bend[3], "blue_wet", "leather", "leather", 4.4)
+    near_arm = F.arm((cx + 5.4, cy + 3), p.near_hand, p.bend[3], CLOTH["blue"], "leather", "leather", 4.4)
     layers += near_arm
     collar = [(cx - 5.5, cy + 1.4), (cx - 4, cy - 2), (cx + 5, cy - 2.6), (cx + 7.6, cy + 2), (cx + 6.4, cy + 4), (cx + 1.6, cy + 3), (cx - 3, cy + 3.4)]
-    layers.append(F.cloth(collar, "blue_wet", folds=[((cx - 3, cy + 2), (cx + 4, cy + 1)), ((cx + 2, cy + 2), (cx + 6, cy + 1))], lights=[((cx - 3, cy), (cx + 3, cy - 1))]))
+    layers.append(F.cloth(collar, CLOTH["blue"], folds=[((cx - 3, cy + 2), (cx + 4, cy + 1)), ((cx + 2, cy + 2), (cx + 6, cy + 1))], lights=[((cx - 3, cy), (cx + 3, cy - 1))]))
     layers.append(F.grid("ut\nts", INK, cx - 4, cy + 1))
     layers.append(F.grid("ut\nts", INK, cx + 2, cy + 1))
+    if CLOTH["look"] == "default":  # the carved charm on its cord
+        layers.append(F.dots([(cx - 1, cy + 3, RAMP["leather"][0]), (cx, cy + 4, RAMP["leather"][0])]))
+        layers.append(F.grid(CHARM, INK, cx - 1, cy + 4))
     if shield and p.extra.get("shield_back"):
         layers.append(F.grid(head(HEAD, p.face), INK, *p.head))
         layers.append(F.grid(SHIELD, INK, *shield))
@@ -131,7 +151,11 @@ def draw(p: Pose) -> np.ndarray:
             layers.append(F.grid(SHIELD, INK, *shield))
         layers.append(F.grid(head(HEAD, p.face), INK, *p.head))
     out = pixel.stack(layers, palette.LINE_OF)
-    pixel.over(out, F.dots(p.extra.get("sparks", []) + [(x, y, F_DROP) for x, y in p.extra.get("drops", [])]))
+    sparks, drops = p.extra.get("sparks", []), p.extra.get("drops", [])
+    if CLOTH["look"] == "default":  # nothing drips, and light never crosses his face
+        drops = []
+        sparks = [spot for spot in sparks if not (0 <= spot[0] - p.head[0] <= 11 and 6 <= spot[1] - p.head[1] <= 16)]
+    pixel.over(out, F.dots(sparks + [(x, y, F_DROP) for x, y in drops]))
     return out
 
 
@@ -163,10 +187,10 @@ def lying(breath: int) -> np.ndarray:
         F.grid(SHIELD, INK, 19, 24),
         F.limb([(25, 41), (28, 43)], [4.6, 4.2], "umber"),
         F.limb([(27.6, 43), (29, 45)], [4, 3.6], "leather"),
-        F.cloth([(10, y - 2), (16, y - 4), (22, y - 2), (27, y + 3), (29, GROUND - 1), (26, GROUND + 0.6), (22, GROUND - 0.6), (18, GROUND + 0.6), (10, GROUND + 0.6)], "blue_wet",
+        F.cloth([(10, y - 2), (16, y - 4), (22, y - 2), (27, y + 3), (29, GROUND - 1), (26, GROUND + 0.6), (22, GROUND - 0.6), (18, GROUND + 0.6), (10, GROUND + 0.6)], CLOTH["blue"],
                 folds=[((14, y), (20, GROUND)), ((19, y - 1), (26, GROUND - 1))], lights=[((13, y - 2), (18, y - 3)), ((17, y), (23, GROUND - 2))], dark=2),
         F.grid(head(HEAD, "shut"), INK, 0, 30 + breath),
-        F.limb([(13, 43), (9, 45)], [4, 3.6], "cream_wet"),
+        F.limb([(13, 43), (9, 45)], [4, 3.6], CLOTH["cream"]),
         F.limb([(7, 45.4)], [3.4], "leather"),
     ]
     out = pixel.stack(layers, palette.LINE_OF)
@@ -224,7 +248,9 @@ def poses() -> list[list[np.ndarray]]:
 
 
 def main() -> None:
-    pixel.save(pixel.sheet(poses(), 4), "characters/caelen/battle_caelen_pier.png")
+    for look in ("pier", "default"):
+        wear(look)
+        pixel.save(pixel.sheet(poses(), 4), f"characters/caelen/battle_caelen_{look}.png")
 
 
 if __name__ == "__main__":

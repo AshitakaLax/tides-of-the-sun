@@ -1,4 +1,5 @@
-"""Caelen: field and battle sprites. `pier` is the soaked look he has when he is fished out in b03."""
+"""Caelen on the map. `pier` is the soaked look he has when he is fished out in b03. `default` is dry
+and wears the charm that he carved from the pier."""
 
 from __future__ import annotations
 
@@ -9,8 +10,12 @@ import pixel
 import walker
 from walker import part
 
-INK = walker.colors(hair="hair_brown_wet", main="blue_wet", second="cream_wet", third="steel", wood="umber", glow="amber")
+INKS = {"pier": walker.colors(hair="hair_brown_wet", main="blue_wet", second="cream_wet", third="steel", wood="umber", glow="amber"),
+        "default": walker.colors(hair="hair_brown", main="blue", second="cream", third="steel", wood="umber", glow="amber")}
+INK = INKS["pier"]
 DROP = palette.RAMPS["shallow"][3]
+CHARM = palette.RAMPS["wood"][4]
+CHARM_AT = {"down": (6, 13), "right": (9, 13)}  # on his chest, seen past the shield
 
 HEAD = {
     "down": """
@@ -185,16 +190,17 @@ LEGS = walker.steps(
 """))
 
 
-def frames(facing: str) -> list[np.ndarray]:
+def frames(facing: str, look: str = "pier") -> list[np.ndarray]:
     out = []
+    ink = INKS[look]
     for i, bob in enumerate(walker.BOB):
         drop = bob + 1  # he is tall, so the body sinks on the steps instead of rising between them
-        legs = part(LEGS["front" if facing in ("down", "up") else "side"][i], INK, foot=True)
+        legs = part(LEGS["front" if facing in ("down", "up") else "side"][i], ink, foot=True)
         if facing == "right":
             legs = pixel.flip(legs)
-        body = part(BODY[facing], INK, 0, 10 + drop)
-        head = part(HEAD[facing], INK, 0, drop)
-        hem = part(HEM[facing][(0, 1, 0, 2, 0)[i]], INK, 0, 19 + drop)
+        body = part(BODY[facing], ink, 0, 10 + drop)
+        head = part(HEAD[facing], ink, 0, drop)
+        hem = part(HEM[facing][(0, 1, 0, 2, 0)[i]], ink, 0, 19 + drop)
         swing = (0, 1, 0, -1, 0)[i]
         if facing == "down":
             layers = [hem, legs, body, head, part(SHIELD, INK, 9, 11 + drop, line=True)]
@@ -207,14 +213,18 @@ def frames(facing: str) -> list[np.ndarray]:
             layers = [part(SHIELD_EDGE, INK, 0, 11 + drop), legs, hem, body, head]
         frame = walker.stack(layers)
         x, y = {"down": (3, 21), "left": (13, 21), "right": (2, 21), "up": (11, 22)}[facing]
-        if i % 2:
+        if i % 2 and look == "pier":
             pixel.put(frame, x, y, DROP)
+        if look == "default" and facing in CHARM_AT:
+            x, y = CHARM_AT[facing]
+            pixel.put(frame, x, y + drop, CHARM)
         out.append(frame)
     return out
 
 
 def main() -> None:
-    pixel.save(pixel.sheet([frames(f) for f in walker.FACINGS], 5), "characters/caelen/field_caelen_pier.png")
+    for look in INKS:
+        pixel.save(pixel.sheet([frames(f, look) for f in walker.FACINGS], 5), f"characters/caelen/field_caelen_{look}.png")
 
 
 if __name__ == "__main__":
