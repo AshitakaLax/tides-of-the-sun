@@ -1,0 +1,44 @@
+// The Upside-Down. story/islands/villages/gullrest.md sections 2, 3, 5 and 6.
+// The common house of Gullrest is a hull turned over, with its bow to the right. `w` is its inside.
+family port_brass_interior
+music mus_gullrest
+
+ground
+wwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwww
+wddddddddddddddwww
+wddddddddddddddwww
+wdddddddddddddddww
+wddddddddddddddddw
+wddddddddddddddddw
+wdddddddddddddddww
+wddddddddddddddwww
+wddddddddddddddwww
+wwwwwwwdwwwwwwwwww
+
+objects
+spawn door 7 10 up
+exit to_boardwalk 7 11 1 1 map_gullrest from_upside_down
+person npc_dogwatch 11 4 down
+prop stove 10 3 3 1 galley_stove
+prop coin_jar 9 3 1 1 coin_jar
+prop table 5 7 7 1 hull_table
+stand table_lantern_light 9 7 1 1 table_lantern_light
+prop bench_1 5 8 3 1 hull_bench
+prop bench_2 9 8 3 1 hull_bench
+prop bed 1 4 1 2 hull_bed_a
+prop bed 1 7 1 2 hull_bed_b
+prop bed 1 9 1 2 hull_bed_a
+prop accordion 13 9 1 1 accordion
+flat rib_1 2 1 1 2 rib
+flat rib_2 8 1 1 2 rib
+flat rib_3 13 1 1 2 rib
+flat porthole_1 1 1 1 2 porthole
+flat porthole_2 3 1 1 2 porthole
+flat porthole_3 9 1 1 2 porthole
+flat porthole_4 14 1 1 2 porthole
+look porthole 14 2 1 1
+flat boards_art 4 1 4 2 name_boards
+look name_boards 4 2 4 1
+flat doormat 7 11 1 1 doormat_boat

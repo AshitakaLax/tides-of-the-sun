@@ -233,3 +233,26 @@ def lamp_light(cx: float, cy: float, frame: int, color: str = "amber", columns: 
     flame = f.oval(cx, cy, half[0] + grow, half[1] + grow)
     core = f.oval(cx, cy + 0.6, max(0.8, half[0] * 0.55), half[1] * 0.55 + grow / 2)
     return f.raw([f.halo(cx, cy, reach + grow * 2, r[2]), f.fill((flame, r[3]), (core, r[4]), line=False)])
+
+
+# Colors ----------------------------------------------------------------------------------------------
+
+def fewer_colors(page: tiles.Page, most: int = 250) -> None:
+    """A sheet holds 256 colors. Of the two that are most alike, the rarer one gives way, until they fit."""
+    whole = np.vstack(page.rows)
+    seen = whole[whole[..., 3] == 255][:, :3]
+    colors, counts = np.unique(seen, axis=0, return_counts=True)
+    colors, counts = [tuple(int(v) for v in c) for c in colors], [int(n) for n in counts]
+    into: dict[tuple[int, int, int], tuple[int, int, int]] = {}
+    while len(colors) > most:
+        points = np.array(colors, dtype=float)
+        apart = ((points[:, None] - points[None]) ** 2).sum(axis=2)
+        apart[np.tril_indices(len(colors))] = np.inf
+        a, b = (int(v) for v in np.unravel_index(int(apart.argmin()), apart.shape))
+        rare, common = (a, b) if counts[a] < counts[b] else (b, a)
+        into = {k: colors[common] if v == colors[rare] else v for k, v in into.items()} | {colors[rare]: colors[common]}
+        counts[common] += counts[rare]
+        del colors[rare], counts[rare]
+    for row in page.rows:
+        for old, new in into.items():
+            row[(row[..., :3] == old).all(axis=2) & (row[..., 3] == 255), :3] = new

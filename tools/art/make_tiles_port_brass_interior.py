@@ -15,7 +15,7 @@ import tiles
 from houses import RAMP, blend
 from make_tiles_verbena import CHEST_CLOSED, CHEST_OPEN, chest
 from port_brass_furniture import furnish
-from rooms import AMBER, BRASS, CREAM, DARK, IRON, Room, lamp_light, plaster_face, plaster_foot, rim_tile, shaded_floor, wall_lamp, wall_rim
+from rooms import BRASS, CREAM, DARK, IRON, fewer_colors, lamp_light, plaster_face, plaster_foot, rim_tile, shaded_floor, wall_lamp, wall_rim
 from tiles import PAD, T, Bank, Page
 
 PARQUET, CEMENT, FLAG, DECK, BRICK, HULL = (RAMP[n] for n in ("parquet", "cement_tile", "flagstone", "old_deck", "room_brick", "old_hull"))
@@ -350,6 +350,7 @@ def build() -> Page:
     page.info["objects"]["wall_lamp_light"]["glow"] = True
     page.new_row()
     furnish(page)
+    fewer_colors(page)
     return page
 
 

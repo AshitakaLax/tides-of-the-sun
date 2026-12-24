@@ -67,17 +67,15 @@ def doormat(columns: int, colors: tuple[list[str], list[str]] = (PINK, PINK)) ->
 
 
 def palm(ramp: str) -> np.ndarray:
-    """A parlor palm in a glazed pot."""
+    """A parlor palm in a glazed pot. The fronds rise, bend and hang."""
     f = Room(1, 2)
     layers = []
-    for angle, n, tone in ((200, 7, 1), (-20, 7, 1), (235, 9, 2), (-55, 9, 2), (265, 10, 2), (-85, 9, 3), (170, 6, 2), (10, 6, 3)):
-        a = math.radians(angle)
-        tip = (8 + math.cos(a) * n, 13 + math.sin(a) * n + 2)
-        mid = (8 + math.cos(a) * n * 0.6, 12 + math.sin(a) * n * 0.75)
-        mask = f.limb_mask([(8, 19), mid, tip], [1.6, 2.6, 1.0])
-        layers.append(f.fill((mask, LEAF[tone]), (mask & ~pixel.shift(mask, 0, 1), LEAF[min(tone + 1, 4)])))
+    for mid, tip, tone in (((3, 9), (0.8, 16), 1), ((13, 9), (15.2, 16), 1), ((4, 5), (1, 9), 2), ((12, 5), (15, 9), 2), ((6, 3), (3.4, 2), 2), ((10, 3), (12.6, 2), 2), ((5, 12), (2.6, 18), 3), ((11, 12), (13.4, 18), 3), ((8, 7), (8.4, 1.4), 3)):
+        mask = f.limb_mask([(8, 19), mid, tip], [1.2, 2.8, 1.0])
+        layers.append(f.fill((mask, LEAF[tone]), (mask & ~pixel.shift(mask, 0, 1), LEAF[min(tone + 1, 4)]), (mask & ((f.xx + f.yy) % 4 == 0) & pixel.shift(mask, 0, 1), LEAF[tone - 1])))
     r = RAMP[ramp]
-    return f.end(layers + [f.drum(8, 21, 5.4, 2.2, 8, ramp, LEATHER[1]), f.paint((3, 25, 10, 1, r[3]), line=False)], (10, 30, 7, 1.8))
+    pot = f.shape([(3, 20), (13, 20), (11.4, 30), (4.6, 30)])
+    return f.end(layers + [f.fill((pot, r[2]), (pot & (f.xx < 6), r[3]), (pot & (f.xx > 9), r[1])), f.paint((2, 19, 12, 3, r[2]), (2, 19, 12, 1, r[3]), (12, 20, 2, 2, r[1]), (5, 25, 6, 1, r[3]))], (10, 30, 7, 1.8))
 
 
 def bottle(f: Room, x: int, low: int, tall: int, r: list[str]) -> np.ndarray:
@@ -163,7 +161,7 @@ def bar_shelf() -> np.ndarray:
 
 # Eight by nine. `l` light, `m` middle, `k` dark.
 EMBLEMS = {
-    "couriers": "l......l\nll....ll\nmllmmllm\n.mkllkm.\n.mlkklm.\n.mllllm.\n.mmmmmm.\n........",
+    "couriers": "........\nl......l\nmlllllll\n.lkllkl.\nmllkkllm\n.llllll.\n.mmmmmm.\n........",
     "cranewrights": "..ll....\n..mm....\nm.mm.m..\n.mmmm...\n...mm.l.\n.l..mm.l\n.ll.mm.l\n..llll..",
     "dyers": "...l....\n..llm...\n..lmm...\n.lmmmm..\n.lmmmk..\n.mmmkk..\n..mkk...\n........",
     "pilots": "...ll...\n.l.mm.l.\n..mllm..\nlmlkklml\nlmlkklml\n..mllm..\n.l.mm.l.\n...ll...",
@@ -519,11 +517,11 @@ def price_board() -> np.ndarray:
     """Brill's slate. The honest word for each thing stands larger than its price."""
     f = Room(3, 2)
     img = pixel.new(f.w, f.h)
-    for word, y, n, color in (("GOOD", 9, 8, LIME[2]), ("DEAR", 15, 11, RED[3]), ("OK", 21, 6, YELLOW[2])):
+    for word, y, price, color in (("GOOD", 8, "250", LIME[2]), ("DEAR", 14, "480", RED[3]), ("OK", 20, "30", YELLOW[2])):
         pixel.over(img, f.words(word, 6, y, color))
-        pixel.rect(img, 25, y + 1, 9, 1, "#d9dcd6")
-        pixel.rect(img, 25, y + 3, 6, 1, "#9aa3ae")
-        pixel.over(img, f.words("480"[: 3 if n > 7 else 2], 35, y, "#fffaf0"))
+        pixel.rect(img, 23, y + 1, 5, 1, "#d9dcd6")
+        pixel.rect(img, 23, y + 3, 3, 1, "#9aa3ae")
+        pixel.over(img, f.words(price, 30 if len(price) == 3 else 34, y, "#fffaf0"))
     return f.end([f.paint((2, 5, 46 - 2, 23, WOOD[2]), (2, 5, 44, 1, WOOD[4]), (2, 27, 44, 1, WOOD[1]), (4, 7, 40, 19, "#2c3a48")), f.layer(img, line=False)])
 
 
@@ -626,18 +624,16 @@ def dye_vat(color: str, frame: int) -> np.ndarray:
     dark, mid, light = DYES[color]
     vat = f.drum(16, 14, 14, 6, 12, "roof", mid, (4, 11), "brass")
     drops = f.paint((7, 19, 2, 6, mid), (7, 19, 1, 6, light), (21, 19, 2, 4, mid), (13, 20, 1, 8, mid), line=False)
+    paddle = f.limb([(25, 0), (20, 13)], [2.4, 2.4], "wood")
     ripple = pixel.new(f.w, f.h)
-    for x, y, n in (((9, 14, 5), (18, 17, 4)), ((11, 15, 5), (19, 16, 5)), ((13, 16, 5), (17, 14, 4)), ((10, 16, 4), (16, 15, 5)))[frame]:
+    pixel.rect(ripple, 17, 14, 6, 2, mid)
+    for x, y, n in (((9, 14, 5), (17, 17, 4)), ((11, 15, 5), (18, 16, 5)), ((13, 16, 5), (16, 14, 4)), ((10, 16, 4), (15, 15, 5)))[frame]:
         pixel.rect(ripple, x, y, n, 1, light)
     pixel.rect(ripple, 6, 12, 5, 1, dark)
-    paddle = f.merge([f.limb([(24, 1), (19, 14)], [2, 2], "wood"), f.paint((17, 13, 4, 2, mid), line=False)])
-    steam = f.dots([((6, 9, 12, 8)[frame], (6, 4, 2, 7)[frame], "#fffaf0"), ((7, 10, 13, 9)[frame], (5, 3, 1, 6)[frame], "#fffaf0"), ((14, 12, 15, 17)[frame], (4, 6, 3, 2)[frame], "#f0e6da")])
-    return f.end([vat, drops, f.layer(ripple, line=False), paddle], (18, 30, 14, 1.8)) if frame < 0 else pasted(f.end([vat, drops, f.layer(ripple, line=False), paddle], (18, 30, 14, 1.8)), steam)
-
-
-def pasted(img: np.ndarray, top: np.ndarray) -> np.ndarray:
-    pixel.over(img, top)
-    return img
+    x, y = ((9, 12), (12, 16), (22, 16), (15, 11))[frame]
+    pixel.rect(ripple, x, y, 2, 2, light)
+    pixel.put(ripple, x + 1, y + 1, dark)
+    return f.end([vat, drops, paddle, f.layer(ripple, line=False)], (18, 30, 14, 1.8))
 
 
 def ribbon_rack(seed: int) -> np.ndarray:
@@ -660,12 +656,13 @@ def ribbon_rack(seed: int) -> np.ndarray:
     return f.end([back, f.layer(img, line=False)])
 
 
-def ribbon_line(seed: int) -> np.ndarray:
+def ribbon_line(seed: int, columns: int = 4) -> np.ndarray:
     """Freshly dyed ribbons over a line, still dripping."""
-    f = Room(4, 2)
+    f = Room(columns, 2)
+    n = (f.w - 4) // 6
     img = pixel.new(f.w, f.h)
     order = (0, 4, 8, 2, 6, 10, 5, 1, 9, 3)
-    for k in range(10):
+    for k in range(n):
         r = RIBBONS[order[(k + seed) % 10]]
         x, long = 4 + k * 6, (15, 11, 17, 13, 18, 12, 16, 10, 14, 17)[(k + seed * 3) % 10]
         for y in range(7, 7 + long):
@@ -674,8 +671,33 @@ def ribbon_line(seed: int) -> np.ndarray:
             pixel.put(img, x + wave, y, r[3])
             pixel.put(img, x + wave + 2, y, r[1])
         pixel.put(img, x + 1, 8 + long + 1, r[2])
-    pegs = f.paint(*[(4 + k * 6, 5, 2, 3, CREAM[3]) for k in range(10)], line=False)
-    return f.end([f.paint((0, 6, 64, 1, CANVAS[1])), f.layer(img), pegs])
+    pegs = f.paint(*[(4 + k * 6, 5, 2, 3, CREAM[3]) for k in range(n)], line=False)
+    return f.end([f.paint((0, 6, f.w, 1, CANVAS[1])), f.layer(img), pegs])
+
+
+def ribbon_curtain() -> np.ndarray:
+    """A curtain of ends and leftovers, the door of Tessa's room. It has never once hung still."""
+    f = Room(1, 3)
+    layers = []
+    for k, r in enumerate((PINK, YELLOW, TEAL, GLOW, RAMP["violet"], LIME, RED)):
+        x, low = 1 + k * 2, (45, 47, 44, 46, 47, 43, 46)[k]
+        img = pixel.new(f.w, f.h)
+        for y in range(6, low):
+            wave = 1 if (y + k * 3) % 11 < 4 else 0
+            pixel.rect(img, x + wave, y, 2, 1, r[2] if (y + k) % 7 else r[1])
+            pixel.put(img, x + wave, y, r[3])
+        layers.append(f.layer(img))
+    return f.end(layers + [f.paint((0, 4, 16, 2, BRASS[2]), (0, 4, 16, 1, BRASS[4]))])
+
+
+SCISSORS = """
+.RR......ss
+r..rs..sSs.
+.rr.sSs....
+.RR.sSs....
+r..rs..sSs.
+.rr......ss
+"""
 
 
 def ribbon_counter() -> np.ndarray:
@@ -686,10 +708,10 @@ def ribbon_counter() -> np.ndarray:
         r = RIBBONS[(k * 5) % len(RIBBONS)]
         pixel.rect(front, 4 + k * 6, 22, 3, 6, r[2])
         pixel.rect(front, 4 + k * 6, 22, 1, 6, r[3])
-    scissors = f.merge([f.limb([(39, 13), (46, 17)], [1.4, 1.4], "steel"), f.limb([(39, 17), (46, 13)], [1.4, 1.4], "steel"), f.paint((36, 12, 3, 2, RED[2]), (36, 16, 3, 2, RED[2]))])
+    scissors = f.grid(SCISSORS, {"r": RED[2], "R": RED[3], "s": STEEL[2], "S": STEEL[3]}, 36, 12)
     measure = f.paint((2, 18, 60, 1, BRASS[3]), *[(x, 18, 1, 1, BRASS[0]) for x in range(4, 62, 4)], line=False)
     return f.end([f.bench(1, 12, 62, 6, "room_cream", "paint_teal"), f.layer(front, line=False), measure, scissors,
-                  f.paper(50, 13, 10, 4, 1), f.fill((f.oval(33, 14, 2, 1.8), RED[2]), (f.box(33, 12, 1, 1), "#ffffff"))])
+                  f.paper(50, 13, 10, 4, 1), f.fill((f.oval(29, 14.5, 3, 2.2), PINK[2]), (f.oval(28, 13.6, 1.4, 1), PINK[3])), f.dots([(28, 11, STEEL[3]), (30, 11, STEEL[3]), (31, 12, STEEL[3])])])
 
 
 def ribbon_pile(state: str) -> np.ndarray:
@@ -1042,14 +1064,28 @@ def parrots(state: str, frame: int) -> np.ndarray:
 FORK = "l.l\nl.l\nl.l\nl.l\nlll\n.m.\n.m."
 
 
+OPEN_PARROT = """
+...RRr.....
+..RrrrR....
+.yrkrrrr...
+yyrrrkkkk..
+y..rkbBbkr.
+...rkBkBkrr
+....kbBbkrr
+....rkkkrrd
+.....rrrrdd
+......f.fdd
+"""
+
+
 def chime_bench() -> np.ndarray:
     """A parrot in eleven pieces, tuning forks in order of size, a pie nobody finished."""
     f = Room(4, 2)
     forks = [f.grid(FORK, {"l": STEEL[3], "m": STEEL[1]}, 38 + k * 5, 7 + k, line=True) for k in range(4)]
-    half = "..rr..\n.rrrR.\nrrkrrR\n.rrrr.\n.BbB..\nbBkBb.\n.BbB.."
     return f.end([
         f.bench(1, 13, 62, 7), f.paint((36, 13, 23, 4, WOOD[2]), (36, 13, 23, 1, WOOD[4])), *forks,
-        f.grid(half, {"r": RED[2], "R": RED[1], "k": WOOD[0], "b": BRASS[1], "B": BRASS[3]}, 6, 10), f.paint((14, 16, 3, 2, YELLOW[2]), (18, 14, 2, 2, BRASS[3]), (21, 17, 3, 1, RED[2])),
+        f.grid(OPEN_PARROT, {"r": RAMP["violet"][2], "R": RAMP["violet"][3], "d": RAMP["violet"][1], "k": WOOD[0], "b": BRASS[1], "B": BRASS[3], "y": BRASS[2], "f": IRON[1]}, 4, 6),
+        cog(f, 19, 15, 2.6, 6, 0, BRASS), f.paint((17, 18, 5, 1, RAMP["violet"][1])),
         f.paper(24, 13, 9, 6, 2), f.fill((f.oval(30, 24, 3, 1), WOOD[1]), line=False),
     ])
 
@@ -1263,6 +1299,11 @@ def furnish(page: Page) -> None:
     for k in range(2):
         put(f"ribbon_rack_{'ab'[k]}", ribbon_rack(k * 5))
         put(f"ribbon_line_{'ab'[k]}", ribbon_line(k * 3))
+    page.new_row()
+    put("ribbon_line_short", ribbon_line(2, 2))
+    put("ribbon_curtain", ribbon_curtain())
+    put("table_lantern_light", *[lamp_light(5.5, 13.5, k, half=(1.4, 2.4), reach=8) for k in range(4)], frames=4, glow=True)
+    put("doormat_boat", doormat(1, (YELLOW, YELLOW)))
     page.new_row()
     put("ribbon_counter", ribbon_counter())
     put("ribbon_pile", ribbon_pile("same"), ribbon_pile("mixed"), states=["same", "mixed"])
