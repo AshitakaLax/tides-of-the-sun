@@ -344,7 +344,15 @@ HIGH_CEIBA: dict[str, list[str]] = {}
 _add(HIGH_CEIBA)
 TEMPLE: dict[str, list[str]] = {}
 _add(TEMPLE)
-MISTWOOD_ROOMS: dict[str, list[str]] = {}
+MISTWOOD_ROOMS: dict[str, list[str]] = {
+    "room_shade": ["#0f1a18", "#1b2a24", "#2c4035", "#47604d"],  # the tops of the walls, darker than any room
+    "bamboo": ["#47492a", "#8c8f47", "#bdb95f", "#e0d98c", "#f8f4c8"],
+    "split_bamboo": ["#6a5535", "#b19763", "#cfb87d", "#dfcd97", "#f0e4b8"],
+    "worn_stone": ["#4a514b", "#878c79", "#a5a992", "#bcbfa7", "#d9dbc6"],
+    "tree_wall": ["#4a2923", "#874f36", "#b3734a", "#d4975f", "#efc48c"],
+    "tree_floor": ["#6d4630", "#ba8d5e", "#d6b07c", "#e5c797", "#f4dfb8"],
+    "canopy_light": ["#2a6650", "#63b06f", "#a5da88", "#d9f2b0", "#f8fddb"],
+}
 _add(MISTWOOD_ROOMS)
 MISTWOOD_SCENERY: dict[str, list[str]] = {}
 _add(MISTWOOD_SCENERY)
