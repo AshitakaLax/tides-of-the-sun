@@ -32,7 +32,8 @@ def grounds(page: CityPage) -> None:
     page.ground("stairs", land.STEPS)
     page.ground("ladder", [land.rungs()])
     page.ground("thicket", land.THICKET)
-    page.edge("grass/shallow", land.bank, 4)
+    page.edge("grass/shallow", land.bank("grass"), 4)
+    page.edge("cliff_top/shallow", land.bank("cliff_top"), 4)
     page.same_edge("grass/deep", "grass/shallow")
     page.edge("shallow/deep", land.pool_edge, 4)
     page.edge("road/grass", land.road_in_grass)
@@ -67,7 +68,7 @@ def growing(page: CityPage) -> None:
     page.thing("great_tree", trees.great_tree())
     page.thing("great_trunk", trees.great_trunk())
     page.thing("swing", trees.swing())
-    page.thing("kite", trees.kite())
+    page.thing("kite_tree", trees.kite_tree())
 
 
 def buildings(page: CityPage) -> None:

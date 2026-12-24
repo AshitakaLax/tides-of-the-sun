@@ -349,22 +349,26 @@ def paving_on_road(mask: int, frame: int, number: int) -> np.ndarray:
     return img
 
 
-def bank(mask: int, frame: int, number: int) -> np.ndarray:
+def bank(ground: str) -> Callable[[int, int, int], np.ndarray]:
     """Turf above the brook: a rim of dark earth, then a thin line of light water that breathes."""
-    d = BANK.distance(mask)
-    img = lower("shallow", frame)
-    line = (0.0, 0.7, 1.2, 0.6)[frame]
-    yy, xx = np.mgrid[0:d.shape[0], 0:d.shape[1]]
-    pixel.paint(img, (d < 0) & (d > -1.6 - line) & ((xx * 2 + yy * 3 + frame) % 9 < 6), mix(SHALLOW_BASE, WATER[3], 0.8))
-    grass = d > 0
-    pixel.paint(img, pixel.shift(grass, 0, 1) & ~grass, EARTH[0])
-    pixel.paint(img, pixel.shift(grass, 0, 2) & ~grass & ~pixel.shift(grass, 0, 1), WATER[1])
-    layer_over(img, grass, wide(CALM_GRASS))
-    pixel.paint(img, grass & (d < 1.0), EARTH[2])
-    pixel.paint(img, grass & (d >= 1.0) & (d < 2.0) & ((xx + yy * 3) % 5 < 3), EARTH[2])
-    pixel.paint(img, facing(grass, -1, 0) | facing(grass, 0, -1), EARTH[3])
-    pixel.paint(img, facing(grass, 0, 1), EARTH[1])
-    return img
+
+    def paint(mask: int, frame: int, number: int) -> np.ndarray:
+        d = BANK.distance(mask)
+        img = lower("shallow", frame)
+        line = (0.0, 0.7, 1.2, 0.6)[frame]
+        yy, xx = np.mgrid[0:d.shape[0], 0:d.shape[1]]
+        pixel.paint(img, (d < 0) & (d > -1.6 - line) & ((xx * 2 + yy * 3 + frame) % 9 < 6), mix(SHALLOW_BASE, WATER[3], 0.8))
+        grass = d > 0
+        pixel.paint(img, pixel.shift(grass, 0, 1) & ~grass, EARTH[0])
+        pixel.paint(img, pixel.shift(grass, 0, 2) & ~grass & ~pixel.shift(grass, 0, 1), WATER[1])
+        layer_over(img, grass, wide(CALM[ground]))
+        pixel.paint(img, grass & (d < 1.0), EARTH[2])
+        pixel.paint(img, grass & (d >= 1.0) & (d < 2.0) & ((xx + yy * 3) % 5 < 3), EARTH[2])
+        pixel.paint(img, facing(grass, -1, 0) | facing(grass, 0, -1), EARTH[3])
+        pixel.paint(img, facing(grass, 0, 1), EARTH[1])
+        return img
+
+    return paint
 
 
 def pool_edge(mask: int, frame: int, number: int) -> np.ndarray:

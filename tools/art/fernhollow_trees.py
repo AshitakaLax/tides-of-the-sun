@@ -13,6 +13,7 @@ import pixel
 from fernhollow_ground import BOARD, SHADE
 from fernhollow_houses import DEEP_ROOF, GOLD_ROOF, GREEN_ROOF, REED, REED_GREY, REED_GOLD, YOUNG_ROOF, Hut
 from fernhollow_leaves import AMBER, BARK, DEEP_LEAF, FERN, FRESH_LEAF, HEARTH, JUNGLE, MID_LEAF, MOSSY, WOVEN, Garden
+from fernhollow_plants import tree
 
 RAMP = palette.RAMPS
 
@@ -204,7 +205,7 @@ def kite() -> np.ndarray:
     pixel.paint(img, body & (f.xx + 0.5 > 17 - (f.yy - 1) * 0.08) & (f.yy < 12), gold[2])
     pixel.paint(img, body & (f.xx + 0.5 < 17 - (f.yy - 1) * 0.08) & (f.yy >= 12), gold[2])
     pixel.paint(img, body & ~pixel.shift(body, 1, 1), red[3])
-    pixel.paint(img, self_line(f, body), red[0])
+    pixel.paint(img, _sticks(f, body), red[0])
     for x, y in ((12, 9), (19, 9)):
         pixel.rect(img, x, y, 2, 3, red[0])
         pixel.put(img, x, y, RAMP["cream"][3])
@@ -220,6 +221,13 @@ def kite() -> np.ndarray:
     return f.done(layers)
 
 
-def self_line(f: Garden, body: np.ndarray) -> np.ndarray:
+def kite_tree() -> np.ndarray:
+    """An ordinary tree, and the kite in it."""
+    img = tree(2)
+    pixel.over(img, kite(), 8, 18)
+    return img
+
+
+def _sticks(f: Garden, body: np.ndarray) -> np.ndarray:
     """The two sticks of the kite."""
     return body & (f.stroke((17, 1), (15, 27)) | f.stroke((4, 11), (28, 12)))
