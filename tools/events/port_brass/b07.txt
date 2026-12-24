@@ -1,0 +1,312 @@
+// b07. Under the Bell Tower. story_canon.md Part 2, 02_port_brass.md section 9.
+// The Undertow Clockworks, the Bellmetal Core, Odalys, and one grey street in the evening.
+
+event b07_tower
+on enter map_bell_tower
+if corin_joined,!core_port_brass_awake
+once
+  title b07
+  say - - *It is cool in the tower, and much too quiet. High up, a row of brass parrots sits with nothing to say.*
+  say ellie neutral The needle's pointing straight at the floor.
+  say corin crooked_grin There's a hatch, down past those barrels. The guilds forgot about it before anyone's grandmother was born.
+  say tessa huge_grin And you know that *how?*
+  say corin wink I get bored.
+
+event hatch_open
+on look map_bell_tower hatch
+if corin_joined,!used:tower_hatch
+  say - - *It is a round iron hatch with no handle and no keyhole. Something underneath it is ticking.*
+  place corin 7 38 up
+  say corin crooked_grin Every harbor's got a back door. You only have to ask it nicely. And have a hook.
+  act corin twirl_hooks 1.0
+  effect harbor_shortcut 7 37
+  sound lever
+  wait 0.3
+  use tower_hatch
+  sound door
+  shake 0.4
+  say caelen startled It just *opened*.
+  say corin crooked_grin It wanted to. Nobody'd been to see it in years.
+  gather
+  tell Harbor Shortcut: Corin can open doors in Port Brass that everybody else has forgotten.
+
+event hatch_before
+on look map_bell_tower hatch_before
+  say - - *It is a round iron hatch with no handle and no keyhole. Something underneath it is ticking.*
+  say sophie stern *Sophie pushes it. It is not that kind of door.*
+
+event b07_cellar
+on enter map_undertow_entry
+if corin_joined,!core_port_brass_awake
+once
+  camera 14 7 1.6
+  say - - *Under the cellar there is another cellar. Under that one there is a machine as big as the town.*
+  say tessa huge_grin We *live* on this? I've been *jumping* on this?
+  say corin neutral This is what turns the cranes. And the tram, and the bells. Everybody's great-great-grandmother built it. Ask anyone.
+  say ellie neutral It's older than that. Look at the corners.
+  camera_home 1.0
+  say caelen neutral Listen. It isn't just noise. One wheel turns, and stops, and only then does the next one go.
+  say ellie bright_smile They're waiting for each other!
+  say tessa proud Like a double hand-over! One throws, one's already there. You don't look. You just *know*.
+  say sophie calm *Sophie and Champ have been breathing in time for some minutes. They do not see what the fuss is about.*
+  tell Sea-Sync: the gauge above the commands fills while you fight. When it is full, two friends who trust each other can strike as one. Open *Ability* to find it.
+
+event b07_gears
+on enter map_undertow_gears
+if !core_port_brass_awake
+once
+  camera 15 32 1.2
+  say - - *The floor goes round. It stops. It counts to itself for a while, and then it goes round again.*
+  say caelen startled Are we supposed to *stand* on that?
+  say tessa huge_grin It's a tram for people who can't afford the tram! Step on when it stops, hold on to a dog, step off when it stops!
+  camera_home 0.8
+
+event b07_canal
+on enter map_undertow_canal
+if !core_port_brass_awake
+once
+  camera 20 18 1.8
+  say - - *Beyond the last wheel there is a street of black water, with a bridge that ends in the middle.*
+  say ellie neutral The water's at the wrong height. All the bridges are... either under it or over it.
+  say corin neutral Two valves, one up, one down. Low, middle, high. My... Somebody told me about it once.
+  camera_home 0.8
+
+event b07_chalk
+on step map_undertow_canal chalk_pass
+if !core_port_brass_awake
+once
+  place corin 18 14 up
+  look corin up
+  say - - *On an iron post there is a chalk mark, very faint: a small D, with a fish under it. It points to the side where the channel is safe.*
+  wait 0.6
+  say corin neutral *Corin touches it with two fingers as he goes by. He does not say anything.*
+  say tessa neutral *(Tessa sees him do it. She looks at the D, and then at her boots.)*
+  gather
+
+event b07_chalk_look
+on look map_undertow_canal chalk_mark
+  say - - *A small D, with a fish under it, in chalk. Pilots used to mark safe water that way.*
+
+event looters
+on meet map_undertow_canal enc_pb_06@30,5
+if !used:looters_met
+  use looters_met
+  camera 30 5 0.5
+  say - - *Three bandits are filling a sack with brass cogs. The smallest one's hat is too big for him.*
+  place tessa 28 7 right
+  say tessa pouting Is that *Beppe?* Beppe Marlo from the Fish Steps? Does your nonna know you're down here?
+  ask - - *The smallest bandit has gone very red under the hat.*
+  option talk Let Tessa talk to him
+  option fight Draw your weapons
+  label talk
+  say tessa determined You were a *runner*, Beppe. You had the second-best round in the guild. You cried when you lost that umbrella!
+  say - - *"It was a good umbrella," says the smallest bandit.*
+  say tessa huge_grin And who found it? *We* found it! Your badge is still on the hook. Nobody's moved it. Go home and *wash*.
+  say - - *Beppe looks at the sack. He looks at the other two. "She's right, Uncle," he says. "It's nearly supper."*
+  sound coin
+  use looters_home
+  say - - *They go. The biggest one mumbles something about his back. Beppe leaves the sack, and also his sandwich.*
+  give it_cove_stew
+  say corin crooked_grin You just talked two hundred kilos of bandit into going to bed early.
+  say tessa proud It's all about knowing the address.
+  camera_home 0.4
+  gather
+  end
+  label fight
+  say tessa neutral Oh, *Beppe*.
+  camera_home 0.3
+  gather
+
+event b07_well
+on enter map_undertow_well
+if corin_joined,!core_port_brass_awake
+once
+  music -
+  camera 13 8 1.8
+  say - - *A round stone well, the twin of the one in the sea cave. A crystal the color of a bell hangs above it. Iron teeth are biting into the crystal, and red lamps blink along the iron, one, two, three.*
+  say ellie worried It's the same. It's the *same thing*. Somebody made two of them.
+  say caelen neutral The mark's the same too. A ship's wheel, with an eye in it, struck out.
+  say - - *He holds up his small damp notebook. The page and the iron match, line for line.*
+  say ellie determined Then it wasn't an accident. Not here, and not at home.
+  say tessa neutral Somebody did this to Mama on *purpose*?
+  say corin guarded ...I don't know that mark.
+  camera_home 1.0
+
+event b07_boss
+on step map_undertow_well boss_line
+if corin_joined,!core_port_brass_awake
+  walk ellie 13 15 90
+  gather
+  look party up
+  music -
+  camera 13 9 0.8
+  sound crane_hook
+  shake 0.8
+  say - - *Above the well, half of the ceiling is missing. Something has reached down through the hole from the docks, hand over hand, like somebody feeling for a coin under a bed.*
+  place boss_crane_colossus 9 11 right
+  sound cargo
+  shake 0.5
+  say tessa pouting That's *Big Nella!* That's crane number four! She's never hurt *anybody!*
+  say ellie determined She doesn't want to now. It's that thing that's making her.
+  say caelen resolute It will go for whoever is nearest.
+  say corin crooked_grin Then let's be nearest. Try to keep up!
+  ask ellie determined Who stands in front?
+  option rivals Caelen and Corin, side by side
+  option same We stay as we are
+  label rivals
+  front caelen,corin
+  look party up
+  label same
+  battle boss_crane_colossus
+  music -
+  place boss_crane_colossus 9 11 right
+  place corin 13 13 left
+  place caelen 15 14 left
+  place ellie 15 16 up
+  place tessa 17 13 left
+  place champ 13 16 up
+  place sophie 17 16 up
+  camera 13 11 0.1
+  say - - *The big lamp flickers. The crane sways, and her last hook comes loose. It swings out wide and low, and Corin has his back to it.*
+  sound crane_hook
+  with walk caelen 12 13 220
+  walk corin 14 14 220
+  sound hit_heavy
+  shake 0.6
+  act caelen one_knee_landing 1.0
+  say - - *There is a sound like a bell being dropped. Then the hook hangs still, and the lamp goes out, and the crane is only a crane.*
+  hide boss_crane_colossus
+  say caelen pained I've got it. ...I had it. It's all right.
+  look corin caelen
+  say corin guarded What was *that?*
+  say caelen neutral It was going to hit you.
+  say corin guarded So *let* it! ...Don't do that. Don't ever do that for me.
+  wait 0.8
+  say - - *Nobody says anything. The wheels go round, and stop, and count.*
+  say caelen neutral ...All right.
+  say ellie worried *(There was a pause. Bastian said to watch for the pause.)*
+  sound hit_light
+  shake 0.8
+  say champ alert_ears *Champ barks at the well.*
+  sound cargo
+  say - - *The iron teeth let go, all at once. The cradle tips. The crystal rolls to the edge, and over it. Two people are already moving.*
+  sound vault
+  with vault tessa 14 11
+  vault corin 13 11
+  sound core_wake
+  effect core_port_brass 14 10
+  say - - *They catch it together: four hands, one crystal. It is as heavy as a bell. Then it is as warm as one that has just been rung.*
+  say tessa huge_grin I've got it! *We've* got it! Did you feel that? It *rang!* It went right up my arms!
+  say corin stunned ...It's warm.
+  flag core_port_brass_awake
+  flag kindled_port_brass
+  heal_land 13 10 2.4
+  sound bells
+  wait 1.2
+  say - - *Far above them, for the first time in months, the bells of Brass Quay begin to ring.*
+  goto map_brass_quay_plaza from_tower dark
+  music mus_port_brass
+  camera 22 22 0.1
+  fade in 0.8
+  sound cheer
+  say - - *All over the city, people finish the sentence they had been in the middle of. It turns out that most of them had been in the middle of an argument.*
+  camera 34 21 1.6
+  say villager_a - ...and *another* thing!
+  say - - *Nobody has ever been so glad to be shouted at.*
+  goto map_odalys_shop door dark
+  music mus_theme_tessa
+  place odalys 5 7 right
+  place tessa 7 9 up
+  place ellie 8 10 up
+  place corin 11 9 left
+  place caelen 10 7 left
+  place champ 9 11 up
+  place sophie 11 11 up
+  camera 7 6 0.1
+  fade in 0.8
+  say odalys - Why is it so *late?* Why is it dark out? Who's folded all these ribbons?
+  say tessa teary Mama?
+  look odalys tessa
+  say odalys - Tessa. You're filthy, you're late, and you are never, ever to stop. Come here.
+  walk tessa 6 7 160
+  wait 0.8
+  say - - *They hold on to each other for a long time. Both of them are talking. Neither of them is listening, and it does not matter at all.*
+  say odalys - And who's been at my dye pots?
+  say caelen embarrassed I'm so sorry. They'd been knocked over. I thought I'd carry them back up.
+  say - - *There are nine pots. Caelen has carried every one of them upstairs. The blue one he carried twice, because the stairs wanted it back.*
+  say odalys - ...That wall needed something. Sit down, all of you. *Sit*. Who's hungry? That wasn't a question.
+  fade out 0.6
+  place odalys 8 8 right
+  place tessa 9 8 down
+  place ellie 11 8 down
+  place caelen 12 9 left
+  place corin 12 10 left
+  place champ 8 11 up
+  place sophie 10 11 up
+  camera 9 7 0.1
+  fade in 0.6
+  say - - *There is fish pie, and fried plantain, and another fish pie. Between them they tell her everything. Corin tells the funny parts.*
+  say ellie neutral It'll stay warm down there for a season, my gran says. If somebody *lends* it. If we took it, it'd go cold as a stone.
+  say odalys - Then it's lent. The harbor lends it. I'll square it with the guilds, they all owe me for bunting.
+  say odalys - There's other cities out there gone quiet, isn't there? Other people's mothers. Off you go, then, and fetch them back.
+  give core_port_brass
+  say odalys - Give me that compass, love. If yours has room for your gran, it's got room for me.
+  say odalys - "Whoever you are out there, somebody saved you a plate."
+  sound save_bell
+  say - - *The compass chimes once. Corin has stopped eating. He is looking at his plate as if somebody had just put it there.*
+  flag voice_port_brass
+  say tessa determined Wait. *Wait!* Nobody carries anything out of this city without a slip!
+  act tessa stamp_slip 1.0
+  sound stamp
+  say - - *She gets out her courier book and writes: "One (1) Bellmetal Core. From: everybody. To be returned." She signs it, and she stamps it twice.*
+  say tessa proud Couriers deliver. I signed for it.
+  flag core_port_brass_lent
+  goto map_brass_quay_terraces from_ribbons dark
+  music -
+  night 1 0
+  place ellie 27 18 right
+  place corin 26 19 right
+  place caelen 25 18 right
+  place champ 27 20 right
+  place sophie 25 20 right
+  place villager_a 33 18 left
+  place villager_e 37 19 right
+  place villager_b 35 20 left
+  camera 32 18 0.1
+  fade in 0.8
+  say - - *Later that evening Tessa runs down the street to borrow a chair.*
+  sound static_hum
+  drain 0.6 1.6
+  say ellie worried The color... It's coming *back!* The Static's coming back!
+  look villager_a down
+  look villager_e down
+  look villager_b down
+  say - - *The street goes grey from one end to the other. A man stops with his key in the door. A woman puts down her basket, and forgets it.*
+  place tessa 43 18 left
+  say tessa huge_grin *Tessa comes round the corner with a chair on her head. She runs straight through the middle of it.*
+  walk tessa 29 18 150
+  look tessa ellie
+  say tessa huge_grin Got one! It squeaks, but it's a *polite* squeak. ...What? Why's everybody just standing there?
+  say caelen startled Tessa. Didn't you feel it?
+  say tessa neutral Feel what?
+  sound save_bell
+  drain 0 1.8
+  say - - *Then it is over. It was only the last of it, ebbing away. The man turns his key. The woman picks up her basket and says something rude about her feet.*
+  say ellie neutral It went right *over* you. As if you weren't there. ...It's never touched me either. Not since the sea cave.
+  say caelen neutral You held the core when it woke. So did we, at home. And tonight, so did...
+  look corin down
+  say corin guarded *Corin turns his hands over, and looks at the palms. He puts them in his pockets.*
+  say corin crooked_grin Well. Handy.
+  fade out 0.8
+  goto map_odalys_shop door dark
+  music mus_theme_tessa
+  gather
+  fade in 0.6
+  beat b07
+  turn night 1
+  say ellie determined The needle's pointing out to sea again. Further, this time. There's no way the skiff can go that far.
+  say tessa pouting And every deep-water crew is late, or sat on the pier saying "nowhere in particular". We need a *ship*.
+  wait 0.6
+  say corin neutral ...I know where there's a ship.
+  say tessa huge_grin *You* know a ship?
+  say corin guarded I know where one *is*. That's different. Out along the Long Spit, in Gullrest. I'll take you as far as the gate.

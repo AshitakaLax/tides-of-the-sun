@@ -49,7 +49,8 @@ const KNOWN: Dictionary[String, Array] = {
 	"pay": ["marks"], "open": ["chest"],
 	"quest": ["quest", "steps"],
 	"battle": ["fight", "how?"],
-	"goto": ["map", "spawn"],
+	# `dark` leaves the curtain closed, so that a scene can put people in their places first.
+	"goto": ["map", "spawn", "how?"],
 	"sail": [],
 	# The sea chart. The ship goes where the player says; the label is for "nowhere".
 	"chart": ["label"],

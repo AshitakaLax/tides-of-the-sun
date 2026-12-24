@@ -210,7 +210,7 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"goto":
 			_clear_guests()
 			world.scene_drain = null
-			await world.enter(step[1], step[2])
+			await world.enter(step[1], step[2], step.size() > 3 and step[3] == "dark")
 			_moved = true
 			_changed = true
 		"sail":

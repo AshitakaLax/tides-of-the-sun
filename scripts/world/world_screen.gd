@@ -123,13 +123,15 @@ func begin() -> void:
 	await enter(GameSession.map, GameSession.spawn)
 
 
-## Changes the map behind a dark curtain, and plays what happens on arrival.
-func enter(map_id: String, spawn: String) -> void:
+## Changes the map behind a dark curtain, and plays what happens on arrival. A scene may leave the
+## curtain closed and open it itself.
+func enter(map_id: String, spawn: String, dark: bool = false) -> void:
 	lock()
 	await curtain(1.0, 0.25)
 	set_map(map_id, spawn)
-	await curtain(0.0, 0.25)
-	_show_banner()
+	if not dark:
+		await curtain(0.0, 0.25)
+		_show_banner()
 	unlock()
 	if _busy == 0:
 		await play_event("enter " + map_id)
@@ -467,7 +469,10 @@ func _use_lever(thing: MapThing) -> void:
 ## Sets a dial, and lets the map answer: wheels swing the other way, water rises or falls.
 func turn(dial: String, value: int) -> void:
 	var before: int = GameSession.dials.get(dial, 0)
-	Sound.play("valve" if dial == map.level_dial else "lever")
+	if dial == map.level_dial:
+		Sound.play("valve")
+	elif map.things.any(func(thing: MapThing) -> bool: return thing.kind == "lever" and thing.words["dial"] == dial):
+		Sound.play("lever")
 	GameSession.dials[dial] = value
 	if dial == map.level_dial and value != before and not player.hurry:
 		Sound.play("water_level")
@@ -599,10 +604,15 @@ func open_chest(id: String) -> void:
 	unlock()
 
 
-## An enemy group on the map. Beaten ones stay away until the party rests at an inn.
+## An enemy group on the map. Beaten ones stay away until the party rests at an inn. A scene may play
+## first, and may send the group away.
 func _meet(thing: MapThing) -> void:
 	lock()
 	var encounter := Content.encounter(thing.id)
+	await play_event("meet %s %s" % [map.id, GameMap.fight_name(thing)])
+	if not is_instance_valid(thing) or not thing.present:
+		unlock()
+		return
 	if await fight(encounter.groups, {}) == "won":
 		GameSession.used[GameMap.fight_name(thing)] = true
 		map.refresh()
