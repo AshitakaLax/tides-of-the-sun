@@ -1,0 +1,135 @@
+// Temple of Two Hands: the forecourt. story/islands/03_mistwood_isle.md section 9, room 1.
+//
+// From the trail one comes up from below, from the cloud stair in from the right. The fallen stone lies on the lowest step
+// of the stairs; when Sophie has pushed it, it stands beside them. Everybody who leaves the temple crosses
+// `top_step` at the top of the stairs; the terrace behind it has room for all, and the gap between the trees shows the sea.
+// The hollow statue has its back to the path. The chest in it is reached from below, around its right side.
+family temple_of_two_hands
+music mus_mistwood
+weather mist !kate_joined
+weather sun kate_joined
+
+ground
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTKKKKKKKKKKKKKKKKTTTTTTTTTTTTTTTTTTTT
+TTTT,,KKKKKKKKKKKKKKKKKKKKKKKKTTTTTTTTTT
+TTTTKKKKKKKKKKKKKKKKKKKKKKKKKKTTTTTTTTTT
+TTTTKKKKKKKKKKKKKKKKKKKKKKKKK,T~~TTTTTTT
+TTTT,,,KKKKKKKKKKKKKKKKKKKK,,,T~~TTTTTTT
+TTTT#######HHHH##################TTTTTTT
+TTTT#######HHHH##################TTTTTTT
+TTTT#######HHHH##################TTTTTTT
+TTT,,,,,,,KKKKKK,,,,,,,,,,,,,,~~~~~,,TTT
+TTT,,,,,,,,KKKK,,,,,,,,,,,,,,,~~~~~,,TTT
+TTT,,,,,,,,KKKK,,,,,,,,,,,,,,,,,,,,,,,TT
+TTT,,,,,,,,KKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+TTT,,,,,,,,KKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+TTTT,,,,,,,,,KKKKKKKKK,,TTTT,,,,,,,,TTTT
+TTTTT,,,,,,,,,,,,KKKKK,,TTTT,,,,,,TTTTTT
+TTTTTTT,,,,,,,,,,KKKKK,TTTTT,,,,,,TTTTTT
+TTTTTTTTTTTTTTTTTTKKKKTTTTTTTTTTTTTTTTTT
+
+objects
+spawn from_trail 19 22 up
+spawn from_cloud_stair 37 19 left
+spawn from_hall 12 8 down
+exit to_trail 18 24 4 1 map_mistwood_trail from_temple
+exit to_cloud_stair 39 19 1 2 map_cloud_stair from_temple
+exit to_hall 12 7 2 1 map_temple_hall from_steps
+trigger top_step 11 12 4 1
+
+stand sea_view 20 8 9 1 sea_view
+look horizon 20 8 9 1
+stand temple_front 6 7 14 1 temple_front
+stand front_light_a 7 7 1 1 wall_light_on
+stand front_light_b 10 7 1 1 wall_light_on
+stand front_light_c 15 7 1 1 wall_light_on
+stand front_light_d 18 7 1 1 wall_light_on
+look front_lights 7 7 4 1
+prop fallen_stone 11 15 4 1 fallen_stone:fallen if=!used:fallen_stone
+prop fallen_stone_aside 15 16 4 1 fallen_stone:aside if=used:fallen_stone
+
+// Statues with open palms. Each is somebody.
+prop statue_1 8 16 2 1 statue_yawner
+prop statue_2 20 17 2 1 statue_laugher
+prop statue_3 24 17 2 1 statue_twins
+prop statue_4 36 17 2 1 statue_nose:plain
+prop polite 5 18 2 1 statue_polite:up if=!used:polite_statue
+prop polite 5 18 2 1 statue_polite:down if=used:polite_statue
+look polite_statue 5 18 2 1
+chest ch_mw_02 7 18 if=used:polite_statue
+stand hollow 28 22 3 1 statue_hollow
+prop hollow_a 28 22 1 1 -
+prop hollow_b 30 22 1 1 -
+chest ch_mw_06 29 22
+
+fight enc_mw_03 7 21
+fight enc_mw_03 28 18
+
+prop rota_board 23 22 2 1 rota_board
+look waterfall 31 17 3 1
+stand waterfall 31 15 2 1 waterfall
+stand tower 33 15 5 1 stepped_tower
+flat pads_a 33 16 2 2 lily_pad:high
+
+// The forest around it.
+stand tree_a 1 7 1 1 tree
+stand tree_b 4 5 1 1 tree
+stand tree_c 1 13 1 1 tree
+stand tree_d 1 20 1 1 tree
+stand tree_e 31 8 1 1 tree
+stand tree_f 35 7 1 1 tree
+stand tree_g 38 11 1 1 tree
+stand tree_i 23 4 1 1 tree
+stand tree_j 28 4 1 1 tree
+stand tree_k 39 15 1 1 tree
+prop bush_a 4 11 2 1 bush
+prop bush_b 27 12 2 1 bush
+stand bush_c 26 22 2 1 bush
+stand bush_d 25 24 2 1 bush
+stand bush_e 34 23 2 1 bush
+stand bush_f 3 24 2 1 bush
+stand bush_g 9 24 2 1 bush
+stand bush_h 14 24 2 1 bush
+stand bush_i 23 24 2 1 bush
+prop column_a 9 11 1 1 column
+prop column_b 16 11 1 1 column_broken
+prop amber_leaf 26 20 1 1 amber_leaf
+flat sun_patch_a 20 10 4 3 sun_patch if=kate_joined
+flat sun_patch_b 15 19 4 3 sun_patch if=kate_joined
+flat sun_patch_c 30 19 4 3 sun_patch if=kate_joined
+flat cable_a 23 9 3 1 cable_floor
+stand cable_b 16 15 4 1 cable_wall
+stand cable_b_on 16 15 4 1 cable_wall_light
+stand cable_c 25 15 4 1 cable_wall
+stand cable_c_on 25 15 4 1 cable_wall_light
+stand roots_a 5 15 3 1 roots_wall
+stand roots_b 21 15 3 1 roots_wall
+flat plant_a 4 9 1 1 orchid
+flat plant_b 28 11 1 1 orchid_b
+flat plant_c 24 12 1 1 flowers
+flat plant_d 6 12 1 1 fern
+flat plant_e 4 16 1 1 fern
+flat plant_f 10 18 1 1 flowers
+flat plant_g 10 21 1 1 tall_grass
+flat plant_h 13 22 1 1 orchid
+flat plant_i 17 18 1 1 fern
+flat plant_j 22 21 1 1 tall_grass
+flat plant_k 23 18 1 1 orchid_b
+flat plant_l 27 17 1 1 flowers
+flat plant_m 30 18 1 1 tall_grass
+flat plant_n 35 18 1 1 orchid
+flat plant_o 33 21 1 1 flowers
+flat plant_p 31 23 1 1 fern
+flat plant_q 35 21 1 1 tall_grass
+flat plant_r 8 23 1 1 flowers
+flat plant_s 16 23 1 1 tall_grass
+flat plant_t 5 20 1 1 tall_grass
+flat plant_u 19 9 1 1 flowers
