@@ -550,11 +550,11 @@ class Snake:
     arcs: tuple[tuple[Point, Point, int], ...] = ()
 
 
-def cable(points: list[Point], widths: list[float], glow: str, start: float = 0) -> np.ndarray:
+def cable(points: list[Point], widths: list[float], glow: str, start: float = 0, size: tuple[int, int] = C) -> np.ndarray:
     """Dark rubber with a yellow ring and a torn window after every few pixels, where the light shows."""
     line, wide = smooth(points, widths)
-    mask = tube(C, line, wide)
-    far, side, light, _ = along(C, mask, line, wide)
+    mask = tube(size, line, wide)
+    far, side, light, _ = along(size, mask, line, wide)
     img = flat(mask, SHEATH[2])
     pixel.paint(img, mask & (light > 0.3), SHEATH[3])
     pixel.paint(img, mask & (light > 0.72), SHEATH[4])
