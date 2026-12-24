@@ -5,7 +5,7 @@ extends SceneTree
 ##     cd <an empty folder> && godot --headless --main-pack <repo>/build/game.pck --script <repo>/tools/export/smoke.gd
 ##
 ## It compares the design data with the project, starts a new game with the confirm key, walks,
-## saves, opens the menu and begins a battle. It exits with 1 when anything is wrong or Godot
+## saves, opens the menu, begins a battle, and opens every map and the screens of the ship. It exits with 1 when anything is wrong or Godot
 ## reports an error.
 
 const PATIENCE: int = 60000
@@ -111,7 +111,38 @@ func _play(session: Node) -> void:
 	await create_timer(2.0).timeout
 	_check((battle.get("battle").get("enemies") as Array).size() > 0, "a battle has enemies")
 	battle.free()
+	overlay.get_child(0).free()
+	await _tour(session, world)
 	main.free()
+
+
+## Every map that is built, and the screens that read files of their own.
+func _tour(session: Node, world: Node) -> void:
+	var count := 0
+	for file: String in ResourceLoader.list_directory("res://scenes/maps"):
+		var map := (load("res://scenes/maps/" + file) as PackedScene).instantiate()
+		var spawn := ""
+		for thing: Node in map.get_node("Stands").get_children():
+			if spawn == "" and thing.get("kind") == "spawn":
+				spawn = thing.get("id")
+		map.free()
+		world.call("set_map", file.get_basename(), spawn)
+		await process_frame
+		_check(session.get("map") == file.get_basename(), file + " opens")
+		count += 1
+	_check(count > 30, "only %d maps are in the export" % count)
+	print("maps: %d opened" % count)
+	for scene: String in ["race/race_screen", "ship/chart_screen", "ship/sailing_screen", "ui/bell_pad"]:
+		var screen := (load("res://scenes/%s.tscn" % scene) as PackedScene).instantiate()
+		root.add_child(screen)
+		if screen.has_method("pick"):
+			screen.call("pick", "port_brass")
+		elif screen.has_method("play"):
+			screen.call("play", PackedInt32Array([1, 2, 3]))
+		elif screen.has_method("sail"):
+			screen.call("sail", false)
+		await create_timer(1.2).timeout
+		screen.free()
 
 
 ## The Enter key works on buttons as well as in the game.
