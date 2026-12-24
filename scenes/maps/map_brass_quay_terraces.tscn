@@ -6774,11 +6774,11 @@ states = PackedStringArray()
 
 [node name="villager_e2" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(168, 304)
+position = Vector2(248, 304)
 script = ExtResource("5")
 id = "villager_e"
 kind = "person"
-area = Rect2i(10, 18, 1, 1)
+area = Rect2i(15, 18, 1, 1)
 condition = "core_port_brass_lent"
 facing = "right"
 words = Dictionary[String, String]({
@@ -6797,11 +6797,11 @@ states = PackedStringArray()
 
 [node name="villager_e-3" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(184, 304)
+position = Vector2(264, 304)
 script = ExtResource("5")
 id = "villager_e-2"
 kind = "person"
-area = Rect2i(11, 18, 1, 1)
+area = Rect2i(16, 18, 1, 1)
 condition = "core_port_brass_lent"
 facing = "left"
 words = Dictionary[String, String]({
