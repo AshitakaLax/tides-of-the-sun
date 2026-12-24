@@ -6,17 +6,48 @@ a sun, so that a player sees at once what in one half of the temple belongs to w
 
 from __future__ import annotations
 
+import numpy as np
+
 import make_tiles_verbena as cay
+import pixel
 import temple_ground as land
 import temple_puzzle as puzzle
 import temple_statues as statues
-from tiles import Page
+import temple_things as things
+import temple_well as well
+from tiles import Page, T
 
 KINDS = ("wave", "leaf", "sun")
 
 
 def four(draw, *how) -> list[list]:
     return [[draw(*how, frame) for frame in range(4)]]
+
+
+class Packed(Page):
+    """Objects go to the first free place, so the sheet stays below the 4096 pixels that every phone can show."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.taken: set[tuple[int, int]] = set()
+        self.packing = False
+
+    def _place(self, img: np.ndarray) -> list[int]:
+        if not self.packing:
+            return super()._place(img)
+        w, h = img.shape[1] // T, img.shape[0] // T
+        x, y = next((x, y) for y in range(self.y, 999) for x in range(17 - w)
+                    if all((x + i, y + j) not in self.taken for i in range(w) for j in range(h)))
+        self.taken |= {(x + i, y + j) for i in range(w) for j in range(h)}
+        while len(self.rows) < y + h:
+            self.rows.append(pixel.new(16 * T, T))
+        for j in range(h):
+            pixel.over(self.rows[y + j], img[j * T:(j + 1) * T], x * T, 0)
+        return [x, y]
+
+    def new_row(self) -> None:
+        if not self.packing:
+            super().new_row()
 
 
 def grounds(page: Page) -> None:
@@ -138,11 +169,102 @@ def people_of_stone(page: Page) -> None:
     page.new_row()
 
 
+def light(page: Page, name: str, frames: list) -> None:
+    """An object that shines: drawn on top of its dark twin."""
+    page.thing(name, frames)
+    page.info["objects"][name]["glow"] = True
+
+
+def building(page: Page) -> None:
+    for side in ("left", "right"):
+        page.thing(f"door_{side}", [[things.palm_door(side, False)], [things.palm_door(side, True)]], ["shut", "open"])
+    page.thing("door_hands", [[things.door_two_hands(False)], [things.door_two_hands(True)]], ["shut", "open"])
+    page.thing("arch", things.archway())
+    page.thing("column", things.column(3))
+    page.thing("column_broken", things.column(2))
+    page.new_row()
+    for kind in ("hands", "wheel", "sun"):
+        page.thing(f"relief_{kind}", things.relief(kind))
+    page.thing("wall_light", things.wall_light(False))
+    light(page, "wall_light_on", four(lambda n: things.wall_light(True, n)))
+    page.new_row()
+    for kind in ("wall", "floor"):
+        page.thing(f"cable_{kind}", things.cable(kind, False))
+        light(page, f"cable_{kind}_light", four(lambda n, k=kind: things.cable(k, True, n)))
+    page.new_row()
+    page.thing("temple_front", things.temple_front())
+    page.new_row()
+    page.thing("stepped_tower", things.stepped_tower())
+    page.thing("tree", things.tree())
+    page.new_row()
+    page.thing("sea_view", things.sea_view())
+    page.thing("fallen_stone", [[things.fallen_stone(False)], [things.fallen_stone(True)]], ["fallen", "aside"])
+    page.thing("rubble", things.rubble())
+    page.new_row()
+
+
+def growing(page: Page) -> None:
+    page.thing("vines", [[things.vines(t, n) for n in range(4)] for t in (False, True)], ["against", "toward"])
+    page.thing("root_curtain", things.root_curtain())
+    page.thing("roots_wall", things.roots("wall"))
+    page.thing("roots_floor", things.roots("floor"))
+    for name in things.PLANTS:
+        page.thing(name, things.plant(name))
+    page.thing("bush", things.big_fern())
+    page.new_row()
+    for kind in things.INSIDE:
+        page.thing(f"amber_{kind}", things.amber(kind))
+    light(page, "sun_patch", things.sun_patch())
+    page.new_row()
+
+
+def kate(page: Page) -> None:
+    ways = ["down", "left", "right", "up"]
+    page.thing("footprint", [[things.print_("boot", way)] for way in ways], ways)
+    page.thing("raptor_print", [[things.print_("claw", way)] for way in ways], ways)
+    page.thing("mango_peel", things.mango("peel"))
+    page.thing("mango", things.mango("whole"))
+    page.thing("stool", things.stool())
+    page.thing("pack", things.pack())
+    page.thing("hand_switch", [[things.hand_switch(False)], [things.hand_switch(True)]], ["on", "off"])
+    page.new_row()
+    page.thing("blanket", things.blanket())
+    page.thing("drawings", things.drawings())
+    page.thing("chalk_circle", things.chalk_circle())
+    page.new_row()
+
+
+def far_end(page: Page) -> None:
+    """The mural room and the Tide-Well."""
+    page.thing("mural", [[things.mural(False)], [things.mural(True)]], ["dark", "lit"])
+    page.new_row()
+    page.thing("save_font", four(things.save_font))
+    page.thing("watering_can", things.watering_can())
+    page.thing("leaf_hat", things.leaf_hat())
+    page.thing("rake", things.rake())
+    page.new_row()
+    states = ["empty", "asleep", "awake"]
+    page.thing("cradle", [[well.cradle(state)] for state in states], states)
+    page.new_row()
+    light(page, "cradle_light", [[well.cradle_light(n) for n in (0, 2)]])
+    page.new_row()
+    page.thing("siphon", [[well.siphon(state, n) for n in range(2)] for state in ("running", "broken")], ["running", "broken"])
+    page.new_row()
+    light(page, "water_light", [[well.water_light(n) for n in (0, 2)]])
+    page.new_row()
+
+
 def build() -> Page:
-    page = Page()
+    page = Packed()
     grounds(page)
+    page.new_row()
+    page.packing = True
     puzzles(page)
     people_of_stone(page)
+    building(page)
+    growing(page)
+    kate(page)
+    far_end(page)
     return page
 
 
