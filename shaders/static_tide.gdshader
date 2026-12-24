@@ -16,7 +16,8 @@ void vertex() {
 }
 
 void fragment() {
-	vec4 color = texture(TEXTURE, UV) * COLOR;
+	// COLOR already is the picture here.
+	vec4 color = COLOR;
 	float light = dot(color.rgb, vec3(0.299, 0.587, 0.114));
 	vec3 grey = mix(vec3(light), STATIC_GREY * (0.35 + light), 0.5);
 	// Whole pixels, so the edge of the circle is as rough as everything else.

@@ -4,7 +4,7 @@ extends Control
 
 signal ended(result: String)
 
-const PARTY_SPOTS: Array[Vector2] = [Vector2(208, 126), Vector2(232, 140), Vector2(256, 154), Vector2(282, 165)]
+const PARTY_SPOTS: Array[Vector2] = [Vector2(192, 130), Vector2(226, 142), Vector2(260, 153), Vector2(296, 164)]
 const ENEMY_SPOTS: Dictionary[int, Array] = {
 	1: [Vector2(76, 152)],
 	2: [Vector2(56, 138), Vector2(104, 162)],

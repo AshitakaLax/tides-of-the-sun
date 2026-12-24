@@ -5,6 +5,7 @@ extends Node2D
 const FRAME_SECONDS: float = 0.14
 const HERO_ROWS: PackedStringArray = ["idle", "ready", "attack", "cast", "hurt", "defend", "low", "fallen", "victory"]
 const ENEMY_ROWS: PackedStringArray = ["idle", "attack", "hurt", "defeat"]
+const SHADOWS := preload("res://assets/ui/battle_shadow.png")
 const STATUS_ICONS := "res://assets/icons/statuses/%s.png"
 
 var fighter: Fighter
@@ -40,6 +41,14 @@ func _ready() -> void:
 		_sprite.texture = CastArt.battle(fighter.id)
 		_frame = CastArt.battle_frame(fighter.id)
 	_sprite.offset = Vector2(-_frame.x / 2.0, -_frame.y)
+	var shadow := Sprite2D.new()
+	shadow.texture = SHADOWS
+	shadow.region_enabled = true
+	shadow.region_rect = Rect2(0, 16 if _frame.x > 64 else 8 if _frame.x > 40 or CastArt.battle_frame(fighter.id) == CastArt.LOW else 0, 96, 8)
+	shadow.position = Vector2(2, -2)
+	shadow.show_behind_parent = true
+	add_child(shadow)
+	move_child(shadow, 0)
 	show_rest()
 
 

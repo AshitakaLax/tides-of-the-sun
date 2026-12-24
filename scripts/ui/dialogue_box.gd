@@ -10,7 +10,10 @@ const LETTERS_A_SECOND: float = 55.0
 var instant: bool = false
 
 @onready var _panel: PanelContainer = $Safe/Panel
-@onready var _bust: TextureRect = $Safe/Panel/Row/Bust
+@onready var _bust: TextureRect = $Safe/Panel/Row/Frame/Bust
+@onready var _frame: PanelContainer = $Safe/Panel/Row/Frame
+## Keeps text away from the border when there is no face.
+@onready var _edge: Control = $Safe/Panel/Row/Edge
 @onready var _text: RichTextLabel = $Safe/Panel/Row/Text
 @onready var _tab: PanelContainer = $Safe/Tab
 @onready var _name: Label = $Safe/Tab/Name
@@ -127,7 +130,8 @@ func _open(who: String, mood: String, text: String) -> void:
 		_name.text = CastArt.name_of(who)
 	var face := CastArt.bust(who, mood) if who != "" else null
 	_bust.texture = face
-	_bust.visible = face != null
+	_frame.visible = face != null
+	_edge.visible = face == null
 	show()
 	if instant:
 		_finish_text()

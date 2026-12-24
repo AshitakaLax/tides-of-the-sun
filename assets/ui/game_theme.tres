@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/button.png" id="3"]
 [ext_resource type="Texture2D" path="res://assets/ui/button_focus.png" id="4"]
 [ext_resource type="Texture2D" path="res://assets/ui/button_pressed.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/save_slot.png" id="20"]
 
 [sub_resource type="StyleBoxTexture" id="window"]
 content_margin_left = 9.0
@@ -12,6 +13,28 @@ content_margin_top = 8.0
 content_margin_right = 9.0
 content_margin_bottom = 8.0
 texture = ExtResource("2")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="AtlasTexture" id="slot_picture"]
+atlas = ExtResource("20")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="slot_focus_picture"]
+atlas = ExtResource("20")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="StyleBoxTexture" id="slot"]
+texture = SubResource("slot_picture")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="slot_focus"]
+texture = SubResource("slot_focus_picture")
 texture_margin_left = 8.0
 texture_margin_top = 8.0
 texture_margin_right = 8.0
@@ -66,3 +89,8 @@ Label/constants/line_spacing = 1
 Label/constants/shadow_offset_x = 1
 Label/constants/shadow_offset_y = 1
 PanelContainer/styles/panel = SubResource("window")
+SaveSlot/base_type = &"Button"
+SaveSlot/styles/focus = SubResource("slot_focus")
+SaveSlot/styles/hover = SubResource("slot")
+SaveSlot/styles/normal = SubResource("slot")
+SaveSlot/styles/pressed = SubResource("slot_focus")
