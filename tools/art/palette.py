@@ -126,3 +126,15 @@ RAMPS |= CAVES
 for _ramp in CAVES.values():
     for _shade in _ramp:
         LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# Lane "people", the people of Port Brass: dark brown skin, copper, and oilskins in signal yellow.
+HARBOR_PEOPLE = {
+    "skin_deep": ["#2a1520", "#5e352e", "#8c5440", "#b67d5a"],
+    "copper": ["#53241f", "#a04a2b", "#d97b45", "#ffb884", "#ffe9cc"],
+    "oilskin": ["#5b371f", "#b57a26", "#f3c13a", "#ffe58a"],  # anchor: base, signal yellow of Gullrest
+}
+RAMPS |= HARBOR_PEOPLE
+for _ramp in HARBOR_PEOPLE.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
