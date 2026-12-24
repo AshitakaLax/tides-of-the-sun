@@ -50,7 +50,7 @@ def half_sun(img: np.ndarray, cx: float, cy: float, r: float, side: int, plate: 
     number = np.round(a / 22.5)
     off = np.abs(a - number * 22.5)
     long = np.where(number % 2 == 0, 1.42, 1.26)
-    rays = here & (far >= r) & (far < r * long) & (off * far / 57.3 < 5.4 * (long - far / r) / (long - 1) + 0.3) & (np.abs(a) < 92)
+    rays = here & (far >= r) & (far < r * long) & (off * far / 57.3 < 5.4 * (long - far / r) / (long - 1) + 0.3) & (np.abs(a) < 79)
     solid(img, rays, GOLD, 1)
     pixel.paint(img, rays & (off < 1.2) & (far < r * (long - 0.1)), GOLD[1])
     disc = here & (far < r)
@@ -229,7 +229,7 @@ def signs(img: np.ndarray, x0: int, x1: int, y0: int, y1: int, rng: np.random.Ge
     pixel.grid(img, mid - 3, y0 + 47, "...c...\n..cwc..\n.cwccc.\n..ccd..\n...d...", {"c": CYAN[2], "w": CYAN[4], "d": CYAN[1]})
 
 
-SCRIPT = [".xx/x../x.x/x../.xx", "x.x/x.x/.x./.x./xxx", "xxx/..x/.x./x../xxx", ".x./x.x/x.x/.x./.x.", "x../xx./x.x/x../x..", "xx/.x/.x/x./xx", ".x./.x./xxx/x.x/x.x", "x.x/.../xxx/.../x.x", "xxx/x.x/x../x.x/..."]
+SCRIPT = ["..x../.x.x./x...x/.x.x./..x..", "x...x/.x.x./..x../...../..x..", "x.x/.../x.x/.../x.x", "....x/..xx./xx.../..xx./....x", "..x/.x./x../.x./..x", "x....../.x...x./..x.x.x", "x...x/x.x.x/.x.x.", "x./.x/x./.x/x.", "..x../..x../x.x.x/.x.x."]
 
 
 def sun_key_mural() -> np.ndarray:
@@ -253,16 +253,19 @@ def sun_key_mural() -> np.ndarray:
         pixel.paint(img, ring, FIELD[0])
     # The sea at the foot, in three rows of curling waves.
     for k, (base, color, crest) in enumerate(((172, "#2f7f86", "#8fd0c2"), (182, "#246a78", "#6fb8b4"), (193, "#1c5266", "#4f9ba2"))):
-        phase = (XX + k * 11) % 26
-        line = base - np.array([0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 9, 9, 9, 8, 7, 5, 3, 2, 1, 1, 0, 0, 0, 0, 0, 0])[phase]
-        body = field & (YY >= line)
+        phase = (XX + k * 13) % 34  # each wave climbs, rolls over into a curl, and starts again
+        climb = np.round(12 * (phase / 21.0) * (phase / 21.0) * (phase < 21)).astype(int)
+        body = field & ((YY >= base + 1) | (YY >= base + 1 - climb) & (phase < 21))
         pixel.paint(img, body, color)
-        pixel.paint(img, body & (YY < line + 2), crest)
-        curl = field & (np.abs(np.hypot(phase - 14.5, YY - base + 4) - 3.2) < 0.9) & (phase > 11)
-        pixel.paint(img, curl, crest)
+        pixel.paint(img, body & (YY < base + 3 - climb) & (phase < 21), crest)
+        far = np.hypot(phase - 20.5, (YY - base + 6.5))
+        pixel.paint(img, field & (far < 7) & (phase >= 14), color)
+        pixel.paint(img, field & (np.abs(far - 5.8) < 1.1) & (phase >= 16) & ((YY < base - 5) | (phase > 20)), crest)
+        pixel.paint(img, field & (np.abs(np.hypot(phase - 21.5, YY - base + 5) - 2.2) < 0.8) & (YY > base - 7), crest)
+        pixel.paint(img, field & (YY == base + 1) & (phase >= 21), crest)
     # A border of cut stones and paint around the field.
     for top, tall in ((y0 - 11, 11), (y1, 11)):
-        for i, x in enumerate(range(x0 - 12, x1 + 12, 21)):
+        for i, x in enumerate(range(x0 - 12, x1 + 10, 21)):
             slab(img, x, top, 20, tall, stone, 1)
             paint_ = (CLAY[2], GOLD[2], FIELD[3])[i % 3]
             pixel.paint(img, (np.abs(XX - x - 9.5) + np.abs(YY - top - 5.5) * 1.6 < 7) & (YY > top), stone[0])
@@ -369,7 +372,7 @@ def ignis_smudge() -> np.ndarray:
         cumulus(img, rng, cx, base, w, h, warm)
     # The mountain. It is small, it is far away, and it is the only dark thing there.
     mx = 396
-    line = ridge([(mx - 27, 94), (mx - 15, 89), (mx - 8, 83), (mx - 4, 80), (mx + 3, 80), (mx + 8, 84), (mx + 16, 89), (mx + 30, 94)], 0.3, rng)
+    line = ridge([(mx - 20, 94), (mx - 11, 90), (mx - 6, 85), (mx - 3, 83), (mx + 2, 83), (mx + 6, 86), (mx + 12, 90), (mx + 22, 94)], 0.3, rng)
     land = under(line, horizon + 1)
     smoke = ["#6c5a70", "#8a7486", "#a58d98"]
     for i in range(52):  # a thread of smoke that leans with the wind and thins out
@@ -377,14 +380,13 @@ def ignis_smudge() -> np.ndarray:
         wide = 1 + i // 15
         for k in range(wide):
             if i < 40 or (i + k) % 2 == 0:
-                pixel.put(img, int(x) + k, 79 - i, smoke[min(i // 18, 2)] if k < wide - 1 or wide == 1 else smoke[2])
+                pixel.put(img, int(x) + k, 82 - i, smoke[min(i // 18, 2)] if k < wide - 1 or wide == 1 else smoke[2])
     pixel.paint(img, land, "#5d4a63")
     pixel.paint(img, land & (YY - line[None, :] < 2) & (XX < mx), "#7a6276")
     pixel.paint(img, land & (XX > mx + 3), "#4c3d57")
-    pixel.rect(img, mx - 1, 80, 3, 1, "#c8453a")
-    pixel.put(img, mx, 80, "#ff8a5c")
-    pixel.put(img, mx + 1, 82, "#a03a3c")
-    pixel.paint(img, (YY == horizon) & (np.abs(XX - mx) < 36) & (XX % 7 < 5), "#e6c6a4")
+    pixel.rect(img, mx - 1, 83, 2, 1, "#c8453a")
+    pixel.put(img, mx - 1, 83, "#ff8a5c")
+    pixel.paint(img, (YY == horizon) & (np.abs(XX - mx) < 27) & (XX % 7 < 5), "#e6c6a4")
     # The sea, with the light of the low sun on the left of the middle.
     sea = ["#d9c7a6", "#8fb0ae", "#5f9aa8", "#43869c"]
     bands(img, sea, [0, 2, 9, 20], horizon, 140)
@@ -417,7 +419,7 @@ def ignis_smudge() -> np.ndarray:
         foliage(img, land & (YY - line[None, :] < 26 + k * 4), rng, gold, 260 - k * 30, (3.0 + k, 5.4 + k * 1.3))
         for x, y, wide, thick, seed in (((160, 128, 190, 6, 2), (420, 130, 230, 7, 5), (600, 122, 130, 5, 1)), ((270, 150, 260, 8, 4), (520, 146, 200, 7, 8), (60, 146, 170, 7, 3)), ((180, 174, 230, 9, 6), (420, 176, 260, 9, 2), (620, 164, 130, 7, 7)), ())[k]:
             bank(img, x, y, wide, thick, (mix(MIST[2], LATE, 0.25), mix(MIST[3], LATE, 0.3)), seed)
-    for x, y, tall in ((132, 164, 34), (512, 160, 38), (208, 176, 24), (452, 178, 26)):  # palms that look out over the rest
+    for x, y, tall in ((132, 164, 34), (512, 160, 38), (226, 178, 22), (446, 176, 28)):  # palms that look out over the rest
         leaf = [JUNGLE[0], JUNGLE[1], JUNGLE[3], mix(JUNGLE[4], "#ffdc86", 0.3), "#e4dc94"]
         solid(img, PAPER.limb_mask([(x, y + 14), (x + 2, y - tall * 0.5), (x + 5, y - tall)], [3, 2.4, 2]), BARK)
         for angle in (195, 228, 262, 300, 338, 10, 165):
