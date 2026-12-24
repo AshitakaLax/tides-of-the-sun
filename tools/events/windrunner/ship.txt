@@ -1,0 +1,178 @@
+// The Windrunner: her wheel, the way ashore, and what is on deck and below.
+// The dial `ship_at` says where she lies: 1 is Verbena Cay, 0 and 2 are Port Brass.
+
+event helm
+on look map_windrunner_deck helm
+  chart stay
+  if dial:ship_at=1 verbena
+  say corin neutral Port Brass. Mags'll be on the dock already, counting planks.
+  call ashore
+  end
+  label verbena
+  say ellie bright_smile There's the reef! There's the *lighthouse!* She's too big for the pier, so we'll have to row in.
+  call ashore
+  label stay
+
+event ashore
+on look map_windrunner_deck ashore
+  if dial:ship_at=1 verbena
+  ask - - *The gangway is down. Gullrest creaks in the wind.*
+  option go Go ashore
+  option stay Stay aboard
+  label go
+  goto map_windrunner_berth from_ship
+  end
+  label verbena
+  ask - - *She lies at anchor in the bay. The skiff bumps against her side.*
+  option row Row in to Lantern Cove
+  option stay Stay aboard
+  label row
+  sound step_water
+  goto map_lantern_cove bell
+  end
+  label stay
+
+event mast
+on look map_windrunner_deck mast
+  say - - *Somebody has cut little lines into the mast, with dates beside them. There are two rows, one marked D and one marked C. The D marks go up past Ellie's head.*
+  say - - *The C marks come after them, getting closer. They stop two years ago.*
+  say ellie neutral *Ellie looks for a moment longer. Then she goes on, and does not say that she has seen it.*
+
+event engine
+on look map_windrunner_deck engine
+  say - - *The Bellmetal Core turns slowly in its brass cup, humming to itself. The whole deck hums along, a little out of tune.*
+  say tessa proud Still in one piece. I check it at breakfast, lunch, tea and supper. And at second supper.
+
+event binnacle
+on look map_windrunner_deck binnacle
+  say - - *The ship's compass. It points north, and nowhere else.*
+  say ellie bright_smile Yours and mine should have a talk.
+
+event deck_bell
+on look map_windrunner_deck ship_bell
+  sound save_bell
+  say - - *The bell has a very clear voice. It says that here is a good place to stop for a moment.*
+  save
+
+event deck_boat
+on look map_windrunner_deck boat
+  say ellie neutral The skiff! She fits exactly. As if somebody'd been keeping the place free.
+
+event deck_barrels
+on look map_windrunner_deck barrels
+  say - - *Water, biscuits, and a barrel marked NOT BISCUITS.*
+
+event deck_locker_1
+on look map_windrunner_deck locker_1
+  say - - *Spare rope, spare pins, a spare hat.*
+  say caelen embarrassed *Caelen closes the lid again very carefully. It comes off in his hand.*
+
+event deck_locker_2
+on look map_windrunner_deck locker_2
+  say - - *Signal flags, all neatly rolled. Tessa has been here. Every one of them has been tied with a bow.*
+
+event deck_windlass
+on look map_windrunner_deck windlass
+  say sophie stern *Sophie can raise the anchor by herself. She does it by lying down on the other side of the rope.*
+
+event deck_bucket
+on look map_windrunner_deck bucket
+  say - - *It is a bucket. PRINCE is written on it, in old paint. Nobody aboard knows why.*
+
+// ----- The crew, when they do not walk with Ellie -----
+
+event talk_corin
+on talk corin
+if !used:corin_said
+  use corin_said
+  say corin crooked_grin She pulls to the left. You can't fix it. You just have to know it about her.
+
+event talk_corin_again
+on talk corin
+  say corin neutral If you need me for anything, I'm busy. I'm leaning.
+
+event talk_tessa
+on talk tessa
+if !used:tessa_said
+  use tessa_said
+  say tessa huge_grin I can see *eleven* boats, two whales, and a cloud that looks like Mama's feet!
+
+event talk_tessa_again
+on talk tessa
+  say tessa wink Need something fetched? Carried? Dropped on somebody?
+
+event talk_caelen
+on talk caelen
+if !used:caelen_said
+  use caelen_said
+  say caelen neutral I've coiled this rope four times. It's coiled *me* twice.
+
+event talk_caelen_again
+on talk caelen
+  say caelen gentle_smile I'm quite all right here, thank you. Shout if you need a shield. Or a sandwich.
+
+event talk_sophie
+on talk sophie
+  say sophie calm *Sophie has found the warmest plank on the ship. It is hers now. It has always been hers.*
+
+event talk_champ
+on talk champ
+  say champ alert_ears *Champ is on lookout. He has seen a gull. He will be reporting this.*
+
+// ----- Below deck -----
+
+event cabin_first
+on enter map_windrunner_cabin
+once
+  say tessa huge_grin *Bunks!* Bags the top one! Bags *all* the top ones!
+  say caelen startled It has a stove. It has *curtains*.
+  say corin neutral It's exactly how he... It's how it was. Mags even washed the cups.
+
+event bunk_ellie
+on look map_windrunner_cabin bunk_ellie
+  say ellie neutral Mine. There's a porthole, so I can say good night to the sea.
+
+event bunk_caelen
+on look map_windrunner_cabin bunk_caelen
+  say caelen gentle_smile I hit my head on the shelf every morning. We're getting to know each other.
+
+event bunk_tessa
+on look map_windrunner_cabin bunk_tessa
+  say tessa wink Eleven ribbons, two pillows, one emergency bun. Don't touch the bun.
+
+event bunk_corin
+on look map_windrunner_cabin bunk_corin
+  say - - *It is really two bunks, with the board between them taken out. There are two pillows. Only one of them has been slept on.*
+
+event dog_corner
+on look map_windrunner_cabin dog_corner
+  say champ asleep *The dogs have a blanket of their own. They use it to keep Corin's bunk free of cold feet.*
+
+event cabin_chart
+on look map_windrunner_cabin chart
+  say - - *An old chart of the whole archipelago. A dotted line runs all the way around it in red ink, island to island, back to Port Brass. "Just to the next one," somebody has written beside it.*
+
+event cabin_chart_table
+on look map_windrunner_cabin chart_table
+  say ellie neutral Dividers, a pencil, half a biscuit. Mama has a table just like this.
+
+event cabin_table
+on look map_windrunner_cabin galley_table
+  say - - *Six cups on six hooks. The table has room for eight, if everyone is fond of each other.*
+
+event cabin_stove
+on look map_windrunner_cabin stove
+  say caelen neutral I'm making porridge. It's a bit... It's become quite *independent*.
+
+event cabin_hammock
+on look map_windrunner_cabin hammock
+  say sophie side_eye *Sophie got into it once. It took four people to discuss how to get her out.*
+
+event cabin_sacks
+on look map_windrunner_cabin sacks
+  say - - *Flour, beans, onions, and a sack of oranges with a note: "For the boy. You did not see me. H."*
+
+event cabin_chest
+on look map_windrunner_cabin sea_chest
+  say - - *It is locked. "D. and C." is burned into the lid, in crooked letters.*
+  say ellie neutral It isn't ours to open.

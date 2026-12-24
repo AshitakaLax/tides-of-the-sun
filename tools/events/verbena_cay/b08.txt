@@ -1,0 +1,119 @@
+// Lantern Cove after the Windrunner has come: `proud`. villages/lantern_cove.md section 7.
+// A blue lantern hangs for each of the crew.
+
+event cove_proud
+on enter map_lantern_cove
+if windrunner_gained
+once
+  music mus_verbena_cay
+  camera 20 18 1.2
+  say - - *Somebody has seen the masts from the lighthouse. By the time that the skiff touches the pier, everybody in Lantern Cove is standing on it. It creaks.*
+  place gran_odile 18 18 left
+  walk gran_odile 16 18 90
+  look gran_odile ellie
+  say gran_odile - You've sand on your feet.
+  say ellie joyful_tears We came by *ship*, Gran! There isn't any sand!
+  say gran_odile - Then you've brought it on purpose. Come here.
+  place tessa 13 18 right
+  place corin 11 19 right
+  look gran_odile tessa
+  say gran_odile - And this one never stands still.
+  say tessa huge_grin Tessa! Courier! You're the *voice!* You're smaller than you sound!
+  say gran_odile - I get that a good deal. And who's that, at the back, working out how long he has to stay?
+  look corin gran_odile
+  say corin crooked_grin Just passing through, ma'am.
+  say gran_odile - Hm. You'll be passing through the kitchen, then. You're thin.
+  fade out 0.6
+  say - - *There is supper, and there are eleven questions each. When it is dark, Gran Odile goes down to the water with a box of matches.*
+  night 1 0
+  place gran_odile 20 30 right
+  place ellie 23 30 left
+  place tessa 24 31 left
+  place caelen 25 30 left
+  place corin 27 31 left
+  place champ 22 31 up
+  place sophie 23 32 up
+  camera 22 28 0.1
+  use lanterns_proud
+  fade in 0.8
+  say - - *There is one blue lantern for each of them. There are two small ones, low down, where a dog can see them.*
+  say gran_odile - Your lantern's lit by somebody else, never by yourself. That's how it knows who to wait for.
+  say caelen embarrassed You really didn't need to. ...Thank you. Nobody's ever...
+  say gran_odile - Hush. It's a lantern, not a medal.
+  say corin neutral I don't live here.
+  say gran_odile - Neither does the sea, and I leave a light on for that.
+  wait 0.8
+  say corin guarded *Corin looks at the last lantern in the row for a long time. It burns as brightly as the others.*
+  fade out 0.8
+  night 0 0
+  gather
+  fade in 0.6
+
+event odile_proud
+on talk gran_odile
+if windrunner_gained
+  say gran_odile - That boy with the hooks had three helpings, and washed up, and then told me that he hadn't been hungry. I've put a pie in the skiff.
+  say gran_odile - Feet. Teeth. Then save the sea.
+
+event siro_proud
+on talk npc_old_siro
+if windrunner_gained
+  say npc_old_siro - A brigantine, in *our* bay! My knee said nothing about it. We're not on speaking terms.
+
+event wren_proud
+on talk npc_wren
+if windrunner_gained
+  say npc_wren - I've got my own ship now too! It's a bath! Do *you* have a bath?
+  say ellie bright_smile We've got a bucket.
+  say npc_wren - A *bucket* ship!
+
+event ines_proud
+on talk npc_ines_and_cal
+if windrunner_gained
+  say npc_ines_and_cal - We've settled it! It's the *Morning Haddock!* / It's awful. / We love it. / We *do* love it.
+
+event philippa_proud
+on talk npc_philippa
+if windrunner_gained
+  say npc_philippa - A customer from the city asked if I had anything *fashionable*. I sold him a bucket. Nineteen. I had twenty.
+  shop shop_lantern_cove_net_and_needle
+  say npc_philippa - Do write down what you took, dear.
+
+event benno_proud
+on talk npc_benno
+if windrunner_gained
+  say npc_benno - Sixth bowl's on the house. So were the first five. I'm not a good businessman.
+  ask npc_benno - Hammocks are still ten marks. Oh, all right. Eight. No, ten. I'm *trying* to be a good businessman.
+  option rest Ten marks. Good night!
+  option stay Not now, thank you
+  label rest
+  if marks:10 paid
+  say npc_benno - No marks? With a ship like that? ...That'll be the reason.
+  end
+  label paid
+  pay 10
+  inn lantern_cove
+  say npc_benno - Slept well? There's stew for breakfast. There's stew for ever.
+  end
+  label stay
+  say npc_benno - Mind how you go. Take a bowl.
+
+event bastian_proud
+on talk bastian
+if windrunner_gained
+  say bastian - ...Good ship. ...Old engine. Very old. I'd like to look at it some time. ...I'd bring biscuits.
+  say caelen gentle_smile I'll write to you about it, sir. I've made drawings.
+  say bastian - Hm. ...Eating?
+  say caelen neutral Yes, sir.
+  wait 0.6
+  say bastian - ...*Hm*.
+
+event cove_villager_proud
+on talk villager_a
+if windrunner_gained,map:map_lantern_cove
+  say villager_a - My sister's girl over in Port Brass says that you're *famous*. I said you once fell off my roof.
+
+event cove_villager_b_proud
+on talk villager_b
+if windrunner_gained,map:map_lantern_cove
+  say villager_b - We take turns with the lanterns. Mine is the tall boy's. I've never let it go out, not even in Tuesday's rain.

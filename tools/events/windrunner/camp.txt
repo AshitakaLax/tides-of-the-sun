@@ -1,1 +1,127 @@
-// Camp talks on the deck of the Windrunner. Each one plays once, in this order, when its time has come.
+// Nights at the brazier. Everybody rests, and one talk plays that has not been heard before.
+// The dial `camp` lights the fire. The talks between b08 and b09 are here.
+
+event camp
+on look map_windrunner_deck brazier
+  ask - - *The brazier is full of driftwood, and there is room around it for everyone.*
+  option camp Make camp for the night
+  option stay Not yet
+  label stay
+  end
+  label camp
+  fade out 0.8
+  turn camp 1
+  night 1 0
+  place ellie 15 9 right
+  place champ 15 11 right
+  place sophie 19 11 left
+  place caelen 19 8 left
+  place tessa 17 7 down
+  place corin 14 7 right
+  camera 17 9 0.1
+  music mus_gullrest
+  fade in 0.8
+  call camp_talk
+  fade out 1.0
+  sound dogs_snore
+  wait 1.4
+  rest
+  respawn
+  turn camp 0
+  turn night 0
+  night 0 0
+  gather
+  camera_home 0.1
+  fade in 0.8
+
+event camp_talk
+on call
+  if !used:camp_bunks bunks
+  if !used:camp_late late
+  if !used:camp_coin coin
+  if !used:camp_ribbons ribbons
+  if !used:camp_scared scared
+  if !used:camp_dogs dogs
+  say - - *Nobody says very much tonight. It is the good kind of not very much.*
+  if used:camp_quiet_last fish
+  use camp_quiet_last
+  say sophie asleep *Sophie is asleep on Caelen's foot. Caelen has not moved for an hour, out of politeness.*
+  end
+  label fish
+  say corin crooked_grin I caught that fish, you know. With my *hands*.
+  say tessa pouting You bought it from a man called Gus. I was *there*.
+  end
+
+  label bunks
+  use camp_bunks
+  say tessa huge_grin I've drawn up the bunks! I'm on top, Ellie's by the porthole, Caelen's by the door in case of emergencies, and Corin's at the end, because he snores.
+  say corin guarded I do not snore.
+  say tessa proud It's on the list. I've stamped it.
+  say caelen neutral Where do the dogs sleep?
+  say corin neutral Anywhere they like. *Not* on my bunk.
+  say champ tongue_out *Champ looks at Corin, with great love.*
+  say corin guarded I mean it. No dogs. It's a ship, not a kennel.
+  wait 0.8
+  say - - *In the morning there are two dogs on Corin's bunk. Corin is on the floor beside it, under half of a blanket. He says that he fell out.*
+  end
+
+  label late
+  use camp_late
+  say tessa neutral Ellie? The voices, in the compass. Is it like... can you *talk* to them?
+  say ellie neutral No. It's only the once. But it's warm where they are. You can feel it with your thumb.
+  say tessa neutral Papa's ten days late.
+  say ellie neutral Mine are three months.
+  wait 0.6
+  say tessa neutral ...That's *really* late.
+  say ellie bright_smile Mama's always late. She stops to draw things. Papa's late because he waits for her, and then he forgets what they were waiting for.
+  say tessa huge_grin Mine stops to *help* people! With ropes! He'll have met somebody with a rope!
+  say caelen gentle_smile *Caelen puts another piece of wood on the fire. He gives Tessa his blanket and says that he is too warm, which is not true.*
+  end
+
+  label coin
+  use camp_coin
+  sound coin
+  say - - *Corin flips a coin, catches it, and puts it away. After a while he does it again.*
+  say ellie neutral You never look.
+  say corin neutral Hm?
+  say ellie neutral At which side it is. You throw it, and then you never look.
+  say corin crooked_grin If I looked, I'd have to do what it says.
+  say ellie bright_smile Then why throw it?
+  say corin neutral Because for as long as it's up there, I haven't decided anything yet. It's the best part of the day.
+  say caelen neutral What if you dropped it?
+  say corin small_true_smile Then I suppose somebody'd have to go in after it. Go to *sleep*, the pair of you.
+  end
+
+  label ribbons
+  use camp_ribbons
+  say tessa huge_grin Hold still. Everybody hold *still*. Mama dyed them, there's one each, and there's a wish in every one!
+  act tessa ribbon_twirl 1.0
+  say tessa proud Green for Ellie. Blue for Caelen, sorry about the pots. Gold for Champ, he's earned it. Sophie gets two, there's more of her.
+  say sophie big_grin *Sophie has never had two of anything that she was allowed to keep.*
+  say tessa wink And red for Corin.
+  say corin crooked_grin I've already got a sash.
+  say tessa determined It isn't for *wearing*. It's so that if you wander off, they know where to send you back to.
+  wait 0.6
+  say corin guarded *Corin winds it round his hand, twice. He does not have a joke ready.*
+  end
+
+  label scared
+  use camp_scared
+  sound hit_light
+  say - - *Caelen cannot sleep. He is carving something small. It might be a bird. It might be a boot.*
+  say corin neutral Back there, under the tower. You didn't even stop to think.
+  say caelen neutral I did. I thought, "oh no."
+  say corin crooked_grin That's *it?* That's the whole of it? Everybody says you're so brave.
+  say caelen neutral I'm scared most of the time. I just try to be scared in a useful direction.
+  wait 0.8
+  say corin guarded And if one day it costs you?
+  say caelen gentle_smile Then I hope that it's for something good.
+  say corin guarded ...Go to bed, Caelen.
+  say - - *Corin stays by the fire for a long time after that. He looks at the compass on his coat. It only does north.*
+  end
+
+  label dogs
+  use camp_dogs
+  say - - *Tonight the people fall asleep first. The dogs have the watch.*
+  say champ alert_ears *Champ hears a fish jump. He hears a rope creak. He hears six friends breathing, and he counts them. Then he counts them again, because it is the best number that he knows.*
+  say sophie soft_eyes *Sophie moves over until she is touching as many of them as possible.*
