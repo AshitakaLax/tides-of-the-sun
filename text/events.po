@@ -7,6 +7,1296 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "b06_arrive.1"
+msgstr "*There are more people on this one quay than on all of Verbena Cay. Most of them are shouting. None of them seem to be cross.*"
+
+msgid "b06_arrive.2"
+msgstr "Look at it. *Look* at it! Is it always like this, do you think? Is it like this on *Tuesdays*?"
+
+msgid "b06_arrive.3"
+msgstr "I've counted nine cranes. One of them waved."
+
+msgid "b06_arrive.4"
+msgstr "I waved back."
+
+msgid "b06_arrive.5"
+msgstr "*Champ can smell four hundred lunches.*"
+
+msgid "b06_arrive.6"
+msgstr "*Sophie has found a very small dog in a very large hat. They are looking at each other.*"
+
+msgid "b06_arrive.7"
+msgstr "The needle's pulling into the town. And a bit... *down?* That can't be right."
+
+msgid "b06_arrive.8"
+msgstr "*High up on the terraces, above all the noise, there is one whole street where nobody is shouting.*"
+
+msgid "b06_arrive.9"
+msgstr "It's gone quiet up there. It's here too, isn't it?"
+
+msgid "b06_arrive.10"
+msgstr "Then this is the right place to be."
+
+msgid "b06_snatch.1"
+msgstr "*Champ has stopped. He is looking straight up.*"
+
+msgid "b06_snatch.2"
+msgstr "*A bird has landed on the quay. It is made of brass and blue enamel. It is the size of a cart.*"
+
+msgid "b06_snatch.3"
+msgstr "Good morning."
+
+msgid "b06_snatch.4"
+msgstr "It was looking at us. I thought somebody ought to."
+
+msgid "b06_snatch.5"
+msgstr "*The bird tips its head. It looks at Caelen's buckles. It looks at Sophie's collar. It looks at the compass on Ellie's shawl, and it goes on looking.*"
+
+msgid "b06_snatch.6"
+msgstr "No. No no no. *Nice* bird..."
+
+msgid "b06_snatch.7"
+msgstr "My compass! Gran's in there! Gran's *voice* is in there!"
+
+msgid "b06_snatch.8"
+msgstr "Snatched compass, two streets over, going up! Hold my satchel. Actually don't, I need it."
+
+msgid "b06_snatch.9"
+msgstr "She ran up a *shop*."
+
+msgid "b06_snatch.10"
+msgstr "Then we can run up a street. Come on!"
+
+msgid "b06_plaza.1"
+msgstr "*The bird is sitting on the fountain. The fountain is a teapot. Nobody in the plaza seems to find either of these things strange.*"
+
+msgid "b06_plaza.2"
+msgstr "*The bird goes up. The girl goes straight past where it was, notices, waves to Ellie, and comes back.*"
+
+msgid "b06_plaza.3"
+msgstr "Hello! You're the compass! It's off to the terraces, it's the washing lines, they can't resist a clothes peg. Stairs are behind the teapot!"
+
+msgid "b06_plaza.4"
+msgstr "Don't run, it's uphill! No, wait. *Do* run!"
+
+msgid "b06_plaza.5"
+msgstr "Did she say \"they\"?"
+
+msgid "b06_magpie.1"
+msgstr "*It has run out of street. It hops along three striped awnings, up, down and up again, and it watches them with one red glass eye.*"
+
+msgid "b06_magpie.2"
+msgstr "That isn't yours. I'd like it back, please."
+
+msgid "b06_magpie.3"
+msgstr "*The bird ruffles its brass feathers. It does not say please either.*"
+
+msgid "b06_magpie.4"
+msgstr "Ribbon Call! Critters, look adorable and be useful!"
+
+msgid "b06_magpie.5"
+msgstr "*The bird vanishes under a great many kittens. All of them are wearing bows. From somewhere underneath comes one small, embarrassed tick.*"
+
+msgid "b06_magpie.6"
+msgstr "Delivered! One compass, one bird, no damage. Well. Some damage. The *bird* was damaged."
+
+msgid "b06_magpie.7"
+msgstr "It still works. She's still in there. Oh, thank you. *Thank* you! I'm Ellie."
+
+msgid "b06_magpie.8"
+msgstr "Tessa! Courier, Brass Quay, all districts, rain or shine! I'd give that landing nine out of ten. I stepped on a cake."
+
+msgid "b06_magpie.9"
+msgstr "It's full of buckles. And hinges. And... I think this is part of a *clock*. It's all very old."
+
+msgid "b06_magpie.10"
+msgstr "That's the fourth one this month. They only take the old stuff, the Tidewright stuff. Nobody knows whose they are. Nobody'll *sign* for them!"
+
+msgid "b06_magpie.11"
+msgstr "*Down in the plaza, somebody is clapping. It is only one person, and he is taking his time.*"
+
+msgid "b06_magpie.12"
+msgstr "That's just Corin. He's always leaning on something. Come *on!*"
+
+msgid "b06_magpie.13"
+msgstr "Eight out of ten. You trod on a cake."
+
+msgid "b06_magpie.14"
+msgstr "The cake was there *already!* This is Corin. He lives on the docks. I've never seen him actually *do* anything."
+
+msgid "b06_magpie.15"
+msgstr "I'm holding this crane up. You're welcome."
+
+msgid "b06_magpie.16"
+msgstr "So you're the one with the compass that everybody wants. Does it point at anything good?"
+
+msgid "b06_magpie.17"
+msgstr "At whatever needs looking after."
+
+msgid "b06_magpie.18"
+msgstr "...Huh."
+
+msgid "b06_magpie.19"
+msgstr "Mine only does north. And you'll lose that one again before lunch, on that bit of string. Here. Catch."
+
+msgid "b06_magpie.20"
+msgstr "*It is a brass chain, thin and strong, and worn smooth. It is the same as the one on the small compass that is pinned to his coat.*"
+
+msgid "b06_magpie.21"
+msgstr "It matches yours!"
+
+msgid "b06_magpie.22"
+msgstr "Does it? It's only a spare. No idea where it came from."
+
+msgid "b06_magpie.23"
+msgstr "What do I owe you?"
+
+msgid "b06_magpie.24"
+msgstr "Nothing. Don't tell anybody, I've a reputation."
+
+msgid "b06_magpie.25"
+msgstr "And you, with the shield. I had a fine view from down here. You fight well, for someone who fell in the fountain."
+
+msgid "b06_magpie.26"
+msgstr "I didn't fall in the fountain."
+
+msgid "b06_magpie.27"
+msgstr "*It is quite a deep fountain, for a teapot.*"
+
+msgid "b06_magpie.28"
+msgstr "*TEN!* Ten out of ten! He didn't even *look!*"
+
+msgid "b06_magpie.29"
+msgstr "*Corin laughs. It goes all the way up to his eyes, and for a moment he looks surprised to find it there.*"
+
+msgid "b06_magpie.30"
+msgstr "*Caelen stands up, bows to the teapot, and says that he is sorry.*"
+
+msgid "b06_magpie.31"
+msgstr "We have to find a way *down*. The needle points into the ground. Under the bell tower, I think."
+
+msgid "b06_magpie.32"
+msgstr "There's nothing under the bell tower."
+
+msgid "b06_magpie.33"
+msgstr "Well. There's a cellar. There's rather a *lot* of cellar."
+
+msgid "b06_magpie.34"
+msgstr "We'll show you! I know all the roofs, and he knows all the back doors. Don't you? Corin? You're coming, aren't you?"
+
+msgid "b06_magpie.35"
+msgstr "Just as far as the next street."
+
+msgid "b06_magpie.36"
+msgstr "*Tessa's short cut goes along the Dyers' street. She says that it saves four seconds. The gutters run grey here, and nobody is shouting.*"
+
+msgid "b06_magpie.37"
+msgstr "And that's the wall I broke, and that's the wall that broke *me*, and that's the best roof in the quarter, and that's..."
+
+msgid "b06_magpie.38"
+msgstr "*In the window of a ribbon shop a woman folds a red ribbon in half. She unfolds it. She folds it in half.*"
+
+msgid "b06_magpie.39"
+msgstr "..."
+
+msgid "b06_magpie.40"
+msgstr "Tessa? Who's that?"
+
+msgid "b06_magpie.41"
+msgstr "That's Mama."
+
+msgid "b06_magpie.42"
+msgstr "She's been folding that one since yesterday. And Papa's ferry is ten days late. He's never late. We don't *do* late, in our house."
+
+msgid "b06_magpie.43"
+msgstr "*Corin does not make a joke. He looks as though he had one, and put it back.*"
+
+msgid "b06_magpie.44"
+msgstr "My gran was like that. She woke up. She was furious about the soup."
+
+msgid "b06_magpie.45"
+msgstr "*For the length of one breath, Tessa does not smile. Then she puts it back on, the way you would put on a hat.*"
+
+msgid "b06_magpie.46"
+msgstr "Right! Bell tower! Keep up!"
+
+msgid "b06_magpie.47"
+msgstr "Tessa and Corin have joined. Four can fight at once. In the menu, *Party* lets you choose who, whenever you are not in a battle."
+
+msgid "b06_magpie.48"
+msgstr "Where a pink ribbon hangs from a ledge, Tessa can vault across and take everyone with her. The best streets in Brass Quay are the roofs."
+
+msgid "b07_tower.1"
+msgstr "*It is cool in the tower, and much too quiet. High up, a row of brass parrots sits with nothing to say.*"
+
+msgid "b07_tower.2"
+msgstr "The needle's pointing straight at the floor."
+
+msgid "b07_tower.3"
+msgstr "There's a hatch, down past those barrels. The guilds forgot about it before anyone's grandmother was born."
+
+msgid "b07_tower.4"
+msgstr "And you know that *how?*"
+
+msgid "b07_tower.5"
+msgstr "I get bored."
+
+msgid "hatch_open.1"
+msgstr "*It is a round iron hatch with no handle and no keyhole. Something underneath it is ticking.*"
+
+msgid "hatch_open.2"
+msgstr "Every harbor's got a back door. You only have to ask it nicely. And have a hook."
+
+msgid "hatch_open.3"
+msgstr "It just *opened*."
+
+msgid "hatch_open.4"
+msgstr "It wanted to. Nobody'd been to see it in years."
+
+msgid "hatch_open.5"
+msgstr "Harbor Shortcut: Corin can open doors in Port Brass that everybody else has forgotten."
+
+msgid "hatch_before.1"
+msgstr "*It is a round iron hatch with no handle and no keyhole. Something underneath it is ticking.*"
+
+msgid "hatch_before.2"
+msgstr "*Sophie pushes it. It is not that kind of door.*"
+
+msgid "b07_cellar.1"
+msgstr "*Under the cellar there is another cellar. Under that one there is a machine as big as the town.*"
+
+msgid "b07_cellar.2"
+msgstr "We *live* on this? I've been *jumping* on this?"
+
+msgid "b07_cellar.3"
+msgstr "This is what turns the cranes. And the tram, and the bells. Everybody's great-great-grandmother built it. Ask anyone."
+
+msgid "b07_cellar.4"
+msgstr "It's older than that. Look at the corners."
+
+msgid "b07_cellar.5"
+msgstr "Listen. It isn't just noise. One wheel turns, and stops, and only then does the next one go."
+
+msgid "b07_cellar.6"
+msgstr "They're waiting for each other!"
+
+msgid "b07_cellar.7"
+msgstr "Like a double hand-over! One throws, one's already there. You don't look. You just *know*."
+
+msgid "b07_cellar.8"
+msgstr "*Sophie and Champ have been breathing in time for some minutes. They do not see what the fuss is about.*"
+
+msgid "b07_cellar.9"
+msgstr "Sea-Sync: the gauge above the commands fills while you fight. When it is full, two friends who trust each other can strike as one. Open *Ability* to find it."
+
+msgid "b07_gears.1"
+msgstr "*The floor goes round. It stops. It counts to itself for a while, and then it goes round again.*"
+
+msgid "b07_gears.2"
+msgstr "Are we supposed to *stand* on that?"
+
+msgid "b07_gears.3"
+msgstr "It's a tram for people who can't afford the tram! Step on when it stops, hold on to a dog, step off when it stops!"
+
+msgid "b07_canal.1"
+msgstr "*Beyond the last wheel there is a street of black water, with a bridge that ends in the middle.*"
+
+msgid "b07_canal.2"
+msgstr "The water's at the wrong height. All the bridges are... either under it or over it."
+
+msgid "b07_canal.3"
+msgstr "Two valves, one up, one down. Low, middle, high. My... Somebody told me about it once."
+
+msgid "b07_chalk.1"
+msgstr "*On an iron post there is a chalk mark, very faint: a small D, with a fish under it. It points to the side where the channel is safe.*"
+
+msgid "b07_chalk.2"
+msgstr "*Corin touches it with two fingers as he goes by. He does not say anything.*"
+
+msgid "b07_chalk.3"
+msgstr "*(Tessa sees him do it. She looks at the D, and then at her boots.)*"
+
+msgid "b07_chalk_look.1"
+msgstr "*A small D, with a fish under it, in chalk. Pilots used to mark safe water that way.*"
+
+msgid "looters.1"
+msgstr "*Three bandits are filling a sack with brass cogs. The smallest one's hat is too big for him.*"
+
+msgid "looters.2"
+msgstr "Is that *Beppe?* Beppe Marlo from the Fish Steps? Does your nonna know you're down here?"
+
+msgid "looters.3"
+msgstr "*The smallest bandit has gone very red under the hat.*"
+
+msgid "looters.4"
+msgstr "Let Tessa talk to him"
+
+msgid "looters.5"
+msgstr "Draw your weapons"
+
+msgid "looters.6"
+msgstr "You were a *runner*, Beppe. You had the second-best round in the guild. You cried when you lost that umbrella!"
+
+msgid "looters.7"
+msgstr "*\"It was a good umbrella,\" says the smallest bandit.*"
+
+msgid "looters.8"
+msgstr "And who found it? *We* found it! Your badge is still on the hook. Nobody's moved it. Go home and *wash*."
+
+msgid "looters.9"
+msgstr "*Beppe looks at the sack. He looks at the other two. \"She's right, Uncle,\" he says. \"It's nearly supper.\"*"
+
+msgid "looters.10"
+msgstr "*They go. The biggest one mumbles something about his back. Beppe leaves the sack, and also his sandwich.*"
+
+msgid "looters.11"
+msgstr "You just talked two hundred kilos of bandit into going to bed early."
+
+msgid "looters.12"
+msgstr "It's all about knowing the address."
+
+msgid "looters.13"
+msgstr "Oh, *Beppe*."
+
+msgid "b07_well.1"
+msgstr "*A round stone well, the twin of the one in the sea cave. A crystal the color of a bell hangs above it. Iron teeth are biting into the crystal, and red lamps blink along the iron, one, two, three.*"
+
+msgid "b07_well.2"
+msgstr "It's the same. It's the *same thing*. Somebody made two of them."
+
+msgid "b07_well.3"
+msgstr "The mark's the same too. A ship's wheel, with an eye in it, struck out."
+
+msgid "b07_well.4"
+msgstr "*He holds up his small damp notebook. The page and the iron match, line for line.*"
+
+msgid "b07_well.5"
+msgstr "Then it wasn't an accident. Not here, and not at home."
+
+msgid "b07_well.6"
+msgstr "Somebody did this to Mama on *purpose*?"
+
+msgid "b07_well.7"
+msgstr "...I don't know that mark."
+
+msgid "b07_boss.1"
+msgstr "*Above the well, half of the ceiling is missing. Something has reached down through the hole from the docks, hand over hand, like somebody feeling for a coin under a bed.*"
+
+msgid "b07_boss.2"
+msgstr "That's *Big Nella!* That's crane number four! She's never hurt *anybody!*"
+
+msgid "b07_boss.3"
+msgstr "She doesn't want to now. It's that thing that's making her."
+
+msgid "b07_boss.4"
+msgstr "It will go for whoever is nearest."
+
+msgid "b07_boss.5"
+msgstr "Then let's be nearest. Try to keep up!"
+
+msgid "b07_boss.6"
+msgstr "Who stands in front?"
+
+msgid "b07_boss.7"
+msgstr "Caelen and Corin, side by side"
+
+msgid "b07_boss.8"
+msgstr "We stay as we are"
+
+msgid "b07_boss.9"
+msgstr "*The big lamp flickers. The crane sways, and her last hook comes loose. It swings out wide and low, and Corin has his back to it.*"
+
+msgid "b07_boss.10"
+msgstr "*There is a sound like a bell being dropped. Then the hook hangs still, and the lamp goes out, and the crane is only a crane.*"
+
+msgid "b07_boss.11"
+msgstr "I've got it. ...I had it. It's all right."
+
+msgid "b07_boss.12"
+msgstr "What was *that?*"
+
+msgid "b07_boss.13"
+msgstr "It was going to hit you."
+
+msgid "b07_boss.14"
+msgstr "So *let* it! ...Don't do that. Don't ever do that for me."
+
+msgid "b07_boss.15"
+msgstr "*Nobody says anything. The wheels go round, and stop, and count.*"
+
+msgid "b07_boss.16"
+msgstr "...All right."
+
+msgid "b07_boss.17"
+msgstr "*(There was a pause. Bastian said to watch for the pause.)*"
+
+msgid "b07_boss.18"
+msgstr "*Champ barks at the well.*"
+
+msgid "b07_boss.19"
+msgstr "*The iron teeth let go, all at once. The cradle tips. The crystal rolls to the edge, and over it. Two people are already moving.*"
+
+msgid "b07_boss.20"
+msgstr "*They catch it together: four hands, one crystal. It is as heavy as a bell. Then it is as warm as one that has just been rung.*"
+
+msgid "b07_boss.21"
+msgstr "I've got it! *We've* got it! Did you feel that? It *rang!* It went right up my arms!"
+
+msgid "b07_boss.22"
+msgstr "...It's warm."
+
+msgid "b07_boss.23"
+msgstr "*Far above them, for the first time in months, the bells of Brass Quay begin to ring.*"
+
+msgid "b07_boss.24"
+msgstr "*All over the city, people finish the sentence they had been in the middle of. It turns out that most of them had been in the middle of an argument.*"
+
+msgid "b07_boss.25"
+msgstr "...and *another* thing!"
+
+msgid "b07_boss.26"
+msgstr "*Nobody has ever been so glad to be shouted at.*"
+
+msgid "b07_boss.27"
+msgstr "Why is it so *late?* Why is it dark out? Who's folded all these ribbons?"
+
+msgid "b07_boss.28"
+msgstr "Mama?"
+
+msgid "b07_boss.29"
+msgstr "Tessa. You're filthy, you're late, and you are never, ever to stop. Come here."
+
+msgid "b07_boss.30"
+msgstr "*They hold on to each other for a long time. Both of them are talking. Neither of them is listening, and it does not matter at all.*"
+
+msgid "b07_boss.31"
+msgstr "And who's been at my dye pots?"
+
+msgid "b07_boss.32"
+msgstr "I'm so sorry. They'd been knocked over. I thought I'd carry them back up."
+
+msgid "b07_boss.33"
+msgstr "*There are nine pots. Caelen has carried every one of them upstairs. The blue one he carried twice, because the stairs wanted it back.*"
+
+msgid "b07_boss.34"
+msgstr "...That wall needed something. Sit down, all of you. *Sit*. Who's hungry? That wasn't a question."
+
+msgid "b07_boss.35"
+msgstr "*There is fish pie, and fried plantain, and another fish pie. Between them they tell her everything. Corin tells the funny parts.*"
+
+msgid "b07_boss.36"
+msgstr "It'll stay warm down there for a season, my gran says. If somebody *lends* it. If we took it, it'd go cold as a stone."
+
+msgid "b07_boss.37"
+msgstr "Then it's lent. The harbor lends it. I'll square it with the guilds, they all owe me for bunting."
+
+msgid "b07_boss.38"
+msgstr "There's other cities out there gone quiet, isn't there? Other people's mothers. Off you go, then, and fetch them back."
+
+msgid "b07_boss.39"
+msgstr "Give me that compass, love. If yours has room for your gran, it's got room for me."
+
+msgid "b07_boss.40"
+msgstr "\"Whoever you are out there, somebody saved you a plate.\""
+
+msgid "b07_boss.41"
+msgstr "*The compass chimes once. Corin has stopped eating. He is looking at his plate as if somebody had just put it there.*"
+
+msgid "b07_boss.42"
+msgstr "Wait. *Wait!* Nobody carries anything out of this city without a slip!"
+
+msgid "b07_boss.43"
+msgstr "*She gets out her courier book and writes: \"One (1) Bellmetal Core. From: everybody. To be returned.\" She signs it, and she stamps it twice.*"
+
+msgid "b07_boss.44"
+msgstr "Couriers deliver. I signed for it."
+
+msgid "b07_boss.45"
+msgstr "*Later that evening Tessa runs down the street to borrow a chair.*"
+
+msgid "b07_boss.46"
+msgstr "The color... It's coming *back!* The Static's coming back!"
+
+msgid "b07_boss.47"
+msgstr "*The street goes grey from one end to the other. A man stops with his key in the door. A woman puts down her basket, and forgets it.*"
+
+msgid "b07_boss.48"
+msgstr "*Tessa comes round the corner with a chair on her head. She runs straight through the middle of it.*"
+
+msgid "b07_boss.49"
+msgstr "Got one! It squeaks, but it's a *polite* squeak. ...What? Why's everybody just standing there?"
+
+msgid "b07_boss.50"
+msgstr "Tessa. Didn't you feel it?"
+
+msgid "b07_boss.51"
+msgstr "Feel what?"
+
+msgid "b07_boss.52"
+msgstr "*Then it is over. It was only the last of it, ebbing away. The man turns his key. The woman picks up her basket and says something rude about her feet.*"
+
+msgid "b07_boss.53"
+msgstr "It went right *over* you. As if you weren't there. ...It's never touched me either. Not since the sea cave."
+
+msgid "b07_boss.54"
+msgstr "You held the core when it woke. So did we, at home. And tonight, so did..."
+
+msgid "b07_boss.55"
+msgstr "*Corin turns his hands over, and looks at the palms. He puts them in his pockets.*"
+
+msgid "b07_boss.56"
+msgstr "Well. Handy."
+
+msgid "b07_boss.57"
+msgstr "The needle's pointing out to sea again. Further, this time. There's no way the skiff can go that far."
+
+msgid "b07_boss.58"
+msgstr "And every deep-water crew is late, or sat on the pier saying \"nowhere in particular\". We need a *ship*."
+
+msgid "b07_boss.59"
+msgstr "...I know where there's a ship."
+
+msgid "b07_boss.60"
+msgstr "*You* know a ship?"
+
+msgid "b07_boss.61"
+msgstr "I know where one *is*. That's different. Out along the Long Spit, in Gullrest. I'll take you as far as the gate."
+
+msgid "b08_spit.1"
+msgstr "Welcome to the Long Spit. There's a toll. It isn't a real toll, but don't tell *them*, they've made a sign."
+
+msgid "b08_spit.2"
+msgstr "Gullrest's at the far end. Don't lend anybody anything. Don't admire anything out loud. And if a man in two coats mentions a whale, *sit down*, you'll be there a while."
+
+msgid "b08_spit.3"
+msgstr "Do you come here a lot?"
+
+msgid "b08_spit.4"
+msgstr "No."
+
+msgid "b08_gullrest.1"
+msgstr "*It is a village made of ships. Every roof is a hull, and every window is a porthole. A few hundred gulls turn their heads at once.*"
+
+msgid "b08_gullrest.2"
+msgstr "That one used to be a tax cutter. Now it's a laundry. It's the first honest work she's ever done."
+
+msgid "b08_gullrest.3"
+msgstr "That lady on the wall is Saint Perpetua. You have to nod to her. ...I forget why."
+
+msgid "b08_gullrest.4"
+msgstr "And that's... that's where you eat. It's upside down."
+
+msgid "b08_gullrest.5"
+msgstr "*He walks a little further. He opens his mouth for the next one, and there is no next one.*"
+
+msgid "b08_gullrest.6"
+msgstr "Corin? You all right?"
+
+msgid "b08_gullrest.7"
+msgstr "It's at the end. Through the yard. You can't miss it. ...You go in front."
+
+msgid "b08_yard.1"
+msgstr "*Half of a ferry stands on the slipway with its side open like a doll's house. A square woman with sawdust in her hair is telling it something, quietly.*"
+
+msgid "b08_yard.2"
+msgstr "...and you never once lost a passenger's hat. There. That's your name said, and a good thing with it. Now hold still, dear."
+
+msgid "b08_yard.3"
+msgstr "*She looks up. She looks past Ellie and past Tessa. She puts down her saw.*"
+
+msgid "b08_yard.4"
+msgstr "Go on through. She's where she always is."
+
+msgid "b08_berth.1"
+msgstr "*At the last berth, as far from the town as it is possible to be, something very large is asleep under canvas.*"
+
+msgid "b08_berth.2"
+msgstr "Is that a *ship?*"
+
+msgid "b08_berth.3"
+msgstr "*Corin has stopped at the end of the dock, where the boards begin to move with the water. He does not put his foot on them.*"
+
+msgid "b08_berth.4"
+msgstr "I wondered when you'd come, love."
+
+msgid "b08_berth.5"
+msgstr "I'm only showing them the way, Mags."
+
+msgid "b08_berth.6"
+msgstr "So you are. Twice a week I pump her out. Not for you. For her. Well, a bit for you."
+
+msgid "b08_berth.7"
+msgstr "*She takes the end of the canvas rope and holds it out, and she waits. After a time, he takes it.*"
+
+msgid "b08_berth.8"
+msgstr "*He does not pull it.*"
+
+msgid "b08_berth.9"
+msgstr "*The gulls walk up and down. Nobody hurries him.*"
+
+msgid "b08_berth.10"
+msgstr "Take hold of the rope beside him"
+
+msgid "b08_berth.11"
+msgstr "Wait a little longer"
+
+msgid "b08_berth.12"
+msgstr "*A small wave comes in and lifts the ship, and puts her down again.*"
+
+msgid "b08_berth.13"
+msgstr "*Ellie takes hold of the rope next to his hands. She does not say anything.*"
+
+msgid "b08_berth.14"
+msgstr "*They pull it together.*"
+
+msgid "b08_berth.15"
+msgstr "*She is a brigantine, small and quick, with a paddle wheel folded against each side. The brass has been polished. Her name is on the bow, in somebody's best handwriting: Windrunner.*"
+
+msgid "b08_berth.16"
+msgstr "She's *beautiful!* Whose is she?"
+
+msgid "b08_berth.17"
+msgstr "My brother's."
+
+msgid "b08_berth.18"
+msgstr "He was a harbor pilot. Dario. He's dead. He'd have liked you, he'd have charged you double."
+
+msgid "b08_berth.19"
+msgstr "*It was a joke. Nobody laughs.*"
+
+msgid "b08_berth.20"
+msgstr "*Tessa knows that name. It is cut into a bronze wheel on the docks, and it is the last one. She opens her mouth. She looks at him. She closes it again.*"
+
+msgid "b08_berth.21"
+msgstr "Thank you for showing us."
+
+msgid "b08_berth.22"
+msgstr "It's a ship. She's meant to be... Look at her. Two years. Somebody should use her."
+
+msgid "b08_berth.23"
+msgstr "She's sound. All she's ever wanted for is something to turn that engine. He tried coal. He tried soup."
+
+msgid "b08_berth.24"
+msgstr "*Ellie looks at the bell-colored crystal in her basket. It has begun to hum.*"
+
+msgid "b08_berth.25"
+msgstr "It never fitted anything I had. Round here, see? Like an egg cup."
+
+msgid "b08_berth.26"
+msgstr "Gently. *Gently!* I *signed* for that!"
+
+msgid "b08_berth.27"
+msgstr "*The core settles in as if it had been made for the place. Something turns over. Then, on both sides of the ship, the paddles begin to move.*"
+
+msgid "b08_berth.28"
+msgstr "...Well, *there* you are. Hello, my lovely."
+
+msgid "b08_berth.29"
+msgstr "*The wheel starts to swing. Without thinking, Corin puts out a hand and catches it. He takes hold with the other one. He stands there as though he had never let go.*"
+
+msgid "b08_berth.30"
+msgstr "She pulls to the left. She always pulled to the left."
+
+msgid "b08_berth.31"
+msgstr "Will you take us? To where the needle goes?"
+
+msgid "b08_berth.32"
+msgstr "Just to the next island."
+
+msgid "b08_berth.33"
+msgstr "*That night, when the others are asleep, somebody walks out to the end of the pier.*"
+
+msgid "b08_berth.34"
+msgstr "*A man is waiting there. His lantern has a cover on it, so that it lights only his hand.*"
+
+msgid "b08_berth.35"
+msgstr "Same as always, then."
+
+msgid "b08_berth.36"
+msgstr "*Corin turns the coin over once. He does not look at which side it shows.*"
+
+msgid "b08_berth.37"
+msgstr "Morning. Chart's at the wheel. She'll go anywhere you like, as long as it's downhill."
+
+msgid "b08_berth.38"
+msgstr "The *Windrunner* is yours. Stand at the wheel to open the sea chart, and go ashore over the rail."
+
+msgid "b08_berth.39"
+msgstr "Sit down at the brazier to camp. It is free, everybody rests, and people talk more easily beside a fire."
+
+msgid "odalys_quiet_first.1"
+msgstr "If you like, dear."
+
+msgid "odalys_quiet_first.2"
+msgstr "Mama. It's me. I'm home for supper. A *whole* supper, sitting down and everything."
+
+msgid "odalys_quiet_first.3"
+msgstr "That's nice."
+
+msgid "odalys_quiet_first.4"
+msgstr "*Odalys folds a red ribbon in half, and in half again. She unfolds it. She folds it in half.*"
+
+msgid "odalys_quiet_first.5"
+msgstr "...She always says \"you're late\". Even when I'm early. *Especially* when I'm early."
+
+msgid "odalys_quiet_first.6"
+msgstr "My gran was like that. She isn't any more. We'll wake the core, Tessa."
+
+msgid "odalys_quiet_first.7"
+msgstr "Then what are we standing about for?"
+
+msgid "odalys_quiet.1"
+msgstr "If you like, dear."
+
+msgid "odalys_quiet.2"
+msgstr "*She folds the same red ribbon. The pile beside her is very tall, and very neat.*"
+
+msgid "odalys_record.1"
+msgstr "They've painted your time on the plaza wall. My daughter, in numbers as tall as I am."
+
+msgid "odalys_record.2"
+msgstr "You saw it?"
+
+msgid "odalys_record.3"
+msgstr "I dyed the paint. Did you think that was *shop* pink?"
+
+msgid "odalys_after_ship.1"
+msgstr "A ship. An actual ship. When I was eleven I had a bucket."
+
+msgid "odalys_after_ship.2"
+msgstr "There's a plate kept. There is always a plate kept. Bring it back empty, and bring yourselves back full."
+
+msgid "odalys_after_ship.3"
+msgstr "Yes, Mama. Any word from Papa?"
+
+msgid "odalys_after_ship.4"
+msgstr "Not yet. The *lanes* are slow, love. He isn't."
+
+msgid "odalys_cured.1"
+msgstr "You, the tall one with the shield. You carried my dye pots upstairs. All nine, and then the stairs asked for one back."
+
+msgid "odalys_cured.2"
+msgstr "I'm so sorry about the blue one."
+
+msgid "odalys_cured.3"
+msgstr "That wall's never looked better. Eat something, all of you. Whatever it is, you can do it after you've eaten."
+
+msgid "brill_half.1"
+msgstr "Read the labels before you buy. Nobody reads the labels. I put my heart into those labels."
+
+msgid "brill_half.2"
+msgstr "Mind the step. It's not dangerous. It's just disappointing."
+
+msgid "brill_sinking.1"
+msgstr "A man came in and paid what was on the label. Didn't say a word. Didn't even *sigh*."
+
+msgid "brill_sinking.2"
+msgstr "Something's wrong with this town. Here. That one's overpriced. I know, I priced it."
+
+msgid "brill_sinking.3"
+msgstr "You argued. Thank you. I needed that."
+
+msgid "brill_record.1"
+msgstr "Fifteen off for the girl who caught the parcels. I've written new labels. \"Fair\", they say. It's the first time I've used the word."
+
+msgid "brill_record.2"
+msgstr "Come back when you've dented it."
+
+msgid "brill_cured.1"
+msgstr "That one's overpriced. I know, I priced it."
+
+msgid "brill_cured.2"
+msgstr "If it breaks, bring it back. If it doesn't, bring it back anyway. I like to know."
+
+msgid "nettie_half.1"
+msgstr "Hello. Not you. *You*. Hello, you two! Who's a well-built dog? Who has *excellent* shoulders?"
+
+msgid "nettie_half.2"
+msgstr "*Sophie, who has never been measured in her life, stands up very straight.*"
+
+msgid "nettie_half.3"
+msgstr "Her name's Sophie. I'm..."
+
+msgid "nettie_half.4"
+msgstr "Is she comfortable across the chest? Does it rub? Oh, and you can stay as well, I suppose."
+
+msgid "nettie_sinking.1"
+msgstr "There were six dogs on the plaza this morning, all sitting in a row. Nobody had told them to. Dogs don't *do* rows."
+
+msgid "nettie_sinking.2"
+msgstr "*Champ leans against her knee.*"
+
+msgid "nettie_sinking.3"
+msgstr "...Thank you. You're a very good judge of when."
+
+msgid "nettie_in_tune.1"
+msgstr "The chime makes every dog in the quarter howl. At sunset. In *harmony*. I've started taking notes."
+
+msgid "nettie_in_tune.2"
+msgstr "*Sophie holds one long, low note, to show that she could, if asked.*"
+
+msgid "nettie_cured.1"
+msgstr "Ninety-one. Ninety-one around the chest! I've been wanting to measure her properly since you walked in."
+
+msgid "nettie_cured.2"
+msgstr "*Sophie has no idea what ninety-one is. She can tell that it is a great deal.*"
+
+msgid "nettie_cured.3"
+msgstr "The dockhand harness, if you're buying. It has a pocket. Every dog should have a pocket."
+
+msgid "fenn_half.1"
+msgstr "Pirates? In *my* guild hall? Sit down, have a drink, mind your purse."
+
+msgid "fenn_half.2"
+msgstr "We're looking for a bird. A big brass one."
+
+msgid "fenn_half.3"
+msgstr "Ha! Half this room is looking for a big brass something. We are *salvors*, my girl. We find things. It's a coincidence that they keep being on other people's ships."
+
+msgid "fenn_sinking.1"
+msgstr "I told the tale of the Seven Anchors just now, the long one, with the voices. They *nodded*."
+
+msgid "fenn_sinking.2"
+msgstr "Thirty years I've told it, and somebody's always shouted \"liar\" by the second anchor. I had to shout it myself."
+
+msgid "fenn_sinking.3"
+msgstr "Liar."
+
+msgid "fenn_sinking.4"
+msgstr "...Bless you, lad."
+
+msgid "fenn_in_tune.1"
+msgstr "I hear my song from the tower every evening now. *My* song, on bells! They've had to change the words. All of the words."
+
+msgid "fenn_in_tune.2"
+msgstr "It's still a filthy tune, if you know how it goes. I stand under it and salute."
+
+msgid "fenn_cured.1"
+msgstr "Everybody's shouting. Isn't it grand? Now, is there anything you'd like to know? About me, for instance? In the old days?"
+
+msgid "fenn_cured.2"
+msgstr "Nobody ever asks. I'm not hinting."
+
+msgid "fenn_cured.3"
+msgstr "What were the old days like?"
+
+msgid "fenn_cured.4"
+msgstr "Maybe later"
+
+msgid "fenn_cured.5"
+msgstr "Later! Of course. I've been technically retired for nine years. I can wait."
+
+msgid "fenn_cured.6"
+msgstr "*Well*. Since you press me. We raised the *Gilded Goose* in a hurricane, with one rope, and I was holding both ends."
+
+msgid "fenn_cured.7"
+msgstr "The jaw? A copper kettle. I'd like to say a shark. I *usually* say a shark."
+
+msgid "fenn_cured.8"
+msgstr "I like the kettle better."
+
+msgid "fenn_cured.9"
+msgstr "...Do you know, so do I. Seventeen years, and I've never told anybody the kettle."
+
+msgid "fenn_after.1"
+msgstr "There she is, the girl who asked! Drinks are on the house. For you, that's juice. For the dogs, that's the drip tray."
+
+msgid "quill_half.1"
+msgstr "Quillon. Couriers' Guild. Fastest legs in Brass Quay, you may have heard."
+
+msgid "quill_half.2"
+msgstr "Somebody very fast just went over that roof."
+
+msgid "quill_half.3"
+msgstr "*Second* fastest. She's second fastest. She cuts corners. Literally. There's one missing from the bakery."
+
+msgid "quill_sinking.1"
+msgstr "Forty deliveries today, and not one person asked me why it took so long. It *didn't* take long. That's not the point."
+
+msgid "quill_sinking.2"
+msgstr "Not one? They always ask."
+
+msgid "quill_sinking.3"
+msgstr "I know. I hate it. ...Go and fix it, will you? I'd do it myself, but I've got forty more."
+
+msgid "quill_after_race.1"
+msgstr "I let you win."
+
+msgid "quill_after_race.2"
+msgstr "Nobody believes me either."
+
+msgid "quill_after_race.3"
+msgstr "Landing on the fish stall, though. Nine out of ten."
+
+msgid "quill_after_race.4"
+msgstr "...Only nine?"
+
+msgid "chime_half.1"
+msgstr "Visitors! Do come up, mind the... *hmm hm hmm*. The bells haven't rung since... *hm hmm*."
+
+msgid "chime_half.2"
+msgstr "Since when?"
+
+msgid "chime_half.3"
+msgstr "*Hmm*. Quite. My birds have gone rather out of... *hm*. They're a fifth flat, and so, I'm afraid, am I."
+
+msgid "chime_sinking.1"
+msgstr "Listen. Do you hear that? No. Nor do I. In *this* city. It's the most dreadful... *hm*."
+
+msgid "chime_sinking.2"
+msgstr "The needle of your compass points straight at my cellar floor. There's a hatch. It has been shut since my great-grandfather's... *hm hmm*. Nobody has the key."
+
+msgid "chime_sinking.3"
+msgstr "Nobody has the *key*."
+
+msgid "chime_in_tune.1"
+msgstr "All three of them, in tune, at sunset! And I find that I can finish my... my... sentences! There!"
+
+msgid "chime_in_tune.2"
+msgstr "I shan't make a habit of it. *Hm hmm hmm.*"
+
+msgid "hanna_half.1"
+msgstr "Ferry office. The boats to Glasswater are nine days late, the boats from Glasswater are ten, and the timetable is an act of faith. How can I help?"
+
+msgid "hanna_half.2"
+msgstr "We came in a skiff."
+
+msgid "hanna_half.3"
+msgstr "All that way? In *that*? Oh, my dear. Sit down. I've a blanket somewhere. I always have a blanket."
+
+msgid "hanna_sinking.1"
+msgstr "Nobody has complained about the late boats since noon. I keep the window open for it. It's odd, what one misses."
+
+msgid "hanna_sinking.2"
+msgstr "*Corin has found something very interesting on the other side of the street.*"
+
+msgid "hanna_sinking.3"
+msgstr "That boy who's with you, is he... No. Never mind, dear. Another day."
+
+msgid "hanna_ship.1"
+msgstr "That boy with the hooks. Does he eat? Somebody should ask him if he eats."
+
+msgid "hanna_ship.2"
+msgstr "He says he isn't hungry."
+
+msgid "hanna_ship.3"
+msgstr "They do say that. ...Take this bread, and don't tell him who it's from. Just leave it where he'll find it."
+
+msgid "hanna_cured.1"
+msgstr "Forty-one complaints before breakfast! I've never been so happy. I could have kissed every one of them."
+
+msgid "hanna_cured.2"
+msgstr "Tell your friend with the hooks... Tell him the ferry office has a stove, and it's on all winter. That's all. He needn't say anything."
+
+msgid "hanna_cured.3"
+msgstr "*Corin is looking at the boats. He is looking at them very hard.*"
+
+msgid "inn_sinking.1"
+msgstr "You were right, Lime. / No, Salt. You were right."
+
+msgid "inn_sinking.2"
+msgstr "Oh, that's *horrible*. They've never agreed in my life!"
+
+msgid "inn_sinking.3"
+msgstr "Forty marks for beds. / Forty marks. Yes. That is what it is."
+
+msgid "inn_sinking.4"
+msgstr "Forty marks. Good night!"
+
+msgid "inn_sinking.5"
+msgstr "Not now, thank you"
+
+msgid "inn_sinking.6"
+msgstr "You have not got forty marks. / No. You have not."
+
+msgid "inn_sinking.7"
+msgstr "Good morning. / Good morning."
+
+msgid "inn_cured.1"
+msgstr "Forty marks a night! / He means \"welcome\". / I mean *forty marks*."
+
+msgid "inn_cured.2"
+msgstr "Forty marks. Good night!"
+
+msgid "inn_cured.3"
+msgstr "Not now, thank you"
+
+msgid "inn_cured.4"
+msgstr "Come back with forty marks! / Come back anyway. / With forty marks!"
+
+msgid "inn_cured.5"
+msgstr "Slept well? On *my* side? / On *my* side, Salt. Look at them, they're glowing."
+
+msgid "inn_cured.6"
+msgstr "The last word is \"goodbye\". / Goodbye! / *I* was going to say it!"
+
+msgid "inn_first.1"
+msgstr "Welcome to the Salt Cellar! / The *Lime* Cellar. / It has *never* been the Lime Cellar."
+
+msgid "inn_first.2"
+msgstr "Every room has two of everything. / Because he won't share. / Because *he* won't share!"
+
+msgid "inn_first.3"
+msgstr "Forty marks a night, then. / Thirty-nine. / *Forty*, Lime!"
+
+msgid "inn_first.4"
+msgstr "Forty marks. Good night!"
+
+msgid "inn_first.5"
+msgstr "Not now, thank you"
+
+msgid "inn_first.6"
+msgstr "That isn't forty marks. / It's *nearly* forty marks. / It's nothing of the sort!"
+
+msgid "inn_first.7"
+msgstr "Slept well? On *my* side? / On *my* side, Salt. Look at them, they're glowing."
+
+msgid "inn_first.8"
+msgstr "They'll be back. / I said that first. / You said it *second*!"
+
+msgid "hawker_docks_half.1"
+msgstr "Fish on a stick! Fruit on a stick! Stick! Two for one, one for two, what have you *got*?"
+
+msgid "hawker_docks_half.2"
+msgstr "Hello! I'm Ellie."
+
+msgid "hawker_docks_half.3"
+msgstr "And I'm in a hurry, my lovely! Everybody is! You'll get used to it!"
+
+msgid "hawker_plaza_half.1"
+msgstr "Buy a bun, sign for the bun, argue about the bun. That's breakfast! Never seen a town before?"
+
+msgid "hawker_plaza_half.2"
+msgstr "*Champ has never seen a bun this large before.*"
+
+msgid "dockhand_half.1"
+msgstr "Cranes are acting up. Swung round by itself this morning and picked up a man's *hat*. Lovely hat. Put it on the bell tower."
+
+msgid "dockhand_plaza_half.1"
+msgstr "That's the teapot. The fountain. It *is* a teapot, before you ask. Nobody remembers who ordered it, and nobody'll sign for it."
+
+msgid "pilot_half.1"
+msgstr "No boat past the bar for ten days. The crews just sit down. You ask them where they're bound, and they say \"nowhere in particular\"."
+
+msgid "shopper_half.1"
+msgstr "Eleven marks for this? Eleven! He said nine, I said seven, he said *eleven*. I'm having a wonderful time."
+
+msgid "docks_a_half.1"
+msgstr "Whole streets have gone quiet up on the terraces. The Dyers' street, now that's a loud street. *Was*."
+
+msgid "plaza_a_half.1"
+msgstr "Something shiny went past me and took my best *thimble*. A bird, I think. The size of a cart! Do birds need thimbles?"
+
+msgid "runner_half.1"
+msgstr "Can't stop! Parcel! ...Is that dog wearing a *map*? I want a dog wearing a map!"
+
+msgid "lady_half.1"
+msgstr "You'll be new, dear. Keep your purse in front, your elbows out, and always read a thing before you sign it."
+
+msgid "lady_half.2"
+msgstr "Thank you, ma'am. That's very kind."
+
+msgid "lady_half.3"
+msgstr "...Manners! Whatever *next*."
+
+msgid "dyer_half.1"
+msgstr "Monday's red, Tuesday's yellow, Wednesday the gutter runs green. It's Thursday, and it's run grey since morning."
+
+msgid "hawker_sinking.1"
+msgstr "A bun. It has a price. You may pay it."
+
+msgid "hawker_sinking.2"
+msgstr "Aren't you going to shout?"
+
+msgid "hawker_sinking.3"
+msgstr "No."
+
+msgid "dockhand_sinking.1"
+msgstr "The crane goes round by itself. I used to mind."
+
+msgid "docks_a_sinking.1"
+msgstr "The stalls are in a line now. It's tidy. That is what there is to say about it."
+
+msgid "lady_sinking.1"
+msgstr "Whatever you think best, dear."
+
+msgid "lady_sinking.2"
+msgstr "She told me to keep my elbows out. She was very firm about it."
+
+msgid "pilot_sinking.1"
+msgstr "Nowhere in particular."
+
+msgid "dyer_sinking.1"
+msgstr "One more fold. Then one more fold."
+
+msgid "runner_sinking.1"
+msgstr "I have a parcel. I'm standing here with it."
+
+msgid "runner_sinking.2"
+msgstr "Hey. Hey, Pim. That's *late*, Pim. You're never late!"
+
+msgid "runner_sinking.3"
+msgstr "It doesn't matter."
+
+msgid "terraces_a_sinking.1"
+msgstr "I live on this street. I think it is this street."
+
+msgid "hawker_docks_night.1"
+msgstr "Night buns! Same as the day buns, but *pink*! It's the neon! Everything's pink!"
+
+msgid "hawker_docks_cured.1"
+msgstr "Buns! Buns that were yesterday's, at yesterday's price! I've *got my voice back*! BUNS!"
+
+msgid "hawker_cured.1"
+msgstr "Eleven marks! Call me a thief! Go on, *call me a thief*, I've missed it so!"
+
+msgid "dockhand_docks_cured.1"
+msgstr "The crane gave the hat back this morning. With somebody else's cat in it. All's well that ends well."
+
+msgid "dockhand_plaza_cured.1"
+msgstr "Tower rang at noon, and I sat down on the step and cried like a tap. Don't put that in a letter."
+
+msgid "pilot_docks_cured.1"
+msgstr "First ferry's out at dawn. We go round by Mistwood if the reef lets us, and it never lets us, and we *go anyway*. That's piloting."
+
+msgid "shopper_record.1"
+msgstr "I was there! I saw the whole race! I had a bun in each hand, and I threw both of them!"
+
+msgid "shopper_cured.1"
+msgstr "I've three days of arguing to catch up on. Do you want this melon? *You can't have it.* Oh, that felt good."
+
+msgid "docks_a_cured.1"
+msgstr "You're the ones who went under the harbor? They say it's all clockwork down there. My great-grandfather built it, you know. *Everybody's* great-grandfather built it."
+
+msgid "terraces_a_cured.1"
+msgstr "I woke up on my own doorstep with my key in my hand. I'd been *polishing* it."
+
+msgid "plaza_a_in_tune.1"
+msgstr "The birds sing at sunset now. My husband hums along, a fifth too low. I married that."
+
+msgid "plaza_a_cured.1"
+msgstr "Got my thimble back! It was in the bird. *Everything* was in the bird. Three spoons and a church bell!"
+
+msgid "runner_cured.1"
+msgstr "I'm Pim! I'm nine! I've got the biggest round in the guild! When I'm eleven I'm going to be *Tessa*!"
+
+msgid "runner_cured.2"
+msgstr "It's a lot of paperwork, Pim."
+
+msgid "lady_night.1"
+msgstr "I always bring the parasol at night. People ask me why. It's for the *moths*, dear."
+
+msgid "lady_cured.1"
+msgstr "Elbows *out*, young man! That's better. I turned my back for one afternoon, and the whole town forgot itself."
+
+msgid "dyer_cured.1"
+msgstr "It's Thursday, and Thursday's *violet*! Mind the gutter. Or don't. Boots look better in violet."
+
+msgid "mags_ship.1"
+msgstr "She's sound. I'd tell you if she wasn't. I'd tell *her* first."
+
+msgid "mags_ship.2"
+msgstr "I've colored canvas in the loft, if you're vain. It does nothing. It's three hundred marks. She'd like it, mind."
+
+msgid "mags_before.1"
+msgstr "Twice a week I pump her out. Not for you. For her. Well, a bit for you."
+
+msgid "mags_before.2"
+msgstr "...Thank you, Mags."
+
+msgid "mags_before.3"
+msgstr "Get on with you. Berth's through there. You know the way."
+
+msgid "lettie_first.1"
+msgstr "Finest brass doorknob on the spit. No door. That's extra."
+
+msgid "lettie_first.2"
+msgstr "Ooh! How much is the door?"
+
+msgid "lettie_first.3"
+msgstr "A *customer*. A real one. Don't move. I'll get the good tray."
+
+msgid "lettie_first.4"
+msgstr "Come again! Bring friends! Bring friends with *doors*!"
+
+msgid "lettie_shop.1"
+msgstr "This one came off a wreck. So did this one. So did I, if you ask my aunt."
+
+msgid "lettie_shop.2"
+msgstr "Wear it as a hat. Everything's a hat, if you're brave."
+
+msgid "two_coats_ship.1"
+msgstr "She's *out*! Dario's girl is out on the water! I haven't seen those paddles turn since... Well."
+
+msgid "two_coats_ship.2"
+msgstr "Give my regards to the whale. She'll know who from."
+
+msgid "two_coats.1"
+msgstr "Big as a cathedral, that whale! Bigger! And it *apologized!*"
+
+msgid "two_coats.2"
+msgstr "...You don't believe me either."
+
+msgid "two_coats.3"
+msgstr "I believe you"
+
+msgid "two_coats.4"
+msgstr "What did it say?"
+
+msgid "two_coats.5"
+msgstr "You... You *do*? Nobody's ever... I don't know what to say. I've never got this far."
+
+msgid "two_coats.6"
+msgstr "\"Pardon me.\" In whale. It takes about an hour."
+
+msgid "perpetua.1"
+msgstr "*Saint Perpetua looks out over the boardwalk with great patience. Somebody has painted her crown this spring.*"
+
+msgid "perpetua.2"
+msgstr "*Champ sits down in front of her and waits for a pat. He has waited longer for less.*"
+
+msgid "dogwatch_ship.1"
+msgstr "Off again? Good. A ship ought to be tired now and then. So ought people. Nobody should be *put* to rest, though."
+
+msgid "dogwatch_ship.2"
+msgstr "That's an odd way to say it."
+
+msgid "dogwatch_ship.3"
+msgstr "Is it? ...Mind the soup, it's hot."
+
+msgid "dogwatch_first.1"
+msgstr "*The cook sings while he stirs, something slow with a great many verses. One of his legs is made of ship's oak.*"
+
+msgid "dogwatch_first.2"
+msgstr "Bench is free. Bed's free. Pay what you like, in the jar, or don't. The jar doesn't tell."
+
+msgid "dogwatch_first.3"
+msgstr "Nobody'll ask where you've been, either. That's the other thing we don't charge for."
+
+msgid "dogwatch.1"
+msgstr "Sit. Eat. The world's still there when you've finished. I've checked."
+
+msgid "dogwatch_stew.1"
+msgstr "What'll it be?"
+
+msgid "dogwatch_stew.2"
+msgstr "A bowl to take along"
+
+msgid "dogwatch_stew.3"
+msgstr "A bed for the night"
+
+msgid "dogwatch_stew.4"
+msgstr "Nothing, thank you"
+
+msgid "dogwatch_stew.5"
+msgstr "Bring the bowl back. Or bring *a* bowl back."
+
+msgid "gullrest_salvager_ship.1"
+msgstr "She went past the end of the pier like she'd only been asleep. I said her name out loud. *Windrunner*. And one good thing about her. That's the rule."
+
+msgid "gullrest_salvager.1"
+msgstr "No ship's broken up here till somebody's said her name and one good thing about her. Some days we're at it till dark, over one leaky tub."
+
 msgid "b01_open.1"
 msgstr "*Dawn, and the tide is out. Ellie is knee-deep at the far reef with a brush.*"
 

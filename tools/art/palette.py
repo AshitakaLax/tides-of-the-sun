@@ -200,6 +200,10 @@ BRASS_ENEMIES = {
 }
 RAMPS |= BRASS_ENEMIES
 for _ramp in BRASS_ENEMIES.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
 # Lane coast: Port Brass outside the city, Gullrest and the Windrunner.
 COAST = {
     "harbor_deep": ["#143c5e", "#1f6087", "#2c7da0", "#519fbd", "#a9d8df"],  # anchor: base
