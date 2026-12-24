@@ -10,6 +10,7 @@ import numpy as np
 import make_tiles_verbena as cay
 import palette
 import pixel
+import steady
 from rig import Rig
 from tiles import T, facing
 
@@ -92,13 +93,13 @@ def cog(img: np.ndarray, cx: float, cy: float, r: float, teeth: int, spokes: int
     """A toothed wheel drawn into the picture, turned by an angle in degrees. Returns its shape."""
     yy, xx = np.mgrid[0:img.shape[0], 0:img.shape[1]]
     dx, dy = xx + 0.5 - cx, yy + 0.5 - cy
-    far, angle = np.hypot(dx, dy), np.degrees(np.arctan2(dy, dx)) - turn
+    far, angle = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) - turn
     tooth = np.abs((angle * teeth / 360.0) % 1 - 0.5) < 0.27
     mask = (far < r - deep) | (far < r) & tooth
     if spokes:
         step = 360.0 / spokes
         off = np.abs((angle % step) - step / 2)
-        across = np.sin(np.radians(step / 2 - off)) * far
+        across = steady.sin(np.radians(step / 2 - off)) * far
         hole = (far < r * 0.7 - 0.5) & (far > r * 0.3 + 0.5) & (across > web)
         mask &= ~hole
     shaded(img, mask, ramp)
@@ -241,7 +242,7 @@ def pump(frame: int) -> np.ndarray:
         pixel.put(img, x + 4, 37, IRON[0])
     # The rod from the wheel to the first piston.
     f = Rig(64, 64)
-    sx, sy = 18 + math.cos(angle) * 9, 32 + math.sin(angle) * 9
+    sx, sy = 18 + steady.cos(angle) * 9, 32 + steady.sin(angle) * 9
     rod = f.limb([(sx, sy), (41, 7 + push)], [3.4, 3.4], "steel")
     out = pixel.stack([img, rod], LINE)
     pixel.paint(out, disc(out, sx, sy, 2.2), BRASS[3])
@@ -306,7 +307,7 @@ def gauges(frame: int) -> np.ndarray:
         pixel.paint(img, disc(img, x + 0.5, y + 0.5, r - 1.4), "#f6f1e4")
         a = math.radians((-150, -60, -110)[k] + (0, 14, 22, 8)[(frame + k) % 4])
         for i in range(1, r - 1):
-            pixel.put(img, int(x + 0.5 + math.cos(a) * i), int(y + 0.5 + math.sin(a) * i), RED[2] if k != 1 else IRON[0])
+            pixel.put(img, int(x + 0.5 + steady.cos(a) * i), int(y + 0.5 + steady.sin(a) * i), RED[2] if k != 1 else IRON[0])
         pixel.put(img, x, y, IRON[0])
     rivets(img, [(3, 5), (28, 5), (3, 25), (28, 25)], BRASS)
     return done(img)
@@ -368,7 +369,7 @@ def valve(up: bool, turn: int) -> np.ndarray:
         a = math.radians(turn * 30 + k * 90)
         for i in range(2, 8):
             for d in (0, 1):
-                pixel.put(layer, int(16 + math.cos(a) * i - math.sin(a) * d * 0.9), int(10 + math.sin(a) * i + math.cos(a) * d * 0.9), ramp[2 if d == 0 else 1])
+                pixel.put(layer, int(16 + steady.cos(a) * i - steady.sin(a) * d * 0.9), int(10 + steady.sin(a) * i + steady.cos(a) * d * 0.9), ramp[2 if d == 0 else 1])
     pixel.paint(layer, disc(img, 16, 10, 2.6), BRASS[2])
     pixel.put(layer, 15, 9, BRASS[4])
     plate = pixel.new(32, 32)
@@ -431,35 +432,35 @@ def iron_stair() -> np.ndarray:
     for i in range(count):
         a = math.radians(90 + i * 30)
         y = foot - i * rise
-        treads.append((math.sin(a), i, a, y))
+        treads.append((steady.sin(a), i, a, y))
     back = [t for t in treads if t[0] < 0]
     front = [t for t in treads if t[0] >= 0]
 
     def tread(a: float, y: float) -> np.ndarray:
         half = math.radians(17)
-        points = [(cx + math.cos(a) * 3, y + math.sin(a) * 0.9)]
+        points = [(cx + steady.cos(a) * 3, y + steady.sin(a) * 0.9)]
         for k in range(5):
             b = a - half + 2 * half * k / 4
-            points.append((cx + math.cos(b) * 26, y + math.sin(b) * deep))
+            points.append((cx + steady.cos(b) * 26, y + steady.sin(b) * deep))
         mask = pixel.poly(w, h, points)
         img = pixel.new(w, h)
         thick = (pixel.shift(mask, 0, 1) | pixel.shift(mask, 0, 2)) & ~mask
         pixel.paint(img, thick, IRON[1])
-        pixel.paint(img, mask, IRON[2] if math.sin(a) < -0.3 else IRON[3])
+        pixel.paint(img, mask, IRON[2] if steady.sin(a) < -0.3 else IRON[3])
         pixel.paint(img, facing(mask, 0, -1), IRON[4])
         pixel.paint(img, facing(mask, 0, 1), BRASS[2])
         return f.layer(img)
 
     def rail(some: list) -> None:
         for _, i, a, y in some:
-            x, base = cx + math.cos(a) * 25.4, y + math.sin(a) * deep
+            x, base = cx + steady.cos(a) * 25.4, y + steady.sin(a) * deep
             post = pixel.new(w, h)
             pixel.rect(post, int(x), int(base) - 12, 1, 12, BRASS[2])
             layers.append(post)
 
     def hand(some: list) -> None:
         for _, i, a, y in some:
-            points = [(cx + math.cos(a + math.radians(d)) * 25.6, y - d / 30 * rise + math.sin(a + math.radians(d)) * deep - 12) for d in (-15, 0, 15)]
+            points = [(cx + steady.cos(a + math.radians(d)) * 25.6, y - d / 30 * rise + steady.sin(a + math.radians(d)) * deep - 12) for d in (-15, 0, 15)]
             layers.append(f.layer(f.tone(f.limb_mask(points, [2.2, 2.2, 2.2]), BRASS, 1, 0)))
 
     for t in sorted(back, key=lambda v: v[1]):
@@ -520,7 +521,7 @@ def doorway() -> np.ndarray:
 
     ring = dome(26, 25) & ~dome(16, 15)
     pixel.paint(img, ring, STONE[2])
-    a = np.degrees(np.arctan2(30 - yy - 0.5, xx + 0.5 - 32))
+    a = np.degrees(steady.arctan2(30 - yy - 0.5, xx + 0.5 - 32))
     stone = np.where(yy < 30, np.floor(a / 22.5), 20 + (yy - 30) // 9 + (xx > 32) * 7)
     joint = ring & ((stone != np.roll(stone, 1, axis=1)) | (stone != np.roll(stone, 1, axis=0)))
     pixel.paint(img, ring & (xx < 34) & (yy < 28), mix(STONE[2], STONE[3], 0.6))
@@ -696,7 +697,7 @@ def puddle(small: bool, frame: int) -> np.ndarray:
 def moss_patch(variant: int) -> np.ndarray:
     img = tiles(2, 1)
     yy, xx = np.mgrid[0:16, 0:32]
-    d = np.hypot((xx - 15.5) / 14, (yy - 8) / 6) + 0.18 * np.sin(xx * 1.1 + variant * 2) + 0.12 * np.sin(yy * 1.9 + xx * 0.7)
+    d = np.hypot((xx - 15.5) / 14, (yy - 8) / 6) + 0.18 * steady.sin(xx * 1.1 + variant * 2) + 0.12 * steady.sin(yy * 1.9 + xx * 0.7)
     pixel.paint(img, d < 0.98, mix(VERDE[1], IRON[1], 0.4))
     pixel.paint(img, d < 0.8, VERDE[1])
     for x, y in ((6, 7), (11, 5), (13, 9), (18, 6), (20, 10), (24, 7)):
@@ -1030,7 +1031,7 @@ def tunnel_mouth() -> np.ndarray:
 
     ring = dome(24, 22) & ~dome(16, 14)
     pixel.paint(img, ring, STONE[1])
-    a = np.degrees(np.arctan2(30 - yy - 0.5, xx + 0.5 - 32))
+    a = np.degrees(steady.arctan2(30 - yy - 0.5, xx + 0.5 - 32))
     stone = np.where(yy < 30, np.floor(a / 22.5), 20 + (yy - 30) // 8 + (xx > 32) * 7)
     joint = ring & ((stone != np.roll(stone, 1, axis=1)) | (stone != np.roll(stone, 1, axis=0)))
     pixel.paint(img, ring & (xx < 34) & (yy < 28), STONE[2])
@@ -1095,9 +1096,9 @@ def plaque() -> np.ndarray:
     yy, xx = np.mgrid[0:32, 0:48]
     inside = disc(img, 24, 15, 8.4)
     pixel.paint(img, inside, CANAL[1])
-    pixel.paint(img, inside & (yy > 16 + np.round(1.4 * np.sin(xx * 0.9))), CANAL[3])
-    pixel.paint(img, inside & (yy > 19 + np.round(1.2 * np.sin(xx * 0.9 + 2))), CANAL[2])
-    d, a = np.hypot(xx + 0.5 - 24, yy + 0.5 - 13), np.degrees(np.arctan2(yy + 0.5 - 13, xx + 0.5 - 24)) % 45
+    pixel.paint(img, inside & (yy > 16 + np.round(1.4 * steady.sin(xx * 0.9))), CANAL[3])
+    pixel.paint(img, inside & (yy > 19 + np.round(1.2 * steady.sin(xx * 0.9 + 2))), CANAL[2])
+    d, a = np.hypot(xx + 0.5 - 24, yy + 0.5 - 13), np.degrees(steady.arctan2(yy + 0.5 - 13, xx + 0.5 - 24)) % 45
     up = yy < 16
     pixel.paint(img, inside & up & (d > 4) & (d < 7) & ((a < 10) | (a > 35)), BRASS[2])
     pixel.paint(img, up & (d < 3.4), BRASS[3])

@@ -12,6 +12,7 @@ import coast_ground as coast
 import make_tiles_verbena as cay
 import palette
 import pixel
+import steady
 from coast_ground import land
 from houses import House, blend
 from make_tiles_verbena import small, stones
@@ -95,7 +96,7 @@ def cypress() -> np.ndarray:
     r = RAMP["cypress"]
     yy, xx = np.mgrid[0:64, 0:16]
     t = ((yy + 0.5 - 2) / 56).clip(0, 1)
-    half = 6.6 * np.sin(math.pi * t ** 0.62) ** 0.8 + 0.3
+    half = 6.6 * steady.power(steady.sin(math.pi * steady.power(t, 0.62)), 0.8) + 0.3
     leaf = chance(xx, yy // 3, 21) / 255 - 0.5
     side = xx + 0.5 - 8
     head = pixel.new(16, 64)
@@ -274,9 +275,9 @@ def wreck_hollow() -> np.ndarray:
     shades = [(31, 57, r[0]), (30, 56, r[3]), (28, 54, r[2]), (26, 52, DARK), (23, 46, "#6b5f62"), (21.4, 44, "#262031"), (17, 37, "#4b4250"), (15.6, 35.4, "#1f1a2a"), (10, 26, "#332c3d"), (9, 24.6, "#181522")]
     for reach, tall, shade in shades:
         t = ((yy + 0.5 - (64 - tall)) / tall).clip(0, 1)
-        pixel.paint(mouth, (np.abs(xx + 0.5 - cx) <= reach * t ** 0.42) & (yy >= 64 - tall), shade)
+        pixel.paint(mouth, (np.abs(xx + 0.5 - cx) <= reach * steady.power(t, 0.42)) & (yy >= 64 - tall), shade)
     ring = (mouth[..., :3] == np.array(pixel.rgb(r[2]))).all(axis=2) | (mouth[..., :3] == np.array(pixel.rgb(r[3]))).all(axis=2)
-    angle = np.degrees(np.arctan2(64 - yy, xx + 0.5 - cx))
+    angle = np.degrees(steady.arctan2(64 - yy, xx + 0.5 - cx))
     pixel.paint(mouth, ring & (angle % 15 < 1.8), r[1])
     pixel.paint(mouth, ring & (xx > cx + 6) & (angle % 15 >= 1.8), blend(r[2], r[1], 0.45))
     # Snapped board ends stand out around the mouth.
@@ -501,7 +502,7 @@ def orange_cart() -> np.ndarray:
     for k in range(4):
         d = math.pi * k / 4 + 0.3
         for t in np.linspace(-6, 6, 25):
-            pixel.put(wheel, int(cx + math.cos(d) * t), int(cy + math.sin(d) * t), w[3])
+            pixel.put(wheel, int(cx + steady.cos(d) * t), int(cy + steady.sin(d) * t), w[3])
     pixel.paint(wheel, far < 2.2, RAMP["brass"][2])
     return ground_shadow(f.done(load[:5] + load[5:9] + load[9:] + [box, rim, shaft, f.layer(wheel)]), 24, 30.4, 20, 1.8)
 
@@ -952,7 +953,7 @@ def horizon() -> np.ndarray:
         pixel.rect(img, x - 1, y + 1, tall // 2 + 3, 1, "#d8efe8")
     # The brink: rock lip and grass, over which one looks.
     r, g = RAMP["copper_rock"], RAMP["dry_grass"]
-    lip = 71 + np.round(1.6 * np.sin(xx * 0.05) + 1.2 * np.sin(xx * 0.13 + 1) + (chance(xx // 6, 0 * yy, 4) / 255) * 2)
+    lip = 71 + np.round(1.6 * steady.sin(xx * 0.05) + 1.2 * steady.sin(xx * 0.13 + 1) + (chance(xx // 6, 0 * yy, 4) / 255) * 2)
     pixel.paint(img, yy >= lip - 1, r[0])
     pixel.paint(img, yy >= lip, r[3])
     pixel.paint(img, yy == lip, r[4])

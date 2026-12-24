@@ -11,6 +11,7 @@ import make_busts_dogs as dogs
 import make_busts_ellie as ellie
 import palette
 import pixel
+import steady
 from portrait import Easel, Mood, Part
 
 R = palette.RAMPS
@@ -53,8 +54,8 @@ def frond(e: Easel, size: float, *points: tuple) -> np.ndarray:
         (x, y), (bx, by) = line[i], line[min(i + 1, n)]
         long = size * (1 - 0.75 * k / steps)
         for side in (1, -1):
-            a = math.atan2(by - y, bx - x) + side * 0.9
-            tip = (x + math.cos(a) * long, y + math.sin(a) * long)
+            a = steady.arctan2(by - y, bx - x) + side * 0.9
+            tip = (x + steady.cos(a) * long, y + steady.sin(a) * long)
             pixel.paint(img, e.strand(2.7, (x, y), tip, tip=True), R["leaf"][3 if tip[1] < y - 1 else 2])
     pixel.paint(img, e.pen(*points), R["leaf"][1])
     return pixel.inner_line(img, palette.LINE_OF)

@@ -14,6 +14,7 @@ import numpy as np
 import cave_things as things
 import palette
 import pixel
+import steady
 from make_backgrounds import CLOUD, FAR_LEAF, GROUND_Y, NEAR_LEAF, SEA_Y, SKY, SKY_AT, STONE, XX, YY, noise, open_sea
 from rig import Rig
 from scenery import H, W, bands, bushes, cumulus, facets, ridge, under
@@ -162,11 +163,11 @@ def verbena_hill_road() -> np.ndarray:
     # Ground: grass, and the road that opens into a wide trodden place.
     near, u, v = depth()
     rough = noise(rng, u * 1.4 + 9, v * 2.2 + 3)
-    turf = YY >= GROUND_Y - 2 + np.round(1.2 * np.sin(XX / 9.0) + np.sin(XX / 23.0))
+    turf = YY >= GROUND_Y - 2 + np.round(1.2 * steady.sin(XX / 9.0) + steady.sin(XX / 23.0))
     patches(img, turf, rough + near * 0.4, [GRASS[1], mix(GRASS[1], GRASS[2], 0.6), GRASS[2], GRASS[3]], [-0.5, -0.1, 0.62])
     t = np.clip((YY - 106) / 134.0, 0, 1)
-    half = 9 + 330 * t ** 0.92 - 90 * np.clip(t - 0.82, 0, 1) * 3
-    middle = 320 + 26 * np.sin(t * 5.2) * (1 - t)
+    half = 9 + 330 * steady.power(t, 0.92) - 90 * np.clip(t - 0.82, 0, 1) * 3
+    middle = 320 + 26 * steady.sin(t * 5.2) * (1 - t)
     edge = half - abs(XX - middle) + (4 + 22 * t) * noise(rng, u * 2.2 + 31, v * 3.1 + 17)
     road = (edge > 0) & (YY >= 108)
     pale = [mix(ROAD[1], ROAD[2], 0.55), ROAD[2], mix(ROAD[2], ROAD[3], 0.6), ROAD[3], mix(ROAD[3], SAND[3], 0.5)]
@@ -236,7 +237,7 @@ def frond(img: np.ndarray, x: float, y: float, angle: float, length: float, droo
     points, widths = [], []
     for i in range(8):
         t = i / 7
-        points.append((c + math.cos(a) * length * t, c + math.sin(a) * length * t * 0.85 + droop * t * t))
+        points.append((c + steady.cos(a) * length * t, c + steady.sin(a) * length * t * 0.85 + droop * t * t))
         widths.append(thick * (0.35, 0.8, 1, 1, 0.92, 0.74, 0.46, 0.14)[i])
     mask, spine = f.limb_mask(points, widths), np.zeros((size, size), bool)
     for p, q in zip(points, points[1:]):
@@ -308,12 +309,12 @@ def verbena_north_path() -> np.ndarray:
     crown = ridge([(352, 100), (358, 74), (372, 66), (404, 62), (440, 60), (480, 58), (520, 60)], 0.8, rng)
     cliff = under(crown, SEA_Y + 9)
     facets(img, cliff, 350, 520, SEA_Y + 9, rng, STONE, ("#e8f6f0", "#ffffff"))
-    pixel.paint(img, under(crown - 2, crown + 3 + np.round(1.6 * np.sin(np.arange(W) / 2.3))), NEAR_LEAF[1])
+    pixel.paint(img, under(crown - 2, crown + 3 + np.round(1.6 * steady.sin(np.arange(W) / 2.3))), NEAR_LEAF[1])
     pixel.paint(img, under(crown - 2, crown + 1), NEAR_LEAF[3])
     for rx, ry, color in ((11, 17, STONE[1]), (9.4, 15, MOSS[0]), (6.6, 11, MOSS[1]), (3.6, 7, MOSS[2]), (1.8, 4, MOSS[3])):
         pixel.paint(img, (((XX + 0.5 - 394) / rx) ** 2 + ((YY + 0.5 - 101) / ry) ** 2 <= 1) & (YY < SEA_Y + 9), color)
     # Shore and undergrowth beyond the path.
-    shore = np.round(110 + 2 * np.sin(np.arange(W) / 21) + np.sin(np.arange(W) / 6.0))
+    shore = np.round(110 + 2 * steady.sin(np.arange(W) / 21) + steady.sin(np.arange(W) / 6.0))
     pixel.paint(img, under(shore, H), SAND[3])
     pixel.paint(img, under(shore - 1, shore + 1), RAMP["shallow"][4])
     pixel.paint(img, under(shore + 1, shore + 3), RAMP["wet_sand"][3])
@@ -336,7 +337,7 @@ def verbena_north_path() -> np.ndarray:
         clumps(img, area, rng, ramp, count, size)
     # Ground: sand and packed earth in the shade of the leaves, with light falling through.
     near, u, v = depth()
-    ground = YY >= GROUND_Y + 2 + np.round(1.5 * np.sin(XX / 13.0) + np.sin(XX / 5.0))
+    ground = YY >= GROUND_Y + 2 + np.round(1.5 * steady.sin(XX / 13.0) + steady.sin(XX / 5.0))
     earth = [mix(ROAD[1], LEAF[1], 0.45), mix(ROAD[2], GRASS[1], 0.34), mix(SAND[1], GRASS[2], 0.24), mix(SAND[2], GRASS[2], 0.16), mix(SAND[3], GRASS[4], 0.12)]
     side = 1.25 - np.abs((XX - 320) / (225.0 + 110 * near)) ** 3
     light = 0.65 * noise(rng, u * 1.1 + 3, v * 2.6 + 8) + 0.5 * noise(rng, u * 3 + 50, v * 6.5)
@@ -367,7 +368,7 @@ def clumps(img: np.ndarray, area: np.ndarray, rng: np.random.Generator, ramp: li
         x, y, r = int(cols[i]), int(rows[i]), rng.uniform(*size)
         box = (slice(max(y - 12, 0), min(y + 13, H)), slice(max(x - 12, 0), min(x + 13, W)))
         d = np.hypot((XX[box] + 0.5 - x) * 0.9, YY[box] + 0.5 - y)
-        wobble = r * (1 + 0.16 * np.sin(np.arctan2(YY[box] - y, XX[box] - x) * 5 + x))
+        wobble = r * (1 + 0.16 * steady.sin(steady.arctan2(YY[box] - y, XX[box] - x) * 5 + x))
         part = img[box]
         lit = (XX[box] - x) * 0.5 + (YY[box] - y)
         for shade, inside in ((ramp[0], d < wobble), (ramp[1], d < wobble - 1), (ramp[2], (d < wobble - 1) & (lit < 0)), (ramp[3], (d < wobble - 1.6) & (lit < -r * 0.5) & ((XX[box] * 2 + YY[box]) % 5 < 4))):
@@ -429,7 +430,7 @@ def spike(img: np.ndarray, x: float, y: float, long: float, thick: float, ramp: 
     """A stalactite from (x, y) down, or with `up` a stalagmite."""
     s = -1 if up else 1
     t = np.clip((YY + 0.5 - y) * s / long, 0, 1)
-    half = thick / 2 * (1 - t) ** 0.75 * (1 + 0.1 * np.sin(YY * 0.9 + x)) + 0.4
+    half = thick / 2 * steady.power(1 - t, 0.75) * (1 + 0.1 * steady.sin(YY * 0.9 + x)) + 0.4
     body = (abs(XX + 0.5 - x) < half) & ((YY + 0.5 - y) * s >= 0) & ((YY + 0.5 - y) * s < long)
     pixel.paint(img, pixel.grow(body) & ((YY + 0.5 - y) * s >= 0), ramp[0])
     side = (XX + 0.5 - x) / np.maximum(half, 0.5)
@@ -443,8 +444,8 @@ def spike(img: np.ndarray, x: float, y: float, long: float, thick: float, ramp: 
 
 def basin(img: np.ndarray, x: float, y: float, rx: float, ry: float, rng: np.random.Generator, water: list[str], stone: list[str]) -> np.ndarray:
     """A pool in the floor: a lit ledge, the dark drop behind it, water in two tones with short glints."""
-    a = np.arctan2((YY + 0.5 - y) / ry, (XX + 0.5 - x) / rx)
-    d = np.hypot((XX + 0.5 - x) / rx, (YY + 0.5 - y) / ry) + 0.05 * np.sin(a * 5 + x) + 0.035 * np.sin(a * 11 + y)
+    a = steady.arctan2((YY + 0.5 - y) / ry, (XX + 0.5 - x) / rx)
+    d = np.hypot((XX + 0.5 - x) / rx, (YY + 0.5 - y) / ry) + 0.05 * steady.sin(a * 5 + x) + 0.035 * steady.sin(a * 11 + y)
     rim, hole = d < 1 + 2.6 / ry, d < 1
     pixel.paint(img, rim, stone[3])
     pixel.paint(img, rim & ~pixel.shift(rim, 0, 1), stone[4])
@@ -487,9 +488,9 @@ def strands(img: np.ndarray, x0: int, x1: int, top: np.ndarray | int, long: tupl
     """Moss that hangs from a mound on a ledge, with a light at the end of the longer threads."""
     for x in range(x0, x1):
         t = (x + 0.5 - x0) / (x1 - x0) * 2 - 1
-        wave = 0.5 + 0.5 * math.sin(x * 0.42 + x0) * math.cos(x * 0.13)
+        wave = 0.5 + 0.5 * steady.sin(x * 0.42 + x0) * steady.cos(x * 0.13)
         n = int((long[0] + (long[1] - long[0]) * wave * rng.uniform(0.5, 1)) * (1 - 0.35 * t * t))
-        y = (top if isinstance(top, int) else int(top[x])) + round(1.6 * t * t + math.sin(x * 0.9))
+        y = (top if isinstance(top, int) else int(top[x])) + round(1.6 * t * t + steady.sin(x * 0.9))
         rise = int((x1 - x0) * 0.12 * (1 - t * t))
         for i in range(rise):
             pixel.put(img, x, y - 1 - i, ramp[2] if i >= rise - 2 and x % 6 < 4 else ramp[1])
@@ -522,13 +523,13 @@ def sea_cave_mouth() -> np.ndarray:
         pixel.rect(img, x - 3, 111, 10, 1, RAMP["shallow"][4])
     pixel.paint(img, PAPER.limb_mask([(258, 98), (298, 92)], [4, 4]), RAMP["wood"][0])
     pixel.paint(img, PAPER.limb_mask([(258, 97.6), (298, 91.6)], [2.4, 2.4]), RAMP["wood"][3])
-    strip = YY >= 112 + np.round(np.sin(XX / 11.0) + 0.7 * np.sin(XX / 4.0))
+    strip = YY >= 112 + np.round(steady.sin(XX / 11.0) + 0.7 * steady.sin(XX / 4.0))
     pixel.paint(img, strip, SAND[3])
     pixel.paint(img, strip & ~pixel.shift(strip, 0, 2), RAMP["shallow"][4])
     pixel.paint(img, strip & pixel.shift(strip, 0, 2) & ~pixel.shift(strip, 0, 4), RAMP["wet_sand"][3])
     # The rock around the opening, lighter the nearer it is to the day.
-    a = np.arctan2(YY - 106.0, (XX - 332.0) * 0.8)
-    rough = 6 * np.sin(a * 7 + 1) + 4 * np.sin(a * 13) + 7 * noise(rng, XX / 15.0, YY / 12.0)
+    a = steady.arctan2(YY - 106.0, (XX - 332.0) * 0.8)
+    rough = 6 * steady.sin(a * 7 + 1) + 4 * steady.sin(a * 13) + 7 * noise(rng, XX / 15.0, YY / 12.0)
     reach = np.hypot((XX - 332) / 1.28, np.minimum(YY - 104, 0) * 1.0) + rough * 0.55
     rock = (reach > 90) & (YY < 134)
     dark = [TOP[0], mix(TOP[0], TOP[1], 0.5), TOP[2], TOP[3]]
@@ -547,7 +548,7 @@ def sea_cave_mouth() -> np.ndarray:
     for x0, x1, y in ((150, 176, 58), (92, 116, 78), (486, 510, 62), (548, 578, 80), (20, 44, 56), (606, 632, 60)):
         strands(img, x0, x1, y, (3, 15), MOSS, rng)
     # Floor: the light of the opening falls toward the viewer and spreads.
-    ground = YY >= 122 + np.round(1.6 * np.sin(XX / 15.0) + np.sin(XX / 6.0)) - 4 * (abs(XX - 332) < 104)
+    ground = YY >= 122 + np.round(1.6 * steady.sin(XX / 15.0) + steady.sin(XX / 6.0)) - 4 * (abs(XX - 332) < 104)
     near, u, v = depth()
     beam = 1.12 - np.clip((np.abs(XX - 330 + (YY - 120) * 0.12) - 96 - (YY - 120) * 1.15) / 95.0, 0, 1.2)
     tones = [mix(CAVE[1], TOP[2], 0.4), mix(CAVE[1], FLOOR[1], 0.55), mix(FLOOR[1], FLOOR[2], 0.7), mix(FLOOR[2], SAND[2], 0.42), mix(SAND[3], FLOOR[3], 0.35)]
@@ -578,7 +579,7 @@ def star(img: np.ndarray, x: float, y: float, r: float, ramp: list[str]) -> None
     for i in range(10):
         a = math.radians(-90 + i * 36 + 8)
         k = r if i % 2 == 0 else r * 0.42
-        points.append((x + math.cos(a) * k * 1.25, y + math.sin(a) * k * 0.7))
+        points.append((x + steady.cos(a) * k * 1.25, y + steady.sin(a) * k * 0.7))
     body = pixel.poly(W, H, points)
     pixel.paint(img, pixel.grow(body), ramp[0])
     pixel.paint(img, body, ramp[2])
@@ -615,7 +616,7 @@ def great_mural(img: np.ndarray, cx: int, cy: int, wide: int, tall: int, rng: np
     # Sea along the foot, then the hand, then the light it gives.
     teal = [mix(c, ground, 0.28) for c in tide]
     for k, (color, base) in enumerate(((teal[3], y1 - 15), (teal[2], y1 - 10), (teal[1], y1 - 5))):
-        line = base + np.round(2.2 * np.sin(XX / 5.5 + k * 2.1))
+        line = base + np.round(2.2 * steady.sin(XX / 5.5 + k * 2.1))
         pixel.paint(img, panel & (YY >= line) & (YY < y1 - 1), color)
         pixel.paint(img, panel & (YY == line), mix(tide[3], wall[4], 0.5))
     hx, hy = cx - 6, cy + 6
@@ -630,7 +631,7 @@ def great_mural(img: np.ndarray, cx: int, cy: int, wide: int, tall: int, rng: np
     cuff = hand & (XX < hx - 47) & (XX > hx - 53)
     pixel.paint(img, cuff, mix(amber[2], ground, 0.25))
     lx, ly = hx + 22, hy - 25
-    d, angle = np.hypot(XX + 0.5 - lx, YY + 0.5 - ly), np.degrees(np.arctan2(YY + 0.5 - ly, XX + 0.5 - lx))
+    d, angle = np.hypot(XX + 0.5 - lx, YY + 0.5 - ly), np.degrees(steady.arctan2(YY + 0.5 - ly, XX + 0.5 - lx))
     pixel.paint(img, panel & (d > 13) & (d < 22 + 3 * (np.round(angle / 22.5) % 2)) & (np.abs((angle + 11.25) % 22.5 - 11.25) < 3.4 - (d - 13) * 0.12), mix(amber[2], ground, 0.15))
     for rr, color in ((10.6, amber[1]), (9.6, amber[2]), (7.6, amber[3]), (4.4, amber[4])):
         pixel.paint(img, d < rr, color)
@@ -651,13 +652,13 @@ def sea_cave_gallery() -> np.ndarray:
     deep = tinted(TOP[:4], green, 0.5)
     dim = [deep[0], mix(TOP[2], MOSS[0], 0.5), mix(CAVE[1], MOSS[0], 0.62), mix(CAVE[1], MOSS[1], 0.5)]
     lit = [deep[0], mix(CAVE[1], MOSS[0], 0.55), mix(CAVE[2], MOSS[1], 0.5), mix(CAVE[3], MOSS[2], 0.45)]
-    level = 0.2 + 1.7 * np.exp(-(((XX - 330) / 170.0) ** 2 + ((YY - 74) / 52.0) ** 2)) + 0.9 * np.exp(-(((XX - 60) / 60.0) ** 2 + ((YY - 100) / 34.0) ** 2)) + 0.9 * np.exp(-(((XX - 590) / 60.0) ** 2 + ((YY - 100) / 34.0) ** 2))
+    level = 0.2 + 1.7 * steady.exp(-(((XX - 330) / 170.0) ** 2 + ((YY - 74) / 52.0) ** 2)) + 0.9 * steady.exp(-(((XX - 60) / 60.0) ** 2 + ((YY - 100) / 34.0) ** 2)) + 0.9 * steady.exp(-(((XX - 590) / 60.0) ** 2 + ((YY - 100) / 34.0) ** 2))
     rock_face(img, YY < 126, rng, [deep, dim, lit], level, (30, 20))
     great_mural(img, 330, 60, 150, 72, rng)
     # Columns where dripstone from above and below has met.
     for x, thick, r in ((224, 24, lit), (438, 26, lit), (118, 34, dim), (536, 36, dim)):
         t = np.abs(YY - 62) / 62.0
-        half = thick / 2 * (0.62 + 0.55 * np.clip(t, 0, 1.1) ** 2.2) + 1.1 * np.sin(YY / 4.0 + x)
+        half = thick / 2 * (0.62 + 0.55 * np.clip(t, 0, 1.1) ** 2.2) + 1.1 * steady.sin(YY / 4.0 + x)
         body = (abs(XX + 0.5 - x) < half) & (YY < 127)
         side = (XX + 0.5 - x) / half
         pixel.paint(img, pixel.grow(body), deep[0])
@@ -676,9 +677,9 @@ def sea_cave_gallery() -> np.ndarray:
     water = (YY >= 112) & (YY < 142)
     pool = [mix(POOL[0], MOSS[0], 0.4), mix(POOL[1], MOSS[0], 0.35), mix(POOL[2], MOSS[1], 0.35), mix(POOL[3], MOSS[2], 0.4), MOSS[4]]
     pixel.paint(img, water, pool[1])
-    glow = noise(rng, XX / 26.0, YY / 5.0) + 0.9 * np.exp(-((XX - 330) / 120.0) ** 2)
+    glow = noise(rng, XX / 26.0, YY / 5.0) + 0.9 * steady.exp(-((XX - 330) / 120.0) ** 2)
     patches(img, water, glow, [pool[0], pool[1], pool[2]], [-0.2, 0.55])
-    mirror = water & (abs(XX - 347 + 2 * np.sin(YY * 1.4)) < 15 - (YY - 114) * 0.4) & (YY % 3 != 2)
+    mirror = water & (abs(XX - 347 + 2 * steady.sin(YY * 1.4)) < 15 - (YY - 114) * 0.4) & (YY % 3 != 2)
     pixel.paint(img, mirror, mix(RAMP["amber"][3], pool[2], 0.3))
     pixel.paint(img, water & (YY == 112), pool[4])
     pixel.paint(img, water & (YY == 113) & (XX % 7 < 4), pool[3])
@@ -688,7 +689,7 @@ def sea_cave_gallery() -> np.ndarray:
     for x, y, way in ((262, 127, 1), (376, 129, -1), (478, 124, -1), (166, 124, 1)):
         stepping_snail(img, x, y, way)
     # The floor.
-    ground = YY >= 135 + np.round(2 * np.sin(XX / 19.0) + 1.2 * np.sin(XX / 7.0))
+    ground = YY >= 135 + np.round(2 * steady.sin(XX / 19.0) + 1.2 * steady.sin(XX / 7.0))
     near, u, v = depth()
     light = 1.02 - ((XX - 325) / 330.0) ** 2 * 0.75 - np.clip((YY - 226) / 40.0, 0, 1)
     tones = [mix(CAVE[1], MOSS[0], 0.6), mix(FLOOR[1], MOSS[1], 0.5), mix(FLOOR[2], MOSS[1], 0.3), mix(FLOOR[2], MOSS[2], 0.24), mix(FLOOR[3], MOSS[3], 0.26)]
@@ -717,7 +718,7 @@ def stepping_snail(img: np.ndarray, x: int, y: int, way: int) -> None:
         pixel.rect(img, x + dx, y - 11, 2, 2, "#ffffff")
         pixel.put(img, x + dx + (way > 0), y - 10, RAMP["eye"][0])
     d = np.hypot(XX + 0.5 - x + 1, (YY + 0.5 - y + 7) * 1.1)
-    a = np.arctan2(YY + 0.5 - y + 7, XX + 0.5 - x + 1) / (2 * np.pi)
+    a = steady.arctan2(YY + 0.5 - y + 7, XX + 0.5 - x + 1) / (2 * np.pi)
     disc = d < 9
     pixel.paint(img, d < 10, shell[0])
     pixel.paint(img, disc, shell[2])
@@ -756,7 +757,7 @@ def sea_cave_well() -> np.ndarray:
     gold = [mix(c, "#5a5596", 0.18) for c in RAMP["brass"]]
     out = (XX - cx) / 330.0
     foot = 118 + 20 * out ** 2
-    level = 0.1 + 1.5 * np.exp(-(((XX - cx) / 210.0) ** 2 + ((YY - 84) / 46.0) ** 2)) + 0.8 * np.exp(-(((np.abs(XX - cx) - 260) / 50.0) ** 2 + ((YY - 110) / 30.0) ** 2))
+    level = 0.1 + 1.5 * steady.exp(-(((XX - cx) / 210.0) ** 2 + ((YY - 84) / 46.0) ** 2)) + 0.8 * steady.exp(-(((np.abs(XX - cx) - 260) / 50.0) ** 2 + ((YY - 110) / 30.0) ** 2))
     rock_face(img, YY < 145, rng, [dark, dim, soft], level, (28, 18))
     # Two bands of dressed stone run round the wall, bent like the room itself.
     band = YY - foot
@@ -771,13 +772,13 @@ def sea_cave_well() -> np.ndarray:
         pixel.paint(img, here & (band >= top + tall - 1), built[0])
         pixel.paint(img, (band >= top + tall) & (band < top + tall + 1.5), dark[0])
         if wave:
-            curve = np.round(3.4 * np.sin((XX - cx) / 18.0 * 2 * np.pi))
+            curve = np.round(3.4 * steady.sin((XX - cx) / 18.0 * 2 * np.pi))
             line = here & (np.abs(band - top - 7 - curve) < 0.9)
             pixel.paint(img, pixel.shift(line, 0, 1) & here, built[3])
             pixel.paint(img, line, built[0])
             pixel.paint(img, here & (np.abs(XX - cx) % 18 == 9) & (np.abs(band - top - 7) < 1.5), gold[3])
     # A great sun is cut into the wall behind the well.
-    d, a = np.hypot(XX + 0.5 - cx, (YY + 0.5 - 76)), np.degrees(np.arctan2(YY + 0.5 - 76, XX + 0.5 - cx))
+    d, a = np.hypot(XX + 0.5 - cx, (YY + 0.5 - 76)), np.degrees(steady.arctan2(YY + 0.5 - 76, XX + 0.5 - cx))
     up = YY < 116
     disc = (d < 62) & up
     pixel.paint(img, (d < 64) & up, dark[0])
@@ -810,10 +811,10 @@ def sea_cave_well() -> np.ndarray:
     tones = ["#3f3d69", "#605f8c", "#8585a9", "#a3a2bf", "#bfbdd0"]
     cave_floor(img, rng, ground, tones, light, 170)
     e = np.hypot((XX + 0.5 - 330) / 250.0, (YY + 0.5 - 184) / 47.0)
-    ang = np.degrees(np.arctan2((YY + 0.5 - 184) / 47.0, (XX + 0.5 - 330) / 250.0))
-    thin = np.where(np.abs(np.sin(np.radians(ang))) > 0.35, 0.014, 0.007)
+    ang = np.degrees(steady.arctan2((YY + 0.5 - 184) / 47.0, (XX + 0.5 - 330) / 250.0))
+    thin = np.where(np.abs(steady.sin(np.radians(ang))) > 0.35, 0.014, 0.007)
     ring = (np.abs(e - 1.0) < thin) | (np.abs(e - 0.93) < thin) | (np.abs(e - 0.4) < thin * 1.6)
-    round_ = e * np.hypot(250 * np.sin(np.radians(ang)), 47 * np.cos(np.radians(ang))) * np.pi / 180
+    round_ = e * np.hypot(250 * steady.sin(np.radians(ang)), 47 * steady.cos(np.radians(ang))) * np.pi / 180
     spoke = (e > 0.46) & (e < 0.86) & (np.abs((ang + 11.25) % 22.5 - 11.25) * round_ < (0.88 - e) * 13)
     worn = noise(rng, u * 2.1 + 13, v * 5 + 40) < 0.3
     pixel.paint(img, ground & spoke, "#9694b4")
@@ -850,7 +851,7 @@ def spring_cave() -> np.ndarray:
     shade = ["#4c4050", "#7d6a66", "#a08b77", "#bfa98a", "#dcc9a2"]
     # Daylight comes in from the top left and lands on the right of the spring.
     beam = (XX - 262 - YY * 0.62 > 0) & (XX - 352 - YY * 0.95 < 0)
-    level = 0.25 + 1.55 * np.exp(-(((XX - 340) / 180.0) ** 2 + ((YY - 60) / 80.0) ** 2)) + 0.75 * beam
+    level = 0.25 + 1.55 * steady.exp(-(((XX - 340) / 180.0) ** 2 + ((YY - 60) / 80.0) ** 2)) + 0.75 * beam
     rock_face(img, YY < 140, rng, [shade, warm, bright], level, (34, 20))
     for x0, x1, part in ((262, 300, 0.4), (312, 352, 0.4)):
         ray = (YY < 122) & (XX > x0 + YY * 0.62) & (XX < x1 + YY * 0.8)
@@ -858,11 +859,11 @@ def spring_cave() -> np.ndarray:
             here = ray & np.all(img[..., :3] == tone, axis=2)
             pixel.paint(img, here, mix("#%02x%02x%02x" % tuple(int(v) for v in tone), bright[4], part))
     # The hole in the roof, with sky and leaves.
-    a = np.arctan2(YY + 0.0, (XX - 306.0) / 2.2)
-    sky_hole = np.hypot((XX - 306) / 2.4, YY + 4) + 2.4 * np.sin(a * 9) + 1.6 * np.sin(a * 17 + 1) < 26
+    a = steady.arctan2(YY + 0.0, (XX - 306.0) / 2.2)
+    sky_hole = np.hypot((XX - 306) / 2.4, YY + 4) + 2.4 * steady.sin(a * 9) + 1.6 * steady.sin(a * 17 + 1) < 26
     pixel.paint(img, pixel.grow(pixel.grow(sky_hole)), shade[0])
     pixel.paint(img, sky_hole, SKY[2])
-    pixel.paint(img, sky_hole & (YY > 9 + np.sin(XX / 5.0)), SKY[4])
+    pixel.paint(img, sky_hole & (YY > 9 + steady.sin(XX / 5.0)), SKY[4])
     for x, y, r in ((286, 10, 9), (299, 7, 11), (314, 12, 8)):
         pixel.paint(img, sky_hole & pixel.disc(W, H, x, y, r), CLOUD[3])
         pixel.paint(img, sky_hole & pixel.disc(W, H, x - 1, y - 2, r - 2), CLOUD[4])
@@ -875,7 +876,7 @@ def spring_cave() -> np.ndarray:
     # The first arch of the aqueduct: the water leaves the cave through it, on the right.
     for rx, ry, color in ((29, 35, warm[0]), (28, 34, bright[2]), (20, 26, warm[0]), (19, 25, "#2f5f6a"), (14, 19, "#7fc4bf"), (9, 12, SKY[5])):
         pixel.paint(img, ((((XX + 0.5 - 470) / rx) ** 2 + ((YY + 0.5 - 92) / ry) ** 2 <= 1) & (YY < 92)) | ((np.abs(XX + 0.5 - 470) < rx) & (YY >= 92) & (YY < 124)), color)
-    d, turn = np.hypot((XX + 0.5 - 470) / 28, (YY + 0.5 - 92) / 34), np.degrees(np.arctan2(92.5 - YY, XX + 0.5 - 470))
+    d, turn = np.hypot((XX + 0.5 - 470) / 28, (YY + 0.5 - 92) / 34), np.degrees(steady.arctan2(92.5 - YY, XX + 0.5 - 470))
     ring = (d <= 1) & (np.hypot((XX + 0.5 - 470) / 20, (YY + 0.5 - 92) / 26) > 1) & (YY < 92)
     pixel.paint(img, ring & (turn % 22.5 < 3), warm[1])
     pixel.paint(img, ring & (d > 0.95) & (XX < 480), bright[4])
@@ -888,7 +889,7 @@ def spring_cave() -> np.ndarray:
             pixel.rect(img, x, y + 10, 8, 1, warm[1])
     # The spring: a carved shell high in the rock, and the water that falls from it.
     water = [RAMP["shallow"][0], RAMP["shallow"][1], RAMP["shallow"][2], RAMP["shallow"][3], RAMP["shallow"][4]]
-    sheet = (np.abs(XX + 0.5 - cx) < 7 + (YY - 58) * 0.05 + 0.8 * np.sin(YY * 0.5)) & (YY >= 57) & (YY < 124)
+    sheet = (np.abs(XX + 0.5 - cx) < 7 + (YY - 58) * 0.05 + 0.8 * steady.sin(YY * 0.5)) & (YY >= 57) & (YY < 124)
     pixel.paint(img, pixel.grow(sheet) & (YY > 58), warm[1])
     pixel.paint(img, sheet, water[3])
     streak = noise(rng, XX / 1.7, YY / 19.0)
@@ -896,7 +897,7 @@ def spring_cave() -> np.ndarray:
     pixel.paint(img, sheet & (streak < -0.3), water[2])
     pixel.paint(img, sheet & (streak > 0.5), "#ffffff")
     shell = (((XX + 0.5 - cx) / 21) ** 2 + ((YY + 0.5 - 59) / 19) ** 2 <= 1) & (YY < 59)
-    fan = np.degrees(np.arctan2(62.0 - YY, XX + 0.5 - cx))
+    fan = np.degrees(steady.arctan2(62.0 - YY, XX + 0.5 - cx))
     pixel.paint(img, pixel.grow(shell), warm[0])
     pixel.paint(img, shell, bright[3])
     pixel.paint(img, shell & (fan % 20 < 5), warm[1])
@@ -907,7 +908,7 @@ def spring_cave() -> np.ndarray:
     pixel.rect(img, cx - 16, 61, 32, 1, warm[0])
     pixel.paint(img, sheet & (YY < 64) & (YY > 58), water[4])
     # Pool and channel.
-    pool = (YY >= 119) & (((XX - cx) / 122.0) ** 2 + ((YY - 122) / 15.0) ** 2 <= 1 + 0.06 * np.sin(XX / 6.0))
+    pool = (YY >= 119) & (((XX - cx) / 122.0) ** 2 + ((YY - 122) / 15.0) ** 2 <= 1 + 0.06 * steady.sin(XX / 6.0))
     channel = (YY >= 119) & (YY < 129) & (XX >= 380) & (XX < 490)
     pool |= channel
     pillar = (XX >= 489) & (XX < 499) & (YY < 134)
@@ -947,8 +948,8 @@ def spring_cave() -> np.ndarray:
     # Ferns, grass and flowers where the light reaches.
     for x, y, reach in ((213, 137, 26), (517, 135, 30), (546, 141, 19), (24, 166, 34), (630, 166, 34), (16, 240, 46), (510, 243, 30)):
         for i, t in enumerate((0, 1, 0.14, 0.86, 0.3, 0.7, 0.5)):
-            frond(img, x, y, -166 + 152 * t, reach * (0.8 + 0.3 * math.sin(t * math.pi)), reach * 0.42, max(reach * 0.15, 3), LEAF[:4] if i < 3 else [LEAF[0], LEAF[1], mix(LEAF[2], LEAF[3], 0.45), LEAF[4]])
-    turf = ground & ~pool & (np.abs(XX - 322) > 262 - np.clip(YY - 200, 0, 40) * 0.5 + 9 * np.sin(YY / 7.0) + 12 * noise(rng, u * 2, v * 3)) & (YY > 136)
+            frond(img, x, y, -166 + 152 * t, reach * (0.8 + 0.3 * steady.sin(t * math.pi)), reach * 0.42, max(reach * 0.15, 3), LEAF[:4] if i < 3 else [LEAF[0], LEAF[1], mix(LEAF[2], LEAF[3], 0.45), LEAF[4]])
+    turf = ground & ~pool & (np.abs(XX - 322) > 262 - np.clip(YY - 200, 0, 40) * 0.5 + 9 * steady.sin(YY / 7.0) + 12 * noise(rng, u * 2, v * 3)) & (YY > 136)
     turf &= ~((np.hypot((XX - 600) / 80.0, (YY - 214) / 20.0) < 1.08) | (np.hypot((XX - 138) / 66.0, (YY - 148) / 14.0) < 1.08))
     patches(img, turf, noise(rng, u * 2 + 5, v * 3 + 30), [GRASS[1], GRASS[2], GRASS[3]], [-0.3, 0.35])
     tufts(img, pixel.grow(turf), rng, GRASS, 420, (3, 9))

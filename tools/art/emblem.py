@@ -7,6 +7,7 @@ import math
 import numpy as np
 
 import pixel
+import steady
 
 GOLD = ["#6b3a1e", "#a8622a", "#d9973a", "#f6cf62", "#fff3b8"]
 AMBER = ["#7a2f1c", "#c2541f", "#f08c2a", "#ffc764", "#fff6d2"]
@@ -16,7 +17,7 @@ LINE = "#3a1f2b"
 def ray(size: int, cx: float, cy: float, angle: float, inner: float, outer: float, half: float) -> tuple[np.ndarray, np.ndarray]:
     """One pointed ray, returned as its lit half and its shaded half."""
     a = math.radians(angle)
-    ux, uy = math.sin(a), -math.cos(a)
+    ux, uy = steady.sin(a), -steady.cos(a)
     px, py = -uy, ux
     base = (cx + ux * inner, cy + uy * inner)
     tip = (cx + ux * outer, cy + uy * outer)

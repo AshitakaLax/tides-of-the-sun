@@ -15,6 +15,7 @@ import numpy as np
 import make_pictures as harbor
 import palette
 import pixel
+import steady
 from houses import House
 from palette import RAMPS, mix
 from rig import Point
@@ -147,8 +148,8 @@ def smoke(img: np.ndarray, x: float, frame: int) -> None:
     white = RAMPS["white"]
     for k in range(3):
         t = ((frame / 4 + k) / 3) % 1
-        y, r = 14 - t * 13, 1.6 + 2 * math.sin(t * math.pi)
-        cx = x + math.sin(t * 5) * 1.6 + t * 2
+        y, r = 14 - t * 13, 1.6 + 2 * steady.sin(t * math.pi)
+        cx = x + steady.sin(t * 5) * 1.6 + t * 2
         puff = pixel.disc(w, h, cx, y, r)
         pixel.paint(img, puff, white[2])
         pixel.paint(img, puff & ~pixel.shift(puff, -1, -1), white[1])
@@ -207,12 +208,12 @@ def washing_line(frame: int) -> np.ndarray:
     sway = (0, 1.4, 2.4, 1)[frame]
     rope = pixel.new(64, 32)
     for x in range(3, 61):
-        pixel.put(rope, x, round(4 + 3.4 * math.sin((x - 3) / 57 * math.pi)), RAMPS["canvas"][3])
+        pixel.put(rope, x, round(4 + 3.4 * steady.sin((x - 3) / 57 * math.pi)), RAMPS["canvas"][3])
     layers = [h.limb([(3, 31), (3, 2)], [2.2, 2], "wood"), h.limb([(60, 31), (60, 2)], [2.2, 2], "wood"), rope]
     for x, kind, ramp, late in ((8, "shirt", "quay_coral", 0), (22, "sheet", "cream", 0.5), (39, "sock", "teal", 0.2), (44.6, "sock", "teal", 0.6), (48, "skirt", "rose", 0.3)):
-        y = 4 + 3.4 * math.sin((x + 3) / 57 * math.pi)
+        y = 4 + 3.4 * steady.sin((x + 3) / 57 * math.pi)
         layers.append(cloth_on(h, x, y, kind, ramp, sway - late))
-    pegs = [(x, 4 + round(3.4 * math.sin((x - 3) / 57 * math.pi)) - 1, RAMPS["wood"][3]) for x in (10, 16, 23, 33, 40, 46, 50, 55)]
+    pegs = [(x, 4 + round(3.4 * steady.sin((x - 3) / 57 * math.pi)) - 1, RAMPS["wood"][3]) for x in (10, 16, 23, 33, 40, 46, 50, 55)]
     layers.append(h.dots(pegs))
     return pixel.stack(layers, LINE)
 
@@ -221,7 +222,7 @@ def bunting(frame: int) -> np.ndarray:
     """Little flags on a string, for between two roofs. The ends meet the next string."""
     img = pixel.new(64, 16)
     ramps = ("red", "brass", "teal", "ribbon_pink", "quay_cream", "blue")
-    line = lambda x: 2 + 4 * math.sin(x / 64 * math.pi)
+    line = lambda x: 2 + 4 * steady.sin(x / 64 * math.pi)
     flags = pixel.new(64, 16)
     for k in range(6):
         x = 3 + k * 10
@@ -244,8 +245,8 @@ def waving(f: House, x: float, y: float, long: float, high: float, frame: int, f
     img = pixel.new(f.w, f.h)
     for i in range(int(long)):
         t = i / long
-        dy = math.sin(t * 6.4 - frame / frames * 2 * math.pi) * (0.4 + 1.8 * t)
-        bright = math.cos(t * 6.4 - frame / frames * 2 * math.pi)
+        dy = steady.sin(t * 6.4 - frame / frames * 2 * math.pi) * (0.4 + 1.8 * t)
+        bright = steady.cos(t * 6.4 - frame / frames * 2 * math.pi)
         for j in range(int(high)):
             v = j / high
             if high > 10 and t > 0.8 and abs(v - 0.5) < (t - 0.8) * 1.6:  # a swallow's tail
@@ -273,7 +274,7 @@ def awning_good(sag: float, flutter: int) -> np.ndarray:
     """Taut canvas in broad stripes on brass posts, clipped to them at both ends. It wants to be jumped on."""
     h = House(4, 2)
     red, white, brass = RAMPS["red"], RAMPS["white"], RAMPS["brass"]
-    curve = lambda x: DECK + sag * math.sin(max(0.0, min(1.0, (x - 6) / 51)) * math.pi)
+    curve = lambda x: DECK + sag * steady.sin(max(0.0, min(1.0, (x - 6) / 51)) * math.pi)
     posts = [h.limb([(x, 31), (x, 6)], [3, 3], "brass") for x in (3.4, 60.4)]
     balls = [h.layer(h.tone(pixel.disc(64, 32, x, 4, 2.6), RAMPS["brass"][:4])) for x in (3.5, 60.5)]
     img = pixel.new(64, 32)
@@ -345,7 +346,7 @@ def awning_bad(frame: int, state: str) -> np.ndarray:
     span = [(x, (x - 7) / 49) for x in range(7, 57)]
     if state == "rest" or frame == 0:
         deep = 11 + (0, 0.6, 1, 0.6)[frame] if state == "rest" else 15
-        line = [(x, 9 + deep * math.sin(t * math.pi) ** 0.8 - 1.4 * t) for x, t in span]
+        line = [(x, 9 + deep * steady.sin(t * math.pi) ** 0.8 - 1.4 * t) for x, t in span]
         return pixel.stack(posts + [bad_cloth(h, line, 6, (0, 0, 1, 1)[frame], [(15, 15 + deep * 0.2), (38, 13 + deep * 0.35)], [(28, 11 + deep)] if state == "rest" else [(28, 23)])], LINE)
     # It gives way in the middle, and the halves fall and swing from their strings.
     swing = {1: (17, 7), 2: (9, 15), 3: (6, 17)}[frame]
@@ -427,7 +428,7 @@ def ferry_goal(frame: int) -> np.ndarray:
         layers.append(h.layer(h.tone(pixel.disc(96, 80, x + 2, 15.4, 3), brass[:4])))
     banner = pixel.new(96, 80)
     for x in range(16, 45):
-        dip = round(2.4 * math.sin((x - 16) / 29 * math.pi) + (0.5 if (x // 5 + frame) % 2 else 0))
+        dip = round(2.4 * steady.sin((x - 16) / 29 * math.pi) + (0.5 if (x // 5 + frame) % 2 else 0))
         for y in range(11):
             on = ((x - 16) // 4 + y // 4) % 2 == 0
             r = RAMPS["blue"] if on else RAMPS["white"]
@@ -437,7 +438,7 @@ def ferry_goal(frame: int) -> np.ndarray:
     # The tall flag with the wheel of the ferry
     layers.insert(4, h.limb([(63, 66), (63, 3)], [2.4, 2], "wood"))
     big = waving(h, 65, 4, 28, 15, frame, 2, "teal")
-    mid_y = 4 + 7 + round(math.sin(9 / 28 * 6.4 - frame / 2 * 2 * math.pi) * 1.0)
+    mid_y = 4 + 7 + round(steady.sin(9 / 28 * 6.4 - frame / 2 * 2 * math.pi) * 1.0)
     pixel.grid(big, 71, mid_y - 3, "..y.y..\n.yyyyy.\nyy.y.yy\n.yyyyy.\nyy.y.yy\n.yyyyy.\n..y.y..", {"y": brass[3]})
     layers.append(big)
     layers.append(h.grid("yy\nyx", {"y": brass[3], "x": brass[2]}, 62, 1))
@@ -658,7 +659,7 @@ HAZE = harbor.HAZE
 def periodic(waves: tuple[tuple[int, float, float], ...], rough: float, seed: int) -> np.ndarray:
     """A line of heights that ends where it began: (waves in the width, height, phase) and small bumps."""
     x = np.arange(W)
-    line = sum(high * np.sin((x / W * n + phase) * 2 * np.pi) for n, high, phase in waves)
+    line = sum(high * steady.sin((x / W * n + phase) * 2 * np.pi) for n, high, phase in waves)
     bumps = np.random.default_rng(seed).uniform(-rough, rough, W // 8)
     return line + np.interp(x, np.arange(W // 8 + 1) * 8, np.append(bumps, bumps[0]))
 

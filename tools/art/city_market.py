@@ -7,6 +7,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from houses import LINE, RAMP, blend
 from make_tiles_verbena import shadow
 from townhouses import Town
@@ -104,7 +105,7 @@ def mosaic() -> np.ndarray:
     f = Town(11, 9)
     img = f.blank()
     dx, dy = f.xx + 0.5 - 88, (f.yy + 0.5 - 72) * 1.22
-    far, angle = np.hypot(dx, dy), np.degrees(np.arctan2(dy, dx)) % 360
+    far, angle = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) % 360
     ring = (far < 86) & (far > 78)
     pixel.paint(img, ring, PAVE[4])
     pixel.paint(img, ring & (np.floor(angle / 7.5) % 2 == 0), RAMP["wall_mint"][2])
@@ -377,7 +378,7 @@ def ribbon_peg(frame: int) -> np.ndarray:
     r = RAMP["coral_pink"]
     img = f.blank()
     for k in range(9):
-        y = 9 + round(1.6 * np.sin((k + frame * 1.6) / 1.6) * k / 8)
+        y = 9 + round(1.6 * steady.sin((k + frame * 1.6) / 1.6) * k / 8)
         pixel.rect(img, 7 + k, y, 1, 3, r[2])
         pixel.put(img, 7 + k, y, r[3])
         if k % 4 == 3:
@@ -469,7 +470,7 @@ def tram_tunnel(night: bool) -> np.ndarray:
     side = np.abs(f.xx + 0.5 - 32)
     dome = lambda rad, foot: ((side < rad) & (f.yy >= 34) & (f.yy < foot)) | ((np.hypot(side, f.yy + 0.5 - 34) < rad) & (f.yy < 34))
     ring = dome(27, 64)
-    angle = np.degrees(np.arctan2(34 - f.yy, f.xx + 0.5 - 32))
+    angle = np.degrees(steady.arctan2(34 - f.yy, f.xx + 0.5 - 32))
     pixel.paint(img, ring, blend(b[2], b[1], 0.3))
     joint = np.where(f.yy < 34, np.floor(angle / 12), 40 + f.yy // 5)
     pixel.paint(img, ring & ((joint != np.roll(joint, 1, 1)) | (joint != np.roll(joint, 1, 0))), b[0])

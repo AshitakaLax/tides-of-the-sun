@@ -10,6 +10,7 @@ import numpy as np
 import cave_things as cave
 import palette
 import pixel
+import steady
 from rig import Rig
 from tiles import facing
 from undertow_things import BRASS, BRICK, CANAL, COPPER, IRON, LINE, PIT, RED, STONE, VERDE, WOOD, block, cog, disc, ellipse, pipe, rivets, shaded
@@ -27,7 +28,7 @@ def core(ramp: list[str], cx: float = CX, cy: float = CY, tilt: float = 0.0, siz
     a = math.radians(tilt)
 
     def at(x: float, y: float) -> tuple[float, float]:
-        return cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)
+        return cx + x * steady.cos(a) - y * steady.sin(a), cy + x * steady.sin(a) + y * steady.cos(a)
 
     left = [(-4, -25), (-10, -17), (-11.5, -4), (-15, 8), (-20, 17)]
     right = [(4, -25), (10, -17), (11.5, -4), (15, 8), (20, 17)]
@@ -78,7 +79,7 @@ def cradle(state: str, frame: int) -> np.ndarray:
         for i in range(24):
             t = math.radians(i * 15 + frame * 7.5)
             for k in range(27 if i % 2 else 31, 47 if i % 2 else 55, 1 if i % 2 else 2):
-                pixel.put(rays, int(CX + math.cos(t) * k), int(CY + math.sin(t) * k), GOLD[3] if k < 40 else GOLD[2])
+                pixel.put(rays, int(CX + steady.cos(t) * k), int(CY + steady.sin(t) * k), GOLD[3] if k < 40 else GOLD[2])
         layers.append(rays)
     # The arms: each a curved beam with a rib of brass, joined at the top by a yoke with a wheel.
     for way in (-1, 1):
@@ -177,8 +178,8 @@ def crane(state: str, frame: int) -> np.ndarray:
     live = state == "watching"
     # The hole: daylight, dust and the broken courses of the vault.
     hole = pixel.new(w, h)
-    a = np.arctan2(yy - 12, xx - 46)
-    jag = 0.10 * np.sin(a * 9 + 1) + 0.07 * np.sin(a * 17)
+    a = steady.arctan2(yy - 12, xx - 46)
+    jag = 0.10 * steady.sin(a * 9 + 1) + 0.07 * steady.sin(a * 17)
     d = np.hypot((xx + 0.5 - 46) / 43, (yy + 0.5 - 8) / 25) + jag
     pixel.paint(hole, d < 1.0, BRICK[1])
     pixel.paint(hole, (d < 1.0) & (yy % 4 == 3), BRICK[0])
@@ -277,7 +278,7 @@ def seal() -> np.ndarray:
     img = pixel.new(w, h)
     yy, xx = np.mgrid[0:h, 0:w]
     dx, dy = (xx + 0.5 - 64) / 62.0, (yy + 0.5 - 40) / 38.0
-    d, a = np.hypot(dx, dy), np.degrees(np.arctan2(dy, dx))
+    d, a = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx))
     dark, soft = mix(IRON[1], IRON[2], 0.35), mix(BRASS[1], IRON[2], 0.45)
     tooth = np.abs((a / 15.0) % 1 - 0.5) < 0.27
     ring = (d < 0.9) & (d > 0.8) | (d >= 0.9) & (d < 0.99) & tooth

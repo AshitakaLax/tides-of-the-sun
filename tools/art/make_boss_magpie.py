@@ -15,6 +15,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from clockwork import RAMP, LINE, ball, blade, bolts, bulk, flat, gear, key, lens, lined, poly, polar, puff, sparks, spring, stamp, tube, turned
 from rig import Point
 
@@ -71,7 +72,7 @@ def wing(root: Point, angle: float, spread: float, long: float, far: bool) -> li
     for i in range(count):  # the long ones, from the trailing edge to the leading one
         t = i / (count - 1)
         a = angle + spread * (1 - t)
-        n = long * (0.62 + 0.38 * t ** 0.7)
+        n = long * (0.62 + 0.38 * steady.power(t, 0.7))
         white = blade(SIZE, root, a, n, 9.5, "enamel" if not far else "magpie_ink", tip=0.3)
         if not far:
             dark = blade(SIZE, root, a, n, 9.5, "magpie_ink", tip=0.3)
@@ -152,7 +153,7 @@ def draw(p: Magpie) -> np.ndarray:
         layers.append(lined(bulk(throat, INK, deep=2, lit=2)))
         for t in (0.25, 0.6):  # collars of the neck
             c = (neck[0] + (hx - neck[0]) * t, neck[1] + (hy - neck[1]) * t)
-            a = math.degrees(math.atan2(hy - neck[1], hx - neck[0])) + 90
+            a = math.degrees(steady.arctan2(hy - neck[1], hx - neck[0])) + 90
             layers.append(flat(tube(SIZE, [polar(c, a, 13), polar(c, a, -13)], [1, 1]) & throat, INK[0]))
     layers += face((hx, hy), p)
 
@@ -408,7 +409,7 @@ def cloth(top: list[Point], low: list[Point], dark: float = 0.0, scallop: float 
             guess = 0.5
             for _ in range(6):  # where between the edges this pixel lies
                 upper, lower = ay + (by - ay) * guess, cy + (dy - cy) * guess
-                sag = math.sin(math.pi * min(max(guess, 0), 1)) * 1.6
+                sag = steady.sin(math.pi * min(max(guess, 0), 1)) * 1.6
                 v = (py - upper) / max(lower + sag - upper, 0.1)
                 left, right = ax + (cx - ax) * v, bx + (dx - bx) * v
                 guess = (px - left) / max(right - left, 0.1)
@@ -417,7 +418,7 @@ def cloth(top: list[Point], low: list[Point], dark: float = 0.0, scallop: float 
             ramp = CLOTH[(int(guess * count) + first) % 2]
             inside = guess * count % 1
             flap = v - 1
-            deep = scallop / max(lower - upper, 1) * (0.45 + 0.55 * math.sin(math.pi * (inside + sway * 0.12)))
+            deep = scallop / max(lower - upper, 1) * (0.45 + 0.55 * steady.sin(math.pi * (inside + sway * 0.12)))
             if v <= 1:
                 shade = 3 if v < 0.16 or inside < 0.16 and v < 0.6 else 1 if v > 0.9 else 2
             elif flap < deep:

@@ -9,6 +9,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from houses import RAMP, ROOF_DIM, blend
 from townhouses import Town
 
@@ -501,7 +502,7 @@ def bell_tower(night: bool) -> np.ndarray:
     round_ = pixel.shape(f.w, f.h, lambda d, s: d.pieslice([26 * s, 12 * s, 70 * s, 60 * s], 180, 360, fill=255))
     r = RAMP["roof"]
     pixel.paint(dome, round_, r[2])
-    bend = np.degrees(np.arcsin(np.clip((f.xx + 0.5 - 48) / (22 * np.sqrt(np.clip(1 - ((36 - f.yy) / 24.0) ** 2, 0.02, 1))), -1, 1)))
+    bend = np.degrees(steady.arcsin(np.clip((f.xx + 0.5 - 48) / (22 * np.sqrt(np.clip(1 - ((36 - f.yy) / 24.0) ** 2, 0.02, 1))), -1, 1)))
     rib = np.floor((bend + 90) / 20)
     pixel.paint(dome, round_ & (bend < -14), blend(r[2], r[3], 0.5))
     pixel.paint(dome, round_ & (bend > 34), blend(r[2], r[1], 0.55))
@@ -535,7 +536,7 @@ def bell_tower(night: bool) -> np.ndarray:
     pixel.paint(dial, pixel.disc(f.w, f.h, 48, 98, 11.6) & (f.yy - f.xx > 56), RAMP["amber"][3] if night else w[2])
     for k in range(12):
         a = np.radians(k * 30)
-        pixel.rect(dial, int(48 + 9.4 * np.cos(a)), int(98 + 9.4 * np.sin(a)), 1 + (k % 3 == 0), 1 + (k % 3 == 0), RAMP["blue"][1])
+        pixel.rect(dial, int(48 + 9.4 * steady.cos(a)), int(98 + 9.4 * steady.sin(a)), 1 + (k % 3 == 0), 1 + (k % 3 == 0), RAMP["blue"][1])
     pixel.paint(dial, f.stroke((47.5, 98), (47.5, 90)) | f.stroke((48.5, 98), (48.5, 90)) | f.stroke((48, 98), (54, 101)), RAMP["wood"][0])
     pole = f.blank()
     pixel.rect(pole, 47, 2, 2, 12, RAMP["brass"][2])

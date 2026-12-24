@@ -13,6 +13,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from rig import Point, Rig, between
 
 RAMP, LINE = palette.RAMPS, palette.LINE_OF
@@ -181,7 +182,7 @@ def claw(f: Rig, at: Point, turn: float, jaw: float, size: float) -> list[np.nda
 
     def turned(points: list[Point], angle: float) -> list[Point]:
         a = math.radians(angle)
-        return [(at[0] + size * (x * math.cos(a) - y * math.sin(a)), at[1] + size * (x * math.sin(a) + y * math.cos(a))) for x, y in points]
+        return [(at[0] + size * (x * steady.cos(a) - y * steady.sin(a)), at[1] + size * (x * steady.sin(a) + y * steady.cos(a))) for x, y in points]
 
     low = f.cloth(turned(lower, turn + jaw / 2), "roof", line=True)
     high = f.cloth(turned(upper, turn - jaw / 2), "roof", line=True)

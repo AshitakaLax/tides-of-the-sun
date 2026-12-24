@@ -10,6 +10,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from scenery import H, W, bands, bushes, cumulus, ridge, under
 
 RAMP, mix = palette.RAMPS, palette.mix
@@ -110,9 +111,9 @@ def bell_tower(img: np.ndarray) -> None:
 
 
 def gear(img: np.ndarray, cx: float, cy: float, r: float) -> None:
-    angle = np.arctan2(YY + 0.5 - cy, XX + 0.5 - cx)
+    angle = steady.arctan2(YY + 0.5 - cy, XX + 0.5 - cx)
     dist = np.hypot(YY + 0.5 - cy, XX + 0.5 - cx)
-    body = dist <= r + 1.6 * (np.cos(angle * 8) > 0.1)
+    body = dist <= r + 1.6 * (steady.cos(angle * 8) > 0.1)
     pixel.paint(img, pixel.grow(body), LINE)
     pixel.paint(img, body, BRASS[2])
     pixel.paint(img, body & (XX + YY < cx + cy - r * 0.35), BRASS[3])
@@ -180,7 +181,7 @@ def ship(img: np.ndarray, x: int, water: int, side: int, sail: list[str]) -> Non
         for n, (y, half) in enumerate(((tall - 8, 9), (tall - 25, 12))):
             top = water - y
             for row in range(15):
-                belly = round(2.5 * np.sin(np.pi * row / 14))
+                belly = round(2.5 * steady.sin(np.pi * row / 14))
                 w0 = half + row // 7
                 pixel.rect(img, mx + 1 - w0 - 1, top + row, w0 * 2 + 3, 1, LINE)
                 pixel.rect(img, mx + 1 - w0, top + row, w0 * 2 + 1, 1, sail[2])

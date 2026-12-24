@@ -11,6 +11,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from make_ui import LINE
 
 R = palette.RAMPS
@@ -32,7 +33,7 @@ def knot(img: np.ndarray, x: int, shades: list[str], bead: list[str]) -> None:
     pixel.paint(img, disc, LINE)
     yy, xx = np.mgrid[0:H, 0:W]
     ring = pixel.disc(W, H, x, 8, 6.4)
-    turn = np.floor((np.arctan2(yy + 0.5 - 8, xx + 0.5 - x) / (2 * np.pi) + 0.02) * 12 * 3) % 3
+    turn = np.floor((steady.arctan2(yy + 0.5 - 8, xx + 0.5 - x) / (2 * np.pi) + 0.02) * 12 * 3) % 3
     for k, shade in enumerate((shades[3], shades[2], shades[1])):
         pixel.paint(img, ring & (turn == k), shade)
     pixel.paint(img, ring & ~pixel.shift(ring, -1, -1) & (xx + yy > x + 8), shades[1])

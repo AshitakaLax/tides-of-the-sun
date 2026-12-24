@@ -14,6 +14,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from tiles import T, facing
 
 RAMP, mix = palette.RAMPS, palette.mix
@@ -39,7 +40,7 @@ def lit(nx: float, ny: float) -> int:
 def wheel(turn: float) -> np.ndarray:
     """`turn` is the angle of the arm in degrees, clockwise from below."""
     a = math.radians(turn)
-    out, side = (-math.sin(a), math.cos(a)), (math.cos(a), math.sin(a))
+    out, side = (-steady.sin(a), steady.cos(a)), (steady.cos(a), steady.sin(a))
     u, v = DX * out[0] + DY * out[1], DX * side[0] + DY * side[1]
     img = pixel.new(SIZE, SIZE)
 
@@ -47,7 +48,7 @@ def wheel(turn: float) -> np.ndarray:
         return round(MID + pu * out[0] + pv * side[0] - 1), round(MID + pu * out[1] + pv * side[1] - 1)
 
     # The open iron: a toothed ring on eight spokes.
-    angle = (np.degrees(np.arctan2(v, u)) / 360.0 * TEETH) % 1
+    angle = (np.degrees(steady.arctan2(v, u)) / 360.0 * TEETH) % 1
     ring = (FAR < 50.4) | (FAR < 55.6) & (np.abs(angle - 0.5) < 0.29 - (FAR - 50.4) * 0.018)
     ring &= FAR > 41
     spokes = (np.minimum(np.abs(u), np.abs(v)) < 4.2) | (np.minimum(np.abs(u - v), np.abs(u + v)) / math.sqrt(2) < 2.6)
@@ -58,7 +59,7 @@ def wheel(turn: float) -> np.ndarray:
     pixel.paint(img, ring & (np.abs(FAR - 45.6) < 0.8), WHEEL[1])
     for k in range(TEETH // 2):
         t = 2 * math.pi * (k + 0.25) / (TEETH // 2)
-        x, y = spot(45.8 * math.cos(t), 45.8 * math.sin(t))
+        x, y = spot(45.8 * steady.cos(t), 45.8 * steady.sin(t))
         pixel.rect(img, x, y, 2, 2, WHEEL[3])
         pixel.put(img, x + 1, y + 1, WHEEL[0])
     # The floor that lies on it, two pixels thick, and its shadow on the iron.
@@ -95,7 +96,7 @@ def wheel(turn: float) -> np.ndarray:
     pixel.paint(img, FAR < 10.6, PLATE[0])
     pixel.paint(img, FAR < 9.6, BRASS[1])
     pixel.paint(img, (FAR < 9.6) & (DX + DY < 0), BRASS[2])
-    ray = (np.degrees(np.arctan2(v, u)) % 45 < 22.5) & (FAR > 4.6) & (FAR < 8.8)
+    ray = (np.degrees(steady.arctan2(v, u)) % 45 < 22.5) & (FAR > 4.6) & (FAR < 8.8)
     pixel.paint(img, ray, BRASS[3])
     pixel.paint(img, FAR < 3.6, COPPER[1])
     pixel.paint(img, (FAR < 3.2) & (DX + DY < 1), COPPER[2])

@@ -13,6 +13,7 @@ import sys
 import numpy as np
 
 import pixel
+import steady
 import tiles
 from houses import RAMP, blend
 from rooms import BRASS, DARK, Room, fewer_colors, rim_tile, shaded_floor, wall_rim
@@ -152,7 +153,7 @@ class Ship(Room):
     def __init__(self) -> None:
         super().__init__(40, 18)
         x = np.arange(W) + 0.5
-        curve = lambda t: (1 - np.clip(t, 0, 1) ** 2.2) ** 0.8
+        curve = lambda t: steady.power(1 - steady.power(np.clip(t, 0, 1), 2.2), 0.8)
         broad = curve((x - MIDDLE) / (TIP - MIDDLE))
         corner = 9 * (1 - np.sqrt(1 - np.clip((STERN + 14 - x) / 14, 0, 1) ** 2))
         self.far = np.round(CENTER - HALF * broad + corner)

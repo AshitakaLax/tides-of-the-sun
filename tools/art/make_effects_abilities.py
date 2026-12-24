@@ -10,6 +10,7 @@ import math
 import numpy as np
 
 import pixel
+import steady
 from effects import (C, FEET, FX, RIG, S, arc, around, burst, crumbs, disc, drop, flat, frame, lay, leaf, light, mote, petals, puff, ribbon, ring, shrink,
                      spokes, stone, streak, swell, turned)
 from palette import RAMPS, mix
@@ -106,7 +107,7 @@ def spiral(img: np.ndarray, foot: float, height: float, turns: float, phase: flo
     for i in range(steps + 1):
         t = i / steps
         a = t * turns * 2 * math.pi + phase
-        here = math.sin(a) > -0.25
+        here = steady.sin(a) > -0.25
         if run and (here != last or i == steps):
             widths = [0.8 + wide * swell(k / len(run), 0.6) if last else 1.2 for k in range(len(run))]
             if last:
@@ -114,7 +115,7 @@ def spiral(img: np.ndarray, foot: float, height: float, turns: float, phase: flo
             else:
                 back |= ribbon(run, widths)
             run = []
-        run.append((C + math.cos(a) * (r0 + (r1 - r0) * t), foot - t * height + math.sin(a) * 5))
+        run.append((C + steady.cos(a) * (r0 + (r1 - r0) * t), foot - t * height + steady.sin(a) * 5))
         last = here
     flat(img, back, FX[kind][1])
     light(img, front, kind)
@@ -187,7 +188,7 @@ def moss_glow() -> list[np.ndarray]:
             flat(img, petals(C, C, 5 - i * 2.4, 0.3, 8, 4), FX["nature"][4 - i])
         for k, (x, y, size) in enumerate(((20, 24, 1), (43, 20, 2), (31, 14, 1), (24, 41, 1), (42, 40, 0), (12, 33, 1), (53, 30, 1), (36, 28, 0))):
             if k % 3 <= 2 - i:
-                mote(img, x + math.sin(k + i) * 2, y - i * 5, max(size - i // 2, 0), "nature")
+                mote(img, x + steady.sin(k + i) * 2, y - i * 5, max(size - i // 2, 0), "nature")
         out.append(img)
     img = frame()
     for x, y, size in ((21, 10, 1), (44, 6, 1), (32, 19, 0), (13, 18, 0), (52, 15, 0), (27, 30, 0)):
@@ -214,11 +215,11 @@ def turtle(img: np.ndarray, y: float, r: float, kind: str = "whole", shine: int 
             pixel.put(img, round(C + side * r * 0.14 - 0.5), round(y - r * 1.24), RAMPS["eye"][0])
     shell = disc(C, y, r, r * 1.04)
     plates = np.zeros((S, S), bool)
-    hexagon = [at(0.46 * math.cos(math.radians(60 * k)), 0.48 * math.sin(math.radians(60 * k))) for k in range(6)]
+    hexagon = [at(0.46 * steady.cos(math.radians(60 * k)), 0.48 * steady.sin(math.radians(60 * k))) for k in range(6)]
     for k in range(6):
         plates |= RIG.stroke(tuple(v - 0.5 for v in hexagon[k]), tuple(v - 0.5 for v in hexagon[(k + 1) % 6]))
         a = math.radians(60 * k)
-        far = at(0.94 * math.cos(a), 0.98 * math.sin(a))
+        far = at(0.94 * steady.cos(a), 0.98 * steady.sin(a))
         plates |= RIG.stroke(tuple(v - 0.5 for v in hexagon[k]), (far[0] - 0.5, far[1] - 0.5))
     edge = shell & ~shrink(shrink(shell))
     if kind == "whole":
@@ -288,7 +289,7 @@ def brindle_dash() -> list[np.ndarray]:
         """Champ as a blur, running to the left, with a teal ribbon in his wake."""
         light(img, streak((tail, y - 4), (head + 3, y - 3), thick * 0.62, 0.75), "hit", heart=1)
         teal = RAMPS["teal"]
-        wave = ribbon([(head + (tail - head) * t, y - 1 + math.sin(t * 9) * 3.4) for t in np.linspace(0.12, 1, 14)], [3.2 - 2 * t for t in np.linspace(0, 1, 14)])
+        wave = ribbon([(head + (tail - head) * t, y - 1 + steady.sin(t * 9) * 3.4) for t in np.linspace(0.12, 1, 14)], [3.2 - 2 * t for t in np.linspace(0, 1, 14)])
         pixel.paint(img, pixel.grow(wave) & ~wave, teal[1])
         pixel.paint(img, wave, teal[3])
         light(img, streak((tail, y + 4), (head, y + 1), thick, 0.86), "hit")
@@ -393,8 +394,8 @@ b.....b
 def scent_trail() -> list[np.ndarray]:
     """What Champ's nose sees: a curling ribbon of scent, and the prints that lead along it."""
     out = []
-    path = [(4 + t * 56, 34 - math.sin(t * math.pi * 2.2) * 11 - t * 8) for t in np.linspace(0, 1, 40)]
-    curl = [(60 - math.sin(a) * 6.5 * (1 - a / 9), 12 + 6 - math.cos(a) * 6.5 * (1 - a / 9)) for a in np.linspace(0, 6.4, 20)]
+    path = [(4 + t * 56, 34 - steady.sin(t * math.pi * 2.2) * 11 - t * 8) for t in np.linspace(0, 1, 40)]
+    curl = [(60 - steady.sin(a) * 6.5 * (1 - a / 9), 12 + 6 - steady.cos(a) * 6.5 * (1 - a / 9)) for a in np.linspace(0, 6.4, 20)]
     prints = ((9, 54), (21, 49), (33, 55), (45, 49), (56, 54))
     teal, gold = RAMPS["teal"], FX["hit"]
     for i in range(8):
@@ -402,7 +403,7 @@ def scent_trail() -> list[np.ndarray]:
         start, stop = max(0, (i - 4) * 14), min(40, 10 + i * 9)
         points = path[start:stop]
         if len(points) > 3:
-            widths = [1.2 + 3.6 * math.sin(math.pi * k / (len(points) - 1)) for k in range(len(points))]
+            widths = [1.2 + 3.6 * steady.sin(math.pi * k / (len(points) - 1)) for k in range(len(points))]
             wave = ribbon(points, widths)
             under = pixel.shift(wave, 0, 3) | pixel.shift(wave, -1, 3)
             pixel.paint(img, pixel.grow(wave | under) & ~(wave | under), teal[1])

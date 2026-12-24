@@ -31,6 +31,10 @@ each milestone, because they also go into its report.
   wide, and a 20:9 display shows 33. The extra columns are only drawn.
 - **Scenes keep people above the dialogue box.** In a room smaller than the screen a scene may push the
   floor up; at the end of a pier it may put the box at the top (`box top`).
+- **Pictures come out the same on every processor.** GitHub's computers calculated an angle of the gear
+  wheel differently in its last digit, and pixels on an edge changed sides. All art tools now take
+  sines, angles and powers from `tools/art/steady.py`, which rounds to nine decimals. Tried by moving
+  every result by one unit in its last digit: before, about 17 pictures changed, and now none.
 - **The music and sounds of each milestone have their own size limit** in `check_audio.py`: 12 MB for the
   first, 8 MB for the second. It uses 6.5 MB, and the whole game is far below the 200 MB of an APK.
 

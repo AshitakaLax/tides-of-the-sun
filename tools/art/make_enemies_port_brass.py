@@ -15,6 +15,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from clockwork import LINE, RAMP, ball, blade, bulk, flat, gear, lens, lined, poly, polar, sparks, spring, stamp, tube, turned
 from rig import Point, Rig, between
 
@@ -381,7 +382,7 @@ def stars(out: np.ndarray, at: Point, wide: float, turn: float) -> None:
     size = (out.shape[1], out.shape[0])
     for i in range(3):
         a = math.radians(turn + 120 * i)
-        x, y = at[0] + math.cos(a) * wide, at[1] + math.sin(a) * wide * 0.3
+        x, y = at[0] + steady.cos(a) * wide, at[1] + steady.sin(a) * wide * 0.3
         pixel.over(out, pixel.outline(stamp(size, STAR, {"y": BRASS[3], "x": BRASS[4]}, x - 2, y - 2, line=False), LINE))
 
 
@@ -405,7 +406,7 @@ def cask(size: tuple[int, int], at: Point, angle: float, roll: float = 0, scale:
     mask = poly(size, go([(-7, -12), (7, -12), (9.6, -5), (10, 0), (9.6, 5), (7, 12), (-7, 12), (-9.6, 5), (-10, 0), (-9.6, -5)]))
     img = bulk(mask, wood, deep=2, lit=2)
     for k in range(5):
-        x = math.sin(math.radians(-80 + (k * 36 + roll) % 180)) * 9.6
+        x = steady.sin(math.radians(-80 + (k * 36 + roll) % 180)) * 9.6
         pixel.paint(img, tube(size, go([(x * 0.72, -12), (x, 0), (x * 0.72, 12)]), [1, 1, 1]) & mask, wood[1])
     layers = [lined(img)]
     for y in (-7.6, 7.6):

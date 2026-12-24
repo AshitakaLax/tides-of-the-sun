@@ -13,6 +13,7 @@ import sys
 import numpy as np
 
 import pixel
+import steady
 import undertow_ground  # adds the colors of the water
 import undertow_things as things
 import undertow_well as well
@@ -99,7 +100,7 @@ def arch(img: np.ndarray, cx: float, half: float, top: float, spring: float) -> 
     pixel.paint(img, above, TOP[1])
     stone = tinted(STONE, NIGHT, 0.5)
     pixel.paint(img, band, stone[2])
-    angle = np.degrees(np.arctan2(YY - spring, (XX + 0.5 - cx) * (spring - top) / half))
+    angle = np.degrees(steady.arctan2(YY - spring, (XX + 0.5 - cx) * (spring - top) / half))
     pixel.paint(img, band & (np.abs((angle / 7.5) % 1) < 0.14), stone[0])
     pixel.paint(img, band & (YY < rise - 7.6), stone[3])
     pixel.paint(img, inside & (YY >= rise) & (YY < rise + 2), stone[0])
@@ -229,7 +230,7 @@ def undertow_gears() -> np.ndarray:
     pixel.paint(great, solid & (d > 34) & (d < 53) & (YY > 74) & ((XX + YY) % 2 == 0), gold[1])  # the lower half lies in the dark
     for i in range(24):
         t = math.radians(5 + i * 15)
-        x, y = int(322 + math.cos(t) * 57.5), int(74 + math.sin(t) * 57.5)
+        x, y = int(322 + steady.cos(t) * 57.5), int(74 + steady.sin(t) * 57.5)
         if y < FLOOR_Y - 4:
             pixel.rect(great, x, y, 2, 2, gold[1])
             pixel.put(great, x, y, gold[4])
@@ -288,7 +289,7 @@ def undertow_canal() -> np.ndarray:
         else:
             ramp = tinted(STONE, NIGHT, 0.12)
             pixel.paint(img, ring, ramp[2])
-            a = np.degrees(np.arctan2(YY - 72, (XX + 0.5 - 320) / 1.12))
+            a = np.degrees(steady.arctan2(YY - 72, (XX + 0.5 - 320) / 1.12))
             pixel.paint(img, ring & (np.floor(a / 11.25) % 2 == 0), mix(ramp[2], ramp[3], 0.5))
             pixel.paint(img, ring & (np.abs((a / 11.25) % 1) < 0.1), ramp[0])
             pixel.paint(img, ring & ~pixel.shift(ring, 1, 1), ramp[4])
@@ -366,8 +367,8 @@ def undertow_well() -> np.ndarray:
     for x, w in ((4, 12), (62, 16), (130, 20), (490, 20), (562, 16), (624, 12)):
         pillar(img, x, w, 0.35)
     # The hole in the vault and the light of the harbor in it.
-    a = np.arctan2(YY - 6, XX - 212)
-    d = np.hypot((XX + 0.5 - 212) / 62, (YY + 0.5) / 34) + 0.07 * np.sin(a * 11 + 1) + 0.05 * np.sin(a * 23)
+    a = steady.arctan2(YY - 6, XX - 212)
+    d = np.hypot((XX + 0.5 - 212) / 62, (YY + 0.5) / 34) + 0.07 * steady.sin(a * 11 + 1) + 0.05 * steady.sin(a * 23)
     pixel.paint(img, d < 1.0, BRICK[1])
     pixel.paint(img, (d < 1.0) & (YY % 6 == 5), BRICK[0])
     pixel.paint(img, (d < 1.0) & (YY % 6 == 0) & (YY > 12), BRICK[3])
@@ -408,7 +409,7 @@ def undertow_well() -> np.ndarray:
     ring = np.hypot((XX - 310) / 150.0, (YY - 186) / 40.0)
     pixel.paint(img, (np.abs(ring - 1) < 0.028) & ground, PALE[1])
     pixel.paint(img, (np.abs(ring - 0.86) < 0.014) & ground, PALE[1])
-    angle = np.degrees(np.arctan2((YY - 186) / 40.0, (XX - 310) / 150.0))
+    angle = np.degrees(steady.arctan2((YY - 186) / 40.0, (XX - 310) / 150.0))
     pixel.paint(img, (ring > 1.02) & (ring < 1.1) & (np.abs((angle / 15) % 1 - 0.5) < 0.25), PALE[1])
     corners(img)
     return img

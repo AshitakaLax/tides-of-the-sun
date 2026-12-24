@@ -8,6 +8,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from make_dogs import ink
 from rig import Point, Rig, add
 
@@ -257,8 +258,8 @@ def wind(phase: float, rise: float) -> list[tuple[float, float, str]]:
     out = []
     for i in range(46):
         a = i / 45 * 5.2 + phase
-        if np.cos(a) > -0.35:
-            x, y = 15 + np.sin(a) * (14 - i * 0.05), 28 - i / 45 * rise + np.cos(a) * 2
+        if steady.cos(a) > -0.35:
+            x, y = 15 + steady.sin(a) * (14 - i * 0.05), 28 - i / 45 * rise + steady.cos(a) * 2
             out += [(x, y + 1, "#30a59f"), (x, y, ("#b8fbf4", "#7bdcc4", "#f8e9a0")[(i // 6) % 3])]
     for k in range(3):
         x, y = 4 + (k * 11 + phase * 4) % 26, 25 - rise * (0.3 + k * 0.3)
@@ -287,9 +288,9 @@ def quake(x: float, r: float, hop: float) -> list[tuple[float, float, str]]:
     for k, rr in enumerate((r, r * 0.6)):
         for i in range(int(rr * 5)):
             a = 2 * np.pi * i / int(rr * 5)
-            y = 30 + np.sin(a) * rr * 0.24
+            y = 30 + steady.sin(a) * rr * 0.24
             if y <= 31:
-                out.append((x + np.cos(a) * rr, y, ("#ffc764", "#fff6d2", "#f08c2a")[(i + k) % 3]))
+                out.append((x + steady.cos(a) * rr, y, ("#ffc764", "#fff6d2", "#f08c2a")[(i + k) % 3]))
     for i, dx in enumerate((-6, 3, 7, 11)):
         if hop:
             y = 28 - hop * (1 + i % 2 * 0.7)

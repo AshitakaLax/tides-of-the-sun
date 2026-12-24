@@ -11,6 +11,7 @@ import math
 import numpy as np
 
 import pixel
+import steady
 from clockwork import beam, blade, bulk, gear, lined, poly, polar, rope, tube
 from clockwork import turned as spun
 from effects import C, FEET, FX, RIG, S, arc, burst, disc, flat, frame, lay, light, mote, puff, ring, spokes, stone, streak
@@ -39,7 +40,7 @@ def repeat_after_me() -> list[np.ndarray]:
     somebody else has made. It comes three times, each time in another of the parrot's colors."""
     out = []
     yy, xx = np.mgrid[0:S, 0:S]
-    angle = np.degrees(np.arctan2(yy + 0.5 - 34, xx + 0.5 + 8))
+    angle = np.degrees(steady.arctan2(yy + 0.5 - 34, xx + 0.5 + 8))
 
     def call(img: np.ndarray, r: float, wide: float) -> None:
         light(img, ring(-8, 34, r, r, wide) & (np.abs(angle) < 26), "brass", heart=1)
@@ -186,13 +187,13 @@ def barrel_roll() -> list[np.ndarray]:
         if i >= 3:
             a = i * 0.9
             for k in range(3):
-                star(img, C + math.cos(a + k * 2.1) * 18, 15 + math.sin(a + k * 2.1) * 5)
+                star(img, C + steady.cos(a + k * 2.1) * 18, 15 + steady.sin(a + k * 2.1) * 5)
         out.append(img)
     for i in range(2):
         img = frame()
         a = (5 + i) * 0.9
         for k in range(3 - i):
-            star(img, C + math.cos(a + k * 2.1) * (18 + i * 2), 14 + math.sin(a + k * 2.1) * 5)
+            star(img, C + steady.cos(a + k * 2.1) * (18 + i * 2), 14 + steady.sin(a + k * 2.1) * 5)
         for x, r in ((14, 3.6), (50, 4), (32, 3))[: 3 - i]:
             puff(img, x, ground - 3 - i * 3, r - i * 1.4)
         out.append(img)
@@ -304,7 +305,7 @@ def dive() -> list[np.ndarray]:
         layers = []
         for k in range(5):
             a = start - (start - stop) * (0.1 + k * 0.13)
-            root = (C + math.cos(math.radians(a)) * 30, 8 + math.sin(math.radians(a)) * 34)
+            root = (C + steady.cos(math.radians(a)) * 30, 8 + steady.sin(math.radians(a)) * 34)
             layers.append(blade(SIZE, root, a + 62 - k * 4, wide * (0.7 + k * 0.12), 4, "magpie_ink" if k % 2 else "enamel"))
         lay(img, layers)
 
@@ -334,7 +335,7 @@ def dive() -> list[np.ndarray]:
             if i == 3 and k % 2:
                 continue
             y = min(y + i * (7 + k % 3 * 2), FEET)
-            spots.append((x + math.sin(i * 1.4 + k) * 4, y, a + math.sin(i * 1.5 + k * 2) * 40 if y < FEET else 8 + k * 9, ramps[k]))
+            spots.append((x + steady.sin(i * 1.4 + k) * 4, y, a + steady.sin(i * 1.5 + k * 2) * 40 if y < FEET else 8 + k * 9, ramps[k]))
         tin_feathers(img, tuple(spots))
         for k, (x, y) in enumerate(((10, 14), (56, 20), (40, 8))):
             if i < 3:

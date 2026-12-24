@@ -12,6 +12,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from make_battle_dogs import CHAMP, GROUND, SOPHIE, Dog, draw, moved, wag
 from make_dogs import ink
 from posing import lean
@@ -42,8 +43,8 @@ def flying(glow: str, step: int) -> Spots:
     for k in range(7):
         a = np.radians(-40 + k * 24)
         far = 11 + 3.4 * ((k + step) % 3)
-        x, y = 19 + np.sin(a) * far, 18 - np.cos(a) * far * 0.95
-        out += [(x, y, light[4]), (x - np.sin(a), y + np.cos(a), light[3]), (x - np.sin(a) * 2, y + np.cos(a) * 2, light[2])]
+        x, y = 19 + steady.sin(a) * far, 18 - steady.cos(a) * far * 0.95
+        out += [(x, y, light[4]), (x - steady.sin(a), y + steady.cos(a), light[3]), (x - steady.sin(a) * 2, y + steady.cos(a) * 2, light[2])]
     for x, y, way in ((18, 5, -1), (30, 19, 1)) if step else ((20, 3, 1), (29, 23, 1)):  # the swing of the coat
         out += [(x, y, cream), (x + way, y + 1, cream), (x + way, y + 2, cream), (x, y + 3, cream)]
     return out + (plus(28, 5) + plus(24, 14) if step else plus(24, 3) + plus(29, 12))

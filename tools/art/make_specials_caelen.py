@@ -12,6 +12,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from make_caelen import BODY, HEAD, HEM, INK, INKS, LEGS, SHIELD
 from posing import Spot, Stage, lean, look, save
 
@@ -224,7 +225,7 @@ def flash(x: float, y: float, size: int, turn: float = 0) -> list[Spot]:
     for k in range(8):
         a = math.radians(k * 45 + turn)
         for r in range(6, 6 + size):
-            px, py = x + math.cos(a) * r * 0.8, y + math.sin(a) * r * 1.15
+            px, py = x + steady.cos(a) * r * 0.8, y + steady.sin(a) * r * 1.15
             if not (px > 7 and py < 20):
                 out.append((px, py, amber[4] if r == 6 else amber[3] if r == 7 else amber[2]))
     return out

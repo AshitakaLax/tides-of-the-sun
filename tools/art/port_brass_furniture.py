@@ -11,6 +11,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from houses import RAMP, blend
 from rooms import AMBER, BRASS, CANVAS, CREAM, DARK, INK, IRON, LEATHER, RED, ROCK, STEEL, TEAL, WOOD, Room, lamp_light
 from tiles import Page
@@ -69,7 +70,7 @@ def doormat(columns: int, colors: tuple[list[str], list[str]] = (PINK, PINK)) ->
 def leaf(f: Room, x: float, y: float, angle: float, long: float, wide: float, tone: int) -> np.ndarray:
     """One broad leaf from its stalk to its tip, with a lit half and a midrib."""
     a = math.radians(angle)
-    c, n = math.cos(a), math.sin(a)
+    c, n = steady.cos(a), steady.sin(a)
     at = lambda t, side: (x + c * long * t - n * wide * side, y + n * long * t + c * wide * side)
     half = lambda side: [at(0, 0), at(0.25, side * 0.8), at(0.5, side), at(0.78, side * 0.66), at(1, 0)]
     whole, upper = f.shape(half(1) + half(-1)[::-1]), f.shape(half(1 if c < 0 else -1))
@@ -1022,7 +1023,7 @@ def bell(f: Room, cx: float, top: float, r: float, lean: float = 0.0) -> np.ndar
         points.append((t, w))
     def at(t: float, side: float) -> tuple[float, float]:
         x, y = side * r, t * tall
-        c, s = math.cos(lean), math.sin(lean)
+        c, s = steady.cos(lean), steady.sin(lean)
         return cx + x * c - y * s, top + x * s + y * c
     mask = f.shape([at(t, -w) for t, w in points] + [at(t, w) for t, w in reversed(points)])
     lit = f.shape([at(t, -w * 0.78) for t, w in points] + [at(t, -w * 0.28) for t, w in reversed(points)])
@@ -1079,7 +1080,7 @@ def belfry_arch(kind: str) -> np.ndarray:
             pixel.paint(view, hole & f.box(x, 21 - h, 5, h), color)
             pixel.paint(view, hole & f.box(x, 20 - h, 5, 2), RAMP["roof"][2])
     elif kind == "hills":
-        hill = f.yy > 19 - 5 * np.sin((f.xx - 8) / 48 * math.pi) + (f.xx % 5 == 2)
+        hill = f.yy > 19 - 5 * steady.sin((f.xx - 8) / 48 * math.pi) + (f.xx % 5 == 2)
         pixel.paint(view, hole & hill & (f.yy < 21), LEAF[1])
         pixel.paint(view, hole & hill & (f.yy < 21) & ((f.xx + f.yy) % 4 == 0), LEAF[2])
     else:
@@ -1104,9 +1105,9 @@ def bell_ropes() -> np.ndarray:
 
 def cog(f: Room, cx: float, cy: float, r: float, teeth: int, turn: float, ramp: list[str]) -> np.ndarray:
     """A gear wheel, turned by a part of one tooth."""
-    angle = np.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx) + turn * 2 * math.pi / teeth
+    angle = steady.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx) + turn * 2 * math.pi / teeth
     d = np.hypot(f.yy + 0.5 - cy, f.xx + 0.5 - cx)
-    body = d <= r + 1.8 * (np.cos(angle * teeth) > 0)
+    body = d <= r + 1.8 * (steady.cos(angle * teeth) > 0)
     spokes = (d > r * 0.34) & (d < r * 0.74) & (np.abs(np.mod(angle, math.pi / 2) - math.pi / 4) < 0.45)
     lit = f.xx + f.yy < cx + cy - r * 0.4
     return f.fill((body, ramp[2]), (body & lit, ramp[3]), (body & (f.xx + f.yy > cx + cy + r * 0.8), ramp[1]), (spokes, ramp[0]), (d <= r * 0.2, ramp[-1]))
@@ -1229,7 +1230,7 @@ def tribute() -> np.ndarray:
 
 def tribute_light(frame: int) -> np.ndarray:
     f = Room(3, 3)
-    d, a = np.hypot(f.xx + 0.5 - 24, (f.yy + 0.5 - 24)), np.degrees(np.arctan2(f.yy + 0.5 - 24, f.xx + 0.5 - 24))
+    d, a = np.hypot(f.xx + 0.5 - 24, (f.yy + 0.5 - 24)), np.degrees(steady.arctan2(f.yy + 0.5 - 24, f.xx + 0.5 - 24))
     arch = (d < 19.4) & (d > 17.6) & (f.yy < 30) | ((np.abs(np.abs(f.xx + 0.5 - 24) - 18.4) < 0.9) & (f.yy >= 30) & (f.yy < 38))
     lane = np.floor((a + 180) / 24).astype(int)
     img = pixel.new(f.w, f.h)

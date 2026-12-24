@@ -9,6 +9,7 @@ import numpy as np
 import make_busts_tessa as tessa
 import palette
 import pixel
+import steady
 from make_status import H, W, boot, limb
 from portrait import Easel, Mood, Part
 
@@ -138,7 +139,7 @@ def ribbon(e: Easel, points: list[tuple], start: float, end: float, turns: float
         t = i / (len(line) - 1)
         (ax, ay), (bx, by) = line[max(i - 1, 0)], line[min(i + 1, len(line) - 1)]
         long = math.hypot(bx - ax, by - ay) or 1
-        face = math.cos(t * turns * math.pi + phase)
+        face = steady.cos(t * turns * math.pi + phase)
         half = (0.8 + abs(face) * wide / 2) * min(1, 0.3 + t * 7, 0.2 + (1 - t) * 7)
         shade, base, light = tones[min(2, int((start + (end - start) * t) * 3))]
         look = (base, light) if face > 0 else (shade, base)

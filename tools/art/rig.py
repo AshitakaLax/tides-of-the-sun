@@ -13,6 +13,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 
 Point = tuple[float, float]
 
@@ -42,8 +43,8 @@ class Rig:
                 d.ellipse([(x - w / 2) * s, (y - w / 2) * s, (x + w / 2) * s, (y + w / 2) * s], fill=255)
                 if i:
                     (px, py), pw = points[i - 1], widths[i - 1]
-                    a = math.atan2(y - py, x - px) + math.pi / 2
-                    c, n = math.cos(a), math.sin(a)
+                    a = steady.arctan2(y - py, x - px) + math.pi / 2
+                    c, n = steady.cos(a), steady.sin(a)
                     d.polygon([((px + c * pw / 2) * s, (py + n * pw / 2) * s), ((x + c * w / 2) * s, (y + n * w / 2) * s),
                                ((x - c * w / 2) * s, (y - n * w / 2) * s), ((px - c * pw / 2) * s, (py - n * pw / 2) * s)], fill=255)
         return pixel.shape(self.w, self.h, draw)

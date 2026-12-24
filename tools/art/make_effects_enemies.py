@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import math
 
 import numpy as np
 
 import pixel
+import steady
 from effects import C, FEET, FX, RIG, S, arc, burst, disc, drop, flat, frame, lay, light, mote, puff, ribbon, ring, shrink, spokes, stone, streak
 from make_enemies import claw
 from palette import RAMPS
@@ -61,9 +61,9 @@ def cling() -> list[np.ndarray]:
         img = frame()
         for high, phase, shade in ((46, 0.5, 2), (34, 0, 3)):
             up = (FEET - np.arange(S)[:, None] + 0.5) / (high * tall)
-            half = (15 + 13 * np.clip(up, 0, 1) ** 1.6) * wide
+            half = (15 + 13 * steady.power(np.clip(up, 0, 1), 1.6)) * wide
             across = (np.arange(S)[None, :] + 0.5 - C) / half
-            crown = (np.abs(across) <= 1) & (up <= 0.5 + 0.5 * (1 - np.abs(np.sin((across * 2.5 + phase) * np.pi)) ** 0.7)) & (up > -0.05)
+            crown = (np.abs(across) <= 1) & (up <= 0.5 + 0.5 * (1 - steady.power(np.abs(steady.sin((across * 2.5 + phase) * np.pi)), 0.7))) & (up > -0.05)
             pixel.paint(img, pixel.grow(crown) & ~crown, FX["water"][1])
             pixel.paint(img, crown, FX["water"][shade])
             if shade == 3:
@@ -130,7 +130,7 @@ def hat_snatch() -> list[np.ndarray]:
         for k in range(turns):
             y = FEET - 1 - k * (FEET - top) / max(turns - 1, 1)
             r = wide * (0.35 + 0.65 * k / max(turns - 1, 1))
-            lean = math.sin(k * 0.9 + spin) * 2.4
+            lean = steady.sin(k * 0.9 + spin) * 2.4
             flat(img, ring(x + lean, y - 2, r, r * 0.3, 1.2, 3, 0.62, spin + k * 0.21) & (np.arange(S)[:, None] < y - 2), FX["wind"][1])
             light(img, arc(x + lean, y - 2, r, r * 0.3, 178 - spin * 20 % 40, 4, 3.4, 0.55), "wind", heart=2)
 
@@ -140,10 +140,10 @@ def hat_snatch() -> list[np.ndarray]:
         whirl(img, x, turns, i * 1.3, wide, top)
         if i >= 2:
             a = i * 1.9
-            thing(img, STRAW, STRAW_INK, x + math.sin(a) * 10, 27 - i * 5)
+            thing(img, STRAW, STRAW_INK, x + steady.sin(a) * 10, 27 - i * 5)
             for k in range(3):
                 b = a + 2.1 * k
-                thing(img, COIN[(k + i) % 3], COIN_INK, x + math.cos(b) * (15 + 2 * k), 44 - k * 8 - (i - 2) * 6)
+                thing(img, COIN[(k + i) % 3], COIN_INK, x + steady.cos(b) * (15 + 2 * k), 44 - k * 8 - (i - 2) * 6)
         out.append(img)
     # Off to the left with it, the way the imp came.
     for i, x in enumerate((22, 9)):
@@ -165,7 +165,7 @@ def dull_cry() -> list[np.ndarray]:
     """Grey Gull: a flat, colorless cry. Bands of grey with a thin red edge roll over the target."""
     out = []
     yy, xx = np.mgrid[0:S, 0:S]
-    angle = np.degrees(np.arctan2(yy + 0.5 - 30, xx + 0.5 + 6))
+    angle = np.degrees(steady.arctan2(yy + 0.5 - 30, xx + 0.5 + 6))
     for i in range(7):
         img = frame()
         for k in range(4):
@@ -182,7 +182,7 @@ def dull_cry() -> list[np.ndarray]:
             for k, (x, y) in enumerate(((19, 8), (34, 3), (48, 12))):
                 fall = (i - 1) * 8
                 if y + fall < 58 and (i < 6 or k < 2):
-                    feather(img, x + math.sin((i + k) * 1.6) * 3, y + fall, i + k)
+                    feather(img, x + steady.sin((i + k) * 1.6) * 3, y + fall, i + k)
         out.append(img)
     return out
 

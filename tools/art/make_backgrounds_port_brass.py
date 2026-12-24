@@ -15,6 +15,7 @@ import numpy as np
 import make_tiles_port_brass as port
 import palette
 import pixel
+import steady
 from make_backgrounds import CLOUD, GROUND_Y, SEA_Y, XX, YY, noise
 from make_backgrounds_cay import dashes, depth, patches, pebbles, tufts
 from scenery import H, W, bands, bushes, cumulus, ridge, under
@@ -114,7 +115,7 @@ def brass_quay(img: np.ndarray, rng: np.random.Generator) -> None:
     pixel.rect(img, x + 6, top + 21, 1, 3, dark)
     pixel.rect(img, x + 6, top + 23, 3, 1, dark)
     for i in range(9):
-        half = round(7 * math.cos(i / 9 * math.pi / 2))
+        half = round(7 * steady.cos(i / 9 * math.pi / 2))
         pixel.rect(img, x + 6 - half, top - 1 - i, half * 2 + 1, 1, teal[2])
         pixel.rect(img, x + 6 - half, top - 1 - i, half, 1, teal[3])
     pixel.rect(img, x + 6, top - 14, 1, 5, brass[2])
@@ -139,7 +140,7 @@ def port_brass_spit() -> np.ndarray:
     # Sand, wet where the sea runs up.
     r = RAMP["gold_sand"]
     near, u, v = depth()
-    shore = GROUND_Y - 4 + np.round(2.0 * np.sin(XX / 31.0) + 1.3 * np.sin(XX / 13.0 + 2))
+    shore = GROUND_Y - 4 + np.round(2.0 * steady.sin(XX / 31.0) + 1.3 * steady.sin(XX / 13.0 + 2))
     beach = YY >= shore
     rough = noise(rng, u * 1.2 + 4, v * 2.1 + 8)
     patches(img, beach, rough - 0.25 * near, [mix(r[2], r[3], 0.45), mix(r[2], r[3], 0.75), r[3], mix(r[3], r[4], 0.55)], [-0.62, -0.28, 0.42])
@@ -179,7 +180,7 @@ def terraces(img: np.ndarray, rng: np.random.Generator) -> None:
         land = under(line, foot)
         r, g, v = far("copper_rock", part), far("dry_grass", part), far("verdigris", part)
         below = YY - line[None, :]
-        bed = (YY + np.round(2 * np.sin(XX / 23.0) + noise(rng, XX / 15.0, YY / 40.0) * 2)).astype(int)
+        bed = (YY + np.round(2 * steady.sin(XX / 23.0) + noise(rng, XX / 15.0, YY / 40.0) * 2)).astype(int)
         step = bed % 9
         level = noise(rng, XX / 22.0, bed // 9 * 1.7)
         pixel.paint(img, land, r[2])
@@ -193,7 +194,7 @@ def terraces(img: np.ndarray, rng: np.random.Generator) -> None:
         pixel.paint(img, land & (crack == 1) & (step > 1), r[3])
         streak = land & (noise(rng, XX / 3.0, YY / 60.0) > 0.62) & (below > 9)
         pixel.paint(img, streak & (YY % 7 < 5), v[3])
-        turf = land & (below < 5 + np.round(1.5 * np.sin(XX / 7.0)))
+        turf = land & (below < 5 + np.round(1.5 * steady.sin(XX / 7.0)))
         pixel.paint(img, turf, g[2])
         pixel.paint(img, turf & (below < 2), g[3])
         bushes(img, land & (below < 9), line, rng, far("macchia", part)[:4], 26, (2.4, 5.0))
@@ -248,7 +249,7 @@ def port_brass_hills() -> np.ndarray:
                 pixel.put(img, x + dx, y + dy - 1, fruit)
     # Dry grass, and red earth where people stop to look at the sea.
     near, u, v = depth()
-    brink = GROUND_Y - 1 + np.round(1.4 * np.sin(XX / 17.0) + 1.1 * np.sin(XX / 7.0 + 1))
+    brink = GROUND_Y - 1 + np.round(1.4 * steady.sin(XX / 17.0) + 1.1 * steady.sin(XX / 7.0 + 1))
     turf = YY >= brink
     rough = noise(rng, u * 1.3 + 14, v * 2.2 + 5)
     patches(img, turf, rough + near * 0.25, [mix(g[1], g[2], 0.55), mix(g[2], g[1], 0.15), mix(g[2], g[3], 0.35), g[3]], [-0.55, -0.05, 0.55])
@@ -258,7 +259,7 @@ def port_brass_hills() -> np.ndarray:
     pixel.paint(img, (YY == brink - 3) & (XX > 146) & (XX < 440) & (XX % 13 < 9), rim[1])
     e = RAMP["red_earth"]
     t = np.clip((YY - 122) / 118.0, 0, 1)
-    edge = 96 + 230 * t ** 0.8 - abs(XX - 322) + (6 + 22 * t) * noise(rng, u * 2.0 + 21, v * 2.8 + 11)
+    edge = 96 + 230 * steady.power(t, 0.8) - abs(XX - 322) + (6 + 22 * t) * noise(rng, u * 2.0 + 21, v * 2.8 + 11)
     path = turf & (edge > 0) & (YY > 123)
     pale = [mix(c, RAMP["gold_sand"][3], 0.42) for c in e]
     patches(img, path, rough * 0.9, [mix(pale[2], pale[1], 0.25), pale[2], mix(pale[2], pale[3], 0.6), pale[3]], [-0.55, -0.1, 0.5])

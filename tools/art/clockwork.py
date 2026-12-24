@@ -12,6 +12,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from make_boss_clamps import ball, bulk, flat, lined, poly, stamp, tube
 from rig import Point
 
@@ -23,12 +24,12 @@ __all__ = ["ball", "beam", "blade", "bolts", "bulk", "burst", "flat", "gear", "g
 def polar(at: Point, angle: float, r: float) -> Point:
     """The point `r` pixels away. 0 is to the right, 90 is down."""
     a = math.radians(angle)
-    return at[0] + math.cos(a) * r, at[1] + math.sin(a) * r
+    return at[0] + steady.cos(a) * r, at[1] + steady.sin(a) * r
 
 
 def turned(points: list[Point], at: Point, angle: float = 0, scale: float = 1) -> list[Point]:
     """Points around the origin, turned and moved to `at`."""
-    c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    c, s = steady.cos(math.radians(angle)), steady.sin(math.radians(angle))
     return [(at[0] + scale * (x * c - y * s), at[1] + scale * (x * s + y * c)) for x, y in points]
 
 
@@ -88,14 +89,14 @@ def spring(size: Size, a: Point, b: Point, wide: float, pitch: float = 4, ramp: 
 def key(size: Size, at: Point, angle: float, phase: float, scale: float = 1, ramp: str = "brass") -> list[np.ndarray]:
     """A wind-up key that sticks out of a back at `angle`. `phase` from 0 to 1 is one half turn: its wings
     grow narrow and wide again."""
-    wide = max(abs(math.cos(phase * math.pi)), 0.16)
+    wide = max(abs(steady.cos(phase * math.pi)), 0.16)
     end = polar(at, angle, 7 * scale)
     layers = [lined(flat(tube(size, [at, end], [2.6 * scale, 2.6 * scale]), RAMP["steel"][2]))]
     mid = polar(at, angle, 11 * scale)
     mask = np.zeros((size[1], size[0]), bool)
     hole = mask.copy()
     side = angle + 90
-    ca, sa = math.cos(math.radians(side)), math.sin(math.radians(side))
+    ca, sa = steady.cos(math.radians(side)), steady.sin(math.radians(side))
     for way in (-1, 1):
         c = polar(mid, side, way * 5 * scale * wide)
         for r, into in ((5 * scale, mask), (2.3 * scale, hole)):
@@ -193,7 +194,7 @@ def mark(size: Size, at: Point, r: float, ink: str, strike: str) -> np.ndarray:
     pixel.paint(img, wheel, ink)
     yy, xx = np.mgrid[0:size[1], 0:size[0]]
     dx, dy = xx + 0.5 - at[0], yy + 0.5 - at[1]
-    lid = np.clip(1 - (np.abs(dx) / (r * 0.72)) ** 1.8, 0, 1)
+    lid = np.clip(1 - steady.power(np.abs(dx) / (r * 0.72), 1.8), 0, 1)
     eye = (lid > 0) & (np.abs(dy) <= r * 0.48 * lid)
     pixel.paint(img, eye, RAMP["cream"][3])
     pixel.paint(img, eye & ~(pixel.shift(eye, 0, 1) & pixel.shift(eye, 0, -1)), ink)

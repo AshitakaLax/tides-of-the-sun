@@ -8,6 +8,7 @@ import numpy as np
 
 import emblem
 import pixel
+import steady
 
 LINE = "#1d1433"
 EDGE = "#6b3a1e"
@@ -24,8 +25,8 @@ def bar(x0: float, y0: float, x1: float, y1: float) -> list[Point]:
 def arc(cx: float, cy: float, rx: float, ry: float, thick: float, thin: float, a0: float, a1: float) -> list[Point]:
     """A curved stroke that is thick at its sides and thin at its top and bottom."""
     angles = [math.radians(a0 + (a1 - a0) * i / 40) for i in range(41)]
-    outer = [(cx + rx * math.cos(a), cy + ry * math.sin(a)) for a in angles]
-    inner = [(cx + (rx - thick) * math.cos(a), cy + (ry - thin) * math.sin(a)) for a in angles]
+    outer = [(cx + rx * steady.cos(a), cy + ry * steady.sin(a)) for a in angles]
+    inner = [(cx + (rx - thick) * steady.cos(a), cy + (ry - thin) * steady.sin(a)) for a in angles]
     return outer + inner[::-1]
 
 

@@ -12,6 +12,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from houses import RAMP, blend
 from port_brass_furniture import GLOW, YELLOW, bell, bottle, cog, mug
 from rooms import AMBER, BRASS, CANVAS, CREAM, DARK, INK, IRON, LEATHER, RED, ROCK, STEEL, TEAL, WOOD, Room, lamp_light
@@ -76,11 +77,11 @@ def main_sail(frame: int, part: int) -> np.ndarray:
     """The lower edge of the big sail on its boom, in two halves. Patches of three other sails are in it."""
     f = Room(8, 3)
     c = SAIL
-    foot = 30 + 1.6 * np.sin((f.xx / 128 * 3 - frame / 4) * 2 * math.pi)
+    foot = 30 + 1.6 * steady.sin((f.xx / 128 * 3 - frame / 4) * 2 * math.pi)
     cloth = (f.yy < foot) & (f.xx > 8 + (foot - f.yy) * 0.16) & (f.xx < 122)
     img = pixel.new(f.w, f.h)
     pixel.paint(img, cloth, c[2])
-    fold = np.sin((f.xx / 128 * 3 - frame / 4) * 2 * math.pi + f.yy * 0.05)
+    fold = steady.sin((f.xx / 128 * 3 - frame / 4) * 2 * math.pi + f.yy * 0.05)
     pixel.paint(img, cloth & (fold > 0.55), c[3])
     pixel.paint(img, cloth & (fold < -0.72), blend(c[2], c[1], 0.55))
     pixel.paint(img, cloth & (f.xx % 26 == 3), blend(c[2], c[1], 0.7))
@@ -102,7 +103,7 @@ def fore_sail(frame: int) -> np.ndarray:
     c = SAIL
     puff = (0, 1, 2, 1)[frame] * 0.6
     foot = 33 - 0.004 * (f.xx - 20) ** 2
-    cloth = (f.yy < foot) & (f.xx > 7) & (f.xx < 47 + puff + 9 * np.sin(np.clip(f.yy / 36, 0, 1) * math.pi * 0.9))
+    cloth = (f.yy < foot) & (f.xx > 7) & (f.xx < 47 + puff + 9 * steady.sin(np.clip(f.yy / 36, 0, 1) * math.pi * 0.9))
     img = pixel.new(f.w, f.h)
     pixel.paint(img, cloth, c[2])
     pixel.paint(img, cloth & (f.xx < 13), c[1])
@@ -196,7 +197,7 @@ def paddle_box(near: bool, turning: bool, frame: int) -> np.ndarray:
     low = 50 if near else 60
     cx, cy, r = 32, 38 if near else 40, 29
     d = np.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
-    a = np.degrees(np.arctan2(cy - f.yy - 0.5, f.xx + 0.5 - cx))
+    a = np.degrees(steady.arctan2(cy - f.yy - 0.5, f.xx + 0.5 - cx))
     house = (d < r) & (f.yy < low - 6)
     img = pixel.new(f.w, f.h)
     pixel.paint(img, house, TEAL[2])
@@ -251,7 +252,7 @@ def camp_mat() -> np.ndarray:
     c, cx, cy = CANVAS, 56, 48
     rope = f.oval(cx, cy, 54, 45)
     cloth = f.oval(cx, cy, 51, 42)
-    a = np.degrees(np.arctan2(f.yy + 0.5 - cy, (f.xx + 0.5 - cx) * 0.84))
+    a = np.degrees(steady.arctan2(f.yy + 0.5 - cy, (f.xx + 0.5 - cx) * 0.84))
     d = np.hypot((f.xx + 0.5 - cx) * 0.84, f.yy + 0.5 - cy)
     img = pixel.new(f.w, f.h)
     base, faded, dim = SAIL[1], blend(SAIL[1], RAMP["coral_gold"][2], 0.42), blend(SAIL[1], WOOD[2], 0.28)

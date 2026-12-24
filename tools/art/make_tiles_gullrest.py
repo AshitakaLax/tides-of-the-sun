@@ -14,6 +14,7 @@ import numpy as np
 import make_tiles_verbena as cay
 import palette
 import pixel
+import steady
 from houses import blend
 from make_tiles_port_brass import DARK, LINE, OLD, WOOD
 from make_tiles_verbena import small
@@ -384,7 +385,7 @@ def lettie_stall() -> Yard:
     pixel.paint(wheel, (far < 8) & (far > 5.4) & (f.xx + f.yy < 100), RAMP["wood"][3])
     for k in range(8):
         for t in np.linspace(0, 10, 21):
-            pixel.put(wheel, int(62 + math.cos(k * math.pi / 4) * t), int(42 + math.sin(k * math.pi / 4) * t), RAMP["wood"][3 if t > 8 else 1])
+            pixel.put(wheel, int(62 + steady.cos(k * math.pi / 4) * t), int(42 + steady.sin(k * math.pi / 4) * t), RAMP["wood"][3 if t > 8 else 1])
     pixel.paint(wheel, far < 2, b[3])
     hang = [f.rope((20, 27), (20, 34)), f.grid("..b..\n.bBb.\n.bBb.\nbBBbb\nbbbbb", {"b": b[2], "B": b[3]}, 18, 34), f.rope((30, 28), (30, 32)),
             f.grid("rRr\nrRr\nrrr\n.r.", {"r": RUST[2], "R": RUST[3]}, 29, 32), f.rope((52, 28), (52, 31))]
@@ -643,11 +644,11 @@ def ferry_back() -> np.ndarray:
         if k in (3, 7):
             continue
         for t in np.linspace(3, 24, 43):
-            pixel.put(wheel, int(30 + math.cos(a) * t), int(58 + math.sin(a) * t), RUST[1])
-        px, py = 30 + math.cos(a) * 20, 58 + math.sin(a) * 20
+            pixel.put(wheel, int(30 + steady.cos(a) * t), int(58 + steady.sin(a) * t), RUST[1])
+        px, py = 30 + steady.cos(a) * 20, 58 + steady.sin(a) * 20
         for s in np.linspace(-4, 4, 17):
             for off in (0, 1):
-                pixel.put(wheel, int(px - math.sin(a) * s + off), int(py + math.cos(a) * s), RAMP["red"][2] if off == 0 else RAMP["red"][1])
+                pixel.put(wheel, int(px - steady.sin(a) * s + off), int(py + steady.cos(a) * s), RAMP["red"][2] if off == 0 else RAMP["red"][1])
     pixel.paint(wheel, far < 3.4, RUST[3])
     rail = f.beam([(2, 52), (24, 45), (70, 42), (130, 42), (168, 45), (190, 52)], 3.4, "bleached")
     loose = [f.limb([(150, 40), (172, 20)], [3, 2.6], "bleached"), f.rope((136, 10), (188, 50), 6), f.rope((88, 8), (136, 10), 5)]

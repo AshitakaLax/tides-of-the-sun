@@ -13,6 +13,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from houses import GLASS, House, blend
 from rig import Point
 from tiles import T
@@ -251,7 +252,7 @@ class Yard(House):
         img = pixel.new(self.w, self.h)
         xs, ys = self.xx[mask], self.yy[mask]
         x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
-        wave = np.sin((self.xx - x0) / max(x1 - x0, 1) * folds * 2 * math.pi + seed + np.sin(self.yy * 0.16 + seed) * 0.7)
+        wave = steady.sin((self.xx - x0) / max(x1 - x0, 1) * folds * 2 * math.pi + seed + steady.sin(self.yy * 0.16 + seed) * 0.7)
         deep = (self.yy - y0) / max(y1 - y0, 1)
         value = wave * (0.35 + 0.65 * deep) - deep * 0.35 - (self.xx - x0) / max(x1 - x0, 1) * 0.3 + 0.25
         pixel.paint(img, mask, r[2])

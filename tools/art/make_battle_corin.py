@@ -9,6 +9,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 import walker
 from fighter import GROUND, Fighter, Pose, head
 from rig import Point, add
@@ -167,7 +168,7 @@ def slash(cx: float, cy: float, r: float, start: float, stop: float) -> Spots:
         a = math.radians(start + (stop - start) * t)
         for d, color in ((0, WHITE), (1, "#e4ecf0"), (2, "#86cfc4")):
             if d <= t * 2.6:
-                out.append((cx - math.sin(a) * (r - d), cy - math.cos(a) * (r - d), color))
+                out.append((cx - steady.sin(a) * (r - d), cy - steady.cos(a) * (r - d), color))
     return out
 
 
@@ -177,8 +178,8 @@ def breeze(turn: float, rise: float, wide: float = 14) -> Spots:
     for i in range(180):
         t = i / 179
         a = t * max(4, rise * 0.36) + turn
-        if math.cos(a) > -0.1:
-            x, y = 16 + math.sin(a) * wide, 44.6 - t * rise + math.cos(a) * 2
+        if steady.cos(a) > -0.1:
+            x, y = 16 + steady.sin(a) * wide, 44.6 - t * rise + steady.cos(a) * 2
             if y > 24:
                 out += [(x, y, WIND[0 if (i // 14) % 3 else 1]), (x, y + 1, WIND[1 + (i // 14) % 2])]
     for k in range(5):

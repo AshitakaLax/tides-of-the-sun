@@ -17,6 +17,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from rig import Rig
 
 RAMP, LINE = palette.RAMPS, palette.LINE_OF
@@ -53,8 +54,8 @@ def tube(size: tuple[int, int], points: list[Point], widths: list[float]) -> np.
             d.ellipse([x - r, y - r, x + r, y + r], fill=255)
             if i:
                 px, py, pr = local[i - 1]
-                a = math.atan2(y - py, x - px) + math.pi / 2
-                c, n = math.cos(a), math.sin(a)
+                a = steady.arctan2(y - py, x - px) + math.pi / 2
+                c, n = steady.cos(a), steady.sin(a)
                 d.polygon([(px + c * pr, py + n * pr), (x + c * r, y + n * r), (x - c * r, y - n * r), (px - c * pr, py - n * pr)], fill=255)
     return clipped(size, points, max(widths) / 2 + 1, draw)
 
@@ -140,9 +141,9 @@ def dome(size: tuple[int, int], cx: float, cy: float, rx: float, ry: float, tilt
     nx, up = (xx + 0.5 - cx) / rx, -(yy + 0.5 - cy) / ry
     inside = nx ** 2 + up ** 2 < 1
     nz = np.sqrt(np.clip(1 - nx ** 2 - up ** 2, 0, 1))
-    high = up * math.cos(tilt) + nz * math.sin(tilt)
-    front = nz * math.cos(tilt) - up * math.sin(tilt)
-    return inside & (high >= 0), -0.52 * nx + 0.6 * up + 0.61 * nz, np.arcsin(np.clip(high, -1, 1)), np.arctan2(nx, front)
+    high = up * steady.cos(tilt) + nz * steady.sin(tilt)
+    front = nz * steady.cos(tilt) - up * steady.sin(tilt)
+    return inside & (high >= 0), -0.52 * nx + 0.6 * up + 0.61 * nz, steady.arcsin(np.clip(high, -1, 1)), steady.arctan2(nx, front)
 
 
 def plates(mask: np.ndarray, light: np.ndarray, lat: np.ndarray, lon: np.ndarray, rows: tuple[float, ...], step: tuple[float, ...], ramps: dict[tuple[int, int], list[str]],
@@ -185,7 +186,7 @@ def shell(lights: str) -> np.ndarray:
     img = plates(mask, light, lat, lon, (0.34, 0.74, 1.12), (0.52, 0.6, 0.86, 1.6), paint)
     yy, xx = np.mgrid[0:H, 0:W]
     # Rust eats the old harbor paint from below and runs down from the rivets.
-    flake = np.sin(xx * 0.55 + yy * 0.21) + np.sin(yy * 0.63 - xx * 0.17) + np.sin(xx * 0.23 + 1.7)
+    flake = steady.sin(xx * 0.55 + yy * 0.21) + steady.sin(yy * 0.63 - xx * 0.17) + steady.sin(xx * 0.23 + 1.7)
     drawing = (xx > 47) & (xx < 59) & (yy > 33) & (yy < 46)
     for shade, rust in zip(faded[1:], (RUST[1], RUST[2], RUST[3], RUST[3])):
         same = (img[..., :3] == pixel.rgb(shade)).all(axis=2) & mask
@@ -330,9 +331,9 @@ def turned(points: list[Point], at: Point, angle: float, scale: float, about: Po
         if about:
             a = math.radians(extra)
             dx, dy = x - about[0], y - about[1]
-            x, y = about[0] + dx * math.cos(a) - dy * math.sin(a), about[1] + dx * math.sin(a) + dy * math.cos(a)
+            x, y = about[0] + dx * steady.cos(a) - dy * steady.sin(a), about[1] + dx * steady.sin(a) + dy * steady.cos(a)
         a = math.radians(angle)
-        out.append((at[0] + scale * (x * math.cos(a) - y * math.sin(a)), at[1] + scale * (x * math.sin(a) + y * math.cos(a))))
+        out.append((at[0] + scale * (x * steady.cos(a) - y * steady.sin(a)), at[1] + scale * (x * steady.sin(a) + y * steady.cos(a))))
     return out
 
 
@@ -567,7 +568,7 @@ def effects(out: np.ndarray, p: Clamps, ground: int) -> None:
             for k in range(1, arms + 1):
                 pixel.put(out, round(x) + dx * k, round(y) + dy * k, amber[4 if k == 1 and arms == 2 else 3])
     for x, y, angle in p.clang:
-        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+        c, s = steady.cos(math.radians(angle)), steady.sin(math.radians(angle))
         for k in range(3, 9):
             pixel.put(out, round(x + c * k), round(y + s * k), "#ffffff" if k < 7 else STEEL[3])
     if p.burst:
@@ -575,7 +576,7 @@ def effects(out: np.ndarray, p: Clamps, ground: int) -> None:
         for i in range(13):  # stones and drops thrown up in a fan
             a = math.radians(-168 + i * 13)
             d = r * (0.72 + (i * 7 % 5) * 0.11)
-            x, y = round(bx + math.cos(a) * d), round(by + math.sin(a) * d * 0.8)
+            x, y = round(bx + steady.cos(a) * d), round(by + steady.sin(a) * d * 0.8)
             if y < ground:
                 pixel.rect(out, x, y, 2, 2, FOAM[1] if i % 3 else RAMP["rock"][3])
                 pixel.put(out, x + 1, y + 1, FOAM[0] if i % 3 else RAMP["rock"][1])

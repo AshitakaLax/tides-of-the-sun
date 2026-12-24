@@ -13,6 +13,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from make_corin import BODY, FLUKE, HEAD, HEM, INK, LEGS, SIDE_ARM
 from posing import Spot, Stage, lean, save
 
@@ -129,7 +130,7 @@ def whirl(x: float, y: float, r: float, turn: float) -> list[Spot]:
     for side in (0, math.pi):
         for k in range(int(r * 2.4)):
             a = turn + side + k / (r * 1.05)
-            out.append((x + 4 + math.cos(a) * r, y + 8 + math.sin(a) * r, STEEL[4 if k < r else 3 if k < r * 1.7 else 2]))
+            out.append((x + 4 + steady.cos(a) * r, y + 8 + steady.sin(a) * r, STEEL[4 if k < r else 3 if k < r * 1.7 else 2]))
     return out
 
 

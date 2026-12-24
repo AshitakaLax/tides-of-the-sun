@@ -13,6 +13,7 @@ import numpy as np
 
 import critters
 import pixel
+import steady
 from effects import (C, FEET, FX, RIG, S, arc, around, burst, disc, drop, flat, frame, lay, leaf, light, mote, petals, puff, ribbon, ring, shrink, spokes,
                      streak, swell, turned)
 from make_effects_abilities import ROWS
@@ -36,7 +37,7 @@ def silk(img: np.ndarray, points: list[Point], wide: float, twists: float = 2, p
     runs: list[tuple[bool, list[Point], list[float]]] = []
     for i, spot in enumerate(points):
         t = i / (n - 1)
-        turn = math.cos(math.pi * (twists * t + phase))
+        turn = steady.cos(math.pi * (twists * t + phase))
         w = max(1.3, wide * (0.35 + 0.65 * abs(turn)))
         if ends:
             w = max(1.0, w * min(1.0, 0.25 + 6 * min(t, 1 - t)))
@@ -57,7 +58,7 @@ def along(a: float, b: float, count: int = 40) -> np.ndarray:
 
 def wave(x0: float, x1: float, y0: float, y1: float, high: float, waves: float, phase: float = 0.0) -> list[Point]:
     """A line from (x0, y0) to (x1, y1) that swings `waves` times."""
-    return [(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + math.sin((t * waves + phase) * 2 * math.pi) * high) for t in along(0, 1)]
+    return [(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + steady.sin((t * waves + phase) * 2 * math.pi) * high) for t in along(0, 1)]
 
 
 def loops(foot: float, height: float, turns: float, r0: float, r1: float, phase: float = 0.0, flat_by: float = 0.28) -> tuple[list[list[Point]], list[list[Point]]]:
@@ -66,11 +67,11 @@ def loops(foot: float, height: float, turns: float, r0: float, r1: float, phase:
     for t in along(0, 1, 140):
         a = t * turns * 2 * math.pi + phase
         r = r0 + (r1 - r0) * t
-        here = math.sin(a) > -0.1
+        here = steady.sin(a) > -0.1
         if last is not None and here != last:
             (front if last else back).append(run)
             run = run[-1:]
-        run.append((C + math.cos(a) * r, foot - t * height + math.sin(a) * r * flat_by))
+        run.append((C + steady.cos(a) * r, foot - t * height + steady.sin(a) * r * flat_by))
         last = here
     (front if last else back).append(run)
     return back, front
@@ -120,12 +121,12 @@ def bow(img: np.ndarray, x: float, y: float) -> None:
 def gust(img: np.ndarray, tail: float, head: float, y: float, wide: float, curl: float, up: bool, waver: float = 2.0, heart_: int = 2) -> None:
     """One line of wind from the right, whose head rolls up like a fern."""
     side = -1 if up else 1
-    path = [(tail + (head - tail) * t, y + math.sin(t * math.pi * 2) * waver) for t in along(0, 1, 24)]
+    path = [(tail + (head - tail) * t, y + steady.sin(t * math.pi * 2) * waver) for t in along(0, 1, 24)]
     widths = [1 + wide * swell(t * 0.62, 0.62) for t in along(0, 1, 24)]
     for t in along(0, 1, 30)[1:]:
         a = t * 1.5 * 2 * math.pi
         r = curl * (1 - t * 0.72)
-        path.append((head - math.sin(a) * r, y + side * curl - side * math.cos(a) * r))
+        path.append((head - steady.sin(a) * r, y + side * curl - side * steady.cos(a) * r))
         widths.append(max(1.2, wide * (1 - t * 0.75)))
     light(img, ribbon(path, widths), "wind", heart=heart_)
 
@@ -135,7 +136,7 @@ def whirl(img: np.ndarray, turn: float, grow: float, cx: float = C, broken: bool
     levels = ((54, 9), (45, 15), (34, 20), (22, 25), (10, 28))
     for k, (y, r) in enumerate(levels):
         r *= grow
-        at = cx + math.sin(turn + k * 0.9) * 2.4
+        at = cx + steady.sin(turn + k * 0.9) * 2.4
         if broken:
             for a in (20 + k * 23 % 50, 118 + k * 17 % 40):
                 light(img, arc(at, y, r, r * 0.3, a, a + 46, 2.6, 0.5), "wind", rim=False, heart=0)
@@ -147,7 +148,7 @@ def whirl(img: np.ndarray, turn: float, grow: float, cx: float = C, broken: bool
     for k, (y, r) in enumerate(levels):
         r *= grow
         start = 8 + (math.degrees(turn) + k * 40) % 50
-        light(img, arc(cx + math.sin(turn + k * 0.9) * 2.4, y, r, r * 0.3, start, start + 125, 4.6 if k else 3.4, 0.55), "wind")
+        light(img, arc(cx + steady.sin(turn + k * 0.9) * 2.4, y, r, r * 0.3, start, start + 125, 4.6 if k else 3.4, 0.55), "wind")
 
 
 def trade_wind() -> list[np.ndarray]:
@@ -336,7 +337,7 @@ def ward_of_light() -> list[np.ndarray]:
         spots = []
         for k in range(8):
             a = math.radians(k * 45 + i * 17)
-            spots.append((math.sin(a), C + math.cos(a) * wide, y0 + math.sin(a) * 8))
+            spots.append((steady.sin(a), C + steady.cos(a) * wide, y0 + steady.sin(a) * 8))
         for near, x, y in sorted(spots):
             if size and i < 6:
                 small_kite(img, x, y, size * (1.0 + near * 0.22), near > -0.35)
@@ -402,7 +403,7 @@ def flick(img: np.ndarray, tip: Point, start: Point, bend: float, wide: float, t
     n = math.hypot(dx, dy)
     path = []
     for t in along(0, 1):
-        off = math.sin(t * math.pi * 2.2 + phase) * bend * (1 - t * 0.55) * min(1, t * 5)
+        off = steady.sin(t * math.pi * 2.2 + phase) * bend * (1 - t * 0.55) * min(1, t * 5)
         path.append((start[0] + dx * t - dy / n * off, start[1] + dy * t + dx / n * off))
     silk(img, path, wide, twists, phase * 0.3)
 
@@ -436,7 +437,7 @@ def quick_flick() -> list[np.ndarray]:
     out.append(img)
     img = frame()
     light(img, spokes(33, 43, 11, 20, 5, -80, 4), "ribbon", heart=1)
-    silk(img, [(52 + math.cos(a) * (9 - a * 0.7), 24 + math.sin(a) * (9 - a * 0.7)) for a in along(-1.4, 6.6)], 3.6, 3)
+    silk(img, [(52 + steady.cos(a) * (9 - a * 0.7), 24 + steady.sin(a) * (9 - a * 0.7)) for a in along(-1.4, 6.6)], 3.6, 3)
     sparkle(img, [(18, 52, 2), (50, 55, 1), (14, 34, 1), (46, 40, 1)])
     out.append(img)
     img = frame()
@@ -459,7 +460,7 @@ def halo(img: np.ndarray, i: int, wide: float = 5) -> None:
     r = 26
     start = -70 + i * 34
     long = min(330, 120 + i * 80)
-    points = [(C + math.cos(math.radians(start + long * t)) * r, FEET - 2 + math.sin(math.radians(start + long * t)) * r * 0.28) for t in along(0, 1, 60)]
+    points = [(C + steady.cos(math.radians(start + long * t)) * r, FEET - 2 + steady.sin(math.radians(start + long * t)) * r * 0.28) for t in along(0, 1, 60)]
     far, near, run, last = [], [], [], None
     for p in points:
         here = p[1] > FEET - 3
@@ -658,10 +659,10 @@ def canopy_vault() -> list[np.ndarray]:
             path = []
             for t in along(t0, t1):
                 if t < 0.68:
-                    path.append((24 + t * 34, 38 - (t / 0.68) ** 0.8 * 28 + math.sin(t * 14) * 1.8))
+                    path.append((24 + t * 34, 38 - (t / 0.68) ** 0.8 * 28 + steady.sin(t * 14) * 1.8))
                 else:  # once around whatever it caught
                     a = (t - 0.68) / 0.32 * 5.6
-                    path.append((53 - math.cos(a) * 6, 10 - math.sin(a) * 6))
+                    path.append((53 - steady.cos(a) * 6, 10 - steady.sin(a) * 6))
             silk(img, path, 4.4 if i < 5 else 3, 3 * (t1 - t0) + 0.4, i * 0.3)
         if 2 <= i <= 5:
             for k, x in enumerate((24, 40)):
@@ -698,7 +699,7 @@ def hook(img: np.ndarray, x: float, y: float, turn: float, flip: bool = False, l
 
 def thread(img: np.ndarray, points: list[Point], wide: float = 2.4) -> None:
     """The end of his red sash, always a moment late."""
-    mask = ribbon(points, [wide * (0.5 + 0.5 * math.sin(t * math.pi)) + 0.6 for t in along(0, 1, len(points))])
+    mask = ribbon(points, [wide * (0.5 + 0.5 * steady.sin(t * math.pi)) + 0.6 for t in along(0, 1, len(points))])
     red = RAMPS["red"]
     flat(img, pixel.grow(mask) & ~mask, red[1])
     flat(img, mask, red[2])
@@ -728,12 +729,12 @@ def hook_feint() -> list[np.ndarray]:
     img = frame()
     light(img, burst(32, 34, 24, 9, 9, -60, 1, 0.35), "hit")
     light(img, arc(24, 26, 28, 28, 160, -40, 11, 0.6, 14), "hook")
-    thread(img, [(14 + t * 34, 54 - math.sin(t * 2.4) * 16 - t * 10) for t in along(0, 1, 20)])
+    thread(img, [(14 + t * 34, 54 - steady.sin(t * 2.4) * 16 - t * 10) for t in along(0, 1, 20)])
     out.append(img)
     img = frame()
     light(img, arc(24, 25, 31, 31, 110, -40, 6, 0.6, 14), "hook", heart=1)
     light(img, spokes(32, 34, 14, 26, 9, -60, 3.4, every=0.4), "hit", heart=1)
-    thread(img, [(24 + t * 32, 56 - math.sin(t * 2.6) * 12 - t * 8) for t in along(0, 1, 20)], 1.8)
+    thread(img, [(24 + t * 32, 56 - steady.sin(t * 2.6) * 12 - t * 8) for t in along(0, 1, 20)], 1.8)
     out.append(img)
     for i in range(3):  # the marked one is easier to hit now
         img = frame()
@@ -741,7 +742,7 @@ def hook_feint() -> list[np.ndarray]:
         aim = ring(C, 34, r, r, 2.2 if i < 2 else 1.2, 4, 0.68 if i < 2 else 0.3, (0.16, 0.035, 0.035)[i])
         for k in range(4):
             a = math.radians(45 + k * 90) if i == 0 else math.radians(k * 90)
-            aim |= streak((C + math.cos(a) * (r + 4), 34 + math.sin(a) * (r + 4)), (C + math.cos(a) * (r - 5), 34 + math.sin(a) * (r - 5)), 2.6, 0.5) if i < 2 else np.zeros((S, S), bool)
+            aim |= streak((C + steady.cos(a) * (r + 4), 34 + steady.sin(a) * (r + 4)), (C + steady.cos(a) * (r - 5), 34 + steady.sin(a) * (r - 5)), 2.6, 0.5) if i < 2 else np.zeros((S, S), bool)
         red = RAMPS["red"]
         if i < 2:
             flat(img, pixel.grow(aim) & ~aim, red[0])
@@ -817,7 +818,7 @@ def twin_hook_flurry() -> list[np.ndarray]:
     light(img, burst(36, 40, 15, 6, 7, 40, 1, 0.3), "hit")
     light(img, arc(48, 34, 33, 30, 70, 184, 9, 0.65, 14), "hook")
     hook(img, 28, 17, 80, True)
-    thread(img, [(60 - t * 22, 22 + math.sin(t * 5) * 4) for t in along(0, 1, 16)], 1.8)
+    thread(img, [(60 - t * 22, 22 + steady.sin(t * 5) * 4) for t in along(0, 1, 16)], 1.8)
     out.append(img)
     img = frame()
     light(img, burst(31, 32, 32, 11, 10, 18, 1, 0.35), "hit")
@@ -828,12 +829,12 @@ def twin_hook_flurry() -> list[np.ndarray]:
     light(img, spokes(31, 32, 17, 31, 10, 0, 4, every=0.35), "hit", heart=1)
     light(img, streak((52, 10), (10, 54), 3.4, 0.55), "hook")
     light(img, streak((52, 54), (10, 10), 3.4, 0.55), "hook")
-    thread(img, [(62 - t * 34, 40 + math.sin(t * 6) * 5 + t * 8) for t in along(0, 1, 20)], 2)
+    thread(img, [(62 - t * 34, 40 + steady.sin(t * 6) * 5 + t * 8) for t in along(0, 1, 20)], 2)
     out.append(img)
     img = frame()
     for a, b in (((16, 48), (6, 58)), ((16, 16), (6, 6)), ((48, 16), (57, 7)), ((48, 48), (57, 57))):
         light(img, streak(a, b, 2, 0.5), "hook", rim=False, heart=0)
-    thread(img, [(60 - t * 24, 48 + math.sin(t * 5) * 3 + t * 6) for t in along(0, 1, 16)], 1.4)
+    thread(img, [(60 - t * 24, 48 + steady.sin(t * 5) * 3 + t * 6) for t in along(0, 1, 16)], 1.4)
     mote(img, 31, 32, 2, "hit")
     out.append(img)
     img = frame()
@@ -849,7 +850,7 @@ def eddy(img: np.ndarray, r: float, turn: float, arms: int, wide: float, heart_:
         for t in along(0, 1, 30):
             a = math.radians(turn + 360 * k / arms) + t * 3.4
             q = r * (1 - t * 0.86)
-            path.append((C + math.cos(a) * q, FEET + math.sin(a) * q * 0.28))
+            path.append((C + steady.cos(a) * q, FEET + steady.sin(a) * q * 0.28))
         light(img, ribbon(path, [wide * swell(t, 0.35) + 0.8 for t in along(0, 1, 30)]), "water", heart=heart_)
 
 
@@ -857,8 +858,8 @@ def water_hook(img: np.ndarray, side: int, rise: float, close: float) -> None:
     """A crook of water, up from the pool and over, with its point toward the ankles. `close` 1 is shut."""
     foot, bend = 23 - close * 3, min(rise * 0.4, 8.0)
     top = FEET - rise + bend
-    path = [(foot + 2.4 * math.sin(t * math.pi), FEET + 1 - t * (FEET + 1 - top)) for t in along(0, 1, 14)]
-    path += [(foot - bend + math.cos(a) * bend, top - math.sin(a) * bend) for a in along(0, math.pi, 14)[1:]]
+    path = [(foot + 2.4 * steady.sin(t * math.pi), FEET + 1 - t * (FEET + 1 - top)) for t in along(0, 1, 14)]
+    path += [(foot - bend + steady.cos(a) * bend, top - steady.sin(a) * bend) for a in along(0, math.pi, 14)[1:]]
     path += [(foot - bend * 2 - t * close * 4, top + t * (rise * 0.34 + close * 4)) for t in along(0, 1, 8)[1:]]
     n = len(path)
     light(img, ribbon([(C + side * x, y) for x, y in path], [6.6 - 5.6 * (k / (n - 1)) ** 1.5 for k in range(n)]), "water")
@@ -920,7 +921,7 @@ def harbor_shortcut() -> list[np.ndarray]:
     """For the map, centered on the hidden way. Three knocks, then a line of brass light finds the door."""
     out = []
     left, right, top, low = 19, 45, 12, 50
-    path = [(left, low), (left, top + 8)] + [(C + math.cos(a) * 13, top + 8 - math.sin(a) * 8) for a in along(math.pi, 0, 14)] + [(right, low)]
+    path = [(left, low), (left, top + 8)] + [(C + steady.cos(a) * 13, top + 8 - steady.sin(a) * 8) for a in along(math.pi, 0, 14)] + [(right, low)]
     dense: list[Point] = []
     for a, b in zip(path, path[1:]):
         n = max(2, int(math.hypot(b[0] - a[0], b[1] - a[1])))
@@ -977,7 +978,7 @@ def cog(r: float, deep: float, count: int, turn: float) -> np.ndarray:
     """A round plate with square teeth."""
     yy, xx = np.mgrid[0:S, 0:S]
     x, y = xx + 0.5 - C, yy + 0.5 - C
-    tooth = np.cos((np.arctan2(y, x) - math.radians(turn)) * count) > 0.05
+    tooth = steady.cos((steady.arctan2(y, x) - math.radians(turn)) * count) > 0.05
     return np.hypot(x, y) <= np.where(tooth, r, r - deep)
 
 
