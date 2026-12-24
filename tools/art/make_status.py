@@ -7,6 +7,7 @@ import math
 import numpy as np
 
 import make_busts_caelen as caelen
+import make_busts_dogs as dogs
 import make_busts_ellie as ellie
 import palette
 import pixel
@@ -421,7 +422,185 @@ CLASP = """
 13322
 .121.
 """
-FIGURES = {"ellie": draw_ellie, "caelen": draw_caelen}
+CUFF = """
+.6666666666.
+688999988776
+634444444326
+63cC43cC4326
+63CZ43CZ4326
+634444444326
+622222222216
+688888877776
+.6666666666.
+"""
+ROSE = """
+.....1.....
+....141....
+..1.141.1..
+...13431...
+.113454311.
+14445554421
+.113454211.
+...13321...
+..1.131.1..
+....121....
+.....1.....
+"""
+BOTTLE = """
+.68.
+.66.
+gGhg
+gGhg
+gGGg
+gGGg
+gggg
+"""
+GREAVE = """
+..111111111..
+.13444444431.
+1344iiiii4321
+134iioYiii321
+134ioiiYii321
+134iioYoii321
+134iiiYiii321
+134iYYoYYi321
+134iiiYiii321
+134iioYoii321
+134ioiiYii321
+134iioYiii321
+.134iiiii321.
+..1344i4321..
+...1133211...
+.....111.....
+"""
+
+
+SCROLL = """
+.222....
+2...2...
+2.2..2..
+.22..2..
+....2...
+..22..22
+.2......
+"""
+
+
+def paw(e: Easel, fur: str, x: float, width: float, floor: float = FLOOR) -> np.ndarray:
+    """Four pale toes pointing left. `x` is the middle of the leg."""
+    p = e.part(fur, (x - width / 2 - 1.8, floor, 0), (x - width / 2 - 2.6, floor - 3.6), (x - width / 2 + 1, floor - 6.6), (x + width / 2, floor - 6), (x + width / 2 + 0.8, floor, 0))
+    p.rim(1, 1, 0).rim(1, 2, 0).rim(1, 0, 1).rim(3, 0, -1)
+    for i in range(3):
+        toe = x - width / 2 + 0.4 + i * (width / 3 + 0.2)
+        p.pen(0, (toe, floor - 3), (toe - 0.4, floor))
+    return p.layer()
+
+
+def draw_champ() -> np.ndarray:
+    d = dogs.CHAMP
+    e = Easel(W, H, dogs.inks(d.fur, d.glow))
+    ox, oy = 7, 22
+    hide = dict(zip("6789", R["leather"]))
+
+    def fur(points: list[tuple[float, float]], widths: list[float], far: bool = False, stripes: tuple = (), joint: int = 0) -> np.ndarray:
+        """A leg or the tail. Above row `joint` it has no line of its own and belongs to the body."""
+        p = Part(e, "brindle", e.limb_mask(points, widths))
+        if far:
+            p.fill(p.mask, 1).rim(2, -1, 0)
+        else:
+            p.rim(1, 1, 0).rim(1, 2, 0).rim(3, -1, 0)
+        for path in stripes:
+            p.strand(0 if far else 1, 2.6, *path)
+        img = p.layer()
+        above = img[:joint]
+        above[above[..., 3] == pixel.INNER] = 0
+        return img
+
+    # Lean and restless: high thin tail, long legs, narrow waist, one paw already lifted.
+    layers = [fur([(82, 66), (89, 58), (91.6, 47), (90, 36), (86, 28)], [6.6, 5.4, 4.6, 3.6, 2],
+                  stripes=(((83, 61), (92, 64)), ((85, 54), (95, 56)), ((86, 47.6), (95.6, 48)), ((86.6, 41.6), (95, 41))))]
+    tip = Part(e, "brindle", e.limb_mask([(90.6, 38), (89, 33), (86, 28)], [4, 3.2, 2]))
+    layers.append(tip.fill(tip.mask, 1).rim(0, 1, 0).layer(False))
+    layers += [fur([(70, 82), (66, 96), (71.6, 108), (69, 121)], [13, 8.6, 6, 5.6], True, (((60, 92), (66, 95), (73, 94)), ((64, 103), (70, 105), (76, 104)), ((65, 112), (74, 114)))), paw(e, "white", 68.4, 7, 124.4)]
+    layers += [fur([(30, 82), (22.6, 96), (24, 106)], [11, 8, 6.6], True, (((18, 92), (24, 94)),)), paw(e, "white", 22.6, 6.6, 113)]
+    layers += [fur([(80, 76), (77.6, 96), (85.6, 109), (83, 121)], [19, 10.6, 6.4, 6], stripes=(((92, 80), (86, 84), (80, 93)), ((72, 88), (77, 91), (78, 97)), ((90, 90), (84, 95), (82, 101)), ((74, 100), (80, 103), (83, 109)), ((92, 105), (86, 107), (80, 113)), ((79, 115), (90, 117)))),
+               paw(e, "white", 82.4, 7)]
+    trunk = e.part("brindle", (22, 64), (32, 56), (50, 54), (62, 57), (76, 59), (87, 65), (89, 76), (84, 85), (73, 87), (64, 92), (54, 100), (40, 103), (27, 98), (20, 84))
+    trunk.blob(1, (90, 78), (76, 82), (62, 86), (48, 96), (30, 98), (40, 108), (70, 100), (92, 90))
+    for path in (((60, 57), (63, 66), (60, 76)), ((67, 58), (70.6, 68), (67, 80)), ((74, 59), (78, 68), (75, 78)), ((81, 62), (85, 69), (83, 77)), ((56, 78), (59, 86), (56, 94)), ((63, 80), (66, 85), (63, 91)),
+                 ((22, 80), (25, 88), (24, 94)), ((87, 66), (88, 74), (84, 82)), ((71, 78), (74, 83), (70, 88)), ((79, 77), (81, 81), (77, 85)), ((44, 78), (50, 80), (55, 86))):
+        trunk.strand(0, 2.6, *path)
+    trunk.strand(3, 2, (64, 58.6), (74, 60.6), (84, 65))
+    layers.append(trunk.layer())
+    white = e.part("white", (28, 84), (36, 82), (42, 90), (40, 101, 0), (35, 98.6), (31, 101.6, 0), (27, 94))
+    layers.append(white.rim(1, 1, 0).rim(1, 2, 0).layer(False))
+    layers += [fur([(48, 82), (48, 100), (46.4, 121)], [14, 9, 7.4], stripes=(((57, 88), (50, 91), (44, 90)), ((57, 95), (50, 98), (43, 97)), ((52, 112), (46, 115), (41, 114))), joint=94), paw(e, "white", 45.6, 8)]
+    glow = {"c": R["cyan"][1], "C": R["cyan"][3], "Z": R["cyan"][4]}
+    layers += [e.stamp(CUFF, 40.6, 102, False, hide | glow), e.stamp(CUFF, 17, 95, False, hide | glow)]
+    # Harness with a brass compass rose, and the saddle pack with charts and a bottle.
+    for path in (((22, 82), (28, 92), (37, 98)), ((37, 98), (48, 90), (58, 74), (62, 58)), ((62, 58), (61, 76), (64, 92))):
+        layers.append(limb(e, "leather", list(path), [4] * len(path), 1).layer())
+    layers.append(e.stamp(ROSE, 32, 91))
+    pack = e.part("canvas", (60, 57, 0), (80, 58, 0), (82.6, 66), (82, 76, 0), (71, 78), (60.6, 76.6, 0), (59, 66))
+    pack.rim(1, 1, 0).rim(1, 2, 0).rim(1, 0, 1).rim(1, 0, 2).rim(3, -1, 0)
+    flap = e.part("canvas", (59, 56, 0), (81, 57, 0), (83, 65.6, 0), (72, 69.4), (58, 66.6, 0))
+    flap.rim(1, 0, 1).rim(3, 0, -1).rim(3, 0, -2).rim(1, 1, 0)
+    roll = Part(e, "cream", e.limb_mask([(60, 52.6), (78, 53.6)], [6.4, 6.4])).rim(1, 0, 1).rim(1, 0, 2).rim(3, 0, -1)
+    layers += [roll.layer(), e.stamp(".1.\n1C1\n.1.", 58.4, 51.6, False, {"1": R["cream"][1], "C": R["cream"][3]}), pack.layer(), flap.layer()]
+    for x in (64.6, 75):
+        layers.append(limb(e, "leather", [(x, 51.4), (x + 0.4, 62), (x, 73)], [2.6, 2.6, 2.6], 1).layer())
+        layers.append(e.stamp("343\n414\n323", x - 1.4, 68))
+    layers.append(e.stamp(BOTTLE, 80, 67, False, hide | dict(zip("gGh", (R["green"][0], R["green"][2], R["green"][3])))))
+    e.pose(0, ox, oy)
+    layers += dogs.knot_ends(e, d) + dogs.bandana(e, d) + dogs.charm(e, d)
+    e.pose(3, ox, oy, (28, 40))
+    return pixel.stack(layers + dogs.head(e, d, dogs.Mood("open", "high", "smile")), palette.LINE_OF)
+
+
+def draw_sophie() -> np.ndarray:
+    d = dogs.SOPHIE
+    e = Easel(W, H, dogs.inks(d.fur, d.glow))
+    ox, oy = 9, 29
+    # She sits like a boulder: a wide chest, two thick legs, tail low on the ground.
+    tail = limb(e, "redbrown", [(82, 117), (89, 122), (93, 118)], [7, 5, 2.6])
+    back = e.part("redbrown", (34, 66), (58, 58), (69, 68), (78, 84), (87, 101), (89.6, 116), (86, 126.4, 0), (40, 126.4, 0), (28, 104), (24, 80))
+    back.strand(1, 12, (74, 72), (88, 96), (92, 126))
+    back.strand(3, 3, (64, 66), (74, 82), (82, 98))
+    thigh = e.part("redbrown", (62, 98), (72, 91), (83, 95), (88.6, 108), (86.6, 122), (78, 126.4, 0), (58, 126.4, 0), (57, 112))
+    thigh.strand(1, 8, (88, 100), (88, 116), (76, 127))
+    thigh.strand(3, 3, (62, 104), (68, 95), (77, 94))
+    layers = [tail.layer(), back.layer(), thigh.layer(), paw(e, "redbrown", 64, 13)]
+    front = e.part("redbrown", (24, 70), (40, 62), (58, 68), (62, 84), (59, 100), (42, 108), (26, 102), (18.6, 88))
+    front.strand(3, 4, (22, 80), (21, 88), (25, 98))
+    front.strand(1, 9, (62, 78), (59, 96), (44, 107))
+    layers.append(front.layer())
+    for x in (29, 51.6):
+        leg = Part(e, "redbrown", e.limb_mask([(x + 1, 92), (x + 0.6, 108), (x, 122)], [16, 13, 12]))
+        leg.rim(3, -1, 0).rim(3, -2, 0)
+        for i in range(1, 4):
+            leg.rim(1, i, 0)
+        layers += [leg.layer(), paw(e, "white", x - 0.4, 13)]
+        layers.append(e.stamp(GREAVE, x - 6, 103, False, {"i": R["iron"][1], "o": R["amber"][1], "Y": R["amber"][3]}))
+    # Tooled breastplate with the sun stone, and brass-edged plates over her shoulder.
+    for path in (((20, 78), (27, 90)), ((62, 74), (52, 90)), ((66, 66), (69, 82), (66, 98))):
+        layers.append(limb(e, "leather", list(path), [5] * len(path), 1).layer())
+    plate = e.part("leather", (21, 80, 0), (40, 76), (60, 79, 0), (58, 90), (50, 100), (40.6, 107, 0), (31, 100), (23, 90))
+    plate.rim(3, -1, 0).rim(1, 1, 0).rim(1, 2, 0).rim(1, 0, 1)
+    scroll = e.stamp(SCROLL, 48.6, 84.6)[..., 3] > 0
+    plate.fill(scroll | pixel.shift(scroll[:, ::-1], -14, 2), R["brass"][2])
+    white = [e.part("white", (20.6, 87), (23.4, 88), (25.4, 95), (23, 99), (20.4, 94)).layer(False), e.part("white", (56, 90), (60, 86), (60.6, 92), (57, 97), (54, 96)).rim(1, 1, 0).layer(False)]
+    shoulder = e.part("leather", (61, 70, 0), (69, 72), (74.6, 80), (75, 90, 0), (67, 87), (61.6, 79))
+    shoulder.rim(R["brass"][2], 1, 0).rim(R["brass"][2], 0, 1).rim(R["brass"][3], 0, -1)
+    layers += white + [shoulder.layer(), plate.layer()]
+    e.pose(0, ox, oy)
+    layers += dogs.knot_ends(e, d) + dogs.bandana(e, d)
+    e.pose()
+    layers.append(e.stamp(dogs.SUN, 35, 88, True))
+    e.pose(2, ox, oy, (28, 40))
+    return pixel.stack(layers + dogs.head(e, d, dogs.Mood("open", "calm", "grin")), palette.LINE_OF)
+
+
+FIGURES = {"ellie": draw_ellie, "champ": draw_champ, "sophie": draw_sophie, "caelen": draw_caelen}
 
 
 def main() -> None:

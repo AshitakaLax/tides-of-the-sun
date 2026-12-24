@@ -342,10 +342,15 @@ STRIPES = [
 ]
 
 
-def body(e: Easel, d: Dog) -> list[np.ndarray]:
-    """Neck, harness, bandana with its knot behind, collar and the charm on the chest."""
+def breadth(d: Dog) -> tuple[int, int]:
+    """How much broader than Champ the dog is at the far and the near side of its neck."""
+    return (0, 0) if d is CHAMP else (-3, 3)
+
+
+def chest(e: Easel, d: Dog) -> list[np.ndarray]:
+    """The neck, the white on the chest and a strap of the harness, for a picture that ends there."""
     champ = d is CHAMP
-    a, b = (0, 0) if champ else (-3, 3)  # Sophie is that much broader at the far and the near side
+    a, b = breadth(d)
     neck = e.part(d.fur, (12, 34), (9 + a, 46), (5 + a, 56), (4 + a, 74, 0), (56 + b, 74, 0), (55 + b, 54), (48 + b, 42), (41, 24))
     neck.strand(1, 12, (54 + b, 44), (52 + b, 58), (48, 74))
     if champ:
@@ -353,12 +358,25 @@ def body(e: Easel, d: Dog) -> list[np.ndarray]:
             neck.strand(0, 2, *path)
     else:
         neck.strand(3, 3, (3, 60), (5, 53), (9, 47))
-    tails = []
-    for path in (((45, 33, 0), (48, 27), (52, 23.6), (57.4, 22.4, 0), (55.6, 28), (49, 34)), ((46, 32.6, 0), (52, 31), (59.4, 35.6, 0), (54, 38.6), (48, 37.4))):
-        tails.append(e.part(d.cloth, *[(x + b * 0.6, *rest) for x, *rest in path]).rim(1, 0, 1).rim(1, 0, 2).rim(3, 0, -1).layer())
     strap = Part(e, "leather", e.strand(5.4, (52 + b, 42), (47 + b, 54), (34, 68), (30, 80)))
     strap.rim(3, -1, 0).rim(1, 1, 0)
     patch = e.part("white", (11.6, 59.4, 0), (16, 60), (21, 65), (22, 73), (17, 73, 0), (13.4, 66))
+    return [neck.layer(), patch.layer(False), strap.layer()]
+
+
+def knot_ends(e: Easel, d: Dog) -> list[np.ndarray]:
+    """The two ends of the bandana, which fly out behind the neck."""
+    _, b = breadth(d)
+    ends = []
+    for path in (((45, 33, 0), (48, 27), (52, 23.6), (57.4, 22.4, 0), (55.6, 28), (49, 34)), ((46, 32.6, 0), (52, 31), (59.4, 35.6, 0), (54, 38.6), (48, 37.4))):
+        ends.append(e.part(d.cloth, *[(x + b * 0.6, *rest) for x, *rest in path]).rim(1, 0, 1).rim(1, 0, 2).rim(3, 0, -1).layer())
+    return ends
+
+
+def bandana(e: Easel, d: Dog) -> list[np.ndarray]:
+    """The bandana with its knot, and the collar over it."""
+    champ = d is CHAMP
+    a, b = breadth(d)
     scarf = e.part(d.cloth, (12.6 + a, 42), (20, 46), (29, 46.4), (37.6, 41.6), (43 + b, 30, 0), (47.6 + b, 32.4), (47 + b, 41), (41, 51.6), (32, 59), (25.6, 67, 0), (18, 60), (12.4 + a, 51))
     scarf.strand(1, 5, (48 + b, 38), (42, 50), (30, 60), (25, 68))
     scarf.strand(1, 1.8, (15 + a, 50), (21, 55), (28, 55))
@@ -366,14 +384,17 @@ def body(e: Easel, d: Dog) -> list[np.ndarray]:
     scarf.strand(3, 2.2, (14 + a, 46), (20, 51), (28, 51.6))
     scarf.strand(3, 2, (45 + b, 36), (40, 46.6), (33, 52))
     knot = e.part(d.cloth, (43.6 + b, 30), (47 + b, 29), (49.4 + b, 32), (48 + b, 35.6), (44.4 + b, 35)).rim(3, 0, -1).rim(1, 0, 1)
-    collar = Part(e, "leather", e.strand(4.6, (10 + a, 38), (15 + a, 43.4), (22, 46.4), (30, 46), (38, 40.4), (43 + b, 28)))
+    collar = Part(e, "leather", e.strand(4.6, (10 - a, 38 - a), (15 + a, 43.4 - a / 3), (22, 46.4), (30, 46), (38, 40.4), (43 + b, 28)))
     collar.rim(3, 0, -1).rim(1, 0, 1)
     studs = [(17, 44.4), (34.4, 43), (39, 38)] if champ else [(15, 43.4), (36, 42), (41, 37)]
     dots = [(*(round(v) for v in e.at(x + i, y + j)), R["brass"][3 - i - j]) for x, y in studs for i in (0, 1) for j in (0, 1)]
-    layers = [tails[0], tails[1], neck.layer(), patch.layer(False), strap.layer(), scarf.layer(), knot.layer(), collar.layer(), e.dots(dots)]
-    if champ:
-        return layers + [e.stamp("23\n.2\n.2", 23, 48, True), e.stamp(MEDAL, 19.6, 51, True)]
-    return layers + [e.stamp(SUN, 19, 52, True)]
+    return [scarf.layer(), knot.layer(), collar.layer(), e.dots(dots)]
+
+
+def charm(e: Easel, d: Dog) -> list[np.ndarray]:
+    if d is CHAMP:
+        return [e.stamp("23\n.2\n.2", 23, 48, True), e.stamp(MEDAL, 19.6, 51, True)]
+    return [e.stamp(SUN, 19, 52, True)]
 
 
 def skull(e: Easel, d: Dog, m: Mood) -> list[np.ndarray]:
@@ -460,16 +481,20 @@ def bust(who: str, m: Mood) -> np.ndarray:
     e = Easel(64, 64, inks(d.fur, d.glow))
     base = 5 if who == "champ" else 3
     e.pose(0, base, 1 - m.chest)
-    layers = body(e, d)
+    layers = knot_ends(e, d) + chest(e, d) + bandana(e, d) + charm(e, d)
     e.pose(-m.bow, base + m.dx, 1 + m.dy, (28, 40))
-    layers += ears(e, d, m.ears) + skull(e, d, m) + muzzle(e, d, m)
+    return pixel.stack(layers + head(e, d, m), palette.LINE_OF)
+
+
+def head(e: Easel, d: Dog, m: Mood) -> list[np.ndarray]:
+    layers = ears(e, d, m.ears) + skull(e, d, m) + muzzle(e, d, m)
     for rows, (x, y) in zip(EYES[m.eyes], d.eyes):
         layers.append(e.stamp(rows, x, y + 8 - len(rows.strip("\n").split("\n"))))
     *brows, up = BROWS[m.brows]
     for rows, (x, y), aside in zip(brows, d.eyes, (0.6, 1)):
         if rows:
             layers.append(e.stamp(rows, x + aside, y - up))
-    return pixel.stack(layers, palette.LINE_OF)
+    return layers
 
 
 DOGS = {"champ": CHAMP, "sophie": SOPHIE}

@@ -220,7 +220,7 @@ MtvttvtM.
 """, 19, 41.6),
 }
 EXTRAS = {
-    "blush": [("rrrr\n.rrr", 16, 39), (".rrrr\nrrrr.", 29, 39)],
+    "blush": [("rrrr\n.rrr", 16, 39), (".rrrr\nrrrr.", 25, 39)],
     "deep blush": [("errer\nrerer\n.rrr.", 16, 39), (".rrer\nrrerr\n.rrrr", 25, 39), ("rrr\nrrr", 21, 39)],
     "sweat": [("..U.\n.UTU\nUTuU\nUuuU\n.UU.", 37, 21)],
     "cold sweat": [("..U.\n.UTU\nUTuU\nUuuU\n.UU.", 37, 25), (".U.\nUTU\nUuU\n.U.", 15, 38)],
@@ -263,7 +263,7 @@ FIST = """
 
 MOODS = {
     "neutral": Mood(),
-    "gentle_smile": Mood("soft", "calm", "smile", bow=-4),
+    "gentle_smile": Mood("soft", "calm", "smile", bow=-7, extras=("blush",)),
     "embarrassed": Mood("aside", "sad", "shy", bow=6, shrug=1, extras=("deep blush", "sweat")),
     "startled": Mood("round", "high", "gasp", bow=-7, dx=1, dy=-1, shrug=2),
     "resolute": Mood("fierce", "low", "firm", bow=3, dx=-1, dy=1),
