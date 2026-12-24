@@ -166,6 +166,10 @@ RIBBONS = {
 }
 RAMPS |= RIBBONS
 for _ramp in RIBBONS.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
 # Lane tessa: her hair, vest, bows, lapels and the ribbon that runs from pink to lilac.
 TESSA = {
     "hair_caramel": ["#4d2623", "#8f5630", "#c28547", "#e6b36a", "#f9dc9f"],
