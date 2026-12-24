@@ -46,6 +46,7 @@ once
   sound element_water
   say ellie determined Wild Call! Anyone down there who can help, please!
   place sea_turtle 15 15 left
+  act sea_turtle swim 0.1
   sound water_splash
   emote caelen surprise
   say caelen startled Something is standing under me. Something is... *lifting*...

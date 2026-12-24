@@ -169,6 +169,8 @@ if !core_verbena_awake
   battle boss_old_clamps
   place boss_old_clamps 14 11 left
   music -
+  wait 0.8
+  act boss_old_clamps freed 0.4
   say - - *The red lights go out. One after another, the old green ones come back on.*
   say ellie joyful_tears There you are. It wasn't your fault. You had something in your head that wasn't yours.
   say - - *Old Clamps folds his claws, very carefully, and sits down.*

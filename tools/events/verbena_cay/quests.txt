@@ -79,7 +79,7 @@ if quest:sq_runaway_shell_bots=0
 event bots_one
 on look map_windmill_rise bot_1
   act champ point_with_paw 1.0
-  say - - *A clay pot on six legs is trying to roll a pumpkin uphill. It beeps when it sees Champ. Champ beeps back, more or less.*
+  say - - *A big green snail shell on six legs is trying to roll a pumpkin uphill. It beeps when it sees Champ. Champ beeps back, more or less.*
   say ellie bright_smile Hello, you. Home time. Bastian's worried about you.
   use bot_1
   sound item_get

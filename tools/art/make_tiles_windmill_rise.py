@@ -9,6 +9,7 @@ import math
 
 import numpy as np
 
+import make_props_verbena as props
 import palette
 import pixel
 from houses import LINE, RAMP, ROOF, House, blend
@@ -326,36 +327,18 @@ def cart() -> np.ndarray:
     return f.done(layers, (15, 14.6, 12, 1.6))
 
 
-BOT = """
-....PpPpPs....
-...pPpPpPs....
-...sssssss....
-....444332....
-..4433aaa332..
-.443aa333a332.
-.43a33aa33a321
-.43a3a33a3a321
-.33a3a3aa3a321
-.333a3333a3221
-bBBBbbbbbbbbbd
-.kEekkEekkkkd.
-.kEekkEekkkd..
-"""
 
 
-def shell_bot(frame: int) -> np.ndarray:
-    """A terracotta shell with a sun panel, a brass rim and short legs. It shifts its feet and blinks."""
-    f = House(1, 1)
-    b, blue, cyan = RAMP["brass"], RAMP["blue"], RAMP["cyan"]
-    ink = palette.keys(**{"0123": "roof"}) | {"2": ROOF[2], "3": blend(ROOF[2], ROOF[3], 0.5), "4": ROOF[3], "a": ROOF[1], "1": blend(ROOF[2], ROOF[1], 0.5),
-                                              "p": blue[2], "P": blue[3], "s": RAMP["steel"][2], "b": b[2], "B": b[3], "d": b[1], "k": b[0]}
-    bob = (0, 0, 1, 0)[frame]
-    ink |= {"E": cyan[1] if frame == 2 else cyan[3], "e": cyan[1] if frame == 2 else cyan[2]}
-    legs = pixel.new(16, 16)
-    for i, x in enumerate((3, 6, 9, 12)):
-        lift = 1 if (frame == 1 and i % 2) or (frame == 3 and not i % 2) else 0
-        pixel.rect(legs, x, 14, 1, 2 - lift, b[3])
-    return f.done([f.layer(legs), f.grid(BOT, ink, 1, 1 + bob)])
+def shell_bots() -> list[list[np.ndarray]]:
+    """The robots of `make_props_verbena.py`, 24x24, in the middle of two tiles by two: loose, then at work."""
+    rows = []
+    for frames in props.bot_states().values():
+        rows.append([])
+        for frame in frames:
+            tile = pixel.new(32, 32)
+            pixel.over(tile, frame, 4, 8)
+            rows[-1].append(tile)
+    return rows
 
 
 def build() -> Page:
@@ -374,7 +357,7 @@ def build() -> Page:
     page.thing("pumpkins_triangle", pumpkins_triangle())
     page.thing("cart", cart())
     page.thing("pumpkins", [[pumpkin_row()]], ["row"])
-    page.thing("shell_bot", [[shell_bot(f) for f in range(4)]])
+    page.thing("shell_bot", shell_bots(), ["loose", "work"])
     return page
 
 

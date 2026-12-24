@@ -33,8 +33,8 @@ trigger turtle_near 10 12 3 1 if=quest:sq_runaway_shell_bots=2
 prop beacon 12 4 1 1 dig_spot:covered if=quest:sq_runaway_shell_bots=3
 scent beacon_scent 12 4 if=quest:sq_runaway_shell_bots=3
 flat beacon_dug 12 4 1 1 dig_spot:dug if=quest:sq_runaway_shell_bots>=4
-prop bots_1 14 4 1 1 shell_bot if=quest:sq_runaway_shell_bots=3
-prop bots_2 9 5 1 1 shell_bot if=quest:sq_runaway_shell_bots=3
-prop bots_3 15 7 1 1 shell_bot if=quest:sq_runaway_shell_bots=3
+prop bots_1 14 4 1 1 shell_bot:loose if=quest:sq_runaway_shell_bots=3
+prop bots_2 9 5 1 1 shell_bot:loose if=quest:sq_runaway_shell_bots=3
+prop bots_3 15 7 1 1 shell_bot:loose if=quest:sq_runaway_shell_bots=3
 look spring 8 14 1 2 if=!quest:sq_runaway_shell_bots>=3
 chest ch_wr_02 18 5

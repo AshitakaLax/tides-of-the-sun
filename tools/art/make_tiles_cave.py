@@ -238,7 +238,7 @@ def build() -> Page:
     page.new_row()
     page.thing("snail", [[things.afloat(things.snail(False, f), f) for f in range(4)]])
     page.thing("snail_asleep", [[things.snail_asleep(f) for f in range(2)]])
-    page.thing("shell_bot", [[rise.shell_bot(f) for f in range(4)]])
+    page.thing("shell_bot", rise.shell_bots(), ["loose", "work"])
     page.thing("siphon_cracked", things.siphon_cracked())
     page.thing("sea_shells", cay.small(things.SHELLS, {"w": "#f7ead2", "p": "#e7a792", "o": "#a8655c", "y": RAMP["coral_gold"][3], "g": RAMP["coral_gold"][2]}, dy=1))
     page.new_row()

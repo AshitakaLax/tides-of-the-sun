@@ -767,7 +767,7 @@ msgid "bots_wait_marrow.1"
 msgstr "Look at them. *Look* at them. The corners are perfect. That's what makes it so insulting."
 
 msgid "bots_one.1"
-msgstr "*A clay pot on six legs is trying to roll a pumpkin uphill. It beeps when it sees Champ. Champ beeps back, more or less.*"
+msgstr "*A big green snail shell on six legs is trying to roll a pumpkin uphill. It beeps when it sees Champ. Champ beeps back, more or less.*"
 
 msgid "bots_one.2"
 msgstr "Hello, you. Home time. Bastian's worried about you."

@@ -4,13 +4,13 @@ extends Control
 
 signal ended(result: String)
 
-const PARTY_SPOTS: Array[Vector2] = [Vector2(192, 130), Vector2(226, 142), Vector2(260, 153), Vector2(296, 164)]
+const PARTY_SPOTS: Array[Vector2] = [Vector2(196, 145), Vector2(228, 152), Vector2(261, 159), Vector2(295, 166)]
 const ENEMY_SPOTS: Dictionary[int, Array] = {
-	1: [Vector2(76, 152)],
-	2: [Vector2(56, 138), Vector2(104, 162)],
-	3: [Vector2(40, 134), Vector2(104, 142), Vector2(60, 166)],
-	4: [Vector2(38, 134), Vector2(100, 136), Vector2(48, 164), Vector2(112, 166)],
-	5: [Vector2(32, 132), Vector2(82, 134), Vector2(132, 136), Vector2(52, 166), Vector2(108, 168)],
+	1: [Vector2(76, 158)],
+	2: [Vector2(50, 146), Vector2(102, 164)],
+	3: [Vector2(36, 146), Vector2(100, 148), Vector2(64, 167)],
+	4: [Vector2(30, 145), Vector2(88, 146), Vector2(56, 167), Vector2(116, 167)],
+	5: [Vector2(24, 145), Vector2(76, 146), Vector2(128, 147), Vector2(48, 167), Vector2(104, 167)],
 }
 const TRIES_IN_A_HURRY: int = 5
 const HURT := Color("#FFF6E0")

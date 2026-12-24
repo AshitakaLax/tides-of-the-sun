@@ -42,6 +42,9 @@ func _open(screen: String) -> void:
 			await _open_battle()
 		"map":
 			await _open_map()
+		"scene":
+			await _open_map()
+			await _open_scene()
 		_:
 			push_error("No screen called '%s'" % screen)
 
@@ -114,8 +117,37 @@ func _open_map() -> void:
 		world.gather(GameMap.point_of(Vector2i(at[0].to_int(), at[1].to_int())), _option("facing") if _option("facing") != "" else "down")
 
 
+## `--shot=scene --event=b03_pier --lines=9 --map=map_cave_landing --beats=b01,b02`: plays a scene as
+## far as its ninth line. The event `sail` is the first voyage.
+func _open_scene() -> void:
+	var world := _main.find_child("WorldScreen", true, false) as WorldScreen
+	for one: PartyMember in GameSession.party.members:
+		one.level = 20
+		one.hp = 999
+	world.player.hurry = true
+	world.dialogue.instant = true
+	world.strategy = func(battle: Battle, who: Fighter) -> BattleCommand:
+		return BattleCommand.make("attack", who, [battle.standing(battle.enemies)[0]])
+	if _option("event") == "sail":
+		world.sail()
+	else:
+		world.player.play(world.event(_option("event")))
+	var left := _option("lines").to_int()
+	for frame: int in 5000:
+		if world.dialogue.visible:
+			left -= 1
+			if left <= 0:
+				return
+			if world.dialogue.is_asking():
+				world.dialogue.choose(0)
+			else:
+				world.dialogue.advance()
+		await _main.get_tree().process_frame
+	push_error("The scene %s has fewer lines" % _option("event"))
+
+
 static func _option(name: String) -> String:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--%s=" % name):
-			return arg.get_slice("=", 1)
+			return arg.trim_prefix("--%s=" % name)
 	return ""

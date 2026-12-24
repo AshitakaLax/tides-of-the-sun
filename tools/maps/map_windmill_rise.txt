@@ -118,11 +118,11 @@ person villager_a 32 14 down if=!static_seen
 person villager_a 18 13 right if=static_seen
 person villager_b 27 20 left if=static_seen
 person bastian 35 18 left if=quest:sq_runaway_shell_bots>=0,!sq_runaway_shell_bots_done
-prop bot_1 30 21 1 1 shell_bot if=quest:sq_runaway_shell_bots=1,!used:bot_1
-prop bot_2 19 15 1 1 shell_bot if=quest:sq_runaway_shell_bots=1,used:bot_1,!used:bot_2
-prop bot_3 7 19 1 1 shell_bot if=quest:sq_runaway_shell_bots=1,used:bot_2,!used:bot_3
-prop bots_home_1 30 20 1 1 shell_bot if=sq_runaway_shell_bots_done
-prop bots_home_2 34 17 1 1 shell_bot if=sq_runaway_shell_bots_done
+prop bot_1 30 21 1 1 shell_bot:loose if=quest:sq_runaway_shell_bots=1,!used:bot_1
+prop bot_2 19 15 1 1 shell_bot:loose if=quest:sq_runaway_shell_bots=1,used:bot_1,!used:bot_2
+prop bot_3 7 19 1 1 shell_bot:loose if=quest:sq_runaway_shell_bots=1,used:bot_2,!used:bot_3
+prop bots_home_1 30 20 1 1 shell_bot:work if=sq_runaway_shell_bots_done
+prop bots_home_2 34 17 1 1 shell_bot:work if=sq_runaway_shell_bots_done
 scent bot_1_scent 30 21 if=quest:sq_runaway_shell_bots=1,!used:bot_1
 scent bot_2_scent 19 15 if=quest:sq_runaway_shell_bots=1,used:bot_1,!used:bot_2
 scent bot_3_scent 7 19 if=quest:sq_runaway_shell_bots=1,used:bot_2,!used:bot_3

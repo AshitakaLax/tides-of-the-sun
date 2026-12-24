@@ -37,13 +37,13 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-48, -64)
 region_enabled = true
-region_rect = Rect2(0, 592, 96, 64)
+region_rect = Rect2(0, 640, 96, 64)
 script = ExtResource("4")
 id = "arch"
 kind = "flat"
 area = Rect2i(12, 2, 6, 1)
 states = PackedStringArray()
-corner = Vector2(0, 592)
+corner = Vector2(0, 640)
 
 [node name="Stands" type="Node2D" parent="."]
 y_sort_enabled = true

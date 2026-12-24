@@ -16,6 +16,6 @@
   "pumpkins_triangle": {"at": [0, 28], "size": [3, 2]},
   "cart": {"at": [3, 28], "size": [2, 1]},
   "pumpkins": {"at": [5, 28], "size": [1, 1], "states": ["row"]},
-  "shell_bot": {"at": [6, 28], "size": [1, 1], "frames": 4}
+  "shell_bot": {"at": [6, 28], "size": [2, 2], "frames": 4, "states": ["loose", "work"]}
  }
 }

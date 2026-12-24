@@ -103,7 +103,8 @@ func _open_the_fog() -> void:
 
 
 func _place_camera() -> void:
-	_sea.position = Vector2(size.x * 0.38 - _skiff.position.x, size.y / 2.0 - 120.0).round()
+	# A little above the middle, so that the dialogue box does not cover the glints.
+	_sea.position = Vector2(size.x * 0.38 - _skiff.position.x, size.y / 2.0 - 150.0).round()
 	var fog := _fog.material as ShaderMaterial
 	fog.set_shader_parameter("light_at", _sea.position + _skiff.position - Vector2(0, 10))
 	fog.set_shader_parameter("radius", _light)

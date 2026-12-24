@@ -37,7 +37,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -32)
 region_enabled = true
-region_rect = Rect2(0, 560, 48, 32)
+region_rect = Rect2(0, 608, 48, 32)
 script = ExtResource("4")
 id = "turtle_in_pool"
 kind = "flat"
@@ -45,7 +45,7 @@ area = Rect2i(6, 12, 3, 1)
 condition = "quest:sq_runaway_shell_bots>=3,!sq_runaway_shell_bots_done"
 frames = 4
 states = PackedStringArray()
-corner = Vector2(0, 560)
+corner = Vector2(0, 608)
 
 [node name="beacon_dug" type="Sprite2D" parent="Flat"]
 use_parent_material = true
@@ -95,7 +95,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -32)
 region_enabled = true
-region_rect = Rect2(0, 560, 48, 32)
+region_rect = Rect2(0, 608, 48, 32)
 script = ExtResource("4")
 id = "turtle"
 kind = "prop"
@@ -103,7 +103,7 @@ area = Rect2i(10, 10, 3, 1)
 condition = "!quest:sq_runaway_shell_bots>=3"
 frames = 4
 states = PackedStringArray()
-corner = Vector2(0, 560)
+corner = Vector2(0, 608)
 
 [node name="turtle_near" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -146,16 +146,16 @@ use_parent_material = true
 position = Vector2(232, 80)
 texture = ExtResource("1")
 centered = false
-offset = Vector2(-8, -16)
+offset = Vector2(-16, -32)
 region_enabled = true
-region_rect = Rect2(96, 528, 16, 16)
+region_rect = Rect2(96, 528, 32, 32)
 script = ExtResource("4")
 id = "bots_1"
 kind = "prop"
 area = Rect2i(14, 4, 1, 1)
 condition = "quest:sq_runaway_shell_bots=3"
 frames = 4
-states = PackedStringArray()
+states = PackedStringArray("loose", "work")
 corner = Vector2(96, 528)
 
 [node name="bots_2" type="Sprite2D" parent="Stands"]
@@ -163,16 +163,16 @@ use_parent_material = true
 position = Vector2(152, 96)
 texture = ExtResource("1")
 centered = false
-offset = Vector2(-8, -16)
+offset = Vector2(-16, -32)
 region_enabled = true
-region_rect = Rect2(96, 528, 16, 16)
+region_rect = Rect2(96, 528, 32, 32)
 script = ExtResource("4")
 id = "bots_2"
 kind = "prop"
 area = Rect2i(9, 5, 1, 1)
 condition = "quest:sq_runaway_shell_bots=3"
 frames = 4
-states = PackedStringArray()
+states = PackedStringArray("loose", "work")
 corner = Vector2(96, 528)
 
 [node name="bots_3" type="Sprite2D" parent="Stands"]
@@ -180,16 +180,16 @@ use_parent_material = true
 position = Vector2(248, 128)
 texture = ExtResource("1")
 centered = false
-offset = Vector2(-8, -16)
+offset = Vector2(-16, -32)
 region_enabled = true
-region_rect = Rect2(96, 528, 16, 16)
+region_rect = Rect2(96, 528, 32, 32)
 script = ExtResource("4")
 id = "bots_3"
 kind = "prop"
 area = Rect2i(15, 7, 1, 1)
 condition = "quest:sq_runaway_shell_bots=3"
 frames = 4
-states = PackedStringArray()
+states = PackedStringArray("loose", "work")
 corner = Vector2(96, 528)
 
 [node name="spring" type="Sprite2D" parent="Stands"]
