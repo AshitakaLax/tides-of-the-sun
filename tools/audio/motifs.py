@@ -67,3 +67,10 @@ CORIN_TUNE_A = f"""{CORIN_HOOK} | A5:2 F5:1 C6:2 A5:1 | G5:2 E5:1 C5:1 E5:1 G5:1
 CORIN_CHORDS_B = "Am | Em | F | C | Dm7 | G | C | Cadd9"
 CORIN_TUNE_B = f"""C6:2 A5:1 E5:1 A5:1 C6:1 | B5:2 G5:1 E5:3 | A5:2 F5:1 C5:1 F5:1 A5:1 | G5:2 E5:1 C5:3 |
     F5:1 E5:1 D5:1 A5:2 F5:1 | G5:1 F5:1 D5:1 B5:2 G5:1 | {CORIN_HOOK} | {CORIN_LEAN}"""
+
+# The tune of Mistwood goes up like the stone stairs there. Every bar takes three steps, waits, and
+# jumps a fourth, and each stair begins higher than the last. It ends on the high C and does not come
+# down again. It fits over VERBENA_CHORDS and beside the tunes of the other islands, as b26 needs.
+# `mus_fernhollow` hums it.
+MISTWOOD_TUNE = """G4:.5 C5:.5 E5:1.5 D5:.5 G5:1 | A4:.5 C5:.5 F5:1.5 E5:.5 A5:1 | G5:2.5 E5:.5 C5:1 | D5:3 -:1 |
+    C5:.5 E5:.5 A5:1.5 G5:.5 E6:1 | C6:1.5 A5:.5 F5:1 A5:1 | G5:1 C6:1 D6:1.5 B5:.5 | C6:3 -:1"""

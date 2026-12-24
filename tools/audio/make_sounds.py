@@ -959,6 +959,27 @@ def stamp() -> np.ndarray:
                (0.25, 0.12 * grains(size(0.09), 14, 2500, 6000, 0.002, "slip")))
 
 
+# --- Mistwood Isle: weather ---------------------------------------------------------------
+
+def rain() -> np.ndarray:
+    """A warm shower on broad leaves: a soft wash, drops that pat on leaves, and a few that gather
+    on a tip before they fall. A 6 s loop."""
+    n = size(6)
+    wash = ring_noise(n, dsp.band(1500, 0.45), dsp.low(4200), seed="rain far") * (0.85 + 0.3 * wave(n, 1, 0.2))
+    warm = ring_noise(n, dsp.band(520, 0.6), dsp.low(1200), seed="rain warm") * (0.85 + 0.3 * wave(n, 2, 0.55))
+    rng, pats = seeded("rain leaves"), []
+    for _ in range(420):
+        m = size(0.06)
+        f = 380 * (1500 / 380) ** rng.random()
+        leaf = np.sin(2 * np.pi * f * times(m) * (1 + 0.15 * fall(m, 0.004))) * fall(m, 0.004 + 3.5 / f) * rise(m, 0.0012)
+        pats.append((6 * rng.random(), 0.25 * rng.pareto(3.2) * leaf))
+    drops = [(at, level * strike("drip", note, 0.16)) for at, note, level in
+             ((0.55, "A4", 0.8), (1.35, "D5", 0.5), (2.6, "F#4", 0.9), (3.15, "B4", 0.45), (4.3, "A4", 0.6),
+              (5.2, "E5", 0.4))]
+    patter = np.tanh(ring(n, *pats) * 1.4)
+    return 0.085 * wash + 0.075 * warm + 1.1 * patter + 0.5 * ring(n, *drops)
+
+
 # --- list ---------------------------------------------------------------------------------
 
 SOUNDS: tuple[Callable[[], np.ndarray], ...] = (
@@ -971,9 +992,10 @@ SOUNDS: tuple[Callable[[], np.ndarray], ...] = (
     status_guard_break, status_blind, status_sleep, status_bound,
     step_metal, gears, winch, neon_buzz, coin, sea_sync, sails, bells, tram, ship_horn, lever, valve, water_level,
     kitten, parrot, note_1, note_2, note_3, awning_bounce, awning_tear, parcel, stamp, crane_hook, cargo, cheer,
-    race_tick, fountain, vault)
+    race_tick, fountain, vault,
+    rain)
 
-LOOPS = {"dogs_snore", "water_drip", "surf", "wind", "windmill", "static_hum"}
+LOOPS = {"dogs_snore", "water_drip", "surf", "wind", "windmill", "static_hum", "rain"}
 
 # Most effects are made at the -14 LUFS of docs/ASSET_LAYOUT.md. These are quieter on purpose,
 # because they repeat many times a minute or lie under the music.
@@ -986,7 +1008,8 @@ QUIETER = {"text_tick": -26.0, "menu_move": -20.0, "menu_cancel": -17.0, "menu_c
            "note_3": -17.0, "coin": -17.0, "gears": -16.0, "winch": -17.0, "lever": -17.0, "valve": -18.0,
            "water_level": -17.0, "tram": -18.0, "sails": -17.0, "ship_horn": -16.0, "kitten": -17.0,
            "parrot": -16.0, "stamp": -16.0, "parcel": -16.0, "vault": -17.0, "awning_bounce": -16.0,
-           "cheer": -16.0}
+           "cheer": -16.0,
+           "rain": -26.0}
 
 
 def target(name: str) -> float:
