@@ -53,6 +53,12 @@ func play(event: StoryEvent) -> void:
 					answers.append(tr(event.steps[at][2]))
 					at += 1
 				at = _label(event, labels[await world.dialogue.ask(_speaker(step[1]), step[2], tr(step[3]), answers)])
+			"chart":
+				if not await world.open_chart():
+					at = _label(event, step[1])
+			"notes":
+				if not await world.play_bells(step[1]):
+					at = _label(event, step[2])
 			"label":
 				pass
 			_:
@@ -154,6 +160,7 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"drain":
 			await _drain(step[1].to_float(), step[2].to_float())
 			world.scene_drain = step[1].to_float()
+			world.show_moods()
 		"night":
 			await _night(step[1].to_float(), step[2].to_float())
 		"vault":
@@ -204,6 +211,8 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 			_changed = true
 		"sail":
 			await world.sail()
+		"race":
+			await world.run_race()
 		"rest":
 			GameSession.party.restore()
 			Sound.play("heal")

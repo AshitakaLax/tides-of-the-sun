@@ -150,7 +150,11 @@ CORIN = {
 }
 RAMPS |= CORIN
 for _ramp in CORIN.values():
-# Lane "effects": Tessa's ribbon runs from pink to lilac, her teacup bear is honey brown, and the
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# Tessa's ribbon runs from pink to lilac, her teacup bear is honey brown, and the
 # walls of Port Brass are coral, cream and mint.
 RIBBONS = {
     "ribbon_pink": ["#6b2f5c", "#c05a92", "#ee93b8", "#ffc9d8", "#fff4f6"],

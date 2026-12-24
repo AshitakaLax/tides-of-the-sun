@@ -4,6 +4,8 @@ extends Control
 
 const SHEET := "res://assets/ui/sync_gauge.png"
 const BAR := Vector2(96, 16)
+## The part of the picture that fills, between the two knots.
+const WATER := Vector2(16, 80)
 
 var _name: String = ""
 var _share: float = 0.0
@@ -30,5 +32,5 @@ func _draw() -> void:
 	draw_string(get_theme_default_font(), Vector2(0, 9), _name, HORIZONTAL_ALIGNMENT_CENTER, size.x, 11, Color("#FFC764"))
 	draw_texture_rect_region(sheet, Rect2(at, BAR), Rect2(Vector2.ZERO, BAR))
 	var row := 2 if _share > 0.9 and Time.get_ticks_msec() % 300 < 150 else 1
-	var filled := roundf(BAR.x * _share)
+	var filled := BAR.x if _share >= 1.0 else roundf(lerpf(WATER.x, WATER.y, _share))
 	draw_texture_rect_region(sheet, Rect2(at, Vector2(filled, BAR.y)), Rect2(0, row * BAR.y, filled, BAR.y))

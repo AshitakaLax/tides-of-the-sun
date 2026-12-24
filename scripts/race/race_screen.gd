@@ -255,7 +255,7 @@ func _draw_house(piece: RaceRun.Piece, i: int) -> void:
 
 func _draw_awning(piece: RaceRun.Piece) -> void:
 	var good := piece.kind == "good"
-	var at := Vector2(piece.left, piece.top - (7 if good else 9))
+	var at := Vector2(piece.left, piece.top - (8 if good else 9))
 	var frame := int(_time / 0.25) % 4
 	var state := 0
 	if piece.touched >= 0.0 and (not good or piece.touched < 0.4):

@@ -10,6 +10,10 @@ const MENU := preload("res://scenes/menu/menu_screen.tscn")
 const SAVE := preload("res://scenes/menu/save_screen.tscn")
 const SHOP := preload("res://scenes/menu/shop_screen.tscn")
 const VOYAGE := preload("res://scenes/voyage/voyage_screen.tscn")
+const CHART := preload("res://scenes/ship/chart_screen.tscn")
+const SAILING := preload("res://scenes/ship/sailing_screen.tscn")
+const RACE := preload("res://scenes/race/race_screen.tscn")
+const BELLS := preload("res://scenes/ui/bell_pad.tscn")
 const RUN_SPEED: float = 120.0
 ## Half of the box around the feet that has to fit between solid cells.
 const FOOT := Vector2(5, 3)
@@ -17,11 +21,22 @@ const FOLLOW_STEPS: int = 9
 const SMELL_CELLS: int = 9
 const TALKABLE: PackedStringArray = ["person", "chest", "prop", "look", "save", "lever", "vault"]
 const TALK_THROUGH: PackedStringArray = ["counter"]
-## Where the Static has been: the flag that brings it, the flag that ends it.
-const STATIC: Dictionary[String, PackedStringArray] = {
-	"verbena_cay": ["static_seen", "core_verbena_awake"],
+## How much color the Static has taken, by map or by island: a condition and a share. The first that
+## fits counts. The Undertow is dark enough by itself.
+const STATIC: Dictionary[String, Array] = {
+	"verbena_cay": [["static_seen,!core_verbena_awake", 0.6]],
+	"brass_quay": [["!corin_joined", 0.12], ["!core_port_brass_awake", 0.4]],
+	"map_brass_quay_terraces": [["!core_port_brass_awake", 0.55]],
+	"map_odalys_shop": [["!core_port_brass_awake", 0.55]],
+	"map_port_brass_spit": [["!core_port_brass_awake", 0.3]],
+	"map_port_brass_hills": [["!core_port_brass_awake", 0.3]],
 }
 const STATIC_DRAIN: float = 0.6
+## From here on people are Quieted and the music is the slow one.
+const QUIET_FROM: float = 0.35
+## Every second visit to this town is a neon night, once its core is awake.
+const NEON_TOWN: String = "brass_quay"
+const NEON_FLAG: String = "core_port_brass_lent"
 const QUIET_MUSIC: Dictionary[String, String] = {"mus_verbena_cay": "mus_verbena_quiet"}
 const STEP_SOUNDS: Dictionary[String, String] = {
 	"s": "step_sand", "g": "step_grass", "w": "step_wood", "t": "step_stone", "~": "step_water", "m": "step_metal",
@@ -135,6 +150,7 @@ func set_map(map_id: String, spawn: String) -> void:
 	dark.color = map.surround
 	dark.material = map.material
 	_stand_people()
+	_count_evening(GameSession.map, map_id)
 	GameSession.map = map_id
 	GameSession.spawn = spawn
 	if Content.map(map_id).kind == "field":
@@ -159,17 +175,29 @@ func refresh() -> void:
 	for walker: Walker in party:
 		if CastArt.is_cast(walker.id):
 			walker.set_sheet(CastArt.field(walker.id))
-	for thing: MapThing in map.things:
-		if thing.walker != null and thing.kind == "person":
-			thing.walker.first_row = 4 if is_quieted(thing.id) else 0
-			thing.walker.look(thing.walker.facing)
-	var drain := STATIC_DRAIN if is_drained() else 0.0
-	set_drain(scene_drain if scene_drain != null else drain)
+	show_moods()
+	set_drain(drain_here())
 	set_night(scene_night if scene_night != null else 1.0 if map.is_dark() else 0.0)
 	var music := map.special_music()
 	if music == "":
 		music = QUIET_MUSIC.get(map.music, map.music) if is_drained() else map.music
 	Sound.music(scene_music if scene_music != null else music)
+
+
+## Whoever is Quieted looks so.
+func show_moods() -> void:
+	for thing: MapThing in map.things:
+		if thing.walker != null and thing.kind == "person":
+			thing.walker.first_row = 4 if is_quieted(thing.id) else 0
+			thing.walker.look(thing.walker.facing)
+
+
+## Every second visit to Brass Quay is a neon night. Coming up from the Undertow is no visit.
+func _count_evening(from: String, to: String) -> void:
+	var before := Content.map(from)
+	if (Content.map(to).settlement == NEON_TOWN and before.settlement != NEON_TOWN and before.kind != "dungeon"
+			and before.kind != "boss room" and GameSession.has_flag(NEON_FLAG)):
+		GameSession.dials["night"] = 1 - (GameSession.dials.get("night", 0) as int)
 
 
 ## What may happen once per visit to a settlement may happen again after leaving it.
@@ -179,14 +207,27 @@ func _forget_visit() -> void:
 			GameSession.used.erase(name)
 
 
+## How much of the color is gone here: what a scene says, or else what the story says.
+func drain_here() -> float:
+	if scene_drain != null:
+		return scene_drain
+	var place := Content.map(map.id)
+	for where: String in [map.id, place.settlement, place.island]:
+		for row: Array in STATIC.get(where, []):
+			if Conditions.met(row[0] as String):
+				return row[1]
+		if STATIC.has(where):
+			return 0.0
+	return 0.0
+
+
 func is_drained() -> bool:
-	var flags: PackedStringArray = STATIC.get(Content.map(map.id).island, PackedStringArray())
-	return flags.size() == 2 and GameSession.has_flag(flags[0]) and not GameSession.has_flag(flags[1])
+	return drain_here() >= QUIET_FROM
 
 
 ## Whether the Static has taken somebody's will. Who that is stands in the settlement documents.
 func is_quieted(id: String) -> bool:
-	return is_drained() and QuietPeople.IDS.has(id)
+	return is_drained() and QuietPeople.has(map.id, id)
 
 
 func set_drain(amount: float, heart: Vector2 = Vector2.ZERO, radius: float = 0.0) -> void:
@@ -659,6 +700,60 @@ func sail() -> void:
 	await voyage.sail(self)
 	await curtain(1.0, 0.8)
 	voyage.queue_free()
+
+
+## Where the Windrunner lies: the dial `ship_at` counts the islands of the chart, and 0 is Port Brass,
+## where she was found.
+static func ship_island() -> String:
+	var at: int = GameSession.dials.get("ship_at", 0)
+	return ChartScreen.ISLANDS.keys()[at - 1] if at > 0 else "port_brass"
+
+
+## Lets the player pick an island and sails there. False when the ship stays.
+func open_chart() -> bool:
+	var chart := CHART.instantiate() as ChartScreen
+	overlay.add_child(chart)
+	var island := await chart.pick(ship_island())
+	chart.queue_free()
+	if island == "":
+		return false
+	await curtain(1.0, 0.4)
+	var sailing := SAILING.instantiate() as SailingScreen
+	sailing.hurry = player.hurry
+	overlay.add_child(sailing)
+	await curtain(0.0, 0.4)
+	await sailing.sail(map.is_dark())
+	await curtain(1.0, 0.4)
+	sailing.queue_free()
+	GameSession.dials["ship_at"] = ChartScreen.ISLANDS.keys().find(island) + 1
+	await curtain(0.0, 0.4)
+	return true
+
+
+func run_race() -> void:
+	await curtain(1.0, 0.4)
+	var race := RACE.instantiate() as RaceScreen
+	race.hurry = player.hurry
+	overlay.add_child(race)
+	await curtain(0.0, 0.4)
+	var result: Array = await race.over
+	await curtain(1.0, 0.4)
+	race.queue_free()
+	GameSession.dials["race_seconds"] = ceili(result[0])
+	GameSession.dials["race_parcels"] = result[1]
+	await curtain(0.0, 0.4)
+
+
+## True when the player played the tune back.
+func play_bells(tune: String) -> bool:
+	var pad := BELLS.instantiate() as BellPad
+	overlay.add_child(pad)
+	var notes := PackedInt32Array()
+	for note: String in tune:
+		notes.append(note.to_int())
+	var right: bool = await pad.play(notes)
+	pad.queue_free()
+	return right
 
 
 ## Gives every person and enemy of the map a body.

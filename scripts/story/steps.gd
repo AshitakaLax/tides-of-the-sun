@@ -49,6 +49,12 @@ const KNOWN: Dictionary[String, Array] = {
 	"battle": ["fight", "how?"],
 	"goto": ["map", "spawn"],
 	"sail": [],
+	# The sea chart. The ship goes where the player says; the label is for "nowhere".
+	"chart": ["label"],
+	# The Great Canopy Race. Leaves its result in the dials `race_seconds` and `race_parcels`.
+	"race": [],
+	# A bird sings notes 1 to 3, as in `notes 213`, and the player plays them back, or gives up.
+	"notes": ["tune", "label"],
 	"rest": [], "tea": ["hp"], "respawn": [],
 	"shop": ["shop"], "inn": ["settlement"], "save": [],
 	"call": ["event"],

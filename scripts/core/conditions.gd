@@ -6,6 +6,7 @@ extends RefCounted
 ##     used:mouth_log                      something on a map was used
 ##     quest:sq_runaway_shell_bots=2       exactly two steps are done; `>=` means at least
 ##     party:champ   item:it_mango         somebody is with us, something is in the bag
+##     bench:tessa                         somebody is with us, but does not walk with Ellie
 ##     marks:10   map:map_old_mill         at least that much money, standing on that map
 ##     dial:canal_water=1                  a lever or valve stands there; `>=` means at least
 ##     night                               a neon night in Brass Quay, or a scene that plays at night
@@ -40,7 +41,7 @@ static func problems(list: String) -> PackedStringArray:
 				known = name.is_valid_int()
 			"map":
 				known = Content.has("maps", name)
-			"party":
+			"party", "bench":
 				known = Content.has("characters", name)
 			"item":
 				known = Content.has("items", name) or Content.has("key_items", name) or Content.has("gear", name)
@@ -70,7 +71,9 @@ static func _is_true(word: String) -> bool:
 		"map":
 			return GameSession.map == name
 		"party":
-			return GameSession.party.member(name) != null
+			return GameSession.party.has(name)
+		"bench":
+			return GameSession.party.has(name) and not GameSession.party.walkers().has(GameSession.party.member(name))
 		"item":
 			return GameSession.bag.count_of(name) > 0
 	push_error("Unknown condition " + word)
