@@ -65,7 +65,7 @@ event b07_canal
 on enter map_undertow_canal
 if !core_port_brass_awake
 once
-  camera 20 18 1.8
+  camera 20 22 1.8
   say - - *Beyond the last wheel there is a street of black water, with a bridge that ends in the middle.*
   say ellie neutral The water's at the wrong height. All the bridges are... either under it or over it.
   say corin neutral Two valves, one up, one down. Low, middle, high. My... Somebody told me about it once.
@@ -143,7 +143,8 @@ if corin_joined,!core_port_brass_awake
   sound crane_hook
   shake 0.8
   say - - *Above the well, half of the ceiling is missing. Something has reached down through the hole from the docks, hand over hand, like somebody feeling for a coin under a bed.*
-  place boss_crane_colossus 9 11 right
+  place boss_crane_colossus 9 12 right
+  camera 13 14 0.8
   sound cargo
   shake 0.5
   say tessa pouting That's *Big Nella!* That's crane number four! She's never hurt *anybody!*
@@ -159,14 +160,14 @@ if corin_joined,!core_port_brass_awake
   label same
   battle boss_crane_colossus
   music -
-  place boss_crane_colossus 9 11 right
+  place boss_crane_colossus 9 12 right
   place corin 13 13 left
   place caelen 15 14 left
   place ellie 15 16 up
   place tessa 17 13 left
   place champ 13 16 up
   place sophie 17 16 up
-  camera 13 11 0.1
+  camera 13 14 0.1
   say - - *The big lamp flickers. The crane sways, and her last hook comes loose. It swings out wide and low, and Corin has his back to it.*
   sound crane_hook
   with walk caelen 12 13 220
@@ -218,11 +219,11 @@ if corin_joined,!core_port_brass_awake
   place odalys 5 7 right
   place tessa 7 9 up
   place ellie 8 10 up
-  place corin 11 9 left
+  place corin 12 8 left
   place caelen 10 7 left
-  place champ 9 11 up
-  place sophie 11 11 up
-  camera 7 6 0.1
+  place champ 6 10 up
+  place sophie 10 10 up
+  camera 7 11 0.1
   fade in 0.8
   say odalys - Why is it so *late?* Why is it dark out? Who's folded all these ribbons?
   say tessa teary Mama?
@@ -240,10 +241,10 @@ if corin_joined,!core_port_brass_awake
   place tessa 9 8 down
   place ellie 11 8 down
   place caelen 12 9 left
-  place corin 12 10 left
-  place champ 8 11 up
-  place sophie 10 11 up
-  camera 9 7 0.1
+  place corin 10 8 down
+  place champ 8 10 right
+  place sophie 10 10 up
+  camera 9 11 0.1
   fade in 0.6
   say - - *There is fish pie, and fried plantain, and another fish pie. Between them they tell her everything. Corin tells the funny parts.*
   say ellie neutral It'll stay warm down there for a season, my gran says. If somebody *lends* it. If we took it, it'd go cold as a stone.

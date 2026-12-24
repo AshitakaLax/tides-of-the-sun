@@ -30,6 +30,8 @@ const KNOWN: Dictionary[String, Array] = {
 	# The picture
 	"camera": ["col", "row", "seconds"],
 	"camera_home": ["seconds"],
+	# Where the dialogue box stands, `top` or `bottom`, until the scene ends or moves to another map.
+	"box": ["edge"],
 	"fade": ["way", "seconds?"],
 	"shake": ["seconds"],
 	"drain": ["amount", "seconds"],

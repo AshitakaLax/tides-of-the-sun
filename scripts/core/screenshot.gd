@@ -192,6 +192,14 @@ func _open_scene() -> void:
 		world.player.play(world.event(_option("event")))
 	var left := _option("lines").to_int()
 	for frame: int in 5000:
+		# Nobody plays: the race is won in time, and the bird is content.
+		for screen: Node in world.overlay.get_children():
+			if screen is RaceScreen:
+				(screen as RaceScreen).run.seconds = 71.4
+				(screen as RaceScreen).run.caught = RaceRun.PARCELS
+				(screen as RaceScreen).run.finished = true
+			elif screen is BellPad and not screen.is_queued_for_deletion():
+				(screen as BellPad).over.emit(true)
 		if world.dialogue.visible:
 			left -= 1
 			if left <= 0:

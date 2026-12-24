@@ -73,6 +73,7 @@ once
   camera 15 9 1.6
   say - - *At the last berth, as far from the town as it is possible to be, something very large is asleep under canvas.*
   say ellie joyful_tears Is that a *ship?*
+  camera 15 13 0.9
   say - - *Corin has stopped at the end of the dock, where the boards begin to move with the water. He does not put his foot on them.*
   place mags_bellamy 27 12 left
   walk mags_bellamy 21 12 60
@@ -110,6 +111,7 @@ once
   fade in 1.0
   say - - *She is a brigantine, small and quick, with a paddle wheel folded against each side. The brass has been polished. Her name is on the bow, in somebody's best handwriting: Windrunner.*
   say tessa huge_grin She's *beautiful!* Whose is she?
+  camera 14 13 0.9
   say corin guarded My brother's.
   wait 0.6
   say corin neutral He was a harbor pilot. Dario. He's dead. He'd have liked you, he'd have charged you double.
@@ -130,7 +132,7 @@ once
   place sophie 28 12 left
   place mags_bellamy 21 11 right
   place corin 12 9 right
-  camera 21 9 0.1
+  camera 21 13 0.1
   fade in 0.8
   say mags_bellamy - It never fitted anything I had. Round here, see? Like an egg cup.
   say tessa determined Gently. *Gently!* I *signed* for that!
@@ -141,7 +143,7 @@ once
   shake 1.0
   say - - *The core settles in as if it had been made for the place. Something turns over. Then, on both sides of the ship, the paddles begin to move.*
   say mags_bellamy - ...Well, *there* you are. Hello, my lovely.
-  camera 9 9 1.4
+  camera 9 13 1.4
   walk corin 7 9 40
   look corin up
   say - - *The wheel starts to swing. Without thinking, Corin puts out a hand and catches it. He takes hold with the other one. He stands there as though he had never let go.*
@@ -165,6 +167,7 @@ once
   place lantern_man 5 17 up
   place corin-2 5 12 down
   camera 6 14 0.1
+  box top
   fade in 1.2
   say - - *That night, when the others are asleep, somebody walks out to the end of the pier.*
   walk corin-2 5 15 40

@@ -147,13 +147,13 @@ once
   say tessa wink That's just Corin. He's always leaning on something. Come *on!*
   goto map_brass_quay_plaza from_terraces dark
   music mus_theme_corin
-  place corin 32 32 left
-  place ellie 30 32 right
-  place champ 29 33 right
-  place sophie 27 33 right
-  place caelen 28 31 right
-  place tessa 30 30 right
-  camera 30 30 0.1
+  place corin 32 31 left
+  place ellie 30 31 right
+  place champ 28 31 right
+  place sophie 26 31 right
+  place caelen 28 29 right
+  place tessa 30 29 right
+  camera 30 33 0.1
   fade in 0.6
   act corin lean_on_post 1.6
   say corin crooked_grin Eight out of ten. You trod on a cake.
@@ -173,13 +173,13 @@ once
   say ellie neutral What do I owe you?
   say corin crooked_grin Nothing. Don't tell anybody, I've a reputation.
   fade out 0.5
-  place corin 25 25 left
+  place corin 25 24 left
   place caelen 21 24 right
-  place ellie 23 26 up
-  place champ 22 27 up
-  place sophie 24 27 up
-  place tessa 26 26 left
-  camera 23 24 0.1
+  place ellie 23 25 up
+  place champ 21 26 up
+  place sophie 24 26 up
+  place tessa 26 25 left
+  camera 23 27 0.1
   fade in 0.5
   say corin crooked_grin And you, with the shield. I had a fine view from down here. You fight well, for someone who fell in the fountain.
   say caelen neutral I didn't fall in the fountain.

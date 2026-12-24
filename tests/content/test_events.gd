@@ -91,6 +91,8 @@ func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String)
 		"act":
 			if CastArt.is_cast(word):
 				check(Content.character(word).special_animations.has(step[2]), at + word + " cannot " + step[2])
+		"box":
+			check(word in ["top", "bottom"], at + "the box stands at the top or the bottom, not " + word)
 		"emote":
 			check(Steps.EMOTES.has(step[2]), at + "emote " + step[2])
 		"effect":

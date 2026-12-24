@@ -1184,6 +1184,64 @@ frames = 4
 states = PackedStringArray()
 corner = Vector2(0, 416)
 
+[node name="crew_lights" type="Sprite2D" parent="Stands"]
+position = Vector2(288, 512)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-32, -16)
+region_enabled = true
+region_rect = Rect2(0, 432, 64, 16)
+script = ExtResource("5")
+id = "crew_lights"
+kind = "stand"
+area = Rect2i(16, 31, 4, 1)
+condition = "used:lanterns_proud"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+glows = true
+frames = 4
+states = PackedStringArray()
+corner = Vector2(0, 432)
+
+[node name="home_lights" type="Sprite2D" parent="Stands"]
+position = Vector2(344, 480)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -16)
+region_enabled = true
+region_rect = Rect2(0, 448, 16, 16)
+script = ExtResource("5")
+id = "home_lights"
+kind = "stand"
+area = Rect2i(21, 29, 1, 1)
+condition = "used:lanterns_proud"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+glows = true
+frames = 4
+states = PackedStringArray()
+corner = Vector2(0, 448)
+
 [node name="npc_old_siro" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(184, 304)

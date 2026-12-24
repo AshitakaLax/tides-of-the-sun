@@ -32,8 +32,8 @@ once
   place caelen 19 33 up
   place corin 21 32 left
   place champ 16 34 up
-  place sophie 20 34 up
-  camera 18 31 0.1
+  place sophie 15 33 up
+  camera 18 35 0.1
   use lanterns_proud
   fade in 0.8
   say - - *There is one blue lantern for each of them. There are two small ones, low down, where a dog can see them.*

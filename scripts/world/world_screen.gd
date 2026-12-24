@@ -41,7 +41,11 @@ const QUIET_MUSIC: Dictionary[String, String] = {"mus_verbena_cay": "mus_verbena
 const STEP_SOUNDS: Dictionary[String, String] = {
 	"s": "step_sand", "g": "step_grass", "w": "step_wood", "t": "step_stone", "~": "step_water", "m": "step_metal",
 }
-## What the party looks like at night. The map is darkened by its shader.
+## Scenes in these places may push the floor up, so that the dialogue box covers the dark below the
+## room and not the people in it.
+const INDOORS: PackedStringArray = ["interior", "dungeon", "boss room"]
+const BOX_HEIGHT: float = 124.0
+## What people look like at night. The map is darkened by its shader.
 const NIGHT_TINT := Color(0.5, 0.55, 0.84)
 
 @onready var view: Node2D = $View
@@ -62,6 +66,8 @@ var shake: float = 0.0
 ## Music and drained color a scene asked for. Until it ends they win over what the map would have.
 var scene_music: Variant = null
 var scene_drain: Variant = null
+## A scene wants the dialogue box at the upper edge.
+var box_at_top: bool = false
 ## How much of the color is missing on the screen right now.
 var drain_shown: float = 0.0
 var scene_night: Variant = null
@@ -244,8 +250,11 @@ func set_drain(amount: float, heart: Vector2 = Vector2.ZERO, radius: float = 0.0
 
 func set_night(amount: float) -> void:
 	(map.material as ShaderMaterial).set_shader_parameter("night", amount)
-	for walker: Walker in party:
+	for walker: Walker in party + player.guests():
 		walker.modulate = Color.WHITE.lerp(NIGHT_TINT, amount)
+	for thing: MapThing in map.things:
+		if thing.walker != null:
+			thing.walker.modulate = Color.WHITE.lerp(NIGHT_TINT, amount)
 
 
 # --- Walking -------------------------------------------------------------------------------
@@ -793,9 +802,6 @@ func _stand_people() -> void:
 			thing.walker.set_prop("res://assets/enemies/field_%s.png" % Content.encounter(thing.id).groups[0].enemy)
 			thing.walker.position = thing.position - Vector2(0, 2)
 			map.stands.add_child(thing.walker)
-		else:
-			continue
-		thing.walker.use_parent_material = true
 
 
 # --- What the player sees ------------------------------------------------------------------
@@ -818,10 +824,11 @@ func _place_camera() -> void:
 	var center: Vector2 = camera if camera != null else ellie().position - Vector2(0, 8)
 	var corner := Vector2.ZERO
 	for axis: int in 2:
-		if whole[axis] <= shown[axis]:
-			corner[axis] = (whole[axis] - shown[axis]) / 2.0
-		else:
-			corner[axis] = clampf(center[axis] - shown[axis] / 2.0, 0.0, whole[axis] - shown[axis])
+		var least := minf(0.0, (whole[axis] - shown[axis]) / 2.0)
+		var most := maxf(least, whole[axis] - shown[axis])
+		if axis == 1 and camera != null and INDOORS.has(Content.map(map.id).kind):
+			most = maxf(most, whole.y - shown.y + BOX_HEIGHT)
+		corner[axis] = clampf(center[axis] - shown[axis] / 2.0, least, most)
 	if shake > 0.0:
 		corner += Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake
 	view.position = -corner.round()
@@ -832,7 +839,7 @@ func _place_camera() -> void:
 func _place_dialogue() -> void:
 	if dialogue.visible and map != null and not party.is_empty():
 		var follows := camera == null and overlay.get_child_count() == 0
-		dialogue.stand_at_top(follows and ellie().position.y + view.position.y > size.y - 72.0)
+		dialogue.stand_at_top(box_at_top or follows and ellie().position.y + view.position.y > size.y - 72.0)
 
 
 func _show_prompt() -> void:

@@ -83,12 +83,17 @@ func _end_scene() -> void:
 	_send_home()
 	world.camera = null
 	world.scene_music = null
+	world.box_at_top = false
 	world.scene_drain = null
 	world.scene_night = null
 	world.refresh()
 	if not world.walks_as_it_should():
 		world.gather(world.ellie().position, world.ellie().facing)
 	await world.curtain(0.0, RESTS["fade"])
+
+
+func guests() -> Array[Walker]:
+	return _guests.values()
 
 
 ## Somebody an event can talk about: a member of the party, a guest or a person of the map.
@@ -148,6 +153,8 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 			world.gather(world.ellie().position, world.ellie().facing)
 		"camera":
 			await _camera(GameMap.point_of(Vector2i(step[1].to_int(), step[2].to_int())), step[3].to_float())
+		"box":
+			world.box_at_top = step[1] == "top"
 		"camera_home":
 			await _camera(world.ellie().position - Vector2(0, 8), step[1].to_float())
 			world.camera = null
@@ -212,6 +219,7 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 			_clear_guests()
 			world.scene_drain = null
 			world.scene_night = null
+			world.box_at_top = false
 			await world.enter(step[1], step[2], step.size() > 3 and step[3] == "dark")
 			_moved = true
 			_changed = true
@@ -278,6 +286,7 @@ func _place(who: String, cell: Vector2i, dir: String) -> void:
 		else:
 			walker.set_prop("res://assets/enemies/field_%s.png" % name)
 		_guests[who] = walker
+		walker.modulate = world.ellie().modulate
 		world.map.stands.add_child(walker)
 	walker.visible = true
 	walker.position = GameMap.point_of(cell)

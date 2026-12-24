@@ -387,11 +387,37 @@ def crew_lanterns(frame: int) -> np.ndarray:
     layers.append(f.limb([(2, 2.6), (41, 2.6)], [1.6, 1.6], "wood"))
     layers += [f.limb([(x, 14.4), (x, 8)], [2.2, 1.8], "wood") for x in (47, 60)]
     layers.append(f.limb([(46, 7.6), (61, 7.6)], [1.5, 1.5], "wood"))
-    for i, (x, y) in enumerate(((7, 4), (15, 4), (22, 4), (30, 4), (48, 8), (55, 8))):
+    for i, (x, y) in enumerate(CREW):
         lamp = f.lantern(x, y, "blue")
         glow(f, lamp, (frame + i) % 4, "blue")
         layers.append(lamp)
     return f.done(layers, (32, 14.6, 30, 1.2))
+
+
+CREW = ((7, 4), (15, 4), (22, 4), (30, 4), (48, 8), (55, 8))
+
+
+def night_lights(width: int, spots: tuple, color: str = "blue"):
+    """Only the lamps, with a scatter of light around each: laid over the dark ones at night."""
+    ramp = RAMP["lantern_blue"]
+
+    def draw(frame: int) -> np.ndarray:
+        f = House(width, 1)
+        out = pixel.new(f.w, f.h)
+        lamps = []
+        for i, (x, y) in enumerate(spots):
+            lamp = f.lantern(x, y, color)
+            glow(f, lamp, (frame + i) % 4, color)
+            lamps.append(lamp)
+            far = (f.xx - x - 2) ** 2 + (f.yy - y - 3.5) ** 2
+            reach = 4.6 if (frame + i) % 4 else 5.4
+            pixel.paint(out, (far < reach ** 2) & ((f.xx + f.yy) % 2 == 0), ramp[1])
+        for lamp in lamps:
+            seen = lamp[..., 3] == 255
+            out[seen] = lamp[seen]
+        return out
+
+    return draw
 
 
 def lantern_line(frame: int) -> np.ndarray:
@@ -570,6 +596,11 @@ def build() -> Page:
     page.thing("home_lanterns", [[home_lanterns(f) for f in range(4)]])
     page.new_row()
     page.thing("crew_lanterns", [[crew_lanterns(f) for f in range(4)]])
+    page.new_row()
+    for name, width, spots in (("crew_lights", 4, CREW), ("home_lights", 1, ((1, 4), (10, 5)))):
+        draw = night_lights(width, spots)
+        page.thing(name, [[draw(f) for f in range(4)]])
+        page.info["objects"][name]["glow"] = True
     return page
 
 
