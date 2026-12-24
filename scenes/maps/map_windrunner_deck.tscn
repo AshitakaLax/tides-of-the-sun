@@ -2281,7 +2281,7 @@ script = ExtResource("4")
 id = "brazier"
 kind = "prop"
 area = Rect2i(17, 9, 1, 1)
-condition = "!night"
+condition = "!dial:camp=1"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -2309,7 +2309,7 @@ script = ExtResource("4")
 id = "brazier"
 kind = "prop"
 area = Rect2i(17, 9, 1, 1)
-condition = "night"
+condition = "dial:camp=1"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -2336,7 +2336,7 @@ script = ExtResource("4")
 id = "brazier_light"
 kind = "stand"
 area = Rect2i(17, 9, 1, 1)
-condition = "night"
+condition = "dial:camp=1"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

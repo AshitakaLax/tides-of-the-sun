@@ -62,6 +62,8 @@ var shake: float = 0.0
 ## Music and drained color a scene asked for. Until it ends they win over what the map would have.
 var scene_music: Variant = null
 var scene_drain: Variant = null
+## How much of the color is missing on the screen right now.
+var drain_shown: float = 0.0
 var scene_night: Variant = null
 ## The scripted player's way of fighting. The game leaves it empty and asks the player.
 var strategy: Callable
@@ -233,6 +235,7 @@ func is_quieted(id: String) -> bool:
 
 
 func set_drain(amount: float, heart: Vector2 = Vector2.ZERO, radius: float = 0.0) -> void:
+	drain_shown = amount
 	var material := map.material as ShaderMaterial
 	material.set_shader_parameter("drain", amount)
 	material.set_shader_parameter("heart", heart)

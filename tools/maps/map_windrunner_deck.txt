@@ -99,9 +99,9 @@ prop bucket 6 12 1 1 bucket
 prop mast 11 7 3 1 mast_main
 // The camp
 flat camp_mat 14 7 7 6 camp_mat
-prop brazier 17 9 1 1 brazier:cold if=!night
-prop brazier 17 9 1 1 brazier:lit if=night
-stand brazier_light 17 9 1 1 brazier_light if=night
+prop brazier 17 9 1 1 brazier:cold if=!dial:camp=1
+prop brazier 17 9 1 1 brazier:lit if=dial:camp=1
+stand brazier_light 17 9 1 1 brazier_light if=dial:camp=1
 flat rail_lantern_1 15 2 1 2 rail_lantern
 flat rail_lantern_1_light 15 2 1 2 rail_lantern_light if=night
 prop locker_2 17 4 2 1 locker_coral

@@ -1,0 +1,272 @@
+// The two quests of Brass Quay. villages/brass_quay.md section 9.
+// A number in `quest <id> <n>` is how many steps are done.
+
+// ----- The Great Canopy Race -----
+
+event race_offer
+on talk npc_quill_courier
+if core_port_brass_lent,!quest:sq_great_canopy_race>=0
+  say npc_quill_courier - So. You're the one who went under the harbor. Very good. *Slow*, I heard, but very good.
+  say tessa pouting It had *gears*, Quillon!
+  say npc_quill_courier - I've a jar of brass-pollen for the ferry. It's medicine, for Fernhollow, and the ferry leaves in a minute and a quarter. I was going to take it myself.
+  say npc_quill_courier - Unless you'd like to race me for it. Over the roofs. If you aren't too tired.
+  quest sq_great_canopy_race 0
+  call race_sign
+
+event race_again
+on talk npc_quill_courier
+if quest:sq_great_canopy_race=0
+  say npc_quill_courier - Still warming up? I quite understand. I warmed up in *spring*.
+  call race_sign
+
+event race_sign
+on call
+  ask npc_quill_courier - Proper contract. Sign here, here, and here.
+  option sign Let Tessa sign
+  option later Not now
+  label sign
+  act tessa stamp_slip 0.8
+  sound stamp
+  say tessa huge_grin Signed! If I win, you say that I'm fastest. Out *loud*. In the plaza.
+  say npc_quill_courier - And if I win, *you* polish my badge for a year.
+  quest sq_great_canopy_race 1
+  call race_run
+  end
+  label later
+  say npc_quill_courier - I'll be here. For a moment. I'm never anywhere for more than a moment.
+
+event race_retry
+on talk npc_quill_courier
+if quest:sq_great_canopy_race=1
+  ask npc_quill_courier - There's another jar, and there's another ferry. Again?
+  option go Again!
+  option later Not now
+  label go
+  call race_run
+  end
+  label later
+  say npc_quill_courier - The contract doesn't say *when*. I should have read it.
+
+event race_run
+on call
+  say tessa determined On your marks. Get set. *Rooftops!*
+  race
+  if dial:race_seconds>=900 stopped
+  if !dial:race_parcels>=3 parcels
+  if dial:race_seconds>=76 late
+  goto map_brass_quay_docks from_plaza dark
+  music mus_theme_tessa
+  place npc_quill_courier 39 10 left
+  place tessa 35 10 up
+  place ellie 33 11 right
+  place caelen 32 11 right
+  place champ 34 12 up
+  place sophie 32 12 right
+  place corin 31 10 right
+  camera 35 9 0.1
+  quest sq_great_canopy_race 3
+  fade in 0.5
+  sound cheer
+  say tessa huge_grin Delivery! One jar, upright, unbroken, *early!*
+  say npc_widow_teague - Early? In *this* town? Oh, let me look at it. Not a crack.
+  say npc_widow_teague - It's for the children in Fernhollow. They get a cough when the jungle blooms. There's an old man there called Joss who writes to thank me every single time.
+  walk npc_quill_courier 37 10 80
+  say npc_quill_courier - You stopped. When my bag tore. You were *ahead*, and you stopped, and you caught them.
+  say tessa neutral Well, yes. They were *parcels*.
+  wait 0.6
+  say npc_quill_courier - ...She's fastest. There. I said it. SHE'S FASTEST!
+  say tessa proud Read it back to me?
+  quest sq_great_canopy_race 4
+  say npc_quill_courier - These were my grandmother's. She won the first race there ever was. They've been too big for me for three years, and I've stopped waiting.
+  say npc_widow_teague - And I shall tell every shop in Port Brass what you did. Fifteen in the hundred off, for good. We take care of people who don't lose parcels.
+  gather
+  end
+  label parcels
+  say tessa neutral No. That one doesn't count.
+  say npc_quill_courier - You were in front!
+  say tessa neutral He lost parcels, and I *saw* them go. You can be late. You can't lose a parcel. We'll do it again, and do it properly.
+  end
+  label late
+  say npc_quill_courier - The ferry's gone. There's another in ten minutes, there always is. Nobody drowned.
+  say tessa pouting One *more* go. I had a stitch.
+  end
+  label stopped
+  say tessa pouting Stopping halfway isn't losing. It's a *rehearsal*.
+
+// ----- The Clockwork Parrot Chorus -----
+
+event chorus_offer
+on talk npc_professor_chime
+if core_port_brass_lent,!quest:sq_clockwork_parrot_chorus>=0
+  say npc_professor_chime - You brought back my bells! I can't thank you... *hm hmm*... enough. And yet the birds are still... *hm*.
+  say ellie neutral They're not singing?
+  say npc_professor_chime - They used to sing at sunset. The whole city would stop, and... *hmm hm hmm*. But when the great bell rang, their tuning crystal jumped off its stand. And three notes got *out*.
+  say caelen startled Notes can get out?
+  say npc_professor_chime - Small, shiny, and very fond of their own voices. One flew to the docks. One went up to the Dyers' street. And the third... *hm*. It was last heard going into a *bar*.
+  quest sq_clockwork_parrot_chorus 0
+  quest sq_clockwork_parrot_chorus 1
+  say corin crooked_grin Lost: three notes. Answer to the names of... what do they answer to?
+  say npc_professor_chime - D, B, and F sharp. Do hurry. They pick up *habits*.
+
+event chorus_wait
+on talk npc_professor_chime
+if quest:sq_clockwork_parrot_chorus>=1,!quest:sq_clockwork_parrot_chorus>=4
+  if quest:sq_clockwork_parrot_chorus=2 two
+  if quest:sq_clockwork_parrot_chorus=3 three
+  say npc_professor_chime - The first one flew down to the docks, by the fish crates. It likes to sit on something that... *hm*... pinches.
+  end
+  label two
+  say npc_professor_chime - One home! Listen to it! The second went up to the Dyers' street. Stand still, and let your ears do the... *hm hmm*.
+  end
+  label three
+  say npc_professor_chime - Two! The last one is in the Guild Hall, I fear. Among *salvors*. Who knows what it has... *hm*. Learned.
+
+event chorus_crab
+on look map_brass_quay_docks pub_crab
+if quest:sq_clockwork_parrot_chorus=1
+  if used:crab_met again
+  use crab_met
+  sound note_1
+  say - - *On the fish crates sits a very old crab in a bandit's hat. On the hat sits a small glowing bird. It says one note, over and over. The crab looks as if this has been going on for days.*
+  say ellie bright_smile Hello, you. That's a lovely hat.
+  say - - *Click, says the crab.*
+  label again
+  ask ellie neutral It won't let anybody near the bird. It isn't cross, I think. It's hungry.
+  option mango Offer it a mango
+  option fight Take the bird
+  option leave Leave them be for now
+  label mango
+  if item:it_mango feed
+  say ellie worried ...I haven't got a mango. Sorry, crab.
+  say caelen neutral The fruit stalls on the plaza have some.
+  end
+  label feed
+  take it_mango
+  say - - *The crab takes the mango in one claw, very politely. It takes off its hat with the other. It has been wanting to do that for some time.*
+  use crab_fed
+  jump caught
+  label fight
+  say - - *Click, says the crab. Several shadows step out from behind the crates. One of them says, "Nobody touches Grandpa's hat."*
+  battle quest:sq_clockwork_parrot_chorus=2
+  say - - *The bandits run away. The crab stays where it is. It never took sides.*
+  jump caught
+  label caught
+  sound note_1
+  place note_birds-1 4 20 down
+  act note_birds-1 flying_one 0.6
+  vault note_birds-1 14 8
+  hide note_birds-1
+  say - - *The bird sings its one note, as clear as a glass, and flies off home to the tower.*
+  quest sq_clockwork_parrot_chorus 2
+  say ellie bright_smile One!
+  end
+  label leave
+
+event chorus_crab_fed
+on look map_brass_quay_docks pub_crab_fed
+  say - - *The crab is asleep beside its hat. There is mango on both of its claws, and on its face.*
+
+event chorus_washing
+on look map_brass_quay_terraces washing
+if quest:sq_clockwork_parrot_chorus=2
+  sound note_2
+  say - - *One of the socks is singing.*
+  say tessa huge_grin That's *my* sock!
+  act champ point_with_paw 0.8
+  say champ proud *Champ points with his whole body, in case anybody has missed the sock.*
+  sound note_2
+  place note_birds-2 24 17 down
+  act note_birds-2 flying_two 0.8
+  say - - *A small glowing bird backs out of the toe, looks at everyone, and shivers itself dry.*
+  vault note_birds-2 30 8
+  hide note_birds-2
+  quest sq_clockwork_parrot_chorus 3
+  say ellie bright_smile Two! Home's that way! No, *that* way! ...It'll get there.
+
+event chorus_bar
+on look map_guild_hall note_three
+if quest:sq_clockwork_parrot_chorus=3
+  if used:bar_note_met again
+  use bar_note_met
+  sound note_3
+  say - - *The third bird is sitting on the bar between two mugs. It sings something, and three salvors take off their hats and join in.*
+  say caelen embarrassed I don't think that's a... Is that word a *kind of fish?*
+  say npc_captain_fenn - "The Mermaid of Barnacle Bay"! Forty verses! I taught it myself! It's got a *lovely* ear!
+  say tessa huge_grin I know that one! Mama says I *don't* know that one.
+  say corin crooked_grin It won't follow anybody who can't keep a tune. Go on. Sing it something better.
+  label again
+  say - - *The bird puts its head on one side and sings three notes. Then it waits.*
+  notes 213 later
+  sound note_3
+  say - - *The bird thinks about it, and sings again. This time it is a little longer.*
+  notes 1323 later
+  say - - *It hops on to Ellie's staff. It has decided that this is a much better class of music.*
+  place note_birds-3 9 6 down
+  act note_birds-3 flying_three 0.8
+  vault note_birds-3 11 15
+  hide note_birds-3
+  quest sq_clockwork_parrot_chorus 4
+  say npc_captain_fenn - You'll take care of him? He takes his mug with *milk*.
+  end
+  label later
+  say - - *The bird goes back to verse twelve.*
+
+event chorus_race_offer
+on talk npc_professor_chime
+if quest:sq_clockwork_parrot_chorus=4
+  say npc_professor_chime - All three! And here's the crystal, it had rolled under the... *hm*. If somebody would put it back on its stand, right at the top. My knees and those stairs aren't on... *hmm*.
+  say corin crooked_grin Right at the top?
+  say ellie neutral Why are you looking at me like that?
+
+event chorus_race_start
+on step map_bell_tower race_start
+if quest:sq_clockwork_parrot_chorus=4,!used:tower_race
+  use tower_race
+  walk ellie 6 18 100
+  gather
+  place corin 8 18 left
+  look ellie right
+  say corin crooked_grin Last one to the top mends the sails.
+  say ellie bright_smile You've got longer *legs!*
+  say corin wink I'll hop.
+  music mus_theme_corin
+  walk corin 8 15 190
+  hide corin
+  say - - *He does not hop. He is gone up the stairs before she has finished laughing.*
+
+event chorus_race_top
+on step map_bell_tower race_top
+if quest:sq_clockwork_parrot_chorus=4
+  music mus_theme_corin
+  walk ellie 6 8 100
+  gather
+  look ellie up
+  place corin 8 7 down
+  camera 7 6 0.6
+  say - - *On the last flight he is only three steps ahead of her. Then two. He stops to look at a perfectly ordinary bit of wall.*
+  walk ellie 6 6 150
+  say ellie joyful_tears I won! I *won!* I beat you!
+  say corin small_true_smile So you did. It's these boots. Terrible boots.
+  say ellie bright_smile You aren't even out of *breath*.
+  say corin wink I'm being brave about it.
+  say - - *Ellie sets the crystal on its stand. Below them three small birds shuffle along the perch until there is room for everybody.*
+  use bells_ring
+  sound core_wake
+  wait 0.4
+  sound note_1
+  wait 0.4
+  sound note_2
+  wait 0.4
+  sound note_3
+  wait 0.6
+  sound bells
+  quest sq_clockwork_parrot_chorus 5
+  say - - *It is sunset. The whole city stops to listen. For the length of one song nobody in Brass Quay is selling anything.*
+  say ellie neutral You look happy.
+  say corin small_true_smile Do I? ...Don't tell anybody.
+  say ellie bright_smile I'll have to put it in the *log*.
+  look corin down
+  say corin neutral *He laughs, and leans on the rail, and looks at the lights coming on in the harbor. For once he does not seem to be about to leave.*
+  tell Ellie and Tessa have learned a new Sea-Sync: *Ribbon Tempest*.
+  gather
+  camera_home 0.6

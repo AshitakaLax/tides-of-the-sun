@@ -247,7 +247,7 @@ if corin_joined,!core_port_brass_awake
   fade in 0.6
   say - - *There is fish pie, and fried plantain, and another fish pie. Between them they tell her everything. Corin tells the funny parts.*
   say ellie neutral It'll stay warm down there for a season, my gran says. If somebody *lends* it. If we took it, it'd go cold as a stone.
-  say odalys - Then it's lent. The harbor lends it. I'll square it with the guilds, they all owe me for bunting.
+  say odalys - Then I'll say it out loud, so that nobody can say I didn't. I'm Odalys of the Dyers' street, and the harbor lends it. I'll square it with the guilds, they all owe me for bunting.
   say odalys - There's other cities out there gone quiet, isn't there? Other people's mothers. Off you go, then, and fetch them back.
   give core_port_brass
   say odalys - Give me that compass, love. If yours has room for your gran, it's got room for me.

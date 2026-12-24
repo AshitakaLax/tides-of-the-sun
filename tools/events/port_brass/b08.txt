@@ -4,6 +4,10 @@ event b08_spit
 on enter map_port_brass_spit
 if core_port_brass_lent,!windrunner_gained
 once
+  fade out 0.4
+  turn night 0
+  say - - *They leave in the morning, with eleven sandwiches. Odalys has counted them, and then the people, and then made three more.*
+  fade in 0.6
   say corin crooked_grin Welcome to the Long Spit. There's a toll. It isn't a real toll, but don't tell *them*, they've made a sign.
   say corin crooked_grin Gullrest's at the far end. Don't lend anybody anything. Don't admire anything out loud. And if a man in two coats mentions a whale, *sit down*, you'll be there a while.
   say ellie bright_smile Do you come here a lot?
@@ -173,6 +177,7 @@ once
   say - - *Corin turns the coin over once. He does not look at which side it shows.*
   fade out 1.2
   goto map_windrunner_deck camp dark
+  music mus_gullrest
   gather
   fade in 0.8
   beat b08

@@ -128,8 +128,8 @@ flat gutter_5 57 12 1 4 gutter_down:saffron
 flat gutter_6 58 12 1 4 gutter_down:indigo
 flat dye 56 16 4 4 dye_in_water
 look dyers_steps 52 16 4 1
-flat skiff 53 21 2 1 skiff
-look skiff_home 53 19 2 3
+flat skiff 53 21 2 1 skiff if=!windrunner_gained
+look skiff_home 53 19 2 3 if=!windrunner_gained
 stand tall_ship_hull 19 27 16 1 tall_ship
 look tall_ship 20 23 14 1
 prop crane_foot 13 20 2 1 -
@@ -148,6 +148,7 @@ flat fishing_boat_2 0 26 5 1 fishing_boat
 look memorial 40 13 3 2
 prop memorial 40 13 3 1 memorial
 prop pub_crab 3 21 2 1 pub_crab:idle if=quest:sq_clockwork_parrot_chorus=1
+prop pub_crab_fed 3 21 2 1 pub_crab:fed if=used:crab_fed
 prop crab_crates 6 20 2 1 crates
 prop crab_barrel 3 20 1 1 barrel
 prop baskets_1 11 9 2 1 fish_baskets

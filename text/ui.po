@@ -43,6 +43,27 @@ msgstr "Fisher"
 msgid "speaker.villager_b"
 msgstr "Neighbor"
 
+msgid "speaker.villager_c"
+msgstr "Hawker"
+
+msgid "speaker.villager_d"
+msgstr "Dock hand"
+
+msgid "speaker.villager_e"
+msgstr "Dyer"
+
+msgid "speaker.villager_f"
+msgstr "Runner"
+
+msgid "speaker.villager_g"
+msgstr "Salvager"
+
+msgid "speaker.villager_h"
+msgstr "Lady with a parasol"
+
+msgid "speaker.lantern_man"
+msgstr "Man with a lantern"
+
 msgid "battle.attack"
 msgstr "Attack"
 

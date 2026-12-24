@@ -1077,6 +1077,7 @@ script = ExtResource("6")
 id = "skiff"
 kind = "flat"
 area = Rect2i(53, 21, 2, 1)
+condition = "!windrunner_gained"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -3003,6 +3004,7 @@ script = ExtResource("6")
 id = "skiff_home"
 kind = "look"
 area = Rect2i(53, 19, 2, 3)
+condition = "!windrunner_gained"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -3320,6 +3322,34 @@ id = "pub_crab"
 kind = "prop"
 area = Rect2i(3, 21, 2, 1)
 condition = "quest:sq_clockwork_parrot_chorus=1"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 4
+states = PackedStringArray("idle", "snap", "fed")
+
+[node name="pub_crab_fed" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(64, 352)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -24)
+region_enabled = true
+region_rect = Rect2(0, 48, 32, 24)
+script = ExtResource("6")
+id = "pub_crab_fed"
+kind = "prop"
+area = Rect2i(3, 21, 2, 1)
+condition = "used:crab_fed"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

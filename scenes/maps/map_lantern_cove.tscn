@@ -1157,7 +1157,7 @@ corner = Vector2(64, 400)
 
 [node name="crew_lanterns" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(304, 480)
+position = Vector2(288, 512)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-32, -16)
@@ -1166,7 +1166,7 @@ region_rect = Rect2(0, 416, 64, 16)
 script = ExtResource("5")
 id = "crew_lanterns"
 kind = "prop"
-area = Rect2i(17, 29, 4, 1)
+area = Rect2i(16, 31, 4, 1)
 condition = "used:lanterns_proud"
 words = Dictionary[String, String]({
 "dial": "",

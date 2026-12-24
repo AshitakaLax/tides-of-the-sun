@@ -210,6 +210,7 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"goto":
 			_clear_guests()
 			world.scene_drain = null
+			world.scene_night = null
 			await world.enter(step[1], step[2], step.size() > 3 and step[3] == "dark")
 			_moved = true
 			_changed = true
@@ -352,7 +353,8 @@ func _camera(point: Vector2, seconds: float) -> void:
 
 
 func _drain(amount: float, seconds: float) -> void:
-	await _animate(func(share: float) -> void: world.set_drain(amount * share), seconds)
+	var before := world.drain_shown
+	await _animate(func(share: float) -> void: world.set_drain(lerpf(before, amount, share)), seconds)
 
 
 func _night(amount: float, seconds: float) -> void:
@@ -403,7 +405,7 @@ func _title(beat: String) -> void:
 
 
 func _animate(change: Callable, seconds: float) -> void:
-	if hurry:
+	if hurry or seconds <= 0.0:
 		change.call(1.0)
 		return
 	var tween := create_tween()
