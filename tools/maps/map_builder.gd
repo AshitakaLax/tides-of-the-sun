@@ -18,6 +18,8 @@ const WALLS: PackedStringArray = ["wall", "cave_wall", "cliff", "terrace", "bric
 const SURROUND: Dictionary[String, Color] = {
 	"verbena_cay_interior": Color("#2A2139"), "verbena_sea_cave": Color("#273C56"),
 	"port_brass_interior": Color("#2A2139"), "undertow_clockworks": Color("#1D2A33"), "windrunner": Color("#1A5A88"),
+	# Gullrest's small maps lie in the harbor.
+	"port_brass": Color("#2C7DA0"),
 }
 const FOOTING: Dictionary[String, String] = {
 	"sand": "s", "grass": "g", "road": "g", "cliff_top": "g", "pier": "w", "floor": "w", "rug": "w",
@@ -25,6 +27,8 @@ const FOOTING: Dictionary[String, String] = {
 	"grating": "m", "canal": "~",
 }
 const WHEEL := "res://assets/props/gear_wheel.png"
+## Art that no family has may be a sheet of its own with a .json beside it, such as the Windrunner.
+const PROP := "res://assets/props/%s.png"
 
 var _sheets: Dictionary[String, Dictionary] = {}
 var _tile_sets: Dictionary[String, TileSet] = {}
@@ -314,7 +318,29 @@ func _set_art(text: RefCounted, thing: MapThing, art: String) -> void:
 				_fail("%s: %s has no state like '%s'" % [text.id, name, art])
 			thing.set_state(art.get_slice(":", 1))
 		return
+	if ResourceLoader.exists(PROP % name):
+		_set_prop(text, thing, art)
+		return
 	_fail("%s needs the object '%s'" % [text.id, name])
+
+
+func _set_prop(text: RefCounted, thing: MapThing, art: String) -> void:
+	var path := PROP % art.get_slice(":", 0)
+	var about := SheetInfo.of(path, Vector2i(24, 24))
+	var size := Vector2(about["frame"])
+	thing.texture = load(path)
+	thing.centered = false
+	thing.offset = Vector2(-size.x / 2.0, -size.y)
+	thing.region_enabled = true
+	thing.region_rect = Rect2(Vector2.ZERO, size)
+	thing.frames = maxi(1, int(thing.texture.get_width() / size.x))
+	var note: Variant = JSON.parse_string(FileAccess.get_file_as_string(path.get_basename() + ".json"))
+	thing.glows = note is Dictionary and (note as Dictionary).get("glow", false)
+	thing.states = about["states"]
+	if art.contains(":"):
+		if not thing.states.has(art.get_slice(":", 1)):
+			_fail("%s: there is no state like '%s'" % [text.id, art])
+		thing.set_state(art.get_slice(":", 1))
 
 
 # --- Sheets --------------------------------------------------------------------------------
