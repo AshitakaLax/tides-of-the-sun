@@ -190,7 +190,7 @@ class Home(Town):
 
 # Homes -----------------------------------------------------------------------------------------------------
 
-def house_orchid(night: bool = False) -> np.ndarray:
+def house_orchid() -> np.ndarray:
     """Two floors, a purple awning, and a window seat for whoever has views on the street."""
     f = Home(5, 5)
     return f.done([
@@ -200,7 +200,7 @@ def house_orchid(night: bool = False) -> np.ndarray:
         f.pole(41, 60, 80), f.pole(74, 60, 80), f.cloth(43, 49, 31, 9, "orchid", 3), f.jar(66, 71), f.potted(41, 70), f.lamp_at(34, 58)], (42, 78.6, 40, 1.8))
 
 
-def house_moss(night: bool = False) -> np.ndarray:
+def house_moss() -> np.ndarray:
     """Wide and low, with a workbench under a green awning. Whoever sits there mends baskets."""
     f = Home(6, 5)
     bench = f.blank()
@@ -220,7 +220,7 @@ def house_moss(night: bool = False) -> np.ndarray:
         f.pole(7, 58, 80), f.pole(57, 58, 80), f.cloth(9, 48, 48, 9, "mossy", 3), f.jar(57, 72, big=True)], (50, 78.6, 48, 1.8))
 
 
-def house_tall(night: bool = False) -> np.ndarray:
+def house_tall() -> np.ndarray:
     """Narrow, three floors for three sisters, each with her own balcony and her own cloth on the rail."""
     f = Home(4, 6)
     rail = f.blank()
@@ -245,7 +245,7 @@ def house_tall(night: bool = False) -> np.ndarray:
         (34, 94.6, 30, 1.8))
 
 
-def house_round(night: bool = False) -> np.ndarray:
+def house_round() -> np.ndarray:
     """An old water tower that somebody moved into when it ran dry, and will not hear a word against."""
     f = Home(4, 5)
     img = f.blank()
@@ -282,7 +282,7 @@ def house_round(night: bool = False) -> np.ndarray:
         f.pole(24, 60, 80), f.pole(49, 60, 80), f.cloth(27, 48, 21, 9, "mossy", 3), f.jar(50, 72, big=True), f.potted(4, 70)], (34, 78.6, 30, 1.8))
 
 
-def house_garden(night: bool = False) -> np.ndarray:
+def house_garden() -> np.ndarray:
     """A flat roof with a garden on it. By now the house is mainly there to carry the garden."""
     f = Home(6, 5)
     green = f.blank()
@@ -314,7 +314,7 @@ WAVES = """
 """
 
 
-def keepers_hall(night: bool = False) -> np.ndarray:
+def keepers_hall() -> np.ndarray:
     """Long, dignified and plain. One leaf of the door stands open. On the other hangs the cleaning rota, which
     is the most read piece of writing in the village."""
     f = Home(11, 6)
@@ -365,7 +365,7 @@ def keepers_hall(night: bool = False) -> np.ndarray:
 
 # The basket lift -------------------------------------------------------------------------------------------------
 
-def lift_house(night: bool = False) -> np.ndarray:
+def lift_house() -> np.ndarray:
     """Tomasa's place: a weaver's room under two awnings, and beside it the timber frame that carries the great
     wheel of the lift and an arm that reaches out over the cloud. The wheel is an object of its own, and so is
     the basket, which hangs from the hook."""
@@ -377,13 +377,13 @@ def lift_house(night: bool = False) -> np.ndarray:
     frame = [
         f.limb([(78, 112), (100, 40)], [7, 6], "village_wood"), f.limb([(136, 112), (108, 40)], [7, 6], "village_wood"),
         f.limb([(84, 94), (130, 94)], [5, 5], "village_wood"), f.limb([(68, 58), (96, 60)], [5, 5], "village_wood"),
-        f.limb([(128, 84), (160, 50)], [4, 4], "village_wood"), f.limb([(96, 44), (174, 44)], [6, 5], "village_wood")]
+        f.limb([(128, 84), (160, 46)], [4, 4], "village_wood"), f.limb([(96, 40), (174, 40)], [6, 5], "village_wood")]
     iron = f.blank()
-    for x, y, r in ((104, 44, 5.5), (168, 45, 5.5)):
+    for x, y, r in ((104, 40, 5.5), (168, 41, 5.5)):
         pixel.paint(iron, pixel.disc(f.w, f.h, x, y, r), IRON[2])
         pixel.paint(iron, pixel.disc(f.w, f.h, x - 1, y - 1, r - 2), IRON[3])
         pixel.paint(iron, pixel.disc(f.w, f.h, x, y, 1.4), IRON[0])
-    for y in range(50, 80):
+    for y in range(46, 80):
         for x in (168, 169):
             pixel.put(iron, x, y, ROPE[3] if (y + x) % 3 else ROPE[1])
     pixel.grid(iron, 165, 80, "..22..\n..22..\n....22\n22..22\n.2222.", {"2": IRON[2]})
@@ -395,7 +395,7 @@ def lift_house(night: bool = False) -> np.ndarray:
         pixel.rect(foot, x + 7, 106, 1, 5, STONE[1])
         pixel.rect(foot, x, 110, 5, 1, MOSS[1])
     lash = f.blank()
-    for x, y in ((86, 92), (125, 92), (101, 41)):
+    for x, y in ((86, 92), (125, 92)):
         pixel.rect(lash, x, y, 5, 5, ROPE[2])
         for k in range(0, 5, 2):
             pixel.rect(lash, x, y + k, 5, 1, ROPE[3])

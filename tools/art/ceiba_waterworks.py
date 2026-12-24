@@ -345,7 +345,7 @@ def arch_out(running: bool) -> np.ndarray:
         top = int(32 - (26.0 ** 2 - (x - 40) ** 2) ** 0.5)
         for k in range(long_):
             pixel.put(green, x + (k // 6) % 2, top + k, LEAF[2] if k % 4 else LEAF[3])
-    return pixel.outline(pixel.stack([img, green], {}) if False else _merge(img, green), LINE)
+    return pixel.outline(_merge(img, green), LINE)
 
 
 def _merge(*layers: np.ndarray) -> np.ndarray:
@@ -528,18 +528,19 @@ def aqueduct() -> np.ndarray:
     pixel.paint(img, (f.xx < x_end) & (f.yy == top + 32), rim[4])
     pixel.paint(img, (f.xx < x_end) & (f.yy == top + 36), STONE[0])
     # The short part that comes out of the wall.
-    short = (f.xx >= x_end - 49) & (f.xx < x_end) & (f.yy >= 6) & (f.yy < top + 24)
+    short = (f.xx >= x_end - 49) & (f.xx < x_end) & (f.yy < top + 24)
     pixel.paint(img, short & (f.xx < x_end - 40), rim[3])
     pixel.paint(img, short & (f.xx >= x_end - 9), rim[3])
     pixel.paint(img, short & (f.xx == x_end - 49), rim[4])
+    pixel.paint(img, short & (f.yy < 2), STONE[1])
     channel = short & (f.xx >= x_end - 40) & (f.xx < x_end - 9)
     pixel.paint(img, channel, bed[2])
     pixel.paint(img, channel & (f.xx < x_end - 37), bed[1])
-    pixel.paint(img, channel & (f.yy < 12), bed[1])
+    pixel.paint(img, channel & (f.yy < 9), blend(bed[0], bed[1], 0.6))
     pixel.paint(img, short & ((f.xx == x_end - 41) | (f.xx == x_end - 9)) & ~((f.xx == x_end - 41) & (f.yy > top + 8)), STONE[0])
     pixel.paint(img, short & (f.yy % 16 == 13) & ((f.xx < x_end - 41) | (f.xx > x_end - 9)) & (f.yy < top), rim[1])
     pixel.paint(img, (f.xx >= x_end - 49) & (f.xx < x_end - 41) & (f.yy >= top) & (f.yy < top + 9), rim[3])
-    pixel.paint(img, (f.xx == x_end - 1) & (f.yy > 6), STONE[0])
+    pixel.paint(img, (f.xx == x_end - 1), STONE[0])
     for x, y, rows in ((14, 53, "c..c\n.cc.\n..c."), (60, 56, "cc.\n.cc"), (104, 52, "c.c\n.c."), (150, 55, "cc..\n..cc"), (184, 26, ".c\ncc\nc."), (190, 44, "cc.\n..c")):
         pixel.grid(img, x, y, rows, {"c": bed[1]})
     for x, y in ((34, 57), (88, 53), (130, 57), (178, 34), (196, 52)):

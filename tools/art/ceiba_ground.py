@@ -210,23 +210,33 @@ FACES, FEET = [blocks(v, False) for v in range(5)], [blocks(v, True) for v in ra
 
 # Cloud, water, the dry bed -------------------------------------------------------------------------
 
-PUFF = "..3333....\n.344443...\n3333333322\n.22....22."
-PUFF_SMALL = ".333..\n344433\n.22.22"
+CLOUD_TOP = mix(CLOUD[2], CLOUD[3], 0.5)
+HEAPS = ([], [(7, 10, 6.4, 5.4), (12, 13, 3.4, 2.6)], [(10, 7, 4.6, 3.4), (5, 14, 4.2, 2.8)], [(5, 9, 4.4, 3.2)])
 
 
 def cloud(variant: int, frame: int) -> np.ndarray:
-    """The sea of cloud far below: calm, blue in its hollows, with small crests the dawn has touched. It
-    drifts by one pixel and back, so slowly that one has to stop to see it."""
-    img = flat(CLOUD[2])
-    ink = {"2": mix(CLOUD[1], CLOUD[2], 0.45), "3": CLOUD[3], "4": mix(CLOUD[4], DAWN[3], 0.55)}
+    """The sea of cloud far below: heaps with crests the dawn has touched, and soft hollows behind them. They
+    drift by one pixel and back, so slowly that one has to stop to see it."""
+    img = flat(CLOUD_TOP)
+    y, x = np.mgrid[0:T, 0:T] + 0.5
+    if variant in (0, 3):
+        for x0, y0, w in ((3, 4, 7), (9, 11, 6)) if variant == 0 else ((6, 14, 8),):
+            pixel.rect(img, x0, y0, w, 1, mix(CLOUD_TOP, CLOUD[2], 0.6))
+            pixel.rect(img, x0 + 1, y0 + 1, w - 3, 1, mix(CLOUD_TOP, CLOUD[2], 0.6))
     dx = (0, 0, 1, 1)[(frame + variant) % 4]
-    for x, y, rows in ((), ((3, 5, PUFF),), ((9, 10, PUFF_SMALL), (2, 3, "2222")), ((6, 2, "33333\n.22222"), (1, 11, "333\n.2222")))[variant]:
-        stamp(img, x + dx, y, rows, ink)
+    for i, (cx, cy, rx, ry) in enumerate(HEAPS[variant]):
+        far = np.hypot((x - cx - dx * (0.6 if i else 1)) / rx, (y - cy) / ry)
+        up = y < cy + 0.5
+        pixel.paint(img, (np.hypot((x - cx - dx) / (rx + 1.6), (y - cy) / (ry + 1.8)) < 1) & up & (y < cy - 1), CLOUD[2])
+        pixel.paint(img, (far < 1) & up, CLOUD[3])
+        pixel.paint(img, (far < 1) & up & (x > cx + rx * 0.45), mix(CLOUD[2], CLOUD[3], 0.75))
+        pixel.paint(img, (far < 1) & up & (np.hypot((x - cx - dx + 0.4) / rx, (y - cy - 1.4) / ry) >= 1) & (x < cx + rx * 0.7), mix(CLOUD[4], DAWN[3], 0.6))
+        pixel.paint(img, (far < 1) & up & (y > cy - 1) & ((x + y) % 2 < 1), CLOUD_TOP)
     return img
 
 
 CLOUDS = [cloud(v, f) for v in range(4) for f in range(4)]
-CALM_CLOUD = cloud(0, 0)
+CALM_CLOUD = flat(CLOUD_TOP)
 SHALLOW = [water("jungle_water", f, [(1, 3, 6, 0), (8, 11, 5, 2)], [(4, 4, 0), (11, 12, 2)]) for f in range(4)]
 RAMP.setdefault("ceiba_deep", [WATER[0], mix(WATER[0], WATER[1], 0.4), mix(WATER[1], WATER[2], 0.12), mix(WATER[2], WATER[3], 0.2), WATER[4]])
 DEEP = [water("ceiba_deep", f, [(7, 4, 7, 1), (0, 12, 5, 3)], [(10, 5, 3)]) for f in range(4)]
@@ -271,6 +281,8 @@ def parapet(under: str) -> Painter:
         d = STRAIGHT.distance(mask)
         yy, xx = np.mgrid[-PAD:T + PAD, -PAD:T + PAD]
         img = wide(FLOOR[under](frame))
+        if under == "pit" and not mask & tiles.N:  # the street above ends in stone here
+            pixel.paint(img, yy < 3, SLAB[2])
         back = np.where(mask & tiles.N, -99, 3 - yy)
         body = (d >= 0) & (back <= 0)
         inner = np.where(mask & tiles.N, d, np.minimum(d, yy - 3))
@@ -305,7 +317,9 @@ def ledge(ground: str) -> Painter:
     def paint(mask: int, frame: int, number: int) -> np.ndarray:
         land = lay(mask)
         img = spread(CALM_CLOUD)
-        front = land & ~pixel.shift(land, 0, -DROP)
+        below = pixel.shift(land, 0, -DROP)
+        below[-DROP:] |= land[-1]
+        front = land & ~below
         top = land & ~front
         fill(img, top, FLOOR[ground](0))
         curb = ring(top, 4)

@@ -14,7 +14,6 @@ import steady
 from ceiba_houses import Home
 from ceiba_tree import foliage
 from houses import LINE, RAMP, blend
-from make_tiles_verbena import shadow
 from tiles import T
 
 STONE, SLAB, WOOD, MOSS, LEAF, FERN, ROPE, ORCHID, AMBER, CLAY, IRON, EARTH, CLOUD, DAWN, WATER, BRASS, CYAN = (RAMP[n] for n in (
@@ -624,6 +623,7 @@ def far_peak() -> np.ndarray:
     pixel.paint(img, hill & (tufts < 1) & (f.xx < ridge), haze(LEAF[3], 0.45))
     pixel.paint(img, hill & (tufts == 5) & (f.xx % 2 == 0), haze(LEAF[1], 0.4))
     pixel.paint(img, hill & (f.yy > 52) & ((f.yy * 3 + f.xx // 5) % 7 < (f.yy - 50) // 5), CLOUD[2])
+    img[f.yy > 70] = 0
     _billow(img, [(10, 66, 14), (32, 62, 14), (56, 67, 15), (82, 62, 16), (108, 66, 16), (124, 72, 10), (22, 74, 12), (46, 75, 13), (70, 75, 14), (96, 75, 14)])
     img[(f.yy > 74) & ((f.xx // 4 + f.yy) % 2 == 0)] = 0
     return img
