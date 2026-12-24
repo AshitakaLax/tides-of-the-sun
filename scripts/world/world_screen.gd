@@ -57,6 +57,7 @@ var _scent := ScentTrail.new()
 
 
 func _ready() -> void:
+	dialogue.visibility_changed.connect(_place_dialogue)
 	resized.connect(_place_camera)
 	player.world = self
 	add_child(player)
@@ -560,6 +561,12 @@ func _place_camera() -> void:
 	if shake > 0.0:
 		corner += Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake
 	view.position = -corner.round()
+
+
+## Near the lower edge of a map the box would cover Ellie.
+func _place_dialogue() -> void:
+	if dialogue.visible and map != null and not party.is_empty():
+		dialogue.stand_at_top(ellie().position.y + view.position.y > size.y - 72.0)
 
 
 func _show_prompt() -> void:

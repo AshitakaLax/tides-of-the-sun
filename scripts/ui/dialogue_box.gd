@@ -151,5 +151,19 @@ func _finish_text() -> void:
 	_more.show()
 
 
+## The box stands at the bottom, or at the top when it would hide who speaks.
+func stand_at_top(top: bool) -> void:
+	for part: Control in [_panel, _tab, _choices]:
+		part.anchor_top = 0.0 if top else 1.0
+		part.anchor_bottom = part.anchor_top
+	_panel.offset_top = 20.0 if top else -84.0
+	_panel.offset_bottom = _panel.offset_top + 80.0
+	_tab.offset_top = _panel.offset_top - 20.0
+	_tab.offset_bottom = _tab.offset_top + 26.0
+	_choices.grow_vertical = Control.GROW_DIRECTION_END if top else Control.GROW_DIRECTION_BEGIN
+	_choices.offset_top = _panel.offset_bottom + 4.0 if top else _panel.offset_top - 4.0
+	_choices.offset_bottom = _choices.offset_top
+
+
 func _lay_out() -> void:
 	ScreenFit.fit($Safe as Control)

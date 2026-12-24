@@ -186,6 +186,28 @@ func test_touch_controls_are_large_enough() -> void:
 		clean_up_nodes()
 
 
+## The box leaves Ellie in sight wherever she stands, with its question and its answers on the screen.
+func test_dialogue_does_not_cover_ellie() -> void:
+	_resize(Vector2i(426, 240))
+	var world := await _world()
+	world.set_map("map_sea_cave_well", "from_gallery")
+	for cell: Vector2i in [Vector2i(11, 17), Vector2i(11, 12)]:
+		world.gather(GameMap.point_of(cell), "up")
+		await tree.process_frame
+		world.dialogue.ask("ellie", "neutral", "Shall we?", PackedStringArray(["Yes", "No", "Later"]))
+		await tree.process_frame
+		await tree.process_frame
+		var feet := world.ellie().get_global_transform_with_canvas().origin
+		var box := (world.dialogue.get_node("Safe/Panel") as Control).get_global_rect()
+		check(not box.grow(-4).intersects(Rect2(feet - Vector2(8, 24), Vector2(16, 24))), "Ellie at %s, box %s" % [feet, box])
+		for part: String in ["Safe/Panel", "Safe/Tab", "Safe/Choices"]:
+			var area := (world.dialogue.get_node(part) as Control).get_global_rect()
+			check(Rect2(0, 0, 426, 240).encloses(area), "%s is on the screen: %s" % [part, area])
+		world.dialogue.choose(2)
+		await tree.process_frame
+		await tree.process_frame
+
+
 ## Item, gear and ability texts of the finished milestones read like sentences.
 func test_effects_read_like_sentences() -> void:
 	var texts: Dictionary[String, String] = {}
