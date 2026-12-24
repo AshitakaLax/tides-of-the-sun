@@ -2,6 +2,7 @@ class_name ScriptedPlayer
 extends Node
 ## Plays the game through its real screens: walks with Ellie, uses what is in front of her, reads
 ## every line, answers questions, fights, shops and saves. Nothing waits for the clock.
+## With `--trace` after `--` it prints every step it takes.
 
 ## Pixels per step, and steps per frame.
 const STEP: float = 8.0
@@ -15,13 +16,22 @@ var answers: Dictionary[String, int] = {}
 var shopping: PackedStringArray = []
 var bought: PackedStringArray = []
 var problems: PackedStringArray = []
+## The game hangs. Nothing more is tried, so that the test ends and tells where.
+var stuck: bool = false
 var fights: int = 0
 var lines: int = 0
 var visited: Dictionary[String, bool] = {}
 
 
+func _trace(text: String) -> void:
+	if OS.get_cmdline_user_args().has("--trace"):
+		printerr("%6d  %s %s: %s" % [Engine.get_process_frames(), world.map.id, world.ellie().cell(), text])
+
+
 ## Begins or continues the current run.
 func begin() -> void:
+	# Without a window every frame would sleep for 7 ms.
+	OS.low_processor_usage_mode_sleep_usec = 1
 	world = Main.WORLD.instantiate() as WorldScreen
 	add_child(world)
 	world.player.hurry = true
@@ -62,15 +72,17 @@ func idle() -> void:
 		quiet = quiet + 1 if not world.is_busy() and world.overlay.get_child_count() == 0 else 0
 		if quiet >= 3:
 			return
+	stuck = true
 	problems.append("%s: the game never came back (last scenes: %s; open: %s; dialogue: %s)" % [world.map.id,
 			world.player.played.slice(-3), world.overlay.get_children(), world.dialogue.visible])
+	_trace(problems[-1])
 
 
 ## Walks to a cell. Fights and scenes on the way are played.
 func go(cell: Vector2i) -> void:
 	var here := world.map
 	for i: int in PATIENCE:
-		if world.map != here or world.ellie().cell() == cell:
+		if stuck or world.map != here or world.ellie().cell() == cell:
 			break
 		if world.is_busy():
 			await idle()
@@ -87,11 +99,15 @@ func go(cell: Vector2i) -> void:
 			if world.ellie().position.distance_to(goal) < 0.5:
 				way.pop_front()
 		await get_tree().process_frame
-	await idle()
+	if not stuck:
+		await idle()
 
 
 ## Walks up to something, faces it and presses confirm.
 func use(id: String) -> void:
+	if stuck:
+		return
+	_trace("use " + id)
 	var thing := world.map.thing(id)
 	if thing == null or not thing.present:
 		problems.append("%s: there is no %s here now" % [world.map.id, id])
@@ -101,7 +117,7 @@ func use(id: String) -> void:
 		problems.append("%s: nobody can reach %s" % [world.map.id, id])
 		return
 	await go(stand)
-	if world.map.thing(id) != thing or not thing.present:
+	if stuck or world.map.thing(id) != thing or not thing.present:
 		return
 	var cell := world.ellie().cell()
 	world.ellie().position = GameMap.point_of(cell)
@@ -116,6 +132,9 @@ func use(id: String) -> void:
 
 ## Goes through an exit, or onto a trigger.
 func enter(id: String) -> void:
+	if stuck:
+		return
+	_trace("enter " + id)
 	var thing := world.map.thing(id)
 	if thing == null or not thing.present:
 		problems.append("%s: there is no way %s now" % [world.map.id, id])

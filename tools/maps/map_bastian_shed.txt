@@ -22,8 +22,12 @@ exit to_rise 6 11 1 1 map_windmill_rise from_shed
 prop workbench 2 3 4 1 workbench
 prop kettle 9 3 1 1 small_stove
 prop robot_parts 11 7 2 1 robot_parts
-prop tea_table 8 7 2 1 table
+prop tea_table 8 7 2 1 tea_table
 prop plant_1 1 8 1 1 plant
 prop plant_2 12 3 1 1 plant
 person bastian 9 5 down if=static_seen,!core_verbena_lent,!quest:sq_runaway_shell_bots>=0
 person bastian 9 5 down if=sq_runaway_shell_bots_done,!core_verbena_lent
+flat tools_left 2 2 2 1 wall_tools
+flat tools_right 4 2 2 1 wall_tools
+flat window_art 10 2 1 1 window
+flat doormat 6 11 1 1 doormat

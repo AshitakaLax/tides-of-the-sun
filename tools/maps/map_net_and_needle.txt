@@ -26,3 +26,8 @@ person npc_philippa 5 4 down if=!static_seen
 person npc_philippa 8 4 down if=static_seen,!core_verbena_lent
 person npc_philippa 5 4 down if=core_verbena_lent
 person npc_wren 5 4 down if=static_seen,!core_verbena_lent
+flat net_left 1 2 2 1 wall_net
+flat net_right 9 2 2 1 wall_net
+flat window_art 5 2 1 1 window
+flat wall_light 7 2 1 1 wall_lantern
+flat doormat 5 9 1 1 doormat

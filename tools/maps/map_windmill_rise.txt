@@ -72,19 +72,41 @@ stand arch_8 32 30 5 1 arch
 stand arch_9 36 30 5 1 arch
 stand arch_10 40 30 5 1 arch
 save aqueduct_trough 3 22 2 1 trough
-prop old_mill 10 7 5 4 windmill
-prop second_mill 28 5 5 4 windmill
+prop old_mill 10 7 5 4 windmill if=!static_seen
+prop old_mill_still 10 7 5 4 windmill_still if=static_seen,!core_verbena_awake
+prop old_mill_again 10 7 5 4 windmill if=core_verbena_awake
+prop second_mill 28 5 5 4 windmill_shut if=!static_seen
+prop second_mill_still 28 5 5 4 windmill_shut_still if=static_seen,!core_verbena_awake
+prop second_mill_again 28 5 5 4 windmill_shut if=core_verbena_awake
 prop garden_shed 36 15 5 3 garden_shed
 prop farmhouse_a 14 14 4 3 farmhouse
-prop farmhouse_b 31 25 4 3 farmhouse
+prop farmhouse_b 38 23 4 3 farmhouse
 prop farmhouse_c 37 5 4 3 farmhouse
 prop cart 34 20 2 1 cart
 prop patch_1 25 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
-prop patch_2 28 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
-prop patch_3 31 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
-prop patch_4 25 18 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
-prop patch_5 28 18 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
-prop patch_6 31 18 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_2 26 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_3 27 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_4 28 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_5 29 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_6 30 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_7 31 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_8 32 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_9 25 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_10 26 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_11 27 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_12 28 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_13 29 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_14 30 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_15 31 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_16 32 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_17 25 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_18 26 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_19 27 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_20 28 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_21 29 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_22 30 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_23 31 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_24 32 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
 prop triangle_1 26 15 3 2 pumpkins_triangle if=quest:sq_runaway_shell_bots>=0,!sq_runaway_shell_bots_done
 prop triangle_2 31 15 3 2 pumpkins_triangle if=quest:sq_runaway_shell_bots>=0
 prop triangle_3 28 18 3 2 pumpkins_triangle if=quest:sq_runaway_shell_bots>=0,!sq_runaway_shell_bots_done
@@ -101,8 +123,8 @@ prop bot_2 19 15 1 1 shell_bot if=quest:sq_runaway_shell_bots=1,used:bot_1,!used
 prop bot_3 7 19 1 1 shell_bot if=quest:sq_runaway_shell_bots=1,used:bot_2,!used:bot_3
 prop bots_home_1 30 20 1 1 shell_bot if=sq_runaway_shell_bots_done
 prop bots_home_2 34 17 1 1 shell_bot if=sq_runaway_shell_bots_done
-scent bot_1 30 21 if=quest:sq_runaway_shell_bots=1,!used:bot_1
-scent bot_2 19 15 if=quest:sq_runaway_shell_bots=1,used:bot_1,!used:bot_2
-scent bot_3 7 19 if=quest:sq_runaway_shell_bots=1,used:bot_2,!used:bot_3
+scent bot_1_scent 30 21 if=quest:sq_runaway_shell_bots=1,!used:bot_1
+scent bot_2_scent 19 15 if=quest:sq_runaway_shell_bots=1,used:bot_1,!used:bot_2
+scent bot_3_scent 7 19 if=quest:sq_runaway_shell_bots=1,used:bot_2,!used:bot_3
 scent spring_trail 5 9 if=quest:sq_runaway_shell_bots=1,used:bot_3
 look view 42 19 1 3

@@ -30,3 +30,8 @@ look window 8 2 1 1
 person gran_odile 11 5 up if=!core_verbena_awake
 person gran_odile 11 5 down if=core_verbena_lent
 chest ch_lc_02 3 3
+flat window_art 8 2 1 1 window
+flat pans 11 2 2 1 wall_pans
+flat picture 4 2 1 1 wall_picture
+flat wall_light 2 2 1 1 wall_lantern
+flat doormat 7 11 1 1 doormat

@@ -33,3 +33,8 @@ prop crate 1 15 1 1 crate
 look mill_window 5 2 1 1
 person npc_tilde 9 13 left
 chest ch_wr_01 2 4
+flat loft_window 5 2 1 1 window
+flat window_art 6 8 1 1 window
+flat light_left 3 8 1 1 wall_lantern
+flat light_right 9 8 1 1 wall_lantern
+flat doormat 6 17 1 1 doormat

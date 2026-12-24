@@ -7,14 +7,17 @@ extends BossScript
 const TUCKED: float = 0.25
 const TUCK_TURNS: int = 2
 const SLAM_POWER: int = 160
-## The document gives no power for the claw. His small cousins pinch with 120, and so does he.
-const CLAW_POWER: int = 120
+## The document gives no power for the claw. Raising it takes him a turn of its own, so there is time
+## to defend, and what comes down is worth defending against.
+const CLAW_POWER: int = 220
 ## Claws between two tucks, so that the player has time to hit back.
-const OPEN_TURNS: int = 2
+const OPEN_TURNS: int = 1
 
 var phase: int = 1
 var tucked: int = 0
 var open_turns: int = 0
+## The claw is up, over the head of `aimed_at`.
+var raised: bool = true
 
 
 func start(battle: Battle) -> void:
@@ -24,7 +27,7 @@ func start(battle: Battle) -> void:
 func choose(battle: Battle, who: Fighter) -> BattleCommand:
 	if aimed_at.is_down():
 		aimed_at = battle.pick(battle.standing(battle.party))
-	var command := BattleCommand.make("boss", who, [aimed_at], "claw")
+	var command := BattleCommand.make("boss", who, [aimed_at], "claw" if raised else "raise")
 	if phase == 2:
 		if tucked > 0:
 			tucked -= 1
@@ -44,22 +47,24 @@ func act(battle: Battle, command: BattleCommand, events: Array[BattleEvent]) -> 
 			return
 		"hide":
 			return
-	open_turns += 1
+		"raise":
+			# He alternates claws, so he turns to somebody else when he can.
+			var standing := battle.standing(battle.party)
+			var others := standing.filter(func(one: Fighter) -> bool: return one != aimed_at)
+			aimed_at = battle.pick(others if not others.is_empty() else standing)
+			raised = true
+			events.append(BattleEvent.make("aim", command.who, aimed_at))
+			return
 	if command.id == "slam":
 		battle.strike_for_boss(command.who, battle.standing(battle.party), SLAM_POWER, "all_enemies", events)
 	else:
+		open_turns += 1
 		battle.strike_for_boss(command.who, command.targets, CLAW_POWER, "one_enemy", events)
-	var next := battle.standing(battle.party)
-	if next.is_empty():
-		return
-	# He alternates claws, so he turns to somebody else when he can.
-	var others := next.filter(func(one: Fighter) -> bool: return one != aimed_at)
-	aimed_at = battle.pick(others if not others.is_empty() else next)
-	events.append(BattleEvent.make("aim", command.who, aimed_at))
+	raised = false
 
 
 func shows_aim() -> bool:
-	return tucked == 0
+	return raised and tucked == 0
 
 
 ## The second look is the closed shell.

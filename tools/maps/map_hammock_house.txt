@@ -32,3 +32,9 @@ prop table 6 7 3 1 table
 prop barrel 11 3 1 1 barrel
 prop guitar 4 3 1 1 guitar
 person npc_benno 9 5 down
+flat window_left 2 2 1 1 window
+flat window_right 13 2 1 1 window
+flat pans 7 2 2 1 wall_pans
+flat light_left 5 2 1 1 wall_lantern
+flat light_right 10 2 1 1 wall_lantern
+flat doormat 7 13 1 1 doormat
