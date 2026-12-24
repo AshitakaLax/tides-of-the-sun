@@ -228,8 +228,8 @@ def poses() -> list[list[np.ndarray]]:
                    extra={"far": ((3.6, 39), 2.2), "near": ((28, 6), 2.2), "hem": 44})
     leap = replace(READY, head=(8, 3), chest=(16, 20), hip=(18.5, 29), far_foot=(9, 40), near_foot=(27, 40), far_hand=(5.6, 17), near_hand=(10, 31), sway=0.4, face="call", bend=(-5, -1, -2, 2),
                    extra={"far": ((2.8, 1.6), 1.0), "near": ((3, 45), 1.6), "hem": 37, "sash": 7, "sparks": slash(17, 22, 19, -56, 4)})
-    cut = replace(READY, head=(5, 9), chest=(14, 26), hip=(18, 34), far_foot=(6.5, GROUND), near_foot=(26, GROUND), far_hand=(9.6, 32), near_hand=(12, 36), sway=1.4, face="call", bend=(-3, -1, 2, 2),
-                  extra={"far": ((2, 22), 1.6), "near": ((1.6, 46), -1.6), "hem": 43, "sash": 7, "sparks": slash(17, 32, 16, 74, 106)})
+    cut = replace(READY, head=(8, 9), chest=(17, 26), hip=(19.6, 34), far_foot=(8.5, GROUND), near_foot=(27, GROUND), far_hand=(12, 31), near_hand=(13.6, 36), sway=0, face="call", bend=(-3, -1, 2, 2),
+                  extra={"far": ((4, 19.6), 1.6), "near": ((3.4, 45), -1.6), "hem": 43, "sash": 7, "sparks": slash(18, 32, 17, 56, 116)})
     land = replace(moved(READY, -1, 0.5), sway=1.4)
     rows.append([draw(coil), draw(leap), draw(cut), draw(land)])
     # Harbor wind: hooks crossed low, then thrown wide while coat and sash fly.
