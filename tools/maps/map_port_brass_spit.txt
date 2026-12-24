@@ -80,6 +80,9 @@ chest ch_pb_01 10 14 if=by_scene
 prop driftwood_2 16 15 2 1 driftwood_b
 // Bow in the sand, and the boardwalk to Gullrest.
 prop wreck_bow 9 5 4 1 wreck_bow
+// Nobody climbs up to the boards from the water.
+prop pier_side_w 3 0 1 8 -
+prop pier_side_e 7 0 1 6 -
 prop plank 4 4 3 1 closing_plank if=!core_port_brass_lent
 prop lamp_west 7 6 1 1 lantern_post
 stand lamp_west_light 7 6 1 1 lantern_post_lights if=night

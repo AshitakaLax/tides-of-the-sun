@@ -170,6 +170,7 @@ def paddle(f: Yard) -> list[np.ndarray]:
     pixel.paint(img, box & (far < 10) & (f.xx + f.yy < cx + cy - 8), gold[3])
     pixel.paint(img, box & (f.yy >= cy - 1), RAMP["wood"][1])
     pixel.paint(img, box & (f.yy == cy - 2), RAMP["wood"][3])
+    f.glow[box] = 0
     ink = "#3b2438"
     face = f.dots([(cx + dx, cy + dy, ink) for dx, dy in ((-4, -7), (3, -7), (-3, -5), (-2, -4), (-1, -4), (0, -4), (1, -4), (2, -5))])
     studs = f.dots([(cx + math.cos(t) * 26, cy + math.sin(t) * 26, RAMP["brass"][4]) for t in (math.pi + k * math.pi / 8 for k in range(1, 8))])

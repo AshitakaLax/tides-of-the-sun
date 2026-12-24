@@ -1302,6 +1302,48 @@ numbers = Dictionary[String, int]({
 states = PackedStringArray()
 corner = Vector2(96, 1424)
 
+[node name="pier_side_w" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(56, 128)
+script = ExtResource("5")
+id = "pier_side_w"
+kind = "prop"
+area = Rect2i(3, 0, 1, 8)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="pier_side_e" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(120, 96)
+script = ExtResource("5")
+id = "pier_side_e"
+kind = "prop"
+area = Rect2i(7, 0, 1, 6)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="plank" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(88, 80)
