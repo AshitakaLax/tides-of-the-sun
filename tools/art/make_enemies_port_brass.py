@@ -15,7 +15,7 @@ import numpy as np
 
 import palette
 import pixel
-from clockwork import LINE, RAMP, ball, blade, bolts, bulk, flat, gear, lens, lined, poly, polar, puff, sparks, spring, stamp, tube, turned
+from clockwork import LINE, RAMP, ball, blade, bulk, flat, gear, lens, lined, poly, polar, sparks, spring, stamp, tube, turned
 from rig import Point, Rig, between
 
 BRASS, DARK, STEEL, IRON, ENAMEL = (RAMP[n] for n in ("brass", "dark_brass", "steel", "iron", "enamel"))
@@ -176,7 +176,6 @@ class Mite:
     step: tuple[float, float, float] = (0, 0, 0)
     jaw: float = 0
     light: str = "on"  # on, bright, dim or off
-    bolts: tuple[tuple[Point, ...], ...] = ()  # crooked grey lightning
     sparks: tuple[Point, ...] = ()
     rings: tuple[float, ...] = ()
 
@@ -222,10 +221,6 @@ def mite(p: Mite) -> np.ndarray:
         ring &= (xx > hx + 4) & ((yy + int(r)) % 4 != 0) & (out[..., 3] == 0)
         pixel.paint(out, ring, PALE[3])
         pixel.paint(out, pixel.shift(ring, 1, 0) & (out[..., 3] == 0), PALE[1])
-    for path in p.bolts:
-        mask = tube(M, list(path), [1.2] * len(path))
-        pixel.paint(out, pixel.grow(mask) & (out[..., 3] == 0), PALE[1])
-        pixel.paint(out, mask, "#ffffff")
     sparks(out, p.sparks)
     return out
 
@@ -358,10 +353,327 @@ def moth_poses() -> list[list[np.ndarray]]:
     return [[moth(p) for p in row] for row in (idle, attack, hurt, defeat)]
 
 
+# What both bandits share ---------------------------------------------------------------------------
+
+FAIR, TAN = RAMP["skin"], RAMP["skin_tan"]
+STAR = "..y..\n.yyy.\nyyxyy\n.y.y."
+# Three rows for the near and the far eye, then the mouth.
+FACES = {
+    "open": ("XX WX WY", "XX WX WY", "bMMb"), "sly": ("bb XX WY", "bb XX WY", "MMMb"), "grin": ("XX WX WY", "XX WX WY", "WWWW"), "shout": ("XX WX WY", "XX WX WY", "bKKb"),
+    "hurt": ("Xb bX Xb", "bX Xb bX", "KKKb"), "dizzy": ("bX XX Xb", "Xb XX bX", "bKKb"), "calm": ("bb bb XX", "bb bb XX", "bMMb"),
+}
+
+
+def wear(rows: str, look: str) -> str:
+    """A head grid with an expression. In the grid 11 is the near eye, 22 the far eye and 3333 the mouth."""
+    near, far, mouth = FACES[look]
+    lines, eye = [], 0
+    for row in rows.strip("\n").split("\n"):
+        if "11" in row:
+            row = row.replace("11", near.split()[eye]).replace("22", far.split()[eye])
+            eye += 1
+        lines.append(row.replace("3333", mouth))
+    return "\n".join(lines)
+
+
+def stars(out: np.ndarray, at: Point, wide: float, turn: float) -> None:
+    """Three little stars that walk around a head."""
+    size = (out.shape[1], out.shape[0])
+    for i in range(3):
+        a = math.radians(turn + 120 * i)
+        x, y = at[0] + math.cos(a) * wide, at[1] + math.sin(a) * wide * 0.3
+        pixel.over(out, pixel.outline(stamp(size, STAR, {"y": BRASS[3], "x": BRASS[4]}, x - 2, y - 2, line=False), LINE))
+
+
+def shoe(rig: Rig, hip: Point, foot: Point, bend: float, cloth: str, boot: str, thick: float, low: float = 0.45) -> list[np.ndarray]:
+    """A leg with its boot, whose toe points right. `low` is where the boot starts on the shin."""
+    fx, fy = foot
+    k = thick / 4.4
+    ankle = (fx - 0.6, fy - 2.2 * k)
+    knee = between(hip, ankle, bend)
+    top = (knee[0] * (1 - low) + ankle[0] * low, knee[1] * (1 - low) + ankle[1] * low)
+    sole = pixel.poly(rig.w, rig.h, [(fx + 4 * k, fy + 1), (fx + 3.4 * k, fy - 1.2 * k), (fx + k, fy - 2.6 * k), (fx - 2.6 * k, fy - 2.6 * k), (fx - 2.8 * k, fy + 1)])
+    img = rig.tone(sole | rig.limb_mask([top, ankle], [thick, thick - 0.6]), RAMP[boot])
+    pixel.paint(img, rig.limb_mask([(top[0] - thick * 0.4, top[1]), (top[0] + thick * 0.4, top[1])], [1.8, 1.8]), RAMP[boot][3])
+    return [rig.limb([hip, knee, top], [thick + 0.8, thick, thick - 0.4], cloth), rig.layer(img)]
+
+
+def cask(size: tuple[int, int], at: Point, angle: float, roll: float = 0, scale: float = 1) -> list[np.ndarray]:
+    """A barrel. At 0 it stands upright, at 90 it lies on its side; `roll` moves the staves around it."""
+    go = lambda points: turned(points, at, angle, scale)
+    wood = RAMP["wood"]
+    mask = poly(size, go([(-7, -12), (7, -12), (9.6, -5), (10, 0), (9.6, 5), (7, 12), (-7, 12), (-9.6, 5), (-10, 0), (-9.6, -5)]))
+    img = bulk(mask, wood, deep=2, lit=2)
+    for k in range(5):
+        x = math.sin(math.radians(-80 + (k * 36 + roll) % 180)) * 9.6
+        pixel.paint(img, tube(size, go([(x * 0.72, -12), (x, 0), (x * 0.72, 12)]), [1, 1, 1]) & mask, wood[1])
+    layers = [lined(img)]
+    for y in (-7.6, 7.6):
+        layers.append(lined(bulk(tube(size, go([(-10, y), (10, y)]), [2.6 * scale, 2.6 * scale]) & mask, IRON, deep=1, lit=1)))
+    return layers
+
+
+# Dockside Bandit -----------------------------------------------------------------------------------
+# A half-grown pickpocket. Hat, boots and sack are all too large, and the grin is the largest of them.
+
+B = (52, 52)
+BX, BY = 2, 4  # the poses are written for 48x48
+BR = Rig(*B)
+B_INK = palette.keys(uhij="plum") | dict(zip("aBbc", (FAIR[1], FAIR[1], FAIR[2], FAIR[3]))) | dict(zip("efg", RAMP["redbrown"][1:])) | {
+    "X": RAMP["eye"][0], "W": "#fffaf0", "Y": RAMP["leaf"][2], "M": "#8f4038", "K": "#7a2f3a", "y": BRASS[2], "Z": BRASS[3], "q": RAMP["toy_green"][2], "n": FAIR[1]}
+TRICORN = """
+.......jjjih........
+.....jjjiiiihh......
+....jjiiiiiiihh.....
+....jiiiqqiiihh.....
+ZZ.jjiiiqqiiiihh..yy
+jiZZyiiiiiiiiihyyyyh
+.jiiiZZyyyyyyyyiiihh
+..jiiiiiiiiiiiiiihh.
+...hhhiiiiiiiihhh...
+......hhhhhhhh......
+"""
+URCHIN = """
+....gg.fgg......
+..gggfgffffgg...
+.gfffffffffffe..
+.gffefffeffeffe.
+..gffccbbbbbbb..
+.gffefbbbbbbbbb.
+.ffeffb11bb22bb.
+ggfeabb11bb22bbb
+.gfebab11bb22bcn
+...fabbbbbbbbbbn
+...eabnbnbbnbbb.
+....abbb3333bb..
+.....aabbbbbb...
+.......aaaa.....
+"""
+COIN = (".ZZ.\nZyyo\nZyyo\n.oo.", ".Z.\nZyo\nZyo\n.o.", "Z\ny\ny\no")
+
+
+@dataclass
+class Thief:
+    head: Point = (17, 11)
+    chest: Point = (22.6, 22)
+    hip: Point = (22, 34)
+    far_foot: Point = (27, 46)
+    near_foot: Point = (19, 46)
+    far_hand: Point = (28, 30)
+    near_hand: Point = (32, 28)
+    bend: tuple[float, float] = (-1.4, -1.4)  # far knee, near knee
+    elbow: tuple[float, float] = (-2, 3.4)
+    face: str = "grin"
+    hat: Point = (0, 0)  # how far it has slipped
+    sack: Point = (-11, 5)
+    fat: float = 1  # how full the sack is
+    reach: bool = False  # an open hand with fingers
+    sit: bool = False
+    stars: float | None = None
+    coins: tuple[tuple[float, float, int], ...] = ()
+
+
+def coin(out: np.ndarray, x: float, y: float, look: int) -> None:
+    ink = {"Z": BRASS[4], "y": BRASS[3], "o": BRASS[2]}
+    pixel.over(out, pixel.outline(stamp((out.shape[1], out.shape[0]), COIN[look % 3], ink, x - 1.5, y - 2, line=False), LINE))
+
+
+def thief(p: Thief) -> np.ndarray:
+    move = lambda q: (q[0] + BX, q[1] + BY)
+    p = replace(p, **{name: move(getattr(p, name)) for name in ("head", "chest", "hip", "far_foot", "near_foot", "far_hand", "near_hand")})
+    (cx, cy), (hx, hy) = p.chest, p.hip
+    layers = []
+    # The sack on his back, with a patch, and its neck over the far shoulder.
+    sx, sy = cx + p.sack[0], cy + p.sack[1]
+    sack = poly(B, [(sx + x * p.fat, sy + y * p.fat) for x, y in ((3, -9), (7, -7), (7.4, 2), (5, 8), (-2, 9.4), (-7, 6.4), (-8, 0), (-5, -5.6))])
+    img = bulk(sack, RAMP["canvas"], deep=2, lit=1)
+    for a, b in (((2, -7), (-3, 1)), ((5, -6), (4, 3))):
+        pixel.paint(img, tube(B, [(sx + a[0], sy + a[1]), (sx + b[0], sy + b[1])], [1, 1]) & sack, RAMP["canvas"][1])
+    pixel.paint(img, poly(B, [(sx - 5, sy + 1), (sx - 0.6, sy + 0.4), (sx, sy + 5), (sx - 4.4, sy + 5.4)]) & sack, RAMP["toy_blue"][2])
+    pixel.paint(img, tube(B, [(sx - 4.4, sy + 5.4), (sx, sy + 5)], [1, 1]) & sack, RAMP["toy_blue"][1])
+    layers.append(lined(img))
+    if not p.sit:
+        layers.append(lined(bulk(tube(B, [(sx + 4, sy - 7.6), (cx - 2, cy - 1)], [4, 3.4]), RAMP["canvas"], deep=1, lit=1)))
+    layers += shoe(BR, (hx + 2, hy), p.far_foot, p.bend[0], "olive_far", "umber", 4.6, 0.6)
+
+    def arm(shoulder: Point, hand: Point, bend: float) -> None:
+        """A rolled sleeve, a thin bare arm and a hand."""
+        elbow = between(shoulder, hand, bend)
+        layers.append(BR.limb([elbow, hand], [3.4, 3], "skin"))
+        layers.append(BR.limb([shoulder, elbow], [4.8, 4.8], "cream"))
+        cuff = between(shoulder, elbow, 0)
+        layers.append(BR.limb([(cuff[0] * 0.3 + elbow[0] * 0.7, cuff[1] * 0.3 + elbow[1] * 0.7), elbow], [4.6, 4.6], "red", line=False, lit=0))
+        layers.append(BR.limb([hand], [4], "skin"))
+        if p.reach:
+            for a in (-52, -12, 28):
+                layers.append(BR.limb([hand, polar(hand, a, 3.8)], [1.6, 1.4], "skin", line=False, lit=0, dark=0))
+
+    arm((cx + 3, cy + 2), p.far_hand, p.elbow[0])
+    layers += shoe(BR, (hx - 1.6, hy), p.near_foot, p.bend[1], "olive", "umber", 4.8, 0.6)
+    # A striped shirt that somebody larger has worn before.
+    body = poly(B, [(cx - 4, cy - 1), (cx + 4, cy - 1), (cx + 5.6, cy + 4), (hx + 5.4, hy + 1), (hx + 2, hy + 3), (hx - 5, hy + 2), (cx - 5.4, cy + 4)])
+    img = bulk(body, RAMP["cream"], deep=1, lit=1, glint=False)
+    for k in range(4):
+        y = cy + 2.4 + k * 3.4
+        x = cx + (hx - cx) * (y - cy) / max(hy - cy, 1)
+        stripe = tube(B, [(x - 7, y - 0.6), (x, y + 0.6), (x + 7, y - 0.4)], [1.4, 1.4, 1.4]) & body
+        pixel.paint(img, stripe, RAMP["red"][2])
+        pixel.paint(img, stripe & ~pixel.shift(body, -1, -1), RAMP["red"][1])
+    layers.append(lined(img))
+    # A rope for a belt.
+    layers.append(lined(flat(tube(B, [(hx - 4.6, hy - 1.4), (hx + 5, hy - 1.4)], [2, 2]), RAMP["canvas"][2])))
+    layers.append(lined(flat(tube(B, [(hx + 3, hy - 1), (hx + 3.6, hy + 3)], [1.4, 1.2]), RAMP["canvas"][3])))
+    layers.append(BR.grid(wear(URCHIN, p.face), B_INK, p.head[0], p.head[1] - 4))
+    scarf = poly(B, [(cx - 5, cy - 2), (cx + 6, cy - 2.4), (cx + 6, cy + 0.6), (cx + 2, cy + 4), (cx - 2, cy + 1.6), (cx - 5, cy + 1)])
+    layers.append(lined(bulk(scarf, RAMP["red"], deep=1, lit=1, glint=False)))
+    arm((cx - 2.6, cy + 3), p.near_hand, p.elbow[1])
+    x, y = p.head[0] - 2 + p.hat[0], p.head[1] - 7 + p.hat[1]
+    layers.append(blade(B, (x + 5, y + 5), -122, 9, 3.6, "toy_green"))
+    layers.append(BR.grid(TRICORN, B_INK, x, y))
+    out = pixel.stack(layers, LINE)
+    for spot in p.coins:
+        coin(out, spot[0] + BX, spot[1] + BY, spot[2])
+    if p.stars is not None:
+        stars(out, (p.head[0] + 8, p.head[1] - 5), 12, p.stars)
+    return out
+
+
+def thief_poses() -> list[list[np.ndarray]]:
+    a = Thief()
+    low = replace(a, head=(17, 12), chest=(22.6, 23), near_hand=(32, 30))
+    # He tosses a coin while he waits.
+    idle = [replace(a, face="sly", coins=((34.5, 25, 0),)), replace(a, near_hand=(32, 26), coins=((36.5, 18, 1),)), replace(low, coins=((37.5, 12, 2),)), replace(low, face="sly", coins=((36.5, 21, 1),))]
+    attack = [replace(a, head=(14, 17), chest=(20, 28), hip=(17, 37), far_foot=(24, 46), near_foot=(12, 46), near_hand=(26, 34), far_hand=(28, 32), bend=(-4, -4), elbow=(-2, 3), face="sly", sack=(-11, 3)),
+              replace(a, head=(24, 9), chest=(28, 21), hip=(22, 31), far_foot=(33, 44), near_foot=(10, 45), near_hand=(40, 25), far_hand=(39, 19), bend=(-3, 1), elbow=(-1, 1), sack=(-13, 2), reach=True),
+              replace(a, head=(24, 15), chest=(28, 26), hip=(20, 34), far_foot=(33, 46), near_foot=(8, 46), near_hand=(42, 30), far_hand=(41, 25), bend=(-4, 0), elbow=(0, 1), sack=(-14, 0), reach=True),
+              replace(a, head=(16, 10), chest=(21, 21), hip=(21, 33), near_foot=(16, 46), near_hand=(35, 15), far_hand=(29, 29), elbow=(-2, 4), coins=((37.5, 9, 0),), fat=1.08)]
+    hurt = [replace(a, head=(11, 11), chest=(18, 22), hip=(20, 34), far_foot=(29, 45), near_foot=(18, 46), near_hand=(30, 21), far_hand=(29, 17), elbow=(3, 2), face="hurt", hat=(-2, -4), sack=(-10, 8), coins=((40, 14, 1), (37, 30, 2))),
+            replace(a, head=(14, 12), chest=(20, 23), near_hand=(30, 9.6), far_hand=(28, 31), elbow=(-2, 5), face="hurt", hat=(0, 1))]
+    # He sits down hard, and his hat slides over his forehead.
+    sit = replace(a, head=(14, 20), chest=(19, 31), hip=(18, 42), far_foot=(35, 45), near_foot=(33, 46), near_hand=(24, 43), far_hand=(27, 42), bend=(-2, -2), elbow=(3, -2), face="dizzy", hat=(1, 2), sack=(-11, 7), fat=0.86, sit=True)
+    defeat = [replace(hurt[0], head=(10, 12), hat=(-4, -6), coins=((42, 18, 0), (38, 32, 1), (33, 8, 2))),
+              replace(sit, head=(13, 16), chest=(18, 27), hip=(18, 39), far_foot=(35, 42), near_foot=(32, 44), near_hand=(10, 40), far_hand=(30, 28), hat=(-2, -5), face="hurt", coins=((38, 24, 1), (43, 36, 0))),
+              replace(sit, stars=10, coins=((41, 45, 0), (5, 45, 0))), replace(sit, stars=70, head=(15, 20), coins=((41, 45, 0), (5, 45, 0)))]
+    return [[thief(p) for p in row] for row in (idle, attack, hurt, defeat)]
+
+
+# Bandit Bruiser ------------------------------------------------------------------------------------
+# As wide as he is tall. He has never been asked to carry fewer than one barrel.
+
+R = (64, 60)
+RR = Rig(*R)
+R_INK = dict(zip("aBbc", (TAN[1], TAN[1], TAN[2], TAN[3]))) | dict(zip("hij", RAMP["hair_black"][1:])) | dict(zip("prs", RAMP["red"][1:])) | {
+    "q": RAMP["red"][1], "X": RAMP["eye"][0], "W": "#fffaf0", "Y": RAMP["umber"][2], "M": "#5e2a2c", "K": "#5e2030", "n": TAN[1], "y": BRASS[3], "o": BRASS[2]}
+BRUTE = """
+.....ssssrr.....
+...sssrrrrrrr...
+..ssrrrrrrrrrr..
+q.srrrrrrrrrrrr.
+rqppppppppppppp.
+rrqabbbbbbbbbb..
+.qhhbhhhbbhhhb..
+..hhbb11bb22bbb.
+.jhhab11bb22bbcn
+.yhiab11bb22bbnn
+.ohiijjjjbjjjj..
+..hiijiihhiiihh.
+..hiiih3333iih..
+...hiiihhhhiih..
+...hhiiiiiiihh..
+....hhiiiiihh...
+......hhhhh.....
+"""
+
+
+@dataclass
+class Brute:
+    head: Point = (27, 12)
+    chest: Point = (31, 30)
+    hip: Point = (30, 45)
+    far_foot: Point = (38, 58)
+    near_foot: Point = (23, 58)
+    far_hand: Point = (45, 42)
+    near_hand: Point = (15, 29)
+    elbow: tuple[float, float] = (-3, 4)
+    bend: tuple[float, float] = (-1.4, 1)
+    face: str = "open"
+    barrel: tuple[float, float, float] | None = (15, 17, 74)  # its middle and how it is turned
+    roll: float = 0
+    front: bool = False  # the barrel is in front of him
+    worn: bool = False  # the barrel is around him
+    stars: float | None = None
+
+
+def brute(p: Brute) -> np.ndarray:
+    (cx, cy), (hx, hy) = p.chest, p.hip
+    layers = []
+    barrel = cask(R, p.barrel[:2], p.barrel[2], p.roll, 1.24 if p.worn else 1) if p.barrel else []
+
+    def arm(shoulder: Point, hand: Point, bend: float) -> None:
+        """A round shoulder, a forearm like a loaf and a leather band."""
+        elbow = between(shoulder, hand, bend)
+        wrist = (elbow[0] * 0.3 + hand[0] * 0.7, elbow[1] * 0.3 + hand[1] * 0.7)
+        layers.append(RR.limb([shoulder, elbow], [9.4, 7.4], "skin_tan"))
+        layers.append(RR.limb([elbow, ((elbow[0] + wrist[0]) / 2, (elbow[1] + wrist[1]) / 2), wrist], [7, 8, 5.6], "skin_tan"))
+        layers.append(RR.limb([wrist], [5.8], "leather"))
+        layers.append(RR.limb([hand], [6.6], "skin_tan"))
+
+    layers += shoe(RR, (hx + 5, hy), p.far_foot, p.bend[0], "umber", "leather", 7.4, 0.5)
+    arm((cx + 9, cy + 1), p.far_hand, p.elbow[0])
+    if not p.front and not p.worn:
+        layers += barrel
+    layers += shoe(RR, (hx - 5, hy), p.near_foot, p.bend[1], "umber", "leather", 7.8, 0.5)
+    if p.worn:
+        layers += barrel
+    else:
+        # An undershirt over a round belly, and a vest that has not met itself in years.
+        body = tube(R, [(cx, cy + 2), ((cx + hx) / 2 + 1.6, (cy + hy) / 2 + 2), (hx, hy)], [20, 26, 22])
+        layers.append(lined(bulk(body, RAMP["cream"], deep=2, lit=0, glint=False)))
+        seat = body & (np.arange(R[1])[:, None] > hy)
+        img = bulk(seat, RAMP["umber"], deep=1, lit=0)
+        pixel.paint(img, tube(R, [(hx + 0.6, hy + 4), (hx, hy + 12)], [1, 1]) & seat, RAMP["umber"][1])
+        layers.append(img)
+        for points, lit in (([(cx - 14, cy - 12), (cx + 1, cy - 9), (cx + 0.6, cy + 4), (hx - 1.6, hy + 1), (hx - 16, hy + 1)], 2),
+                            ([(cx + 8, cy - 10), (cx + 16, cy - 8), (hx + 17, hy), (hx + 11.6, hy), (cx + 11, cy + 6)], 0)):
+            layers.append(lined(bulk(body & poly(R, points), RAMP["teal"], deep=1, lit=lit)))
+        belt = body & tube(R, [(hx - 13, hy + 0.6), (hx, hy + 2.6), (hx + 13, hy + 0.6)], [3.8, 3.8, 3.8])
+        layers.append(lined(bulk(belt, RAMP["leather"], deep=1, lit=1)))
+        layers.append(stamp(R, "yyyyy\nyoooo\nyo.oo\nyoooo\noooon", {"y": BRASS[3], "o": BRASS[2], "n": BRASS[1]}, hx + 1, hy))
+    layers.append(RR.grid(wear(BRUTE, p.face), R_INK, *p.head))
+    if p.front:
+        layers += barrel
+    arm((cx - 9, cy + 1), p.near_hand, p.elbow[1])
+    out = pixel.stack(layers, LINE)
+    if p.stars is not None:
+        stars(out, (p.head[0] + 8, p.head[1] + 1), 14, p.stars)
+    return out
+
+
+def brute_poses() -> list[list[np.ndarray]]:
+    a = Brute()
+    low = replace(a, head=(27, 13), chest=(31, 31), near_hand=(15, 30), barrel=(15, 18, 75))
+    idle = [a, low, replace(low, far_hand=(45, 43), barrel=(15, 18, 76), face="calm"), replace(a, near_hand=(15, 29.4), barrel=(15, 17.4, 75))]
+    # The barrel goes up, over and away.
+    attack = [replace(a, head=(25, 17), chest=(29, 34), hip=(28, 47), near_foot=(18, 58), far_hand=(41, 15), near_hand=(14, 16), elbow=(3, 4), barrel=(28, 11, 84), face="shout"),
+              replace(a, head=(29, 16), chest=(33, 33), hip=(28, 46), far_foot=(42, 58), near_foot=(16, 58), far_hand=(54, 28), near_hand=(41, 34), barrel=(50, 22, 100), roll=40, elbow=(-3, -3), front=True, face="shout"),
+              replace(a, head=(31, 20), chest=(34, 36), hip=(26, 46), far_foot=(40, 58), near_foot=(13, 58), far_hand=(51, 40), near_hand=(43, 44), barrel=(54, 48, 90), roll=90, elbow=(-2, -3), front=True, face="shout"),
+              replace(a, head=(29, 15), chest=(33, 32), hip=(28, 46), far_foot=(41, 58), near_foot=(18, 58), far_hand=(53, 36), near_hand=(44, 41), elbow=(-3, -3), barrel=None, face="grin")]
+    hurt = [replace(a, head=(20, 13), chest=(27, 31), hip=(29, 46), far_foot=(40, 57), near_hand=(16, 33), far_hand=(47, 28), elbow=(4, 5), barrel=(12, 13, 50), face="hurt"),
+            replace(a, head=(25, 13), chest=(30, 31), barrel=(14, 17, 66), face="hurt", far_hand=(44, 38))]
+    # It comes down again, and he is under it.
+    stuck = replace(a, head=(23, 14), chest=(31, 37), hip=(30, 50), far_foot=(50, 57), near_foot=(46, 58), far_hand=(50, 47), near_hand=(12, 48), elbow=(-3, 4), barrel=(31, 42, 4), worn=True, face="dizzy")
+    defeat = [replace(hurt[0], barrel=(22, 9, 20), near_hand=(12, 22), far_hand=(44, 18)),
+              replace(a, head=(23, 8), chest=(30, 29), hip=(29, 46), barrel=(30, 34, -6), worn=True, near_hand=(9, 26), far_hand=(50, 24), face="hurt"),
+              replace(stuck, stars=0), replace(stuck, head=(24, 14), stars=60)]
+    return [[brute(p) for p in row] for row in (idle, attack, hurt, defeat)]
+
+
 def main() -> None:
     save("en_rogue_parrot", parrot_poses())
     save("en_gear_mite", mite_poses())
     save("en_neon_moth", moth_poses())
+    save("en_dock_bandit", thief_poses())
+    save("en_bandit_bruiser", brute_poses())
 
 
 if __name__ == "__main__":
