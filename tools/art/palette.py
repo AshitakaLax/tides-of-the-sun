@@ -180,6 +180,10 @@ TESSA = {
 }
 RAMPS |= TESSA
 for _ramp in TESSA.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
 # The enemies of Port Brass: tin and enamel of the Magpie, faded toy paint, neon tubes, timber of the crane.
 BRASS_ENEMIES = {
     "magpie_ink": ["#12142c", "#23284a", "#38416a", "#5d6d9c", "#a9bfe4"],

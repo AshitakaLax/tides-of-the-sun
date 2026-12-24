@@ -6,7 +6,7 @@ signal ended(result: String)
 
 ## The fifth is for a friend who drops in while the battle goes on.
 const PARTY_SPOTS: Array[Vector2] = [Vector2(196, 145), Vector2(228, 152), Vector2(261, 159), Vector2(295, 166),
-		Vector2(214, 167)]
+		Vector2(186, 170)]
 const DOG_PILE := "res://assets/characters/%s/special_join_dog_pile.png"
 const CARGO := "res://assets/enemies/boss_crane_colossus_cargo.png"
 const CARGO_FRAME := Vector2i(32, 32)
@@ -267,7 +267,8 @@ func _drop_cargo() -> void:
 
 
 func _show_event(event: BattleEvent, at_once: bool = false) -> void:
-	var view: FighterView = _views[event.target] if event.target != null else null
+	# Somebody who joins only now has no view yet.
+	var view: FighterView = _views.get(event.target) if event.target != null else null
 	match event.kind:
 		"damage":
 			var strong := event.amount * 5 >= event.target.stats["max_hp"]
@@ -385,7 +386,7 @@ func _show_event(event: BattleEvent, at_once: bool = false) -> void:
 			_views[one].phase = battle.boss_look()
 			_count.text = str(battle.boss_count())
 			_count.visible = battle.boss_count() > 0
-			_count.position = _views[one].home - Vector2(_count.size.x / 2.0, _views[one].frame_size().y + 4)
+			_count.position = _views[one].home + Vector2(-_count.size.x / 2.0, _views[one].top() - 4)
 
 
 func _say(key: String, words: Dictionary = {}) -> void:
@@ -472,7 +473,7 @@ func _show_aim() -> void:
 	_aim.visible = aimed != null and not aimed.is_down()
 	if _aim.visible:
 		var bob := 1.0 if Time.get_ticks_msec() % 600 < 300 else 0.0
-		_aim.position = _views[aimed].position - Vector2(0, _views[aimed].frame_size().y + 8 + bob)
+		_aim.position = _views[aimed].position + Vector2(0, _views[aimed].top() - 8 - bob)
 
 
 func _pause(seconds: float) -> void:

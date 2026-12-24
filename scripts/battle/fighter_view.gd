@@ -72,6 +72,12 @@ func frame_size() -> Vector2i:
 	return _frame
 
 
+## The upper edge of the picture, seen from the feet. The crane reaches out of the screen, so what
+## is shown above somebody's head stays below the edge.
+func top() -> float:
+	return maxf(-_frame.y, 26.0 - home.y)
+
+
 func middle() -> Vector2:
 	return position - Vector2(0, _frame.y / 2.0)
 
@@ -191,7 +197,7 @@ func _show_statuses() -> void:
 	for i: int in names.size():
 		var icon := Sprite2D.new()
 		icon.texture = load(STATUS_ICONS % names[i]) as Texture2D
-		icon.position = Vector2((i - (names.size() - 1) / 2.0) * 13.0, -_frame.y - 6)
+		icon.position = Vector2((i - (names.size() - 1) / 2.0) * 13.0, top() - 6)
 		_icons.add_child(icon)
 
 
