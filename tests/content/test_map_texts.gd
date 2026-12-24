@@ -140,9 +140,11 @@ func _way_in_is_closed(id: String, spawn: String) -> bool:
 	return false
 
 
+## Everything that can be reached with every lever and valve that can be reached.
 func _explore(map: MapText, start: Vector2i) -> Dictionary[Vector2i, bool]:
+	var reached: Dictionary[Vector2i, bool] = {}
 	while true:
-		var reached := map.reach(start, _there)
+		reached = _with_every_dial(map, start)
 		var before := GameSession.used.size()
 		for thing: Dictionary in map.objects:
 			if _there(thing) and _touches(reached, thing["area"]):
@@ -150,6 +152,36 @@ func _explore(map: MapText, start: Vector2i) -> Dictionary[Vector2i, bool]:
 		if GameSession.used.size() == before:
 			return reached
 	return {}
+
+
+## Tries every setting of the levers that somebody on foot could bring about. A setting is only
+## worth something together with the place it was made from: the water may have closed the way back.
+func _with_every_dial(map: MapText, start: Vector2i) -> Dictionary[Vector2i, bool]:
+	var out: Dictionary[Vector2i, bool] = {}
+	var known: Dictionary[String, Dictionary] = {}
+	var open: Array[Array] = [[start, GameSession.dials.duplicate()]]
+	while not open.is_empty():
+		var now: Array = open.pop_back()
+		GameSession.dials = now[1]
+		var here := map.reach([now[0]] as Array[Vector2i], _there, GameSession.dials)
+		var seen: Dictionary = known.get_or_add(str(GameSession.dials), {})
+		if seen.has(now[0]):
+			continue
+		seen.merge(here)
+		out.merge(here)
+		for lever: Dictionary in map.of_kind("lever"):
+			if not _there(lever):
+				continue
+			var turned := GameSession.dials.duplicate()
+			turned[lever["dial"]] = WorldScreen.next_value(turned.get(lever["dial"], 0), int(lever["top"]), lever["way"])
+			if turned == GameSession.dials:
+				continue
+			for cell: Vector2i in here:
+				if _touches({cell: true} as Dictionary[Vector2i, bool], lever["area"]):
+					open.append([cell, turned])
+					break
+	GameSession.dials.clear()
+	return out
 
 
 ## A person or chest is reached from the cell beside it, an exit by standing on it.

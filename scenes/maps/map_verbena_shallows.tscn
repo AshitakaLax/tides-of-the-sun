@@ -11,6 +11,7 @@ shader = ExtResource("5")
 shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
+shader_parameter/night = 0.0
 
 [node name="VerbenaShallows" type="Node2D"]
 texture_filter = 1
@@ -42,6 +43,18 @@ id = "start"
 kind = "spawn"
 area = Rect2i(20, 14, 1, 1)
 facing = "left"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="from_cove" type="Sprite2D" parent="Stands"]
@@ -52,6 +65,18 @@ id = "from_cove"
 kind = "spawn"
 area = Rect2i(37, 14, 1, 1)
 facing = "left"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="to_cove" type="Sprite2D" parent="Stands"]
@@ -63,6 +88,18 @@ kind = "exit"
 area = Rect2i(39, 14, 1, 2)
 to_map = "map_lantern_cove"
 to_spawn = "from_reef"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="brush_north" type="Sprite2D" parent="Stands"]
@@ -73,6 +110,18 @@ id = "brush_north"
 kind = "look"
 area = Rect2i(20, 9, 2, 1)
 condition = "!static_seen"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="brush_middle" type="Sprite2D" parent="Stands"]
@@ -83,6 +132,18 @@ id = "brush_middle"
 kind = "look"
 area = Rect2i(15, 12, 2, 2)
 condition = "!static_seen"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="brush_south" type="Sprite2D" parent="Stands"]
@@ -93,6 +154,18 @@ id = "brush_south"
 kind = "look"
 area = Rect2i(18, 25, 2, 1)
 condition = "!static_seen"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="bucket" type="Sprite2D" parent="Stands"]
@@ -108,6 +181,18 @@ id = "bucket"
 kind = "prop"
 area = Rect2i(22, 15, 1, 1)
 condition = "!static_seen"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(128, 1008)
 
@@ -119,6 +204,18 @@ id = "grey_reef"
 kind = "look"
 area = Rect2i(11, 14, 2, 2)
 condition = "static_seen"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="enc_vc_01" type="Sprite2D" parent="Stands"]
@@ -129,6 +226,18 @@ id = "enc_vc_01"
 kind = "fight"
 area = Rect2i(9, 17, 1, 1)
 condition = "by_scene"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="ch_vc_05" type="Sprite2D" parent="Stands"]
@@ -143,6 +252,18 @@ script = ExtResource("4")
 id = "ch_vc_05"
 kind = "chest"
 area = Rect2i(4, 4, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray("closed", "open")
 corner = Vector2(32, 1072)
 

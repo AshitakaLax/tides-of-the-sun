@@ -6,7 +6,7 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 |---|---|---|---|---|
 | 0 | Foundation | done | `milestone-0-foundation` | none |
 | 1 | Verbena Cay | partial | `milestone-1-verbena-cay` | v0.1.0 |
-| 2 | Port Brass | not started |  | v0.2.0 |
+| 2 | Port Brass | in progress | `milestone-2-port-brass` | v0.2.0 |
 | 3 | Mistwood Isle | not started |  | v0.3.0 |
 | 4 | Crownhaven Atoll | not started |  | v0.4.0 |
 | 5 | Starlight Shoals | not started |  | v0.5.0 |
@@ -15,7 +15,7 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 8 | Finale | not started |  | v0.9.0 |
 | 9 | Finish | not started |  | v1.0.0 |
 
-What comes next: the person merges milestone 1, plays it on a phone and listens to it. Then milestone 2.
+What comes next: milestone 2 is being built. Milestone 1 is merged and waits for somebody to listen to it.
 
 Status is `not started`, `in progress`, `partial` or `done`. Marking a milestone `done` switches on
 the strict asset checks for it, so do that last.
@@ -150,6 +150,18 @@ Named here, because the documents describe these tracks without an id: mus_title
 
 ## Milestone 2: Port Brass
 
+### Plan
+
+1. Contract: ship maps, new ground, gear wheels, dials (levers, valves, water), vaults, hums, night,
+   asset rows and layout rules. Everything else builds on this commit.
+2. Side by side, one branch each: city (family brass_quay, docks, plaza, terraces), coast (families port_brass and
+   gullrest, spit, hills, Gullrest, yard, berth), Undertow (four maps), rooms and ship (six rooms,
+   deck, cabin, sea chart), Tessa, Corin, enemies and bosses, effects and icons, villagers, audio.
+   Meanwhile the engine: hits and random targets, new statuses and enemy moves, boss parts, Sea-Syncs,
+   bench page, shops that buy, sea chart, camp, the race, the bell pad.
+3. Story: b06 to b08, both quests, everybody's words in each state, camp talks. They need finished maps.
+4. Playthroughs, balance, screenshots, documents, pull request.
+
 ### Story beats
 
 - [ ] `b06` The Magpie of Brass Quay
@@ -181,6 +193,8 @@ Named here, because the documents describe these tracks without an id: mus_title
 - [ ] `map_bellamy_yard` Bellamy's Yard: people `mags_bellamy`; chests `ch_gr_01`
 - [ ] `map_windrunner_berth` The Last Berth
 - [ ] `map_upside_down` The Upside-Down: people `npc_dogwatch`
+- [ ] `map_windrunner_deck` The Windrunner
+- [ ] `map_windrunner_cabin` Below Deck
 
 ### Places and how they change
 

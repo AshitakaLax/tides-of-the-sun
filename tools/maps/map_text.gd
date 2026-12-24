@@ -5,6 +5,8 @@ extends RefCounted
 ##     family verbena_cay lantern_cove
 ##     music mus_verbena_cay
 ##     music_when mus_theme_dogs quest:sq_runaway_shell_bots=1
+##     dark_when night
+##     levels canal_water canal_low canal canal_high
 ##
 ##     ground
 ##     ~~~---...
@@ -18,6 +20,9 @@ extends RefCounted
 ##
 ## Every object line is: kind, name, column, row, then what that kind needs, then conditions.
 ## `if=` lists what has to be true for the object to be there, in the words of `Conditions`.
+##
+## `dark_when` says when it is night on this map. `levels` names a dial of `GameSession` and the
+## three looks of the ground `canal`, for the dial at 0, 1 and 2. At 0 people can walk on its bed.
 
 ## Ground character to [name, can be walked on].
 const GROUND: Dictionary[String, Array] = {
@@ -26,6 +31,13 @@ const GROUND: Dictionary[String, Array] = {
 	"H": ["stairs", true], "T": ["thicket", false],
 	"_": ["floor", true], "r": ["rug", true], "W": ["wall", false], "L": ["ladder", true],
 	"o": ["cave_floor", true], "w": ["cave_wall", false], "p": ["pool", false],
+	# Brass Quay: streets, the market square, and the walls that hold up one street above another.
+	"k": ["cobble", true], "K": ["paving", true], "B": ["terrace", false],
+	# The Undertow: iron floor, brick wall, the water of the canal with its rim, and the depth under the gears.
+	"g": ["grating", true], "G": ["brick_wall", false], "u": ["canal", false], "U": ["canal_rim", false],
+	"v": ["pit", false],
+	# The Windrunner.
+	"d": ["deck", true], "O": ["hull", false],
 	" ": ["nothing", false],
 }
 ## Characters for small things that stand on the ground around them: [art, can be walked on].
@@ -57,8 +69,20 @@ const KINDS: Dictionary[String, Array] = {
 	"save": ["w", "h", "art"],
 	## Champ smells it from a few steps away.
 	"scent": [],
+	## A wheel of 7x7 that is also a floor. Its arm swings between the side `home` and the side
+	## `first`, or `second` while the dial is at 1. Sides are down, left, up and right.
+	"gear": ["w", "h", "dial", "home", "first", "second"],
+	## Turns a dial between 0 and `top` each time it is used. `way` is up, down, or next, which
+	## begins again at 0. The states of its art are the values of the dial.
+	"lever": ["w", "h", "art", "dial", "top", "way"],
+	## Tessa crosses from here to another cell. `who` is all when the party follows her, or
+	## tessa when she only uses what is beside that cell and comes back.
+	"vault": ["w", "h", "to_col", "to_row", "who"],
+	## A sound that is louder the closer Ellie is, heard from `reach` cells away.
+	"hum": ["sound", "reach"],
 }
-const SOLID: PackedStringArray = ["person", "chest", "prop", "save"]
+const SOLID: PackedStringArray = ["person", "chest", "prop", "save", "lever"]
+const SIDES: PackedStringArray = ["down", "left", "up", "right"]
 
 var id: String
 ## Tile families, the ground's first.
@@ -66,6 +90,9 @@ var families: PackedStringArray = []
 var music: String
 ## Conditions to the track that plays instead while they are met.
 var music_when: Dictionary[String, String] = {}
+var dark_when: String = ""
+## The dial of the water and the three looks of the canal, or empty.
+var levels: PackedStringArray = []
 var rows: PackedStringArray = []
 ## Each has kind, name, area (Rect2i), if (String) and the words of its kind.
 var objects: Array[Dictionary] = []
@@ -98,6 +125,10 @@ static func read(map_id: String) -> RefCounted:
 				map.music = words[1]
 			elif words[0] == "music_when" and words.size() == 3:
 				map.music_when[words[2]] = words[1]
+			elif words[0] == "dark_when" and words.size() == 2:
+				map.dark_when = words[1]
+			elif words[0] == "levels" and words.size() == 5:
+				map.levels = words.slice(1)
 			else:
 				map.problems.append("unknown line: " + line)
 	map._check_grid()
@@ -145,30 +176,48 @@ func ground_is_free(cell: Vector2i) -> bool:
 	return (GROUND[mark] if GROUND.has(mark) else SCATTER[mark])[1]
 
 
-## Whether a player can stand on a cell. `there` says which objects are present.
-func can_walk(cell: Vector2i, there: Callable) -> bool:
+## Whether a player can stand on a cell. `there` says which objects are present, and `dials` what
+## the levers are set to.
+func can_walk(cell: Vector2i, there: Callable, dials: Dictionary[String, int] = {}) -> bool:
 	var free := ground_is_free(cell)
+	if not levels.is_empty() and ground(cell) == "canal":
+		free = dials.get(levels[0], 0) == 0
 	for thing: Dictionary in objects:
 		if not (thing["area"] as Rect2i).has_point(cell) or not there.call(thing):
 			continue
 		if thing["kind"] == "bridge" or thing["kind"] == "exit":
 			free = true
+		elif thing["kind"] == "gear":
+			var swings: String = thing["second"] if dials.get(thing["dial"], 0) == 1 else thing["first"]
+			free = GearWheel.has_floor(cell - (thing["area"] as Rect2i).position, thing["home"]) \
+					or GearWheel.has_floor(cell - (thing["area"] as Rect2i).position, swings)
 		elif SOLID.has(thing["kind"]):
 			return false
 	return free
 
 
-## Every cell that can be reached on foot from `start`.
-func reach(start: Vector2i, there: Callable) -> Dictionary[Vector2i, bool]:
+## Every cell that can be reached on foot, or with Tessa's help, from any of the cells in `starts`.
+func reach(starts: Array[Vector2i], there: Callable, dials: Dictionary[String, int] = {}) -> Dictionary[Vector2i, bool]:
 	var walkable: Dictionary[Vector2i, bool] = {}
 	for y: int in size().y:
 		for x: int in size().x:
-			if can_walk(Vector2i(x, y), there):
+			if can_walk(Vector2i(x, y), there, dials):
 				walkable[Vector2i(x, y)] = true
-	var seen: Dictionary[Vector2i, bool] = {start: true}
-	var queue: Array[Vector2i] = [start]
+	var vaults := of_kind("vault").filter(there)
+	var seen: Dictionary[Vector2i, bool] = {}
+	var queue: Array[Vector2i] = []
+	for start: Vector2i in starts:
+		if walkable.has(start):
+			seen[start] = true
+			queue.append(start)
 	while not queue.is_empty():
 		var cell: Vector2i = queue.pop_back()
+		for vault: Dictionary in vaults:
+			var landing := Vector2i(int(vault["to_col"]), int(vault["to_row"]))
+			if (vault["area"] as Rect2i).grow(1).has_point(cell) and walkable.has(landing) and not seen.has(landing):
+				seen[landing] = true
+				if vault["who"] == "all":
+					queue.append(landing)
 		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			if walkable.has(cell + step) and not seen.has(cell + step):
 				seen[cell + step] = true
@@ -188,6 +237,8 @@ func _add_object(words: PackedStringArray) -> void:
 	for i: int in KINDS[words[0]].size():
 		thing[KINDS[words[0]][i]] = words[4 + i]
 	thing["area"] = Rect2i(int(words[2]), int(words[3]), int(thing.get("w", 1)), int(thing.get("h", 1)))
+	if words[0] == "vault":
+		thing["if"] = "party:tessa" + ("," + thing["if"] if thing["if"] != "" else "")
 	objects.append(thing)
 
 
@@ -202,3 +253,14 @@ func _check_grid() -> void:
 	for thing: Dictionary in objects:
 		if not Rect2i(Vector2i.ZERO, size()).encloses(thing["area"]):
 			problems.append("%s %s is outside the map" % [thing["kind"], thing["name"]])
+		if thing["kind"] == "gear":
+			if (thing["area"] as Rect2i).size != Vector2i(GearWheel.CELLS, GearWheel.CELLS):
+				problems.append("%s is not %d cells wide and high" % [thing["name"], GearWheel.CELLS])
+			for side: String in [thing["home"], thing["first"], thing["second"]]:
+				if not SIDES.has(side):
+					problems.append("%s: no side '%s'" % [thing["name"], side])
+		elif thing["kind"] == "vault":
+			if not inside(Vector2i(int(thing["to_col"]), int(thing["to_row"]))) or not ["all", "tessa"].has(thing["who"]):
+				problems.append("%s: where to, and who?" % thing["name"])
+		elif thing["kind"] == "lever" and not ["up", "down", "next"].has(thing["way"]):
+			problems.append("%s: no way '%s'" % [thing["name"], thing["way"]])

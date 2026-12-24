@@ -11,6 +11,7 @@ shader = ExtResource("5")
 shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
+shader_parameter/night = 0.0
 
 [node name="SpringCave" type="Node2D"]
 texture_filter = 1
@@ -44,6 +45,18 @@ id = "turtle_in_pool"
 kind = "flat"
 area = Rect2i(6, 12, 3, 1)
 condition = "quest:sq_runaway_shell_bots>=3,!sq_runaway_shell_bots_done"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray()
 corner = Vector2(0, 608)
@@ -61,6 +74,18 @@ id = "beacon_dug"
 kind = "flat"
 area = Rect2i(12, 4, 1, 1)
 condition = "quest:sq_runaway_shell_bots>=4"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray("covered", "dug")
 corner = Vector2(224, 480)
 
@@ -76,6 +101,18 @@ id = "from_rise"
 kind = "spawn"
 area = Rect2i(11, 17, 1, 1)
 facing = "up"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="to_rise" type="Sprite2D" parent="Stands"]
@@ -87,6 +124,18 @@ kind = "exit"
 area = Rect2i(11, 19, 2, 1)
 to_map = "map_windmill_rise"
 to_spawn = "from_spring"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="turtle" type="Sprite2D" parent="Stands"]
@@ -102,6 +151,18 @@ id = "turtle"
 kind = "prop"
 area = Rect2i(10, 10, 3, 1)
 condition = "!quest:sq_runaway_shell_bots>=3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray()
 corner = Vector2(0, 608)
@@ -114,6 +175,18 @@ id = "turtle_near"
 kind = "trigger"
 area = Rect2i(10, 12, 3, 1)
 condition = "quest:sq_runaway_shell_bots=2"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="beacon" type="Sprite2D" parent="Stands"]
@@ -129,6 +202,18 @@ id = "beacon"
 kind = "prop"
 area = Rect2i(12, 4, 1, 1)
 condition = "quest:sq_runaway_shell_bots=3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray("covered", "dug")
 corner = Vector2(224, 480)
 
@@ -140,6 +225,18 @@ id = "beacon_scent"
 kind = "scent"
 area = Rect2i(12, 4, 1, 1)
 condition = "quest:sq_runaway_shell_bots=3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="bots_1" type="Sprite2D" parent="Stands"]
@@ -155,6 +252,18 @@ id = "bots_1"
 kind = "prop"
 area = Rect2i(14, 4, 1, 1)
 condition = "quest:sq_runaway_shell_bots=3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray("loose", "work")
 corner = Vector2(96, 528)
@@ -172,6 +281,18 @@ id = "bots_2"
 kind = "prop"
 area = Rect2i(9, 5, 1, 1)
 condition = "quest:sq_runaway_shell_bots=3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray("loose", "work")
 corner = Vector2(96, 528)
@@ -189,6 +310,18 @@ id = "bots_3"
 kind = "prop"
 area = Rect2i(15, 7, 1, 1)
 condition = "quest:sq_runaway_shell_bots=3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray("loose", "work")
 corner = Vector2(96, 528)
@@ -201,6 +334,18 @@ id = "spring"
 kind = "look"
 area = Rect2i(8, 14, 1, 2)
 condition = "!quest:sq_runaway_shell_bots>=3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="ch_wr_02" type="Sprite2D" parent="Stands"]
@@ -215,6 +360,18 @@ script = ExtResource("4")
 id = "ch_wr_02"
 kind = "chest"
 area = Rect2i(18, 5, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray("closed", "open")
 corner = Vector2(208, 480)
 

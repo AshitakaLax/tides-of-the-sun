@@ -13,20 +13,25 @@ const FRAME_SECONDS: float = 0.25
 const AROUND: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1),
 		Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
 ## Grounds seen from the side: their lowest rows are a face, the rest is the top of a wall.
-const WALLS: PackedStringArray = ["wall", "cave_wall", "cliff"]
+const WALLS: PackedStringArray = ["wall", "cave_wall", "cliff", "terrace", "brick_wall"]
 ## What the tops of a family's walls look like, so a small room goes on in the dark around it.
 const SURROUND: Dictionary[String, Color] = {
 	"verbena_cay_interior": Color("#2A2139"), "verbena_sea_cave": Color("#273C56"),
+	"port_brass_interior": Color("#2A2139"), "undertow_clockworks": Color("#1D2A33"), "windrunner": Color("#1A5A88"),
 }
 const FOOTING: Dictionary[String, String] = {
 	"sand": "s", "grass": "g", "road": "g", "cliff_top": "g", "pier": "w", "floor": "w", "rug": "w",
-	"ladder": "w", "stairs": "t", "cave_floor": "t", "shallow": "~",
+	"ladder": "w", "stairs": "t", "cave_floor": "t", "shallow": "~", "cobble": "t", "paving": "t", "deck": "w",
+	"grating": "m", "canal": "~",
 }
+const WHEEL := "res://assets/props/gear_wheel.png"
 
 var _sheets: Dictionary[String, Dictionary] = {}
 var _tile_sets: Dictionary[String, TileSet] = {}
 var _masks: Array[int] = []
 var _failed: bool = false
+## Which look of the canal is being drawn, or empty while the rest of the ground is.
+var _level: String = ""
 
 
 ## Returns false when something is wrong with a map or a sheet.
@@ -57,6 +62,7 @@ func _build(id: String) -> void:
 	map.id = id
 	map.music = text.music
 	map.music_when = text.music_when
+	map.dark_when = text.dark_when
 	map.surround = SURROUND.get(text.families[0], map.surround)
 	map.cells = text.size()
 	map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -65,12 +71,22 @@ func _build(id: String) -> void:
 	material.set_shader_parameter("drain", 0.0)
 	material.set_shader_parameter("heart", Vector2.ZERO)
 	material.set_shader_parameter("healthy_radius", 0.0)
+	material.set_shader_parameter("night", 0.0)
 	map.material = material
 	for y: int in text.size().y:
 		for x: int in text.size().x:
 			map.open_ground.append(1 if text.ground_is_free(Vector2i(x, y)) else 0)
 			map.footing += FOOTING.get(text.ground(Vector2i(x, y)), " ")
 	_add(map, map, _draw_ground(text))
+	if not text.levels.is_empty():
+		map.level_dial = text.levels[0]
+		for i: int in range(1, text.levels.size()):
+			_level = text.levels[i]
+			var water := _draw_ground(text)
+			water.name = "Level%d" % (i - 1)
+			water.visible = i == 1
+			_add(map, map, water)
+		_level = ""
 	var flat := Node2D.new()
 	flat.name = "Flat"
 	_add(map, map, flat)
@@ -79,6 +95,9 @@ func _build(id: String) -> void:
 	stands.y_sort_enabled = true
 	_add(map, map, stands)
 	for thing: Dictionary in text.objects:
+		if thing["kind"] == "gear":
+			_add(map, flat, _make_gear(thing))
+			continue
 		_add(map, flat if ["flat", "bridge"].has(thing["kind"]) else stands, _make_thing(text, thing))
 	for y: int in text.size().y:
 		for x: int in text.size().x:
@@ -94,7 +113,7 @@ func _build(id: String) -> void:
 
 func _add(map: Node, parent: Node, child: Node) -> void:
 	if child is CanvasItem:
-		(child as CanvasItem).use_parent_material = true
+		(child as CanvasItem).use_parent_material = not (child is MapThing and (child as MapThing).glows)
 	parent.add_child(child, true)
 	child.owner = map
 
@@ -111,6 +130,8 @@ func _draw_ground(text: RefCounted) -> TileMapLayer:
 	for y: int in text.size().y:
 		for x: int in text.size().x:
 			var cell := Vector2i(x, y)
+			if (text.ground(cell) == "canal" and not text.levels.is_empty()) != (_level != ""):
+				continue
 			var at := _tile_for(text, sheet, cell)
 			if at.x >= 0:
 				layer.set_cell(cell, 0, at)
@@ -121,6 +142,8 @@ func _tile_for(text: RefCounted, sheet: Dictionary, cell: Vector2i) -> Vector2i:
 	var ground: String = text.ground(cell)
 	if ground == "nothing":
 		return Vector2i(-1, -1)
+	if _level != "":
+		return _plain_tile(sheet, _level, cell, text.id)
 	if WALLS.has(ground):
 		var face := _face_of(text, sheet, cell, ground)
 		if face != "":
@@ -223,11 +246,33 @@ func _make_thing(text: RefCounted, from: Dictionary) -> MapThing:
 	thing.facing = from.get("dir", "")
 	thing.to_map = from.get("map", "")
 	thing.to_spawn = from.get("spawn", "")
+	for word: String in ["dial", "way", "who", "sound"]:
+		thing.words[word] = from.get(word, "")
+	for word: String in ["top", "to_col", "to_row", "reach"]:
+		thing.numbers[word] = int(from.get(word, 0))
 	_set_foot(thing)
 	var art: String = "chest:closed" if from["kind"] == "chest" else from.get("art", "-")
 	if art != "-":
 		_set_art(text, thing, art)
 	return thing
+
+
+func _make_gear(from: Dictionary) -> GearWheel:
+	var wheel := GearWheel.new()
+	wheel.name = from["name"]
+	wheel.id = from["name"]
+	wheel.area = from["area"]
+	wheel.dial = from["dial"]
+	wheel.home = from["home"]
+	wheel.first = from["first"]
+	wheel.second = from["second"]
+	wheel.centered = false
+	wheel.position = Vector2(wheel.area.position * TILE)
+	if ResourceLoader.exists(WHEEL):
+		wheel.texture = load(WHEEL)
+	else:
+		_fail("there is no " + WHEEL)
+	return wheel
 
 
 func _make_scatter(text: RefCounted, cell: Vector2i) -> MapThing:
@@ -262,6 +307,7 @@ func _set_art(text: RefCounted, thing: MapThing, art: String) -> void:
 		thing.region_enabled = true
 		thing.region_rect = Rect2(thing.corner, size)
 		thing.frames = int(object.get("frames", 1))
+		thing.glows = object.get("glow", false)
 		thing.states = PackedStringArray(object.get("states", []) as Array)
 		if art.contains(":"):
 			if not thing.states.has(art.get_slice(":", 1)):

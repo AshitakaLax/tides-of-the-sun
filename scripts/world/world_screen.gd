@@ -15,7 +15,7 @@ const RUN_SPEED: float = 120.0
 const FOOT := Vector2(5, 3)
 const FOLLOW_STEPS: int = 9
 const SMELL_CELLS: int = 9
-const TALKABLE: PackedStringArray = ["person", "chest", "prop", "look", "save"]
+const TALKABLE: PackedStringArray = ["person", "chest", "prop", "look", "save", "lever", "vault"]
 const TALK_THROUGH: PackedStringArray = ["counter"]
 ## Where the Static has been: the flag that brings it, the flag that ends it.
 const STATIC: Dictionary[String, PackedStringArray] = {
@@ -24,8 +24,10 @@ const STATIC: Dictionary[String, PackedStringArray] = {
 const STATIC_DRAIN: float = 0.6
 const QUIET_MUSIC: Dictionary[String, String] = {"mus_verbena_cay": "mus_verbena_quiet"}
 const STEP_SOUNDS: Dictionary[String, String] = {
-	"s": "step_sand", "g": "step_grass", "w": "step_wood", "t": "step_stone", "~": "step_water",
+	"s": "step_sand", "g": "step_grass", "w": "step_wood", "t": "step_stone", "~": "step_water", "m": "step_metal",
 }
+## What the party looks like at night. The map is darkened by its shader.
+const NIGHT_TINT := Color(0.5, 0.55, 0.84)
 
 @onready var view: Node2D = $View
 @onready var dialogue: DialogueBox = $Dialogue
@@ -45,6 +47,7 @@ var shake: float = 0.0
 ## Music and drained color a scene asked for. Until it ends they win over what the map would have.
 var scene_music: Variant = null
 var scene_drain: Variant = null
+var scene_night: Variant = null
 ## The scripted player's way of fighting. The game leaves it empty and asks the player.
 var strategy: Callable
 
@@ -54,6 +57,10 @@ var _book: EventBook
 var _on_exit: bool = false
 var _step: float = 0.0
 var _scent := ScentTrail.new()
+var _hums := Hums.new()
+## The wheel that is carrying Ellie, and where everybody stood when it began to turn.
+var _ride: GearWheel
+var _ride_from: PackedVector2Array = []
 
 
 func _ready() -> void:
@@ -62,6 +69,7 @@ func _ready() -> void:
 	player.world = self
 	add_child(player)
 	view.add_child(_scent)
+	add_child(_hums)
 	_prompt.z_index = 5
 	_scent.z_index = 4
 	_touch.visible = DisplayServer.is_touchscreen_available()
@@ -72,7 +80,10 @@ func _process(delta: float) -> void:
 	if map == null:
 		return
 	if not is_busy():
-		_walk(delta)
+		_run_gears(delta)
+		if _ride == null:
+			_walk(delta)
+	_hums.listen(self)
 	_place_camera()
 	_show_prompt()
 
@@ -116,7 +127,8 @@ func set_map(map_id: String, spawn: String) -> void:
 		view.remove_child(map)
 		map.queue_free()
 	map = (load("res://scenes/maps/%s.tscn" % map_id) as PackedScene).instantiate() as GameMap
-	_book = load("res://events/%s.tres" % Content.map(map_id).island) as EventBook
+	_book = load("res://events/%s.tres" % book_of(map_id)) as EventBook
+	_ride = null
 	view.add_child(map)
 	view.move_child(map, 0)
 	var dark := $Dark as ColorRect
@@ -135,6 +147,12 @@ func set_map(map_id: String, spawn: String) -> void:
 	_place_camera()
 
 
+## The file with the events of a map. The ship and the treasure cays belong to no island.
+static func book_of(map_id: String) -> String:
+	var place := Content.map(map_id)
+	return place.island if place.island != "" else "windrunner" if place.kind == "ship" else "treasure_cays"
+
+
 ## Asks the story again who is here, what the land looks like and what music it has.
 func refresh() -> void:
 	map.refresh()
@@ -147,6 +165,7 @@ func refresh() -> void:
 			thing.walker.look(thing.walker.facing)
 	var drain := STATIC_DRAIN if is_drained() else 0.0
 	set_drain(scene_drain if scene_drain != null else drain)
+	set_night(scene_night if scene_night != null else 1.0 if map.is_dark() else 0.0)
 	var music := map.special_music()
 	if music == "":
 		music = QUIET_MUSIC.get(map.music, map.music) if is_drained() else map.music
@@ -175,6 +194,12 @@ func set_drain(amount: float, heart: Vector2 = Vector2.ZERO, radius: float = 0.0
 	material.set_shader_parameter("drain", amount)
 	material.set_shader_parameter("heart", heart)
 	material.set_shader_parameter("healthy_radius", radius)
+
+
+func set_night(amount: float) -> void:
+	(map.material as ShaderMaterial).set_shader_parameter("night", amount)
+	for walker: Walker in party:
+		walker.modulate = Color.WHITE.lerp(NIGHT_TINT, amount)
 
 
 # --- Walking -------------------------------------------------------------------------------
@@ -338,6 +363,113 @@ func _leave(exit: MapThing) -> void:
 	enter(exit.to_map, exit.to_spawn)
 
 
+# --- Clockwork -----------------------------------------------------------------------------
+
+
+## The wheels of the Gear Hall turn while nobody talks. Whoever stands on one goes with it.
+func _run_gears(delta: float) -> void:
+	for wheel: GearWheel in map.gears:
+		var was_turning := wheel.is_turning()
+		var changed := wheel.run(delta)
+		if changed and not was_turning and wheel.area.has_point(ellie().cell()):
+			_ride = wheel
+			_ride_from.clear()
+			for walker: Walker in party:
+				_ride_from.append(walker.position)
+				walker.stride(Vector2.ZERO)
+		if _ride == wheel:
+			_carry(wheel, wheel.angle())
+			if not wheel.is_turning():
+				_ride = null
+		if changed and not was_turning:
+			var away := wheel.middle().distance_to(ellie().position) / GameMap.TILE
+			if away < 14.0:
+				Sound.play("gears")
+
+
+func _carry(wheel: GearWheel, angle: float) -> void:
+	for i: int in party.size():
+		if wheel.area.has_point(GameMap.cell_of(_ride_from[i])):
+			party[i].position = wheel.middle() + (_ride_from[i] - wheel.middle()).rotated(angle)
+	if not wheel.is_turning():
+		# Whoever was still on the ledge joins Ellie.
+		_trail.fill(ellie().position)
+		_place_followers(false)
+
+
+## What a lever shows after it is used once.
+static func next_value(value: int, top: int, way: String) -> int:
+	match way:
+		"up":
+			return mini(value + 1, top)
+		"down":
+			return maxi(value - 1, 0)
+	return (value + 1) % (top + 1)
+
+
+## A lever may have a scene of its own, which plays first and may turn the dial itself.
+func _use_lever(thing: MapThing) -> void:
+	lock()
+	var before: int = GameSession.dials.get(thing.words["dial"], 0)
+	await play_event("look %s %s" % [map.id, thing.id])
+	if GameSession.dials.get(thing.words["dial"], 0) == before:
+		await turn(thing.words["dial"], next_value(before, thing.numbers["top"], thing.words["way"]))
+	unlock()
+
+
+## Sets a dial, and lets the map answer: wheels swing the other way, water rises or falls.
+func turn(dial: String, value: int) -> void:
+	var before: int = GameSession.dials.get(dial, 0)
+	Sound.play("valve" if dial == map.level_dial else "lever")
+	GameSession.dials[dial] = value
+	if dial == map.level_dial and value != before and not player.hurry:
+		Sound.play("water_level")
+		shake = 1.0
+		await get_tree().create_timer(0.7).timeout
+		shake = 0.0
+	refresh()
+
+
+## Tessa jumps to the other side. The party follows on her ribbon, or she looks around there alone
+## and comes back.
+func _vault(thing: MapThing) -> void:
+	lock()
+	var goal := GameMap.point_of(Vector2i(thing.numbers["to_col"], thing.numbers["to_row"]))
+	await play_event("look %s %s" % [map.id, thing.id])
+	var tessa := player.find("tessa")
+	var on_bench := tessa == null
+	if on_bench:
+		tessa = Walker.new("tessa")
+		tessa.set_sheet(CastArt.field("tessa"))
+		tessa.position = ellie().position
+		tessa.modulate = ellie().modulate
+		map.stands.add_child(tessa)
+	var start := tessa.position
+	await tessa.vault_to(goal, player.hurry)
+	if thing.words["who"] == "all":
+		for walker: Walker in party:
+			if walker != tessa:
+				await walker.vault_to(goal, player.hurry)
+		gather(goal, ellie().facing)
+	else:
+		await _tessa_alone(GameMap.cell_of(goal))
+		await tessa.vault_to(start, player.hurry)
+	if on_bench:
+		tessa.queue_free()
+	unlock()
+
+
+func _tessa_alone(cell: Vector2i) -> void:
+	for step: Vector2i in Walker.DIRECTIONS.values():
+		var thing := map.thing_at(cell + step, ["lever", "chest", "look"])
+		if thing != null and thing.kind == "lever":
+			await _use_lever(thing)
+		elif thing != null and thing.kind == "chest" and not GameSession.used.has(thing.id):
+			await open_chest(thing.id)
+		elif thing != null and thing.kind == "look":
+			await play_event("look %s %s" % [map.id, thing.id])
+
+
 # --- People and things ---------------------------------------------------------------------
 
 
@@ -356,6 +488,10 @@ func interact() -> void:
 		await play_event("talk " + thing.id)
 		if is_instance_valid(thing) and thing.walker != null and thing.present:
 			thing.walker.look(before)
+	elif thing.kind == "lever":
+		await _use_lever(thing)
+	elif thing.kind == "vault":
+		await _vault(thing)
 	elif thing.kind == "save" and not has_event("look %s %s" % [map.id, thing.id]):
 		await open_save()
 	else:
@@ -373,7 +509,7 @@ func in_front() -> MapThing:
 		if thing == null or not TALK_THROUGH.has(thing.id):
 			break
 		cell += Walker.DIRECTIONS[ellie().facing]
-	var under := map.thing_at(ellie().cell(), ["look"])
+	var under := map.thing_at(ellie().cell(), ["look", "vault"])
 	return under if under != null and _does_something(under) else null
 
 
@@ -396,7 +532,7 @@ func _does_something(thing: MapThing) -> bool:
 	match thing.kind:
 		"chest":
 			return not GameSession.used.has(thing.id)
-		"save":
+		"save", "vault", "lever":
 			return true
 		"person":
 			return has_event("talk " + thing.id)

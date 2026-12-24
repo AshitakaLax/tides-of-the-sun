@@ -53,6 +53,9 @@ PROPS = [("stranded_seabird", 1, "The bird of b01, caught in the grey water, the
          ("skiff", 1, "Ellie's skiff on the water, 4 directions"),
          ("note_birds", 2, "The three glowing notes of the Parrot Chorus"),
          ("windrunner", 2, "The Windrunner from outside, plain and with the four cosmetic sails"),
+         ("gear_wheel", 2, "A wheel of the Gear Hall that is also a floor, 16 steps of a full turn"),
+         ("pub_crab", 2, "The grumpy crab in a bandit's hat, with note one on his back"),
+         ("critters", 2, "Tessa's kitten, teacup bear and star, for scenes and the race"),
          ("tram", 2, "The trams of Brass Quay and Crownhaven, moving and stuck"),
          ("raptor_family", 3, "Three baby raptors and their mother"),
          ("levis_rowboat", 4, "Levi's rowboat, b11"),
@@ -78,8 +81,14 @@ TITLE_ART = {"back": ("640x240", "Dawn over Verbena Cay"), "glints": ("640x424",
              "skiff": ("72x66", "Ellie's skiff with Ellie and the dogs"),
              "windmill_sails": ("116x29", "Turning windmill sails, 4 frames")}
 
+# Parts of a boss that act or are aimed at by themselves.
+BOSS_PARTS = [("miniboss_magpie_awning", 2, "An awning the Magpie lands on: whole, about to be landed on, torn"),
+              ("boss_crane_colossus_hook", 2, "The crane's hook: hanging, reaching, holding somebody, hurt"),
+              ("boss_crane_colossus_cargo", 2, "What the winch drops: crate, barrel and anchor, falling and broken")]
+
 PICTURES = [("port_brass_in_sight", 1, "Port Brass from the sea, where the fog opens at the end of b05"),
             ("ship_deck", 2, "The Windrunner's deck, for camp scenes and voyages"),
+            ("canopy_race", 2, "Roofs, harbor and sky behind the Great Canopy Race, repeats sideways"),
             ("lantern_night", 5, "Driftlight on Lantern Night, before and after the red light"),
             ("pillar_of_light", 6, "Caelen holds the Tide-Lock open"),
             ("caldera", 8, "The Heart of the Caldera and the Tide-Engine"),
@@ -106,6 +115,7 @@ INTERFACE = [("logo", 0, "260x63", "Title lettering with the sun emblem", "asset
              ("air_gauge", 5, "", "Air left outside the diving bell", ""),
              ("sync_gauge", 2, "", "Sea-Sync prompt and gauge", ""),
              ("sea_chart", 2, "640x240", "Sea chart of the seven islands, revealed island by island", ""),
+             ("sea_chart_islands", 2, "64x48", "Islands of the sea chart: hidden, known and chosen", ""),
              ("held_button", 6, "", "The held button of b20", ""),
              ("set_meter", 8, "", "Set meter of the final battle", "")]
 
@@ -114,7 +124,9 @@ SOUNDS = [(1, "menu_move menu_confirm menu_cancel menu_error text_tick save_bell
               "miss heal revive defeat_enemy flee champ_bark champ_sniff champ_whine sophie_bark sophie_growl "
               "sophie_huff dogs_snore water_splash water_drip surf wind windmill bell_harbor static_hum "
               "core_wake"),
-          (2, "step_metal gears winch neon_buzz coin sea_sync sails bells tram ship_horn"),
+          (2, "step_metal gears winch neon_buzz coin sea_sync sails bells tram ship_horn lever valve water_level "
+              "kitten parrot note_1 note_2 note_3 awning_bounce awning_tear parcel stamp crane_hook cargo cheer "
+              "race_tick fountain vault"),
           (3, "rain frogs kids_cheer dino_roar vines"),
           (4, "glass_hum shutter vault_door beacon_hum"),
           (5, "diving_bell lantern_rise varek_null relay"),
@@ -226,6 +238,9 @@ def rows() -> list[dict[str, object]]:
             add(f"fx_{name}", "effect", f"assets/effects/{name}.png", "", when[name],
                 f"{enemy['display_name']}: the attacks its document describes")
 
+    for name, milestone, what in BOSS_PARTS:
+        add(f"battle_{name}", "enemy_sprite", f"assets/enemies/{name}.png", "", milestone, what)
+
     # Places.
     for island in data["islands"]:
         name = island["id"]
@@ -242,6 +257,8 @@ def rows() -> list[dict[str, object]]:
         add(f"tiles_{site['id']}", "tileset", f"assets/tiles/{site['id']}.png", "16x16", milestone,
             f"{site['display_name']}; drained and cured")
     add("tiles_windrunner", "tileset", "assets/tiles/windrunner.png", "16x16", 2, "The Windrunner, deck and cabin")
+    add("tiles_canopy_race", "tileset", "assets/tiles/canopy_race.png", "16x16", 2,
+        "Roofs, awnings and parcels of the Great Canopy Race, seen from the side")
     add("tiles_treasure_cays", "tileset", "assets/tiles/treasure_cays.png", "16x16", 5, "The four treasure cays")
 
     # Battle backgrounds: every map where a battle can start.

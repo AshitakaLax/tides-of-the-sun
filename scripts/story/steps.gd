@@ -24,6 +24,8 @@ const KNOWN: Dictionary[String, Array] = {
 	"look": ["who", "dir"],
 	"emote": ["who", "emote"],
 	"act": ["who", "animation", "seconds?"],
+	# A jump in a high arc, over whatever lies between.
+	"vault": ["who", "col", "row"],
 	"gather": [],
 	# The picture
 	"camera": ["col", "row", "seconds"],
@@ -31,6 +33,8 @@ const KNOWN: Dictionary[String, Array] = {
 	"fade": ["way", "seconds?"],
 	"shake": ["seconds"],
 	"drain": ["amount", "seconds"],
+	# 1 is night and 0 is day, until the scene ends.
+	"night": ["amount", "seconds"],
 	"heal_land": ["col", "row", "seconds"],
 	"effect": ["effect", "col", "row"],
 	"title": ["beat"],
@@ -38,6 +42,7 @@ const KNOWN: Dictionary[String, Array] = {
 	"sound": ["sound"], "music": ["music"],
 	# The game
 	"flag": ["flag"], "beat": ["beat"], "use": ["name"], "join": ["who"],
+	"turn": ["dial", "value"],
 	"give": ["item", "count?"], "take": ["item", "count?"], "earn": ["marks"],
 	"pay": ["marks"], "open": ["chest"],
 	"quest": ["quest", "steps"],
@@ -49,6 +54,6 @@ const KNOWN: Dictionary[String, Array] = {
 	"call": ["event"],
 }
 ## Steps that may run beside the next one, when `with` is written before them.
-const BESIDE: PackedStringArray = ["walk", "act", "emote", "camera", "camera_home", "fade", "shake", "drain",
-		"heal_land", "effect"]
+const BESIDE: PackedStringArray = ["walk", "act", "vault", "emote", "camera", "camera_home", "fade", "shake",
+		"drain", "night", "heal_land", "effect"]
 const EMOTES: PackedStringArray = ["surprise", "question", "dots", "heart", "sweat", "note", "anger", "sleep"]

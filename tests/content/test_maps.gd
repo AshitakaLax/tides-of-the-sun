@@ -2,8 +2,8 @@ extends TestCase
 ## The world as a graph. The maps themselves are checked when their scenes are built.
 
 
-func test_there_are_112_maps() -> void:
-	equal(Content.ids("maps").size(), 112, "number of maps")
+func test_there_are_114_maps() -> void:
+	equal(Content.ids("maps").size(), 114, "112 in the documents and two aboard the Windrunner")
 	for id: String in Content.ids("maps"):
 		var map := Content.map(id)
 		check(map.width >= 10 and map.height >= 10, id + " has a size")

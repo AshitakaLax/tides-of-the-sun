@@ -3,12 +3,16 @@ extends Node2D
 ## A map while it is being played. The scenes in scenes/maps are made by tools/maps/build_maps.gd.
 
 const TILE: int = 16
-const SOLID: PackedStringArray = ["person", "chest", "prop", "save"]
+const SOLID: PackedStringArray = ["person", "chest", "prop", "save", "lever"]
 
 @export var id: String = ""
 @export var music: String = ""
 ## Conditions to the track that plays instead while they are met.
 @export var music_when: Dictionary[String, String] = {}
+## When it is night here, in the words of `Conditions`. Empty means never.
+@export var dark_when: String = ""
+## The dial that sets the water of the canal, if there is one.
+@export var level_dial: String = ""
 @export var cells: Vector2i
 ## One byte for each cell, row by row: 1 where the ground alone can be walked on.
 @export var open_ground: PackedByteArray
@@ -20,6 +24,7 @@ const SOLID: PackedStringArray = ["person", "chest", "prop", "save"]
 @onready var stands: Node2D = $Stands
 
 var things: Array[MapThing] = []
+var gears: Array[GearWheel] = []
 
 var _way := AStarGrid2D.new()
 
@@ -29,6 +34,8 @@ func _ready() -> void:
 		for child: Node in folder.get_children():
 			if child is MapThing and (child as MapThing).kind != "":
 				things.append(child as MapThing)
+			elif child is GearWheel:
+				gears.append(child as GearWheel)
 	_way.region = Rect2i(Vector2i.ZERO, cells)
 	_way.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	_way.update()
@@ -42,9 +49,14 @@ func refresh() -> void:
 		thing.set_present(Conditions.met(thing.condition) and not gone)
 		if thing.kind == "chest" and not thing.states.is_empty():
 			thing.set_state("open" if GameSession.used.has(thing.id) else "closed")
+		elif thing.kind == "lever" and not thing.states.is_empty():
+			thing.set_state(thing.states[mini(GameSession.dials.get(thing.words["dial"], 0), thing.states.size() - 1)])
+	if level_dial != "":
+		for i: int in 3:
+			(get_node("Level%d" % i) as CanvasItem).visible = GameSession.dials.get(level_dial, 0) == i
 	for y: int in cells.y:
 		for x: int in cells.x:
-			_way.set_point_solid(Vector2i(x, y), not is_free(Vector2i(x, y)))
+			_way.set_point_solid(Vector2i(x, y), not is_free(Vector2i(x, y), true))
 
 
 ## The track of this place at this point of the story, or an empty text when it has its usual one.
@@ -59,11 +71,17 @@ func inside(cell: Vector2i) -> bool:
 	return cell.x >= 0 and cell.y >= 0 and cell.x < cells.x and cell.y < cells.y
 
 
-## Whether somebody can stand on a cell now.
-func is_free(cell: Vector2i) -> bool:
+## Whether somebody can stand on a cell now. With `soon`, a wheel's floor counts wherever its arm
+## swings to.
+func is_free(cell: Vector2i, soon: bool = false) -> bool:
 	if not inside(cell):
 		return false
 	var open := open_ground[cell.y * cells.x + cell.x] == 1
+	if level_dial != "" and GameSession.dials.get(level_dial, 0) == 0:
+		open = open or (get_node("Level0") as TileMapLayer).get_cell_source_id(cell) >= 0
+	var wheel := gear_at(cell)
+	if wheel != null:
+		open = wheel.will_be_floor(cell) if soon else wheel.is_floor(cell)
 	var solid := false
 	for thing: MapThing in things:
 		if thing.present and thing.area.has_point(cell):
@@ -74,6 +92,17 @@ func is_free(cell: Vector2i) -> bool:
 				open = true
 			solid = solid or SOLID.has(thing.kind)
 	return open and not solid
+
+
+func gear_at(cell: Vector2i) -> GearWheel:
+	for wheel: GearWheel in gears:
+		if wheel.area.has_point(cell):
+			return wheel
+	return null
+
+
+func is_dark() -> bool:
+	return dark_when != "" and Conditions.met(dark_when)
 
 
 ## The first thing of these kinds on a cell, or null.

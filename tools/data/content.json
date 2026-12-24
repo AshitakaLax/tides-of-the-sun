@@ -11446,6 +11446,46 @@
    ],
    "source": "story/islands/progression.md",
    "opens_with_quest": ""
+  },
+  {
+   "id": "map_windrunner_deck",
+   "display_name": "The Windrunner",
+   "width": 40,
+   "height": 18,
+   "description": "wheel, mast with height marks, paddle engine, brazier",
+   "island": "",
+   "settlement": "",
+   "needs": "windrunner_gained",
+   "kind": "ship",
+   "source": "story/islands/villages/gullrest.md",
+   "links": [
+    {
+     "map": "map_windrunner_cabin",
+     "note": "",
+     "from_flag": ""
+    }
+   ],
+   "opens_with_quest": ""
+  },
+  {
+   "id": "map_windrunner_cabin",
+   "display_name": "Below Deck",
+   "width": 20,
+   "height": 12,
+   "description": "bunks, galley table, chart",
+   "island": "",
+   "settlement": "",
+   "needs": "windrunner_gained",
+   "kind": "ship",
+   "source": "story/islands/villages/gullrest.md",
+   "links": [
+    {
+     "map": "map_windrunner_deck",
+     "note": "",
+     "from_flag": ""
+    }
+   ],
+   "opens_with_quest": ""
   }
  ],
  "chests": [

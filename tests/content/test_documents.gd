@@ -93,7 +93,7 @@ func test_character_stats() -> void:
 
 func test_maps_and_chests() -> void:
 	var rows := _rows(ISLANDS, ["map_id", "size in tiles"]) + _rows(VILLAGES, ["map_id", "size in tiles"])
-	equal(rows.size() + 4, Content.ids("maps").size(), "maps, with four treasure cays")
+	equal(rows.size() + 6, Content.ids("maps").size(), "maps, with four treasure cays and two aboard the ship")
 	for row: Dictionary in rows:
 		var map := Content.map(row["map_id"])
 		equal("%dx%d" % [map.width, map.height], row["size in tiles"], map.id + " size")

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EventBook" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/event_book.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/story_event.gd" id="2"]
+
+[resource]
+script = ExtResource("1")

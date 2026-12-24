@@ -11,6 +11,9 @@ var bag := Bag.new()
 var quest_steps: Dictionary[String, int] = {}
 ## Chests, logs, moss and other things that stay as the player left them.
 var used: Dictionary[String, bool] = {}
+## Levers, valves and other things that can be set one way and back again: name to value. A dial
+## that nobody has touched is at 0.
+var dials: Dictionary[String, int] = {}
 var map: String = ""
 var spawn: String = ""
 var playtime: float = 0.0
@@ -22,6 +25,7 @@ func new_game() -> void:
 	flags.clear()
 	quest_steps.clear()
 	used.clear()
+	dials.clear()
 	bag = Bag.new()
 	party = Party.new()
 	for id: String in Content.beat("b01").party:
@@ -76,7 +80,7 @@ func has_save() -> bool:
 func save(slot: String) -> Error:
 	return SaveFile.write(save_dir, slot, {
 		"party": party.to_save(), "bag": bag.to_save(), "flags": flags.keys(), "quest_steps": quest_steps.duplicate(),
-		"used": used.keys(), "map": map, "spawn": spawn, "playtime": playtime,
+		"used": used.keys(), "dials": dials.duplicate(), "map": map, "spawn": spawn, "playtime": playtime,
 		"saved_at": Time.get_datetime_string_from_system(false, true),
 	})
 
@@ -109,6 +113,12 @@ func load_save(slot: String) -> bool:
 	used.clear()
 	for thing: Variant in data["used"]:
 		used[str(thing)] = true
+	dials.clear()
+	# Saves of milestone 1 have no dials.
+	var set_to: Variant = data.get("dials")
+	if set_to is Dictionary:
+		for dial: Variant in set_to:
+			dials[str(dial)] = int(set_to[dial])
 	map = str(data["map"])
 	spawn = str(data.get("spawn", ""))
 	playtime = float(data.get("playtime", 0.0))

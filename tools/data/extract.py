@@ -516,6 +516,15 @@ class Extractor:
                         "island": "", "settlement": "", "needs": r["needs"], "description": r["what is there"],
                         "links": [{"map": "world_chart", "note": "by ship", "from_flag": ""}],
                         "source": self.prog.rel})
+        # The *Windrunner* is a place in b08, b14 and b17, but the documents give her no map id.
+        ship = {"island": "", "settlement": "", "needs": "windrunner_gained", "kind": "ship",
+                "source": "story/islands/villages/gullrest.md"}
+        out.append({"id": "map_windrunner_deck", "display_name": "The Windrunner", "width": 40, "height": 18,
+                    "description": "wheel, mast with height marks, paddle engine, brazier", **ship,
+                    "links": [{"map": "map_windrunner_cabin", "note": "", "from_flag": ""}]})
+        out.append({"id": "map_windrunner_cabin", "display_name": "Below Deck", "width": 20, "height": 12,
+                    "description": "bunks, galley table, chart", **ship,
+                    "links": [{"map": "map_windrunner_deck", "note": "", "from_flag": ""}]})
         # A way that is shut from one side is shut from the other. The documents write the
         # condition on one of the two rows only.
         links = {(m["id"], link["map"]): link for m in out for link in m["links"]}

@@ -11,6 +11,7 @@ shader = ExtResource("5")
 shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
+shader_parameter/night = 0.0
 
 [node name="SeaCaveGallery" type="Node2D"]
 texture_filter = 1
@@ -44,6 +45,18 @@ id = "snails_1"
 kind = "bridge"
 area = Rect2i(14, 23, 1, 2)
 condition = "used:moss_1"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray()
 corner = Vector2(0, 528)
@@ -61,6 +74,18 @@ id = "snails_2"
 kind = "bridge"
 area = Rect2i(18, 20, 6, 1)
 condition = "used:moss_2"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 2
 states = PackedStringArray()
 corner = Vector2(0, 720)
@@ -78,6 +103,18 @@ id = "snails_3"
 kind = "bridge"
 area = Rect2i(26, 14, 1, 3)
 condition = "used:moss_3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(192, 640)
 
@@ -94,6 +131,18 @@ id = "snail_asleep_1"
 kind = "flat"
 area = Rect2i(11, 24, 1, 1)
 condition = "!used:moss_1"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 2
 states = PackedStringArray()
 corner = Vector2(64, 528)
@@ -111,6 +160,18 @@ id = "snail_asleep_2"
 kind = "flat"
 area = Rect2i(19, 23, 1, 1)
 condition = "!used:moss_2"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 2
 states = PackedStringArray()
 corner = Vector2(64, 528)
@@ -128,6 +189,18 @@ id = "snail_asleep_3"
 kind = "flat"
 area = Rect2i(30, 16, 1, 1)
 condition = "!used:moss_3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 2
 states = PackedStringArray()
 corner = Vector2(64, 528)
@@ -145,6 +218,18 @@ id = "side_gap"
 kind = "bridge"
 area = Rect2i(9, 28, 3, 1)
 condition = "used:side_gap"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(192, 608)
 
@@ -160,6 +245,18 @@ script = ExtResource("4")
 id = "mural_art"
 kind = "flat"
 area = Rect2i(14, 2, 3, 2)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(96, 640)
 
@@ -175,6 +272,18 @@ script = ExtResource("4")
 id = "arch"
 kind = "flat"
 area = Rect2i(17, 2, 6, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(0, 640)
 
@@ -190,6 +299,18 @@ id = "from_mouth"
 kind = "spawn"
 area = Rect2i(19, 32, 1, 1)
 facing = "up"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="from_well" type="Sprite2D" parent="Stands"]
@@ -200,6 +321,18 @@ id = "from_well"
 kind = "spawn"
 area = Rect2i(19, 4, 1, 1)
 facing = "down"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="to_mouth" type="Sprite2D" parent="Stands"]
@@ -211,6 +344,18 @@ kind = "exit"
 area = Rect2i(19, 34, 2, 1)
 to_map = "map_sea_cave_mouth"
 to_spawn = "from_gallery"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="to_well" type="Sprite2D" parent="Stands"]
@@ -222,6 +367,18 @@ kind = "exit"
 area = Rect2i(19, 1, 2, 1)
 to_map = "map_sea_cave_well"
 to_spawn = "from_gallery"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="moss_1" type="Sprite2D" parent="Stands"]
@@ -237,6 +394,18 @@ id = "moss_1"
 kind = "prop"
 area = Rect2i(15, 26, 1, 1)
 condition = "!used:moss_1"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray("dark", "lit")
 corner = Vector2(0, 480)
@@ -254,6 +423,18 @@ id = "moss_1_lit"
 kind = "prop"
 area = Rect2i(15, 26, 1, 1)
 condition = "used:moss_1"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray("dark", "lit")
 corner = Vector2(0, 480)
@@ -271,6 +452,18 @@ id = "moss_2"
 kind = "prop"
 area = Rect2i(12, 20, 1, 1)
 condition = "!used:moss_2"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray("dark", "lit")
 corner = Vector2(0, 480)
@@ -288,6 +481,18 @@ id = "moss_2_lit"
 kind = "prop"
 area = Rect2i(12, 20, 1, 1)
 condition = "used:moss_2"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray("dark", "lit")
 corner = Vector2(0, 480)
@@ -305,6 +510,18 @@ id = "moss_3"
 kind = "prop"
 area = Rect2i(28, 18, 1, 1)
 condition = "!used:moss_3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray("dark", "lit")
 corner = Vector2(0, 480)
@@ -322,6 +539,18 @@ id = "moss_3_lit"
 kind = "prop"
 area = Rect2i(28, 18, 1, 1)
 condition = "used:moss_3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray("dark", "lit")
 corner = Vector2(0, 480)
@@ -339,6 +568,18 @@ id = "moss_4"
 kind = "prop"
 area = Rect2i(5, 28, 1, 1)
 condition = "!used:moss_4"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray("dark", "lit")
 corner = Vector2(0, 480)
@@ -356,6 +597,18 @@ id = "moss_4_lit"
 kind = "prop"
 area = Rect2i(5, 28, 1, 1)
 condition = "used:moss_4"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray("dark", "lit")
 corner = Vector2(0, 480)
@@ -368,6 +621,18 @@ id = "side_gap"
 kind = "scent"
 area = Rect2i(12, 28, 1, 1)
 condition = "!used:side_gap"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="side_gap2" type="Sprite2D" parent="Stands"]
@@ -378,6 +643,18 @@ id = "side_gap"
 kind = "look"
 area = Rect2i(11, 28, 1, 1)
 condition = "!used:side_gap"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="alcove_slab" type="Sprite2D" parent="Stands"]
@@ -393,6 +670,18 @@ id = "alcove_slab"
 kind = "prop"
 area = Rect2i(6, 25, 1, 1)
 condition = "!used:moss_4"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(240, 480)
 
@@ -408,6 +697,18 @@ script = ExtResource("4")
 id = "ch_vc_03"
 kind = "chest"
 area = Rect2i(6, 22, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray("closed", "open")
 corner = Vector2(208, 480)
 
@@ -423,6 +724,18 @@ script = ExtResource("4")
 id = "ch_vc_04"
 kind = "chest"
 area = Rect2i(25, 11, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray("closed", "open")
 corner = Vector2(208, 480)
 
@@ -433,6 +746,18 @@ script = ExtResource("4")
 id = "enc_vc_05"
 kind = "fight"
 area = Rect2i(19, 30, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="enc_vc_06" type="Sprite2D" parent="Stands"]
@@ -442,6 +767,18 @@ script = ExtResource("4")
 id = "enc_vc_05"
 kind = "fight"
 area = Rect2i(15, 21, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="enc_vc_07" type="Sprite2D" parent="Stands"]
@@ -451,6 +788,18 @@ script = ExtResource("4")
 id = "enc_vc_06"
 kind = "fight"
 area = Rect2i(25, 19, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="enc_vc_08" type="Sprite2D" parent="Stands"]
@@ -460,6 +809,18 @@ script = ExtResource("4")
 id = "enc_vc_05"
 kind = "fight"
 area = Rect2i(26, 12, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="enc_vc_09" type="Sprite2D" parent="Stands"]
@@ -469,6 +830,18 @@ script = ExtResource("4")
 id = "enc_vc_06"
 kind = "fight"
 area = Rect2i(25, 9, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="shell_lantern" type="Sprite2D" parent="Stands"]
@@ -483,6 +856,18 @@ script = ExtResource("4")
 id = "shell_lantern"
 kind = "save"
 area = Rect2i(15, 5, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray()
 corner = Vector2(64, 480)
@@ -499,6 +884,18 @@ script = ExtResource("4")
 id = "healing_pool"
 kind = "prop"
 area = Rect2i(23, 5, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray()
 corner = Vector2(0, 512)
@@ -510,6 +907,18 @@ script = ExtResource("4")
 id = "mural"
 kind = "look"
 area = Rect2i(14, 3, 3, 2)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="crystal_13_5" type="Sprite2D" parent="Stands"]

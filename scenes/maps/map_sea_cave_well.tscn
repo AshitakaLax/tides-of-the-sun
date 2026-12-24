@@ -11,6 +11,7 @@ shader = ExtResource("5")
 shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
+shader_parameter/night = 0.0
 
 [node name="SeaCaveWell" type="Node2D"]
 texture_filter = 1
@@ -43,6 +44,18 @@ id = "from_gallery"
 kind = "spawn"
 area = Rect2i(11, 17, 1, 1)
 facing = "up"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="to_gallery" type="Sprite2D" parent="Stands"]
@@ -54,6 +67,18 @@ kind = "exit"
 area = Rect2i(11, 19, 2, 1)
 to_map = "map_sea_cave_gallery"
 to_spawn = "from_well"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="well_siphoned" type="Sprite2D" parent="Stands"]
@@ -69,6 +94,18 @@ id = "well_siphoned"
 kind = "prop"
 area = Rect2i(9, 7, 6, 2)
 condition = "!core_verbena_awake"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 2
 states = PackedStringArray("awake", "lent", "siphoned")
 corner = Vector2(0, 736)
@@ -86,6 +123,18 @@ id = "well_awake"
 kind = "prop"
 area = Rect2i(9, 7, 6, 2)
 condition = "core_verbena_awake,!core_verbena_lent"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 2
 states = PackedStringArray("awake", "lent", "siphoned")
 corner = Vector2(0, 736)
@@ -103,6 +152,18 @@ id = "well_lent"
 kind = "prop"
 area = Rect2i(9, 7, 6, 2)
 condition = "core_verbena_lent"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 2
 states = PackedStringArray("awake", "lent", "siphoned")
 corner = Vector2(0, 736)
@@ -120,6 +181,18 @@ id = "siphon_cracked"
 kind = "prop"
 area = Rect2i(16, 9, 2, 1)
 condition = "core_verbena_awake"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(224, 528)
 
@@ -131,6 +204,18 @@ id = "guardian"
 kind = "trigger"
 area = Rect2i(9, 12, 6, 2)
 condition = "!core_verbena_awake"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="stalagmite_7_5" type="Sprite2D" parent="Stands"]

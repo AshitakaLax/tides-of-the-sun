@@ -109,6 +109,22 @@ func walk_to(point: Vector2, speed: float = WALK_SPEED) -> void:
 	stride(Vector2.ZERO)
 
 
+## Jumps in a high arc over whatever lies between.
+func vault_to(point: Vector2, at_once: bool = false) -> void:
+	look(direction_to(point - position))
+	if at_once:
+		position = point
+		return
+	Sound.play("vault")
+	var from := position
+	var tween := create_tween()
+	tween.tween_method(func(share: float) -> void:
+		position = from.lerp(point, share)
+		_sprite.position.y = -_frame.y - sin(share * PI) * 26.0, 0.0, 1.0, 0.3 + from.distance_to(point) / 400.0)
+	await tween.finished
+	look(facing)
+
+
 ## Shows one row of a sheet of special animations, such as Champ sniffing. The last frame stays
 ## until the next step or look.
 func play(sheet: Texture2D, frame: Vector2i, row: int, count: int, seconds: float) -> void:

@@ -11,6 +11,7 @@ shader = ExtResource("5")
 shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
+shader_parameter/night = 0.0
 
 [node name="HammockHouse" type="Node2D"]
 texture_filter = 1
@@ -43,6 +44,18 @@ script = ExtResource("4")
 id = "window_left"
 kind = "flat"
 area = Rect2i(2, 2, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(64, 160)
 
@@ -58,6 +71,18 @@ script = ExtResource("4")
 id = "window_right"
 kind = "flat"
 area = Rect2i(13, 2, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(64, 160)
 
@@ -73,6 +98,18 @@ script = ExtResource("4")
 id = "pans"
 kind = "flat"
 area = Rect2i(7, 2, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(64, 224)
 
@@ -88,6 +125,18 @@ script = ExtResource("4")
 id = "light_left"
 kind = "flat"
 area = Rect2i(5, 2, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray()
 corner = Vector2(112, 224)
@@ -104,6 +153,18 @@ script = ExtResource("4")
 id = "light_right"
 kind = "flat"
 area = Rect2i(10, 2, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray()
 corner = Vector2(112, 224)
@@ -120,6 +181,18 @@ script = ExtResource("4")
 id = "doormat"
 kind = "flat"
 area = Rect2i(7, 13, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(240, 272)
 
@@ -135,6 +208,18 @@ id = "door"
 kind = "spawn"
 area = Rect2i(7, 12, 1, 1)
 facing = "up"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="to_cove" type="Sprite2D" parent="Stands"]
@@ -146,6 +231,18 @@ kind = "exit"
 area = Rect2i(7, 13, 1, 1)
 to_map = "map_lantern_cove"
 to_spawn = "from_inn"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 
 [node name="hammock_1" type="Sprite2D" parent="Stands"]
@@ -160,6 +257,18 @@ script = ExtResource("4")
 id = "hammock_1"
 kind = "prop"
 area = Rect2i(1, 5, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(160, 208)
 
@@ -175,6 +284,18 @@ script = ExtResource("4")
 id = "hammock_2"
 kind = "prop"
 area = Rect2i(1, 8, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(160, 208)
 
@@ -190,6 +311,18 @@ script = ExtResource("4")
 id = "hammock_3"
 kind = "prop"
 area = Rect2i(1, 11, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(160, 208)
 
@@ -205,6 +338,18 @@ script = ExtResource("4")
 id = "hammock_4"
 kind = "prop"
 area = Rect2i(13, 5, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(160, 208)
 
@@ -220,6 +365,18 @@ script = ExtResource("4")
 id = "hammock_5"
 kind = "prop"
 area = Rect2i(13, 8, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(160, 208)
 
@@ -235,6 +392,18 @@ script = ExtResource("4")
 id = "hammock_6"
 kind = "prop"
 area = Rect2i(13, 11, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(160, 208)
 
@@ -250,6 +419,18 @@ script = ExtResource("4")
 id = "stew_pot"
 kind = "prop"
 area = Rect2i(7, 4, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 frames = 4
 states = PackedStringArray()
 corner = Vector2(128, 256)
@@ -266,6 +447,18 @@ script = ExtResource("4")
 id = "table"
 kind = "prop"
 area = Rect2i(6, 7, 3, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(144, 192)
 
@@ -281,6 +474,18 @@ script = ExtResource("4")
 id = "barrel"
 kind = "prop"
 area = Rect2i(11, 3, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(192, 208)
 
@@ -296,6 +501,18 @@ script = ExtResource("4")
 id = "guitar"
 kind = "prop"
 area = Rect2i(4, 3, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()
 corner = Vector2(240, 208)
 
@@ -307,4 +524,16 @@ id = "npc_benno"
 kind = "person"
 area = Rect2i(9, 5, 1, 1)
 facing = "down"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
 states = PackedStringArray()

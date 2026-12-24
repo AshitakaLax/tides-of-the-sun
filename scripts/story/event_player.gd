@@ -78,6 +78,7 @@ func _end_scene() -> void:
 	world.camera = null
 	world.scene_music = null
 	world.scene_drain = null
+	world.scene_night = null
 	world.refresh()
 	if world.party.size() != GameSession.party.active().size():
 		world.gather(world.ellie().position, world.ellie().facing)
@@ -153,6 +154,10 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"drain":
 			await _drain(step[1].to_float(), step[2].to_float())
 			world.scene_drain = step[1].to_float()
+		"night":
+			await _night(step[1].to_float(), step[2].to_float())
+		"vault":
+			await find(step[1]).vault_to(GameMap.point_of(Vector2i(step[2].to_int(), step[3].to_int())), hurry)
 		"heal_land":
 			await _heal_land(GameMap.point_of(Vector2i(step[1].to_int(), step[2].to_int())), step[3].to_float())
 		"effect":
@@ -175,6 +180,8 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"join":
 			GameSession.party.join(step[1])
 			Sound.play("level_up")
+		"turn":
+			await world.turn(step[1], step[2].to_int())
 		"give":
 			await give(step[1], step[2].to_int() if step.size() > 2 else 1)
 		"take":
@@ -334,6 +341,12 @@ func _camera(point: Vector2, seconds: float) -> void:
 
 func _drain(amount: float, seconds: float) -> void:
 	await _animate(func(share: float) -> void: world.set_drain(amount * share), seconds)
+
+
+func _night(amount: float, seconds: float) -> void:
+	var before: float = world.scene_night if world.scene_night != null else 1.0 if world.map.is_dark() else 0.0
+	await _animate(func(share: float) -> void: world.set_night(lerpf(before, amount, share)), seconds)
+	world.scene_night = amount
 
 
 ## Color runs outward from one place until the whole map has it back.
