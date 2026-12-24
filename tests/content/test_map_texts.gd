@@ -13,8 +13,24 @@ const MOMENTS: Dictionary[String, Dictionary] = {
 	"after b03": {"beats": ["b01", "b02", "b03"], "quests": {}},
 	"bots in the cave": {"beats": ["b01", "b02", "b03"], "quests": {"sq_runaway_shell_bots": 3}},
 	"after b04": {"beats": ["b01", "b02", "b03", "b04"], "quests": {}},
-	"after all of it": {"beats": ["b01", "b02", "b03", "b04", "b05"],
+	"after b05 and all quests": {"beats": ["b01", "b02", "b03", "b04", "b05"],
 			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5}},
+	"after b06": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06"], "quests": {}, "used": ["tower_hatch"]},
+	"after b07": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07"], "quests": {}, "used": ["tower_hatch"]},
+	"notes on the loose": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07"],
+			"quests": {"sq_clockwork_parrot_chorus": 1}},
+	"the last race": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07"],
+			"quests": {"sq_clockwork_parrot_chorus": 4}},
+	"after b08": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08"], "quests": {}},
+	"after b08 and all quests": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08"],
+			"quests": {"sq_great_canopy_race": 4, "sq_clockwork_parrot_chorus": 5}, "used": ["tower_hatch"]},
+}
+## Where nobody can be before a flag is set.
+const OPENS: Dictionary[String, String] = {
+	"map_undertow": "corin_joined", "map_gullrest": "core_port_brass_lent", "map_bellamy_yard": "core_port_brass_lent",
+	"map_upside_down": "core_port_brass_lent", "map_windrunner_berth": "core_port_brass_lent",
+	"map_windrunner_deck": "windrunner_gained", "map_windrunner_cabin": "windrunner_gained",
+	"map_brass_quay": "port_brass_open", "map_port_brass": "port_brass_open",
 }
 
 
@@ -23,6 +39,7 @@ func test_maps_can_be_read() -> void:
 		check(Content.has("maps", id), id + " is a map of the design")
 		var map := MapText.read(id)
 		equal(map.problems, PackedStringArray(), id)
+		check(FileAccess.get_file_as_string("res://scenes/maps/%s.tscn" % id).contains("\nid = \"%s\"\n" % id), id + " holds itself")
 		equal(map.size(), Vector2i(Content.map(id).width, Content.map(id).height), id + ": size")
 		check(not map.families.is_empty() and map.music.begins_with("mus_"), id + " has a tile family and music")
 		for condition: String in map.music_when:
@@ -67,9 +84,13 @@ func test_everything_can_be_reached_on_foot() -> void:
 	for moment: String in MOMENTS:
 		_live(MOMENTS[moment])
 		for id: String in _written():
+			if not _is_open_yet(id):
+				continue
 			var map := MapText.read(id)
 			# The first spawn is the way in. Whoever comes from elsewhere has been through here.
 			GameSession.used.clear()
+			for name: String in MOMENTS[moment].get("used", []):
+				GameSession.used[name] = true
 			for spawn: Dictionary in map.of_kind("spawn"):
 				if _way_in_is_closed(id, spawn["name"]):
 					continue
@@ -131,6 +152,13 @@ func _live(moment: Dictionary) -> void:
 			GameSession.set_flag(Content.quest(quest).done_flag)
 
 
+func _is_open_yet(id: String) -> bool:
+	for place: String in OPENS:
+		if id.begins_with(place) and not GameSession.has_flag(OPENS[place]):
+			return false
+	return true
+
+
 ## An exit elsewhere that leads to this spawn may not be open yet.
 func _way_in_is_closed(id: String, spawn: String) -> bool:
 	for other: String in _written():
@@ -140,9 +168,11 @@ func _way_in_is_closed(id: String, spawn: String) -> bool:
 	return false
 
 
+## Everything that can be reached with every lever and valve that can be reached.
 func _explore(map: MapText, start: Vector2i) -> Dictionary[Vector2i, bool]:
+	var reached: Dictionary[Vector2i, bool] = {}
 	while true:
-		var reached := map.reach(start, _there)
+		reached = _with_every_dial(map, start)
 		var before := GameSession.used.size()
 		for thing: Dictionary in map.objects:
 			if _there(thing) and _touches(reached, thing["area"]):
@@ -150,6 +180,44 @@ func _explore(map: MapText, start: Vector2i) -> Dictionary[Vector2i, bool]:
 		if GameSession.used.size() == before:
 			return reached
 	return {}
+
+
+## Tries every setting of the levers that somebody on foot could bring about. A setting is only
+## worth something together with the place it was made from: the water may have closed the way back.
+func _with_every_dial(map: MapText, start: Vector2i) -> Dictionary[Vector2i, bool]:
+	var out: Dictionary[Vector2i, bool] = {}
+	var known: Dictionary[String, Dictionary] = {}
+	var open: Array[Array] = [[start, GameSession.dials.duplicate()]]
+	while not open.is_empty():
+		var now: Array = open.pop_back()
+		GameSession.dials = now[1]
+		var here := map.reach([now[0]] as Array[Vector2i], _there, GameSession.dials)
+		var seen: Dictionary = known.get_or_add(str(GameSession.dials), {})
+		if seen.has(now[0]):
+			continue
+		seen.merge(here)
+		out.merge(here)
+		for lever: Dictionary in map.of_kind("lever"):
+			if not _there(lever):
+				continue
+			var turned := GameSession.dials.duplicate()
+			turned[lever["dial"]] = WorldScreen.next_value(turned.get(lever["dial"], 0), int(lever["top"]), lever["way"])
+			if turned == GameSession.dials:
+				continue
+			for cell: Vector2i in here:
+				if _touches({cell: true} as Dictionary[Vector2i, bool], lever["area"]):
+					open.append([_after_the_vault(map, cell), turned])
+					break
+	GameSession.dials.clear()
+	return out
+
+
+## Tessa pulls some levers alone, and comes back to where the others wait.
+func _after_the_vault(map: MapText, cell: Vector2i) -> Vector2i:
+	for vault: Dictionary in map.of_kind("vault"):
+		if vault["who"] == "tessa" and Vector2i(int(vault["to_col"]), int(vault["to_row"])) == cell:
+			return (vault["area"] as Rect2i).position
+	return cell
 
 
 ## A person or chest is reached from the cell beside it, an exit by standing on it.

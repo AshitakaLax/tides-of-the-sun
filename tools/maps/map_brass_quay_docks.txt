@@ -1,0 +1,214 @@
+// The Docks of Brass Quay. story/islands/villages/brass_quay.md section 2.
+family brass_quay verbena_cay
+music mus_port_brass
+dark_when night
+
+ground
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBHHHHHBBBBBBBBBBBBBBBBBBBBBBBBBBB
+P,kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~HHHH~~~~
+~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~HHHH~~~~
+~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~HHHH~~~~
+~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~HHHH~~~~
+~~~===================================~~~~~~~~~~~~~~~~~~~~~~
+~~~===================================~~~~~~~~~~~~~~~~~~~~~~
+~~~===================================~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+objects
+spawn from_plaza 30 1 down
+spawn from_spit 1 11 right
+spawn from_skiff 53 18 up
+spawn tram 25 12 down
+exit to_plaza 28 0 5 1 map_brass_quay_plaza from_docks
+exit to_spit 0 9 1 6 map_port_brass_spit from_city
+trigger chase_docks 47 8 1 8 if=port_brass_open,!magpie_beaten
+stand up_0 0 3 5 1 house_coral
+stand up_0_light 0 3 5 1 house_coral_lit if=night
+stand up_1 7 4 4 1 house_cream
+stand up_1_light 7 4 4 1 house_cream_lit if=night
+stand up_2 17 3 6 1 house_arcade
+stand up_2_light 17 3 6 1 house_arcade_lit if=night
+stand up_3 23 4 4 1 house_white
+stand up_3_light 23 4 4 1 house_white_lit if=night
+stand up_4 33 3 5 1 house_mint
+stand up_4_light 33 3 5 1 house_mint_lit if=night
+stand up_5 38 3 4 1 house_tall
+stand up_5_light 38 3 4 1 house_tall_lit if=night
+stand up_6 44 4 4 1 house_cream
+stand up_6_light 44 4 4 1 house_cream_lit if=night
+stand up_7 51 4 4 1 house_white
+stand up_7_light 51 4 4 1 house_white_lit if=night
+stand up_8 55 4 4 1 house_tall
+stand up_8_light 55 4 4 1 house_tall_lit if=night
+prop warehouse_west 2 7 6 1 warehouse
+stand warehouse_west_light 2 7 6 1 warehouse_lit if=night
+prop house_a 9 7 5 1 house_mint
+stand house_a_light 9 7 5 1 house_mint_lit if=night
+prop house_b 14 7 4 1 house_tall
+stand house_b_light 14 7 4 1 house_tall_lit if=night
+stand tunnel 19 7 4 1 tram_tunnel
+stand tunnel_light 19 7 4 1 tram_tunnel_lit if=night
+prop house_c 24 7 4 1 house_white
+stand house_c_light 24 7 4 1 house_white_lit if=night
+prop ferry_office 34 7 5 1 ferry_office
+stand ferry_office_light 34 7 5 1 ferry_office_lit if=night
+prop house_d 40 7 6 1 house_arcade
+stand house_d_light 40 7 6 1 house_arcade_lit if=night
+prop house_e 47 7 5 1 house_coral
+stand house_e_light 47 7 5 1 house_coral_lit if=night
+look timetable 36 7 2 1
+person npc_widow_teague 35 8 down
+flat stair_tiles 28 4 5 4 painted_steps
+flat stair_tiles_up 28 0 5 4 painted_steps
+stand stair_bloom_1 26 3 3 1 creeper
+stand stair_bloom_2 33 3 2 1 creeper_long
+flat rails_1 20 8 4 3 rails_bend
+flat rails_2 23 10 5 1 rails
+flat rails_3 27 10 5 1 rails
+stand rails_end 32 10 1 1 buffer_stop
+look tram 24 10 4 2
+prop tram 24 10 4 1 tram:run if=!corin_joined
+prop tram 24 10 4 1 tram:stuck if=corin_joined,!core_port_brass_lent
+prop tram 24 10 4 1 tram:run if=core_port_brass_lent
+prop tram_stop 23 9 1 1 tram_stop
+flat wall_0 0 16 4 1 quay_wall
+flat wall_1 4 16 4 1 quay_wall
+flat wall_2 11 16 4 1 quay_wall
+flat wall_3 15 16 4 1 quay_wall
+flat wall_4 19 16 4 1 quay_wall
+flat wall_5 23 16 4 1 quay_wall
+flat wall_6 27 16 4 1 quay_wall
+flat wall_7 31 16 4 1 quay_wall
+flat wall_8 38 16 4 1 quay_wall
+flat wall_9 42 16 4 1 quay_wall
+flat wall_10 46 16 4 1 quay_wall
+flat wall_end 50 16 2 1 quay_end
+flat wall_last 56 16 4 1 quay_wall
+flat posts_0 3 23 3 1 pier_posts
+flat posts_1 6 23 3 1 pier_posts
+flat posts_2 9 23 3 1 pier_posts
+flat posts_3 12 23 3 1 pier_posts
+flat posts_4 15 23 3 1 pier_posts
+flat posts_5 18 23 3 1 pier_posts
+flat posts_6 21 23 3 1 pier_posts
+flat posts_7 24 23 3 1 pier_posts
+flat posts_8 27 23 3 1 pier_posts
+flat posts_9 30 23 3 1 pier_posts
+flat posts_10 33 23 3 1 pier_posts
+flat posts_last 35 23 3 1 pier_posts
+stand spout_1 56 7 1 1 spout:rose
+stand spout_2 57 7 1 1 spout:saffron
+stand spout_3 58 7 1 1 spout:indigo
+flat gutter_1 56 8 1 4 gutter_down:rose
+flat gutter_2 57 8 1 4 gutter_down:saffron
+flat gutter_3 58 8 1 4 gutter_down:indigo
+flat gutter_4 56 12 1 4 gutter_down:rose
+flat gutter_5 57 12 1 4 gutter_down:saffron
+flat gutter_6 58 12 1 4 gutter_down:indigo
+flat dye 56 16 4 4 dye_in_water
+look dyers_steps 52 16 4 1
+flat skiff 53 21 2 1 skiff if=!windrunner_gained
+look skiff_home 53 19 2 3 if=!windrunner_gained
+stand tall_ship_hull 19 27 16 1 tall_ship
+look tall_ship 20 23 14 1
+prop crane_foot 13 20 2 1 -
+stand crane 11 20 8 1 crane
+stand crane_gear 13 20 3 1 crane_gear
+look crane 12 19 4 2
+prop crane_foot_2 5 15 2 1 -
+stand crane_2 1 15 8 1 crane_left
+stand crane_gear_2 4 15 3 1 crane_gear
+look crane_left 4 14 4 2
+flat boat_1 25 18 3 1 rowboat:oars
+flat boat_2 30 18 3 1 rowboat:pots
+flat boat_3 42 19 3 1 rowboat:flowers
+flat fishing_boat 41 25 5 1 fishing_boat
+flat fishing_boat_2 0 26 5 1 fishing_boat
+look memorial 40 13 3 2
+prop memorial 40 13 3 1 memorial
+prop pub_crab 3 21 2 1 pub_crab:idle if=quest:sq_clockwork_parrot_chorus=1
+prop pub_crab_fed 3 21 2 1 pub_crab:fed if=used:crab_fed
+prop crab_crates 6 20 2 1 crates
+prop crab_barrel 3 20 1 1 barrel
+prop baskets_1 11 9 2 1 fish_baskets
+prop crate_1 9 8 1 1 crate
+prop sacks_1 7 8 2 1 sacks
+prop barrels_1 17 8 2 1 barrels
+prop coil_1 17 20 1 1 rope_coil
+prop baskets_2 24 20 2 1 fish_baskets
+prop crates_2 31 20 2 1 crates
+prop anchor 42 8 2 1 anchor
+prop bench_1 36 10 2 1 bench
+prop sign_post 34 12 2 1 sign_post
+stand flags 39 9 8 1 bunting
+flat puddle_1 12 12 3 2 puddle_big
+flat puddle_2 48 12 2 1 puddle
+flat puddle_3 38 15 2 1 puddle
+stand gulls 28 15 2 1 pigeons
+stand cat 13 8 1 1 cat_red
+prop bollard_1 10 15 1 1 bollard
+prop bollard_2 16 15 1 1 bollard
+prop bollard_3 22 15 1 1 bollard
+prop bollard_4 33 15 1 1 bollard
+prop bollard_5 40 15 1 1 bollard
+prop bollard_6 51 15 1 1 bollard
+prop lamp_0 18 9 1 1 lamp_post
+stand lamp_light_0 18 9 1 1 lamp_light if=night
+flat lamp_pool_0 16 8 5 3 light_pool:amber if=night
+prop lamp_1 27 8 1 1 lamp_post
+stand lamp_light_1 27 8 1 1 lamp_light if=night
+flat lamp_pool_1 25 7 5 3 light_pool:amber if=night
+prop lamp_2 33 8 1 1 lamp_post
+stand lamp_light_2 33 8 1 1 lamp_light if=night
+flat lamp_pool_2 31 7 5 3 light_pool:amber if=night
+prop lamp_3 39 8 1 1 lamp_post
+stand lamp_light_3 39 8 1 1 lamp_light if=night
+flat lamp_pool_3 37 7 5 3 light_pool:amber if=night
+prop lamp_4 46 8 1 1 lamp_post
+stand lamp_light_4 46 8 1 1 lamp_light if=night
+flat lamp_pool_4 44 7 5 3 light_pool:amber if=night
+prop lamp_5 54 8 1 1 lamp_post
+stand lamp_light_5 54 8 1 1 lamp_light if=night
+flat lamp_pool_5 52 7 5 3 light_pool:amber if=night
+prop lamp_6 8 13 1 1 lamp_post
+stand lamp_light_6 8 13 1 1 lamp_light if=night
+flat lamp_pool_6 6 12 5 3 light_pool:amber if=night
+person villager_d 21 13 right if=!corin_joined
+person villager_b 22 13 left if=!corin_joined
+person villager_c 12 10 down if=!corin_joined
+person villager_a 29 21 left if=!corin_joined
+person villager_f 38 11 left if=!corin_joined
+person villager_d 21 13 down if=corin_joined,!core_port_brass_lent
+person villager_c 12 10 down if=corin_joined,!core_port_brass_lent
+person villager_a 29 21 down if=corin_joined,!core_port_brass_lent
+person villager_d 21 13 right if=core_port_brass_lent
+person villager_b 22 13 left if=core_port_brass_lent
+person villager_c 12 10 down if=core_port_brass_lent
+person villager_f 38 11 left if=core_port_brass_lent
+person villager_a 29 21 left if=core_port_brass_lent
+person villager_h 44 11 left if=core_port_brass_lent
+person villager_e 10 21 up if=core_port_brass_lent
+flat neon_pool 50 8 5 3 light_pool:cyan if=night
+stand sign 52 7 2 1 sign_fish
+stand neon 52 7 2 1 neon_fish if=night

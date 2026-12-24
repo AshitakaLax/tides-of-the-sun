@@ -1,0 +1,124 @@
+{
+	"bag": {
+		"gear": {
+			"ironwood_collar": 1,
+			"shell_charm": 1
+		},
+		"items": {
+			"it_coconut_water": 2,
+			"it_golden_mango": 1,
+			"it_mango": 6,
+			"it_sun_pepper": 1
+		},
+		"key_items": [
+			"tide_compass",
+			"sun_shield"
+		],
+		"marks": 244
+	},
+	"flags": [
+		"wild_call_awake",
+		"game_started",
+		"static_seen",
+		"gran_quieted",
+		"compass_points",
+		"pier_saved",
+		"caelen_joined",
+		"shield_glow_1",
+		"sq_runaway_shell_bots_done",
+		"sq_missing_bone_cracker_done"
+	],
+	"map": "map_lantern_cove",
+	"party": [
+		{
+			"gear": {
+				"armor": "cove_tunic",
+				"weapon": "lantern_branch"
+			},
+			"hp": 56,
+			"id": "ellie",
+			"level": 4,
+			"mp": 28,
+			"xp": 53
+		},
+		{
+			"gear": {
+				"armor": "compass_rose_harness",
+				"weapon": "good_teeth"
+			},
+			"hp": 71,
+			"id": "champ",
+			"level": 4,
+			"mp": 11,
+			"xp": 53
+		},
+		{
+			"gear": {
+				"armor": "sunstone_harness",
+				"weapon": "better_teeth"
+			},
+			"hp": 102,
+			"id": "sophie",
+			"level": 4,
+			"mp": 3,
+			"xp": 53
+		},
+		{
+			"gear": {
+				"armor": "sun_crest_cuirass",
+				"weapon": "squires_sunguard"
+			},
+			"hp": 101,
+			"id": "caelen",
+			"level": 4,
+			"mp": 17,
+			"xp": 69
+		}
+	],
+	"playtime": 3.72829533333335,
+	"quest_steps": {
+		"sq_missing_bone_cracker": 5,
+		"sq_runaway_shell_bots": 5
+	},
+	"saved_at": "2026-12-24 13:27:56",
+	"spawn": "bell",
+	"used": [
+		"b01_open",
+		"brush_north",
+		"brush_south",
+		"brush_middle",
+		"beat:en_tide_slime",
+		"b02_beach",
+		"siro_quiet_first",
+		"wren_met",
+		"b02_gran",
+		"b02_skiff_left",
+		"b03_pier",
+		"ch_lc_01",
+		"ch_lc_02",
+		"shed_smell",
+		"shed_scent",
+		"ch_lc_03",
+		"beat:en_wind_imp",
+		"enc_vc_03@15,35",
+		"enc_vc_03@14,13",
+		"bastian_told",
+		"bastian_went",
+		"marrow_told",
+		"bot_1",
+		"bot_2",
+		"bot_3",
+		"bots_turtle_meet",
+		"ch_wr_02",
+		"beat:en_stray_crab_bot",
+		"beacon_shown",
+		"ch_wr_01",
+		"bone_arches",
+		"log_west",
+		"log_east",
+		"log_middle",
+		"grape_gap",
+		"ch_vc_01"
+	],
+	"version": 1
+}

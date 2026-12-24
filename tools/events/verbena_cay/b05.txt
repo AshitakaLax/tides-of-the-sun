@@ -87,6 +87,22 @@ once
   tell The skiff can now cross the fog. She is at the end of the pier whenever you are ready.
   goto map_lantern_cove bell
 
+event skiff_ship
+on leave map_lantern_cove skiff
+if windrunner_gained
+  ask ellie neutral Where to?
+  option ship Back to the Windrunner
+  option landing The cave landing
+  option stay Not yet
+  label ship
+  sound step_water
+  goto map_windrunner_deck camp
+  end
+  label landing
+  goto map_cave_landing from_cove
+  end
+  label stay
+
 event skiff_choice
 on leave map_lantern_cove skiff
 if core_verbena_lent
@@ -98,13 +114,21 @@ if core_verbena_lent
   goto map_cave_landing from_cove
   end
   label sea
+  if used:first_sailing known
   ask caelen neutral Is everybody ready? It may be a while before we see this pier again.
   option go Ready. Let's go!
   option stay Not quite yet
   label go
   sail
+  rest
   use first_sailing
-  goto map_lantern_cove bell
-  tell Port Brass is in sight! The story goes on there in the next version of the game. Your saves are kept. Until then, the cay is yours.
+  goto map_brass_quay_docks from_skiff
+  end
+  label known
+  fade out 0.6
+  sound step_water
+  say - - *The fog knows the skiff by now. It lets her through. There is time to sleep on the way.*
+  rest
+  goto map_brass_quay_docks from_skiff
   end
   label stay

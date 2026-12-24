@@ -5,14 +5,13 @@ extends Control
 signal closed
 signal title_chosen
 
-## Five of them and the marks fill the screen.
-const TALLEST_TAB: int = 39
+## Six of them fill the screen.
+const TALLEST_TAB: int = 36
 const WIDEST: float = 400.0
-const PAGES: PackedStringArray = ["items", "gear", "status", "journal", "options"]
+const PAGES: PackedStringArray = ["items", "gear", "party", "status", "journal", "options"]
 
 @onready var _tabs: VBoxContainer = $Safe/Columns/Tabs
 @onready var _page: PanelContainer = $Safe/Columns/Page
-@onready var _marks: Label = $Safe/Columns/Tabs/Marks
 
 var _open: MenuPage
 
@@ -29,8 +28,6 @@ func _ready() -> void:
 		tab.pressed.connect(_enter_page)
 		_tabs.add_child(tab)
 		_tabs.move_child(tab, i)
-	GameSession.bag.changed.connect(_show_marks)
-	_show_marks()
 	Sound.play("menu_confirm")
 	(_tabs.get_child(0) as Button).grab_focus()
 
@@ -53,6 +50,7 @@ func show_page(name: String) -> void:
 	match name:
 		"items": _open = ItemsPage.new()
 		"gear": _open = GearPage.new()
+		"party": _open = PartyPage.new()
 		"status": _open = StatusPage.new()
 		"journal": _open = JournalPage.new()
 		"options": _open = OptionsPage.new()
@@ -75,7 +73,3 @@ func _unhandled_input(event: InputEvent) -> void:
 			closed.emit()
 		elif not _open.go_back():
 			(_tabs.get_node(NodePath(_open.name)) as Button).grab_focus()
-
-
-func _show_marks() -> void:
-	_marks.text = tr("menu.marks").format({"count": GameSession.bag.marks})

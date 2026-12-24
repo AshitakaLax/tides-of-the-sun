@@ -1,0 +1,181 @@
+// Undertow: the Tide Canal. story/islands/02_port_brass.md section 9, room 3.
+//
+// The rafts lie on chains, and how high the water stands decides where they reach:
+//   0 low     the bed is dry: stairs on the south bank, and the tunnel with ch_pb_04 in the north wall
+//   1 middle  south bank, middle quay, east quay, north bank with the way on
+//   2 high    south bank, middle quay, west quay, north-west ledge with ch_pb_05
+// Two pairs of valves, one on each side of the water, so nobody is ever stuck. No floor touches the bed but the
+// stairs and the tunnel, and both are farther from a valve than the party is long.
+// The second enc_pb_06, on the north bank: Tessa can talk those three out of it (`looters`).
+family undertow_clockworks
+music mus_undertow
+levels canal_water canal_low canal canal_high
+
+ground
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGggGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGggGGGGG
+GGGGGGGGGGGGggggggGGGGGGGGGGGGGGGggGGGGG
+GGGGGGGGGGGGggggggGGGGGGGGGGGGGGGggGGGGG
+GGGgggggggGGggggggGGgggggggggggggggggGGG
+GGGgggggggGGGGHHGGGGgggggggggggggggggGGG
+GGGgggggggGGGGuuGGGGgggggggggggggggggGGG
+GGGgggggggGGGGuuGGGGgggggggggggggggggGGG
+GGUUUUUUUUUUUUuuUUUUUUUUUUUUUUUUUUUUUUGG
+GGuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuGG
+GGuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuGG
+GGuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuGG
+GGuuUUUUUUUuuuUUUUUUUuuuUUUUUUUuuuuuuuGG
+GGuuUgggggUuuuUgggggUuuuUgggggUuuuuuuuGG
+GGuuUgggggUuuuUgggggUuuuUgggggUuuuuuuuGG
+GGuuUgggggUuuuUgggggUuuuUgggggUuuuuuuuGG
+GGuuUUUUUUUuuuUUUUUUUuuuUUUUUUUuuuuuuuGG
+GGuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuGG
+GGuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuGG
+GGuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuGG
+GGUUUUHHUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUGG
+GGGggggggggggggggggggggggggggggggggggGGG
+GGGggggggggggggggggggggggggggggggggggGGG
+GGGggggggggggggggggggggggggggggggggggGGG
+GGGggggggggggggggggggggggggggggggggggGGG
+GGGGGGGGGGGGGGggggggggggggGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGggggggggggggGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGggggggggggggGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGgggGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGgggGGGGGGGGGGGGGGGGGGG
+
+objects
+spawn from_gears 19 27 up
+spawn from_well 33 3 down
+exit to_gears 18 29 3 1 map_undertow_gears from_canal
+exit to_well 33 0 2 1 map_undertow_well from_canal
+
+prop wall_0 2 9 8 1 bank_long:low if=dial:canal_water=0
+flat line_0 2 9 8 1 bank_long:middle if=dial:canal_water=1
+flat brim_0 2 8 8 1 brim_long if=dial:canal_water=2
+prop wall_1 10 9 2 1 bank:low if=dial:canal_water=0
+flat line_1 10 9 2 1 bank:middle if=dial:canal_water=1
+flat brim_1 10 8 2 1 brim if=dial:canal_water=2
+prop wall_2 12 9 2 1 bank:low if=dial:canal_water=0
+flat line_2 12 9 2 1 bank:middle if=dial:canal_water=1
+flat brim_2 12 8 2 1 brim if=dial:canal_water=2
+prop wall_3 16 9 8 1 bank_long:low if=dial:canal_water=0
+flat line_3 16 9 8 1 bank_long:middle if=dial:canal_water=1
+flat brim_3 16 8 8 1 brim_long if=dial:canal_water=2
+prop wall_4 24 9 8 1 bank_long:low if=dial:canal_water=0
+flat line_4 24 9 8 1 bank_long:middle if=dial:canal_water=1
+flat brim_4 24 8 8 1 brim_long if=dial:canal_water=2
+prop wall_5 32 9 2 1 bank:low if=dial:canal_water=0
+flat line_5 32 9 2 1 bank:middle if=dial:canal_water=1
+flat brim_5 32 8 2 1 brim if=dial:canal_water=2
+prop wall_6 34 9 2 1 bank:low if=dial:canal_water=0
+flat line_6 34 9 2 1 bank:middle if=dial:canal_water=1
+flat brim_6 34 8 2 1 brim if=dial:canal_water=2
+prop wall_7 36 9 2 1 bank:low if=dial:canal_water=0
+flat line_7 36 9 2 1 bank:middle if=dial:canal_water=1
+flat brim_7 36 8 2 1 brim if=dial:canal_water=2
+prop isle_wall_0 4 17 7 1 bank_isle:low if=dial:canal_water=0
+flat isle_line_0 4 17 7 1 bank_isle:middle if=dial:canal_water=1
+flat isle_brim_0 4 16 7 1 brim_isle if=dial:canal_water=2
+prop isle_wall_1 14 17 7 1 bank_isle:low if=dial:canal_water=0
+flat isle_line_1 14 17 7 1 bank_isle:middle if=dial:canal_water=1
+flat isle_brim_1 14 16 7 1 brim_isle if=dial:canal_water=2
+prop isle_wall_2 24 17 7 1 bank_isle:low if=dial:canal_water=0
+flat isle_line_2 24 17 7 1 bank_isle:middle if=dial:canal_water=1
+flat isle_brim_2 24 16 7 1 brim_isle if=dial:canal_water=2
+
+flat raft_south_dry 16 18 3 2 raft:aground if=dial:canal_water=0
+flat raft_east_dry 21 14 3 2 raft:aground if=dial:canal_water=0
+flat raft_north_dry 26 10 3 2 raft:aground if=dial:canal_water=0
+flat raft_west_dry 11 13 3 2 raft:aground if=dial:canal_water=0
+flat raft_ledge_dry 5 10 3 2 raft:aground if=dial:canal_water=0
+bridge raft_south 16 17 2 3 raft_tall if=dial:canal_water>=1
+bridge plank_south_a 16 20 2 1 plank_down if=dial:canal_water>=1
+bridge plank_south_b 16 16 2 1 plank_down if=dial:canal_water>=1
+bridge raft_east 21 14 3 2 raft if=dial:canal_water=1
+bridge plank_east_a 20 14 1 2 plank_side if=dial:canal_water=1
+bridge plank_east_b 24 14 1 2 plank_side if=dial:canal_water=1
+bridge raft_north 27 9 2 3 raft_tall if=dial:canal_water=1
+bridge plank_north_a 27 12 2 1 plank_down if=dial:canal_water=1
+bridge plank_north_b 27 8 2 1 plank_down if=dial:canal_water=1
+flat raft_west_away 11 17 3 2 raft if=dial:canal_water=1
+flat raft_ledge_away 2 10 2 3 raft_tall if=dial:canal_water=1
+bridge raft_west 11 14 3 2 raft if=dial:canal_water=2
+bridge plank_west_a 14 14 1 2 plank_side if=dial:canal_water=2
+bridge plank_west_b 10 14 1 2 plank_side if=dial:canal_water=2
+bridge raft_ledge 6 9 2 3 raft_tall if=dial:canal_water=2
+bridge plank_ledge_a 6 12 2 1 plank_down if=dial:canal_water=2
+bridge plank_ledge_b 6 8 2 1 plank_down if=dial:canal_water=2
+flat raft_east_away 21 17 3 2 raft if=dial:canal_water=2
+flat raft_north_away 33 11 2 3 raft_tall if=dial:canal_water=2
+
+stand tunnel_mouth 13 8 4 1 tunnel_mouth
+stand outfall_a 10 9 2 1 outfall
+stand outfall_b 18 9 2 1 outfall
+
+lever valve_up 24 21 2 1 valve_up canal_water 2 up
+lever valve_down 27 21 2 1 valve_down canal_water 2 down
+lever valve_up_north 20 4 2 1 valve_up canal_water 2 up
+lever valve_down_north 23 4 2 1 valve_down canal_water 2 down
+prop gauge_low 26 21 1 1 tide_gauge:low if=dial:canal_water=0
+prop gauge_middle 26 21 1 1 tide_gauge:middle if=dial:canal_water=1
+prop gauge_high 26 21 1 1 tide_gauge:high if=dial:canal_water=2
+prop north_gauge_low 22 4 1 1 tide_gauge:low if=dial:canal_water=0
+prop north_gauge_middle 22 4 1 1 tide_gauge:middle if=dial:canal_water=1
+prop north_gauge_high 22 4 1 1 tide_gauge:high if=dial:canal_water=2
+prop chalk_mark 18 13 1 1 chalk_post
+trigger chalk_pass 19 14 1 2
+prop canal_notice 22 24 1 1 notice_tide
+save canal_bell 36 5 1 1 save_bell
+
+chest ch_pb_04 17 2
+chest ch_pb_05 3 4
+fight enc_pb_05 10 23
+fight enc_pb_05 22 18 if=dial:canal_water=0
+fight enc_pb_05 5 5
+fight enc_pb_06 16 3
+fight enc_pb_06 30 5 if=!used:looters_home
+
+prop loot_a 31 4 2 1 crates
+prop loot_b 29 4 1 1 loot
+prop loot_c 13 2 1 1 loot
+prop crates_b 34 24 2 1 crates
+prop barrel_a 36 23 1 1 barrel
+prop barrel_b 14 27 1 1 barrel
+prop barrel_c 15 27 1 1 barrel
+prop fallen 3 23 2 1 fallen_gear
+prop tool_box 25 27 1 1 tools
+prop riser_a 9 4 1 1 riser
+stand wall_wheel 4 3 3 1 wall_gear
+stand gear_train 26 3 4 1 gear_train
+prop sunk_gear 33 14 2 1 fallen_gear if=dial:canal_water=0
+stand sunk_chain 35 12 1 1 chain_hook if=dial:canal_water=0
+stand lamp_a 31 3 1 1 lamp
+stand lamp_a_light 31 3 1 1 lamp_light
+stand lamp_b 35 3 1 1 lamp
+stand lamp_b_light 35 3 1 1 lamp_light
+stand lamp_d 8 3 1 1 lamp
+stand lamp_d_light 8 3 1 1 lamp_light
+stand lamp_e 14 1 1 1 lamp
+stand lamp_e_light 14 1 1 1 lamp_light
+
+prop post_a 9 21 1 1 lamp_post
+stand post_a_light 9 21 1 1 post_light
+prop post_b 14 21 1 1 lamp_post
+stand post_b_light 14 21 1 1 post_light
+prop post_c 19 21 1 1 lamp_post
+stand post_c_light 19 21 1 1 post_light
+prop post_d 32 21 1 1 lamp_post
+stand post_d_light 32 21 1 1 post_light
+prop post_e 26 7 1 1 lamp_post
+stand post_e_light 26 7 1 1 post_light
+prop post_f 5 13 1 1 lamp_post
+stand post_f_light 5 13 1 1 post_light
+prop post_g 29 15 1 1 lamp_post
+stand post_g_light 29 15 1 1 post_light
+
+flat moss_a 30 23 2 1 moss
+flat moss_b 4 7 2 1 moss_b
+flat moss_c 24 7 2 1 moss
+flat puddle_a 12 22 2 1 puddle
+flat puddle_b 18 25 1 1 puddle_b
+flat puddle_c 33 6 2 1 puddle

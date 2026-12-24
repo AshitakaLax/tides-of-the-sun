@@ -1,0 +1,958 @@
+// Signs, furniture and small discoveries in Port Brass, Gullrest and the Undertow.
+
+// ----- The Docks -----
+
+event timetable_sinking
+on look map_brass_quay_docks timetable
+if corin_joined,!core_port_brass_lent
+  say - - *The timetable. Someone has written ON TIME beside every ferry in the same tidy hand.*
+  say tessa pouting Nothing's *ever* on time here. It's how you know that people are talking to each other.
+
+event timetable
+on look map_brass_quay_docks timetable
+  say - - *"Fernhollow: when full. Crownhaven: when the fog says so. Lantern Cove: ask Hanna. Nobody drowned."*
+
+event docks_tram_sinking
+on look map_brass_quay_docks tram
+if corin_joined,!core_port_brass_lent
+  call tram_stuck
+
+event docks_tram
+on look map_brass_quay_docks tram
+  ask - - *The tram hisses. A sign says: HOLD ON TO SOMETHING. IF IT IS A PERSON, ASK.*
+  option plaza Up to Teapot Plaza
+  option terraces Up to the Terraces
+  option stay Stay here
+  label plaza
+  sound winch
+  goto map_brass_quay_plaza tram
+  end
+  label terraces
+  sound winch
+  goto map_brass_quay_terraces tram
+  end
+  label stay
+
+event tram_stuck
+on call
+  say - - *The tram stands exactly on its mark. The passengers sit with their hands in their laps. It has not moved for an hour, and nobody has complained.*
+
+event skiff_home_chase
+on look map_brass_quay_docks skiff_home
+if !magpie_beaten
+  say ellie determined Not now! The core first!
+
+event skiff_home
+on look map_brass_quay_docks skiff_home
+  ask - - *The skiff is tied up below the steps. A gull is guarding her, for a fee.*
+  option home Sail home to Lantern Cove
+  option stay Stay in Port Brass
+  label home
+  if corin_joined,!core_port_brass_lent sinking
+  fade out 0.6
+  sound step_water
+  goto map_lantern_cove bell
+  end
+  label sinking
+  say tessa determined Not *now*. Mama's still folding.
+  end
+  label stay
+
+event dyers_steps
+on look map_brass_quay_docks dyers_steps
+  say - - *Every step is a different color. The gutters of the Dyers' street run out here, and the sea is not at all sure what to make of it.*
+
+event tall_ship
+on look map_brass_quay_docks tall_ship
+  say ellie neutral Three masts! Champ, look at the size of the *anchor*.
+  say champ head_tilt *Champ looks at the anchor. He has found bigger things under sheds.*
+
+event crane_sinking
+on look map_brass_quay_docks crane
+if corin_joined,!core_port_brass_lent
+  say - - *The big crane has stopped with a crate in the air. It turns a little in the wind, and nobody looks up.*
+
+event crane
+on look map_brass_quay_docks crane
+  say caelen neutral It lifts forty crates in an hour. I counted. I got to thirty-nine, and then I had to help with one.
+
+event crane_left
+on look map_brass_quay_docks crane_left
+  say - - *Somebody has painted a face on the counterweight. Somebody else has given it a mustache.*
+
+event memorial_first
+on look map_brass_quay_docks memorial
+if !corin_joined
+  say - - *A ferry's wheel, cast in bronze. "The Marigold," it says, and then there are names. Somebody has laid fresh marigolds underneath.*
+  say - - *The last name in the row is Dario.*
+  say tessa neutral We always go round it, on deliveries. Not because we have to.
+
+event memorial_ship
+on look map_brass_quay_docks memorial
+if windrunner_gained
+  say - - *The bronze wheel of the Marigold. The last name is Dario. The flowers are fresh again.*
+  say corin guarded Every week. I've never found out who does it.
+  wait 0.6
+  say corin neutral Come on. Tide's turning.
+
+event memorial
+on look map_brass_quay_docks memorial
+  say - - *The bronze wheel of the Marigold, with its row of names, and marigolds that somebody brought this week.*
+  say - - *Corin has found something very interesting to look at on the other side of the harbor.*
+
+// ----- Teapot Plaza -----
+
+event tower_sinking
+on look map_brass_quay_plaza bell_tower
+if corin_joined,!core_port_brass_awake
+  say - - *The clock on the tower says ten past four. It has been saying so for some time.*
+
+event tower_sign
+on look map_brass_quay_plaza bell_tower
+  say - - *"The Bell Tower. Built by everybody's great-great-grandmother. Please wipe your feet for her sake."*
+
+event guild_sign
+on look map_brass_quay_plaza guild_sign
+  say - - *"Guild Hall. Couriers, Tinkers, Dyers, Salvors, Chandlers. Contracts upstairs. Arguments downstairs. (There is no upstairs.)"*
+
+event armory_window
+on look map_brass_quay_plaza armory_window
+  say - - *"Brill and Daughter. Honest arms at honest prices. The third shelf is dreadful. We are sorry about the third shelf."*
+
+event inn_sign
+on look map_brass_quay_plaza inn_sign
+  say - - *"The Salt Cellar. Beds 40 marks." Somebody has added "Good beds". Somebody else has added "Fairly good".*
+
+event record_time
+on look map_brass_quay_plaza record_wall
+if sq_great_canopy_race_done
+  say - - *TESSA. FASTEST. The paint is still wet. Under it, very small: "By a bit. Q."*
+  say tessa proud I'd like everybody to stand here for a minute, please. Just *stand* here.
+
+event record_wall
+on look map_brass_quay_plaza record_wall
+  say - - *"Roof to ferry, 75 seconds." The name has been painted over so many times that the wall is thicker here.*
+
+event plaza_tram_sinking
+on look map_brass_quay_plaza tram
+if corin_joined,!core_port_brass_lent
+  call tram_stuck
+
+event plaza_tram
+on look map_brass_quay_plaza tram
+  ask - - *The tram rings its bell at a pigeon. The pigeon takes its time.*
+  option docks Down to the docks
+  option terraces Up to the Terraces
+  option stay Stay here
+  label docks
+  sound winch
+  goto map_brass_quay_docks tram
+  end
+  label terraces
+  sound winch
+  goto map_brass_quay_terraces tram
+  end
+  label stay
+
+event fountain_sinking
+on look map_brass_quay_plaza fountain
+if corin_joined,!core_port_brass_lent
+  say - - *The great teapot pours. People have lined up to look at it, one behind the other. Each of them looks for the same length of time.*
+
+event fountain
+on look map_brass_quay_plaza fountain
+  say - - *A teapot as tall as a house pours without ever running dry. Coins lie at the bottom, and one teaspoon.*
+  say caelen neutral Somebody wished for *sugar*.
+
+event market_west_sinking
+on look map_brass_quay_plaza market_west
+if corin_joined,!core_port_brass_lent
+  call market_quiet
+
+event market_east_sinking
+on look map_brass_quay_plaza market_east
+if corin_joined,!core_port_brass_lent
+  call market_quiet
+
+event market_quiet
+on call
+  say - - *"The price is the price," says the stallkeeper. The scale is polished. Nobody is haggling.*
+  shop shop_brass_quay_market
+  say tessa pouting I offered her *half*, and she just nodded. That isn't right. That isn't right at *all*.
+
+event market_west
+on look map_brass_quay_plaza market_west
+  say - - *"Mangoes! Two for the price of two! I'm robbing myself! Look at me, I'm in tears!"*
+  shop shop_brass_quay_market
+  say - - *"Come back when you've eaten them! Come back before! Come back* now!*"*
+
+event market_east
+on look map_brass_quay_plaza market_east
+  say - - *"You don't need it! You'll never use it! And you'll think about it all the way home!"*
+  shop shop_brass_quay_market
+  say - - *"A pleasure to be talked down by you! A disgrace, but a pleasure!"*
+
+event plaza_hoist
+on look map_brass_quay_plaza hoist
+  say - - *A platform for barrels goes down to the docks. PEOPLE ARE NOT BARRELS, says a sign. It looks as if somebody had to be told.*
+
+event cafe
+on look map_brass_quay_plaza cafe
+  say - - *A menu. Fried dough. Fried dough with sugar. Fried dough, signed contract included.*
+  say sophie big_grin *Sophie has read enough.*
+
+event notice_pillar_sinking
+on look map_brass_quay_plaza notice_pillar
+if corin_joined,!core_port_brass_lent
+  say - - *All the notices have been put straight. One of them used to say LOST, and has been turned to face the wall.*
+
+event notice_pillar
+on look map_brass_quay_plaza notice_pillar
+  say - - *"LOST: one umbrella, brave. FOUND: one umbrella, frightened." "Choir seeks bass. Bass seeks choir. Please talk to each other."*
+
+event plaza_telescope
+on look map_brass_quay_plaza telescope
+  say - - *Down at the harbor every mast has a name. Far out on the sandspit there are more masts, and those lie on their sides.*
+
+// ----- The Terraces -----
+
+event terraces_tram_sinking
+on look map_brass_quay_terraces tram
+if corin_joined,!core_port_brass_lent
+  call tram_stuck
+
+event terraces_tram
+on look map_brass_quay_terraces tram
+  ask - - *From up here the rails look very steep. The driver is eating a bun with both hands.*
+  option plaza Down to Teapot Plaza
+  option docks Down to the docks
+  option stay Stay here
+  label plaza
+  sound winch
+  goto map_brass_quay_plaza tram
+  end
+  label docks
+  sound winch
+  goto map_brass_quay_docks tram
+  end
+  label stay
+
+event terraces_telescope
+on look map_brass_quay_terraces telescope
+  say ellie bright_smile I can see the sea on *three* sides. Home's that way. You can't see it, but it is.
+
+event ribbon_window_quiet
+on look map_brass_quay_terraces ribbon_window
+if !core_port_brass_awake
+  say - - *Through the window you can see a woman folding a ribbon. She unfolds it, and folds it again.*
+  say tessa neutral ...That's Mama's shop. We don't need to go in. She's busy.
+
+event ribbon_window
+on look map_brass_quay_terraces ribbon_window
+  say - - *"Odalys. Ribbons. All colors, and two that I made up." Nothing in the window is folded. It looks wonderful.*
+
+event dye_vats_quiet
+on look map_brass_quay_terraces dye_vats
+if !core_port_brass_awake
+  say - - *The vats are full, and nobody is stirring them. A skin has grown over the color.*
+
+event dye_vats
+on look map_brass_quay_terraces dye_vats
+  say - - *Rose, saffron, indigo. The gutter changes color with the day, and so do the boots of everyone who lives here.*
+  say champ tongue_out *Champ's paws are violet. He is delighted.*
+
+event washing
+on look map_brass_quay_terraces washing
+  say - - *Aprons, sheets, and a great many odd socks.*
+  say tessa wink Mine. I run through them.
+
+event wall_fountain
+on look map_brass_quay_terraces wall_fountain
+  say - - *Water for dogs, says the lower basin. Water for people who say thank you, says the upper one.*
+  say sophie calm *Sophie drinks from both.*
+
+event pigeon_loft
+on look map_brass_quay_terraces pigeon_loft
+  say tessa proud Second-class post. Don't tell them I said "second".
+
+event roof_garden
+on look map_brass_quay_terraces roof_garden
+  say - - *Tomatoes, basil, and a deck chair with a view of everybody's chimneys. Somebody has left a book open on it.*
+
+event awnings
+on look map_brass_quay_terraces awnings
+  say tessa huge_grin Striped ones bounce. Patched ones *rip*. Plain ones are a nice surprise.
+  say caelen embarrassed I'll take the stairs.
+
+event terraces_hoist
+on look map_brass_quay_terraces hoist
+  say - - *The hoist goes down to the plaza with vats of dye. The plaza has learned to look up.*
+
+event roof_tip_jar
+on look map_brass_quay_terraces ch_bq_01
+if !used:ch_bq_01
+  say tessa huge_grin My tip jar! I *knew* I'd left it on somebody's roof!
+
+// ----- The Spit -----
+
+event copper_streaks
+on look map_port_brass_spit copper_streaks
+  say - - *Green and orange streaks run down the cliff, where the hill has copper in it.*
+  say ellie neutral It looks as if somebody had left a very big kettle out in the rain.
+
+event toll_sign
+on look map_port_brass_spit toll_sign
+  say - - *"TOLL. All your marks. Or half. Or what have you got?"*
+
+event toll_bar
+on look map_port_brass_spit toll_bar
+  say caelen startled They've built a gate across the road. There's nothing on either *side* of it.
+  say corin crooked_grin Don't tell them. They were so proud.
+
+event spit_plank
+on look map_port_brass_spit plank
+  say - - *A plank is nailed across the way to the boardwalk. "Not today, loves," it says, in tar.*
+
+event wreck_ribs
+on look map_port_brass_spit wreck_ribs
+  say - - *The ribs of an old ship. The wind plays them like a comb.*
+
+event wreck_big
+on look map_port_brass_spit wreck_big
+  say - - *Her name has been taken off the bow, very carefully, by somebody with a chisel and good manners.*
+
+event wreck_hollow
+on look map_port_brass_spit wreck_hollow
+  say ellie neutral You could live in here! It's got a roof, and... well. It's got a roof.
+
+event wreck_bow
+on look map_port_brass_spit wreck_bow
+  say - - *Somebody has laid a small bunch of sea lavender on the bow. She must have been a good ship.*
+
+event spit_loot
+on look map_port_brass_spit loot
+  say - - *Three clocks, eleven spoons, and a sack marked NOT STOLEN.*
+
+event figurehead_west
+on look map_port_brass_spit figurehead_west
+  say - - *A wooden mermaid points along the boardwalk. Around her neck hangs a sign: "Gullrest. Mind the gulls. They mind you."*
+
+event wreck_smell
+on step map_port_brass_spit wreck_smell
+once
+  act champ sniff_trail 1.0
+  say champ alert_ears *Champ goes into the wreck with his nose down, and comes to a stop in the farthest corner. This sand has a secret.*
+  use wreck_scent
+
+event wreck_dig
+on look map_port_brass_spit wreck_dig
+  act champ sniff_trail 0.8
+  say champ tongue_out *Champ digs. Some of the sand goes into Corin's boots.*
+  open ch_pb_01
+
+// ----- The Hills -----
+
+event view_mistwood
+on look map_port_brass_hills view_mistwood
+  say - - *Far across the water lies a green island with its head in the clouds.*
+  say tessa neutral That's Mistwood. Our brass-pollen goes there. The trees are so tall that they get their *own* post.
+
+event view_sea
+on look map_port_brass_hills view_sea
+  say caelen neutral No fog on this side. Just water. I didn't know that there was so much of it left.
+
+event cannon
+on look map_port_brass_hills cannon
+  say - - *An old bronze cannon. It has been fired once, at a wedding.*
+  say champ head_tilt *Champ looks inside. There are bees.*
+
+event hills_telescope
+on look map_port_brass_hills telescope
+  say ellie neutral There's somebody on the lighthouse at home! ...No. It's a gull. But it's *our* gull.
+
+event view_bench
+on look map_port_brass_hills view_bench
+  say - - *"For Nonna Pia, who walked up here every day to be cross with the sea."*
+
+event orchard_hut
+on look map_port_brass_hills orchard_hut
+  say - - *"Oranges. Take three. If you take four, tell me a story." A slate leans beside the door, covered with stories.*
+
+event hive_1
+on look map_port_brass_hills hive_1
+  call hives
+
+event hive_2
+on look map_port_brass_hills hive_2
+  call hives
+
+event hive_3
+on look map_port_brass_hills hive_3
+  call hives
+
+event hive_4
+on look map_port_brass_hills hive_4
+  call hives
+
+event hives
+on call
+  say - - *The hives are painted in stripes, so that every bee can find its own front door. They hum in F.*
+  say sophie side_eye *Sophie knows about bees. She walks around them in a very wide circle.*
+
+// ----- Gullrest -----
+
+event perpetua_shrine
+on look map_gullrest perpetua_shrine
+  say - - *Candles, shells and a dish of buttons. People who had nothing left when they came here have all brought something.*
+
+event lettie_stall
+on look map_gullrest lettie_stall
+  say - - *Doorknobs, keys, half a trumpet. Everything has a label. Most of them say "Ask me".*
+
+event gullrest_shed
+on look map_gullrest boat_shed
+  say - - *Half a boat, stood on its end, with a coat hook in it. There is a very old coat on the hook, and a gull in the coat.*
+
+event gullrest_laundry
+on look map_gullrest laundry
+  say - - *Two shirts, a flag, and a sail that has become a tablecloth. Nothing here is thrown away until it has had a second try.*
+
+event figurehead_lion
+on look map_gullrest figurehead_lion
+  say - - *A wooden lion. His mane has been painted signal yellow, and the paint is wet. "Lion's Turn," says the sign.*
+
+event figurehead_heron
+on look map_gullrest figurehead_heron
+  say - - *A wooden heron stands on one leg and points to Bellamy's Yard. The other leg is in the yard, being mended.*
+
+event figurehead_mermaid
+on look map_gullrest figurehead_mermaid
+  say - - *A mermaid with one arm shows the way to the Spit. She has been given a hook for the other, and looks very pleased with it.*
+
+event roost_vault
+on look map_gullrest roost_vault
+if !used:ch_gr_02
+  say tessa huge_grin There's something shiny in that nest. Excuse me, ladies! Courier coming *through!*
+
+event roost_vault_again
+on look map_gullrest roost_vault
+  say tessa wink I'll just say hello to the gulls.
+
+event tool_wall
+on look map_bellamy_yard tool_wall
+  say - - *Every tool hangs in its own painted outline. One of the outlines is empty. It is the shape of a small hammer, a child's size.*
+
+event covered_shape
+on look map_bellamy_yard covered_shape
+  say - - *Something long and flat lies here under canvas, tied down with good knots.*
+  say mags_bellamy - Not that one, love.
+
+event ferry_back
+on look map_bellamy_yard ferry_back
+  say - - *A ferry, half taken apart. A name has been chalked on her side with one good thing after it: "Patience. Never once late, though she was always sorry."*
+
+event yard_timber
+on look map_bellamy_yard timber
+  say caelen neutral This was a deck once. You can see where people stood.
+
+event yard_stool
+on look map_bellamy_yard stool
+  say - - *A cup of tea, gone cold. Mags makes one every hour, and drinks one a day.*
+
+event canvas_rope
+on look map_windrunner_berth canvas_rope
+  say - - *The end of a canvas rope. It is not yours to pull.*
+
+event gangway
+on look map_windrunner_berth gangway
+  ask - - *The gangway creaks. The Windrunner is a little higher in the water than yesterday, as if she were standing on her toes.*
+  option board Go aboard
+  option stay Stay on the pier
+  label board
+  goto map_windrunner_deck from_berth
+  end
+  label stay
+
+event berth_pump
+on look map_windrunner_berth pump
+  say - - *The pump has a very worn handle. Twice a week, for two years.*
+
+event potted_plant
+on look map_windrunner_berth potted_plant
+  say - - *A plant in a pot. It has a small label: "For the boat. Talk to it."*
+
+event mags_sails
+on call
+  ask mags_bellamy - Three hundred a set. What'll it be?
+  option orange Sunset orange
+  option blue Harbor blue
+  option green Palm green
+  option violet Dyers' violet
+  option plain Plain canvas, please
+  option none Nothing today
+  label orange
+  if used:sails_orange fit_orange
+  if !marks:300 poor
+  pay 300
+  use sails_orange
+  label fit_orange
+  turn sails 1
+  jump fitted
+  label blue
+  if used:sails_blue fit_blue
+  if !marks:300 poor
+  pay 300
+  use sails_blue
+  label fit_blue
+  turn sails 2
+  jump fitted
+  label green
+  if used:sails_green fit_green
+  if !marks:300 poor
+  pay 300
+  use sails_green
+  label fit_green
+  turn sails 3
+  jump fitted
+  label violet
+  if used:sails_violet fit_violet
+  if !marks:300 poor
+  pay 300
+  use sails_violet
+  label fit_violet
+  turn sails 4
+  jump fitted
+  label plain
+  turn sails 0
+  label fitted
+  sound sails
+  say mags_bellamy - There. Bought is bought, so you can change your mind whenever you like. Don't tell her that it was my idea.
+  end
+  label poor
+  say mags_bellamy - That's three hundred, love, and you haven't got it. She'll wait. She's good at it.
+  label none
+
+event upside_down_rest
+on call
+  ask npc_dogwatch - Pay what you like. Or don't. It's the same bed.
+  option none Nothing this time
+  option ten 10 marks
+  option forty 40 marks
+  option back Not now after all
+  label ten
+  if !marks:10 none
+  pay 10
+  sound coin
+  jump sleep
+  label forty
+  if !marks:40 none
+  pay 40
+  sound coin
+  jump sleep
+  label none
+  say npc_dogwatch - Then that's what it costs. Sleep well.
+  label sleep
+  inn gullrest
+  say npc_dogwatch - Morning. Nobody asked for you, and nobody came. Best kind of night.
+  label back
+
+event ud_porthole
+on look map_upside_down porthole
+  say - - *The porthole is upside down, and so the sea is on top. After a while you stop noticing.*
+
+event ud_name_boards
+on look map_upside_down name_boards
+  say - - *Name boards from ships that are gone. Marlin. Rosa. Hope. Gull. Each has been given a fresh coat of paint.*
+
+event ud_stove
+on look map_upside_down stove
+  say - - *A pot as big as a bathtub. Everybody who comes in puts something into it, if they have something.*
+  say caelen gentle_smile *Caelen puts in an onion. He had been saving it.*
+
+event ud_jar
+on look map_upside_down coin_jar
+  say - - *A jar with a few coins, a button, and a folded note that says "next week, I promise". The date on it is four years old. Nobody has taken it out.*
+
+event ud_table
+on look map_upside_down table
+  say - - *The table is a rudder. Names are carved all along its edge, and none of them has been crossed out.*
+
+event ud_bed
+on look map_upside_down bed
+  say - - *The blankets are thin, and there are a great many of them.*
+
+event ud_accordion
+on look map_upside_down accordion
+  say - - *An accordion with one missing key. All the songs here have learned to step over it.*
+
+event ud_gull
+on look map_upside_down gull
+  say - - *The gull was here first. It says so often.*
+
+event ud_pots
+on look map_upside_down crab_pots
+  say - - *Crab pots. The crab inside has the door open, and stays because of the soup.*
+
+// ----- The Undertow -----
+
+event entry_pump
+on look map_undertow_entry pump
+  say - - *The pump gives a sigh, thinks, and gives another. It has kept the sea out of the cellars for longer than there have been cellars.*
+
+event entry_boiler
+on look map_undertow_entry boiler
+  say caelen startled It's warm! There isn't any fire in it, and it's *warm*.
+
+event entry_ropes
+on look map_undertow_entry bell_ropes
+if !core_port_brass_awake
+  say - - *Seven ropes go up through seven holes in the ceiling. They hang quite still.*
+
+event entry_ropes_awake
+on look map_undertow_entry bell_ropes
+  say - - *Seven ropes go up through seven holes in the ceiling. They tremble, very lightly, like something that is laughing in its sleep.*
+
+event entry_broken_wall
+on look map_undertow_entry broken_wall
+  say - - *The wall has fallen in. Behind the bricks there are more gears, and behind the gears there are more bricks.*
+
+event entry_stair
+on look map_undertow_entry iron_stair
+  say - - *The iron stair goes up to the tower. Somebody has scratched "14" on the fourteenth step, to be kind.*
+
+event entry_tools
+on look map_undertow_entry tool_box
+  say - - *A box of tools, each as long as Caelen's arm. Either the machine is very big, or somebody was.*
+
+event gear_notice
+on look map_undertow_gears gear_notice
+  say - - *"STEP ON WHEN IT RESTS. STEP OFF WHEN IT RESTS. IT RESTS OFTEN. BE LIKE THE WHEEL." The letters are older than the city.*
+
+event hall_plaque
+on look map_undertow_gears hall_plaque
+  say - - *A bronze plate: two hands passing a small round sun from one to the other. Below it a line of old letters.*
+  say ellie neutral "What is only borrowed"... I can't read the end of it. It's been rubbed smooth. As if lots of people had touched it for luck.
+
+event far_dock
+on look map_undertow_gears far_dock
+  say - - *There is a landing on the far side with nothing on it. The wheel goes there anyway, every time, in case.*
+
+event balance_box
+on look map_undertow_gears balance_box
+  say - - *Lead weights in rows, from the size of a pea up to the size of a pig. The one the size of a pig is called "Gerald".*
+
+event old_tools
+on look map_undertow_gears old_tools
+  say - - *A wrench, an oil can and somebody's lunch. It has been here so long that the lunch has turned into a stone.*
+
+event gears_depth
+on look map_undertow_gears depth
+  say - - *It goes down a long way. Something turns at the bottom, slowly, like a thought.*
+  say sophie side_eye *Sophie takes hold of Ellie's cloak, just a little, with her teeth.*
+
+event lever_vault
+on look map_undertow_gears vault_lever
+  say tessa determined I can reach that lever from the ledge. Wait here. Don't go anywhere *round*.
+
+event chest_vault
+on look map_undertow_gears vault_chest
+if !used:ch_pb_03
+  say tessa huge_grin A chest nobody can get to! My *favorite* kind!
+
+event chest_vault_again
+on look map_undertow_gears vault_chest
+  say tessa neutral It's still empty. I'll check, though.
+
+event canal_notice
+on look map_undertow_canal canal_notice
+  say - - *"LOW: the floor is dry. MIDDLE: the rafts lie to the east. HIGH: the rafts lie to the west. In all cases: mind your head."*
+
+event canal_loot
+on look map_undertow_canal loot_b
+  say - - *A sack of brass cogs, half full. Somebody has already sorted them by size.*
+
+event canal_bell
+on look map_undertow_canal canal_bell
+  say - - *An old bell on a hook, beside a pipe that is as warm as a stove. Everybody sits down on it in a row and dries their socks.*
+  if used:canal_supper rested
+  use canal_supper
+  say caelen gentle_smile Somebody's left a net of mangoes here. There's a slip on it: "For whoever gets this far. You look tired."
+  give it_mango 3
+  label rested
+  rest
+  save
+
+event siphon_mark_running
+on look map_undertow_well siphon_mark
+if !core_port_brass_awake
+  say - - *Iron teeth, red lamps, and on the biggest plate a mark: a ship's wheel with an eye in it, struck out.*
+
+event siphon_mark
+on look map_undertow_well siphon_mark
+  say - - *The lamps are dark now. The mark is still there: a ship's wheel with an eye in it, struck out.*
+  say ellie determined That's twice. Whoever you are, that's *twice*.
+
+event well_water
+on look map_undertow_well well_water
+if !core_port_brass_awake
+  say - - *The water lies without a ripple. It does not even show your face.*
+
+event well_water_awake
+on look map_undertow_well well_water
+  say - - *The water rings, very softly, whenever a drop falls in. High above, the bells answer it.*
+
+// ----- The Bell Tower -----
+
+event tower_pipes
+on look map_bell_tower pipes
+  say - - *The pipes gurgle in a friendly way. A tag on the red wheel says DO NOT. It does not say what.*
+
+event tower_clockwork_sinking
+on look map_bell_tower clockwork
+if corin_joined,!core_port_brass_awake
+  say - - *The wheels of the clock tick forward one tooth, and then back again.*
+
+event tower_clockwork
+on look map_bell_tower clockwork
+  say - - *The wheels of the great clock. One of them is a soup plate with teeth filed into it. It has worked perfectly for sixty years.*
+
+event tower_ropes
+on look map_bell_tower ropes
+  say - - *"PULL ONLY IF YOU ARE THE PROFESSOR, OR ON FIRE."*
+
+event cracked_bell
+on look map_bell_tower cracked_bell
+  say - - *A bell with a crack from top to bottom. It has a small flower on its rim, and a note: "Retired. Thank you."*
+
+event tower_register
+on look map_bell_tower register
+  say - - *The visitors' book. The same name stands on every third line, with a different excuse beside it each time: "Tessa. Delivery." "Tessa. Lost ball." "Tessa. View."*
+
+event tower_parrots_tuned
+on look map_bell_tower parrots
+if sq_clockwork_parrot_chorus_done
+  say - - *The brass parrots shine. One of them opens an eye and winks, with a click.*
+
+event tower_parrots
+on look map_bell_tower parrots
+  say - - *Seven brass parrots on a bar, beaks open. If you listen closely, you can hear them* not *singing.*
+
+event tower_bench
+on look map_bell_tower bench
+  say - - *Springs, feathers made of tin, and a drawer that is labeled "Beaks (various)".*
+
+event tower_music
+on look map_bell_tower music_stand
+  say - - *A sheet of music. The last bar is missing. There is a note in the margin: "and then it goes... you know."*
+
+event tower_cot
+on look map_bell_tower cot
+  say - - *The professor's cot. There is cotton wool under the pillow, in the size of a pair of ears.*
+
+event tower_initials
+on look map_bell_tower initials
+if corin_joined
+  say - - *Two sets of letters are cut into the top step, a long time ago: a D, and lower down, not quite straight, a C.*
+  say corin guarded *Corin steps over that stair without looking at it. He steps over it every time.*
+
+event tower_initials_before
+on look map_bell_tower initials
+  say - - *Two sets of letters are cut into the top step, a long time ago: a D, and lower down, not quite straight, a C.*
+
+event tower_harbor
+on look map_bell_tower view_harbor
+  say - - *The whole harbor lies below like a box of toys that somebody has been told to tidy, and has not.*
+
+event tower_hills
+on look map_bell_tower view_hills
+  say - - *Orange trees, striped beehives, and far away, green and misty, the next island.*
+
+event crystal_stand_tuned
+on look map_bell_tower crystal_stand
+if sq_clockwork_parrot_chorus_done
+  say - - *The tuning crystal hums on its stand. Three small birds have built something next to it. It might be a nest. It is mostly keys.*
+
+event crystal_stand
+on look map_bell_tower crystal_stand
+  say - - *An empty stand of velvet and brass. There is a ring in the dust where something used to sit.*
+
+event town_tribute
+on look map_bell_tower town_tribute
+  say - - *Glass lamps in all the colors of the town. "For the ones who gave us back our evenings. From everybody. (Brill has paid too much. She insisted.)"*
+
+// ----- The Guild Hall -----
+
+event back_door
+on look map_guild_hall back_door
+if party:corin
+  say corin crooked_grin Fenn thinks that nobody knows about this one. Fenn's *adorable*.
+  act corin twirl_hooks 0.8
+  effect harbor_shortcut 19 8
+  sound door
+  use back_door
+  say - - *The wall between two banners swings open without a sound.*
+
+event back_door_bench
+on look map_guild_hall back_door
+if corin_joined
+  say ellie neutral There's a draft between these two banners. Corin would know why. We should ask him to come along.
+
+event back_door_shut
+on look map_guild_hall back_door
+  say - - *There is a draft between these two banners, and a very clean bit of floor.*
+
+event guild_anchor
+on look map_guild_hall anchor
+  say - - *"From the wreck of the Good Intentions." Fenn has eleven stories about it. All of them are true, says Fenn.*
+
+event guild_kegs
+on look map_guild_hall kegs
+  say - - *Ginger beer. The kegs are labeled by strength: "Mild," "Lively," and "Ask your mother".*
+
+event guild_notices
+on look map_guild_hall notice_board
+  say - - *"Wanted: one pair of hands. Offered: one pair of feet." "Who took my ladder? I am still up here."*
+
+event guild_banners
+on look map_guild_hall banners
+  say - - *An envelope, a cog, a dye drop, an anchor and a candle. One banner is quite blank. That guild has not agreed on anything yet.*
+
+event contract_desk
+on look map_guild_hall contract_desk
+  say - - *Contracts in three copies: one for you, one for them, and one for the frying pan.*
+
+event card_table
+on look map_guild_hall card_table
+  say - - *Somebody has left a very good hand of cards face down. Everyone in the room knows exactly what is in it.*
+
+event deal_table
+on look map_guild_hall deal_table
+  say - - *A contract, signed twice, with a greasy thumbprint in the middle. That makes it binding.*
+
+// ----- The Salt Cellar -----
+
+event inn_beds
+on look map_salt_cellar_inn beds
+  say - - *Salt's beds are on the left and Lime's are on the right. The pillows are exactly the same. Do not say so.*
+
+event inn_rules
+on look map_salt_cellar_inn house_rules
+  say - - *"House rules. 1: No shouting. (Salt.) 2: SHOUTING ALLOWED. (Lime.) 3: See rule 1."*
+
+event inn_clocks
+on look map_salt_cellar_inn clocks
+  say - - *There are two clocks, one minute apart. Each brother winds his own, and pities the other.*
+
+event inn_portraits
+on look map_salt_cellar_inn portraits
+  say - - *A portrait of one of the brothers. The label says "The Handsome One". So does the other label.*
+
+event inn_table_salt
+on look map_salt_cellar_inn table_salt
+  say - - *A salt cellar in the shape of a small tower. It is the good one. Lime has never been told.*
+
+event inn_table_lime
+on look map_salt_cellar_inn table_lime
+  say - - *A bowl of limes. One has a face drawn on it. It looks a good deal like Salt.*
+
+event inn_dresser_salt
+on look map_salt_cellar_inn dresser_salt
+  say - - *Towels, folded in three.*
+
+event inn_dresser_lime
+on look map_salt_cellar_inn dresser_lime
+  say - - *Towels, folded in* four*.*
+
+// ----- Brill and Daughter -----
+
+event armory_prices
+on look map_quay_armory price_labels
+  say - - *"Good, 250. Dear, 480. All right, 30." Nobody has ever walked out of here feeling cheated. It keeps Brill awake at night.*
+
+event armory_weapons
+on look map_quay_armory weapon_rack
+  say - - *Every label has two lines. "Balanced for a tall person." "The handle is a bit much, sorry."*
+
+event armory_harnesses
+on look map_quay_armory harness_rack
+  say - - *Harnesses for terriers, for hounds, for one very ambitious cat. The biggest one says "SOPHIE???" in pencil.*
+
+event armory_drawings
+on look map_quay_armory dog_drawings
+  say - - *Nettie draws every dog she meets. Beside each one is a name. The owners are drawn as sticks.*
+
+event armory_form
+on look map_quay_armory dog_form
+  say champ head_tilt *Champ sniffs the wooden dog. The wooden dog does not sniff back. Champ decides that it is shy.*
+
+event armory_scale
+on look map_quay_armory dog_scale
+  say sophie stern *Sophie puts one paw on the scale. The needle goes all the way round and comes back to have another look.*
+
+event armory_sewing
+on look map_quay_armory sewing_table
+  say - - *Red felt, strong thread, and a tail hole that has been measured four times.*
+
+event armory_forge
+on look map_quay_armory forge
+  say caelen neutral It's a good forge. You could mend anything here. ...I could *break* anything here. I'll stand back.
+
+event armory_anvil
+on look map_quay_armory anvil
+  say - - *The anvil has a dent in the shape of a thumb. "Don't ask," says the label.*
+
+event armory_mail
+on look map_quay_armory armor_1
+  say - - *"Riveted mail. Heavy. You will complain, and then you will be glad."*
+
+event armory_vest
+on look map_quay_armory armor_2
+  say - - *"Quilted vest. Warm. It makes you look like a cushion. Cushions live long."*
+
+// ----- Odalys's Ribbons -----
+
+event ribbon_pile_quiet
+on look map_odalys_shop ribbon_pile
+if !core_port_brass_awake
+  say - - *Forty ribbons, all folded to the same width, all in the same color. There are ribbons of every color on the shelf behind.*
+
+event ribbon_pile
+on look map_odalys_shop ribbon_pile
+  say - - *A heap of ribbons in all colors. It has no order at all, and Odalys can find any one of them with her eyes shut.*
+
+event ribbon_rack
+on look map_odalys_shop ribbon_rack
+  say - - *Every spool has a name. "Sunday Morning." "Slightly Cross." "Tessa, Aged Four."*
+
+event ribbon_curtain
+on look map_odalys_shop curtain
+  say - - *The curtain is made of all the ribbons that went wrong. It is the prettiest thing in the shop.*
+
+event ribbon_vats
+on look map_odalys_shop vats
+  say - - *Raspberry, gold and sky. NOT SOUP, says a sign at Champ's height.*
+
+event tessa_bed
+on look map_odalys_shop tessa_bed
+  say - - *Tessa's bed. It has been made. It is quite clear who did not make it.*
+
+event roof_map
+on look map_odalys_shop roof_map
+  say - - *A map of the city that shows only the roofs. Every gap has a number beside it, and some have an exclamation mark.*
+
+event tessa_window
+on look map_odalys_shop tessa_window
+  say tessa wink That's not a window. That's my front door.
+
+event odalys_parcels
+on look map_odalys_shop parcels
+  say - - *Parcels for tomorrow. Each has been tied with the kind of bow that you are sorry to undo.*
+
+event family_table_quiet
+on look map_odalys_shop family_table
+if !core_port_brass_awake
+  say - - *Three places have been laid. The soup in all three bowls is cold, and nobody has sat down.*
+
+event family_table
+on look map_odalys_shop family_table
+  say - - *Three bowls, and a stack of extra ones beside them. The stack has been getting higher.*

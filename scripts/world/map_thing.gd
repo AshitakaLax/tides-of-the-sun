@@ -13,6 +13,12 @@ const FRAME_SECONDS: float = 0.25
 @export var to_map: String = ""
 @export var to_spawn: String = ""
 @export var facing: String = ""
+## A lever's dial and way, a vault's `who`, a sound to hear.
+@export var words: Dictionary[String, String] = {}
+## A lever's highest value, a vault's goal, how far a sound reaches.
+@export var numbers: Dictionary[String, int] = {}
+## Neither night nor the Static dims it: lamps and neon.
+@export var glows: bool = false
 @export var frames: int = 1
 @export var states: PackedStringArray = []
 ## Where the first frame of the first state is on the sheet.

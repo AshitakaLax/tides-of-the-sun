@@ -6,7 +6,7 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 |---|---|---|---|---|
 | 0 | Foundation | done | `milestone-0-foundation` | none |
 | 1 | Verbena Cay | partial | `milestone-1-verbena-cay` | v0.1.0 |
-| 2 | Port Brass | not started |  | v0.2.0 |
+| 2 | Port Brass | partial | `milestone-2-port-brass` | v0.2.0 |
 | 3 | Mistwood Isle | not started |  | v0.3.0 |
 | 4 | Crownhaven Atoll | not started |  | v0.4.0 |
 | 5 | Starlight Shoals | not started |  | v0.5.0 |
@@ -15,7 +15,8 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 8 | Finale | not started |  | v0.9.0 |
 | 9 | Finish | not started |  | v1.0.0 |
 
-What comes next: the person merges milestone 1, plays it on a phone and listens to it. Then milestone 2.
+What comes next: the person merges the pull request of milestone 2, then milestone 3 begins. Milestones 1 and
+2 are `partial` for one reason only: nobody has listened to their music and sounds yet.
 
 Status is `not started`, `in progress`, `partial` or `done`. Marking a milestone `done` switches on
 the strict asset checks for it, so do that last.
@@ -150,79 +151,109 @@ Named here, because the documents describe these tracks without an id: mus_title
 
 ## Milestone 2: Port Brass
 
+### Plan
+
+1. Contract: ship maps, new ground, gear wheels, dials (levers, valves, water), vaults, hums, night,
+   asset rows and layout rules. Everything else builds on this commit.
+2. Side by side, one branch each: city (family brass_quay, docks, plaza, terraces), coast (families port_brass and
+   gullrest, spit, hills, Gullrest, yard, berth), Undertow (four maps), rooms and ship (six rooms,
+   deck, cabin, sea chart), Tessa, Corin, enemies and bosses, effects and icons, villagers, audio.
+   Meanwhile the engine: hits and random targets, new statuses and enemy moves, boss parts, Sea-Syncs,
+   bench page, shops that buy, sea chart, camp, the race, the bell pad.
+3. Story: b06 to b08, both quests, everybody's words in each state, camp talks. They need finished maps.
+4. Playthroughs, balance, screenshots, documents, pull request.
+
+### What is left
+
+Everything below is in the game and tested. The status is `partial` because the 5 tracks and 28 sounds are
+`draft`: nobody has heard them. Please listen, best on a phone's speaker and with headphones:
+
+| track | where it plays |
+|---|---|
+| `mus_port_brass` | the city, its rooms, the spit and the hills |
+| `mus_gullrest` | Gullrest, the yard, the berth, the ship and the camp |
+| `mus_undertow` | the four maps of the Undertow |
+| `mus_theme_tessa` | the chase in b06, the supper in b07, the end of the race |
+| `mus_theme_corin` | his first scene at the end of b06, and the race up the Bell Tower |
+
+The sounds to check first: the gear wheels, the crane's hook, the awnings of the race, the three notes of the
+chorus and `sea_sync`. When they are right, set the rows to `final` in `docs/ASSETS.csv` and this milestone to `done`.
+
 ### Story beats
 
-- [ ] `b06` The Magpie of Brass Quay
-- [ ] `b07` Under the Bell Tower
-- [ ] `b08` The Windrunner
+- [x] `b06` The Magpie of Brass Quay
+- [x] `b07` Under the Bell Tower
+- [x] `b08` The Windrunner
 
 ### Side quests
 
-- [ ] `sq_great_canopy_race` The Great Canopy Race
-- [ ] `sq_clockwork_parrot_chorus` The Clockwork Parrot Chorus
+- [x] `sq_great_canopy_race` The Great Canopy Race
+- [x] `sq_clockwork_parrot_chorus` The Clockwork Parrot Chorus
 
 ### Maps, with their people, chests and encounters
 
-- [ ] `map_port_brass_spit` The Long Spit: chests `ch_pb_01`; encounters `enc_pb_01`
-- [ ] `map_port_brass_hills` Copperback Hills: chests `ch_pb_02`; encounters `enc_pb_02`
-- [ ] `map_undertow_entry` Undertow: Bell Cellar: encounters `enc_pb_03`
-- [ ] `map_undertow_gears` Undertow: The Gear Hall: chests `ch_pb_03`; encounters `enc_pb_04`
-- [ ] `map_undertow_canal` Undertow: Tide Canal: chests `ch_pb_04`, `ch_pb_05`; encounters `enc_pb_05`, `enc_pb_06`
-- [ ] `map_undertow_well` Undertow: The Tide-Well
-- [ ] `map_brass_quay_docks` The Docks: people `npc_widow_teague`
-- [ ] `map_brass_quay_plaza` Teapot Plaza: people `npc_quill_courier`
-- [ ] `map_brass_quay_terraces` The Terraces: chests `ch_bq_01`
-- [ ] `map_bell_tower` The Bell Tower: people `npc_professor_chime`; chests `ch_bq_03`
-- [ ] `map_guild_hall` Guild Hall: people `npc_captain_fenn`; chests `ch_bq_02`
-- [ ] `map_salt_cellar_inn` The Salt Cellar: people `npc_salt_and_lime`
-- [ ] `map_quay_armory` Brill and Daughter: people `npc_brill`, `npc_nettie_brill`
-- [ ] `map_odalys_shop` Odalys's Ribbons: people `odalys`
-- [ ] `map_gullrest` Gullrest: people `npc_lettie`, `npc_two_coats`, `npc_figurehead`; chests `ch_gr_02`
-- [ ] `map_bellamy_yard` Bellamy's Yard: people `mags_bellamy`; chests `ch_gr_01`
-- [ ] `map_windrunner_berth` The Last Berth
-- [ ] `map_upside_down` The Upside-Down: people `npc_dogwatch`
+- [x] `map_port_brass_spit` The Long Spit: chests `ch_pb_01`; encounters `enc_pb_01`
+- [x] `map_port_brass_hills` Copperback Hills: chests `ch_pb_02`; encounters `enc_pb_02`
+- [x] `map_undertow_entry` Undertow: Bell Cellar: encounters `enc_pb_03`
+- [x] `map_undertow_gears` Undertow: The Gear Hall: chests `ch_pb_03`; encounters `enc_pb_04`
+- [x] `map_undertow_canal` Undertow: Tide Canal: chests `ch_pb_04`, `ch_pb_05`; encounters `enc_pb_05`, `enc_pb_06`
+- [x] `map_undertow_well` Undertow: The Tide-Well
+- [x] `map_brass_quay_docks` The Docks: people `npc_widow_teague`
+- [x] `map_brass_quay_plaza` Teapot Plaza: people `npc_quill_courier`
+- [x] `map_brass_quay_terraces` The Terraces: chests `ch_bq_01`
+- [x] `map_bell_tower` The Bell Tower: people `npc_professor_chime`; chests `ch_bq_03`
+- [x] `map_guild_hall` Guild Hall: people `npc_captain_fenn`; chests `ch_bq_02`
+- [x] `map_salt_cellar_inn` The Salt Cellar: people `npc_salt_and_lime`
+- [x] `map_quay_armory` Brill and Daughter: people `npc_brill`, `npc_nettie_brill`
+- [x] `map_odalys_shop` Odalys's Ribbons: people `odalys`
+- [x] `map_gullrest` Gullrest: people `npc_lettie`, `npc_two_coats`, `npc_figurehead`; chests `ch_gr_02`
+- [x] `map_bellamy_yard` Bellamy's Yard: people `mags_bellamy`; chests `ch_gr_01`
+- [x] `map_windrunner_berth` The Last Berth
+- [x] `map_upside_down` The Upside-Down: people `npc_dogwatch`
+- [x] `map_windrunner_deck` The Windrunner
+- [x] `map_windrunner_cabin` Below Deck
 
 ### Places and how they change
 
-- [ ] Island: `port_brass`
-- [ ] Settlements: `brass_quay`, `gullrest`
-- [ ] Shops: `shop_brass_quay_market`, `shop_brass_quay_brill_and_daughter`, `shop_gullrest_letties`, `shop_gullrest_the_upside_down`
-- [ ] Story states: `lantern_cove/proud`, `brass_quay/half_awake`, `brass_quay/sinking`, `brass_quay/cured`, `brass_quay/record`, `brass_quay/in_tune`, `gullrest/closed`, `gullrest/open`
+- [x] Island: `port_brass`
+- [x] Settlements: `brass_quay`, `gullrest`
+- [x] Shops: `shop_brass_quay_market`, `shop_brass_quay_brill_and_daughter`, `shop_gullrest_letties`, `shop_gullrest_the_upside_down`
+- [x] Story states: `lantern_cove/proud`, `brass_quay/half_awake`, `brass_quay/sinking`, `brass_quay/cured`, `brass_quay/record`, `brass_quay/in_tune`, `gullrest/closed`, `gullrest/open`
 
 ### Cast, battle and items
 
-- [ ] Characters: `tessa`, `corin`
-- [ ] Looks: `caelen_default`, `tessa_default`, `corin_harbor`
-- [ ] Abilities: `trade_wind`, `come_on_howl`, `big_lean`, `ward_of_light`, `sun_blade`, `canopy_step`, `quick_flick`, `ribbon_call_kittens`, `ribbon_call_teacup_bear`, `ribbon_snare`, `canopy_vault`, `hook_feint`, `harbor_step`, `twin_hook_flurry`, `harbor_shortcut`, `undertow`
-- [ ] Sea-Syncs: `old_faithfuls`, `dog_pile`, `harbor_rivals`, `ribbon_tempest`
-- [ ] Enemies: `en_rogue_parrot`, `en_dock_bandit`, `en_bandit_bruiser`, `en_neon_moth`, `en_gear_mite`
-- [ ] Bosses: `miniboss_magpie`, `boss_crane_colossus`
-- [ ] Items: `it_storm_broth`, `it_reef_tonic`, `it_wake_up_bell`, `it_driftglass`, `it_smoke_shell`
-- [ ] Gear: `brassrim_sunguard`, `brass_fangs`, `courier_ribbon`, `bell_and_star_vest`, `dockside_hooks`, `harbor_coat`, `quilted_vest`, `riveted_mail`, `dockhand_harness`, `bell_anklet`, `feather_boots`
-- [ ] Key items: `compass_chain`, `core_port_brass`, `harmonic_tuner`
-- [ ] Ship upgrades: `ship_paddle_engine`
+- [x] Characters: `tessa`, `corin`
+- [x] Looks: `caelen_default`, `tessa_default`, `corin_harbor`
+- [x] Abilities: `trade_wind`, `come_on_howl`, `big_lean`, `ward_of_light`, `sun_blade`, `canopy_step`, `quick_flick`, `ribbon_call_kittens`, `ribbon_call_teacup_bear`, `ribbon_snare`, `canopy_vault`, `hook_feint`, `harbor_step`, `twin_hook_flurry`, `harbor_shortcut`, `undertow`
+- [x] Sea-Syncs: `old_faithfuls`, `dog_pile`, `harbor_rivals`, `ribbon_tempest`
+- [x] Enemies: `en_rogue_parrot`, `en_dock_bandit`, `en_bandit_bruiser`, `en_neon_moth`, `en_gear_mite`
+- [x] Bosses: `miniboss_magpie`, `boss_crane_colossus`
+- [x] Items: `it_storm_broth`, `it_reef_tonic`, `it_wake_up_bell`, `it_driftglass`, `it_smoke_shell`
+- [x] Gear: `brassrim_sunguard`, `brass_fangs`, `courier_ribbon`, `bell_and_star_vest`, `dockside_hooks`, `harbor_coat`, `quilted_vest`, `riveted_mail`, `dockhand_harness`, `bell_anklet`, `feather_boots`
+- [x] Key items: `compass_chain`, `core_port_brass`, `harmonic_tuner`
+- [x] Ship upgrades: `ship_paddle_engine`
 
 ### Music
 
-- [ ] `mus_port_brass`, `mus_gullrest`, `mus_undertow`, `mus_theme_tessa`, `mus_theme_corin`
+- [x] `mus_port_brass`, `mus_gullrest`, `mus_undertow`, `mus_theme_tessa`, `mus_theme_corin`
 
 ### Systems and work
 
-- [ ] Bench and swapping outside battle
-- [ ] Sea-Syncs in battle
-- [ ] Shops: buy, sell, compare gear
-- [ ] Sea chart and return travel
-- [ ] The *Windrunner*: deck and cabin (the documents give it no map id)
-- [ ] Camp scenes
-- [ ] Neon night on every second evening visit
-- [ ] Field skills: Corin's harbor shortcut and Tessa's canopy vault
-- [ ] Text for every beat, person, story state, shop and sign
-- [ ] Gear Hall: moving floors and three levers. Tide Canal: three water levels
-- [ ] Bosses with parts: the Magpie's awnings, and the crane's hook, winch and lamp
-- [ ] The chase in b06 over three screens
-- [ ] Rooftop race against 75 seconds, with falling parcels
-- [ ] Finding a note by its volume, and playing three notes back
-- [ ] Cosmetic sails, and 15% off in Port Brass after the race
+- [x] Bench and swapping outside battle
+- [x] Sea-Syncs in battle
+- [x] Shops: buy, sell, compare gear
+- [x] Sea chart and return travel
+- [x] The *Windrunner*: deck and cabin (the documents give it no map id)
+- [x] Camp scenes
+- [x] Neon night on every second evening visit
+- [x] Field skills: Corin's harbor shortcut and Tessa's canopy vault
+- [x] Text for every beat, person, story state, shop and sign
+- [x] Gear Hall: moving floors and three levers. Tide Canal: three water levels
+- [x] Bosses with parts: the Magpie's awnings, and the crane's hook, winch and lamp
+- [x] The chase in b06 over three screens
+- [x] Rooftop race against 75 seconds, with falling parcels
+- [x] Finding a note by its volume, and playing three notes back
+- [x] Cosmetic sails, and 15% off in Port Brass after the race
 
 ## Milestone 3: Mistwood Isle
 

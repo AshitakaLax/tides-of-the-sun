@@ -43,6 +43,27 @@ msgstr "Fisher"
 msgid "speaker.villager_b"
 msgstr "Neighbor"
 
+msgid "speaker.villager_c"
+msgstr "Hawker"
+
+msgid "speaker.villager_d"
+msgstr "Dock hand"
+
+msgid "speaker.villager_e"
+msgstr "Dyer"
+
+msgid "speaker.villager_f"
+msgstr "Runner"
+
+msgid "speaker.villager_g"
+msgstr "Salvager"
+
+msgid "speaker.villager_h"
+msgstr "Lady with a parasol"
+
+msgid "speaker.lantern_man"
+msgstr "Man with a lantern"
+
 msgid "battle.attack"
 msgstr "Attack"
 
@@ -66,6 +87,9 @@ msgstr "Resisted"
 
 msgid "battle.shielded"
 msgstr "Shielded"
+
+msgid "battle.high_up"
+msgstr "Too high up"
 
 msgid "battle.cover"
 msgstr "I've got it."
@@ -124,6 +148,90 @@ msgstr "Old Clamps creaks. His lights turn red."
 msgid "battle.boss_old_clamps.pulled_out"
 msgstr "His shell springs open!"
 
+msgid "battle.boost.ribbon_call_teacup_bear"
+msgstr "Stronger!"
+
+msgid "battle.boost.harbor_step"
+msgstr "Light on his feet!"
+
+msgid "battle.boost.hook_feint"
+msgstr "Caught off guard!"
+
+msgid "battle.boost.big_lean"
+msgstr "Sophie leans in."
+
+msgid "battle.boost.steady_ground"
+msgstr "Steady!"
+
+msgid "battle.fled"
+msgstr "Got away!"
+
+msgid "battle.flee_failed"
+msgstr "Tripped!"
+
+msgid "battle.sync_with"
+msgstr "With {names}."
+
+msgid "battle.sync_wait"
+msgstr "{name}: getting ready"
+
+msgid "battle.sync_off"
+msgstr "{name} is called off."
+
+msgid "battle.sync_no_mp"
+msgstr "Somebody has too little MP."
+
+msgid "battle.sync_no_partner"
+msgstr "Somebody cannot help now."
+
+msgid "battle.sync_bound"
+msgstr "Somebody is bound."
+
+msgid "battle.joins.tessa"
+msgstr "Tessa drops in!"
+
+msgid "battle.miniboss_magpie.awning"
+msgstr "Awning"
+
+msgid "battle.miniboss_magpie.peck"
+msgstr "Peck"
+
+msgid "battle.miniboss_magpie.dive"
+msgstr "Dive"
+
+msgid "battle.miniboss_magpie.swoop"
+msgstr "Swoop"
+
+msgid "battle.miniboss_magpie.fall"
+msgstr "The awning gives way. Down it comes!"
+
+msgid "battle.miniboss_magpie.awnings_up"
+msgstr "The stallholders haul their awnings up again."
+
+msgid "battle.boss_crane_colossus.hook"
+msgstr "Crane hook"
+
+msgid "battle.boss_crane_colossus.swing"
+msgstr "Swing"
+
+msgid "battle.boss_crane_colossus.glare"
+msgstr "Lamp Glare"
+
+msgid "battle.boss_crane_colossus.cargo"
+msgstr "Cargo Drop"
+
+msgid "battle.boss_crane_colossus.hook_down"
+msgstr "The hook goes limp."
+
+msgid "battle.boss_crane_colossus.phase_2"
+msgstr "The winch starts to turn. It is counting."
+
+msgid "battle.boss_crane_colossus.phase_3"
+msgstr "Its plates fall off. It swings faster!"
+
+msgid "battle.boss_crane_colossus.rivals"
+msgstr "Caelen and Corin look at each other. Harbor Rivals!"
+
 msgid "level.learned"
 msgstr "{name} learned {ability}!"
 
@@ -159,6 +267,21 @@ msgstr "Asleep"
 
 msgid "status.bound"
 msgstr "Bound"
+
+msgid "menu.party"
+msgstr "Party"
+
+msgid "party.pick"
+msgstr "Four can fight. Pick two to change places."
+
+msgid "party.with_whom"
+msgstr "Who changes places with {name}?"
+
+msgid "party.active"
+msgstr "In battle"
+
+msgid "party.bench"
+msgstr "On the bench"
 
 msgid "menu.items"
 msgstr "Items"
@@ -328,6 +451,24 @@ msgstr "Leave"
 msgid "shop.have"
 msgstr "You have {count}."
 
+msgid "shop.buy"
+msgstr "Buy"
+
+msgid "shop.sell"
+msgstr "Sell"
+
+msgid "shop.nothing_to_sell"
+msgstr "Nothing in the bag that a shop would buy."
+
+msgid "shop.worn_by"
+msgstr "{name} wears it"
+
+msgid "shop.no_change"
+msgstr "no change"
+
+msgid "shop.discount"
+msgstr "{count} marks  (15% off)"
+
 msgid "goal.sq_runaway_shell_bots.0"
 msgstr "Hear what Marrow and Bastian have to say in the pumpkin field."
 
@@ -357,3 +498,63 @@ msgstr "Something nests behind the tangle. Try it again."
 
 msgid "goal.sq_missing_bone_cracker.4"
 msgstr "Tell Tilde in the old mill that the water is back."
+
+msgid "goal.sq_great_canopy_race.0"
+msgstr "Quillon wants to race Tessa. The courier waits at Teapot Plaza."
+
+msgid "goal.sq_great_canopy_race.1"
+msgstr "Race Quillon over the roofs. The ferry leaves after 75 seconds."
+
+msgid "goal.sq_great_canopy_race.2"
+msgstr "Three parcels are falling. Help Quillon before you run on."
+
+msgid "goal.sq_great_canopy_race.3"
+msgstr "Bring the jar to Hanna Teague at the ferry."
+
+msgid "goal.sq_clockwork_parrot_chorus.0"
+msgstr "Hear what Professor Chime has to say in the Bell Tower."
+
+msgid "goal.sq_clockwork_parrot_chorus.1"
+msgstr "The first note flew to the docks. It sits on something by the fish crates that pinches."
+
+msgid "goal.sq_clockwork_parrot_chorus.2"
+msgstr "The second note is somewhere in the Dyers' street. Stand still and listen."
+
+msgid "goal.sq_clockwork_parrot_chorus.3"
+msgstr "The third note went into the Guild Hall, and it is learning new words."
+
+msgid "goal.sq_clockwork_parrot_chorus.4"
+msgstr "Bring the three notes to the top of the Bell Tower."
+
+msgid "chart.here"
+msgstr "The ship lies here."
+
+msgid "chart.sail"
+msgstr "Set sail for this island?"
+
+msgid "chart.later"
+msgstr "The story goes on there in the next version of the game."
+
+msgid "bells.listen"
+msgstr "Listen..."
+
+msgid "bells.repeat"
+msgstr "Now you. Play it back in the same order."
+
+msgid "bells.wrong"
+msgstr "The bird shakes its head. Once more!"
+
+msgid "bells.leave"
+msgstr "Leave it for now"
+
+msgid "race.leave"
+msgstr "Stop"
+
+msgid "race.how"
+msgstr "Press or tap to jump, hold for a long jump. Striped awnings bounce, patched ones tear!"
+
+msgid "race.catch"
+msgstr "Quillon's bag tore! Press to send a critter after each parcel."
+
+msgid "race.time"
+msgstr "{time} seconds!"

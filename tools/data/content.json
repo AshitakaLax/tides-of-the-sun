@@ -11446,6 +11446,46 @@
    ],
    "source": "story/islands/progression.md",
    "opens_with_quest": ""
+  },
+  {
+   "id": "map_windrunner_deck",
+   "display_name": "The Windrunner",
+   "width": 40,
+   "height": 18,
+   "description": "wheel, mast with height marks, paddle engine, brazier",
+   "island": "",
+   "settlement": "",
+   "needs": "windrunner_gained",
+   "kind": "ship",
+   "source": "story/islands/villages/gullrest.md",
+   "links": [
+    {
+     "map": "map_windrunner_cabin",
+     "note": "",
+     "from_flag": ""
+    }
+   ],
+   "opens_with_quest": ""
+  },
+  {
+   "id": "map_windrunner_cabin",
+   "display_name": "Below Deck",
+   "width": 20,
+   "height": 12,
+   "description": "bunks, galley table, chart",
+   "island": "",
+   "settlement": "",
+   "needs": "windrunner_gained",
+   "kind": "ship",
+   "source": "story/islands/villages/gullrest.md",
+   "links": [
+    {
+     "map": "map_windrunner_deck",
+     "note": "",
+     "from_flag": ""
+    }
+   ],
+   "opens_with_quest": ""
   }
  ],
  "chests": [
@@ -13599,7 +13639,7 @@
   },
   {
    "id": "shop_brass_quay_market",
-   "display_name": "market",
+   "display_name": "Market",
    "settlement": "brass_quay",
    "stock": [
     {
@@ -13795,7 +13835,7 @@
   },
   {
    "id": "shop_high_ceiba_tomasas_loom",
-   "display_name": "Tomasa's loom",
+   "display_name": "Tomasa's Loom",
    "settlement": "high_ceiba",
    "stock": [
     {
@@ -13827,7 +13867,7 @@
   },
   {
    "id": "shop_kingsreach_flower_market",
-   "display_name": "flower market",
+   "display_name": "Flower Market",
    "settlement": "kingsreach",
    "stock": [
     {

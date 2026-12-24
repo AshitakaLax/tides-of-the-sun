@@ -53,6 +53,12 @@ func play(event: StoryEvent) -> void:
 					answers.append(tr(event.steps[at][2]))
 					at += 1
 				at = _label(event, labels[await world.dialogue.ask(_speaker(step[1]), step[2], tr(step[3]), answers)])
+			"chart":
+				if not await world.open_chart():
+					at = _label(event, step[1])
+			"notes":
+				if not await world.play_bells(step[1]):
+					at = _label(event, step[2])
 			"label":
 				pass
 			_:
@@ -77,11 +83,17 @@ func _end_scene() -> void:
 	_send_home()
 	world.camera = null
 	world.scene_music = null
+	world.box_at_top = false
 	world.scene_drain = null
+	GameSession.scene_night = null
 	world.refresh()
-	if world.party.size() != GameSession.party.active().size():
+	if not world.walks_as_it_should():
 		world.gather(world.ellie().position, world.ellie().facing)
 	await world.curtain(0.0, RESTS["fade"])
+
+
+func guests() -> Array[Walker]:
+	return _guests.values()
 
 
 ## Somebody an event can talk about: a member of the party, a guest or a person of the map.
@@ -141,6 +153,8 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 			world.gather(world.ellie().position, world.ellie().facing)
 		"camera":
 			await _camera(GameMap.point_of(Vector2i(step[1].to_int(), step[2].to_int())), step[3].to_float())
+		"box":
+			world.box_at_top = step[1] == "top"
 		"camera_home":
 			await _camera(world.ellie().position - Vector2(0, 8), step[1].to_float())
 			world.camera = null
@@ -153,6 +167,12 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"drain":
 			await _drain(step[1].to_float(), step[2].to_float())
 			world.scene_drain = step[1].to_float()
+			world.show_moods()
+		"night":
+			await _night(step[1].to_float(), step[2].to_float())
+		"vault":
+			for walker: Walker in _on_stage(step[1]):
+				await walker.vault_to(GameMap.point_of(Vector2i(step[2].to_int(), step[3].to_int())), hurry)
 		"heal_land":
 			await _heal_land(GameMap.point_of(Vector2i(step[1].to_int(), step[2].to_int())), step[3].to_float())
 		"effect":
@@ -175,6 +195,12 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"join":
 			GameSession.party.join(step[1])
 			Sound.play("level_up")
+		"front":
+			for who: String in step[1].split(","):
+				GameSession.party.call_up(who, step[1].split(","))
+			world.gather(world.ellie().position, world.ellie().facing)
+		"turn":
+			await world.turn(step[1], step[2].to_int())
 		"give":
 			await give(step[1], step[2].to_int() if step.size() > 2 else 1)
 		"take":
@@ -192,11 +218,15 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"goto":
 			_clear_guests()
 			world.scene_drain = null
-			await world.enter(step[1], step[2])
+			GameSession.scene_night = null
+			world.box_at_top = false
+			await world.enter(step[1], step[2], step.size() > 3 and step[3] == "dark")
 			_moved = true
 			_changed = true
 		"sail":
 			await world.sail()
+		"race":
+			await world.run_race()
 		"rest":
 			GameSession.party.restore()
 			Sound.play("heal")
@@ -248,8 +278,7 @@ func _place(who: String, cell: Vector2i, dir: String) -> void:
 	var walker := find(who)
 	if walker == null:
 		walker = Walker.new(who)
-		# Two of the same kind are told apart by a number: `villager_a`, `villager_a-2`.
-		var name := who.get_slice("-", 0)
+		var name := CastArt.kind_of(who)
 		if CastArt.is_cast(name) or ResourceLoader.exists("res://assets/people/%s.png" % name):
 			walker.set_sheet(CastArt.field(name), 4 if CastArt.is_cast(name) else 12)
 		elif ResourceLoader.exists("res://assets/props/%s.png" % name):
@@ -257,25 +286,38 @@ func _place(who: String, cell: Vector2i, dir: String) -> void:
 		else:
 			walker.set_prop("res://assets/enemies/field_%s.png" % name)
 		_guests[who] = walker
+		walker.modulate = world.ellie().modulate
 		world.map.stands.add_child(walker)
 	walker.visible = true
 	walker.position = GameMap.point_of(cell)
 	walker.look(dir)
 
 
+## Whoever a step is about. Somebody on the bench may speak, but is not seen: their steps do nothing.
+func _on_stage(who: String) -> Array[Walker]:
+	if who == "party":
+		return world.party
+	var walker := find(who)
+	if walker != null:
+		return [walker]
+	if not GameSession.party.has(who):
+		push_error("Nobody called '%s' is here" % who)
+	return []
+
+
 func _walk(step: PackedStringArray) -> void:
 	var walker := find(step[1])
 	var goal := GameMap.point_of(Vector2i(step[2].to_int(), step[3].to_int()))
-	if walker == null:
-		push_error("Nobody called '%s' is here" % step[1])
-	elif hurry:
+	if _on_stage(step[1]).is_empty():
+		return
+	if hurry:
 		walker.position = goal
 	else:
 		await walker.walk_to(goal, step[4].to_float() if step.size() > 4 else Walker.WALK_SPEED)
 
 
 func _look(who: String, where: String) -> void:
-	for walker: Walker in (world.party if who == "party" else [find(who)] as Array[Walker]):
+	for walker: Walker in _on_stage(who):
 		if Walker.DIRECTIONS.has(where):
 			walker.look(where)
 		elif find(where) != null and find(where) != walker:
@@ -286,13 +328,15 @@ func _emote(who: String, emote: String) -> void:
 	var picture := AtlasTexture.new()
 	picture.atlas = load("res://assets/ui/emotes.png") as Texture2D
 	picture.region = Rect2(Steps.EMOTES.find(emote) * 16, 0, 16, 16)
-	for walker: Walker in (world.party if who == "party" else [find(who)] as Array[Walker]):
+	for walker: Walker in _on_stage(who):
 		walker.show_emote(picture, 0.01 if hurry else RESTS["emote"])
 	await _wait(RESTS["emote"])
 
 
 ## A special animation of the cast, or a state of a prop.
 func _act(who: String, animation: String, seconds: float) -> void:
+	if _on_stage(who).is_empty():
+		return
 	var walker := find(who)
 	if walker.is_prop():
 		walker.set_state(animation)
@@ -333,7 +377,16 @@ func _camera(point: Vector2, seconds: float) -> void:
 
 
 func _drain(amount: float, seconds: float) -> void:
-	await _animate(func(share: float) -> void: world.set_drain(amount * share), seconds)
+	var before := world.drain_shown
+	await _animate(func(share: float) -> void: world.set_drain(lerpf(before, amount, share)), seconds)
+
+
+func _night(amount: float, seconds: float) -> void:
+	var before: float = GameSession.scene_night if GameSession.scene_night != null else 1.0 if world.map.is_dark() else 0.0
+	await _animate(func(share: float) -> void: world.set_night(lerpf(before, amount, share)), seconds)
+	GameSession.scene_night = amount
+	# Lamps go on and off.
+	world.map.refresh()
 
 
 ## Color runs outward from one place until the whole map has it back.
@@ -378,7 +431,7 @@ func _title(beat: String) -> void:
 
 
 func _animate(change: Callable, seconds: float) -> void:
-	if hurry:
+	if hurry or seconds <= 0.0:
 		change.call(1.0)
 		return
 	var tween := create_tween()

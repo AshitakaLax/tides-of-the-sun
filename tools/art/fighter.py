@@ -27,6 +27,7 @@ FACES = {
     "hurt": ("Xb bX Xb", "bX Xb bX", "KK"),
     "shut": ("bb bb XX", "bb bb XX", "MM"),
     "glad": ("bb XX Xb", "bb XX bX", "KK"),
+    "wink": ("XX XW YW", "bb XX bX", "KK"),
 }
 
 

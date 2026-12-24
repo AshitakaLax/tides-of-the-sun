@@ -24,13 +24,19 @@ const KNOWN: Dictionary[String, Array] = {
 	"look": ["who", "dir"],
 	"emote": ["who", "emote"],
 	"act": ["who", "animation", "seconds?"],
+	# A jump in a high arc, over whatever lies between.
+	"vault": ["who", "col", "row"],
 	"gather": [],
 	# The picture
 	"camera": ["col", "row", "seconds"],
 	"camera_home": ["seconds"],
+	# Where the dialogue box stands, `top` or `bottom`, until the scene ends or moves to another map.
+	"box": ["edge"],
 	"fade": ["way", "seconds?"],
 	"shake": ["seconds"],
 	"drain": ["amount", "seconds"],
+	# 1 is night and 0 is day, until the scene ends.
+	"night": ["amount", "seconds"],
 	"heal_land": ["col", "row", "seconds"],
 	"effect": ["effect", "col", "row"],
 	"title": ["beat"],
@@ -38,17 +44,27 @@ const KNOWN: Dictionary[String, Array] = {
 	"sound": ["sound"], "music": ["music"],
 	# The game
 	"flag": ["flag"], "beat": ["beat"], "use": ["name"], "join": ["who"],
+	# Brings people from the bench among the four who fight: `front caelen,corin`.
+	"front": ["who"],
+	"turn": ["dial", "value"],
 	"give": ["item", "count?"], "take": ["item", "count?"], "earn": ["marks"],
 	"pay": ["marks"], "open": ["chest"],
 	"quest": ["quest", "steps"],
 	"battle": ["fight", "how?"],
-	"goto": ["map", "spawn"],
+	# `dark` leaves the curtain closed, so that a scene can put people in their places first.
+	"goto": ["map", "spawn", "how?"],
 	"sail": [],
+	# The sea chart. The ship goes where the player says; the label is for "nowhere".
+	"chart": ["label"],
+	# The Great Canopy Race. Leaves its result in the dials `race_seconds` and `race_parcels`.
+	"race": [],
+	# A bird sings notes 1 to 3, as in `notes 213`, and the player plays them back, or gives up.
+	"notes": ["tune", "label"],
 	"rest": [], "tea": ["hp"], "respawn": [],
 	"shop": ["shop"], "inn": ["settlement"], "save": [],
 	"call": ["event"],
 }
 ## Steps that may run beside the next one, when `with` is written before them.
-const BESIDE: PackedStringArray = ["walk", "act", "emote", "camera", "camera_home", "fade", "shake", "drain",
-		"heal_land", "effect"]
+const BESIDE: PackedStringArray = ["walk", "act", "vault", "emote", "camera", "camera_home", "fade", "shake",
+		"drain", "night", "heal_land", "effect"]
 const EMOTES: PackedStringArray = ["surprise", "question", "dots", "heart", "sweat", "note", "anger", "sleep"]

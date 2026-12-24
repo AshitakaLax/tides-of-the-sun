@@ -65,3 +65,27 @@ custom_minimum_size = Vector2(60, 26)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6627451, 0.7058824, 0.78431374, 1)
 autowrap_mode = 2
+
+[node name="Wearers" type="Label" parent="Safe/Window/Lines"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54901963, 0.9411765, 0.627451, 1)
+autowrap_mode = 2
+
+[node name="Foot" type="HBoxContainer" parent="Safe/Window/Lines"]
+layout_mode = 2
+
+[node name="Buy" type="Button" parent="Safe/Window/Lines/Foot"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "shop.buy"
+
+[node name="Sell" type="Button" parent="Safe/Window/Lines/Foot"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "shop.sell"
+
+[node name="Leave" type="Button" parent="Safe/Window/Lines/Foot"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "shop.leave"

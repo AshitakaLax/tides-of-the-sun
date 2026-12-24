@@ -116,6 +116,20 @@ func use(id: String, targets: Array[PartyMember]) -> bool:
 	return true
 
 
+## What a shop pays: half of the price. Nothing for things no shop ever sells.
+static func worth(id: String) -> int:
+	if Content.has("items", id):
+		return Content.item(id).price / 2
+	return Content.gear(id).price / 2 if Content.has("gear", id) else 0
+
+
+func sell(id: String) -> bool:
+	if worth(id) == 0 or not remove(id):
+		return false
+	earn(worth(id))
+	return true
+
+
 func to_save() -> Dictionary:
 	return {"marks": marks, "items": items.duplicate(), "gear": gear.duplicate(), "key_items": Array(key_items)}
 

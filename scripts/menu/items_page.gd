@@ -10,6 +10,9 @@ func build() -> void:
 		_build_targets()
 		return
 	var about := label(tr("menu.items_about"), DIM, true)
+	var marks := label(tr("menu.marks").format({"count": GameSession.bag.marks}), GOLD)
+	marks.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(marks)
 	var rows := scroller()
 	for id: String in Content.ids("items"):
 		if GameSession.bag.count_of(id) > 0:

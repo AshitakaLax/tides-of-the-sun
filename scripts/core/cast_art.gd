@@ -9,11 +9,18 @@ const LOOKS: Dictionary[String, Array] = {
 	"champ": [["champ_unlit", "!kindled_verbena"], ["champ_default", ""]],
 	"sophie": [["sophie_unlit", "!kindled_verbena"], ["sophie_ironwood", "sq_missing_bone_cracker_done"],
 			["sophie_default", ""]],
-	"caelen": [["caelen_pier", ""]],
+	"caelen": [["caelen_default", "port_brass_open"], ["caelen_pier", ""]],
+	"tessa": [["tessa_default", ""]],
+	"corin": [["corin_harbor", ""]],
 }
 const SPECIAL := "res://assets/characters/%s/special.png"
 const TALL := Vector2i(32, 48)
 const LOW := Vector2i(32, 32)
+
+
+## Two of the same kind are told apart by a number: `villager_a`, `villager_a-2`.
+static func kind_of(id: String) -> String:
+	return id.get_slice("-", 0)
 
 
 static func is_cast(id: String) -> bool:
@@ -30,7 +37,7 @@ static func look_of(id: String) -> String:
 static func field(id: String) -> Texture2D:
 	if is_cast(id):
 		return load("res://assets/characters/%s/field_%s.png" % [id, look_of(id)])
-	return load("res://assets/people/%s.png" % id)
+	return load("res://assets/people/%s.png" % kind_of(id))
 
 
 static func battle(id: String) -> Texture2D:
@@ -77,4 +84,4 @@ static func name_of(id: String) -> String:
 		return Content.character(id).display_name
 	if Content.has("npcs", id):
 		return Content.npc(id).display_name
-	return TranslationServer.translate("speaker." + id)
+	return TranslationServer.translate("speaker." + kind_of(id))

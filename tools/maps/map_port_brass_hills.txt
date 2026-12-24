@@ -1,0 +1,135 @@
+// Copperback Hills. story/islands/02_port_brass.md sections 3, 10 and 11.
+family port_brass
+music mus_port_brass
+dark_when night
+
+ground
+                                        
+                                        
+                                        
+                                        
+                                        
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^;;^^f^^^^^^^^^^^^^^^f^^^^^^
+^^^f^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^f^^
+^^^^^^^^^^^^^^^R^^^^^^^^^^^^R^^^^^;;^^^^
+^^^^^;;^^^^f^^^^^^;^^^^^^^^^^^^^^^^^;^R^
+^^^^^^^;^^^^^^^^^^^^^^^^^^^^^^;^^^^^^^^^
+^^^R^^^^^^############HH#######^^^^^^^^^
+^^^^^^^^^^############HH################
+######################HH################
+##########,,,,,,,,,,,,::,,,,,,,#########
+##########,,,,,,,,,,,,::,,,,,,,,,,,,,,TT
+TT,,,,,,,,,,,,,,,,f,,,::,,,,,,,,,,,,,,TT
+TTT,,f,,,,f,,,,,;;,,,,::,,,,,,,,,,,,,,TT
+TTT,,,^^^^^^^,,,,;,,,,:::::,,,,,,,,,,TTT
+TTT,^^^^^^^^f^^,,,,,,,:::::,,,,,,,,,,TTT
+TT,,^^^^f^^^^^^,,,f,,,::,,,,,,,,,,,,,,TT
+TT,,^;;^^^^^^^^,,,,,,,::,f,,,,,,,,,,,,TT
+T,,,^^^^^^^^^^^,f,,,,,::,,,,,,,,,,,,,,TT
+T,,,^^^^^^^^^^^,,,,,,,::,,,,,,,,,,,,,,,T
+TT,,########HH#,,,R,,,::,,,,,,,,,,,,,,,T
+TT,,########HH#,,,,,,,::,,,,,,,,,,,,,,TT
+TTT,########HH#,,f,,,,::,,,,,,,,,,,,,,TT
+TTTT,,,,,,,,::,R,,::::::,,,,,,,,,,,,,,TT
+TTTT,R,,,,,,::,,,,::::::,,,,,,,,,,,,,TTT
+TTT,,,,,;;,,::,,,,::,,,,,,,,,,,,,,,,,TTT
+TTT,,,,,,;,,::::::::,,,,R,,,,,,,,,,,,,TT
+TT,,,,,,,,,,::::::::,,f,,f,,,,,,,f,,,,TT
+TT,,,,,,,,,,,,f,,,::,,,,,,,,,,,,,,,,,,TT
+TT,,,,,,,,,,,,,,,,::,,,,,,,,,,,,,,,,,,TT
+TTT,,,,,,,;,,,,f;,::,,,,;;,,,,;;,,,,,TTT
+TTT,,,;;,,,,,,,,,,::,,,,,;,,,,,;,,,,,TTT
+TTTT,,,,,,,,,,,,,,::,,,f,,,,,,,,,,,,TTTT
+TTTT,,,,,,,,,,,,,,::,,,,,,,,,,,,,,,,TTTT
+TTTTTTTTTTTTTTTTT,::,TTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTT,::,TTTTTTTTTTTTTTTTTTT
+
+objects
+// The sea from the brink, and Mistwood on a clear day.
+flat horizon_west 0 0 16 5 horizon_west
+flat horizon_mistwood 16 0 16 5 horizon_mistwood
+flat horizon_east 32 0 8 5 horizon_east
+look view_mistwood 24 4 8 2
+look view_sea 2 4 12 2
+spawn from_city 18 37 up
+exit to_city 18 39 2 1 map_brass_quay_terraces from_hills
+prop signpost 20 36 1 1 signpost
+prop lamp_gate 17 37 1 1 lamp_post
+stand lamp_gate_light 17 37 1 1 lamp_light if=night
+flat lamp_gate_shine 16 37 3 2 fire_shine if=night
+// The old gun of the harbor watch, and what somebody hid under it.
+flat platform 21 6 7 4 cannon_platform
+prop parapet_1 19 6 2 1 parapet
+prop parapet_2 28 6 2 1 parapet
+prop cannon 22 8 4 1 cannon
+flat dug_spot 24 9 1 1 dig_spot:dug
+chest ch_pb_02 24 9
+prop telescope 30 6 2 1 telescope
+prop view_bench 33 7 2 1 bench
+prop lamp_gun 20 9 1 1 lamp_post
+stand lamp_gun_light 20 9 1 1 lamp_light if=night
+flat lamp_gun_shine 19 9 3 2 fire_shine if=night
+prop boulder_1 12 7 2 1 boulder
+prop boulder_2 36 10 2 1 boulder
+prop broom_1 9 7 2 1 broom
+prop broom_2 16 10 2 1 broom
+// The orange orchard with the pickers' hut.
+prop orchard_hut 30 16 5 2 orchard_hut
+prop orange_cart 26 17 3 1 orange_cart
+prop baskets_1 29 18 1 1 orange_basket
+prop baskets_2 35 18 1 1 orange_basket
+prop orange_1 27 22 1 1 orange_tree
+prop orange_2 30 22 1 1 orange_tree
+prop orange_3 33 22 1 1 orange_tree_b
+prop orange_4 36 22 1 1 orange_tree
+prop orange_5 27 25 1 1 orange_tree
+prop orange_7 33 25 1 1 orange_tree
+prop orange_8 36 25 1 1 orange_tree_b
+prop orange_9 27 28 1 1 orange_tree_b
+prop orange_10 30 28 1 1 orange_tree
+prop orange_11 33 28 1 1 orange_tree
+prop orange_12 36 28 1 1 orange_tree
+prop ladder_1 31 23 1 1 ladder
+prop baskets_3 32 26 1 1 orange_basket
+prop crate_1 30 25 1 1 crate
+prop wall_1 25 30 3 1 stone_wall_left
+prop wall_2 28 30 3 1 stone_wall
+prop wall_3 31 30 3 1 stone_wall_right
+// Olives and bees on the knoll.
+prop hive_1 5 20 1 1 beehive
+prop hive_2 7 20 1 1 beehive_b
+prop hive_3 9 20 1 1 beehive_c
+prop hive_4 6 22 1 1 beehive_b
+prop olive_1 11 20 1 1 olive_tree
+prop olive_2 14 22 1 1 olive_tree_b
+fight enc_pb_02 9 22
+// The old grove below.
+prop olive_3 5 31 1 1 olive_tree
+prop olive_4 9 33 1 1 olive_tree_b
+prop olive_5 13 34 1 1 olive_tree
+prop olive_6 6 36 1 1 olive_tree_b
+prop olive_7 12 37 1 1 olive_tree
+prop olive_8 27 33 1 1 olive_tree_b
+prop olive_9 31 33 1 1 olive_tree
+prop olive_10 34 34 1 1 olive_tree_b
+prop olive_11 28 36 1 1 olive_tree
+prop olive_12 32 37 1 1 olive_tree_b
+prop olive_13 23 34 1 1 olive_tree
+fight enc_pb_02 30 35
+prop cypress_1 16 36 1 1 cypress
+prop cypress_2 21 32 1 1 cypress
+prop cypress_3 21 36 1 1 cypress
+prop cypress_4 24 17 1 1 cypress
+prop cypress_5 20 17 1 1 cypress
+prop cypress_6 20 21 1 1 cypress
+prop cypress_7 24 23 1 1 cypress
+prop cypress_8 24 27 1 1 cypress
+prop cypress_9 20 25 1 1 cypress
+prop broom_3 3 30 2 1 broom
+prop broom_4 14 17 2 1 broom
+prop broom_5 25 37 2 1 broom
+prop boulder_3 9 36 2 1 boulder
+prop boulder_4 3 17 2 1 boulder
+prop wall_4 6 28 3 1 stone_wall_left
+prop wall_5 9 28 3 1 stone_wall_right

@@ -1,0 +1,578 @@
+// What the people of Port Brass say, for each state of the story up to the end of b08.
+// The first event that fits is played, so special cases stand above general ones. The lines of the
+// two quests are in quests.txt, which is read before this file.
+//
+//   half awake  before Corin joins (b06)
+//   sinking     from there until the core is lent (b07)
+//   cured       after that; record and in tune once a quest is done
+
+// ----- Odalys -----
+
+event odalys_quiet_first
+on talk odalys
+if !core_port_brass_awake
+once
+  say odalys - If you like, dear.
+  say tessa neutral Mama. It's me. I'm home for supper. A *whole* supper, sitting down and everything.
+  say odalys - That's nice.
+  say - - *Odalys folds a red ribbon in half, and in half again. She unfolds it. She folds it in half.*
+  say tessa neutral ...She always says "you're late". Even when I'm early. *Especially* when I'm early.
+  say ellie worried My gran was like that. She isn't any more. We'll wake the core, Tessa.
+  say tessa determined Then what are we standing about for?
+
+event odalys_quiet
+on talk odalys
+if !core_port_brass_awake
+  say odalys - If you like, dear.
+  say - - *She folds the same red ribbon. The pile beside her is very tall, and very neat.*
+
+event odalys_record
+on talk odalys
+if sq_great_canopy_race_done,!used:odalys_record_heard
+  use odalys_record_heard
+  say odalys - They've painted your time on the plaza wall. My daughter, in numbers as tall as I am.
+  say tessa proud You saw it?
+  say odalys - I dyed the paint. Did you think that was *shop* pink?
+
+event odalys_after_ship
+on talk odalys
+if windrunner_gained
+  say odalys - A ship. An actual ship. When I was eleven I had a bucket.
+  say odalys - There's a plate kept. There is always a plate kept. Bring it back empty, and bring yourselves back full.
+  say tessa huge_grin Yes, Mama. Any word from Papa?
+  say odalys - Not yet. The *lanes* are slow, love. He isn't.
+
+event odalys_cured
+on talk odalys
+if core_port_brass_lent
+  say odalys - You, the tall one with the shield. You carried my dye pots upstairs. All nine, and then the stairs asked for one back.
+  say caelen embarrassed I'm so sorry about the blue one.
+  say odalys - That wall's never looked better. Eat something, all of you. Whatever it is, you can do it after you've eaten.
+
+// ----- Brill and Nettie -----
+
+event brill_half
+on talk npc_brill
+if !corin_joined
+  say npc_brill - Read the labels before you buy. Nobody reads the labels. I put my heart into those labels.
+  jump shop
+  label shop
+  shop shop_brass_quay_brill_and_daughter
+  say npc_brill - Mind the step. It's not dangerous. It's just disappointing.
+
+event brill_sinking
+on talk npc_brill
+if corin_joined,!core_port_brass_lent
+  say npc_brill - A man came in and paid what was on the label. Didn't say a word. Didn't even *sigh*.
+  say npc_brill - Something's wrong with this town. Here. That one's overpriced. I know, I priced it.
+  shop shop_brass_quay_brill_and_daughter
+  say npc_brill - You argued. Thank you. I needed that.
+
+event brill_record
+on talk npc_brill
+if sq_great_canopy_race_done
+  say npc_brill - Fifteen off for the girl who caught the parcels. I've written new labels. "Fair", they say. It's the first time I've used the word.
+  shop shop_brass_quay_brill_and_daughter
+  say npc_brill - Come back when you've dented it.
+
+event brill_cured
+on talk npc_brill
+  say npc_brill - That one's overpriced. I know, I priced it.
+  shop shop_brass_quay_brill_and_daughter
+  say npc_brill - If it breaks, bring it back. If it doesn't, bring it back anyway. I like to know.
+
+event nettie_half
+on talk npc_nettie_brill
+if !corin_joined
+  say npc_nettie_brill - Hello. Not you. *You*. Hello, you two! Who's a well-built dog? Who has *excellent* shoulders?
+  say sophie big_grin *Sophie, who has never been measured in her life, stands up very straight.*
+  say ellie bright_smile Her name's Sophie. I'm...
+  say npc_nettie_brill - Is she comfortable across the chest? Does it rub? Oh, and you can stay as well, I suppose.
+
+event nettie_sinking
+on talk npc_nettie_brill
+if corin_joined,!core_port_brass_lent
+  say npc_nettie_brill - There were six dogs on the plaza this morning, all sitting in a row. Nobody had told them to. Dogs don't *do* rows.
+  say champ worried *Champ leans against her knee.*
+  say npc_nettie_brill - ...Thank you. You're a very good judge of when.
+
+event nettie_in_tune
+on talk npc_nettie_brill
+if sq_clockwork_parrot_chorus_done
+  say npc_nettie_brill - The chime makes every dog in the quarter howl. At sunset. In *harmony*. I've started taking notes.
+  say sophie big_grin *Sophie holds one long, low note, to show that she could, if asked.*
+
+event nettie_cured
+on talk npc_nettie_brill
+  say npc_nettie_brill - Ninety-one. Ninety-one around the chest! I've been wanting to measure her properly since you walked in.
+  say sophie big_grin *Sophie has no idea what ninety-one is. She can tell that it is a great deal.*
+  say npc_nettie_brill - The dockhand harness, if you're buying. It has a pocket. Every dog should have a pocket.
+
+// ----- Fenn Copperjaw -----
+
+event fenn_half
+on talk npc_captain_fenn
+if !corin_joined
+  say npc_captain_fenn - Pirates? In *my* guild hall? Sit down, have a drink, mind your purse.
+  say ellie worried We're looking for a bird. A big brass one.
+  say npc_captain_fenn - Ha! Half this room is looking for a big brass something. We are *salvors*, my girl. We find things. It's a coincidence that they keep being on other people's ships.
+
+event fenn_sinking
+on talk npc_captain_fenn
+if corin_joined,!core_port_brass_lent
+  say npc_captain_fenn - I told the tale of the Seven Anchors just now, the long one, with the voices. They *nodded*.
+  say npc_captain_fenn - Thirty years I've told it, and somebody's always shouted "liar" by the second anchor. I had to shout it myself.
+  say corin crooked_grin Liar.
+  say npc_captain_fenn - ...Bless you, lad.
+
+event fenn_in_tune
+on talk npc_captain_fenn
+if sq_clockwork_parrot_chorus_done
+  say npc_captain_fenn - I hear my song from the tower every evening now. *My* song, on bells! They've had to change the words. All of the words.
+  say npc_captain_fenn - It's still a filthy tune, if you know how it goes. I stand under it and salute.
+
+event fenn_cured
+on talk npc_captain_fenn
+if !used:fenn_asked
+  say npc_captain_fenn - Everybody's shouting. Isn't it grand? Now, is there anything you'd like to know? About me, for instance? In the old days?
+  ask npc_captain_fenn - Nobody ever asks. I'm not hinting.
+  option old What were the old days like?
+  option later Maybe later
+  label later
+  say npc_captain_fenn - Later! Of course. I've been technically retired for nine years. I can wait.
+  end
+  label old
+  use fenn_asked
+  say npc_captain_fenn - *Well*. Since you press me. We raised the *Gilded Goose* in a hurricane, with one rope, and I was holding both ends.
+  say npc_captain_fenn - The jaw? A copper kettle. I'd like to say a shark. I *usually* say a shark.
+  say ellie bright_smile I like the kettle better.
+  say npc_captain_fenn - ...Do you know, so do I. Seventeen years, and I've never told anybody the kettle.
+
+event fenn_after
+on talk npc_captain_fenn
+  say npc_captain_fenn - There she is, the girl who asked! Drinks are on the house. For you, that's juice. For the dogs, that's the drip tray.
+
+// ----- Quillon -----
+
+event quill_half
+on talk npc_quill_courier
+if !corin_joined
+  say npc_quill_courier - Quillon. Couriers' Guild. Fastest legs in Brass Quay, you may have heard.
+  say ellie neutral Somebody very fast just went over that roof.
+  say npc_quill_courier - *Second* fastest. She's second fastest. She cuts corners. Literally. There's one missing from the bakery.
+
+event quill_sinking
+on talk npc_quill_courier
+if corin_joined,!core_port_brass_lent
+  say npc_quill_courier - Forty deliveries today, and not one person asked me why it took so long. It *didn't* take long. That's not the point.
+  say tessa neutral Not one? They always ask.
+  say npc_quill_courier - I know. I hate it. ...Go and fix it, will you? I'd do it myself, but I've got forty more.
+
+event quill_after_race
+on talk npc_quill_courier
+if sq_great_canopy_race_done
+  say npc_quill_courier - I let you win.
+  wait 0.8
+  say npc_quill_courier - Nobody believes me either.
+  say tessa huge_grin Landing on the fish stall, though. Nine out of ten.
+  say npc_quill_courier - ...Only nine?
+
+// ----- Professor Chime -----
+
+event chime_half
+on talk npc_professor_chime
+if !corin_joined
+  say npc_professor_chime - Visitors! Do come up, mind the... *hmm hm hmm*. The bells haven't rung since... *hm hmm*.
+  say ellie neutral Since when?
+  say npc_professor_chime - *Hmm*. Quite. My birds have gone rather out of... *hm*. They're a fifth flat, and so, I'm afraid, am I.
+
+event chime_sinking
+on talk npc_professor_chime
+if corin_joined,!core_port_brass_lent
+  say npc_professor_chime - Listen. Do you hear that? No. Nor do I. In *this* city. It's the most dreadful... *hm*.
+  say npc_professor_chime - The needle of your compass points straight at my cellar floor. There's a hatch. It has been shut since my great-grandfather's... *hm hmm*. Nobody has the key.
+  say corin crooked_grin Nobody has the *key*.
+
+event chime_in_tune
+on talk npc_professor_chime
+if sq_clockwork_parrot_chorus_done
+  say npc_professor_chime - All three of them, in tune, at sunset! And I find that I can finish my... my... sentences! There!
+  say npc_professor_chime - I shan't make a habit of it. *Hm hmm hmm.*
+
+// ----- Hanna Teague -----
+
+event hanna_half
+on talk npc_widow_teague
+if !corin_joined
+  say npc_widow_teague - Ferry office. The boats to Glasswater are nine days late, the boats from Glasswater are ten, and the timetable is an act of faith. How can I help?
+  say ellie neutral We came in a skiff.
+  say npc_widow_teague - All that way? In *that*? Oh, my dear. Sit down. I've a blanket somewhere. I always have a blanket.
+
+event hanna_sinking
+on talk npc_widow_teague
+if corin_joined,!core_port_brass_lent
+  say npc_widow_teague - Nobody has complained about the late boats since noon. I keep the window open for it. It's odd, what one misses.
+  say corin neutral *Corin has found something very interesting on the other side of the street.*
+  say npc_widow_teague - That boy who's with you, is he... No. Never mind, dear. Another day.
+
+event hanna_ship
+on talk npc_widow_teague
+if core_port_brass_lent,windrunner_gained
+  say npc_widow_teague - That boy with the hooks. Does he eat? Somebody should ask him if he eats.
+  say ellie neutral He says he isn't hungry.
+  say npc_widow_teague - They do say that. ...Take this bread, and don't tell him who it's from. Just leave it where he'll find it.
+
+event hanna_cured
+on talk npc_widow_teague
+if core_port_brass_lent
+  say npc_widow_teague - Forty-one complaints before breakfast! I've never been so happy. I could have kissed every one of them.
+  say npc_widow_teague - Tell your friend with the hooks... Tell him the ferry office has a stove, and it's on all winter. That's all. He needn't say anything.
+  say corin guarded *Corin is looking at the boats. He is looking at them very hard.*
+
+// ----- Salt and Lime -----
+
+event inn_sinking
+on talk npc_salt_and_lime
+if corin_joined,!core_port_brass_lent
+  say npc_salt_and_lime - You were right, Lime. / No, Salt. You were right.
+  say tessa pouting Oh, that's *horrible*. They've never agreed in my life!
+  jump ask
+
+  label ask
+  ask npc_salt_and_lime - Forty marks for beds. / Forty marks. Yes. That is what it is.
+  option rest Forty marks. Good night!
+  option stay Not now, thank you
+  label rest
+  if marks:40 paid
+  say npc_salt_and_lime - You have not got forty marks. / No. You have not.
+  end
+  label paid
+  pay 40
+  inn brass_quay
+  say npc_salt_and_lime - Good morning. / Good morning.
+  label stay
+
+event inn_cured
+on talk npc_salt_and_lime
+if used:inn_brass_quay_known
+  ask npc_salt_and_lime - Forty marks a night! / He means "welcome". / I mean *forty marks*.
+  option rest Forty marks. Good night!
+  option stay Not now, thank you
+  label rest
+  if marks:40 paid
+  say npc_salt_and_lime - Come back with forty marks! / Come back anyway. / With forty marks!
+  end
+  label paid
+  pay 40
+  inn brass_quay
+  turn night 0
+  say npc_salt_and_lime - Slept well? On *my* side? / On *my* side, Salt. Look at them, they're glowing.
+  end
+  label stay
+  say npc_salt_and_lime - The last word is "goodbye". / Goodbye! / *I* was going to say it!
+
+event inn_first
+on talk npc_salt_and_lime
+  use inn_brass_quay_known
+  say npc_salt_and_lime - Welcome to the Salt Cellar! / The *Lime* Cellar. / It has *never* been the Lime Cellar.
+  say npc_salt_and_lime - Every room has two of everything. / Because he won't share. / Because *he* won't share!
+  ask npc_salt_and_lime - Forty marks a night, then. / Thirty-nine. / *Forty*, Lime!
+  option rest Forty marks. Good night!
+  option stay Not now, thank you
+  label rest
+  if marks:40 paid
+  say npc_salt_and_lime - That isn't forty marks. / It's *nearly* forty marks. / It's nothing of the sort!
+  end
+  label paid
+  pay 40
+  inn brass_quay
+  turn night 0
+  say npc_salt_and_lime - Slept well? On *my* side? / On *my* side, Salt. Look at them, they're glowing.
+  end
+  label stay
+  say npc_salt_and_lime - They'll be back. / I said that first. / You said it *second*!
+
+// ----- The crowd of Brass Quay, half awake -----
+
+event hawker_docks_half
+on talk villager_c
+if !corin_joined,map:map_brass_quay_docks
+  say villager_c - Fish on a stick! Fruit on a stick! Stick! Two for one, one for two, what have you *got*?
+  say ellie bright_smile Hello! I'm Ellie.
+  say villager_c - And I'm in a hurry, my lovely! Everybody is! You'll get used to it!
+
+event hawker_plaza_half
+on talk villager_c
+if !corin_joined,map:map_brass_quay_plaza
+  say villager_c - Buy a bun, sign for the bun, argue about the bun. That's breakfast! Never seen a town before?
+  say champ head_tilt *Champ has never seen a bun this large before.*
+
+event dockhand_half
+on talk villager_d
+if !corin_joined,map:map_brass_quay_docks
+  say villager_d - Cranes are acting up. Swung round by itself this morning and picked up a man's *hat*. Lovely hat. Put it on the bell tower.
+
+event dockhand_plaza_half
+on talk villager_d
+if !corin_joined
+  say villager_d - That's the teapot. The fountain. It *is* a teapot, before you ask. Nobody remembers who ordered it, and nobody'll sign for it.
+
+event pilot_half
+on talk villager_b
+if !corin_joined,map:map_brass_quay_docks
+  say villager_b - No boat past the bar for ten days. The crews just sit down. You ask them where they're bound, and they say "nowhere in particular".
+
+event shopper_half
+on talk villager_b
+if !corin_joined
+  say villager_b - Eleven marks for this? Eleven! He said nine, I said seven, he said *eleven*. I'm having a wonderful time.
+
+event docks_a_half
+on talk villager_a
+if !corin_joined,map:map_brass_quay_docks
+  say villager_a - Whole streets have gone quiet up on the terraces. The Dyers' street, now that's a loud street. *Was*.
+
+event plaza_a_half
+on talk villager_a
+if !corin_joined,map:map_brass_quay_plaza
+  say villager_a - Something shiny went past me and took my best *thimble*. A bird, I think. The size of a cart! Do birds need thimbles?
+
+event runner_half
+on talk villager_f
+if !corin_joined
+  say villager_f - Can't stop! Parcel! ...Is that dog wearing a *map*? I want a dog wearing a map!
+
+event lady_half
+on talk villager_h
+if !corin_joined
+  say villager_h - You'll be new, dear. Keep your purse in front, your elbows out, and always read a thing before you sign it.
+  say caelen gentle_smile Thank you, ma'am. That's very kind.
+  say villager_h - ...Manners! Whatever *next*.
+
+event dyer_half
+on talk villager_e
+if !corin_joined
+  say villager_e - Monday's red, Tuesday's yellow, Wednesday the gutter runs green. It's Thursday, and it's run grey since morning.
+
+// ----- The crowd of Brass Quay, sinking. Most are Quieted. -----
+
+event hawker_sinking
+on talk villager_c
+if corin_joined,!core_port_brass_lent
+  say villager_c - A bun. It has a price. You may pay it.
+  say ellie worried Aren't you going to shout?
+  say villager_c - No.
+
+event dockhand_sinking
+on talk villager_d
+if corin_joined,!core_port_brass_lent
+  say villager_d - The crane goes round by itself. I used to mind.
+
+event docks_a_sinking
+on talk villager_a
+if corin_joined,!core_port_brass_lent,!map:map_brass_quay_terraces
+  say villager_a - The stalls are in a line now. It's tidy. That is what there is to say about it.
+
+event lady_sinking
+on talk villager_h
+if corin_joined,!core_port_brass_lent
+  say villager_h - Whatever you think best, dear.
+  say caelen neutral She told me to keep my elbows out. She was very firm about it.
+
+event pilot_sinking
+on talk villager_b
+if corin_joined,!core_port_brass_lent
+  say villager_b - Nowhere in particular.
+
+event dyer_sinking
+on talk villager_e
+if !core_port_brass_awake
+  say villager_e - One more fold. Then one more fold.
+
+event runner_sinking
+on talk villager_f
+if !core_port_brass_awake
+  say villager_f - I have a parcel. I'm standing here with it.
+  say tessa neutral Hey. Hey, Pim. That's *late*, Pim. You're never late!
+  say villager_f - It doesn't matter.
+
+event terraces_a_sinking
+on talk villager_a
+if !core_port_brass_awake
+  say villager_a - I live on this street. I think it is this street.
+
+// ----- The crowd of Brass Quay, cured -----
+
+event hawker_docks_night
+on talk villager_c
+if core_port_brass_lent,night
+  say villager_c - Night buns! Same as the day buns, but *pink*! It's the neon! Everything's pink!
+
+event hawker_docks_cured
+on talk villager_c
+if core_port_brass_lent,map:map_brass_quay_docks
+  say villager_c - Buns! Buns that were yesterday's, at yesterday's price! I've *got my voice back*! BUNS!
+
+event hawker_cured
+on talk villager_c
+  say villager_c - Eleven marks! Call me a thief! Go on, *call me a thief*, I've missed it so!
+
+event dockhand_docks_cured
+on talk villager_d
+if core_port_brass_lent,map:map_brass_quay_docks
+  say villager_d - The crane gave the hat back this morning. With somebody else's cat in it. All's well that ends well.
+
+event dockhand_plaza_cured
+on talk villager_d
+  say villager_d - Tower rang at noon, and I sat down on the step and cried like a tap. Don't put that in a letter.
+
+event pilot_docks_cured
+on talk villager_b
+if core_port_brass_lent,map:map_brass_quay_docks
+  say villager_b - First ferry's out at dawn. We go round by Mistwood if the reef lets us, and it never lets us, and we *go anyway*. That's piloting.
+
+event shopper_record
+on talk villager_b
+if sq_great_canopy_race_done
+  say villager_b - I was there! I saw the whole race! I had a bun in each hand, and I threw both of them!
+
+event shopper_cured
+on talk villager_b
+  say villager_b - I've three days of arguing to catch up on. Do you want this melon? *You can't have it.* Oh, that felt good.
+
+event docks_a_cured
+on talk villager_a
+if core_port_brass_lent,map:map_brass_quay_docks
+  say villager_a - You're the ones who went under the harbor? They say it's all clockwork down there. My great-grandfather built it, you know. *Everybody's* great-grandfather built it.
+
+event terraces_a_cured
+on talk villager_a
+if core_port_brass_lent,map:map_brass_quay_terraces
+  say villager_a - I woke up on my own doorstep with my key in my hand. I'd been *polishing* it.
+
+event plaza_a_in_tune
+on talk villager_a
+if sq_clockwork_parrot_chorus_done
+  say villager_a - The birds sing at sunset now. My husband hums along, a fifth too low. I married that.
+
+event plaza_a_cured
+on talk villager_a
+  say villager_a - Got my thimble back! It was in the bird. *Everything* was in the bird. Three spoons and a church bell!
+
+event runner_cured
+on talk villager_f
+  say villager_f - I'm Pim! I'm nine! I've got the biggest round in the guild! When I'm eleven I'm going to be *Tessa*!
+  say tessa proud It's a lot of paperwork, Pim.
+
+event lady_night
+on talk villager_h
+if core_port_brass_lent,night
+  say villager_h - I always bring the parasol at night. People ask me why. It's for the *moths*, dear.
+
+event lady_cured
+on talk villager_h
+  say villager_h - Elbows *out*, young man! That's better. I turned my back for one afternoon, and the whole town forgot itself.
+
+event dyer_cured
+on talk villager_e
+  say villager_e - It's Thursday, and Thursday's *violet*! Mind the gutter. Or don't. Boots look better in violet.
+
+// ----- Gullrest -----
+
+event mags_ship
+on talk mags_bellamy
+if windrunner_gained,map:map_bellamy_yard
+  say mags_bellamy - She's sound. I'd tell you if she wasn't. I'd tell *her* first.
+  if used:sails_known again
+  use sails_known
+  say mags_bellamy - I've colored canvas in the loft, if you're vain. It does nothing. It's three hundred marks. She'd like it, mind.
+  label again
+  call mags_sails
+
+event mags_before
+on talk mags_bellamy
+  say mags_bellamy - Twice a week I pump her out. Not for you. For her. Well, a bit for you.
+  say corin small_true_smile ...Thank you, Mags.
+  say mags_bellamy - Get on with you. Berth's through there. You know the way.
+
+event lettie_first
+on talk npc_lettie
+once
+  say npc_lettie - Finest brass doorknob on the spit. No door. That's extra.
+  say tessa huge_grin Ooh! How much is the door?
+  say npc_lettie - A *customer*. A real one. Don't move. I'll get the good tray.
+  shop shop_gullrest_letties
+  say npc_lettie - Come again! Bring friends! Bring friends with *doors*!
+
+event lettie_shop
+on talk npc_lettie
+  say npc_lettie - This one came off a wreck. So did this one. So did I, if you ask my aunt.
+  shop shop_gullrest_letties
+  say npc_lettie - Wear it as a hat. Everything's a hat, if you're brave.
+
+event two_coats_ship
+on talk npc_two_coats
+if windrunner_gained
+  say npc_two_coats - She's *out*! Dario's girl is out on the water! I haven't seen those paddles turn since... Well.
+  say npc_two_coats - Give my regards to the whale. She'll know who from.
+
+event two_coats
+on talk npc_two_coats
+  say npc_two_coats - Big as a cathedral, that whale! Bigger! And it *apologized!*
+  ask npc_two_coats - ...You don't believe me either.
+  option yes I believe you
+  option no What did it say?
+  label yes
+  say npc_two_coats - You... You *do*? Nobody's ever... I don't know what to say. I've never got this far.
+  end
+  label no
+  say npc_two_coats - "Pardon me." In whale. It takes about an hour.
+
+event perpetua
+on talk npc_figurehead
+  say - - *Saint Perpetua looks out over the boardwalk with great patience. Somebody has painted her crown this spring.*
+  say champ head_tilt *Champ sits down in front of her and waits for a pat. He has waited longer for less.*
+
+event dogwatch_ship
+on talk npc_dogwatch
+if windrunner_gained
+  say npc_dogwatch - Off again? Good. A ship ought to be tired now and then. So ought people. Nobody should be *put* to rest, though.
+  say caelen neutral That's an odd way to say it.
+  say npc_dogwatch - Is it? ...Mind the soup, it's hot.
+  call dogwatch_stew
+
+event dogwatch_first
+on talk npc_dogwatch
+once
+  say - - *The cook sings while he stirs, something slow with a great many verses. One of his legs is made of ship's oak.*
+  say npc_dogwatch - Bench is free. Bed's free. Pay what you like, in the jar, or don't. The jar doesn't tell.
+  say npc_dogwatch - Nobody'll ask where you've been, either. That's the other thing we don't charge for.
+  call dogwatch_stew
+
+event dogwatch
+on talk npc_dogwatch
+  say npc_dogwatch - Sit. Eat. The world's still there when you've finished. I've checked.
+  call dogwatch_stew
+
+event dogwatch_stew
+on call
+  ask npc_dogwatch - What'll it be?
+  option shop A bowl to take along
+  option rest A bed for the night
+  option no Nothing, thank you
+  label shop
+  shop shop_gullrest_the_upside_down
+  say npc_dogwatch - Bring the bowl back. Or bring *a* bowl back.
+  end
+  label rest
+  call upside_down_rest
+  label no
+
+event gullrest_salvager_ship
+on talk villager_g
+if windrunner_gained
+  say villager_g - She went past the end of the pier like she'd only been asleep. I said her name out loud. *Windrunner*. And one good thing about her. That's the rule.
+
+event gullrest_salvager
+on talk villager_g
+  say villager_g - No ship's broken up here till somebody's said her name and one good thing about her. Some days we're at it till dark, over one leaky tub.

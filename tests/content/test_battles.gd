@@ -14,6 +14,7 @@ const CARRIED: int = 1
 const CARRIED_PREPARED: int = 3
 const THREE: PackedStringArray = ["ellie", "champ", "sophie"]
 const FOUR: PackedStringArray = ["ellie", "champ", "sophie", "caelen"]
+const CHILDREN: PackedStringArray = ["ellie", "caelen", "tessa", "corin"]
 
 ## Encounter, who is there, their level.
 const FIGHTS: Array[Array] = [
@@ -24,6 +25,17 @@ const FIGHTS: Array[Array] = [
 	["enc_vc_04", FOUR, 2],
 	["enc_vc_05", FOUR, 3],
 	["enc_vc_06", FOUR, 3],
+	["enc_pb_01", FOUR, 6],
+	["enc_pb_01", CHILDREN, 6],
+	["enc_pb_02", CHILDREN, 6],
+	["enc_pb_03", FOUR, 6],
+	["enc_pb_03", CHILDREN, 6],
+	["enc_pb_04", FOUR, 7],
+	["enc_pb_04", CHILDREN, 7],
+	["enc_pb_05", FOUR, 8],
+	["enc_pb_05", CHILDREN, 8],
+	["enc_pb_06", FOUR, 8],
+	["enc_pb_06", CHILDREN, 8],
 ]
 ## Quest, step, level.
 const QUEST_FIGHTS: Array[Array] = [
@@ -33,6 +45,9 @@ const QUEST_FIGHTS: Array[Array] = [
 ## Boss, who is there, their level without any quest, and with the quests open by then.
 const BOSSES: Array[Array] = [
 	["boss_old_clamps", FOUR, 3, 4],
+	# Tessa drops in at her own level.
+	["miniboss_magpie", FOUR, 5, 6],
+	["boss_crane_colossus", FOUR, 9, 10],
 ]
 
 
@@ -62,9 +77,18 @@ func test_bosses_are_usually_but_not_always_won() -> void:
 		check(wins >= BOSS_WINS_PREPARED, "%s at level %d: won %d of %d" % [fight[0], fight[3], wins, RUNS])
 
 
+## Whoever brings Caelen and Corin, as Corin suggests before the battle, has it easier.
+func test_the_rivals_beat_the_crane() -> void:
+	var group := EnemyGroup.new()
+	group.enemy = "boss_crane_colossus"
+	var wins := _wins([group], ["ellie", "caelen", "sophie", "corin"], 9, "boss_crane_colossus")
+	check(wins >= BOSS_WINS.y, "with Harbor Rivals: won %d of %d" % [wins, RUNS])
+
+
 ## The levels above are not wishes: this adds up the XP of the story and its unavoidable battles.
-func test_levels_at_old_clamps() -> void:
+func test_levels_on_the_way() -> void:
 	for with_quests: bool in [false, true]:
+		var how := " with the quests" if with_quests else " without the quests"
 		var party := Party.new()
 		for id: String in THREE:
 			party.join(id)
@@ -78,8 +102,34 @@ func test_levels_at_old_clamps() -> void:
 				party.gain_xp(Balance.quest_xp(Content.quest(fight[0]).recommended_level))
 		for id: String in ["enc_vc_04", "enc_vc_05", "enc_vc_06"]:
 			_fight(party, id)
-		equal(party.member("ellie").level, BOSSES[0][3 if with_quests else 2],
-				"Ellie at the boss %s the quests" % ("with" if with_quests else "without"))
+		equal(party.member("ellie").level, 4 if with_quests else 3, "Ellie at Old Clamps" + how)
+		_beat(party, "boss_old_clamps")
+		party.gain_beat_xp()
+		equal(party.member("ellie").level, 5, "Ellie in Port Brass" + how)
+		_beat(party, "miniboss_magpie")
+		party.join("tessa")
+		party.join("corin")
+		equal(party.member("tessa").level, party.member("ellie").level, "Tessa keeps up" + how)
+		if with_quests:
+			_fight(party, "enc_pb_02")
+			_fight(party, "enc_pb_01")
+		for id: String in ["enc_pb_03", "enc_pb_04", "enc_pb_05", "enc_pb_06"]:
+			_fight(party, id)
+		equal(party.member("ellie").level, 10 if with_quests else 9, "Ellie at the Crane Colossus" + how)
+		_beat(party, "boss_crane_colossus")
+		if with_quests:
+			for id: String in ["sq_great_canopy_race", "sq_clockwork_parrot_chorus"]:
+				party.gain_xp(Balance.quest_xp(Content.quest(id).recommended_level))
+		else:
+			_fight(party, "enc_pb_01")
+		party.gain_beat_xp()
+		check(party.member("ellie").level in [11, 12], "Ellie sets sail at level 11 or 12, not %d" % party.member("ellie").level)
+
+
+## A boss and the story beat it ends.
+func _beat(party: Party, boss: String) -> void:
+	party.gain_xp(Content.enemy(boss).xp)
+	party.gain_beat_xp()
 
 
 func _fight(party: Party, id: String) -> void:
@@ -93,13 +143,15 @@ func _wins(groups: Array[EnemyGroup], who: PackedStringArray, level: int, title:
 	var wins := 0
 	var seconds := 0.0
 	var hp := 0.0
+	# Sea-Syncs are known from b07 on. Whoever is at level 6 has beaten the Magpie.
+	var has_flag := func(flag: String) -> bool: return flag == SeaSyncs.TAUGHT and level >= 6
 	for run: int in RUNS:
 		var members: Array[PartyMember] = []
 		for id: String in who:
 			members.append(PartyMember.create(id, level))
 		var bag := Bag.new()
 		bag.add("it_mango", mangoes)
-		var battle := Battle.create(members, groups, bag, func(_f: String) -> bool: return false, run + 1)
+		var battle := Battle.create(members, groups, bag, has_flag, run + 1)
 		seconds += SimpleStrategy.play(battle, heeds)
 		if battle.result == "won":
 			wins += 1

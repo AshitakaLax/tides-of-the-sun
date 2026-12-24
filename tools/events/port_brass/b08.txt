@@ -1,0 +1,189 @@
+// b08. The Windrunner. story_canon.md Part 2, villages/gullrest.md section 8.
+
+event b08_spit
+on enter map_port_brass_spit
+if core_port_brass_lent,!windrunner_gained
+once
+  fade out 0.4
+  turn night 0
+  say - - *They leave in the morning, with eleven sandwiches. Odalys has counted them, and then the people, and then made three more.*
+  fade in 0.6
+  say corin crooked_grin Welcome to the Long Spit. There's a toll. It isn't a real toll, but don't tell *them*, they've made a sign.
+  say corin crooked_grin Gullrest's at the far end. Don't lend anybody anything. Don't admire anything out loud. And if a man in two coats mentions a whale, *sit down*, you'll be there a while.
+  say ellie bright_smile Do you come here a lot?
+  say corin neutral No.
+
+event b08_gullrest
+on enter map_gullrest
+if core_port_brass_lent,!windrunner_gained
+once
+  title b08
+  place corin 43 24 up
+  place ellie 44 26 up
+  place tessa 45 25 up
+  place caelen 43 27 up
+  place champ 45 27 up
+  place sophie 46 26 up
+  camera 40 17 1.8
+  say - - *It is a village made of ships. Every roof is a hull, and every window is a porthole. A few hundred gulls turn their heads at once.*
+  camera 40 13 0.8
+  say corin crooked_grin That one used to be a tax cutter. Now it's a laundry. It's the first honest work she's ever done.
+  fade out 0.4
+  place corin 30 11 left
+  place ellie 32 11 left
+  place tessa 33 12 left
+  place caelen 34 11 left
+  place champ 32 12 left
+  place sophie 35 12 left
+  camera 30 11 0.1
+  fade in 0.4
+  walk corin 26 11 55
+  say corin crooked_grin That lady on the wall is Saint Perpetua. You have to nod to her. ...I forget why.
+  walk corin 22 11 40
+  say corin neutral And that's... that's where you eat. It's upside down.
+  wait 0.8
+  walk corin 19 11 28
+  say - - *He walks a little further. He opens his mouth for the next one, and there is no next one.*
+  say tessa neutral Corin? You all right?
+  say corin guarded It's at the end. Through the yard. You can't miss it. ...You go in front.
+  gather
+
+event b08_yard
+on enter map_bellamy_yard
+if core_port_brass_lent,!windrunner_gained
+once
+  camera 17 10 1.4
+  say - - *Half of a ferry stands on the slipway with its side open like a doll's house. A square woman with sawdust in her hair is telling it something, quietly.*
+  say mags_bellamy - ...and you never once lost a passenger's hat. There. That's your name said, and a good thing with it. Now hold still, dear.
+  camera_home 1.0
+  say - - *She looks up. She looks past Ellie and past Tessa. She puts down her saw.*
+  say mags_bellamy - Go on through. She's where she always is.
+
+event b08_berth
+on enter map_windrunner_berth
+if core_port_brass_lent,!windrunner_gained
+once
+  music -
+  place ellie 17 11 left
+  place corin 19 12 left
+  place tessa 20 11 left
+  place caelen 21 12 left
+  place champ 18 12 left
+  place sophie 22 11 left
+  camera 15 9 1.6
+  say - - *At the last berth, as far from the town as it is possible to be, something very large is asleep under canvas.*
+  say ellie joyful_tears Is that a *ship?*
+  camera 15 13 0.9
+  say - - *Corin has stopped at the end of the dock, where the boards begin to move with the water. He does not put his foot on them.*
+  place mags_bellamy 27 12 left
+  walk mags_bellamy 21 12 60
+  look corin right
+  say mags_bellamy - I wondered when you'd come, love.
+  say corin guarded I'm only showing them the way, Mags.
+  say mags_bellamy - So you are. Twice a week I pump her out. Not for you. For her. Well, a bit for you.
+  music mus_gullrest
+  walk mags_bellamy 14 11 60
+  walk corin 13 11 45
+  look corin up
+  look mags_bellamy corin
+  say - - *She takes the end of the canvas rope and holds it out, and she waits. After a time, he takes it.*
+  label wait
+  say - - *He does not pull it.*
+  ask - - *The gulls walk up and down. Nobody hurries him.*
+  option hold Take hold of the rope beside him
+  option stay Wait a little longer
+  label stay
+  wait 1.0
+  say - - *A small wave comes in and lifts the ship, and puts her down again.*
+  jump wait
+  label hold
+  walk ellie 12 11 70
+  look ellie up
+  say - - *Ellie takes hold of the rope next to his hands. She does not say anything.*
+  wait 1.0
+  say - - *They pull it together.*
+  sound sails
+  shake 0.5
+  fade out 0.5
+  use canvas_off
+  flag windrunner_gained
+  camera 14 7 0.1
+  fade in 1.0
+  say - - *She is a brigantine, small and quick, with a paddle wheel folded against each side. The brass has been polished. Her name is on the bow, in somebody's best handwriting: Windrunner.*
+  say tessa huge_grin She's *beautiful!* Whose is she?
+  camera 14 13 0.9
+  say corin guarded My brother's.
+  wait 0.6
+  say corin neutral He was a harbor pilot. Dario. He's dead. He'd have liked you, he'd have charged you double.
+  wait 1.0
+  say - - *It was a joke. Nobody laughs.*
+  say tessa neutral *Tessa knows that name. It is cut into a bronze wheel on the docks, and it is the last one. She opens her mouth. She looks at him. She closes it again.*
+  say caelen neutral Thank you for showing us.
+  look corin up
+  say corin neutral It's a ship. She's meant to be... Look at her. Two years. Somebody should use her.
+  say mags_bellamy - She's sound. All she's ever wanted for is something to turn that engine. He tried coal. He tried soup.
+  say ellie neutral *Ellie looks at the bell-colored crystal in her basket. It has begun to hum.*
+  goto map_windrunner_deck from_berth dark
+  music mus_gullrest
+  place ellie 24 12 up
+  place tessa 26 12 up
+  place caelen 22 12 up
+  place champ 28 11 left
+  place sophie 28 12 left
+  place mags_bellamy 21 11 right
+  place corin 12 9 right
+  camera 21 13 0.1
+  fade in 0.8
+  say mags_bellamy - It never fitted anything I had. Round here, see? Like an egg cup.
+  say tessa determined Gently. *Gently!* I *signed* for that!
+  sound core_wake
+  flag ship_paddle_engine
+  effect core_port_brass 24 10
+  sound winch
+  shake 1.0
+  say - - *The core settles in as if it had been made for the place. Something turns over. Then, on both sides of the ship, the paddles begin to move.*
+  say mags_bellamy - ...Well, *there* you are. Hello, my lovely.
+  camera 9 13 1.4
+  walk corin 7 9 40
+  look corin up
+  say - - *The wheel starts to swing. Without thinking, Corin puts out a hand and catches it. He takes hold with the other one. He stands there as though he had never let go.*
+  say corin small_true_smile She pulls to the left. She always pulled to the left.
+  walk ellie 11 9 80
+  say ellie bright_smile Will you take us? To where the needle goes?
+  wait 0.8
+  say corin crooked_grin Just to the next island.
+  flag corin_ship_story
+  sound ship_horn
+  fade out 1.0
+  goto map_windrunner_berth night_pier dark
+  music -
+  hide ellie
+  hide champ
+  hide sophie
+  hide caelen
+  hide tessa
+  hide corin
+  night 1 0
+  place lantern_man 5 17 up
+  place corin-2 5 12 down
+  camera 6 14 0.1
+  box top
+  fade in 1.2
+  say - - *That night, when the others are asleep, somebody walks out to the end of the pier.*
+  walk corin-2 5 15 40
+  wait 0.6
+  say - - *A man is waiting there. His lantern has a cover on it, so that it lights only his hand.*
+  sound coin
+  wait 0.8
+  say lantern_man - Same as always, then.
+  wait 1.2
+  say - - *Corin turns the coin over once. He does not look at which side it shows.*
+  fade out 1.2
+  goto map_windrunner_deck camp dark
+  music mus_gullrest
+  gather
+  fade in 0.8
+  beat b08
+  say corin crooked_grin Morning. Chart's at the wheel. She'll go anywhere you like, as long as it's downhill.
+  tell The *Windrunner* is yours. Stand at the wheel to open the sea chart, and go ashore over the rail.
+  tell Sit down at the brazier to camp. It is free, everybody rests, and people talk more easily beside a fire.

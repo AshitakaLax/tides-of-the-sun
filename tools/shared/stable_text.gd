@@ -4,7 +4,8 @@ extends RefCounted
 ## sorted by path, and the ids become numbers in order of appearance.
 
 static func save(res: Resource, path: String) -> Error:
-	var temp := "user://stable_text." + path.get_extension()
+	# Every checkout of this repo shares one user folder, so two builds at once need two names.
+	var temp := "user://stable_text_%d.%s" % [OS.get_process_id(), path.get_extension()]
 	var err := ResourceSaver.save(res, temp)
 	if err != OK:
 		return err

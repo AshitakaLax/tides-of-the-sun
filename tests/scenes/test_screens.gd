@@ -7,6 +7,7 @@ const MENU := preload("res://scenes/menu/menu_screen.tscn")
 const SHOP := preload("res://scenes/menu/shop_screen.tscn")
 const SAVES := preload("res://scenes/menu/save_screen.tscn")
 const BATTLE := preload("res://scenes/battle/battle_screen.tscn")
+const CREW: PackedStringArray = ["ellie", "champ", "sophie", "caelen", "tessa", "corin"]
 ## 48dp in game pixels on common phones: 1080x2400 at 420 dpi, at 480 dpi, and 720x1600 at 320 dpi.
 const ROWS: PackedInt32Array = [32, 36]
 const WIDTHS: PackedInt32Array = [320, 426, 533]
@@ -57,7 +58,7 @@ func test_every_page_has_what_the_player_needs() -> void:
 		menu.show_page(page)
 		await tree.process_frame
 		var words := " ".join(_texts(menu))
-		check(not words.contains("menu.") and not words.contains("journal."), "%s has no missing text: %s" % [page, words])
+		check(not words.contains("menu.") and not words.contains("journal.") and not words.contains("goal."), "%s has no missing text: %s" % [page, words])
 		if page == "journal":
 			check(words.contains(Content.quest("sq_runaway_shell_bots").display_name), "the journal names the quest: " + words)
 		if page == "status":
@@ -79,6 +80,120 @@ func test_shop_by_keys() -> void:
 	await tree.process_frame
 	await tree.process_frame
 	equal(world.overlay.get_child_count(), 0, "cancel leaves the shop")
+
+
+func test_selling_by_keys() -> void:
+	var world := await _world()
+	GameSession.bag.add("it_mango", 2)
+	world.open_shop("shop_lantern_cove_net_and_needle")
+	await tree.process_frame
+	var shop := world.overlay.get_child(0) as ShopScreen
+	var marks := GameSession.bag.marks
+	shop._sell.grab_focus()
+	await _press("confirm")
+	equal(ShopScreen.for_sale(), PackedStringArray(["it_mango"]), "only what has a price is for sale")
+	await _press("confirm")
+	equal(GameSession.bag.count_of("it_mango"), 1, "one mango is sold")
+	equal(GameSession.bag.marks, marks + Bag.worth("it_mango"), "for its worth")
+	await _press("confirm")
+	equal(GameSession.bag.count_of("it_mango"), 0, "and the other one")
+	await _press("confirm")
+	check(GameSession.bag.count_of("it_mango") == 0 and world.overlay.get_child_count() == 1, "an empty bag sells nothing")
+
+
+## Whoever sits on the bench takes the place of somebody who fights.
+func test_party_by_keys() -> void:
+	var world := await _world()
+	_crew()
+	await _press("menu")
+	(world.overlay.get_child(0) as MenuScreen).show_page("party")
+	await _press("confirm")
+	await _press("confirm")
+	await _press("move_down")
+	await _press("move_down")
+	await _press("confirm")
+	equal(_ids(GameSession.party.members), PackedStringArray(["tessa", "champ", "sophie", "caelen", "ellie", "corin"]), "Tessa and Ellie change places")
+	equal(_ids(GameSession.party.active()), PackedStringArray(["tessa", "champ", "sophie", "caelen"]), "Tessa fights")
+	await _press("confirm")
+	await _press("cancel")
+	await _press("cancel")
+	equal(_ids(GameSession.party.members)[0], "tessa", "cancel changes nothing")
+	await _press("cancel")
+	await tree.process_frame
+	await tree.process_frame
+	equal(world.ellie().id, "ellie", "Ellie still walks in front")
+
+
+func test_chart_by_keys() -> void:
+	_story()
+	_ship()
+	var chart := WorldScreen.CHART.instantiate() as ChartScreen
+	show(chart)
+	var picked := [""]
+	var pick := func() -> void: picked[0] = await chart.pick("port_brass")
+	pick.call()
+	await tree.process_frame
+	check(" ".join(_texts(chart)).contains(Content.island("port_brass").display_name), "it starts where the ship lies")
+	await _press("confirm")
+	equal(picked[0], "", "the ship does not sail to where it is")
+	(chart.find_child("mistwood_isle", true, false) as Button).grab_focus()
+	await _press("confirm")
+	equal(picked[0], "", "nor to an island that is not built yet")
+	(chart.find_child("verbena_cay", true, false) as Button).grab_focus()
+	await _press("confirm")
+	equal(picked[0], "verbena_cay", "but to Verbena Cay")
+	for id: String in ["crownhaven_atoll", "starlight_shoals", "mount_ignis"]:
+		check((chart.find_child(id, true, false) as Button).disabled, id + " is still in the clouds")
+
+
+func test_bells_by_keys() -> void:
+	Engine.time_scale = 8.0
+	var pad := WorldScreen.BELLS.instantiate() as BellPad
+	_with_theme(pad)
+	var result: Array = []
+	var play := func() -> void: result.append(await pad.play(PackedInt32Array([2, 1])))
+	play.call()
+	await _until(func() -> bool: return not pad._singing)
+	await _press("confirm")
+	await tree.process_frame
+	await _until(func() -> bool: return not pad._singing and pad._at == 0 and pad._hint.text == tr("bells.repeat"))
+	check(result.is_empty(), "a wrong note only makes the bird sing again")
+	(pad.find_child("Bell2", true, false) as Button).grab_focus()
+	await _press("confirm")
+	(pad.find_child("Bell1", true, false) as Button).grab_focus()
+	await _press("confirm")
+	await _until(func() -> bool: return not result.is_empty())
+	equal(result, [true], "the tune is right")
+
+
+func test_race_by_keys_and_by_touch() -> void:
+	_resize(Vector2i(426, 240))
+	Engine.time_scale = 4.0
+	var race := WorldScreen.RACE.instantiate() as RaceScreen
+	_with_theme(race)
+	var result: Array = []
+	race.over.connect(func(seconds: float, caught: int) -> void: result.append([seconds, caught]))
+	await _until(func() -> bool: return race.run.seconds > 0.2)
+	var roof := race.run.place.y
+	_hold_action(true)
+	await _until(func() -> bool: return race.run.place.y < roof - 8.0)
+	_hold_action(false)
+	await _until(func() -> bool: return race.run.on_ground or race.run.climbing > 0.0)
+	await _until(func() -> bool: return race.run.on_ground)
+	roof = race.run.place.y
+	var finger := InputEventMouseButton.new()
+	finger.button_index = MOUSE_BUTTON_LEFT
+	finger.position = Vector2(300, 160)
+	finger.global_position = finger.position
+	finger.pressed = true
+	Input.parse_input_event(finger)
+	await _until(func() -> bool: return race.run.place.y < roof - 8.0)
+	var up := finger.duplicate() as InputEventMouseButton
+	up.pressed = false
+	Input.parse_input_event(up)
+	await _press("cancel")
+	await _until(func() -> bool: return not result.is_empty())
+	equal(result[0][0], RaceScreen.GIVEN_UP, "cancel gives up")
 
 
 func test_save_and_load_by_keys() -> void:
@@ -168,6 +283,63 @@ func test_everything_fits_the_screen_and_a_thumb() -> void:
 			clean_up_nodes()
 
 
+## The screens that came with Port Brass, and the older ones with six people and a long list.
+func test_the_screens_of_port_brass_fit() -> void:
+	for row: int in ROWS:
+		for width: int in WIDTHS:
+			ScreenFit.forced_row = row
+			_resize(Vector2i(width, 240))
+			var where := "%d wide, rows of %d" % [width, row]
+			_story()
+			_crew()
+			_ship()
+			for id: String in Content.ids("items"):
+				if ResourceLoader.exists("res://assets/icons/items/%s.png" % id):
+					GameSession.bag.add(id)
+			GameSession.quest_steps["sq_great_canopy_race"] = 1
+			var menu := MENU.instantiate() as MenuScreen
+			_with_theme(menu)
+			await tree.process_frame
+			for page: String in MenuScreen.PAGES:
+				menu.show_page(page)
+				await tree.process_frame
+				await tree.process_frame
+				_check_fit(menu, "%s page of six, %s" % [page, where], row, width)
+			clean_up_nodes()
+			for id: String in ["shop_brass_quay_brill_and_daughter", "shop_gullrest_letties"]:
+				var shop := SHOP.instantiate() as ShopScreen
+				_with_theme(shop)
+				shop.open(id)
+				await tree.process_frame
+				await tree.process_frame
+				_check_fit(shop, "%s, %s" % [id, where], row, width)
+				shop._switch(true)
+				await tree.process_frame
+				await tree.process_frame
+				_check_fit(shop, "%s selling, %s" % [id, where], row, width)
+				clean_up_nodes()
+			var chart := WorldScreen.CHART.instantiate() as ChartScreen
+			_with_theme(chart)
+			chart.pick("port_brass")
+			await tree.process_frame
+			await tree.process_frame
+			_check_fit(chart, "chart, " + where, row, width)
+			clean_up_nodes()
+			var pad := WorldScreen.BELLS.instantiate() as BellPad
+			pad.theme = THEME
+			show(pad)
+			await tree.process_frame
+			await tree.process_frame
+			_check_fit(pad, "bells, " + where, row, width)
+			clean_up_nodes()
+			var race := WorldScreen.RACE.instantiate() as RaceScreen
+			_with_theme(race)
+			await tree.process_frame
+			await tree.process_frame
+			_check_fit(race, "race, " + where, row, width)
+			clean_up_nodes()
+
+
 func test_touch_controls_are_large_enough() -> void:
 	for row: int in ROWS:
 		ScreenFit.forced_row = row
@@ -250,6 +422,32 @@ func _story() -> void:
 	GameSession.party.join("caelen")
 	for flag: String in ["static_seen", "caelen_joined", "core_verbena_awake", "gran_cured"]:
 		GameSession.set_flag(flag)
+
+
+func _crew() -> void:
+	for id: String in CREW:
+		if not GameSession.party.has(id):
+			GameSession.party.join(id)
+
+
+func _ship() -> void:
+	for beat: String in ["b05", "b06", "b07", "b08"]:
+		for flag: String in Content.beat(beat).sets:
+			GameSession.set_flag(flag)
+
+
+func _ids(members: Array) -> PackedStringArray:
+	var out := PackedStringArray()
+	for member: PartyMember in members:
+		out.append(member.id)
+	return out
+
+
+func _hold_action(down: bool) -> void:
+	var event := InputEventAction.new()
+	event.action = "confirm"
+	event.pressed = down
+	Input.parse_input_event(event)
 
 
 func _world() -> WorldScreen:

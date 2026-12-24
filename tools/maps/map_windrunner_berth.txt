@@ -1,0 +1,82 @@
+// The Last Berth. story/islands/villages/gullrest.md.
+family port_brass gullrest
+music mus_gullrest
+dark_when night
+
+ground
+----~~~~~~~~~~~~~~~~~~~~------
+----~~~~~~~~~~~~~~~~~~~~------
+----~~~~~~~~~~~~~~~~~~~~------
+~~~~~~~~~~~~~~~~~~~~~~~~------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~===========================
+~~~===========================
+~~~===========================
+~~~===========================
+~~~~===~~~~~~~~~~~~~~~~~~~~~~~
+~~~~===~~~~~~~~~~-----------~~
+~~~~===~~~~~~~~---------------
+~~~~===~~~~~~~~---..;.........
+~~~~===~~~~~~~~---..........;.
+~~~~~~~~~~~~~~~---............
+
+objects
+spawn from_yard 27 11 left
+spawn from_ship 11 11 down
+spawn night_pier 5 16 down
+exit to_yard 29 10 1 4 map_bellamy_yard from_berth
+// The ship: under canvas, and later with the sails that the dial says.
+prop windrunner_covered 8 9 12 1 windrunner:canvas_cover if=!windrunner_gained
+prop windrunner_plain 8 9 12 1 windrunner:plain if=windrunner_gained,dial:sails=0
+prop windrunner_orange 8 9 12 1 windrunner:orange if=windrunner_gained,dial:sails=1
+prop windrunner_blue 8 9 12 1 windrunner:blue if=windrunner_gained,dial:sails=2
+prop windrunner_green 8 9 12 1 windrunner:green if=windrunner_gained,dial:sails=3
+prop windrunner_violet 8 9 12 1 windrunner:violet if=windrunner_gained,dial:sails=4
+stand windrunner_shining 8 9 12 1 windrunner_lights if=windrunner_gained,night
+look canvas_rope 12 10 1 1 if=core_port_brass_lent,!windrunner_gained
+// The way aboard. The lead may put an exit to map_windrunner_deck on cell 11 10.
+stand gangplank 10 10 3 1 gangway if=windrunner_gained
+prop gangplank_w 10 10 1 1 - if=windrunner_gained
+prop gangplank_e 12 10 1 1 - if=windrunner_gained
+look gangway 11 10 1 1 if=windrunner_gained
+// Mags comes here twice a week.
+person mags_bellamy 14 11 down if=by_scene
+prop pump 21 10 2 1 pump
+prop stool 23 10 1 1 stool
+prop potted_plant 24 10 1 1 potted_plant if=ship_reef_keel
+prop tar_pot 25 13 2 1 tar_pot
+prop crates 20 13 2 1 crates
+prop rope_1 8 13 1 1 rope_coil
+prop floats 22 13 2 1 floats
+prop crab_pots 15 13 2 1 crab_pots
+prop bench 11 13 2 1 bench
+prop gull_1 4 11 1 1 gull
+prop gull_2 18 13 1 1 gull_b
+prop gull_3 26 10 1 1 gull_sitting
+prop figurehead 27 13 1 1 figurehead_heron
+prop lamp_1 9 13 1 1 lantern_post
+prop lamp_2 19 13 1 1 lantern_post
+prop lamp_3 4 18 1 1 lantern_post
+stand lamp_1_light 9 13 1 1 lantern_post_lights if=night
+stand lamp_2_light 19 13 1 1 lantern_post_lights if=night
+stand lamp_3_light 4 18 1 1 lantern_post_lights if=night
+flat lamp_1_shine 8 13 3 2 fire_shine if=night
+flat lamp_2_shine 18 13 3 2 fire_shine if=night
+flat lamp_3_shine 3 18 3 2 fire_shine if=night
+// On the bank and in the water, out of reach.
+stand old_ribs 22 18 5 1 wreck_ribs
+stand palm 28 17 1 1 palm
+stand drift 19 18 2 1 driftwood_b
+stand post_1 6 9 1 1 mooring_post
+stand post_2 27 9 1 1 mooring_gull
+stand post_3 7 16 1 1 mooring_gull
+stand post_4 2 12 1 1 mooring_post
+stand rowboat 9 16 3 1 rowboat
+stand buoy_1 2 6 1 1 buoy
+stand buoy_2 13 18 1 1 buoy_b
+stand buoy_3 27 7 1 1 buoy

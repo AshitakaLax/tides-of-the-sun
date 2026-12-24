@@ -1,0 +1,155 @@
+// Undertow: the Gear Hall. story/islands/02_port_brass.md section 9, room 2.
+//
+// All wheels keep the same beat: they start at `home`, rest, swing to the other side, rest, swing back.
+//   wheel_1            first ledge (left) and second ledge (right)
+//   wheel_2, 3, 4      a row to change in: 2 meets 3 while it is away, 3 meets 4 while it is home
+//   wheel_5  gear_1    third ledge below; 0: the blind balcony, 1: the landing above
+//   wheel_6  gear_2    the landing on the right; 0: the top ledge with the chest, 1: wheel_7
+//   wheel_7  gear_3    the gate's ledge above; 0: wheel_6, 1: the catwalk back to the start
+// Lever 1 stands beside wheel_5. Only Tessa gets to lever 2. Lever 3 stands between the bars of the gate, so it
+// can be reached from both sides of it, and nobody is ever shut in or out.
+family undertow_clockworks
+music mus_undertow
+
+ground
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGgggGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGgggggGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGgggGgGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGvvvggggggggggggggggggggGGggggggvvggvvgggGG
+GGGvvvggggggggggggggggggggGGggggggvvggvvgggGG
+GGGvvvggggggggggggggggggggvvggggggvvvvvvvvvGG
+GGGvvvvvvvvvvvvvvvvvggggggvvggggggvvvvvvvvvGG
+GGGvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggggggGG
+GGGvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggggggGG
+GGGvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggggggGG
+GGGvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggggggGG
+GGGvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggggggGG
+GGGvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggggggGG
+GGGvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggggggGG
+GGGvvvggggggggggggggggggggvvvvvvvvvvvvvvvvvGG
+GGGvvvggggggggggggggggggggvvvggggggvvvvvvvvGG
+GGGvvvggggggggggggggggggggvvvgggggggvvvvvvvGG
+GGGvvvgggggvvvvvvvvvvvvvvvvvvgggggggvvvvvvvGG
+GGGvvvvvgggvvvvvvvvvvvvvvvvvvgggggggvvvvvvvGG
+GGGvvvvvgggvvvvvvvvvvvvvvvvvvggggggvvvvvvvvGG
+GGGvvvvvgggvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvGG
+GGGvvvvvgggvvvvvvvvvvvvvvvvvvvvvvvvvvggggggGG
+GGGvvvvvgggvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggGG
+GGGvvvvvgggvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggGG
+GGGvvvvvgggvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggGG
+GGGvvvvvgggvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggGG
+GGGvvvvvgggvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggGG
+GGGvvvvvgggvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggGG
+GGGvvvvvgggvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggGG
+GGGgggggggggvvvvvvvgggggggvvvvvvvvvvvvvggggGG
+GGGgggggggggvvvvvvvgggggggvvvvvvvvvvvvvvvvvGG
+GGGgggggggggvvvvvvvgggggggvvvvvvvvvvvvvvvvvGG
+ggggggggggggvvvvvvvgggggggvvvvvvvvvvvvvvvvvGG
+ggggggggggggvvvvvvvgggggggvvvvvvvvvvvvvvvvvGG
+GGGgggggggggvvvvvvvgggggggvvvvvvvvvvvvvvvvvGG
+GGGgggggggggvvvvvvvgggggggvvvvvvvvvvvvvvvvvGG
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+
+objects
+spawn from_entry 1 33 right
+spawn from_canal 14 2 down
+exit to_entry 0 33 1 2 map_undertow_entry from_gears
+exit to_canal 13 1 3 1 map_undertow_canal from_gears
+
+flat deep_1 11 19 8 8 deep_gear
+flat deep_2 28 29 8 8 deep_gear
+flat deep_3 11 7 8 8 deep_gear
+flat deep_4 36 31 4 4 deep_gear_small
+flat deep_5 4 8 4 4 deep_gear_small
+flat deep_6 3 22 4 4 deep_gear_small
+
+gear wheel_1 12 30 7 7 - left right right
+gear wheel_2 18 23 7 7 - down right right
+gear wheel_3 25 23 7 7 - right left left
+gear wheel_4 32 23 7 7 - left right right
+gear wheel_5 36 15 7 7 gear_1 down left up
+gear wheel_6 28 8 7 7 gear_2 right up left
+gear wheel_7 21 8 7 7 gear_3 up right down
+
+flat dock_1a 11 32 1 3 dock_side
+flat dock_1b 19 32 1 3 dock_side
+flat dock_2 20 30 3 1 dock
+flat dock_4 39 25 1 3 dock_side
+flat dock_5a 38 22 3 1 dock
+flat dock_5b 35 17 1 3 dock_side
+flat dock_5c 38 14 3 1 dock
+flat dock_6a 35 10 1 3 dock_side
+flat dock_6b 30 7 3 1 dock
+flat dock_7a 23 7 3 1 dock
+flat dock_7b 23 15 3 1 dock
+
+lever lever_1 42 22 1 1 lever gear_1 1 next
+vault vault_lever 41 8 1 1 41 5 tessa
+flat ring_lever 41 8 1 1 ring
+flat ring_lever_b 41 5 1 1 ring
+lever lever_2 41 4 1 1 lever gear_2 1 next
+vault vault_chest 33 5 1 1 36 5 tessa
+flat ring_chest 33 5 1 1 ring
+flat ring_chest_b 36 5 1 1 ring
+chest ch_pb_03 37 5
+lever lever_3 17 3 1 1 lever_barred gear_3 1 next
+prop canal_gate 13 3 3 1 canal_gate:shut if=dial:gear_3=0
+stand canal_gate_open 13 3 3 1 canal_gate:open if=dial:gear_3=1
+
+fight enc_pb_04 24 35
+fight enc_pb_04 9 23
+fight enc_pb_04 40 11
+fight enc_pb_04 18 5
+
+prop gear_notice 9 30 1 1 notice
+look far_dock 23 16 3 1
+prop hall_plaque 21 3 3 1 plaque
+prop balance_box 30 16 2 1 crates
+prop old_tools 42 29 1 1 tools
+look depth 29 20 6 1
+
+stand gears_a 7 3 4 1 gear_train
+stand pipes_a 28 3 4 1 pipes
+stand pipes_b 32 3 3 1 pipes_knot
+stand wall_wheel_a 35 3 3 1 wall_gear
+stand pipes_c 38 3 4 1 pipes
+stand lamp_a 11 3 1 1 lamp
+stand lamp_a_light 11 3 1 1 lamp_light
+stand lamp_b 19 3 1 1 lamp
+stand lamp_b_light 19 3 1 1 lamp_light
+stand lamp_c 25 3 1 1 lamp
+stand lamp_c_light 25 3 1 1 lamp_light
+stand lamp_d 42 3 1 1 lamp
+stand lamp_d_light 42 3 1 1 lamp_light
+prop post_a 11 30 1 1 lamp_post
+stand post_a_light 11 30 1 1 post_light
+prop post_b 25 30 1 1 lamp_post
+stand post_b_light 25 30 1 1 post_light
+prop post_c 42 25 1 1 lamp_post
+stand post_c_light 42 25 1 1 post_light
+prop post_d 42 13 1 1 lamp_post
+stand post_d_light 42 13 1 1 post_light
+prop post_e 21 15 1 1 lamp_post
+stand post_e_light 21 15 1 1 post_light
+prop post_f 34 16 1 1 lamp_post
+stand post_f_light 34 16 1 1 post_light
+prop post_g 28 7 1 1 lamp_post
+stand post_g_light 28 7 1 1 post_light
+prop post_h 7 6 1 1 lamp_post
+stand post_h_light 7 6 1 1 post_light
+prop riser_a 3 30 1 1 riser
+prop riser_b 6 4 1 1 riser
+prop barrel_a 19 36 1 1 barrel
+prop barrel_b 20 36 1 1 barrel
+prop gear_pile 6 15 2 1 fallen_gear
+flat puddle_a 5 35 2 1 puddle
+flat puddle_b 22 5 1 1 puddle_b
+flat moss_a 22 36 2 1 moss
+flat moss_b 40 9 2 1 moss_b
+flat steam_a 8 32 1 1 steam
+stand chain_a 13 22 1 1 chains
+stand chain_b 30 34 1 1 chain_hook
+stand chain_c 6 12 1 1 chains

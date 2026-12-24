@@ -23,6 +23,13 @@ const STATUS_TURNS: int = 3
 const BOSS_STATUS_CHANCE: float = 0.5
 ## A boss stands alone against four, so its bar fills faster than its speed says.
 const BOSS_PACE: float = 1.4
+## Percent of blows that a kind of enemy dodges. The documents call some enemies swift and give Corin a
+## feint that lowers evasion, but they write no evasion down.
+const ROLE_EVASION: Dictionary[String, int] = {"swift": 10}
+## What the winner of the Great Canopy Race saves in every shop of Port Brass.
+const DISCOUNT_PERCENT: int = 15
+## How often a thief gets away with what it took.
+const FLEE_PERCENT: int = 60
 ## Seconds between an enemy deciding and striking. Brindle Dash can slip in before the blow.
 const ENEMY_WINDUP: float = 0.5
 const HOPE_MAX: int = 100
@@ -95,3 +102,8 @@ static func ending(hope: int, echoes_done: bool) -> String:
 	if hope >= 70:
 		return "ending_bright_tide"
 	return "ending_open_tide"
+
+
+## 15% off, rounded down in the buyer's favor.
+static func discounted(price: int) -> int:
+	return price * (100 - DISCOUNT_PERCENT) / 100

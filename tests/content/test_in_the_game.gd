@@ -6,7 +6,8 @@ const Progress := preload("res://tests/content/test_progress.gd")
 const Events := preload("res://tests/content/test_events.gd")
 ## Tracks that the code starts by itself, in scripts.
 const CODE: PackedStringArray = ["res://scripts/core/main.gd", "res://scripts/world/world_screen.gd",
-		"res://scripts/battle/battle_screen.gd", "res://scripts/voyage/voyage_screen.gd"]
+		"res://scripts/battle/battle_screen.gd", "res://scripts/voyage/voyage_screen.gd",
+		"res://scripts/race/race_screen.gd", "res://scripts/ship/chart_screen.gd"]
 
 ## Kind of thing on a map and its id, for example "chest ch_vc_01".
 var _placed: Dictionary[String, bool] = {}
@@ -31,9 +32,15 @@ func test_everything_of_a_closed_milestone_is_in_the_game() -> void:
 		for id: String in Progress.assigned(milestone):
 			check(_is_in_the_game(id), "%s of milestone %d is not in the game" % [id, milestone])
 			looked += 1
+			if Content.has("quests", id):
+				for step: int in Content.quest(id).steps.size():
+					var goal := "goal.%s.%d" % [id, step]
+					check(tr(goal) != goal, "the journal has no words for %s" % goal)
 	check(looked > 0 or not states.values().has("done"), "ids were looked at")
 	check(not _is_in_the_game("mus_theme_kate"), "something of a later milestone is not found")
-	check(not _is_in_the_game("b06"), "nor is its beat")
+	check(not _is_in_the_game("b09"), "nor is its beat")
+	check(not _is_in_the_game("dino_stampede"), "nor a Sea-Sync with somebody who is not here")
+	check(not _is_in_the_game("ship_reef_keel"), "nor the next part of the ship")
 
 
 func _is_in_the_game(id: String) -> bool:
@@ -65,6 +72,10 @@ func _is_in_the_game(id: String) -> bool:
 		return _found.has(id) and _is_drawn("icons/key_items/%s.png" % id)
 	if Content.has("abilities", id):
 		return _can_be_learned(Content.ability(id))
+	if Content.has("sea_syncs", id):
+		return _can_be_synced(Content.sea_sync(id))
+	if id.begins_with("ship_"):
+		return Array(Content.ids("beats")).any(func(beat: String) -> bool: return Content.beat(beat).sets.has(id) and _done.has("beat " + beat))
 	if id.begins_with("mus_"):
 		return _is_drawn("music/%s.ogg" % id) and (_tracks.has(id) or _done.has("music " + id) or _code.contains(id))
 	if id.contains("/"):
@@ -94,13 +105,25 @@ func _can_be_learned(ability: AbilityDef) -> bool:
 	return Content.character(ability.owner).abilities.has(ability.id)
 
 
+## All partners can be in the party, whatever teaches it has happened, and it has its own picture.
+func _can_be_synced(def: SeaSyncDef) -> bool:
+	for partner: String in def.partners:
+		if not (Content.beat("b01").party.has(partner) or _done.has("join " + partner)):
+			return false
+	if def.unlock_quest != "" and not _done.has("quest %s %d" % [def.unlock_quest, Content.quest(def.unlock_quest).steps.size()]):
+		return false
+	if def.usable_from_beat != "" and not _done.has("beat " + def.usable_from_beat):
+		return false
+	return _is_drawn("effects/%s.png" % def.id)
+
+
 ## A state of a village: people there are placed or speak by the flag that begins it. The first
 ## state begins with the game, so it is known by the flag that ends it.
 func _is_told(place: String, state: String) -> bool:
 	var states := Content.settlement(place).states
 	for i: int in states.size():
 		if states[i].state == state:
-			if states[i].from_flag != "game_started":
+			if not ["", "game_started"].has(states[i].from_flag):
 				return _said_when.contains(states[i].from_flag)
 			return _said_when.contains("!" + states[i + 1].from_flag)
 	return false

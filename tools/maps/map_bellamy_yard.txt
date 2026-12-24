@@ -1,0 +1,81 @@
+// Bellamy's Yard. story/islands/villages/gullrest.md.
+family port_brass gullrest
+music mus_gullrest
+dark_when night
+
+ground
+------------------------------
+---......................-----
+-..,,,,,,,,,,..,,,,,f,,,,,.---
+-.,f,,,,,,,,f,.,f,,,,,,,f,.---
+-.,,,,,,,,,,,,.,,,,,,,,,,P.---
+-.,,,,,,,,,,,,.............---
+-.............;.;..........---
+-..............;...........---
+-;........................;---
+-;.........................---
+-...................::::======
+-...................::::======
+-...................::::======
+===:::::::::::::::::::::======
+===::::::::::::::::::::::..---
+===......................;.---
+-.........................;---
+-.P.;....;.................---
+---..;.......................-
+-----.......-------..;.......-
+-------------------..........-
+------------------------------
+~~~~~~~~~----------------~~~~~
+~~~~~~~~~----------------~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+objects
+spawn from_gullrest 27 11 left
+spawn from_berth 2 14 right
+exit to_gullrest 29 10 1 4 map_gullrest from_yard
+exit to_berth 0 13 1 3 map_windrunner_berth from_yard
+person mags_bellamy 19 8 down
+// The ferry on her blocks. One walks in between the two halves of her near side.
+prop ferry_back 2 8 12 1 ferry_back
+flat ferry_floor 2 9 12 3 ferry_floor
+prop ferry_side_w 2 9 1 3 -
+prop ferry_side_e 13 9 1 3 -
+prop ferry_front_left 2 12 5 1 ferry_front_left
+prop ferry_front_right 9 12 5 1 ferry_front_right
+chest ch_gr_01 5 9
+prop ferry_crate 11 9 1 1 crate
+// Mags's wall, and what she is working on.
+prop tool_wall 17 6 7 1 tool_wall
+prop boat_shed 26 6 1 1 boat_shed
+prop sawhorse 21 8 3 1 sawhorse
+prop tar_pot 10 15 2 1 tar_pot
+prop timber 25 9 3 1 timber_stack
+prop stool 18 9 1 1 stool
+prop barrels 15 7 1 1 barrels
+flat slipway 13 14 6 9 slipway
+stand shear_legs 13 16 6 1 shear_legs
+prop timber_2 7 16 4 1 timber_stack
+prop anchor 4 16 2 1 anchor
+prop rope 11 17 1 1 rope_coil
+prop crates 20 16 2 1 crates
+// Under sailcloth in the corner. Mags does not talk about it.
+prop covered_shape 22 18 6 1 covered_shape
+prop lamp_1 24 14 1 1 lantern_post
+prop lamp_2 3 15 1 1 lantern_post
+prop lamp_3 15 9 1 1 lamp_post
+stand lamp_1_light 24 14 1 1 lantern_post_lights if=night
+stand lamp_2_light 3 15 1 1 lantern_post_lights if=night
+stand lamp_3_light 15 9 1 1 lamp_light if=night
+flat lamp_1_shine 23 14 3 2 fire_shine if=night
+flat lamp_2_shine 2 15 3 2 fire_shine if=night
+flat lamp_3_shine 14 9 3 2 fire_shine if=night
+prop gull_1 12 16 1 1 gull
+prop gull_2 24 8 1 1 gull_b
+prop gull_3 20 20 1 1 gull
+prop gull_4 14 2 1 1 gull_sitting
+stand post_1 27 15 1 1 mooring_gull
+stand post_2 1 17 1 1 mooring_post
+stand rowboat 5 21 3 1 rowboat
+stand buoy 21 23 1 1 buoy
+stand buoy_2 26 23 1 1 buoy_b

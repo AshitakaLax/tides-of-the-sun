@@ -84,19 +84,12 @@ func _build_choices() -> void:
 	add_child(about)
 
 
-## Tries the piece on a copy, so the numbers are the ones the battle will use.
 func _show_change(under: HFlowContainer, id: String) -> void:
 	for old: Node in under.get_children():
 		old.queue_free()
-	var trial := PartyMember.from_save(_member.to_save())
-	if id != "":
-		trial.gear[_slot] = id
-	else:
-		trial.gear.erase(_slot)
-	for stat: String in StatBlock.NAMES:
-		var by := trial.stat(stat) - _member.stat(stat)
-		if by != 0:
-			under.add_child(label("%s %+d  " % [tr("stat." + stat), by], BETTER if by > 0 else WORSE))
+	var by := GearChange.of(_member, _slot, id)
+	for stat: String in by:
+		under.add_child(label("%s %+d  " % [tr("stat." + stat), by[stat]], BETTER if by[stat] > 0 else WORSE))
 
 
 func _icon(id: String) -> Texture2D:

@@ -34,6 +34,25 @@ var covered_this_round: bool = false
 ## Marks taken from the party. They come back when the thief is beaten.
 var stolen: int = 0
 var turns_taken: int = 0
+## Got away with what it took. It counts as beaten, but leaves neither XP nor marks.
+var gone: bool = false
+## What an ability changed for a while: its id to the number of the bearer's own turns left.
+var boosts: Dictionary[String, int] = {}
+## Percent that the next blow is stronger.
+var next_blow: int = 0
+## Whose blows this fighter takes, and for how many of their own turns.
+var leans_for: Fighter
+var lean_turns: int = 0
+## A boss part that holds this fighter. Nobody can act in its grip.
+var held_by: Fighter
+## Something that belongs to a boss and can be aimed at, but need not be beaten.
+var is_part: bool = false
+## Whether a part has turns of its own.
+var acts: bool = true
+## Which row of its picture a part shows.
+var look: String = "idle"
+## Multiplies the speed: a boss in a hurry.
+var pace: float = 1.0
 
 var member: PartyMember
 var enemy: EnemyDef
@@ -82,15 +101,56 @@ static func from_enemy(def: EnemyDef, at_level: int = 0) -> Fighter:
 	one.weak_to = def.weak_to
 	one.resists = def.resists
 	one.attack_element = def.attack_element
+	one.evasion = Balance.ROLE_EVASION.get(def.role, 0)
+	return one
+
+
+## A part of a boss: a hook, an awning.
+static func make_part(of: Fighter, name: String, most_hp: int, armor: int) -> Fighter:
+	var one := Fighter.new()
+	one.id = of.id + "_" + name
+	one.display_name = TranslationServer.translate("battle.%s.%s" % [of.id, name])
+	one.is_enemy = true
+	one.is_part = true
+	one.level = of.level
+	one.stats = of.stats.duplicate()
+	one.stats["max_hp"] = most_hp
+	one.stats["defense"] = armor
+	one.stats["resistance"] = armor
+	one.hp = most_hp
+	one.attack_element = of.attack_element
 	return one
 
 
 func is_down() -> bool:
-	return hp <= 0
+	return hp <= 0 or gone
 
 
 func has_status(status: String) -> bool:
 	return statuses.has(status)
+
+
+## Percent added to a stat, or to evasion, by what others did for this fighter.
+func boosted(what: String) -> int:
+	var total := 0
+	for ability: String in boosts:
+		total += (AbilityEffects.of(ability)["boost"] as Dictionary).get(what, 0) as int
+	return total
+
+
+func is_immune(status: String) -> bool:
+	return is_part or immune.has(status) or boosts.keys().any(func(ability: String) -> bool:
+		return ((AbilityEffects.of(ability)["boost"] as Dictionary).get("immune", []) as Array).has(status))
+
+
+## Percent of blows that miss.
+func dodges() -> int:
+	return evasion + boosted("evasion")
+
+
+## Attack strength or magic as it is now.
+func force(stat_name: String) -> int:
+	return roundi(stats[stat_name] * (100 + boosted(stat_name)) / 100.0)
 
 
 func hp_percent() -> float:
@@ -105,7 +165,7 @@ func speed() -> float:
 		value *= Balance.HASTE
 	if is_boss:
 		value *= Balance.BOSS_PACE
-	return value
+	return value * pace
 
 
 func guard(stat_name: String) -> int:

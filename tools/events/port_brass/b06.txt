@@ -1,0 +1,234 @@
+// b06. The Magpie of Brass Quay. story_canon.md Part 2, villages/brass_quay.md section 8.
+// A chase over three maps, a boy on a crane, and a window on the Dyers' street.
+
+event b06_arrive
+on enter map_brass_quay_docks
+if port_brass_open,!magpie_beaten
+once
+  title b06
+  look party left
+  camera 44 13 1.6
+  say - - *There are more people on this one quay than on all of Verbena Cay. Most of them are shouting. None of them seem to be cross.*
+  camera 26 13 2.4
+  say ellie joyful_tears Look at it. *Look* at it! Is it always like this, do you think? Is it like this on *Tuesdays*?
+  say caelen startled I've counted nine cranes. One of them waved.
+  say caelen embarrassed I waved back.
+  camera_home 1.4
+  say champ alert_ears *Champ can smell four hundred lunches.*
+  say sophie side_eye *Sophie has found a very small dog in a very large hat. They are looking at each other.*
+  say ellie neutral The needle's pulling into the town. And a bit... *down?* That can't be right.
+  say - - *High up on the terraces, above all the noise, there is one whole street where nobody is shouting.*
+  say ellie worried It's gone quiet up there. It's here too, isn't it?
+  say caelen resolute Then this is the right place to be.
+
+event b06_snatch
+on step map_brass_quay_docks chase_docks
+if port_brass_open,!magpie_beaten
+once
+  walk ellie 47 11 110
+  gather
+  look party left
+  emote champ question
+  say champ alert_ears *Champ has stopped. He is looking straight up.*
+  music -
+  place miniboss_magpie 38 2 down
+  with camera 44 10 0.7
+  sound gears
+  vault miniboss_magpie 44 11
+  sound step_metal
+  shake 0.3
+  say - - *A bird has landed on the quay. It is made of brass and blue enamel. It is the size of a cart.*
+  say caelen neutral Good morning.
+  say caelen embarrassed It was looking at us. I thought somebody ought to.
+  say - - *The bird tips its head. It looks at Caelen's buckles. It looks at Sophie's collar. It looks at the compass on Ellie's shawl, and it goes on looking.*
+  say ellie worried No. No no no. *Nice* bird...
+  sound parrot
+  sound hit_light
+  shake 0.4
+  act miniboss_magpie flee 0.3
+  take tide_compass
+  use compass_gone
+  sound vault
+  vault miniboss_magpie 30 1
+  hide miniboss_magpie
+  say ellie crying My compass! Gran's in there! Gran's *voice* is in there!
+  music mus_theme_tessa
+  place tessa 56 7 left
+  sound awning_bounce
+  vault tessa 50 8
+  sound awning_bounce
+  vault tessa 44 10
+  look tessa ellie
+  say tessa huge_grin Snatched compass, two streets over, going up! Hold my satchel. Actually don't, I need it.
+  sound vault
+  vault tessa 37 6
+  sound awning_bounce
+  vault tessa 30 1
+  hide tessa
+  camera_home 0.5
+  say caelen startled She ran up a *shop*.
+  say ellie determined Then we can run up a street. Come on!
+
+event b06_plaza
+on step map_brass_quay_plaza chase_plaza
+if port_brass_open,!magpie_beaten
+once
+  walk ellie 22 33 110
+  gather
+  music mus_theme_tessa
+  place miniboss_magpie 22 20 left
+  camera 22 24 0.9
+  say - - *The bird is sitting on the fountain. The fountain is a teapot. Nobody in the plaza seems to find either of these things strange.*
+  place tessa 41 20 left
+  sound awning_bounce
+  vault tessa 34 19
+  sound awning_bounce
+  vault tessa 26 22
+  sound parrot
+  act miniboss_magpie flee 0.2
+  sound vault
+  with vault miniboss_magpie 22 3
+  vault tessa 17 20
+  hide miniboss_magpie
+  say - - *The bird goes up. The girl goes straight past where it was, notices, waves to Ellie, and comes back.*
+  sound awning_bounce
+  vault tessa 21 25
+  look tessa ellie
+  say tessa wink Hello! You're the compass! It's off to the terraces, it's the washing lines, they can't resist a clothes peg. Stairs are behind the teapot!
+  say tessa huge_grin Don't run, it's uphill! No, wait. *Do* run!
+  sound vault
+  vault tessa 22 16
+  vault tessa 22 3
+  hide tessa
+  camera_home 0.6
+  say caelen neutral Did she say "they"?
+
+event b06_magpie
+on step map_brass_quay_terraces chase_terraces
+if port_brass_open,!magpie_beaten
+once
+  walk ellie 24 31 110
+  gather
+  look party left
+  music -
+  place miniboss_magpie 16 27 right
+  camera 19 29 0.8
+  say - - *It has run out of street. It hops along three striped awnings, up, down and up again, and it watches them with one red glass eye.*
+  say ellie determined That isn't yours. I'd like it back, please.
+  sound parrot
+  say - - *The bird ruffles its brass feathers. It does not say please either.*
+  battle miniboss_magpie
+  flag magpie_beaten
+  join tessa
+  music mus_theme_tessa
+  place miniboss_magpie 17 30 right
+  place tessa 20 31 left
+  say tessa determined Ribbon Call! Critters, look adorable and be useful!
+  act tessa ribbon_twirl 1.0
+  sound kitten
+  place critters-1 16 31 down
+  place critters-2 18 31 down
+  sound kitten
+  place critters-3 17 29 down
+  place critters-4 15 30 down
+  sound kitten
+  place critters-5 19 30 down
+  say - - *The bird vanishes under a great many kittens. All of them are wearing bows. From somewhere underneath comes one small, embarrassed tick.*
+  sound stamp
+  say tessa proud Delivered! One compass, one bird, no damage. Well. Some damage. The *bird* was damaged.
+  give tide_compass
+  look ellie left
+  say ellie joyful_tears It still works. She's still in there. Oh, thank you. *Thank* you! I'm Ellie.
+  say tessa huge_grin Tessa! Courier, Brass Quay, all districts, rain or shine! I'd give that landing nine out of ten. I stepped on a cake.
+  say caelen neutral It's full of buckles. And hinges. And... I think this is part of a *clock*. It's all very old.
+  say tessa pouting That's the fourth one this month. They only take the old stuff, the Tidewright stuff. Nobody knows whose they are. Nobody'll *sign* for them!
+  sound cheer
+  say - - *Down in the plaza, somebody is clapping. It is only one person, and he is taking his time.*
+  say tessa wink That's just Corin. He's always leaning on something. Come *on!*
+  goto map_brass_quay_plaza from_terraces dark
+  music mus_theme_corin
+  place corin 32 31 left
+  place ellie 30 31 right
+  place champ 28 31 right
+  place sophie 26 31 right
+  place caelen 28 29 right
+  place tessa 30 29 right
+  camera 30 33 0.1
+  fade in 0.6
+  act corin lean_on_post 1.6
+  say corin crooked_grin Eight out of ten. You trod on a cake.
+  say tessa huge_grin The cake was there *already!* This is Corin. He lives on the docks. I've never seen him actually *do* anything.
+  say corin crooked_grin I'm holding this crane up. You're welcome.
+  look corin ellie
+  say corin neutral So you're the one with the compass that everybody wants. Does it point at anything good?
+  say ellie bright_smile At whatever needs looking after.
+  say corin guarded ...Huh.
+  say corin crooked_grin Mine only does north. And you'll lose that one again before lunch, on that bit of string. Here. Catch.
+  sound coin
+  act corin toss_compass_chain 1.4
+  give compass_chain
+  say - - *It is a brass chain, thin and strong, and worn smooth. It is the same as the one on the small compass that is pinned to his coat.*
+  say ellie bright_smile It matches yours!
+  say corin wink Does it? It's only a spare. No idea where it came from.
+  say ellie neutral What do I owe you?
+  say corin crooked_grin Nothing. Don't tell anybody, I've a reputation.
+  fade out 0.5
+  place corin 25 24 left
+  place caelen 21 24 right
+  place ellie 23 25 up
+  place champ 21 26 up
+  place sophie 24 26 up
+  place tessa 26 25 left
+  camera 23 27 0.1
+  fade in 0.5
+  say corin crooked_grin And you, with the shield. I had a fine view from down here. You fight well, for someone who fell in the fountain.
+  say caelen neutral I didn't fall in the fountain.
+  wait 0.5
+  act caelen trip_and_recover 0.7
+  sound water_splash
+  vault caelen 22 22
+  wait 0.7
+  say - - *It is quite a deep fountain, for a teapot.*
+  say tessa huge_grin *TEN!* Ten out of ten! He didn't even *look!*
+  say corin small_true_smile *Corin laughs. It goes all the way up to his eyes, and for a moment he looks surprised to find it there.*
+  say caelen embarrassed *Caelen stands up, bows to the teapot, and says that he is sorry.*
+  fade out 0.3
+  place caelen 21 24 right
+  rest
+  fade in 0.3
+  say - - *Tessa comes back with a paper bag full of fried dough. For a while nobody says anything at all, and everybody feels a good deal better.*
+  say ellie bright_smile We have to find a way *down*. The needle points into the ground. Under the bell tower, I think.
+  say corin neutral There's nothing under the bell tower.
+  say corin crooked_grin Well. There's a cellar. There's rather a *lot* of cellar.
+  say tessa determined We'll show you! I know all the roofs, and he knows all the back doors. Don't you? Corin? You're coming, aren't you?
+  say corin wink Just as far as the next street.
+  join corin
+  flag tessa_joined
+  goto map_brass_quay_terraces from_ribbons dark
+  music -
+  place tessa 30 18 up
+  place ellie 32 19 left
+  place champ 33 20 left
+  place sophie 34 19 left
+  place caelen 34 18 left
+  place corin 27 19 right
+  camera 30 18 0.1
+  fade in 0.8
+  say - - *Tessa's short cut goes along the Dyers' street. She says that it saves four seconds. The gutters run grey here, and nobody is shouting.*
+  say tessa huge_grin And that's the wall I broke! And that's the wall that broke *me!* And that's the best roof in the quarter, and that's...
+  wait 0.9
+  say - - *In the window of a ribbon shop a woman folds a red ribbon in half. She unfolds it. She folds it in half.*
+  say tessa neutral ...
+  say ellie worried Tessa? Who's that?
+  say tessa neutral That's Mama.
+  wait 0.6
+  say tessa neutral She's been folding that one since yesterday. And Papa's ferry is ten days late. He's never late. We don't *do* late, in our house.
+  look corin down
+  say corin guarded *Corin does not make a joke. He looks as though he had one, and put it back.*
+  say ellie determined My gran was like that. She woke up. She was furious about the soup.
+  say tessa neutral *For the length of one breath, Tessa does not smile. Then she puts it back on, the way you would put on a hat.*
+  say tessa determined Right! Bell tower! Keep up!
+  gather
+  beat b06
+  tell Tessa and Corin have joined. Four can fight at once. In the menu, *Party* lets you choose who, whenever you are not in a battle.
+  tell Where a pink ribbon hangs from a ledge, Tessa can vault across and take everyone with her. The best streets in Brass Quay are the roofs.

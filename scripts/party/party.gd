@@ -11,6 +11,16 @@ func active() -> Array[PartyMember]:
 	return members.slice(0, ACTIVE)
 
 
+## Ellie leads on the map, whoever fights: she first, then the others of the active four.
+func walkers() -> Array[PartyMember]:
+	var out: Array[PartyMember] = active()
+	var leader := member("ellie")
+	if leader != null and out[0] != leader:
+		out.erase(leader)
+		out.push_front(leader)
+	return out.slice(0, ACTIVE)
+
+
 func bench() -> Array[PartyMember]:
 	return members.slice(ACTIVE)
 
@@ -48,6 +58,18 @@ func average_level() -> int:
 	for one: PartyMember in members:
 		total += one.level
 	return total / members.size()
+
+
+## Brings somebody from the bench to the front for a battle the story gives them. The last of the
+## active four who is not in `keep` makes room.
+func call_up(id: String, keep: PackedStringArray = []) -> void:
+	var from := members.find(member(id))
+	if from < ACTIVE:
+		return
+	for i: int in range(ACTIVE - 1, -1, -1):
+		if not keep.has(members[i].id):
+			swap(i, from)
+			return
 
 
 func swap(a: int, b: int) -> void:

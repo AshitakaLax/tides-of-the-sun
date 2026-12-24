@@ -2,20 +2,26 @@ extends TestCase
 ## The milestone played from New Game to its end by the scripted player: once without any
 ## optional quest, once with every one of them.
 
-const FIRST_LEVELS: Dictionary[String, int] = {"b05": 3}
+## The level everybody has at least reached by the end of a beat.
+const FIRST_LEVELS: Dictionary[String, int] = {"b05": 3, "b08": 6}
 
 
-func test_verbena_cay_without_quests() -> void:
+func test_the_story_without_quests() -> void:
 	var player := await _new_run()
 	await _to_the_landing(player)
 	await _through_the_cave(player, false)
 	await _home_and_away(player)
-	_check_end(player, false)
+	_check_end(player, "b05", 10)
 	# The same run goes on from its save.
+	player = await _check_save(player)
+	await _the_chase(player)
+	await _through_the_undertow(player, false)
+	await _to_the_ship(player)
+	_check_end(player, "b08", 20)
 	await _check_save(player)
 
 
-func test_verbena_cay_with_every_quest() -> void:
+func test_the_story_with_every_quest() -> void:
 	var player := await _new_run()
 	player.shopping = ["it_mango", "it_aloe_salve"]
 	await _to_the_landing(player)
@@ -25,15 +31,64 @@ func test_verbena_cay_with_every_quest() -> void:
 	await _old_corners(player)
 	await player.enter("skiff")
 	await _through_the_cave(player, true)
-	await _home_and_away(player)
+	await player.enter("skiff")
+	_check_beat("b05")
 	await _after_the_core(player)
-	_check_end(player, true)
+	_check_end(player, "b05", 16)
+	_check_everything_seen(player, "verbena_cay", ["ch_vc_05"])
+	await player.enter("skiff")
+	player.answers["Where to?"] = 1
+	await player.enter("skiff")
+	await _the_chase(player)
+	await _around_the_city(player)
+	await _through_the_undertow(player, true)
+	await _parrot_chorus(player)
+	await _canopy_race(player)
+	await _city_corners(player)
+	await _to_the_ship(player)
+	await _aboard(player)
+	_check_end(player, "b08", 35)
+	_check_everything_seen(player, "port_brass", [])
+
+
+## Saves that milestone 1 wrote, in the middle of Verbena Cay and after its end, with and without
+## the quests. Each goes on from where it was, and the two finished ones go on to Port Brass.
+func test_saves_from_milestone_1_go_on() -> void:
+	for slot: String in ["slot_1", "slot_2", "slot_3"]:
+		var old := SaveFile.read("res://tests/saves/milestone_1", slot)
+		var was := GameSession.save_dir
+		GameSession.save_dir = "res://tests/saves/milestone_1"
+		check(GameSession.load_save(slot), slot + " loads")
+		GameSession.save_dir = was
+		equal(GameSession.map, old["map"], slot + " is where it was")
+		equal(GameSession.bag.marks, int(old["bag"]["marks"]), slot + " has its marks")
+		equal(GameSession.flags.size(), (old["flags"] as Array).size(), slot + " has its flags")
+		equal(GameSession.party.members.size(), 4, slot + " has everybody")
+		for i: int in 4:
+			equal(GameSession.party.members[i].level, int(old["party"][i]["level"]), slot + " has their levels")
+		var player := show(ScriptedPlayer.new()) as ScriptedPlayer
+		await player.begin()
+		if slot == "slot_1":
+			await player.enter("skiff")
+			equal(player.world.map.id, "map_cave_landing", "the story goes on")
+		else:
+			if player.world.map.id != "map_lantern_cove":
+				await player.enter("skiff")
+			player.answers["Where to?"] = 1
+			await player.enter("skiff")
+			await _the_chase(player)
+			check(GameSession.party.has("tessa"), slot + " has met Tessa")
+		equal(player.problems, PackedStringArray(), slot)
+		player.queue_free()
+		await tree.process_frame
+
+
+func _check_everything_seen(player: ScriptedPlayer, island: String, later: Array[String]) -> void:
 	for id: String in Content.ids("chests"):
-		var chest := Content.chest(id)
-		if Content.map(chest.map).island == "verbena_cay" and id != "ch_vc_05":
+		if Content.map(Content.chest(id).map).island == island and not later.has(id):
 			check(GameSession.used.has(id), id + " was opened")
 	for id: String in Content.ids("maps"):
-		if Content.map(id).island == "verbena_cay":
+		if Content.map(id).island == island:
 			check(player.visited.has(id), id + " was visited")
 
 
@@ -172,25 +227,207 @@ func _after_the_core(player: ScriptedPlayer) -> void:
 	equal(player.world.map.id, "map_cave_landing", "the rope ladder leads down to the landing")
 
 
+# ----- Port Brass --------------------------------------------------------------------------
+
+
+## b06: after the Magpie, over three screens.
+func _the_chase(player: ScriptedPlayer) -> void:
+	equal(player.world.map.id, "map_brass_quay_docks", "the skiff has reached Port Brass")
+	await player.enter("chase_docks")
+	if player.world.map.id == "map_brass_quay_docks":
+		await player.enter("to_plaza")
+	await player.enter("chase_plaza")
+	if player.world.map.id == "map_brass_quay_plaza":
+		await player.enter("to_terraces")
+	await player.enter("chase_terraces")
+	_check_beat("b06")
+
+
+## The inns, the shops and the ways between the three levels, on the evening before the Undertow.
+func _around_the_city(player: ScriptedPlayer) -> void:
+	await player.enter("ribbon_door")
+	await player.use("odalys")
+	await player.enter("to_street")
+	await player.enter("to_hills")
+	await player.use("ch_pb_02")
+	await player.enter("to_city")
+	await player.enter("to_plaza")
+	player.shopping = ["it_mango", "it_aloe_salve", "it_wake_up_bell"]
+	player.bought.clear()
+	await player.use("market_west")
+	check(player.bought.has("it_mango"), "a mango was bought at the market")
+	await player.enter("inn_door")
+	player.answers["orty marks"] = 0
+	await player.use("npc_salt_and_lime")
+	await player.enter("to_plaza")
+	await player.enter("armory_door")
+	player.shopping = ["quilted_vest"]
+	await player.use("npc_brill")
+	await player.use("npc_nettie_brill")
+	await player.enter("to_plaza")
+	await player.enter("to_terraces")
+
+
+## b07, from the Terraces down to the Tide Well and back to the ribbon shop.
+func _through_the_undertow(player: ScriptedPlayer, everything: bool) -> void:
+	await player.enter("to_plaza")
+	player.larder = {"it_mango": 12 if everything else 20}
+	await player.use("market_east")
+	await player.enter("tower_door")
+	await player.use("hatch")
+	await player.enter("cellar")
+	await player.fight_all()
+	await player.enter("to_gears")
+	await player.fight_all()
+	await player.ride(["wheel_1", "wheel_2", "wheel_3", "wheel_4"], Vector2i(41, 23))
+	await player.use("lever_1")
+	await player.ride(["wheel_5"], Vector2i(40, 9))
+	if everything:
+		await player.ride(["wheel_6"], Vector2i(32, 6))
+		await player.use("vault_chest")
+		await player.ride(["wheel_6"], Vector2i(40, 9))
+	await player.fight_all()
+	await player.use("vault_lever")
+	equal(GameSession.dials.get("gear_2", 0), 1, "Tessa pulled the lever that nobody else can reach")
+	await player.ride(["wheel_6", "wheel_7"], Vector2i(20, 5))
+	await player.fight_all()
+	await player.use("lever_3")
+	await player.enter("to_canal")
+	await player.fight_all()
+	if everything:
+		await player.use("ch_pb_04")
+		await player.use("valve_up")
+		await player.use("valve_up")
+		await player.use("ch_pb_05")
+		await player.use("valve_down")
+	else:
+		await player.use("valve_up")
+		player.answers["very red under the hat"] = 1
+	await player.fight_all()
+	await player.use("canal_bell")
+	await player.enter("to_well")
+	await player.enter("boss_line")
+	_check_beat("b07")
+	equal(player.world.map.id, "map_odalys_shop", "there is supper at Odalys's")
+
+
+func _parrot_chorus(player: ScriptedPlayer) -> void:
+	await player.enter("to_street")
+	await player.enter("to_plaza")
+	await player.use("market_west")
+	await player.enter("tower_door")
+	await player.use("npc_professor_chime")
+	await player.enter("to_plaza")
+	await player.enter("to_docks")
+	await player.use("pub_crab")
+	check(GameSession.used.has("crab_fed"), "the crab got its mango")
+	player.answers["The tram hisses"] = 1
+	await player.use("tram")
+	await player.use("washing")
+	await player.enter("to_plaza")
+	await player.enter("guild_door")
+	await player.use("note_three")
+	await player.use("back_door")
+	await player.use("ch_bq_02")
+	await player.enter("to_plaza")
+	await player.enter("tower_door")
+	await player.use("npc_professor_chime")
+	await player.enter("race_start")
+	await player.enter("race_top")
+	check(GameSession.has_flag("sq_clockwork_parrot_chorus_done"), "The Clockwork Parrot Chorus is finished")
+	await player.use("ch_bq_03")
+	await player.enter("to_plaza")
+
+
+func _canopy_race(player: ScriptedPlayer) -> void:
+	await player.use("npc_quill_courier")
+	check(GameSession.has_flag("sq_great_canopy_race_done"), "The Great Canopy Race is won")
+	equal(player.world.map.id, "map_brass_quay_docks", "the jar is at the ferry")
+
+
+## Over the roofs to the tip jar, and back.
+func _city_corners(player: ScriptedPlayer) -> void:
+	await player.use("tram")
+	for jump: String in ["roof_up", "roof_1", "roof_2", "roof_3", "roof_4", "roof_5"]:
+		await player.use(jump)
+	await player.use("ch_bq_01")
+	await player.use("roof_down_far")
+	await player.enter("ribbon_door")
+
+
+## b08: along the Spit to the Last Berth.
+func _to_the_ship(player: ScriptedPlayer) -> void:
+	await player.enter("to_street")
+	await player.enter("to_plaza")
+	await player.enter("to_docks")
+	await player.enter("to_spit")
+	var everything := GameSession.has_flag("sq_great_canopy_race_done")
+	if everything:
+		await player.enter("wreck_smell")
+		await player.use("wreck_dig")
+	await player.enter("to_gullrest")
+	if everything:
+		await player.use("roost_vault")
+		await player.use("npc_lettie")
+		await player.enter("upside_down_door")
+		player.answers["What'll it be?"] = 1
+		await player.use("npc_dogwatch")
+		player.answers.erase("What'll it be?")
+		await player.enter("to_boardwalk")
+	await player.enter("to_yard")
+	if everything:
+		await player.use("ch_gr_01")
+	await player.enter("to_berth")
+	_check_beat("b08")
+	equal(player.world.map.id, "map_windrunner_deck", "everybody is aboard the Windrunner")
+
+
+## A night at the brazier, a visit to Lantern Cove, and new sails.
+func _aboard(player: ScriptedPlayer) -> void:
+	for talk: int in 7:
+		await player.use("brazier")
+	check(GameSession.used.has("camp_dogs"), "every talk at the brazier was heard")
+	await player.enter("hatch")
+	await player.use("bunk_corin")
+	await player.enter("up")
+	player.sail_to = "verbena_cay"
+	await player.use("helm")
+	equal(player.world.map.id, "map_lantern_cove", "the party rows in to Lantern Cove")
+	check(GameSession.used.has("lanterns_proud"), "Gran Odile lit a lantern for each of them")
+	await player.enter("inn_door")
+	await player.use("npc_benno")
+	await player.enter("to_cove")
+	player.answers["Where to?"] = 0
+	await player.enter("skiff")
+	equal(player.world.map.id, "map_windrunner_deck", "the skiff leads back to the ship")
+	player.sail_to = "port_brass"
+	await player.use("helm")
+	equal(player.world.map.id, "map_windrunner_berth", "the ship is back at the Last Berth")
+	GameSession.bag.marks += 300
+	await player.enter("to_yard")
+	await player.use("mags_bellamy")
+	equal(GameSession.dials.get("sails", 0), 1, "the Windrunner has orange sails")
+
+
 func _check_beat(id: String) -> void:
 	for flag: String in Content.beat(id).sets:
 		check(GameSession.has_flag(flag), "%s sets %s" % [id, flag])
 
 
-func _check_end(player: ScriptedPlayer, quests: bool) -> void:
+func _check_end(player: ScriptedPlayer, beat: String, hope: int) -> void:
 	for problem: String in player.problems:
 		check(false, problem)
-	for who: String in ["ellie", "champ", "sophie", "caelen"]:
+	for who: String in Content.beat(beat).party:
 		check(GameSession.party.has(who), who + " is in the party")
 		if not GameSession.party.has(who):
 			continue
-		check(GameSession.party.member(who).level >= FIRST_LEVELS["b05"], "%s is at level %d" % [who, GameSession.party.member(who).level])
+		check(GameSession.party.member(who).level >= FIRST_LEVELS[beat], "%s is at level %d" % [who, GameSession.party.member(who).level])
 	check(GameSession.bag.count_of("core_verbena") == 1, "the core is lent")
-	equal(GameSession.hope(), 10 + (6 if quests else 0), "the Hope Gauge")
+	equal(GameSession.hope(), hope, "the Hope Gauge")
 	check(player.lines > 150, "many lines were read: %d" % player.lines)
 
 
-func _check_save(player: ScriptedPlayer) -> void:
+func _check_save(player: ScriptedPlayer) -> ScriptedPlayer:
 	var flags := GameSession.flags.keys()
 	var marks := GameSession.bag.marks
 	check(GameSession.load_save("auto"), "the autosave loads")
@@ -202,3 +439,4 @@ func _check_save(player: ScriptedPlayer) -> void:
 	await again.begin()
 	equal(again.world.map.id, GameSession.map, "the run goes on where it was")
 	equal(again.problems, PackedStringArray(), "after loading")
+	return again

@@ -64,6 +64,19 @@ func test_every_asset_file_is_listed() -> void:
 		check(listed.has(path) or _is_companion(path, listed), path + " is not in docs/ASSETS.csv")
 
 
+## The code names sounds and tracks by their id alone.
+func test_sounds_in_the_code_exist() -> void:
+	var call_of := RegEx.create_from_string("Sound\\.(play|music)(?:\\.bind)?\\(\"([a-z0-9_]+)\"(?! \\+)")
+	var seen := 0
+	for path: String in find_files("res://scripts", ["gd"]):
+		for found: RegExMatch in call_of.search_all(FileAccess.get_file_as_string(path)):
+			var folder := "sounds" if found.get_string(1) == "play" else "music"
+			var file := "res://assets/%s/%s.ogg" % [folder, found.get_string(2)]
+			check(FileAccess.file_exists(file), "%s plays %s, which does not exist" % [path, file])
+			seen += 1
+	check(seen > 20, "the code plays sounds")
+
+
 ## A .json or .tres of the same name beside a listed picture tells its frames or its tiles.
 static func _is_companion(path: String, listed: Dictionary[String, String]) -> bool:
 	return COMPANIONS.has(path) or (path.get_extension() in ["json", "tres"] and listed.has(path.get_basename() + ".png"))

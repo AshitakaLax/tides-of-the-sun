@@ -1,0 +1,121 @@
+{
+	"bag": {
+		"gear": {},
+		"items": {
+			"it_aloe_salve": 1,
+			"it_coconut_water": 1,
+			"it_golden_mango": 1
+		},
+		"key_items": [
+			"tide_compass",
+			"sun_shield",
+			"core_verbena"
+		],
+		"marks": 559
+	},
+	"flags": [
+		"wild_call_awake",
+		"game_started",
+		"static_seen",
+		"gran_quieted",
+		"compass_points",
+		"pier_saved",
+		"caelen_joined",
+		"shield_glow_1",
+		"siphon_seen",
+		"core_verbena_awake",
+		"kindled_verbena",
+		"gran_cured",
+		"voice_verbena",
+		"core_verbena_lent",
+		"port_brass_open"
+	],
+	"map": "map_lantern_cove",
+	"party": [
+		{
+			"gear": {
+				"armor": "cove_tunic",
+				"weapon": "lantern_branch"
+			},
+			"hp": 21,
+			"id": "ellie",
+			"level": 5,
+			"mp": 8,
+			"xp": 11
+		},
+		{
+			"gear": {
+				"armor": "compass_rose_harness",
+				"weapon": "good_teeth"
+			},
+			"hp": 27,
+			"id": "champ",
+			"level": 5,
+			"mp": 12,
+			"xp": 11
+		},
+		{
+			"gear": {
+				"armor": "sunstone_harness",
+				"weapon": "better_teeth"
+			},
+			"hp": 76,
+			"id": "sophie",
+			"level": 5,
+			"mp": 4,
+			"xp": 11
+		},
+		{
+			"gear": {
+				"armor": "sun_crest_cuirass",
+				"weapon": "squires_sunguard"
+			},
+			"hp": 70,
+			"id": "caelen",
+			"level": 5,
+			"mp": 7,
+			"xp": 27
+		}
+	],
+	"playtime": 2.32478166666667,
+	"quest_steps": {},
+	"saved_at": "2026-12-24 13:27:52",
+	"spawn": "bell",
+	"used": [
+		"b01_open",
+		"brush_north",
+		"brush_south",
+		"brush_middle",
+		"beat:en_tide_slime",
+		"b02_beach",
+		"siro_quiet_first",
+		"wren_met",
+		"b02_gran",
+		"b02_skiff_left",
+		"b03_pier",
+		"cave_steps",
+		"beat:en_stray_crab_bot",
+		"enc_vc_04@14,16",
+		"enc_vc_04@15,11",
+		"gallery_enter",
+		"beat:en_grey_gull",
+		"enc_vc_05@19,30",
+		"moss_1",
+		"enc_vc_05@15,21",
+		"moss_2",
+		"beat:en_wind_imp",
+		"enc_vc_06@25,19",
+		"moss_3",
+		"enc_vc_05@26,12",
+		"ch_vc_04",
+		"enc_vc_06@25,9",
+		"shell_lantern_seen",
+		"well_enter",
+		"clamps_met",
+		"beat:boss_old_clamps",
+		"b04_outside",
+		"b05_home",
+		"first_sailing"
+	],
+	"version": 1
+}

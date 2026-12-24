@@ -1,0 +1,157 @@
+// Gullrest. story/islands/villages/gullrest.md.
+family port_brass gullrest
+music mus_gullrest
+dark_when night
+
+ground
+-------------~~~~~~~~~~~~~~~~~--------------------
+--C----------~~~~~~~~~~~~~~~~~-----------c--------
+--------~~~~~~~~~~~~~~~~~~~~~~~~~~~~--------------
+--------~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~=~~==========~~~~~~~~~~~~~~~~~~~~~
+~~~======~~======~~==========~==========~=======~~
+~~~======~~======~~==========~==========~=======~~
+~~~=============================================~~
+===============================================~~~
+===============================================~~~
+===============================================~~~
+===============================================~~~
+~~~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~===~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~===~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~===~~~~
+~~~~~~~~~~~~~=========~~===~~~~~~~========~===~~~~
+~~~~~~~~~~~~~=========~~===~=====~========~===~~~~
+~~~~~~~~~~~~~=========~~===~=====~========~===~~~~
+~~======~~~====================================~~~
+~~======~~~====================================~~~
+~~======~~~====================================~~~
+~~======~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===~~~~
+~~~~~~~~~~~~~~~----------~~~~~~~~~~~~~~~~~~===~~~~
+~~~~~~~~~~~~----------------~~~~~~~~~~~~~~~===~~~~
+------~~~~~~-----------c----~~---------~~~~===~~~~
+--c---~~~~~~--c---c---------~~-----C---~~~~===~~~~
+------~~~~~~----------------~~---------~~~~===~~~~
+
+objects
+spawn from_spit 44 27 up
+spawn from_yard 2 11 right
+spawn from_upside_down 23 10 down
+exit to_spit 43 29 3 1 map_port_brass_spit from_gullrest if=core_port_brass_lent
+exit to_yard 0 10 1 4 map_bellamy_yard from_gullrest
+exit upside_down_door 23 9 1 1 map_upside_down door
+save gullrest_bell 29 13 2 1 ship_bell
+// North side, from the yard to the sea.
+prop house_small 4 8 5 2 house_small
+stand house_small_lights 4 8 5 2 house_small_lights if=night
+prop house_stern 11 8 6 2 house_stern
+stand house_stern_lights 11 8 6 2 house_stern_lights if=night
+prop upside_down 19 8 9 2 upside_down
+stand upside_down_lights 19 8 9 2 upside_down_lights if=night
+prop perpetua_shrine 31 8 3 1 perpetua_shrine
+person npc_figurehead 32 9 down
+prop lettie_stall 35 8 5 2 lettie_stall
+stand lettie_stall_lights 35 8 5 2 lettie_stall_lights if=night
+person npc_lettie 40 10 left
+prop house_broad 41 8 6 2 house_broad
+stand house_broad_lights 41 8 6 2 house_broad_lights if=night
+// South side.
+prop house_bow 35 18 5 2 house_bow
+stand house_bow_lights 35 18 5 2 house_bow_lights if=night
+prop boat_shed 29 18 3 2 boat_shed
+prop house_low 14 18 5 2 house_small
+stand house_low_lights 14 18 5 2 house_small_lights if=night
+prop timber 19 19 3 1 timber_stack
+// People.
+person npc_two_coats 33 21 down
+person villager_g 14 12 right
+person villager_g-2 21 21 left
+person villager_g-3 44 16 down if=!night
+// The street.
+prop figurehead_lion 34 13 1 1 figurehead_lion
+prop figurehead_heron 9 13 1 1 figurehead_heron
+prop figurehead_mermaid 42 22 1 1 figurehead_mermaid
+prop laundry 17 13 5 1 laundry
+prop net_rack 11 13 3 1 net_rack
+prop floats 37 13 2 1 floats
+prop crab_pots 39 13 2 1 crab_pots
+prop barrels 28 9 1 1 barrels
+prop nest_1 10 9 1 1 nest_box
+prop nest_2 17 9 1 1 nest_box_eggs
+prop gull_1 18 9 1 1 gull_sitting
+prop rope_1 2 9 1 1 rope_coil
+prop anchor 2 13 2 1 anchor
+prop gull_2 6 10 1 1 gull
+prop gull_3 30 9 1 1 gull_b
+prop gull_4 46 13 1 1 gull
+// The lane in the south.
+prop bench 34 22 2 1 bench
+prop crates 11 20 2 1 crates
+prop rope_2 27 20 1 1 rope_coil
+prop nest_3 32 20 1 1 nest_box
+prop gull_5 40 20 1 1 gull_b
+prop gull_6 23 22 1 1 gull
+prop pots 41 20 1 1 orange_basket
+prop floats_2 18 22 2 1 floats
+// The gulls' own island. Only Tessa gets there.
+stand gull_roost 2 21 5 1 gull_roost
+vault roost_vault 11 22 1 1 7 22 tessa if=core_port_brass_lent
+chest ch_gr_02 7 23 if=core_port_brass_lent
+stand nest_4 3 23 1 1 nest_box_eggs
+stand nest_5 5 23 1 1 nest_box
+stand gull_7 2 23 1 1 gull_sitting
+stand gull_8 6 20 1 1 gull_b
+stand gull_9 3 20 1 1 gull
+prop gull_10 15 9 1 1 gull
+stand gull_11 47 9 1 1 gull_sitting
+prop gull_12 45 24 1 1 gull
+prop gull_13 28 18 1 1 gull_sitting
+prop gull_14 21 17 1 1 gull_b
+// Lamps.
+prop lamp_0 42 26 1 1 lantern_post
+stand lamp_0_light 42 26 1 1 lantern_post_lights if=night
+flat lamp_0_shine 41 26 3 2 fire_shine if=night
+prop lamp_1 46 20 1 1 lantern_post
+stand lamp_1_light 46 20 1 1 lantern_post_lights if=night
+flat lamp_1_shine 45 20 3 2 fire_shine if=night
+prop lamp_2 23 20 1 1 lantern_post
+stand lamp_2_light 23 20 1 1 lantern_post_lights if=night
+flat lamp_2_shine 22 20 3 2 fire_shine if=night
+prop lamp_3 27 13 1 1 lantern_post
+stand lamp_3_light 27 13 1 1 lantern_post_lights if=night
+flat lamp_3_shine 26 13 3 2 fire_shine if=night
+prop lamp_4 10 13 1 1 lantern_post
+stand lamp_4_light 10 13 1 1 lantern_post_lights if=night
+flat lamp_4_shine 9 13 3 2 fire_shine if=night
+prop lamp_5 41 13 1 1 lantern_post
+stand lamp_5_light 41 13 1 1 lantern_post_lights if=night
+flat lamp_5_shine 40 13 3 2 fire_shine if=night
+prop lamp_6 33 20 1 1 lantern_post
+stand lamp_6_light 33 20 1 1 lantern_post_lights if=night
+flat lamp_6_shine 32 20 3 2 fire_shine if=night
+prop lamp_7 12 22 1 1 lantern_post
+stand lamp_7_light 12 22 1 1 lantern_post_lights if=night
+flat lamp_7_shine 11 22 3 2 fire_shine if=night
+// On the water.
+stand rowboat_1 39 25 3 1 rowboat
+stand rowboat_2 19 24 3 1 rowboat
+stand rowboat_3 20 16 3 1 rowboat
+stand post_1 42 28 1 1 mooring_gull
+stand post_2 46 28 1 1 mooring_post
+stand post_3 46 25 1 1 mooring_gull
+stand post_4 31 24 1 1 mooring_post
+stand post_5 30 24 1 1 mooring_gull
+stand post_6 8 17 1 1 mooring_gull
+stand post_7 38 16 1 1 mooring_post
+stand post_8 9 24 1 1 mooring_post
+stand post_9 5 15 1 1 mooring_gull
+stand post_10 21 24 1 1 mooring_gull
+stand post_11 48 10 1 1 mooring_gull
+stand post_12 13 15 1 1 mooring_gull
+stand buoy_1 34 26 1 1 buoy
+stand buoy_2 14 25 1 1 buoy_b
+stand buoy_3 48 5 1 1 buoy
+stand buoy_4 48 21 1 1 buoy_b
+stand buoy_5 31 15 1 1 buoy
