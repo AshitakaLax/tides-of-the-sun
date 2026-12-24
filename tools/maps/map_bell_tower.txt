@@ -55,8 +55,8 @@ flat hatch_shut 6 36 2 2 hatch:shut if=!used:tower_hatch
 flat hatch_open 6 36 2 2 hatch:open if=used:tower_hatch
 prop hatch 6 36 2 2 - if=corin_joined,!used:tower_hatch
 prop hatch_before 6 36 2 2 - if=!corin_joined,!used:tower_hatch
-flat pipes_art 8 34 4 2 cellar_pipes
-look pipes 8 35 4 1
+flat pipes_art 9 34 4 2 cellar_pipes
+look pipes 9 35 4 1
 prop barrels 11 38 2 1 old_barrels
 prop candle 4 36 1 1 candle_crate
 flat clockwork_art 1 25 4 2 clockwork
