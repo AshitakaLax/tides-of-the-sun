@@ -175,7 +175,7 @@ def lullaby() -> list[np.ndarray]:
 def coil() -> list[np.ndarray]:
     """Coil: a cable slides in along the ground, winds up three times around the target, lights up and lets go."""
     out = []
-    ys = (50, 37, 24)
+    ys = (52, 42, 32)  # the head stays below the face of the target
 
     def loop(img: np.ndarray, y: float, rx: float, glow: str, start: float, eye: str = "", slope: float = 3) -> None:
         """One turn. With an eye it is the last one: it ends in front, with the head."""
@@ -297,7 +297,7 @@ def roots() -> list[np.ndarray]:
     """The ground opens, five roots break out of it around the target, and slowly they go back to where they slept."""
     out = []
     # foot, bow and tip of each root at its full height, far ones first
-    grown = (((20, 58), (13, 40), (21, 25), (29, 21)), ((45, 58), (52, 38), (44, 22), (36, 19)), ((32, 60), (30, 40), (33, 24), (32, 8)), ((10, 61), (3, 46), (8, 31), (17, 28)), ((54, 61), (62, 47), (57, 33), (48, 31)))
+    grown = (((20, 58), (13, 40), (21, 25), (29, 21)), ((45, 58), (52, 38), (44, 22), (36, 19)), ((32, 61), (30, 52), (34, 44), (31, 35)), ((10, 61), (3, 46), (8, 31), (17, 28)), ((54, 61), (62, 47), (57, 33), (48, 31)))
     wide = (7, 7, 9, 7, 7)
     for i, up in enumerate((0, 0.34, 0.8, 1.0, 1.0, 0.72, 0.3, 0)):
         img = frame()
