@@ -13,4 +13,4 @@ const IDS: Dictionary[String, PackedStringArray] = {
 
 
 static func has(map: String, id: String) -> bool:
-	return IDS.get(Content.map(map).island, PackedStringArray()).has(id.get_slice("-", 0))
+	return IDS.get(Content.map(map).island, PackedStringArray()).has(CastArt.kind_of(id))

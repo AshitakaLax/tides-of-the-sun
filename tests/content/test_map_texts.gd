@@ -23,6 +23,7 @@ func test_maps_can_be_read() -> void:
 		check(Content.has("maps", id), id + " is a map of the design")
 		var map := MapText.read(id)
 		equal(map.problems, PackedStringArray(), id)
+		check(FileAccess.get_file_as_string("res://scenes/maps/%s.tscn" % id).contains("\nid = \"%s\"\n" % id), id + " holds itself")
 		equal(map.size(), Vector2i(Content.map(id).width, Content.map(id).height), id + ": size")
 		check(not map.families.is_empty() and map.music.begins_with("mus_"), id + " has a tile family and music")
 		for condition: String in map.music_when:

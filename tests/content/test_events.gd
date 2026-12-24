@@ -46,6 +46,10 @@ func _check_start(event: StoryEvent, at: String) -> void:
 		"look", "step", "leave":
 			check(Content.has("maps", words[1]), at + event.on)
 			check(_thing_names(words[1]).has(words[2]), at + "nothing is called so: " + event.on)
+		"meet":
+			check(_things(words[1]).any(func(thing: Dictionary) -> bool: return thing["kind"] == "fight"
+					and "%s@%d,%d" % [thing["name"], thing["area"].position.x, thing["area"].position.y] == words[2]),
+					at + "no fight is there: " + event.on)
 		"talk":
 			check(Content.has("npcs", words[1]) or words[1].begins_with("villager_"), at + event.on)
 
@@ -116,7 +120,7 @@ func test_everybody_has_something_to_say() -> void:
 			GameSession.map = id
 			for thing: Dictionary in _things(id):
 				if thing["kind"] == "person" and Conditions.met(thing["if"]):
-					check(_book().find("talk " + thing["name"]) != null, "%s, %s: %s is silent" % [moment["name"], id, thing["name"]])
+					check(_book().find("talk " + CastArt.kind_of(thing["name"])) != null, "%s, %s: %s is silent" % [moment["name"], id, thing["name"]])
 
 
 ## Nobody is in two places at once.

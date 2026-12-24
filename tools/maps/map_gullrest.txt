@@ -66,9 +66,9 @@ stand house_low_lights 14 18 5 2 house_small_lights if=night
 prop timber 19 19 3 1 timber_stack
 // People.
 person npc_two_coats 33 21 down
-person villager_a 14 12 right
-person villager_b 21 21 left
-person villager_a 44 16 down if=!night
+person villager_g 14 12 right
+person villager_g-2 21 21 left
+person villager_g-3 44 16 down if=!night
 // The street.
 prop figurehead_lion 34 13 1 1 figurehead_lion
 prop figurehead_heron 9 13 1 1 figurehead_heron

@@ -964,11 +964,11 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
-[node name="villager_a" type="Sprite2D" parent="Stands"]
+[node name="villager_g" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(232, 208)
 script = ExtResource("5")
-id = "villager_a"
+id = "villager_g"
 kind = "person"
 area = Rect2i(14, 12, 1, 1)
 facing = "right"
@@ -986,11 +986,11 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
-[node name="villager_b" type="Sprite2D" parent="Stands"]
+[node name="villager_g-2" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(344, 352)
 script = ExtResource("5")
-id = "villager_b"
+id = "villager_g-2"
 kind = "person"
 area = Rect2i(21, 21, 1, 1)
 facing = "left"
@@ -1008,11 +1008,11 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
-[node name="villager_a2" type="Sprite2D" parent="Stands"]
+[node name="villager_g-3" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(712, 272)
 script = ExtResource("5")
-id = "villager_a"
+id = "villager_g-3"
 kind = "person"
 area = Rect2i(44, 16, 1, 1)
 condition = "!night"

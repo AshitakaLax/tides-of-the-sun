@@ -268,8 +268,7 @@ func _place(who: String, cell: Vector2i, dir: String) -> void:
 	var walker := find(who)
 	if walker == null:
 		walker = Walker.new(who)
-		# Two of the same kind are told apart by a number: `villager_a`, `villager_a-2`.
-		var name := who.get_slice("-", 0)
+		var name := CastArt.kind_of(who)
 		if CastArt.is_cast(name) or ResourceLoader.exists("res://assets/people/%s.png" % name):
 			walker.set_sheet(CastArt.field(name), 4 if CastArt.is_cast(name) else 12)
 		elif ResourceLoader.exists("res://assets/props/%s.png" % name):

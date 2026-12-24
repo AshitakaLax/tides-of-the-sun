@@ -226,7 +226,11 @@ COAST = {
 }
 RAMPS |= COAST
 for _ramp in COAST.values():
-# Lane "city", Brass Quay: painted plaster, wet cobbles, harbor water, terrace stone, neon.
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# Brass Quay: painted plaster, wet cobbles, harbor water, terrace stone, neon.
 CITY = {
     "wall_coral": ["#6c2b3c", "#c2665c", "#e9967a", "#f9bf9d"],  # anchor: base
     "wall_cream": ["#6d4a48", "#d0ab84", "#f5e3c0", "#fff5de"],  # anchor: base

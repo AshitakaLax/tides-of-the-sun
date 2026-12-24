@@ -537,7 +537,7 @@ func interact() -> void:
 		var before := thing.walker.facing
 		if not is_quieted(thing.id):
 			thing.walker.look_at_point(ellie().position)
-		await play_event("talk " + thing.id)
+		await play_event("talk " + CastArt.kind_of(thing.id))
 		if is_instance_valid(thing) and thing.walker != null and thing.present:
 			thing.walker.look(before)
 	elif thing.kind == "lever":
@@ -587,7 +587,7 @@ func _does_something(thing: MapThing) -> bool:
 		"save", "vault", "lever":
 			return true
 		"person":
-			return has_event("talk " + thing.id)
+			return has_event("talk " + CastArt.kind_of(thing.id))
 	return has_event("look %s %s" % [map.id, thing.id])
 
 
@@ -771,7 +771,7 @@ func _stand_people() -> void:
 	for thing: MapThing in map.things:
 		if thing.kind == "person":
 			thing.walker = Walker.new(thing.id)
-			thing.walker.set_sheet(CastArt.field(thing.id), 12)
+			thing.walker.set_sheet(CastArt.field(thing.id), 4 if CastArt.is_cast(thing.id) else 12)
 			thing.walker.position = thing.position - Vector2(0, 2)
 			thing.walker.look(thing.facing)
 			map.stands.add_child(thing.walker)
