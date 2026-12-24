@@ -206,6 +206,15 @@ func test_dialogue_does_not_cover_ellie() -> void:
 		world.dialogue.choose(2)
 		await tree.process_frame
 		await tree.process_frame
+	# Ellie is near the edge again, but a scene shows something else.
+	world.gather(GameMap.point_of(Vector2i(11, 17)), "up")
+	world.camera = GameMap.point_of(Vector2i(11, 9))
+	world.dialogue.ask("ellie", "neutral", "Look!", PackedStringArray(["Oh."]))
+	await tree.process_frame
+	check((world.dialogue.get_node("Safe/Panel") as Control).get_global_rect().position.y > 120.0, "a scene has the box at the bottom")
+	world.dialogue.choose(0)
+	await tree.process_frame
+	await tree.process_frame
 
 
 func test_a_quest_changes_the_music_of_a_place() -> void:

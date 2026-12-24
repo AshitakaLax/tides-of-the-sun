@@ -565,10 +565,12 @@ func _place_camera() -> void:
 	view.position = -corner.round()
 
 
-## Near the lower edge of a map the box would cover Ellie.
+## Near the lower edge of a map the box would cover Ellie. A scene that moves the camera, and the
+## voyage, are made for a box at the bottom.
 func _place_dialogue() -> void:
 	if dialogue.visible and map != null and not party.is_empty():
-		dialogue.stand_at_top(ellie().position.y + view.position.y > size.y - 72.0)
+		var follows := camera == null and overlay.get_child_count() == 0
+		dialogue.stand_at_top(follows and ellie().position.y + view.position.y > size.y - 72.0)
 
 
 func _show_prompt() -> void:

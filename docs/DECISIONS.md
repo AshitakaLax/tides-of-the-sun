@@ -65,7 +65,7 @@ each milestone, because they also go into its report.
 - **Saves are version 1.** Milestone 0 could not save, so there is nothing older to load. Options are
   kept in a file of their own and hold for every save.
 - **Dialogue longer than three rows is split at a sentence**, so no text is ever cut.
-- **The dialogue box moves to the top** when it would cover Ellie.
+- **The dialogue box moves to the top** when it would cover Ellie, but not while a scene moves the camera.
 
 ### Pictures
 
