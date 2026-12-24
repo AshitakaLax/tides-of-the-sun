@@ -591,3 +591,315 @@ on leave map_fernhollow lift
   goto map_cloud_stair from_lift
   end
   label stay
+
+// ----- The forecourt -----------------------------------------------------------------------
+
+event steps_horizon
+on look map_temple_steps horizon
+  picture ignis_smudge
+  say - - *The sea, and at the very edge of it a smudge with a thread of smoke.*
+  if party:kate kate
+  picture -
+  end
+  label kate
+  say kate thoughtful It's smaller than I thought. That's all right. I'll go *closer*.
+  picture -
+
+event steps_lights
+on look map_temple_steps front_lights
+if core_mistwood_awake
+  say - - *Lamps run along the front of the temple like beads. All of them are lit, and they all agree about it.*
+
+event steps_lights_before
+on look map_temple_steps front_lights
+  say - - *Lamps run along the front of the temple like beads. They flicker one after another, as if they were passing something on that nobody wants to keep.*
+
+event steps_fallen_stone
+on look map_temple_steps fallen_stone
+  say - - *A carved block has come down across the steps. It took a good deal of forest with it.*
+  say caelen neutral If I get my shoulder under it...
+  say sophie calm *Sophie walks past him, puts her head against the stone, and goes for a walk with it.*
+  sound hit_heavy
+  shake 0.6
+  use fallen_stone
+  say caelen embarrassed ...Or that.
+  say sophie big_grin *She would like it to be mentioned that she did not even spill anybody.*
+
+event steps_polite
+on look map_temple_steps polite_statue
+if !used:polite_statue
+  say - - *This statue holds out its hand as if it had been waiting for somebody to take it. It must have been waiting for a while. There is a nest in the crook of its arm.*
+  ask ellie neutral It seems rude just to walk past.
+  option shake Shake its hand
+  option bow Bow
+  option leave Walk past anyway
+  label shake
+  sound mirror_turn
+  use polite_statue
+  say - - *The hand of stone goes down, slowly, and up, and down again. Then the statue steps back a little. Behind it stands a chest.*
+  say caelen gentle_smile What a nice person.
+  end
+  label bow
+  say - - *The statue goes on holding out its hand. It is very patient with beginners.*
+  end
+  label leave
+
+event steps_polite_after
+on look map_temple_steps polite_statue
+  say - - *The statue looks satisfied. Its hand is at its side at last.*
+
+event steps_waterfall
+on look map_temple_steps waterfall
+  say - - *Water falls from a stone lip into a basin. Somebody has carved a cup beside it, and somebody else has worn it smooth.*
+
+event steps_rota
+on look map_temple_steps rota_board
+  say - - *WHOSE TURN IT IS TO SWEEP. The first name is four hundred years old. Beside the last one it says "Amaro, AGAIN".*
+
+// ----- The Hall of Traps -------------------------------------------------------------------
+
+event hall_first_plate
+on look map_temple_hall first_plate
+  say - - *This tile stands a finger's width higher than the others. Around it lies a neat ring of very old dust.*
+  say champ head_tilt *Champ sniffs at the footprints instead. Small boots, a lot of mud, no doubts at all.*
+
+event hall_switch
+on look map_temple_hall hand_switch
+  say - - *A small stone hand in the wall. Somebody has given it five, and now all the tiles lie flat.*
+  if party:kate kate
+  end
+  label kate
+  say kate neutral It's for *going home*. Otherwise you'd have to do the whole thing backward.
+
+event hall_switch_before
+on look map_temple_hall listener
+if !kate_joined
+  say - - *A statue with its head on one side. It looks as if it had been told a great deal lately.*
+
+event hall_listener
+on look map_temple_hall listener
+  say - - *A statue with its head on one side. One could swear that it is waiting for the end of the story.*
+
+event hall_blanket
+on look map_temple_hall blanket
+  say - - *A picnic blanket with volcanoes on it, a jar of pencils, and a tooth. It is not a child's tooth.*
+
+event hall_peel
+on look map_temple_hall mango_peel
+  say - - *A mango peel. There are two sorts of bites in it. One of them went through the stone as well.*
+
+event hall_drawings
+on look map_temple_hall drawings
+  say - - *Drawings of Mount Ignis, spread out on the floor so that the statue can see them.*
+
+event hall_circle
+on look map_temple_hall chalk_circle
+  say - - *A circle of chalk. In it stands: "BISCUIT'S OFFICE. Knock."*
+
+// ----- The Left Hand -----------------------------------------------------------------------
+
+event left_bather
+on look map_temple_left_hand bather
+  say - - *A statue with its feet in the water. For four hundred years nobody has told it that it is time to come out.*
+
+event left_water
+on look map_temple_left_hand clear_water
+  say - - *The water is so clear that the lilies seem to float in the air. Down at the bottom lies a sandal.*
+
+event left_pads
+on look map_temple_left_hand old_pads
+if dial:wheel_2=0
+  say - - *Two rows of lily pads, and only one of them is ever up. Someone has scratched into the stone: "First you, then you."*
+
+event left_pads_after
+on look map_temple_left_hand old_pads
+  say - - *Two rows of lily pads, both of them up. They look a little surprised to meet each other.*
+
+event left_gap
+on look map_temple_left_hand last_gap
+if dial:wheel_3=0
+  say - - *The last piece of the way is missing. On the far side is the door. There is a sun on the stone in front of it, and no light on the sun.*
+
+event left_gap_after
+on look map_temple_left_hand last_gap
+  say - - *Lily pads, a vine bridge, and then the door. From the other side of the wall one can hear singing.*
+
+event left_heavy_wheel
+on look map_temple_left_hand heavy_wheel
+if party:sophie
+  say - - *An old wheel has fallen off its axle, right on top of something. A corner of a chest looks out from below.*
+  say sophie side_eye *Sophie looks at the wheel, and then at everybody else, and sighs. She gets under it and stands up.*
+  sound hit_heavy
+  shake 0.4
+  use wheel_lifted
+  say sophie big_grin *She will hold still for the applause now.*
+
+event left_heavy_wheel_alone
+on look map_temple_left_hand heavy_wheel
+  say - - *An old wheel has fallen off its axle, right on top of a chest. Nobody here can move it. One would have to be about as strong as Sophie.*
+
+// ----- The Right Hand ----------------------------------------------------------------------
+
+event right_dark
+on look map_temple_right_hand dark_depth
+  say - - *It goes down here for longer than one would think. A long way below somebody has left a lamp on.*
+
+event right_curtain
+on look map_temple_right_hand root_curtain
+  say - - *A curtain of roots. Behind it one can feel a draft, and it smells of old wood and brass.*
+
+event right_buds
+on look map_temple_right_hand three_buds
+if dial:wheel_3=0
+  say - - *One seed pod with three buds: a wave, a leaf and a sun. All of them are shut. It seems to want everything at once.*
+
+event right_buds_after
+on look map_temple_right_hand three_buds
+  say - - *One seed pod with three buds: a wave, a leaf and a sun. Each of them turns its head toward its own light.*
+
+event right_mirror
+on look map_temple_right_hand old_mirror
+  say - - *This mirror has grown fast. It has been pointing in the right direction since before there were clocks, and is rather proud of it.*
+
+// ----- The Mural Room and the Tide-Well ----------------------------------------------------
+
+event mural_again
+on look map_temple_mural mural
+  picture sun_key_mural
+  box bottom
+  say - - *Two hands, and two halves of a golden sun. "Given, it opens. Taken, it sleeps."*
+  if core_mistwood_lent calm
+  picture -
+  end
+  label calm
+  say - - *The longer one looks at it, the less it looks as if anybody had been sad about it.*
+  picture -
+
+event mural_rest
+on look map_temple_mural mural_font
+  say - - *Cold, clear water in a stone hand, and a bench that is just long enough for seven. It would be impolite not to sit down.*
+  rest
+  save
+
+event mural_water
+on look map_temple_mural still_water
+  say - - *The water lies so still that there are two murals. In the lower one the hands are reaching up.*
+
+event mural_painter
+on look map_temple_mural painter_mark
+  say - - *Down in the corner is the print of a very small hand, in the same gold as the sun. Somebody was allowed to help.*
+
+event well_siphon
+on look map_temple_well siphon_mark
+if !used:siphon_mistwood
+  say - - *The iron clamp is new. Nothing else in this room is. The needle on its dial shivers, and the hose twitches like something that is swallowing.*
+
+event well_siphon_after
+on look map_temple_well siphon_mark
+  say - - *What is left of the siphon. The mark on the iron is still there: a ship's wheel with an eye in the middle, and the eye struck out.*
+
+event well_pool
+on look map_temple_well amber_pool
+if core_mistwood_awake
+  say - - *Light the color of honey comes up through the water. There are bubbles in it, and each of them seems to have a tiny fern in it.*
+
+event well_pool_before
+on look map_temple_well amber_pool
+  say - - *The water is as dark as tea. Every now and then a light goes on in it, far below, as if someone were dreaming.*
+
+event well_vines
+on look map_temple_well thirsty_vines
+if core_mistwood_awake
+  say - - *The vines have turned around. All of their leaves are looking at the well, and some of them have started to flower out of sheer relief.*
+
+event well_vines_before
+on look map_temple_well thirsty_vines
+  say - - *The vines grow away from the well, up the wall and as far off as they can get. Plants do not do that. Plants *never* do that.*
+
+// ----- High Ceiba --------------------------------------------------------------------------
+
+event ceiba_save
+on look map_high_ceiba ceiba_root
+  say - - *One root of the great tree has grown into a bench. Whoever sits on it can feel the tree breathe, about once an hour.*
+  save
+
+event ceiba_hammock
+on look map_high_ceiba hammock
+  ask - - *A hammock between two roots. "For anybody," it says on a tag, "but shake it out afterward."*
+  option rest Lie down for a while
+  option leave Not now
+  label rest
+  fade out 0.8
+  rest
+  wait 0.8
+  fade in 0.8
+  say - - *The clouds went by underneath. It was very hard to say who was moving.*
+  end
+  label leave
+
+event ceiba_rope
+on look map_high_ceiba tree_rope
+  say - - *A cord goes around the great ceiba with a knot in it for every year that somebody has thanked it. It goes around quite often.*
+
+event ceiba_rail
+on look map_high_ceiba gallery_rail
+  say - - *A railing, worn smooth by elbows. This is where one leans in order to think about the weather.*
+
+event ceiba_rota
+on look map_high_ceiba hall_rota
+  say - - *The list for the week. Under "Mysteries" it says: "none, thank you".*
+
+event ceiba_bell
+on look map_high_ceiba bell_rope
+  say - - *A bell rope with a tag: "Ring if you are lost in the cloud. Somebody will come out and be lost with you."*
+
+event ceiba_beds
+on look map_high_ceiba dry_beds
+  say - - *The beds on this terrace are dry. A bean has been given a little umbrella, for encouragement.*
+
+event ceiba_lift
+on look map_high_ceiba lift_wheel
+  say - - *The upper wheel of the lift, with a bow of wool on it. Tomasa changes the bow every month. Nobody has ever dared to ask why.*
+
+event ceiba_aqueduct_view
+on look map_high_ceiba aqueduct_view
+  say - - *The Old Waterworks lie below the lowest terrace. They grumble like somebody who has been woken before breakfast.*
+
+event ceiba_clouds
+on look map_high_ceiba cloud_sea
+  say - - *A sea of clouds, with other mountains standing in it up to their knees. For a moment it is not at all clear why anybody ever built a harbor.*
+
+// ----- The Old Waterworks ------------------------------------------------------------------
+
+event works_sluice
+on look map_ceiba_aqueduct sluice_gate
+  say - - *The big sluice gate. A boulder is stuck in it, as if the hill had put its thumb there.*
+
+event works_junction_1
+on look map_ceiba_aqueduct junction_1
+  say - - *Stone pipes meet here, and roots have moved in where they meet. A lamp in the wall glows, thinks about it, and goes on glowing.*
+
+event works_junction_2
+on look map_ceiba_aqueduct junction_2
+  say - - *Another place where the pipes meet. Something inside goes* tock*. A little later it goes* tock *again.*
+
+event works_junction_3
+on look map_ceiba_aqueduct junction_3
+  say - - *The roots have tied a bow around this one. It looks deliberate.*
+
+event works_junction_4
+on look map_ceiba_aqueduct junction_4
+  say - - *A small wheel sits on the side of the pipe. It twitches, like a dog that is running in its sleep.*
+  say champ head_tilt *Champ knows how that is.*
+
+event works_window
+on look map_ceiba_aqueduct window
+  say - - *Through the window one can see the gardens from below. All of the beans are looking the other way.*
+
+event works_pipes
+on look map_ceiba_aqueduct old_pipes
+  say - - *Pipes of stone, as wide as a person. Children's names have been scratched inside, as far in as an arm can reach.*
+
+event works_steps
+on look map_ceiba_aqueduct way_out_of_the_water
+  say - - *Three small steps lead out of the water. They have been built for somebody with quite short legs, or for a duck.*

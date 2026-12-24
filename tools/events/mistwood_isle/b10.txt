@@ -225,8 +225,8 @@ once
   camera 13 13 1.8
   say - - *A round room, and in the middle of it a well. Over the well hangs a lump of amber as big as a boat. An iron clamp has bitten into it, and there is a hose, and the hose goes down into the dark.*
   say ellie determined A siphon. That's *three*.
-  say tessa pouting There's the same stamp on it. The same *screws*. Somebody buys these by the box.
-  say - - *Corin looks at the stamp. He looks away again.*
+  say tessa pouting There's that mark on it, too. The ship's wheel, with its eye struck out. It's got the same *screws*. Somebody buys these by the box.
+  say - - *Corin looks at the mark. He looks away again.*
   camera_home 1.0
 
 event b10_boss
