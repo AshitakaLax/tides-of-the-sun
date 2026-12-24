@@ -58,8 +58,14 @@ class CityPage(Page):
         self.loose.append((name, np.vstack([np.hstack(r) for r in rows])))
 
     def light(self, name: str, pictures: list[list[np.ndarray]] | np.ndarray, states: list[str] | None = None) -> None:
-        """A light: neither night nor the Static dims it."""
-        self.thing(name, pictures, states)
+        """A light: neither night nor the Static dims it. Most of such a picture is empty, so rows on
+        top and pairs of columns at the sides are left out: things stand on the middle of their foot."""
+        rows = [[pictures]] if isinstance(pictures, np.ndarray) else pictures
+        while all(not one[:T, :, 3].any() for row in rows for one in row):
+            rows = [[one[T:] for one in row] for row in rows]
+        while all(one.shape[1] > 2 * T and not one[:, :T, 3].any() and not one[:, -T:, 3].any() for row in rows for one in row):
+            rows = [[one[:, T:-T] for one in row] for row in rows]
+        self.thing(name, rows, states)
         self.info["objects"][name]["glow"] = True
 
     def _pack(self) -> None:

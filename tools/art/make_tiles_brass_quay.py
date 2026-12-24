@@ -68,6 +68,7 @@ def waterfront(page: CityPage) -> None:
     page.thing("rowboat", [[harbor.rowboat(ramp, load, f) for f in range(4)]
                            for ramp, load in (("wall_coral", "oars"), ("wall_mint", "flowers"), ("blue", "pots"))], ["oars", "flowers", "pots"])
     page.thing("quay_wall", [[harbor.quay_wall(f) for f in range(4)]])
+    page.thing("quay_end", [[harbor.quay_wall(f)[:, 32:] for f in range(4)]])
     page.thing("gutter", [[harbor.gutter_across(r, f) for f in range(4)] for r in harbor.DYES.values()], list(harbor.DYES))
     page.thing("dye_in_water", [[harbor.dye_in_water(f) for f in range(4)]])
     page.thing("gutter_down", [[harbor.gutter_down(r, f) for f in range(4)] for r in harbor.DYES.values()], list(harbor.DYES))
@@ -80,7 +81,9 @@ def waterfront(page: CityPage) -> None:
 def square(page: CityPage) -> None:
     page.thing("fountain", [[market.fountain(f) for f in range(3)]])
     page.thing("mosaic", market.mosaic())
-    page.thing("alley", market.alley())
+    page.thing("courtyard", market.courtyard())
+    page.thing("rooftops", market.rooftops("a"))
+    page.thing("rooftops_b", market.rooftops("b"))
     for name in ("fruit", "fish", "brass", "cloth"):
         stall = getattr(market, "stall_" + name)
         page.thing("stall_" + name, [[stall(False)], [stall(True)]], ["lively", "neat"])
@@ -92,7 +95,6 @@ def square(page: CityPage) -> None:
     page.thing("tram_tunnel", day)
     page.light("tram_tunnel_lit", lights)
     page.thing("rails_bend", market.rails("bend"))
-    page.thing("rails_bend_left", market.rails("bend_left"))
     page.thing("rails", market.rails("across"))
     page.thing("painted_wall", [[things.painted_wall("bare")], [things.painted_wall("record")]], ["bare", "record"])
     for name in market.NEON:
@@ -130,7 +132,9 @@ def small_things(page: CityPage) -> None:
         page.thing(name, things.creeper(columns, rows, spots, ramp, seed))
     page.thing("cellar_door", things.cellar_door())
     page.thing("barrels", things.barrels())
-    page.thing("painted_steps", things.painted_steps(4))
+    page.thing("painted_steps", things.painted_steps(5, 4))
+    page.thing("tram_stop", things.tram_stop())
+    page.thing("buffer_stop", things.buffer_stop())
     page.thing("balustrade", things.balustrade())
     page.thing("puddle_big", things.puddle(True))
     page.thing("puddle", things.puddle(False))

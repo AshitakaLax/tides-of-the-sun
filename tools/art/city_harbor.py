@@ -387,21 +387,27 @@ def spout(ramp: str, frame: int) -> np.ndarray:
 
 
 def dye_in_water(frame: int) -> np.ndarray:
-    """Where the gutters end: three ribbons of color that will not mix, out into the bay."""
-    img = pixel.new(64, 48)
-    for i, (name, x0) in enumerate((("bougain", 6), ("coral_gold", 26), ("blue", 46))):
-        r = RAMP[name]
+    """Where the gutters end: they fall down the quay wall, and three ribbons of color that will not mix
+    run out into the bay."""
+    img = pixel.new(64, 64)
+    for i, name in enumerate(("bougain", "coral_gold", "blue")):
+        r, x0 = RAMP[name], 5 + i * 16
+        for y in range(13):  # the fall
+            for k in range(6):
+                pixel.put(img, x0 + k, y, r[1] if k == 5 else r[3] if (y - frame * 3 + k * 5) % 11 < 3 and k in (1, 3) else r[2])
+        pixel.rect(img, x0 - 2 + frame % 2, 13, 9, 1, SEA[4])
+        pixel.rect(img, x0 - 1 - frame % 2, 14, 9, 1, r[3])
         for y in range(48):
             t = y / 47
-            sway = round(3 * np.sin((y + frame * 3 + i * 9) / 7.0) * (0.3 + t))
-            wide = 9 - round(4 * t)
+            sway = round(3 * np.sin((y + frame * 3 + i * 9) / 7.0) * min(1.3, y / 9) * (0.3 + t))
+            wide = 8 - round(3 * t)
             for k in range(wide):
-                x = x0 + sway + k
+                x = x0 - 1 + sway + k
                 if t > 0.45 and (x + y + frame) % 2 and t > 0.45 + ((x * 5 + y * 3) % 7) / 14:
                     continue
                 if t > 0.9 and (x + y) % 3:
                     continue
-                pixel.put(img, x, y, r[2] if (k > 1 and (y + frame * 2 + k) % 9 > 1) else palette.mix(r[2], SEA[3], 0.45))
+                pixel.put(img, x, y + 15, r[2] if (k > 1 and (y + frame * 2 + k) % 9 > 1) else palette.mix(r[2], SEA[3], 0.45))
     return img
 
 

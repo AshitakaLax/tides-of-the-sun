@@ -319,31 +319,55 @@ def roof_front(night: bool, columns: int, look: str) -> np.ndarray:
     for x in range(5, f.w - 4, 8):
         pixel.rect(rim, x, 2, 1, 2, WHITE[2])
     layers = [f.plaster(1, 2, f.w - 2, 46, wall, 9, bare=((f.w - 16, 12),)), f.layer(rim)]
-    door = 1 if columns < 6 else columns // 2
-    for c in range(columns):
-        x = c * 16 + 8
-        if c == door:
-            layers += [f.door(x - 7, 22, 25, 14, shutters), f.step(x - 10, 20, 2), f.lamp(x + 10, 20)]
-        elif c != door + 1 and c % 2 == (door + 1) % 2 or c == door + 2 and c < columns - 1:
-            layers.append(f.sash(x - 6, 17, 12, 15, shutters, box=blossom if c % 3 else "", dark=c % 4 == 1, who="cat" if c == 2 else ""))
+    door, windows = {4: (22, (45,)), 6: (50, (18, 81)), 7: (56, (19, 90))}[columns]
+    layers += [f.door(door - 7, 22, 25, 14, shutters), f.step(door - 10, 20, 2), f.lamp(door + 11 if columns > 4 else 6, 20)]
+    for i, x in enumerate(windows):
+        layers.append(f.sash(x - 6, 17, 12, 15, shutters, box=blossom if i == 0 else "", dark=i == 1 and columns == 6, who="cat" if i == 1 and columns == 7 else ""))
     return f.done(layers)
 
 
-def alley() -> np.ndarray:
-    """The gap between two roofs, seen from above: a lane so narrow that the washing dries in the shade."""
-    f = Town(3, 5)
-    img, w = f.blank(), RAMP["umber"]
-    pixel.rect(img, 0, 0, 48, 80, w[1])
-    for y in range(3, 80, 5):
-        pixel.rect(img, 0, y, 48, 1, w[0])
-        for x in range((y % 2) * 5, 48, 10):
-            pixel.rect(img, x, y - 4, 1, 4, w[0])
-    pixel.rect(img, 0, 0, 48, 3, w[0])
-    pixel.rect(img, 0, 76, 48, 1, WALL[4])
-    pixel.rect(img, 0, 77, 48, 2, WALL[2])
-    pixel.rect(img, 0, 79, 48, 1, WALL[0])
-    layers = [img, f.barrel(4, 66), f.barrel(15, 67), f.grid(".1111.\n122221\n122221\n1.22.1", {"1": IRON[1], "2": IRON[2]}, 30, 70),
-              f.washing(0, 40, 47, 42, "s.D.k", 5)]
+def courtyard() -> np.ndarray:
+    """The yard between two flat roofs, with an awning over it that somebody light can land on. Nobody
+    gets in from the street: the cart has stood in front since spring."""
+    f = Town(7, 5)
+    img, w = f.blank(), RAMP["wall_cream"]
+    back = blend(w[1], w[0], 0.45)
+    pixel.rect(img, 0, 0, f.w, f.h, back)
+    pixel.rect(img, 0, 0, f.w, 5, blend(w[0], RAMP["umber"][0], 0.35))
+    pixel.rect(img, 0, 0, 5, f.h, blend(w[0], RAMP["umber"][0], 0.2))
+    pixel.rect(img, 0, 68, f.w, 12, COB[1])
+    for y in (70, 74):
+        for x in range((y % 8) // 2, f.w, 7):
+            pixel.rect(img, x, y, 5, 2, blend(COB[1], COB[2], 0.6))
+    pixel.rect(img, 0, 66, f.w, 2, blend(w[0], w[1], 0.2))
+    pixel.rect(img, 0, 78, f.w, 1, WALL[4])
+    pixel.rect(img, 0, 79, f.w, 1, WALL[1])
+    layers = [img, f.sash(14, 40, 11, 15, "wall_mint", box="coral_pink", dark=True), f.door(48, 40, 26, 14, "wall_coral"), f.sash(86, 40, 11, 15, "wall_mint", curtain="red"),
+              f.washing(5, 33, 107, 33, "s.D.c.r.S.t.C.k", 4), f.creeper([(4, 44, 6), (6, 54, 5), (3, 62, 4), (108, 46, 5), (107, 57, 6)], "bougain", 3),
+              f.barrel(4, 64), f.pot(84, 62, "coral_gold")]
+    cart = f.blank()
+    pixel.rect(cart, 24, 61, 24, 3, TIMBER[3])
+    pixel.rect(cart, 24, 64, 24, 5, TIMBER[2])
+    for x in range(26, 48, 5):
+        pixel.rect(cart, x, 64, 1, 5, TIMBER[1])
+    layers += [f.limb([(48, 66), (58, 74)], [2.4, 2], "timber"), f.layer(cart), f.brass_gear(31, 72, 5, 8, 0, "timber"), f.brass_gear(42, 72, 5, 8, 0, "timber"),
+               _heap(f, [(26, 58, "coral_gold"), (31, 58, "coral_gold"), (36, 58, "amber"), (41, 58, "coral_gold"), (29, 55, "amber"), (34, 55, "coral_gold"), (38, 55, "coral_gold")]),
+               f.grid("k..k..\nkkkk..\nkYkY.k\nkkkk.k\n.kkkk.\n.k.k..", {"k": RAMP["hair_black"][2], "Y": AMBER[3]}, 95, 72)]
+    return f.done(layers)
+
+
+def rooftops(side: str) -> np.ndarray:
+    """The roofs of the street below, seen over a parapet: what lies south of a wall that high."""
+    f = Town(8, 3)
+    img = f.blank()
+    pixel.rect(img, 0, 0, f.w, f.h, blend(RAMP["umber"][0], RAMP["umber"][1], 0.5))
+    layers = [f.layer(img, line=False)]
+    if side == "a":
+        layers += [f.chimney(20, 2, 8, 14), f.tiles(-6, 58, 8, 50, 6), f.tiles(62, 134, 14, 52, 10), f.chimney(100, 4, 8, 16),
+                   f.grid("..33.\n..3kb\n2333.\n.223.\n..1..", {"2": RAMP["steel"][2], "3": WHITE[3], "1": RAMP["steel"][1], "k": RAMP["wood"][0], "b": RAMP["coral_gold"][2]}, 84, 9)]
+    else:
+        layers += [f.tiles(-8, 38, 14, 52, 6), f.tiles(42, 100, 6, 50, 9), f.chimney(76, 0, 8, 14), f.tiles(104, 140, 12, 52, 7),
+                   f.creeper([(40, 26, 5), (39, 35, 5), (42, 43, 5)], "coral_gold", 2)]
     return f.done(layers)
 
 
@@ -453,9 +477,9 @@ def tram_tunnel(night: bool) -> np.ndarray:
     pixel.paint(img, dome(21, 64), WALL[3])
     pixel.paint(img, dome(20, 64), "#2b2233")
     pixel.paint(img, dome(16, 64), "#1d1a2e")
-    for x in (21, 41):
+    for x in (27, 37):  # as far apart as the rails in the street, and in the middle of the arch
         pixel.rect(img, x, 44, 1, 20, IRON[1])
-        pixel.rect(img, x + 1, 44, 1, 20, IRON[0])
+        pixel.rect(img, x - 1, 44, 1, 20, IRON[0])
         pixel.rect(img, x, 54, 1, 10, IRON[3])
     layers = [f.layer(img), f.board(17, 2, 30, 9, "wall_cream", "3.33.3.33.33.3.3.33.3\n33.3.33.3.33.33.3.33.\n3.33.3.33.3.33.3.33.3", {"3": RAMP["blue"][1]}), f.lamp(29, 12)]
     return f.done(layers)

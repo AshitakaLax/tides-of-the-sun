@@ -23,7 +23,7 @@ def lamp_post(night: bool) -> np.ndarray:
 
 def tower_tribute(frame: int) -> np.ndarray:
     """What the city put on its tower once the birds sang again: a ring of glass feathers full of light."""
-    f = Town(3, 15)
+    f = Town(3, 2)
     img = f.blank()
     p, c, a = RAMP["neon_pink"], RAMP["neon_cyan"], AMBER
     for k in range(9):
@@ -362,7 +362,7 @@ def weather_vane(frame: int) -> np.ndarray:
     """A brass hare that runs with the wind."""
     f = Town(1, 3)
     turn = (0, 1, 0, -1)[frame]
-    hare = "b....bb.\n.b..b...\n.bbbbbb.\nbbbbbbkb\n.bbbbb..\nb.b..b.b"
+    hare = ".....b.b\n.....bb.\n.bbb.bkb\nbbbbbbb.\n.bbbbb..\nb.....b."
     img = f.grid(hare, {"b": BRASS[2], "k": BRASS[0]}, 4 + turn, 8)
     return f.done([f.limb([(8, 46), (8, 12)], [2.4, 2], "iron"), f.limb([(3, 19), (13, 19)], [1.6, 1.6], "iron"), img, f.limb([(8, 45), (8, 42)], [7, 4], "wall_white")])
 
@@ -371,7 +371,7 @@ def roof_garden() -> np.ndarray:
     """Beans on strings, and a chair with a hat on it."""
     f = Town(2, 2)
     layers = [f.limb([(x, 29), (16, 4)], [1.8, 1.4], "timber") for x in (3, 11, 21, 29)]
-    layers += [f.creeper([(8, 15, 5), (15, 9, 5), (22, 16, 5), (12, 21, 4), (21, 24, 4)], "wall_white", 6)]
+    layers += [f.creeper([(8, 15, 5), (15, 9, 5), (22, 16, 5), (12, 21, 4), (21, 24, 4)], "red", 3)]
     box = f.blank()
     pixel.rect(box, 2, 26, 28, 5, RAMP["roof"][2])
     pixel.rect(box, 2, 26, 28, 1, RAMP["roof"][3])
@@ -438,7 +438,7 @@ def balustrade() -> np.ndarray:
     return img
 
 
-LETTERS = {"T": "###\n.#.\n.#.\n.#.\n.#.", "E": "###\n#..\n##.\n#..\n###", "S": ".##\n#..\n.#.\n..#\n##.", "A": ".#.\n#.#\n###\n#.#\n#.#", "!": "#\n#\n#\n.\n#"}
+LETTERS = {"T": "###\n.#.\n.#.\n.#.\n.#.", "E": "###\n#..\n##.\n#..\n###", "S": "###\n#..\n###\n..#\n###", "A": ".#.\n#.#\n###\n#.#\n#.#", "!": "#\n#\n#\n.\n#"}
 
 
 def painted_wall(state: str) -> np.ndarray:
@@ -533,16 +533,36 @@ def puddle(big: bool) -> np.ndarray:
     return img
 
 
-def painted_steps(rows: int) -> np.ndarray:
-    """Tiles set into the risers of a stair: every step another color."""
-    f = Town(3, rows)
+def painted_steps(columns: int, rows: int) -> np.ndarray:
+    """Tiles set into the risers of a stair: every second step has a color of its own."""
+    f = Town(columns, rows)
     img = f.blank()
-    colors = ("wall_coral", "coral_gold", "wall_mint", "harbor", "wall_rose")
-    for k, y in enumerate(range(2, f.h, 4)):
-        r = RAMP[colors[k % 5]]
-        pixel.rect(img, 0, y, f.w, 2, r[2])
-        for x in range((k % 2) * 3, f.w, 6):
-            pixel.rect(img, x, y, 2, 1, WHITE[3])
-            pixel.put(img, x + 3, y + 1, r[1])
-        pixel.rect(img, 0, y + 1, f.w, 1, blend(r[2], r[1], 0.6))
+    colors = ("wall_coral", "coral_gold", "wall_mint", "wall_rose")
+    for k, y in enumerate(range(2, f.h, 8)):
+        r = RAMP[colors[k % 4]]
+        pixel.rect(img, 8, y, f.w - 16, 1, r[2])
+        pixel.rect(img, 8, y + 1, f.w - 16, 1, blend(r[2], r[1], 0.7))
     return img
+
+
+def tram_stop() -> np.ndarray:
+    """A round plate on a pole: here it stops, if it feels like it."""
+    f = Town(1, 3)
+    plate = f.blank()
+    far = np.hypot(f.xx + 0.5 - 8, f.yy + 0.5 - 9)
+    pixel.paint(plate, far < 7, RAMP["wall_mint"][2])
+    pixel.paint(plate, (far < 7) & (f.xx + f.yy < 13), RAMP["wall_mint"][3])
+    pixel.paint(plate, far < 5.4, RAMP["wall_cream"][3])
+    tram = f.grid("..33..\n222222\n2w2w22\n222222\n.k..k.", {"3": BRASS[2], "2": RAMP["wall_coral"][1], "w": WHITE[3], "k": IRON[0]}, 5, 6, line=False)
+    return f.done([f.limb([(8, 46), (8, 14)], [2.6, 2.2], "iron"), f.limb([(8, 46), (8, 44)], [6, 4], "iron"), f.layer(plate), tram], (10, 46.6, 6, 1.4))
+
+
+def buffer_stop() -> np.ndarray:
+    """Where the rails end. Painted by the same hand as the tram."""
+    f = Town(1, 2)
+    img = f.blank()
+    for y in range(12, 20):
+        for x in range(1, 15):
+            stripe = (x + y) // 4 % 2
+            pixel.put(img, x, y, RAMP["red"][2] if stripe else WHITE[3])
+    return f.done([f.limb([(4, 30), (4, 20)], [3, 3], "timber"), f.limb([(12, 30), (12, 20)], [3, 3], "timber"), f.layer(img)], (9, 30.6, 6, 1.4))

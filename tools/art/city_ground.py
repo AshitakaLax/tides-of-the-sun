@@ -52,13 +52,11 @@ def setts(variant: int) -> np.ndarray:
 
 def slabs(variant: int) -> np.ndarray:
     """Worn square flags, laid corner to corner."""
-    seam, soft = mix(PAVE[2], PAVE[1], 0.5), mix(PAVE[2], PAVE[3], 0.5)
+    seam = mix(PAVE[2], PAVE[1], 0.5)
     img = ground.flat(PAVE[2])
     for y in range(T):
         for x in range(T):
             a, b = (x + y) % T, (x - y) % T
-            if (x // 8 + y // 8 + variant) % 4 == 0 and a > 0:
-                pixel.put(img, x, y, soft)
             if a == 0 or b == 0:
                 pixel.put(img, x, y, seam)
     marks = (((3, 8), (12, 7)), ((8, 3), (9, 13)), ((13, 9), (2, 7)), ((8, 11), (7, 4)))[variant]
@@ -100,8 +98,6 @@ def treads(variant: int = 0) -> np.ndarray:
         pixel.rect(img, 0, y + 2, T, 1, mix(WALL[2], WALL[3], 0.3))
         pixel.rect(img, 0, y + 3, T, 1, WALL[1])
         pixel.rect(img, (y * 3 + 2 + variant * 5) % 13, y + 1, 3, 1, WALL[4])
-        pixel.rect(img, (y * 5 + 7 + variant * 3) % 12, y + 3, 4, 1, WALL[0])
-        pixel.put(img, (y * 7 + 3) % T, y + 1, WALL[2])
     return img
 
 
