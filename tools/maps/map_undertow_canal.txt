@@ -6,8 +6,8 @@
 //   2 high    south bank, middle quay, west quay, north-west ledge with ch_pb_05
 // Two pairs of valves, one on each side of the water, so nobody is ever stuck. No floor touches the bed but the
 // stairs and the tunnel, and both are farther from a valve than the party is long.
-// `looters` is the second enc_pb_06, the one on the north bank: Tessa can talk them out of it. The two tiles
-// below them are free.
+// `looters` is the second enc_pb_06, the one on the north bank: Tessa can talk them out of it. The trigger of that
+// name lies in the way past them, and once the name is used, they are gone. The two tiles below them are free.
 family undertow_clockworks
 music mus_undertow
 levels canal_water canal_low canal canal_high
@@ -134,7 +134,8 @@ fight enc_pb_05 10 23
 fight enc_pb_05 22 18 if=dial:canal_water=0
 fight enc_pb_05 5 5
 fight enc_pb_06 16 3
-fight enc_pb_06 30 5
+fight enc_pb_06 30 5 if=!used:looters
+trigger looters 29 7 1 1 if=!used:looters
 
 prop loot_a 31 4 2 1 crates
 prop loot_b 29 4 1 1 loot
