@@ -279,7 +279,7 @@ def _sung(f: float, n: int, vel: float, who: str, mouth: Mouth, air: float, atta
 
 def hum(f: float, n: int, vel: float) -> np.ndarray:
     """Somebody hums with closed lips, so most of the sound comes through the nose."""
-    return _sung(f, n, vel, "hum", ((270, 1.0, 1.0), (560, 1.6, 0.5), (1050, 3.0, 0.2), (2300, 3.0, 0.16)),
+    return _sung(f, n, vel, "hum", ((270, 1.0, 1.0), (560, 1.6, 0.5), (1050, 3.0, 0.3), (2300, 3.0, 0.24)),
                  0.03, 0.055, 13)
 
 

@@ -13,6 +13,8 @@ from motifs import MISTWOOD_TUNE, VERBENA_CHORDS
 from score import Channel, Part, Song, bass, chords, drums, hold, pick, rest, tune
 
 SEEDS = {"x": ("shake", 0.9), "o": ("brush", 0.5)}
+HANDS = {"P": ("claps", 1.0), "p": ("claps", 0.5)}
+SKINS = {"L": ("low", 1.0), "l": ("low", 0.6), "H": ("open", 0.85), "h": ("tap", 0.5), "S": ("slap", 0.8)}
 
 # Frogs, sixteen signs to the bar. 0 and 1 are fat frogs on the ground, who take the second and the
 # fourth beat, where a drummer would have the snare. 7 and 8 are tree frogs with two notes each.
@@ -99,4 +101,74 @@ def mus_mistwood() -> Song:
     return s
 
 
-SONGS = (mus_mistwood,)
+def mus_fernhollow() -> Song:
+    """The tune of the forest around a cooking pot. Somebody hums it, and everybody has hands."""
+    s = Song("mus_fernhollow", 104, -2, "B flat major", "intro 2, A 8, A' 8, B 8 (the flute tells a story), "
+             "C 8 (hum and clap in turn), A'' 8, coda 2", {
+                 "singer": Channel("hum", 0, 0.05, 0.3, True),
+                 "others": Channel("hum", -5, -0.4, 0.35, True),
+                 "flute": Channel("flute", -4, 0.4, 0.4, True),
+                 "guitar": Channel("nylon_guitar", -8, -0.3, 0.15),
+                 "chop": Channel("marimba", -12, 0.5, 0.2),
+                 "log": Channel("log_drum", -6, 0.0, 0.08),
+                 "claps": Channel("drums", -8, -0.5, 0.25),
+                 "drum": Channel("drums", -10, 0.2, 0.15),
+             }, swing=0.1, echo_time=0.216)
+
+    step, dance = "....P.......P.P.", "P..P..P...P.P..."
+    beat, last = "L..hh.H.l.hhH.h.", "L..hh.H.LhH.SSS."
+
+    def supper(text: str, bars: int, clap: str = step, fill: str = last) -> dict[str, Part]:
+        h = chords(text)
+        return {"guitar": pick(h, "0 2 1 3 1 2 1 3", "E3").short("1").accents("x..x..x.", "1/2", 1.15, 0.85),
+                "chop": pick(h, "x 1 x 2 x 1 2 x", "E4").short("1/2"),
+                "log": bass(h, "R..R..5...R.5...", "G2", "1/4").short("1"),
+                "claps": drums(clap, HANDS, bars), "drum": drums(beat, SKINS, bars, fill=fill)}
+
+    hummed = tune(MISTWOOD_TUNE).up(-12)
+    s.add("C | C", intro=True, claps=drums(dance, HANDS, 2), drum=rest(1) + drums(beat, SKINS, 1),
+          log=rest(1) + supper("C", 1)["log"])
+    a = VERBENA_CHORDS
+    s.add(a, **supper(a, 8), singer=hummed,
+          flute=rest(3) + tune("-:2 G5:.5 B5:.5 D6:1 | C6:1 -:3 | -:4 | -:4 | -:1 G5:.5 E5:.5 G5:1 -:1").vel(0.8))
+    s.add(a, **supper(a, 8, "....P.......P.P. ....P..P....P..."), singer=hummed, others=tune(
+        """E3:.5 G3:.5 C4:1.5 G3:.5 E4:1 | F3:.5 A3:.5 A3:1.5 C4:.5 F4:1 | E4:2.5 C4:.5 G3:1 | B3:3 -:1 |
+        A3:.5 C4:.5 E4:1.5 E4:.5 C5:1 | A4:1.5 F4:.5 C4:1 F4:1 | E4:1 G4:1 F4:1.5 D4:.5 | E4:3 -:1"""),
+        flute=rest(3) + tune("""-:1 G5:.5 A5:.5 B5:.5 G5:.5 D5:1 | -:4 | -:4 | -:4 | -:1 G5:.5 A5:.5 G5:.5 E5:.5 C5:1""")
+        .vel(0.8))
+
+    # A story buys a bowl of supper. The flute tells one, and the table says mm-hm
+    b = "F | C | F | G | Am | Em | F | G"
+    tale = supper(b, 8, "................ ........P...P...")
+    tale["drum"] = drums("l..hh...l.h.h...", SKINS, 8, fill="l..hh.H.LhH.SSS.")
+    s.add(b, **tale, flute=tune(
+        """C6:.5 A5:.5 C6:.5 D6:.5 C6:1 A5:1 | G5:.5 E5:.5 G5:.5 A5:.5 G5:2 | A5:.5 F5:.5 A5:.5 B5:.5 C6:1 D6:1 |
+        B5:1.5 A5:.5 G5:1 -:1 | E6:.5 C6:.5 A5:.5 C6:.5 E6:1 D6:.5 C6:.5 | B5:.5 G5:.5 E5:.5 G5:.5 B5:2 |
+        C6:.5 A5:.5 F5:.5 A5:.5 C6:.5 D6:.5 C6:.5 A5:.5 | D6:1 B5:1 G5:1 -:1"""),
+        singer=tune("""-:4 | -:2 E4:1 C4:1 | -:4 | -:2 D4:1 B3:1 | -:4 | -:2 G4:1 E4:1 | -:2 A4:1 F4:1 | G4:3 -:1"""),
+        others=tune("""-:4 | -:2 C4:1 G3:1 | -:4 | -:2 B3:1 G3:1 | -:4 | -:2 E4:1 B3:1 | -:2 F4:1 C4:1 | D4:3 -:1"""))
+
+    # One bar of humming, one bar of hands. The spoons are down, so nobody can say no
+    c = "C | C | F | C | Am | D7 | G | G7"
+    h = chords(c)
+    quiet, loud = "........P.......", "P..P..P.P.P.PPP."
+    s.add(c, singer=tune("""C4:.5 E4:.5 G4:1 E4:.5 G4:.5 A4:1 | G4:1 -:3 | A4:.5 C5:.5 A4:1 F4:.5 A4:.5 G4:1 | E4:1 -:3 |
+        C5:.5 C5:.5 E4:1 A4:.5 C5:.5 B4:1 | A4:1 -:3 | B4:1 D5:1 B4:1 G4:1 | F4:1 G4:1 B4:1 -:1"""),
+        others=tune("""-:4 | E4:1 -:3 | -:4 | C4:1 -:3 | A4:.5 A4:.5 C4:1 E4:.5 A4:.5 G4:1 | F#4:1 -:3 | G4:1 B4:1 G4:1 D4:1 |
+        D4:1 D4:1 G4:1 -:1"""),
+        claps=(drums(quiet, HANDS, 1) + drums(loud, HANDS, 1)) * 3 + drums(step, HANDS, 1) + drums("P...P...P.P.P.P.", HANDS, 1),
+        drum=drums("L.....h.l.....h. L..hS.hhL.hhSSS.", SKINS, 8, 16, fill="L..hS.hhLhHhSSS."),
+        log=bass(h, "R..R..5.....R... R...............", "G2", "1/4").short("1"),
+        guitar=pick(h, "0 2 1 3 1 2 1 3 0 x x x x x x x", "E3").short("1"))
+
+    s.add(a, **supper(a, 8, dance), singer=hummed, others=tune(
+        """C4:1 G3:1 C4:1 E4:1 | C4:2 A3:1 C4:1 | E4:2 C4:1 E4:1 | B3:1 D4:1 B3:1 -:1 | A3:1 C4:1 E4:1 A4:1 |
+        F4:2 A3:1 C4:1 | E4:1 E4:1 G4:1 F4:1 | E4:3 -:1"""),
+        flute=tune("""-:1 G5:.5 C6:.5 E6:1 D6:1 | C6:2 A5:1 C6:1 | -:1 C6:.5 D6:.5 E6:2 | D6:.5 B5:.5 G5:.5 B5:.5 D6:1 -:1 |
+        C6:1 A5:1 E5:1 A5:1 | A5:.5 C6:.5 F6:1 C6:1 A5:1 | E6:1 C6:1 B5:1 D6:1 | E6:1 D6:.5 C6:.5 G5:1 -:1"""))
+    s.add("C | G7", claps=drums(dance, HANDS, 2), drum=drums(beat, SKINS, 2, fill=last),
+          log=supper("C | G7", 2)["log"], guitar=supper("C | G7", 2)["guitar"])
+    return s
+
+
+SONGS = (mus_mistwood, mus_fernhollow)
