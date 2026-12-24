@@ -37,12 +37,6 @@ def each(legs: dict[str, list[str]], change) -> dict[str, list[str]]:
     return {side: [change(grid) for grid in grids] for side, grids in legs.items()}
 
 
-def longer(grid: str) -> str:
-    """Legs one row longer at the top."""
-    rows = grid.strip("\n").split("\n")
-    return "\n".join([rows[0], *rows])
-
-
 def sober(p: Person) -> Person:
     """The same person without a smile or a song, for the Quieted and the Stilled."""
     return replace(p, heads={facing: grid.replace("T", "a").replace("O", "b") for facing, grid in p.heads.items()})
@@ -722,7 +716,8 @@ HANNA = Person(
 
 # Salt and Lime -------------------------------------------------------------------------------------
 # Brothers with one inn and one mustache each. Salt is long and white, Lime is short, round and green.
-# From every side they look at each other, and both point.
+# From the front and the back they glare at each other and point; from the side Lime shakes a finger at
+# his brother's back.
 
 SALT = Person(
     heads={"down": """
@@ -1211,10 +1206,14 @@ DOGWATCH = Person(
 .bbkkkkjjkkkkbb.
 .ba.hhkhhkhg.ba.
 """},
-    ink=ink(digits(1, "white"), {"6": RAMP["steel"][1], "7": RAMP["steel"][2], "8": RAMP["steel"][3], "9": RAMP["iron"][3], "v": RAMP["wood"][3]}, skin="skin_brown", hair="hair_black", main="iron", second="cream",
+    ink=ink(digits(1, "white"),
+            {"6": RAMP["steel"][1], "7": RAMP["steel"][2], "8": RAMP["steel"][3], "9": RAMP["iron"][3], "v": RAMP["wood"][3]},
+            skin="skin_brown", hair="hair_black", main="iron", second="cream",
             third="slate", leather="umber", metal="brass", wood="wood"),
     legs=PEG, head_y=1, body_y=12, bob=SWAY,
-    carry={"down": [(LADLE, 1, 10, "over"), ("bb\nba", 1, 17, "over")], "left": [(LADLE, 0, 13, "over"), ("bb\nbahh", 1, 18, "over")], "up": [("\n".join(row[::-1] for row in LADLE.strip("\n").split("\n")), 12, 10, "over")]})
+    carry={"down": [(LADLE, 1, 10, "over"), ("bb\nba", 1, 17, "over")],
+           "left": [(LADLE, 0, 13, "over"), ("bb\nbahh", 1, 18, "over")],
+           "up": [("\n".join(row[::-1] for row in LADLE.strip("\n").split("\n")), 12, 10, "over")]})
 
 
 # Lettie Spindrift ----------------------------------------------------------------------------------
@@ -1429,14 +1428,16 @@ PERPETUA = """
 ......wwvv......
 .....xwwwvv.....
 """
-PERPETUA_INK = ink({"1": RAMP["driftwood"][0], "6": RAMP["oilskin"][2], "5": RAMP["oilskin"][3], "R": RAMP["paint_coral"][2]}, skin="driftwood", main="tide", metal="iron", wood="wood")
-PERPETUA_INK |= dict(zip("mno", (RAMP["driftwood"][1], RAMP["driftwood"][2], RAMP["driftwood"][3]))) | dict(zip("abc", (RAMP["driftwood"][1], palette.mix(RAMP["driftwood"][2], RAMP["driftwood"][3], 0.6), "#ece0c4")))
+PERPETUA_INK = ink({"1": RAMP["driftwood"][0], "6": RAMP["oilskin"][2], "5": RAMP["oilskin"][3], "R": RAMP["paint_coral"][2]},
+                   skin="driftwood", main="tide", metal="iron", wood="wood")
+PALE_WOOD = "#ece0c4"
+PERPETUA_INK |= dict(zip("mno", RAMP["driftwood"][1:4])) | {"a": RAMP["driftwood"][1], "b": palette.mix(RAMP["driftwood"][2], RAMP["driftwood"][3], 0.6), "c": PALE_WOOD}
 
 
 def figurehead() -> list[list[np.ndarray]]:
     img = pixel.new(walker.W, walker.H)
     pixel.grid(img, 0, 0, PERPETUA, PERPETUA_INK)
-    whole = pixel.outline(img, palette.LINE_OF | {pixel.rgb("#ece0c4"): RAMP["driftwood"][0], pixel.rgb(PERPETUA_INK["b"]): RAMP["driftwood"][0]})
+    whole = pixel.outline(img, palette.LINE_OF | {pixel.rgb(PALE_WOOD): RAMP["driftwood"][0], pixel.rgb(PERPETUA_INK["b"]): RAMP["driftwood"][0]})
     return [[walker.faded(whole, mood)] * (1 if mood == "stilled" else 5) for mood in townsfolk.MOODS for _ in walker.FACINGS]
 
 
@@ -1620,7 +1621,7 @@ xwwwwwwv
 """, 0, 14, "over")]})
 
 
-# A dock hand: broad, flat cap, bare forearms like hams, a rope across his chest.
+# A dock hand: broad, flat cap, bare forearms like hams, a coil of rope on his shoulder.
 
 ROPE = """
 .4554.
@@ -1801,7 +1802,7 @@ DYER = Person(
            "up": [(YARN, 0, 11, "over"), (HANK.format("2", "3", "1"), 0, 12, "over"), (HANK.format("y", "Y", "z"), 13, 12, "over")]})
 
 
-# A runner of the Couriers, nine years old. The cap is a size too large and the parcel is three.
+# A runner of the Couriers, nine years old. The cap is a size too large and the parcel is three sizes too large.
 
 RUNNER = Person(
     heads={"down": """
@@ -1899,7 +1900,7 @@ vvvvvv66vvvvvv
 """, 1, 12, "over")]})
 
 
-# A salvager of Gullrest in a patched oilskin, with the day's finds in a sack: a pipe and half a cog.
+# A salvager of Gullrest in a patched oilskin, with the day's finds in a sack and a green pipe sticking out of it.
 
 SACK = """
 ..uut..
