@@ -301,7 +301,7 @@ def man_voice(f: float, n: int, vel: float) -> np.ndarray:
 def stone_hum(f: float, n: int, vel: float) -> np.ndarray:
     """Old cables in old stone still carry sunlight. A tone that comes and goes without an edge."""
     t, out = times(n), np.zeros(n)
-    for cents, level in ((-3.5, 0.8), (3.0, 1.0)):
+    for cents, level in ((-3.5, 0.35), (1.0, 1.0)):
         base = f * 2 ** (cents / 1200)
         for k, strength in enumerate((1, 0.5, 0.3, 0.12, 0.1, 0.03, 0.04), 1):
             if f * k < 5000:

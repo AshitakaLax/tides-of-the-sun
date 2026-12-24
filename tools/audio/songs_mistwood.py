@@ -8,9 +8,10 @@ And Kate never takes a breath.
 from __future__ import annotations
 
 from dataclasses import replace
+from fractions import Fraction
 
-from motifs import MISTWOOD_TUNE, VERBENA_CHORDS
-from score import Channel, Part, Song, bass, chords, drums, hold, pick, rest, tune
+from motifs import HOME, HOME_RETURN, MISTWOOD_TUNE, VERBENA_CHORDS
+from score import Channel, Note, Part, Song, bass, chords, drums, hold, pick, pitch, rest, tune
 
 SEEDS = {"x": ("shake", 0.9), "o": ("brush", 0.5)}
 HANDS = {"P": ("claps", 1.0), "p": ("claps", 0.5)}
@@ -217,4 +218,84 @@ def mus_high_ceiba() -> Song:
     return s
 
 
-SONGS = (mus_mistwood, mus_fernhollow, mus_high_ceiba)
+# What the temple has kept: Ellie's four notes, a walk around them, and the way back. The five tones all
+# belong to the one chord the stones hold.
+TEMPLE_TUNE = f"""{HOME} G5:.5 E5:1 C6:1 | D6:1.5 C6:.5 A5:2 | G5:1 E5:.5 G5:.5 D5:2 | E5:1.5 G5:.5 C6:2 |
+    A5:1 C6:.5 A5:.5 G5:1 E5:1 | {HOME_RETURN} -:1"""
+# For each note of it the time around, 1 to 4, when it first falls
+TEMPLE_DROPS = "231 2431 341 2441 231 24431 2313 2"
+
+
+def drops(time: int) -> Part:
+    """The tune of the temple as far as it has fallen by now.
+
+    A drop that is new comes down in the wrong octave and finds its place the next time. The fourth time
+    all of them are there, and all are at home.
+    """
+    notes, first = tune(TEMPLE_TUNE), TEMPLE_DROPS.replace(" ", "")
+    assert len(first) == len(notes.notes)
+    fallen = []
+    for note, turn in zip(notes.notes, map(int, first)):
+        if turn == time < 4:
+            note = replace(note, pitch=note.pitch + (12 if note.pitch < 81 else -12), velocity=0.85)
+        if turn <= time:
+            fallen.append(note)
+    return Part(tuple(fallen), notes.length)
+
+
+def bounce(note: str, late: str) -> Part:
+    """A drop that jumps on the stone, each time lower and sooner. One bar, begun `late` beats in."""
+    at, out = Fraction(late), []
+    for gap, strength in (("3/4", 0.9), ("1/2", 0.65), ("3/8", 0.48), ("1/4", 0.34), ("1/8", 0.24)):
+        out.append(Note(at, Fraction(gap), pitch(note), strength))
+        at += Fraction(gap)
+    assert at <= 4
+    return Part(tuple(out), Fraction(4))
+
+
+def mus_temple() -> Song:
+    """The stones hold one chord. Drops fall into it, a few at first, until they turn out to be a tune."""
+    s = Song("mus_temple", 63, 1, "D flat major", "intro 2, then the same 8 bars four times: 7, 14, 21 and 27 notes", {
+        "right_hand": Channel("marimba", 0, 0.3, 0.55, True),
+        "left_hand": Channel("marimba", -6, -0.4, 0.5, True),
+        "box": Channel("music_box", -9, 0.5, 0.7, True),
+        "water": Channel("drip", -14, -0.8, 0.9),
+        "stone_1": Channel("stone_hum", -9, -0.1, 0.3),
+        "stone_2": Channel("stone_hum", -10, 0.5, 0.3),
+        "stone_3": Channel("stone_hum", -12, -0.6, 0.3),
+        "stone_4": Channel("stone_hum", -13, 0.7, 0.3),
+    }, echo_time=0.357, room=2.4)
+
+    # Four stones take turns, so that the chord never stops and never begins
+    stones = {"stone_1": tune("C3:12 -:4 | A2:12 -:4")}
+    for i, (name, tones) in enumerate((("stone_2", "G3 E3"), ("stone_3", "D4 E4"), ("stone_4", "A4 G4")), 1):
+        one, two = (pitch(t) for t in tones.split())
+        stones[name] = Part((Note(Fraction(4 * i), Fraction(12), one), Note(Fraction(4 * i + 16), Fraction(12), two)),
+                            Fraction(32))
+    held = "C69 | C69 | C69 | C69 | C69/A | C69/A | C69/A | C69"
+
+    # The chord stands in the middle of its turn, as it does when the loop comes round to here
+    s.add("C69/A | C69/A", intro=True, stone_1=tune("A2:4 -:4"), stone_2=tune("E3:8"),
+          stone_3=Part((Note(Fraction(0), Fraction(12), pitch("E4")),), Fraction(8)),
+          stone_4=Part((Note(Fraction(4), Fraction(12), pitch("G4")),), Fraction(8)), water=tune("-:4 | -:2.25 E6:1.75"))
+
+    # At first the left hand only lets a drop bounce now and then. Later it begins to rock
+    alone = rest(2) + bounce("G4", "3/2") + rest(2) + bounce("A4", "2") + rest(1) + tune("-:2 C4:2")
+    twice = rest(1) + bounce("A4", "2") + rest(1) + tune("C4:2 G4:2 | -:4") + bounce("E4", "2") + tune("A3:2 E4:2 | -:4")
+    rocking = tune("""C4:1.5 G4:2.5 | C4:1.5 A4:2.5 | C4:1.5 G4:2.5 | C4:1.5 E4:2.5 | A3:1.5 E4:2.5 | A3:1.5 G4:2.5 |
+        A3:1.5 E4:1.5 G4:1 | C4:1.5 G4:.5 E4:2""")
+    dancing = tune("""C4:.75 G4:.75 E4:1 G4:.5 C4:1 | C4:.75 A4:.75 E4:1 A4:.5 G4:1 | C4:.75 G4:.75 E4:1 G4:.5 A4:1 |
+        C4:.75 G4:.75 E4:1 C4:.5 G4:1 | A3:.75 E4:.75 G4:1 E4:.5 A4:1 | A3:.75 G4:.75 E4:1 A4:.5 G4:1 |
+        A3:.75 E4:.75 G4:1 E4:.5 G4:1 | C4:.75 G4:.75 E4:.5 C4:2""")
+    water = (tune("-:4 | -:3.25 A5:.75 | -:4 | -:4 | -:1.75 E6:2.25 | -:4 | -:4 | -:2.75 G5:1.25"),
+             tune("-:4 | -:4 | -:.75 D6:3.25 | -:4 | -:4 | -:2.25 G6:1.75 | -:4 | -:4"),
+             tune("-:4 | -:4 | -:4 | -:3.25 E6:.75 | -:4 | -:4 | -:4 | -:1.75 A5:2.25"),
+             tune("-:4 | -:4 | -:4 | -:4 | -:4 | -:4 | -:4 | -:3.25 D6:.75"))
+    box = (None, None, rest(6) + tune("A6:1.5 G6:.5 D6:1.5 E6:.5 | C6:3 -:1").vel(0.7), tune(TEMPLE_TUNE).up(12).vel(0.8))
+    for i, left in enumerate((alone, twice, rocking.vel(0.8), dancing.vel(0.85))):
+        extra = {} if box[i] is None else {"box": box[i]}
+        s.add(held, **stones, right_hand=drops(i + 1), left_hand=left, water=water[i], **extra)
+    return s
+
+
+SONGS = (mus_mistwood, mus_fernhollow, mus_high_ceiba, mus_temple)
