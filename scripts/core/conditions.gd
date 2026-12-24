@@ -1,0 +1,71 @@
+class_name Conditions
+extends RefCounted
+## Answers short lists of conditions, as maps and scenes write them:
+##
+##     static_seen,!core_verbena_lent      a flag is set, another is not
+##     used:mouth_log                      something on a map was used
+##     quest:sq_runaway_shell_bots=2       exactly two steps are done; `>=` means at least
+##     party:champ   item:it_mango         somebody is with us, something is in the bag
+##     marks:10   map:map_old_mill         at least that much money, standing on that map
+##     by_scene                            never: a scene brings it into play itself
+
+
+static func met(list: String) -> bool:
+	for word: String in list.split(",", false):
+		var wanted := not word.begins_with("!")
+		if _is_true(word.trim_prefix("!")) != wanted:
+			return false
+	return true
+
+
+## The words of a list that mean nothing, for the content checks.
+static func problems(list: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for word: String in list.split(",", false):
+		word = word.trim_prefix("!")
+		var name := word.get_slice(":", 1)
+		var known := false
+		match word.get_slice(":", 0) if word.contains(":") else "":
+			"":
+				known = word == "by_scene" or Content.index().flags.has(word)
+			"used":
+				known = name != ""
+			"quest":
+				known = Content.has("quests", name.replace(">=", "=").get_slice("=", 0)) and name.contains("=")
+			"marks":
+				known = name.is_valid_int()
+			"map":
+				known = Content.has("maps", name)
+			"party":
+				known = Content.has("characters", name)
+			"item":
+				known = Content.has("items", name) or Content.has("key_items", name) or Content.has("gear", name)
+		if not known:
+			out.append(word)
+	return out
+
+
+static func _is_true(word: String) -> bool:
+	if word == "by_scene":
+		return false
+	if not word.contains(":"):
+		return GameSession.has_flag(word)
+	var name := word.get_slice(":", 1)
+	match word.get_slice(":", 0):
+		"used":
+			return GameSession.used.has(name)
+		"quest":
+			var quest := name.replace(">=", "=").get_slice("=", 0)
+			var steps: int = GameSession.quest_steps.get(quest, -1)
+			var wanted := name.get_slice("=", 1).to_int()
+			return steps >= wanted if name.contains(">=") else steps == wanted
+		"marks":
+			return GameSession.bag.marks >= name.to_int()
+		"map":
+			return GameSession.map == name
+		"party":
+			return GameSession.party.member(name) != null
+		"item":
+			return GameSession.bag.count_of(name) > 0
+	push_error("Unknown condition " + word)
+	return false

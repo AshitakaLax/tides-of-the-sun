@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CharacterDef" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="3"]
 
 [sub_resource type="Resource" id="4"]
 script = ExtResource("1")
@@ -29,7 +29,7 @@ used = "b20 to b22"
 change = "Current look, sitting pressed against Ellie in every scene"
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("2")
+script = ExtResource("3")
 max_hp = 86.0
 max_mp = 8.0
 strength = 14.0
@@ -39,7 +39,7 @@ resistance = 8.0
 speed = 7.0
 
 [sub_resource type="Resource" id="9"]
-script = ExtResource("2")
+script = ExtResource("3")
 max_hp = 15.0
 max_mp = 1.1
 strength = 2.3
@@ -49,7 +49,7 @@ resistance = 1.2
 speed = 0.5
 
 [resource]
-script = ExtResource("3")
+script = ExtResource("2")
 id = "sophie"
 display_name = "Sophie"
 role = "Tank and armor breaker"

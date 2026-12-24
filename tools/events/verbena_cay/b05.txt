@@ -1,0 +1,110 @@
+// b05. A Voice for the Road. story_canon.md Part 2, villages/lantern_cove.md sections 8 and 11.
+
+event b05_home
+on enter map_lantern_cove
+if core_verbena_awake,!gran_cured
+once
+  title b05
+  music -
+  gather
+  sound bell_harbor
+  camera 28 18 1.6
+  say - - *Every lantern in the bay is lit. Everybody is talking at once. Somebody is shouting, and it is about soup.*
+  say gran_odile - Blast and *barnacles!* Who let me burn an empty pot?
+  camera 15 18 1.2
+  walk ellie 15 18
+  gather
+  place gran_odile 24 18 left
+  walk gran_odile 17 18 110
+  music mus_verbena_cay
+  say ellie joyful_tears Gran!
+  say - - *Gran Odile hugs Champ. Then she hugs Sophie. Then she hugs Ellie, for a good deal longer.*
+  say gran_odile - You've sand on your feet.
+  say ellie joyful_tears Yes, Gran.
+  say gran_odile - Wipe them.
+  say ellie joyful_tears *Yes*, Gran.
+  look gran_odile caelen
+  say gran_odile - And who's this, dripping on my pier?
+  act caelen bow 1.0
+  say caelen embarrassed Caelen, ma'am. I'm so sorry. It's mostly tide pool.
+  walk bastian 26 18 80
+  say bastian - He's mine. ...He held up the landing, I hear.
+  say caelen embarrassed Only the one beam.
+  say bastian - Hm.
+  say gran_odile - Then he'll be hungry. Table. All of you. Nobody explains anything until after the pudding.
+  fade out 0.8
+  place gran_odile 28 17 down
+  place ellie 29 18 up
+  place champ 31 18 up
+  place sophie 32 18 up
+  place caelen 30 18 up
+  place bastian 32 15 down
+  camera 30 17 0.1
+  fade in 0.8
+  say - - *Supper is long and loud and has three kinds of pie. The pudding comes. The pudding goes.*
+  say gran_odile - Now. That crystal. We call it the core, and the core wakes for kindness. It always has. My mother told me so, and hers told her.
+  say ellie neutral So we didn't do anything clever.
+  say gran_odile - You did something *kind*, which is harder. Now the well's warm again. But the sea's dimming everywhere, child. Not only here.
+  say - - *On Ellie's shawl the needle has moved again. It points straight out, over open water.*
+  say ellie worried Gran, it's pointing at the whole ocean.
+  say gran_odile - Then that's where it's needed. A well stays warm for a season without its core. Long enough to go and see. So take it.
+  say ellie worried I can't take that! It's yours. It's the *village's*. What if I lose it?
+  say gran_odile - Take a core, and it goes cold as a stone. Give it, and it stays warm. That's the whole of the law, and there isn't any more.
+  say gran_odile - I'm not losing it, child, I'm lending it. There's a difference, and the core knows.
+  give core_verbena
+  say - - *It is the size of a mango, and it hums. Ellie puts it in her fishing basket, on top of the socks.*
+  fade out 0.6
+  sound hit_light
+  wait 0.4
+  sound hit_light
+  say - - *While Ellie packs, Caelen mends the hinge on Gran's front door. He is very thorough. Afterward the door opens both ways, and also a little bit up.*
+  say gran_odile - That's worse than it was. ...I like him.
+  place gran_odile 13 18 left
+  place ellie 12 19 right
+  place champ 11 18 down
+  place sophie 14 20 left
+  place caelen 11 20 right
+  place bastian 16 18 left
+  camera 13 18 0.1
+  fade in 0.6
+  say gran_odile - I'll not have it said I sent you off hungry, unlit, or in the wrong shoes. Hold still. My mother taught me this.
+  say - - *She takes the compass in both hands and speaks into it, the way you would speak into somebody's ear.*
+  say gran_odile - "Come home when you're ready. The door's open."
+  sound save_bell
+  say - - *The compass chimes once. It has kept the words.*
+  say ellie crying It's *you*. It sounds like you.
+  say gran_odile - Well, I should hope so. Now you've a voice from home. You'll meet others, if you listen. Look after them.
+  say - - *She strikes a match. Out in the bay, beside Maren's and Tomas's, a third blue lantern begins to burn.*
+  say gran_odile - Your lantern's lit by somebody else, never by yourself. There. Now you're lent to the sea, too.
+  say ellie joyful_tears I'll bring everything back. The core, and Mama and Papa. And the basket.
+  say bastian - ...The boy. He'll tell you he's fine. He is very truthful. Watch for the pause.
+  say caelen neutral I'm fine.
+  wait 0.8
+  say caelen embarrassed ...I'm a little nervous.
+  fade out 0.8
+  beat b05
+  tell Ellie carries a First Voice. The Hope Gauge in the Journal counts the people who are with you. Helping someone on the way makes it rise.
+  tell The skiff can now cross the fog. She is at the end of the pier whenever you are ready.
+  goto map_lantern_cove bell
+
+event skiff_choice
+on leave map_lantern_cove skiff
+if core_verbena_lent
+  ask ellie neutral Where to?
+  option landing The cave landing
+  option sea Out through the fog, to Port Brass
+  option stay Not yet
+  label landing
+  goto map_cave_landing from_cove
+  end
+  label sea
+  ask caelen neutral Is everybody ready? It may be a while before we see this pier again.
+  option go Ready. Let's go!
+  option stay Not quite yet
+  label go
+  sail
+  use first_sailing
+  goto map_lantern_cove bell
+  tell Port Brass is in sight! The story goes on there in the next version of the game. Your saves are kept. Until then, the cay is yours.
+  end
+  label stay

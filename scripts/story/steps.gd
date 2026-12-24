@@ -1,0 +1,54 @@
+class_name Steps
+extends RefCounted
+## The steps an event can take, and the words each one needs. A `?` marks a word that may be
+## missing. `text` is the rest of the line, which the builder moves to text/events.po.
+##
+## People are named by id. `party` means everyone who walks with Ellie. Places are cells.
+
+const KNOWN: Dictionary[String, Array] = {
+	# Talking
+	"say": ["who", "mood", "text"],
+	"tell": ["text"],
+	"ask": ["who", "mood", "text"],
+	"option": ["label", "text"],
+	# Order
+	"label": ["label"], "jump": ["label"], "end": [],
+	"if": ["condition", "label"],
+	"wait": ["seconds"],
+	# Waits until nobody has touched anything for that long. Any key or tap leads to the label.
+	"still": ["seconds", "label"],
+	# People
+	"place": ["who", "col", "row", "dir"],
+	"hide": ["who"],
+	"walk": ["who", "col", "row", "speed?"],
+	"look": ["who", "dir"],
+	"emote": ["who", "emote"],
+	"act": ["who", "animation", "seconds?"],
+	"gather": [],
+	# The picture
+	"camera": ["col", "row", "seconds"],
+	"camera_home": ["seconds"],
+	"fade": ["way", "seconds?"],
+	"shake": ["seconds"],
+	"drain": ["amount", "seconds"],
+	"heal_land": ["col", "row", "seconds"],
+	"effect": ["effect", "col", "row"],
+	"title": ["beat"],
+	# Sound
+	"sound": ["sound"], "music": ["music"],
+	# The game
+	"flag": ["flag"], "beat": ["beat"], "use": ["name"], "join": ["who"],
+	"give": ["item", "count?"], "take": ["item", "count?"], "earn": ["marks"],
+	"pay": ["marks"], "open": ["chest"],
+	"quest": ["quest", "steps"],
+	"battle": ["fight", "how?"],
+	"goto": ["map", "spawn"],
+	"sail": [],
+	"rest": [], "tea": ["hp"], "respawn": [],
+	"shop": ["shop"], "inn": ["settlement"], "save": [],
+	"call": ["event"],
+}
+## Steps that may run beside the next one, when `with` is written before them.
+const BESIDE: PackedStringArray = ["walk", "act", "emote", "camera", "camera_home", "fade", "shake", "drain",
+		"heal_land", "effect"]
+const EMOTES: PackedStringArray = ["surprise", "question", "dots", "heart", "sweat", "note", "anger", "sleep"]

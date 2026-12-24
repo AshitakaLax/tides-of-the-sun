@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_lantern_cove"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_net_and_needle"
 display_name = "Net and Needle"
 kind = "interior"
@@ -16,6 +16,6 @@ width = 12
 height = 10
 island = "verbena_cay"
 settlement = "lantern_cove"
-links = Array[ExtResource("1")]([SubResource("3")])
+links = Array[ExtResource("2")]([SubResource("3")])
 description = "general shop"
 source = "story/islands/villages/lantern_cove.md"

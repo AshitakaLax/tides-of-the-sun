@@ -6,6 +6,8 @@ extends RefCounted
 const INDEX_PATH := "res://data/index.tres"
 
 static var _index: ContentIndex
+## Godot forgets a resource when nobody holds it, so everything loaded once is held here.
+static var _loaded: Dictionary[String, Resource] = {}
 
 
 static func index() -> ContentIndex:
@@ -94,4 +96,7 @@ static func _fetch(kind: String, id: String) -> Resource:
 	if not has(kind, id):
 		push_error("No %s called '%s'" % [kind, id])
 		return null
-	return load("res://data/%s/%s.tres" % [kind, id])
+	var path := "res://data/%s/%s.tres" % [kind, id]
+	if not _loaded.has(path):
+		_loaded[path] = load(path)
+	return _loaded[path]

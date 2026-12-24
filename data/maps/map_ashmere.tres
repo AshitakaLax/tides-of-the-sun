@@ -1,22 +1,22 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_ember_ridge"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_outer_slopes"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_ashmere_school"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_ashmere"
 display_name = "Ashmere"
 kind = "town"
@@ -24,6 +24,6 @@ width = 30
 height = 55
 island = "mount_ignis"
 settlement = "ashmere"
-links = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+links = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5")])
 description = "street, market square, wall that Kate climbs"
 source = "story/islands/villages/ashmere.md"

@@ -1,24 +1,24 @@
 [gd_resource type="Resource" script_class="SettlementDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b17"
 state = "signaling"
 from_flag = "free_roam_open"
 visible_change = "a faint SOS light visible from the open sea"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "after sq_sunken_lighthouse"
 state = "lit"
 from_flag = "sq_sunken_lighthouse_done"
 visible_change = "the great lamp clears a permanent patch of fog on the world map"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b19 to b29"
 state = "behind the party"
 from_flag = "point_of_no_return"
@@ -26,14 +26,14 @@ until_flag = "world_awake"
 visible_change = "from the beach at Mount Ignis one small light still shows to the north, and goes out during b22 with the rest"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b30"
 state = "free"
 from_flag = "sun_key_released"
 visible_change = "Gerald has a tomato"
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("2")
 id = "last_light_rock"
 display_name = "Last Light Rock"
 island = "obsidian_channel"
@@ -48,5 +48,5 @@ service_notes = Dictionary[String, String]({
 "save": "the logbook",
 "shop": "none. Eudora gives one it_storm_broth, once"
 })
-states = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6")])
+states = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6")])
 source = "story/islands/villages/last_light_rock.md"

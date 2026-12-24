@@ -38,6 +38,11 @@ func show(node: Node) -> Node:
 
 
 func clean_up() -> void:
+	clean_up_nodes()
+
+
+## Takes away what is on the screen, for a test that looks at several.
+func clean_up_nodes() -> void:
 	for node: Node in _nodes:
 		if is_instance_valid(node):
 			node.free()

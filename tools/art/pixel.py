@@ -87,6 +87,58 @@ def over(base: np.ndarray, top: np.ndarray, x: int = 0, y: int = 0) -> None:
     base[y0:y1, x0:x1][solid] = part[solid]
 
 
+def outline(img: np.ndarray, line_of: dict[tuple[int, int, int], str], fallback: str = "#2f1b2e") -> np.ndarray:
+    """A copy with a one-pixel line around the picture, in the dark shade of whatever it touches."""
+    out = img.copy()
+    solid = img[..., 3] > 0
+    for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1)):  # an earlier side is painted over by a later one
+        edge = shift(solid, dx, dy) & ~solid
+        for y, x in zip(*np.nonzero(edge)):
+            near = tuple(int(v) for v in img[y - dy, x - dx, :3])
+            put(out, int(x), int(y), line_of.get(near, fallback))
+    return out
+
+
+INNER = 128  # alpha of a line that shows only where the layer covers another one
+
+
+def inner_line(img: np.ndarray, line_of: dict[tuple[int, int, int], str]) -> np.ndarray:
+    """A layer whose outline separates it from what lies beneath, but adds nothing outside the figure."""
+    out = outline(img, line_of)
+    out[(img[..., 3] == 0) & (out[..., 3] > 0), 3] = INNER
+    return out
+
+
+def stack(layers: list[np.ndarray], line_of: dict[tuple[int, int, int], str]) -> np.ndarray:
+    """Layers from back to front, then one outline around the whole figure."""
+    out = np.zeros_like(layers[0])
+    for layer in layers:
+        show = (layer[..., 3] == 255) | ((layer[..., 3] == INNER) & (out[..., 3] > 0))
+        out[show] = layer[show]
+        out[show, 3] = 255
+    return outline(out, line_of)
+
+
+def move(img: np.ndarray, dx: int, dy: int) -> np.ndarray:
+    out = np.zeros_like(img)
+    over(out, img, dx, dy)
+    return out
+
+
+def flip(img: np.ndarray) -> np.ndarray:
+    return img[:, ::-1].copy()
+
+
+def sheet(rows: list[list[np.ndarray]], columns: int) -> np.ndarray:
+    """Frames in a grid without gaps. Short rows end in empty frames."""
+    h, w = rows[0][0].shape[:2]
+    out = new(w * columns, h * len(rows))
+    for r, row in enumerate(rows):
+        for c, frame in enumerate(row):
+            over(out, frame, c * w, r * h)
+    return out
+
+
 def save(img: np.ndarray, path: str | Path, scale: int = 1) -> None:
     """Writes an indexed PNG. Entry 0 is transparent when the picture has clear pixels."""
     path = Path(path)

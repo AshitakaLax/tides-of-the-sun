@@ -1,0 +1,132 @@
+// Windmill Rise. story/islands/villages/windmill_rise.md section 2.
+family verbena_cay windmill_rise
+music mus_verbena_cay
+// Champ follows the smell of mint.
+music_when mus_theme_dogs quest:sq_runaway_shell_bots=1
+
+ground
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+T^^^^^^^^^TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+T#########,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T
+T#########,,,,,,,,,,,,,,,f,,,,,,,,,,,,,,,,,,T
+T#########,,,,,,,,;;,,,,,,,,,,,,,,,,,,,,,,,,T
+T#########,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T
+T#########,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,P,T
+T,,,,:,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T
+T,,,,:,,,,,,,,,,,,,,,,,,;,,,,,:,,,,,,,,,,,,,T
+T,,,,:,,,,,,::,,f,,,,,,,,,,,,,:,,,,,,,,,,,,,T
+T,,,,:,,,,,,::,,,,,,,,,,,,,,,,:,,,,,,,,,,,,,T
+T,,,,:,,,,,,:::::::::::::::::::::::::::,,,;,T
+T,,,,:,,,,,,,,,,,,,,,::,,,,,,,,,,,,,,::,,,,,T
+T,,P,:,,,ff,,,,,,,,,,::,,,,,,,,,,,,,,::,,,,,T
+T,,,,:,,,,,,,,,,,,,,,::,,,,,,,,,,,,,,::,,,,,T
+T,,,,:,,,,,R,,,,,,,,,::,,,,,,,,,,,,,,::,,,R,T
+T,,,,:,,,,,,,,,;;,,,,::,,,,,,,,,,,,,,::,,,,,T
+T,;,,:,,,,,,,,,,,,,,,::,,,,,,,,,,,,,,::,,,,,T
+T,,,,:,,,,,,,,,,,,,,,::,,,,,,,,,,,,,,::,,,,,T
+T,,,,::::::::::::::::::,,,,,,,,,,,,,,,,,,f,,T
+T,,,,,,,,,,,,,,,,,,,,::,,,,,,,,,,,,,,,,,,,,,T
+T,,,,,FFFFFFFF,,,R,,,::,,,,;;,,,,,,,,,,,,,,,T
+T,,,,,F,,,,,,F,,,,,,,::,,,,,,,,,,,,,,,,,,,,,T
+T,,,,,F,,,,,,F,,,,,,,::,,,,,,,,,,ff,,,,,,;,,T
+T,R,,,F,,,,,,,,,,,,,,::,,,,,,,,,,,,,,,,,,,,,T
+T,,,,,F,,,,,,F,,,f,,,::,,,,,,,,,,,,,,,,,,,,,T
+T,,,,,F,,,,,,F,,,,,,,::,,,,,f,,,,,,,,,,,,,,,T
+T,,,,,FFFFFFFF,,,,,,,::,,,,,,,,,,,,,,,,f,,,,T
+T,,,,,,,,,,,,,,,,,,,,::,,,,,,,,,,,,,,,,,,,,,T
+T,,,,,,,,,,,,,,,,,,,,::,,,,,,,,,,,,,,,,,,P,,T
+T,,P,,,,,;,,,,,,,,,,,::,,,P,,R,,,;;,,,,,,,,,T
+T,,,,,,,,,,,,,,,,,f,,::,,,,,,,,,,,,,,,,,,,,,T
+T,,,,,,,,,,,,,,,,,,,,::,,,,,,,,,,,,,,,,,,,,,T
+TTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTT
+
+objects
+spawn from_road 21 32 up
+spawn from_mill 12 11 down
+spawn from_shed 38 18 down
+spawn from_spring 5 10 down
+spawn trough 4 23 down
+exit to_road 21 34 2 1 map_verbena_hill_road from_rise
+exit mill_door 12 10 1 1 map_old_mill door
+exit shed_door 38 17 1 1 map_bastian_shed door
+exit to_spring 5 7 1 1 map_spring_cave from_rise
+flat spring_mouth 4 7 3 1 cave_mouth
+prop pillar_1 4 30 1 1 -
+prop pillar_2 8 30 1 1 -
+prop pillar_3 12 30 1 1 -
+prop pillar_4 16 30 1 1 -
+prop pillar_5 20 30 1 1 -
+prop pillar_6 24 30 1 1 -
+prop pillar_7 28 30 1 1 -
+prop pillar_8 32 30 1 1 -
+prop pillar_9 36 30 1 1 -
+prop pillar_10 40 30 1 1 -
+stand arch_0 0 30 5 1 arch
+stand arch_1 4 30 5 1 arch
+stand arch_2 8 30 5 1 arch
+stand arch_3 12 30 5 1 arch
+stand arch_4 16 30 5 1 arch
+stand arch_5 20 30 5 1 arch
+stand arch_6 24 30 5 1 arch
+stand arch_7 28 30 5 1 arch
+stand arch_8 32 30 5 1 arch
+stand arch_9 36 30 5 1 arch
+stand arch_10 40 30 5 1 arch
+save aqueduct_trough 3 22 2 1 trough
+prop old_mill 10 7 5 4 windmill if=!static_seen
+prop old_mill_still 10 7 5 4 windmill_still if=static_seen,!core_verbena_awake
+prop old_mill_again 10 7 5 4 windmill if=core_verbena_awake
+prop second_mill 28 5 5 4 windmill_shut if=!static_seen
+prop second_mill_still 28 5 5 4 windmill_shut_still if=static_seen,!core_verbena_awake
+prop second_mill_again 28 5 5 4 windmill_shut if=core_verbena_awake
+prop garden_shed 36 15 5 3 garden_shed
+prop farmhouse_a 14 14 4 3 farmhouse
+prop farmhouse_b 38 23 4 3 farmhouse
+prop farmhouse_c 37 5 4 3 farmhouse
+prop cart 34 20 2 1 cart
+prop patch_1 25 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_2 26 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_3 27 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_4 28 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_5 29 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_6 30 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_7 31 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_8 32 15 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_9 25 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_10 26 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_11 27 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_12 28 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_13 29 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_14 30 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_15 31 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_16 32 17 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_17 25 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_18 26 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_19 27 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_20 28 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_21 29 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_22 30 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_23 31 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop patch_24 32 19 1 1 pumpkins:row if=!quest:sq_runaway_shell_bots>=0
+prop triangle_1 26 15 3 2 pumpkins_triangle if=quest:sq_runaway_shell_bots>=0,!sq_runaway_shell_bots_done
+prop triangle_2 31 15 3 2 pumpkins_triangle if=quest:sq_runaway_shell_bots>=0
+prop triangle_3 28 18 3 2 pumpkins_triangle if=quest:sq_runaway_shell_bots>=0,!sq_runaway_shell_bots_done
+prop spiral 25 16 4 3 pumpkins_spiral if=sq_runaway_shell_bots_done
+person npc_marrow 24 14 right
+person npc_pip_and_dot 15 11 down
+person npc_duchess 10 25 right
+person villager_a 32 14 down if=!static_seen
+person villager_a 18 13 right if=static_seen
+person villager_b 27 20 left if=static_seen
+person bastian 35 18 left if=quest:sq_runaway_shell_bots>=0,!sq_runaway_shell_bots_done
+prop bot_1 30 21 1 1 shell_bot:loose if=quest:sq_runaway_shell_bots=1,!used:bot_1
+prop bot_2 19 15 1 1 shell_bot:loose if=quest:sq_runaway_shell_bots=1,used:bot_1,!used:bot_2
+prop bot_3 7 19 1 1 shell_bot:loose if=quest:sq_runaway_shell_bots=1,used:bot_2,!used:bot_3
+prop bots_home_1 30 20 1 1 shell_bot:work if=sq_runaway_shell_bots_done
+prop bots_home_2 34 17 1 1 shell_bot:work if=sq_runaway_shell_bots_done
+scent bot_1_scent 30 21 if=quest:sq_runaway_shell_bots=1,!used:bot_1
+scent bot_2_scent 19 15 if=quest:sq_runaway_shell_bots=1,used:bot_1,!used:bot_2
+scent bot_3_scent 7 19 if=quest:sq_runaway_shell_bots=1,used:bot_2,!used:bot_3
+scent spring_trail 5 9 if=quest:sq_runaway_shell_bots=1,used:bot_3
+look view 42 19 1 3

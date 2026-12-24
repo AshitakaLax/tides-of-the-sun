@@ -1,21 +1,21 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "world_chart"
 note = "by ship"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_cay_marigold"
 display_name = "Marigold Cay"
 kind = "cay"
 width = 20
 height = 15
 needs = "sea_glass_map"
-links = Array[ExtResource("1")]([SubResource("3")])
+links = Array[ExtResource("2")]([SubResource("3")])
 description = "wild marigolds around a small lifebuoy"
 source = "story/islands/progression.md"

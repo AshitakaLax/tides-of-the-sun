@@ -1,52 +1,52 @@
 [gd_resource type="Resource" script_class="SettlementDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b10 start"
 state = "shut in"
 from_flag = "kate_joined"
 visible_change = "the stair is blocked by moving vines; Amaro meets the party at the top step"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b10 end"
 state = "cured"
 from_flag = "core_mistwood_lent"
 visible_change = "the core lent; the basket lift runs"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b12"
 state = "thirsty"
 from_flag = "core_crownhaven_lent"
 visible_change = "the waterworks jam with leftover charged vines; gardens wilt; side quest opens"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "after sq_tangled_aqueduct"
 state = "green"
 from_flag = "sq_tangled_aqueduct_done"
 visible_change = "water runs through every terrace; everyone's laundry is out"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b17"
 state = "thoughtful"
 from_flag = "free_roam_open"
 visible_change = "nobody hurries; Amaro lends the core again, aloud, by name; Sefa says she understands and does"
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b30"
 state = "free"
 from_flag = "sun_key_released"
 visible_change = "the amber core is returned and Sefa says she understands"
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("2")
 id = "high_ceiba"
 display_name = "High Ceiba"
 island = "mistwood_isle"
@@ -60,5 +60,5 @@ service_notes = Dictionary[String, String]({
 "rest": "a hammock under the tree, free",
 "save": "the lowest root of the ceiba"
 })
-states = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")])
+states = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")])
 source = "story/islands/villages/high_ceiba.md"

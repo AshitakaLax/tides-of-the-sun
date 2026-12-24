@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_glasswater"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_empty_workshop"
 display_name = "The Empty Workshop"
 kind = "interior"
@@ -16,6 +16,6 @@ width = 14
 height = 12
 island = "crownhaven_atoll"
 settlement = "glasswater"
-links = Array[ExtResource("1")]([SubResource("3")])
+links = Array[ExtResource("2")]([SubResource("3")])
 description = "dust, a cold stove, an intercepted beacon"
 source = "story/islands/villages/glasswater.md"

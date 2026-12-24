@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_brass_quay_terraces"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_odalys_shop"
 display_name = "Odalys's Ribbons"
 kind = "interior"
@@ -16,6 +16,6 @@ width = 14
 height = 12
 island = "port_brass"
 settlement = "brass_quay"
-links = Array[ExtResource("1")]([SubResource("3")])
+links = Array[ExtResource("2")]([SubResource("3")])
 description = "dye vats, ribbon racks, Tessa's room upstairs"
 source = "story/islands/villages/brass_quay.md"

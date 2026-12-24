@@ -3,6 +3,92 @@
 Newest milestone first. Each entry says what was chosen and why. Story questions are at the end of
 each milestone, because they also go into its report.
 
+## Milestone 1: Verbena Cay
+
+- **Color is drained by a shader**, not by a second and third copy of each tileset. The Static can
+  then creep over a map, and in b04 color can spread outward from the cave mouth as the island
+  document describes. People keep drawn Quieted and Stilled looks, because their pose changes too.
+- **The rules of battle know nothing of the screen.** `scripts/battle/battle.gd` takes commands and
+  gives back events, so tests, the simulator and the battle screen all play the same battle. A
+  battle works on copies and hands its outcome over at the end, which makes a retry exact.
+- **Numbers the documents leave open** are constants in `balance.gd`: weak x1.5, resisted x0.5, slow
+  x0.6, haste x1.5, guard_break halves defense, regen 8% a turn, blind misses half of all physical
+  blows, statuses last three of the bearer's turns, damage varies by 10%.
+- **Normal enemies attack, and use their own ability every third turn.** Casters attack with magic.
+- **"Always acts first in the queue"** (Brindle Dash): enemies wind up for half a second before they
+  strike, and the dash goes before a blow that is already on its way.
+- **"Once per round"** (Guardian's Cover) means once between two of Caelen's own turns.
+- **Whoever falls gets up with 1 HP after a won battle**, and everyone gets the full XP.
+- **Old Clamps was too easy, then unfair, in the simulator.** Four open points are settled. Raising
+  the claw takes him a turn of its own, so there is time to defend, and the claw has power 240. His
+  slam hits the whole party, which is why Power Slam should end the tuck early. Bosses' bars fill 1.4
+  times as fast as their speed says. The first version (power 120, a claw every turn) looked fine
+  with three mangoes in the bag, but the scripted player without quests arrives with one or none and
+  lost seven of eight, and defending as the hint says made it worse. Now a party of level 3 with one
+  mango wins about 90 of 100 battles, 78 if it always defends, and a party of level 4 wins nearly all.
+- **`docs/ASSET_LAYOUT.md` fixes frame order, tile files and loop points**, so that art, audio and
+  code can be made apart.
+
+### How it is built
+
+- **Maps and scenes are written as text** (`tools/maps/*.txt`, `tools/events/<island>/*.txt`) and built
+  into Godot scenes, one event resource per island and a translation file. A grid of letters and a
+  list of steps are easy to review and to check: tests read them to prove that every exit leads
+  somewhere, every thing can be reached on foot and every line fits the box.
+- **Walking goes from tile to tile.** Movement is smooth, but everybody stands on a cell. Followers,
+  scenes and the scripted player all find their way with the same grid.
+- **The first event that fits plays.** Files are read in order of name: quests, then things, then
+  villagers. So a quest line always comes before small talk.
+- **What an ability does beyond its numbers is a table in code** (`ability_effects.gd`), and so are
+  enemy moves. The documents describe them in prose, and each milestone adds its rows.
+- **A map can name another track for a time in the story** (`music_when`). Champ's theme plays while
+  he follows the smell of mint, and Sophie's slow version while she moves the logs. The documents
+  give the dogs a theme but no place for it.
+- **The export ships text resources.** Godot 4.8 turns them into binary files by default and lost
+  every list of the design data on the way, so New Game failed in the APK but not in the project.
+  The setting is off, and CI now plays the start of the exported game (`tools/export/smoke.gd`).
+- **Tests give the screens the rows of real phones** (`ScreenFit.forced_row`): 48dp is 32 or 36 game
+  pixels on most of them. Battle commands are 36 high, so only a display above 480 dpi at 1080p makes
+  them grow over the fighters' feet.
+
+### Rules the documents leave open
+
+- **No critical hits.** The documents name none, and the simulator is easier to trust without them.
+- **Only the Smoke Shell ends a normal battle early**, as its text says. There is no Flee command.
+- **An enemy placed at another level than its own** keeps its speed, and its other numbers scale with
+  `Balance.enemy_scale`.
+- **Beaten enemies stay away until the party rests at an inn.** Whoever wants more levels sleeps
+  first; whoever explores is left in peace.
+- **A lost battle can be tried again at once**, with the party as it was before. The other choice leads
+  to the title, where the autosave waits.
+- **Scents have their own spots.** Champ sits up a few steps away, and golden dots lead to the spot.
+- **Saves are version 1.** Milestone 0 could not save, so there is nothing older to load. Options are
+  kept in a file of their own and hold for every save.
+- **Dialogue longer than three rows is split at a sentence**, so no text is ever cut.
+- **The dialogue box moves to the top** when it would cover Ellie, but not while a scene moves the camera.
+
+### Pictures
+
+- **Special animations are 8 pixels larger than the field sprite**, because kneeling with a staff and
+  jumping need the room. They play on the map only.
+- **The dogs' faces always show lit medallions**, also in b01 to b03, when the sprites are still dark.
+  The portrait shows them lit, and a second set of 13 faces for three beats was not worth it.
+- **One shell-bot.** The tiles of Windmill Rise and Spring Cave use the same small robot as the props.
+- **Small rooms fade into the dark of their own walls** instead of a black frame.
+
+### Story questions of this milestone
+
+None of these change the plot.
+
+- **The first voyage ends in sight of Port Brass** and returns to the cove, because the town is
+  milestone 2. The skiff can be taken again.
+- **The aqueduct's water comes down on Aqueduct Road**, where the jam is. The quest table lists the
+  step at Windmill Rise, and Tilde's mill turns there a moment later.
+- **A hammock still costs ten marks while Benno is Quieted.** The document gives a price and no
+  exception, so Ellie leaves the money on the counter.
+- **Bastian stands where the story needs him**: the lighthouse, his shed, the pumpkin field or the
+  feast in the cove. The documents name the places without a table of times.
+
 ## Milestone 0: Foundation
 
 ### Project

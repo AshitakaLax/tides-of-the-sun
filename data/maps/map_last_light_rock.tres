@@ -1,18 +1,18 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_channel_north"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_lamp_floor"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_last_light_rock"
 display_name = "Last Light Rock"
 kind = "town"
@@ -20,6 +20,6 @@ width = 24
 height = 24
 island = "obsidian_channel"
 settlement = "last_light_rock"
-links = Array[ExtResource("1")]([SubResource("3"), SubResource("4")])
+links = Array[ExtResource("2")]([SubResource("3"), SubResource("4")])
 description = "landing ledge, rope, a very determined tomato plant"
 source = "story/islands/villages/last_light_rock.md"

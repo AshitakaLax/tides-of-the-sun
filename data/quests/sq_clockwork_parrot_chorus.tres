@@ -1,57 +1,57 @@
 [gd_resource type="Resource" script_class="QuestDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/data/quest_battle.gd" id="3"]
-[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/data/enemy_group.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/quest_battle.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/quest_def.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/quest_step.gd" id="4"]
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_bell_tower"
 text = "The birds have lost their tuning crystal and three notes have wandered off. Each note is a small glowing bird that repeats its own sound."
 done_when = "Professor spoken to"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("4")
+script = ExtResource("1")
 enemy = "en_dock_bandit"
 count = 2
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("4")
+script = ExtResource("1")
 enemy = "en_stray_crab_bot"
 count = 2
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("3")
-groups = Array[ExtResource("4")]([SubResource("6"), SubResource("7")])
+script = ExtResource("2")
+groups = Array[ExtResource("1")]([SubResource("6"), SubResource("7")])
 
 [sub_resource type="Resource" id="9"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_brass_quay_docks"
 text = "Note one sits on a grumpy crab in a bandit's hat. Battle: en_dock_bandit x2, en_stray_crab_bot x2, or feed the crab an it_mango."
 done_when = "first note"
-battles = Array[ExtResource("3")]([SubResource("8")])
+battles = Array[ExtResource("2")]([SubResource("8")])
 
 [sub_resource type="Resource" id="10"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_brass_quay_terraces"
 text = "Note two is in Odalys's washing. Follow the sound with the volume rising as the player gets closer."
 done_when = "second note"
 
 [sub_resource type="Resource" id="11"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_guild_hall"
 text = "Note three has learned a rude song from Captain Fenn. Play three notes back to it in order."
 done_when = "third note"
 
 [sub_resource type="Resource" id="12"]
-script = ExtResource("2")
+script = ExtResource("4")
 map = "map_bell_tower"
 text = "Corin races Ellie up the stairs. He is ahead, and slows down at the last flight so that she wins."
 done_when = "crystal placed"
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("3")
 id = "sq_clockwork_parrot_chorus"
 display_name = "The Clockwork Parrot Chorus"
 island = "port_brass"
@@ -66,5 +66,5 @@ recommended_level = 9
 reward_items = PackedStringArray("harmonic_tuner")
 reward_marks = 200
 reward_notes = PackedStringArray()
-steps = Array[ExtResource("2")]([SubResource("5"), SubResource("9"), SubResource("10"), SubResource("11"), SubResource("12")])
+steps = Array[ExtResource("4")]([SubResource("5"), SubResource("9"), SubResource("10"), SubResource("11"), SubResource("12")])
 source = "story/islands/villages/brass_quay.md"

@@ -1,0 +1,50 @@
+{
+ "tiles": {
+  "floor": {"at": [0, 0], "count": 5},
+  "wall": {"at": [5, 0], "count": 1},
+  "wall_face": {"at": [6, 0], "count": 3},
+  "wall_foot": {"at": [9, 0], "count": 3},
+  "rug": {"at": [12, 0], "count": 1},
+  "ladder": {"at": [13, 0], "count": 1}
+ },
+ "edges": {
+  "wall/floor": {"at": [0, 1]},
+  "floor/wall": {"at": [0, 4]},
+  "rug/floor": {"at": [0, 7]}
+ },
+ "objects": {
+  "grindstone": {"at": [0, 10], "size": [3, 2]},
+  "bed": {"at": [3, 10], "size": [1, 2]},
+  "window": {"at": [4, 10], "size": [1, 2]},
+  "lamp_window": {"at": [5, 10], "size": [4, 2]},
+  "chest": {"at": [9, 10], "size": [1, 1], "states": ["closed", "open"]},
+  "counter": {"at": [0, 12], "size": [5, 1]},
+  "workbench": {"at": [5, 12], "size": [4, 1]},
+  "table": {"at": [9, 12], "size": [3, 1]},
+  "chart_table": {"at": [12, 12], "size": [2, 1]},
+  "desk": {"at": [14, 12], "size": [2, 1]},
+  "tea_table": {"at": [0, 13], "size": [2, 1]},
+  "shelf": {"at": [2, 13], "size": [2, 1]},
+  "dog_beds": {"at": [4, 13], "size": [2, 1]},
+  "flour_sacks": {"at": [6, 13], "size": [2, 1]},
+  "robot_parts": {"at": [8, 13], "size": [2, 1]},
+  "hammock": {"at": [10, 13], "size": [2, 1]},
+  "barrel": {"at": [12, 13], "size": [1, 1]},
+  "crate": {"at": [13, 13], "size": [1, 1]},
+  "bookshelf": {"at": [14, 13], "size": [1, 1]},
+  "guitar": {"at": [15, 13], "size": [1, 1]},
+  "wall_net": {"at": [0, 14], "size": [2, 2]},
+  "wall_tools": {"at": [2, 14], "size": [2, 2]},
+  "wall_pans": {"at": [4, 14], "size": [2, 2]},
+  "wall_picture": {"at": [6, 14], "size": [1, 2]},
+  "wall_lantern": {"at": [7, 14], "size": [1, 2], "frames": 4},
+  "stove": {"at": [0, 16], "size": [2, 1], "frames": 4},
+  "stew_pot": {"at": [8, 16], "size": [2, 1], "frames": 4},
+  "lamp": {"at": [0, 17], "size": [2, 1], "frames": 4},
+  "small_stove": {"at": [8, 17], "size": [1, 1], "frames": 4},
+  "net_pile": {"at": [12, 17], "size": [1, 1]},
+  "plant": {"at": [13, 17], "size": [1, 1]},
+  "shield_hook": {"at": [14, 17], "size": [1, 1]},
+  "doormat": {"at": [15, 17], "size": [1, 1]}
+ }
+}

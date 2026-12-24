@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_ashmere"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_ashmere_school"
 display_name = "The Schoolroom"
 kind = "interior"
@@ -16,6 +16,6 @@ width = 16
 height = 12
 island = "mount_ignis"
 settlement = "ashmere"
-links = Array[ExtResource("1")]([SubResource("3")])
+links = Array[ExtResource("2")]([SubResource("3")])
 description = "a lesson on the tides on the board, half a word written"
 source = "story/islands/villages/ashmere.md"

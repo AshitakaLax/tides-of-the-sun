@@ -1,52 +1,52 @@
 [gd_resource type="Resource" script_class="SettlementDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b01"
 state = "ordinary"
 from_flag = "game_started"
 visible_change = "full color; six people to talk to"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b02"
 state = "Quieted"
 from_flag = "static_seen"
 visible_change = "half the village stands at its work and answers politely to everything; lanterns dim to grey; the children are frightened; eleven villagers who are still themselves have gone to the sea cave landing for glowing moss"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b05"
 state = "cured"
 from_flag = "core_verbena_lent"
 visible_change = "color returns; long-table supper; pier under repair"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b08"
 state = "proud"
 from_flag = "core_port_brass_lent"
 visible_change = "a blue lantern hangs for each party member"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b17"
 state = "tired"
 from_flag = "free_roam_open"
 visible_change = "red lamps on the horizon; people sit down often; Gran Odile: \"Then I lend it twice. Eat something.\""
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b30"
 state = "free"
 from_flag = "sun_key_released"
 visible_change = "rebuilt pier; every lantern lit; farewell scene"
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("2")
 id = "lantern_cove"
 display_name = "Lantern Cove"
 island = "verbena_cay"
@@ -64,5 +64,5 @@ service_notes = Dictionary[String, String]({
 "save": "the harbor bell on the pier",
 "shop": "Net and Needle; until b05 Wren minds the counter and only knows the price of mangoes"
 })
-states = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")])
+states = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")])
 source = "story/islands/villages/lantern_cove.md"

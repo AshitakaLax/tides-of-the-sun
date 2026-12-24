@@ -1,59 +1,59 @@
 [gd_resource type="Resource" script_class="SettlementDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/place_state.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/settlement_def.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b11"
 state = "dimmed"
 from_flag = "ship_reef_keel"
 visible_change = "half the domes dark; staff working by lamplight; the tram stuck"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b12 end"
 state = "bright"
 from_flag = "core_crownhaven_lent"
 visible_change = "every dome lit; everyone is testing something at once"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b13"
 state = "night"
 from_flag = "relay_built"
 visible_change = "empty walks, one red light in the farthest window"
 
 [sub_resource type="Resource" id="6"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b14"
 state = "morning after"
 from_flag = "starlight_open"
 visible_change = "the empty workshop is locked; Vesper says a beacon has burned out"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "after sq_rogue_blueprint"
 state = "airborne"
 from_flag = "sq_rogue_blueprint_done"
 visible_change = "Pim's hover-cart delivers lunch, mostly to the right domes"
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b17"
 state = "working"
 from_flag = "free_roam_open"
 visible_change = "everyone is trying to break the relay link from a distance and failing cheerfully; Vesper reports that all her beacons have gone out"
 
 [sub_resource type="Resource" id="9"]
-script = ExtResource("2")
+script = ExtResource("1")
 label = "b30"
 state = "free"
 from_flag = "sun_key_released"
 visible_change = "the tram has a second carriage, painted by Kate"
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("2")
 id = "glasswater"
 display_name = "Glasswater"
 island = "crownhaven_atoll"
@@ -69,5 +69,5 @@ service_notes = Dictionary[String, String]({
 "inn": "The Warm Beaker, 150 marks",
 "save": "the tram stop bench"
 })
-states = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9")])
+states = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9")])
 source = "story/islands/villages/glasswater.md"

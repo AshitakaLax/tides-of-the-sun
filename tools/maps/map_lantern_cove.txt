@@ -1,0 +1,104 @@
+// Lantern Cove. story/islands/villages/lantern_cove.md section 2.
+family verbena_cay lantern_cove
+music mus_verbena_cay
+
+ground
+~~~~~~~~~~~~~RRRRRRRTTTTTT::TTTTTTTTTTTTTTTTTTTTTT
+~~~~~R------.......,,,,,,,::,,,,,,,,,,,,TTT,TTTTTT
+~~~~~-------........,,,,,,::,,,,,,,,,,,,,,,,TTTTTT
+~~~~~-------........,,,,;,::,,,,,;;,,,,,,,,,,,,,,T
+~~~~~~-------........,,,,,::,,,,,,,,,,,,,,,,,,,,,T
+~~~~~~~------........,P,,,::,,P,,,,,,,,,,,,,,,P,,T
+~~~~~~~------R........,,,,::,,,,,,,,,,,,,,,,,,,,,T
+~~~~~~~-------........,,,,::,,,,,,,,,,,,,,,,,,,,,T
+~~~~~~~~-------........,,,::,,,,,,,,P,,,,,,,,,,,,T
+~~~~~~~~-------.......,,,,::,,ff,,,,,,,,,,,,,,,,,T
+~~~~~~~~-------.......,P,,::,,,,,,,,,,,,,,,;;,,,,T
+~~~~~~~~~-------......,,,,::,,,,,,,,,,,,,,,,,,,,,T
+~~~~~~~~~-------......,,,,::,,,,,,,,,,,,,,,,,,,P,T
+~~~~~~~~~-------......,,,,::,,,,,,,,,,,,,,,,,,,,,T
+~~~~~~~~~-------......,,,,::,,,,,,,,,,,,,,,,,,,,,T
+~~~~~~~~~~-------......,,,::,,f,,:,,,,,,,,,,,,,,,T
+~~~~~~~~~~-------......,,,::,,,,,:,,,,ff,,,,,f,,,T
+~~~~~~~~~==------......,,,::,,,,,:,,,,,,,,,,,,,,,T
+~~~~~~~~~==================:::::::::::::::::::::::
+~~~~~~~~~==================:::::::::::::::::::::::
+~~~~~~~~~==------.......,,::,,,,,:,,,,,,,,,,,,,,,T
+~~~~~~~~~~-------........,::,,,,,:,,,,,,,,,,,,,,,T
+~~~~~~~~~~-------........,::,,,,,:,,,,,,,,,,,,,,,T
+~~~~~~~~~~-------........,::,,,,,:,,,,,,,,,,,,P,,T
+~~~~~~~~~~------........,,::,,,,,:,,,,,,;,,,,,,,,T
+~~~~~~~~~~------........,,::::::::,,f,,,,,,,,,,,,T
+~~~~~~~~~-------........,,::,,,,,,,ff,,,,,,,,,,;,T
+~~~~~~~~~-------.....P.,,,::,,,,,,,,,,,,,ff,,,,,,T
+~~~~~~~~~---R--.......,,,,::,,,,,,,,,,,,,,,P,,,,,T
+~~~~~~~~~------.......,,,,::,f,,,,,,,,,,,,,,,,,,,T
+~~~~~~~~-------......,,,,,::,,^^^^^^^^^^^^^^^,,,,T
+~~~~~~~~------.....:::::::::,,^^;^^^^^^^^^R^^,,,,T
+~~~~~~~~------.....:::::::::,,^R^^^^^^^^^;^^^,,,,T
+~~~~~~~------........,,,,,::,,^^^^^^^^^^^^^^^,TTTT
+~~~~~~~------........,,,,,:::::::::::::^^^^^^,TTTT
+~~~~~-------........P,,,,,,,,,^^^^^^^^^^^^^;^,TTTT
+~~~~~-------.........,,,;;,,,,^^^^^^^^^^^^^^^,TTTT
+~~~~~-------.........,,,,,,,,,###############,TTTT
+~~~~~-------.........,,,,,,,,,TTTTTTTTTTTTTTTTTTTT
+~~~~~~~~~~~~RRR...RRRRTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+objects
+spawn from_reef 16 37 up
+spawn from_road 47 18 left
+spawn from_north 26 2 down
+spawn from_cottage 24 30 down
+spawn from_inn 33 15 down
+spawn from_shop 33 25 down
+spawn from_lighthouse 38 34 down
+spawn from_landing 11 19 right
+spawn bell 14 19 down
+exit to_reef 15 39 3 1 map_verbena_shallows from_cove
+exit to_road 49 18 1 2 map_verbena_hill_road from_cove
+exit to_north 26 0 2 1 map_verbena_north_path from_cove
+exit cottage_door 24 29 1 1 map_odile_cottage door
+exit inn_door 33 14 1 1 map_hammock_house door
+exit shop_door 33 24 1 1 map_net_and_needle door
+exit lighthouse_door 38 33 1 1 map_cove_lighthouse door
+exit skiff 9 20 2 1 map_cave_landing from_cove if=compass_points
+look skiff_home 9 20 2 1 if=!compass_points
+prop cottage 22 27 5 3 cottage
+prop hammock_house 31 12 5 3 hammock_house
+prop net_and_needle 31 22 5 3 net_and_needle
+prop lighthouse 37 30 4 4 lighthouse
+prop net_shed_north 21 14 3 2 net_shed
+prop net_shed_south 21 22 3 2 net_shed
+prop house_a 40 13 4 3 house_teal
+prop house_b 38 21 4 3 house_coral
+prop house_c 29 6 4 3 house_coral
+prop house_d 41 5 4 3 house_teal
+save harbor_bell 14 18 1 1 harbor_bell
+prop long_table 29 16 3 1 long_table:bare if=!core_verbena_awake
+prop long_table_set 29 16 3 1 long_table:supper if=core_verbena_awake
+prop boat_1 18 9 3 1 boat
+prop boat_2 16 29 3 1 boat
+prop net_rack 20 12 2 1 net_rack
+prop lantern_post_1 25 14 1 1 lantern_post
+prop lantern_post_2 25 23 1 1 lantern_post
+prop lantern_post_3 28 28 1 1 lantern_post
+prop lantern_post_4 28 11 1 1 lantern_post
+flat lanterns_1 12 14 5 1 lantern_line
+flat lanterns_2 12 23 5 1 lantern_line
+flat lanterns_3 10 10 5 1 lantern_line
+prop home_lanterns 21 29 1 1 home_lanterns
+flat skiff 8 21 2 1 skiff
+person npc_old_siro 11 18 left
+person npc_wren 25 25 left if=!static_seen
+person npc_wren 25 25 down if=core_verbena_awake
+person npc_ines_and_cal 22 16 down
+person villager_a 30 20 down if=!static_seen
+person villager_a 35 17 left if=static_seen
+person villager_b 27 8 down if=static_seen
+person gran_odile 28 17 left if=core_verbena_awake,!core_verbena_lent
+person bastian 32 17 left if=core_verbena_awake,!core_verbena_lent
+prop buried_spot 24 23 1 1 dig_spot:covered if=!used:ch_lc_03,used:shed_scent
+flat dug_spot 24 23 1 1 dig_spot:dug if=used:ch_lc_03
+scent shed_scent 24 24 if=!used:shed_scent
+trigger shed_smell 24 24 1 1 if=!used:shed_scent
+chest ch_lc_03 24 23 if=by_scene

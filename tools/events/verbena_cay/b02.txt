@@ -1,0 +1,60 @@
+// b02. Gran Goes Quiet. story_canon.md Part 2, villages/lantern_cove.md section 8.
+
+event b02_beach
+on enter map_lantern_cove
+if static_seen,!gran_quieted
+once
+  say ellie worried The tide got here first. Look, there's a grey line all across the beach.
+  say champ worried *Champ sniffs the line. He steps over it very carefully, one foot at a time.*
+  say ellie worried Why is nobody shouting? Somebody's *always* shouting. ...Gran. Gran's at home.
+
+event b02_gran
+on enter map_odile_cottage
+if static_seen,!gran_quieted
+once
+  walk ellie 10 6 100
+  look ellie up
+  say ellie worried Gran! The tide came in all grey! It didn't make a sound! And there was a bird, and I called, and...
+  say gran_odile - As you like.
+  emote ellie question
+  say ellie worried ...Gran? There's nothing in your pot.
+  sound water_drip
+  say - - *Gran Odile goes on stirring. The spoon scrapes round and round on the dry bottom.*
+  say gran_odile - Would you care for some? It's no trouble. Nothing is any trouble.
+  act champ point_with_paw 1.0
+  say champ worried *Champ pushes his nose into her hand. The hand does not do anything.*
+  say sophie soft_eyes *Sophie lies down on Gran's feet, the way she does when somebody is ill.*
+  say ellie crying I've got sand all over the floor. Look. Heaps of it. You always say... Gran, tell me to wipe my feet.
+  say gran_odile - As you like.
+  flag gran_quieted
+  wait 0.8
+  say - - *Something tugs at Ellie's shawl. The needle of the compass has pointed north all its life. Now it swings right round, shivers, and stops.*
+  look ellie left
+  say ellie worried The sea cave? You're supposed to find *home*. What do you want with the cave?
+  say - - *There is a chalk note on the back of the door, in Benno's round writing: GONE TO CAVE LANDING FOR GLOW MOSS. LAMPS WON'T LIGHT. BACK BY DARK. Eleven names.*
+  say ellie determined So there are people who are still people. And they went the same way you're pointing.
+  look ellie up
+  say ellie neutral I'm taking the skiff, Gran. I'm telling you first, so it's allowed.
+  say gran_odile - As you like.
+  say ellie crying ...I wish you'd said no.
+  beat b02
+  tell The skiff is tied up at the end of the pier. The Journal in the menu always says what comes next.
+
+event b02_skiff
+on leave map_lantern_cove skiff
+if compass_points,!caelen_joined,!used:b02_skiff_left
+  say ellie determined Right. You two, stay. I mean it. It isn't safe, and somebody has to look after Gran.
+  look ellie right
+  wait 0.8
+  say - - *There are no dogs on the pier.*
+  look ellie left
+  wait 0.5
+  say champ tongue_out *There are two dogs in the skiff.*
+  say sophie side_eye *Sophie has taken the good seat.*
+  say ellie bright_smile ...Fine. But nobody barks at the oars.
+  use b02_skiff_left
+  goto map_cave_landing from_cove
+
+event skiff_home_early
+on look map_lantern_cove skiff_home
+  say ellie neutral The family skiff. I'm allowed to take her out if I tell Gran first. I'd better tell Gran first.

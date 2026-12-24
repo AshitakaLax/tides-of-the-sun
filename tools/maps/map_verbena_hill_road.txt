@@ -1,0 +1,96 @@
+// Aqueduct Road. story/islands/01_verbena_cay.md section 3, villages/windmill_rise.md section 9.
+family verbena_cay
+music mus_verbena_cay
+// Sophie moves the logs.
+music_when mus_theme_dogs_slow quest:sq_missing_bone_cracker>=1,!quest:sq_missing_bone_cracker>=4
+
+ground
+TTTTTTTTTTTTTT::TTTTTTTTTTTTTT
+TTT,,,,,,,,,,,::,,,,,,,,,,,TTT
+TT,,,ff,,,,,,,::,,,,P,,,,,,,TT
+T,,P,,,,,,;;,,::,,,,,,;,,,,R,T
+T,,,,,,,,,,,,,::,,,,,,,,,,,,,T
+T,,,,,,,,,,,,,::::::::::::,,,T
+T,,,,,,,,,,,,,::::::::::::,,,T
+T,,,,,,R,,,,,,,,,,,,,,,,::,,,T
+T,,,,,,,,,,,,,,,,,f,,,,,::,,,T
+T^^^^^^^^^^^^^^^^^^^^^^^::^^^T
+T#######################::###T
+T#######################::###T
+T,,,,,,,,f,,,,,,,,,,,,,,::,,,T
+T,R,,,,;,,,,R,,,,,,,f,,,::,,,T
+T,,,::::::::::::::::::::::,,,T
+T,,,::::::::::::::::::::::,,,T
+T,,,::,,,,,,,,,,,,,,,,,,,,,,,T
+T,,,::,,,,P,,,,,;;,,,P,,,,,f,T
+T,,,::,,,,,,,,,,,,,,,,,,,,,,,T
+T^^^::^^^^^^^^^^^^^^^^^^^^^^^T
+T###::#######################T
+T###::#######################T
+T,;,::,,,,,,,,,,,,,,,,,,,,,,,T
+T,,,::,,,,,f,,,,,,,,,,,,,,,R,T
+T,,,::,,,,,,,,,,,,,,,,,,,,,,,T
+T,P,::,,,,,,,,,,,,,,,,,,,,,,,T
+T,,,::,,,,,,,,,,,,,,,,,,,,,,,T
+T,,,::,,,,,,,,,,,,,,,,,,,,,;,T
+T,,,:::::::::::::::::::::::,,T
+T,,,:::::::::::::::::::::::,,T
+T,,,,,,,,,,,f,,,,,,,,,,,,::,,T
+T^^^^^^^^^^^^^^^^^^^^^^^^::^^T
+T########################::##T
+T########################::##T
+T,,,,,,,R,,,,,,,,;;,P,,,,::,,T
+T,,,,,,,,,,,,,,,,,,,,,,,,::,,T
+T,,,:::::::::::::::::::::::,,T
+T,,,:::::::::::::::::::::::,,T
+T,R,::,,,,P,,,,,,,,,,,,,,,,,,T
+T,,,::,,f,,,;,,,,,,,,,f,,,,,,T
+T^^^::^^^^^^^^^^^^^^^^^^^^^^^T
+T###::#######################T
+T###::#######################T
+T,,,::,,,,,,,,,,,,,,,,,,,,,,,T
+T,,,::,,,f,,,,,P,,,,,;;,,,,,,T
+::::::,,,,,,,,,,,,,,,,,,,,,R,T
+::::::,,,,,,,,,,,,ff,,,,,,,,,T
+T,,,,,,,,,;,R,,,,,,,,,,,P,,,,T
+TTT,,,,,,,,,,,,,,,,,,,,,,,fTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+objects
+spawn from_cove 2 45 right
+spawn from_rise 14 2 down
+exit to_cove 0 45 1 2 map_lantern_cove from_road
+exit to_rise 14 0 2 1 map_windmill_rise from_road
+prop pillar_0 0 26 1 1 -
+prop pillar_1 4 26 1 1 -
+prop pillar_2 8 26 1 1 -
+prop pillar_3 12 26 1 1 -
+prop pillar_4 16 26 1 1 -
+prop pillar_5 20 26 1 1 -
+prop pillar_6 24 26 1 1 -
+prop pillar_7 28 26 1 1 -
+stand arch_0 0 26 5 1 arch
+stand arch_1 4 26 5 1 arch
+stand arch_2 8 26 5 1 arch
+stand arch_3 12 26 5 1 arch
+stand arch_4 16 26 5 1 arch
+stand arch_5 20 26 5 1 arch
+stand arch_6 24 26 5 1 arch
+look dry_channel 8 26 1 1 if=!sq_missing_bone_cracker_done
+look running_channel 8 26 1 1 if=sq_missing_bone_cracker_done
+prop log_west 13 27 3 1 log if=!used:log_west
+prop log_middle 17 27 3 1 log if=!used:log_middle
+prop log_east 21 27 3 1 log if=!used:log_east
+prop log_west_moved 12 23 3 1 log if=used:log_west
+prop log_middle_moved 16 23 3 1 log if=used:log_middle
+prop log_east_moved 21 23 3 1 log if=used:log_east
+prop log_jam 17 25 3 2 log_jam if=!quest:sq_missing_bone_cracker>=4
+flat new_flowers_1 7 13 1 1 flowers if=sq_missing_bone_cracker_done
+flat new_flowers_2 12 16 1 1 flowers if=sq_missing_bone_cracker_done
+flat new_flowers_3 16 30 1 1 flowers if=sq_missing_bone_cracker_done
+flat new_flowers_4 9 35 1 1 flowers if=sq_missing_bone_cracker_done
+flat new_flowers_5 14 38 1 1 flowers if=sq_missing_bone_cracker_done
+flat new_flowers_6 7 44 1 1 flowers if=sq_missing_bone_cracker_done
+fight enc_vc_03 14 13 if=static_seen
+fight enc_vc_03 15 35 if=static_seen
+fight enc_vc_03 8 4 if=static_seen

@@ -8,6 +8,6 @@ id = "ch_ch_01"
 map = "map_crown_reef"
 marks = 700
 needs = PackedStringArray()
-needs_party = PackedStringArray()
+needs_party = PackedStringArray("levi")
 how = "a sea chest from Levi's lost ship, washed in on the reef; he asks to carry it himself"
 source = "story/islands/04_crownhaven_atoll.md"

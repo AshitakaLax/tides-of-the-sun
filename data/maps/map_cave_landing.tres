@@ -1,31 +1,31 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_lantern_cove"
 note = "by skiff"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_verbena_north_path"
 note = "from b05"
 from_flag = "core_verbena_lent"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_sea_cave_mouth"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_cave_landing"
 display_name = "Cave Landing"
 kind = "field"
 width = 30
 height = 20
 island = "verbena_cay"
-links = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+links = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5")])
 description = "the old wooden pier that collapses in b03"
 source = "story/islands/01_verbena_cay.md"

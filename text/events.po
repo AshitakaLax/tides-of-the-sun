@@ -1,0 +1,1661 @@
+# What people say. Made by tools/events/build_events.gd from the texts beside it.
+msgid ""
+msgstr ""
+"Project-Id-Version: Tides of the Sun-Key\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "b01_open.1"
+msgstr "*Dawn, and the tide is out. Ellie is knee-deep at the far reef with a brush.*"
+
+msgid "b01_open.2"
+msgstr "Good morning, reef. Hold still. This won't tickle. ...It might tickle."
+
+msgid "b01_open.3"
+msgstr "*Champ is digging a hole. There is no reason for the hole.*"
+
+msgid "b01_open.4"
+msgstr "*Sophie holds the bucket in her mouth. She is very proud of the bucket.*"
+
+msgid "b01_open.5"
+msgstr "Thank you, Sophie. Best bucket holder on the whole cay."
+
+msgid "b01_open.6"
+msgstr "Eight months ago all of this was orange. Now it's three patches. Three and a half."
+
+msgid "b01_open.7"
+msgstr "We'll brush them all, and then it's breakfast. Gran's making the lumpy porridge."
+
+msgid "b01_open.8"
+msgstr "Walk with the stick or the arrow keys. A mark over Ellie's head means there is something to look at or somebody to talk to: press confirm."
+
+msgid "b01_brush_north.1"
+msgstr "There you are. You were the brightest one last spring. I drew you, remember?"
+
+msgid "b01_brush_north.2"
+msgstr "*The compass brooch swings against her shawl. Her mother pinned it there three months ago.*"
+
+msgid "b01_brush_north.3"
+msgstr "\"So it always finds home,\" she said. It only ever points north, Mama. I know where home is. It's you two who are lost."
+
+msgid "b01_brush_middle.1"
+msgstr "This one's gone grey all the way through. ...I'll come back tomorrow anyway."
+
+msgid "b01_brush_middle.2"
+msgstr "*Champ sniffs the coral. He looks at Ellie, and then he sniffs it again.*"
+
+msgid "b01_brush_middle.3"
+msgstr "I know. It doesn't smell of anything, does it?"
+
+msgid "b01_brush_south.1"
+msgstr "Still warm! Good. You stay warm. That's your whole job."
+
+msgid "b01_brush_south.2"
+msgstr "*Sophie puts the bucket down on a crab, thinks about it, and moves the bucket.*"
+
+msgid "b01_check.1"
+msgstr "Next one. The orange bits are the ones to brush."
+
+msgid "b01_bucket.1"
+msgstr "*Sophie watches the bucket. It is her bucket.*"
+
+msgid "b01_wave.1"
+msgstr "*Champ has stopped digging.*"
+
+msgid "b01_wave.2"
+msgstr "What is it? What do you hear?"
+
+msgid "b01_wave.3"
+msgstr "...Nothing. That's what you hear. The waves have stopped making any noise."
+
+msgid "b01_wave.4"
+msgstr "*Something grey rolls in over the reef. It is as flat as paper, and where it passes the color goes out.*"
+
+msgid "b01_wave.5"
+msgstr "A bird! It's fallen in. It can't get up!"
+
+msgid "b01_wave.6"
+msgstr "Hey, hey. I know. That's a lot of water, isn't it? Hold on. I'm coming."
+
+msgid "b01_wave.7"
+msgstr "Oh. You're not supposed to look like that. What's *wrong* with you?"
+
+msgid "b01_wave.8"
+msgstr "*Champ backs up until he is standing on Ellie's boots. He does not leave.*"
+
+msgid "b01_wave.9"
+msgstr "I can't lift it and hold them off. I need... I need somebody up there. Anybody!"
+
+msgid "b01_wave.10"
+msgstr "Wild Call! Anyone up there who can help, please!"
+
+msgid "b01_wave.11"
+msgstr "*From every cliff on the cay, the seabirds answer.*"
+
+msgid "b01_wave.12"
+msgstr "In battle everyone acts when their bar is full. Attack, use an Ability, eat an Item, or Defend to take half the damage. Tide-Slimes do not like wind."
+
+msgid "b01_wave.13"
+msgstr "There. Up you come. Shake it off. That's it."
+
+msgid "b01_wave.14"
+msgstr "*The bird flies one circle over the reef. Then it comes back and sits down on Ellie's shoulder.*"
+
+msgid "b01_wave.15"
+msgstr "Did you two see that? I *asked*. And they came!"
+
+msgid "b01_wave.16"
+msgstr "*Sophie leans on her until she stops shaking.*"
+
+msgid "b01_wave.17"
+msgstr "The bird's all right. The reef isn't. It's all gone. Every bit of it."
+
+msgid "b01_wave.18"
+msgstr "Gran will know. Gran always knows. Come on, run!"
+
+msgid "b01_grey_reef.1"
+msgstr "Grey. All of it. I'm coming back for you. I just need to find out how."
+
+msgid "b05_reef.1"
+msgstr "The water's blue again, but you're still asleep, aren't you? It's all right. Things grow back slowly."
+
+msgid "b02_beach.1"
+msgstr "The tide got here first. Look, there's a grey line all across the beach."
+
+msgid "b02_beach.2"
+msgstr "*Champ sniffs the line. He steps over it very carefully, one foot at a time.*"
+
+msgid "b02_beach.3"
+msgstr "Why is nobody shouting? Somebody's *always* shouting. ...Gran. Gran's at home."
+
+msgid "b02_gran.1"
+msgstr "Gran! The tide came in all grey! It didn't make a sound! And there was a bird, and I called, and..."
+
+msgid "b02_gran.2"
+msgstr "As you like."
+
+msgid "b02_gran.3"
+msgstr "...Gran? There's nothing in your pot."
+
+msgid "b02_gran.4"
+msgstr "*Gran Odile goes on stirring. The spoon scrapes round and round on the dry bottom.*"
+
+msgid "b02_gran.5"
+msgstr "Would you care for some? It's no trouble. Nothing is any trouble."
+
+msgid "b02_gran.6"
+msgstr "*Champ pushes his nose into her hand. The hand does not do anything.*"
+
+msgid "b02_gran.7"
+msgstr "*Sophie lies down on Gran's feet, the way she does when somebody is ill.*"
+
+msgid "b02_gran.8"
+msgstr "I've got sand all over the floor. Look. Heaps of it. You always say... Gran, tell me to wipe my feet."
+
+msgid "b02_gran.9"
+msgstr "As you like."
+
+msgid "b02_gran.10"
+msgstr "*Something tugs at Ellie's shawl. The needle of the compass has pointed north all its life. Now it swings right round, shivers, and stops.*"
+
+msgid "b02_gran.11"
+msgstr "The sea cave? You're supposed to find *home*. What do you want with the cave?"
+
+msgid "b02_gran.12"
+msgstr "*There is a chalk note on the back of the door, in Benno's round writing: GONE TO CAVE LANDING FOR GLOW MOSS. LAMPS WON'T LIGHT. BACK BY DARK. Eleven names.*"
+
+msgid "b02_gran.13"
+msgstr "So there are people who are still people. And they went the same way you're pointing."
+
+msgid "b02_gran.14"
+msgstr "I'm taking the skiff, Gran. I'm telling you first, so it's allowed."
+
+msgid "b02_gran.15"
+msgstr "As you like."
+
+msgid "b02_gran.16"
+msgstr "...I wish you'd said no."
+
+msgid "b02_gran.17"
+msgstr "The skiff is tied up at the end of the pier. The Journal in the menu always says what comes next."
+
+msgid "b02_skiff.1"
+msgstr "Right. You two, stay. I mean it. It isn't safe, and somebody has to look after Gran."
+
+msgid "b02_skiff.2"
+msgstr "*There are no dogs on the pier.*"
+
+msgid "b02_skiff.3"
+msgstr "*There are two dogs in the skiff.*"
+
+msgid "b02_skiff.4"
+msgstr "*Sophie has taken the good seat.*"
+
+msgid "b02_skiff.5"
+msgstr "...Fine. But nobody barks at the oars."
+
+msgid "skiff_home_early.1"
+msgstr "The family skiff. I'm allowed to take her out if I tell Gran first. I'd better tell Gran first."
+
+msgid "b03_pier.1"
+msgstr "The landing's going! Keep moving! There are still people out at the end!"
+
+msgid "b03_pier.2"
+msgstr "*A boy stands in the water under the main beam. The whole pier is leaning on his shield.*"
+
+msgid "b03_pier.3"
+msgstr "Please, take your time. I've got it."
+
+msgid "b03_pier.4"
+msgstr "...Perhaps not *all* of your time."
+
+msgid "b03_pier.5"
+msgstr "Sophie! The beam!"
+
+msgid "b03_pier.6"
+msgstr "*...Woof.*"
+
+msgid "b03_pier.7"
+msgstr "*Sophie puts her shoulder under the beam, next to his. It stops sinking.*"
+
+msgid "b03_pier.8"
+msgstr "Oh. Good morning. Thank you. You're very strong."
+
+msgid "b03_pier.9"
+msgstr "*Champ barks twice from the rocks. There is another way round, and he has found it.*"
+
+msgid "b03_pier.10"
+msgstr "Everybody follow the little dog! Mind the wet stones!"
+
+msgid "b03_pier.11"
+msgstr "...nine, ten, eleven. That's all of us. That's everybody off!"
+
+msgid "b03_pier.12"
+msgstr "Everybody but him. If you let go, can you jump?"
+
+msgid "b03_pier.13"
+msgstr "If I let go, it lands on your dog. So I think I'll stay here. For a bit. It's quite all right."
+
+msgid "b03_pier.14"
+msgstr "It is *not* all right. Hold on."
+
+msgid "b03_pier.15"
+msgstr "Wild Call! Anyone down there who can help, please!"
+
+msgid "b03_pier.16"
+msgstr "Something is standing under me. Something is... *lifting*..."
+
+msgid "b03_pier.17"
+msgstr "*Something large and old and patient has come up beneath his boots.*"
+
+msgid "b03_pier.18"
+msgstr "*The pier comes down behind them. All of it, at once. Then it is very quiet.*"
+
+msgid "b03_pier.19"
+msgstr "You held up a *pier*."
+
+msgid "b03_pier.20"
+msgstr "*The boy bows. He takes one step back to do it properly. There is a tide pool behind him.*"
+
+msgid "b03_pier.21"
+msgstr "Good morning. I'm so sorry. Is this your tide pool?"
+
+msgid "b03_pier.22"
+msgstr "I think it belongs to the crab."
+
+msgid "b03_pier.23"
+msgstr "Then I'm very sorry, crab."
+
+msgid "b03_pier.24"
+msgstr "I'm Ellie. That's Champ, and you've met Sophie."
+
+msgid "b03_pier.25"
+msgstr "Caelen. I came nine days ago, to learn from Bastian at the lighthouse. I'm going to be a Warden. I'm not very good at it yet."
+
+msgid "b03_pier.26"
+msgstr "What does a Warden do?"
+
+msgid "b03_pier.27"
+msgstr "A Warden stands with the Wellkeeper. That's you, I think. If you'd like. You can say no."
+
+msgid "b03_pier.28"
+msgstr "It's my gran. Only she's gone all quiet, and she stirs an empty pot, and says yes to everything. So... perhaps it is me. For now."
+
+msgid "b03_pier.29"
+msgstr "I'd still like to stand with you. If that's all right."
+
+msgid "b03_pier.30"
+msgstr "Yes. I'd like that."
+
+msgid "b03_pier.31"
+msgstr "Yes, but you don't have to bow."
+
+msgid "b03_pier.32"
+msgstr "I'm not sure I can stop. I'll try."
+
+msgid "b03_pier.33"
+msgstr "Thank you. I'll try to be useful. And to look behind me."
+
+msgid "b03_pier.34"
+msgstr "*The compass swings towards the cave. As it passes his shield, the sun in the middle of the shield glows. Only for a moment.*"
+
+msgid "b03_pier.35"
+msgstr "It has never done that. It must be the cave."
+
+msgid "b03_pier.36"
+msgstr "It must be the cave."
+
+msgid "b03_pier.37"
+msgstr "*Caelen picks a splinter of the pier out of his sleeve. He looks at it, and puts it in his pocket.*"
+
+msgid "b03_pier.38"
+msgstr "Caelen joins you! When a friend is badly hurt, he steps in front of the next blow all by himself. Once he has, he needs a moment before he can do it again."
+
+msgid "b03_pier.39"
+msgstr "We'll carry the moss home and sit with the others. If you're going in there, mind the crabs. They've gone strange."
+
+msgid "b03_pier.40"
+msgstr "Bastian is up at Windmill Rise, looking for his garden robots. They've run off. He said \"hm\" twice. I think he's very upset."
+
+msgid "b03_pier.41"
+msgstr "Then we've got plenty to do. The needle still says *cave*. But nobody said we have to go this minute."
+
+msgid "cave_steps.1"
+msgstr "Gran sweeps these steps every week. I carry the flowers. I've never been further than the arch."
+
+msgid "cave_steps.2"
+msgstr "It's beautiful. It's also very wet."
+
+msgid "cave_steps.3"
+msgstr "*Sophie sits down in a puddle, to agree with him.*"
+
+msgid "cave_log.1"
+msgstr "The spring storms washed that in. Sophie? Would you?"
+
+msgid "cave_log.2"
+msgstr "*Sophie puts the log where she wants it. Everyone agrees that this is where it belongs.*"
+
+msgid "cave_log_after.1"
+msgstr "I would have needed a rope. And several people. And a different log."
+
+msgid "cave_arch.1"
+msgstr "*Waves are carved into the stone, and between them small round suns. The arch is older than the village. Nobody knows who made it.*"
+
+msgid "cave_arch.2"
+msgstr "Mama says whoever built this built the aqueduct too. She says you can tell by the corners."
+
+msgid "gallery_enter.1"
+msgstr "Oh no. The moss has gone out. This whole room ought to be green."
+
+msgid "gallery_enter.2"
+msgstr "There's a clump beside the water. It looks asleep more than it looks dead."
+
+msgid "moss_1_light.1"
+msgstr "Hey. It's only me. You don't have to do anything. I just wanted to say hello."
+
+msgid "moss_1_light.2"
+msgstr "There you are!"
+
+msgid "moss_1_light.3"
+msgstr "*Two very large snails wake up, look at the light, and slide out to it across the pool. They stop halfway. Snails are in no hurry.*"
+
+msgid "moss_1_light.4"
+msgstr "Are they... stepping snails? Is it polite to stand on them?"
+
+msgid "moss_1_light.5"
+msgstr "They love it. It's like having your back scratched."
+
+msgid "moss_1_done.1"
+msgstr "Glowing nicely. Good moss."
+
+msgid "moss_2_light.1"
+msgstr "Wake up, sleepy. Your friend over there is already lit."
+
+msgid "moss_2_done.1"
+msgstr "*Champ has tasted the moss. He would not do it again. He might do it again.*"
+
+msgid "moss_3_light.1"
+msgstr "Last one, I think. Good morning!"
+
+msgid "moss_3_light.2"
+msgstr "You say good morning to everything."
+
+msgid "moss_3_light.3"
+msgstr "Everything likes to be asked how it is. You apologized to a crab."
+
+msgid "moss_3_done.1"
+msgstr "*A snail has gone to sleep against Sophie's foot. Sophie stands very still.*"
+
+msgid "gallery_gap.1"
+msgstr "*Champ sniffs the wall. He sneezes. Then he walks straight through it.*"
+
+msgid "gallery_gap.2"
+msgstr "It isn't a wall. It's only hanging moss! Clever nose."
+
+msgid "moss_4_light.1"
+msgstr "What are you doing all alone back here?"
+
+msgid "moss_4_light.2"
+msgstr "*Close by, something heavy slides on stone.*"
+
+msgid "moss_4_done.1"
+msgstr "Somebody planted you here on purpose, didn't they?"
+
+msgid "gallery_slab.1"
+msgstr "*Sophie pushes the slab. The slab does not care.*"
+
+msgid "gallery_slab.2"
+msgstr "There's a groove full of dry moss beside it. I think it wants a light, not a push."
+
+msgid "gallery_lantern.1"
+msgstr "*A lantern made out of a shell. Somebody lit it a very long time ago, and somebody has kept it lit ever since.*"
+
+msgid "gallery_pool.1"
+msgstr "*The water is as warm as a bath. Everybody gets their feet in.*"
+
+msgid "gallery_pool.2"
+msgstr "Oh, that's nice. ...Champ, that's my sock."
+
+msgid "gallery_mural.1"
+msgstr "*A painting, worn almost smooth. A hand and a light. The hand is not holding on to the light. It is holding it out.*"
+
+msgid "gallery_mural.2"
+msgstr "I always thought she was waving."
+
+msgid "well_enter.1"
+msgstr "*A round stone well, older than anything. A green crystal hangs above it in a cradle of rock. Something made of iron is biting into the crystal.*"
+
+msgid "well_enter.2"
+msgstr "It's all red lights and teeth. What *is* that?"
+
+msgid "well_enter.3"
+msgstr "I don't know. But I don't think it was invited."
+
+msgid "b04_guardian.1"
+msgstr "It's hurting it. Help me get it off."
+
+msgid "b04_guardian.2"
+msgstr "That's Old Clamps! He digs out the harbor. When I was little, we used to ride on him!"
+
+msgid "b04_guardian.3"
+msgstr "Did he always have red eyes?"
+
+msgid "b04_guardian.4"
+msgstr "...No."
+
+msgid "b04_guardian.5"
+msgstr "Clamps? It's me. It's Ellie. You remember. You let me steer."
+
+msgid "b04_guardian.6"
+msgstr "Behind me, please!"
+
+msgid "b04_guardian.7"
+msgstr "The claw Old Clamps raises shows whom he will hit next. Defend with that one. If he hides in his shell, Sophie's Power Slam can get him out."
+
+msgid "b04_guardian.8"
+msgstr "*The red lights go out. One after another, the old green ones come back on.*"
+
+msgid "b04_guardian.9"
+msgstr "There you are. It wasn't your fault. You had something in your head that wasn't yours."
+
+msgid "b04_guardian.10"
+msgstr "*Old Clamps folds his claws, very carefully, and sits down.*"
+
+msgid "b04_guardian.11"
+msgstr "*Behind him something cracks. The iron thing lets go of the well, drops to the floor and lies there ticking.*"
+
+msgid "b04_guardian.12"
+msgstr "There's a mark stamped on it. A ship's wheel, with an eye in the middle. And the eye is struck out."
+
+msgid "b04_guardian.13"
+msgstr "*Caelen copies the mark into a small damp notebook.*"
+
+msgid "b04_guardian.14"
+msgstr "So somebody *made* it. Somebody carried it all the way in here, past the flowers."
+
+msgid "b04_guardian.15"
+msgstr "It's off. Why is the crystal still dark?"
+
+msgid "b04_guardian.16"
+msgstr "...It looks lonely."
+
+msgid "b04_guardian.17"
+msgstr "*Ellie puts her hand on it. There is no reason. It just seems like the thing to do.*"
+
+msgid "b04_guardian.18"
+msgstr "It's slipping. May I? I'll only hold the edge."
+
+msgid "b04_guardian.19"
+msgstr "*Champ puts up one paw.*"
+
+msgid "b04_guardian.20"
+msgstr "*Sophie licks it.*"
+
+msgid "b04_guardian.21"
+msgstr "*It wakes. Warmth goes through all four of them, from their hands right down to their toes. And their paws.*"
+
+msgid "b04_guardian.22"
+msgstr "Oh. *Oh.*"
+
+msgid "b04_guardian.23"
+msgstr "Did it just say thank you?"
+
+msgid "b04_guardian.24"
+msgstr "I don't know. But you're welcome!"
+
+msgid "b04_guardian.25"
+msgstr "*The old medallion on Champ's collar is glowing. He dug it up on the beach years ago. It has never glowed before.*"
+
+msgid "b04_guardian.26"
+msgstr "Sophie's too! ...What did we do?"
+
+msgid "b04_guardian.27"
+msgstr "I'm not sure. I think we were nice to a rock."
+
+msgid "b04_guardian.28"
+msgstr "If this one's awake... Gran! Come on!"
+
+msgid "b04_outside.1"
+msgstr "*Color runs out of the cave mouth, over the sand and across the water, as if somebody had tipped over a paint box.*"
+
+msgid "b04_outside.2"
+msgstr "The wind's back! Listen to it!"
+
+msgid "b04_outside.3"
+msgstr "*Sophie's ears blow inside out. She allows it.*"
+
+msgid "b04_outside.4"
+msgstr "Home. Fast. Into the skiff!"
+
+msgid "well_after.1"
+msgstr "Good evening. You look much better."
+
+msgid "well_lent_look.1"
+msgstr "The cradle's empty, but the water's still warm. Lent, not taken. It really does know the difference."
+
+msgid "siphon_look.1"
+msgstr "It's cold. Not cold like stone. Cold like a room that nobody lives in."
+
+msgid "b05_home.1"
+msgstr "*Every lantern in the bay is lit. Everybody is talking at once. Somebody is shouting, and it is about soup.*"
+
+msgid "b05_home.2"
+msgstr "Blast and *barnacles!* Who let me burn an empty pot?"
+
+msgid "b05_home.3"
+msgstr "Gran!"
+
+msgid "b05_home.4"
+msgstr "*Gran Odile hugs Champ. Then she hugs Sophie. Then she hugs Ellie, for a good deal longer.*"
+
+msgid "b05_home.5"
+msgstr "You've sand on your feet."
+
+msgid "b05_home.6"
+msgstr "Yes, Gran."
+
+msgid "b05_home.7"
+msgstr "Wipe them."
+
+msgid "b05_home.8"
+msgstr "*Yes*, Gran."
+
+msgid "b05_home.9"
+msgstr "And who's this, dripping on my pier?"
+
+msgid "b05_home.10"
+msgstr "Caelen, ma'am. I'm so sorry. It's mostly tide pool."
+
+msgid "b05_home.11"
+msgstr "He's mine. ...He held up the landing, I hear."
+
+msgid "b05_home.12"
+msgstr "Only the one beam."
+
+msgid "b05_home.13"
+msgstr "Hm."
+
+msgid "b05_home.14"
+msgstr "Then he'll be hungry. Table. All of you. Nobody explains anything until after the pudding."
+
+msgid "b05_home.15"
+msgstr "*Supper is long and loud and has three kinds of pie. The pudding comes. The pudding goes.*"
+
+msgid "b05_home.16"
+msgstr "Now. That crystal. We call it the core, and the core wakes for kindness. It always has. My mother told me so, and hers told her."
+
+msgid "b05_home.17"
+msgstr "So we didn't do anything clever."
+
+msgid "b05_home.18"
+msgstr "You did something *kind*, which is harder. Now the well's warm again. But the sea's dimming everywhere, child. Not only here."
+
+msgid "b05_home.19"
+msgstr "*On Ellie's shawl the needle has moved again. It points straight out, over open water.*"
+
+msgid "b05_home.20"
+msgstr "Gran, it's pointing at the whole ocean."
+
+msgid "b05_home.21"
+msgstr "Then that's where it's needed. A well stays warm for a season without its core. Long enough to go and see. So take it."
+
+msgid "b05_home.22"
+msgstr "I can't take that! It's yours. It's the *village's*. What if I lose it?"
+
+msgid "b05_home.23"
+msgstr "Take a core, and it goes cold as a stone. Give it, and it stays warm. That's the whole of the law, and there isn't any more."
+
+msgid "b05_home.24"
+msgstr "I'm not losing it, child, I'm lending it. There's a difference, and the core knows."
+
+msgid "b05_home.25"
+msgstr "*It is the size of a mango, and it hums. Ellie puts it in her fishing basket, on top of the socks.*"
+
+msgid "b05_home.26"
+msgstr "*While Ellie packs, Caelen mends the hinge on Gran's front door. He is very thorough. Afterward the door opens both ways, and also a little bit up.*"
+
+msgid "b05_home.27"
+msgstr "That's worse than it was. ...I like him."
+
+msgid "b05_home.28"
+msgstr "I'll not have it said I sent you off hungry, unlit, or in the wrong shoes. Hold still. My mother taught me this."
+
+msgid "b05_home.29"
+msgstr "*She takes the compass in both hands and speaks into it, the way you would speak into somebody's ear.*"
+
+msgid "b05_home.30"
+msgstr "\"Come home when you're ready. The door's open.\""
+
+msgid "b05_home.31"
+msgstr "*The compass chimes once. It has kept the words.*"
+
+msgid "b05_home.32"
+msgstr "It's *you*. It sounds like you."
+
+msgid "b05_home.33"
+msgstr "Well, I should hope so. Now you've a voice from home. You'll meet others, if you listen. Look after them."
+
+msgid "b05_home.34"
+msgstr "*She strikes a match. Out in the bay, beside Maren's and Tomas's, a third blue lantern begins to burn.*"
+
+msgid "b05_home.35"
+msgstr "Your lantern's lit by somebody else, never by yourself. There. Now you're lent to the sea, too."
+
+msgid "b05_home.36"
+msgstr "I'll bring everything back. The core, and Mama and Papa. And the basket."
+
+msgid "b05_home.37"
+msgstr "...The boy. He'll tell you he's fine. He is very truthful. Watch for the pause."
+
+msgid "b05_home.38"
+msgstr "I'm fine."
+
+msgid "b05_home.39"
+msgstr "...I'm a little nervous."
+
+msgid "b05_home.40"
+msgstr "Ellie carries a First Voice. The Hope Gauge in the Journal counts the people who are with you. Helping someone on the way makes it rise."
+
+msgid "b05_home.41"
+msgstr "The skiff can now cross the fog. She is at the end of the pier whenever you are ready."
+
+msgid "skiff_choice.1"
+msgstr "Where to?"
+
+msgid "skiff_choice.2"
+msgstr "The cave landing"
+
+msgid "skiff_choice.3"
+msgstr "Out through the fog, to Port Brass"
+
+msgid "skiff_choice.4"
+msgstr "Not yet"
+
+msgid "skiff_choice.5"
+msgstr "Is everybody ready? It may be a while before we see this pier again."
+
+msgid "skiff_choice.6"
+msgstr "Ready. Let's go!"
+
+msgid "skiff_choice.7"
+msgstr "Not quite yet"
+
+msgid "skiff_choice.8"
+msgstr "Port Brass is in sight! The story goes on there in the next version of the game. Your saves are kept. Until then, the cay is yours."
+
+msgid "bots_marrow_first.1"
+msgstr "Isosceles! They have made my prize-winners *isosceles!*"
+
+msgid "bots_marrow_first.2"
+msgstr "Good morning, Marrow. Who has?"
+
+msgid "bots_marrow_first.3"
+msgstr "Bastian's shell-bots! Six of them, on six little legs apiece! I turned my back for one nap!"
+
+msgid "bots_marrow_first.4"
+msgstr "Rows, Ellie. Pumpkins grow in *rows*. My grandmother would lie down in the road."
+
+msgid "bots_marrow_first.5"
+msgstr "He's over by the triangles, being sorry at them. Go and ask him to be sorry *faster*."
+
+msgid "bots_bastian_first.1"
+msgstr "You're wet."
+
+msgid "bots_bastian_first.2"
+msgstr "Yes, sir. The pier fell down. I'm sorry about the pier."
+
+msgid "bots_bastian_first.3"
+msgstr "Hm. ...Anyone under it?"
+
+msgid "bots_bastian_first.4"
+msgstr "No, sir. Not in the end."
+
+msgid "bots_bastian_first.5"
+msgstr "...Hm."
+
+msgid "bots_bastian_first.6"
+msgstr "*(That was a good \"hm.\")*"
+
+msgid "bots_bastian_first.7"
+msgstr "My shell-bots have run off. All six. They water the gardens. Something calls them, and they go."
+
+msgid "bots_bastian_first.8"
+msgstr "Marrow has views. You'd better hear them."
+
+msgid "bots_bastian_first.9"
+msgstr "*Bastian takes his hat, apologizes to the chair he bumps into, and goes out to the pumpkin field.*"
+
+msgid "bots_marrow_second.1"
+msgstr "Isosceles! They have made my prize-winners *isosceles!*"
+
+msgid "bots_marrow_second.2"
+msgstr "*Champ walks all the way round one of the triangles. He finds nothing wrong with it.*"
+
+msgid "bots_marrow_second.3"
+msgstr "Bring those tin tortoises back before they discover the *hexagon*."
+
+msgid "bots_bastian_second.1"
+msgstr "They are meant to water. ...I did not teach them geometry."
+
+msgid "bots_bastian_second.2"
+msgstr "Did something break, sir?"
+
+msgid "bots_bastian_second.3"
+msgstr "No. They work very well. They're listening to somebody else."
+
+msgid "bots_go.1"
+msgstr "Marrow will want to tell you about it. ...Loudly. Hear Marrow out, would you?"
+
+msgid "bots_go.2"
+msgstr "Bastian's over there by the triangles. Do go and talk to him, before he apologizes to every pumpkin by name."
+
+msgid "bots_go.3"
+msgstr "I polish them with mint. Oil and mint. If a nose could follow that..."
+
+msgid "bots_go.4"
+msgstr "*Champ has already sat down in front of him, very straight, like a dog who has been asked.*"
+
+msgid "bots_go.5"
+msgstr "Champ smells oil and mint! When something hidden is close by, a trail of golden dots leads to it."
+
+msgid "bots_wait_bastian.1"
+msgstr "Marrow first. ...I'll wait. I'm good at it."
+
+msgid "bots_wait_marrow.1"
+msgstr "Look at them. *Look* at them. The corners are perfect. That's what makes it so insulting."
+
+msgid "bots_one.1"
+msgstr "*A big green snail shell on six legs is trying to roll a pumpkin uphill. It beeps when it sees Champ. Champ beeps back, more or less.*"
+
+msgid "bots_one.2"
+msgstr "Hello, you. Home time. Bastian's worried about you."
+
+msgid "bots_one.3"
+msgstr "*The shell-bot folds up its measuring string and trots off to the shed. One of six!*"
+
+msgid "bots_one.4"
+msgstr "*Champ's nose is already pointing west.*"
+
+msgid "bots_two.1"
+msgstr "*This one is watering the road. It has been watering the road for some time.*"
+
+msgid "bots_two.2"
+msgstr "Excuse me. I think the road has had enough. Thank you for being so careful with it."
+
+msgid "bots_two.3"
+msgstr "*The shell-bot thinks that over, salutes with its spout and goes home. Two of six!*"
+
+msgid "bots_three.1"
+msgstr "*The third shell-bot is stuck in a gap in the hedge, still walking. It is trying to get to the hill spring.*"
+
+msgid "bots_three.2"
+msgstr "*Sophie picks it up by the handle and puts it down facing the other way.*"
+
+msgid "bots_three.3"
+msgstr "*Three of six! But the smell of mint goes on, up to the cave where the spring comes out.*"
+
+msgid "bots_turtle_meet.1"
+msgstr "Oh! It's *you!*"
+
+msgid "bots_turtle_meet.2"
+msgstr "*The great turtle from the landing has come up through the underground pool. She is wedged across the only way on, and her eyes are very wide.*"
+
+msgid "bots_turtle_meet.3"
+msgstr "Good morning, ma'am. Thank you again for the lift."
+
+msgid "bots_turtle_meet.4"
+msgstr "*Behind her, something beeps. The turtle flinches.*"
+
+msgid "bots_turtle_meet.5"
+msgstr "The beeping frightens her. She came up to get away from the grey water, and now she's stuck between two bad things."
+
+msgid "bots_turtle_calm.1"
+msgstr "She's shaking. Everybody stop. No pushing, no calling, no being helpful."
+
+msgid "bots_turtle_calm.2"
+msgstr "We just sit down, and we don't do *anything*."
+
+msgid "bots_turtle_calm.3"
+msgstr "Let go of everything and wait. Touch nothing at all."
+
+msgid "bots_turtle_calm.4"
+msgstr "*The turtle jerks her head back. Something moved.*"
+
+msgid "bots_turtle_calm.5"
+msgstr "Sorry! Sorry. We'll sit still. Really still, this time."
+
+msgid "bots_turtle_calm.6"
+msgstr "*Nobody says anything for a while. Water drips. Caelen's nose itches, and he is very brave about it.*"
+
+msgid "bots_turtle_calm.7"
+msgstr "*Slowly, the turtle puts her chin down on Ellie's knee and lets out a long, long breath.*"
+
+msgid "bots_turtle_calm.8"
+msgstr "There. You only needed the room to be quiet."
+
+msgid "bots_turtle_calm.9"
+msgstr "*She turns round, one flipper at a time, and slides back into the pool. She stays there, watching.*"
+
+msgid "bots_turtle_calm.10"
+msgstr "*Mint! Lots of mint. And under the mint, under the *floor*, something that does not smell right at all.*"
+
+msgid "bots_turtle_wait.1"
+msgstr "It's the turtle from the landing! She doesn't want to be bothered. Let's leave her be for now."
+
+msgid "bots_turtle_early.1"
+msgstr "Not from the side, that's rude. Let's sit down in front of her, where she can see us."
+
+msgid "bots_in_cave.1"
+msgstr "*The shell-bot is walking against the wall. Bip, says something under the floor. Bip, says the shell-bot.*"
+
+msgid "bots_in_cave_2.1"
+msgstr "They've all lined up around the same spot. It's like a very small, very worried meeting."
+
+msgid "bots_in_cave_3.1"
+msgstr "*Sophie sits down next to the shell-bot. It stops walking. She has that effect on people.*"
+
+msgid "bots_beacon.1"
+msgstr "*Champ digs. Gravel flies. Some of it hits Caelen, who says \"excuse me.\"*"
+
+msgid "bots_beacon.2"
+msgstr "*It is a metal box as big as a loaf, with a wire and a red light on top. It says bip.*"
+
+msgid "bots_beacon.3"
+msgstr "There's a mark on it. A ship's wheel, with an eye struck out."
+
+msgid "bots_beacon.4"
+msgstr "Somebody *buried* this. They knew the way in, and they never said hello to anyone."
+
+msgid "bots_beacon.5"
+msgstr "The same as on the thing in the well. But look how rusty it is. They were here *months* ago."
+
+msgid "bots_beacon.6"
+msgstr "*The red light turns brighter. BIP, says the box. Three crab-bots drop out of the dark and answer.*"
+
+msgid "bots_beacon.7"
+msgstr "*Sophie puts one paw on the box and leans. The light goes out.*"
+
+msgid "bots_beacon.8"
+msgstr "*All at once, three shell-bots look around as if they had just woken up. They trot home in a line.*"
+
+msgid "bots_beacon.9"
+msgstr "Bastian needs to see this."
+
+msgid "bots_return_bastian.1"
+msgstr "We found this under the spring cave, sir. It was calling them."
+
+msgid "bots_return_bastian.2"
+msgstr "*Bastian turns the box over. He looks at the mark for a long time.*"
+
+msgid "bots_return_bastian.3"
+msgstr "...I don't know it. I wish I did."
+
+msgid "bots_return_bastian.4"
+msgstr "Whoever it was wanted to see how far it could be heard. From one end of an island to the other."
+
+msgid "bots_return_bastian.5"
+msgstr "And now they know."
+
+msgid "bots_return_bastian.6"
+msgstr "Now they know. ...You did well. All four of you. Go and tell Marrow. I'd like to stay out of reach."
+
+msgid "bots_return_bastian_again.1"
+msgstr "Marrow's waiting for you. ...I'm just checking this fence. Over here."
+
+msgid "bots_done.1"
+msgstr "They're back! All six, and they *bowed* to me! One of them watered my hat!"
+
+msgid "bots_done.2"
+msgstr "They were being called by something, Marrow. They didn't mean it. We'll help you put it all back in rows."
+
+msgid "bots_done.3"
+msgstr "Yes. Rows. Quite right. Only..."
+
+msgid "bots_done.4"
+msgstr "Leave me one triangle. That one, there. It's *growing* on me."
+
+msgid "bots_done.5"
+msgstr "It is a very good triangle."
+
+msgid "bots_done.6"
+msgstr "And would you look at that. While I wasn't looking they did a *spiral*. ...Nobody touch it!"
+
+msgid "bots_done.7"
+msgstr "I've loaves to sell again, now there's a pumpkin to spare. And the bots have mended every net in the cove. Philippa's making stew!"
+
+msgid "bone_tilde.1"
+msgstr "*(signs)* No wind. And now no water. The aqueduct went dry in the night."
+
+msgid "bone_tilde.2"
+msgstr "*(whispers)* Are you... talking with your hands?"
+
+msgid "bone_tilde.3"
+msgstr "She's deaf. Everybody up here signs. Badly, if you're me."
+
+msgid "bone_tilde.4"
+msgstr "How do I say, \"Good morning, I'm sorry about your water\"?"
+
+msgid "bone_tilde.5"
+msgstr "*(signs)* He asked. I like him. ...Your brown one is sad."
+
+msgid "bone_tilde.6"
+msgstr "*Sophie is lying with her chin on the floor. She has looked under every sack in the mill.*"
+
+msgid "bone_tilde.7"
+msgstr "It's her Bone-Cracker. It's a piece of ironwood as long as my arm. She's had it since she was a puppy, and it's been gone since the storm."
+
+msgid "bone_tilde.8"
+msgstr "*(signs)* The storm took many things down to the arches. Driftwood. My good bucket. Look there, for the water. Perhaps for the bone."
+
+msgid "bone_tilde_wait.1"
+msgstr "*(signs)* The arches on the road below. When the wood is out of the way, the water will find its own way down. Water is good at that."
+
+msgid "bone_arches.1"
+msgstr "The aqueduct crosses the road at the second row of arches. If something's stuck, that's where it'll be."
+
+msgid "bone_arches.2"
+msgstr "*Sophie walks faster than usual.*"
+
+msgid "bone_log_early_west.1"
+msgstr "Storm wood. It's all jammed up under the arch. Somebody ought to move it."
+
+msgid "bone_log_early_middle.1"
+msgstr "Three big logs and a whole tangle behind them. That was quite a storm."
+
+msgid "bone_log_early_east.1"
+msgstr "*Champ walks along the log and back again. It is a good log.*"
+
+msgid "bone_log_west.1"
+msgstr "*Sophie rolls the log up the bank. It stays there. It would not dare do anything else.*"
+
+msgid "bone_log_east.1"
+msgstr "*One good shove. Caelen claps. Sophie pretends that she has not noticed.*"
+
+msgid "bone_log_middle_stuck.1"
+msgstr "*The middle log rolls out, bumps against the one to the west and rolls straight back again.*"
+
+msgid "bone_log_middle_stuck.2"
+msgstr "*Sophie looks at the log. The log looks at Sophie.*"
+
+msgid "bone_log_middle_stuck.3"
+msgstr "The ones on the outside are holding it in. Those first, I think."
+
+msgid "bone_log_middle_stuck_east.1"
+msgstr "*The middle log rolls out, bumps against the one to the east and rolls straight back again.*"
+
+msgid "bone_log_middle_stuck_east.2"
+msgstr "One side is free now. I think it needs both."
+
+msgid "bone_log_middle.1"
+msgstr "*Woof. The middle log goes up the bank, and it does not come back.*"
+
+msgid "bone_logs_check.1"
+msgstr "That's three! There's just the tangle at the back now."
+
+msgid "bone_jam_early.1"
+msgstr "There's no getting at the tangle while the big logs are in front of it."
+
+msgid "bone_jam.1"
+msgstr "Sophie has done three. Let me do this one. It's only fair."
+
+msgid "bone_jam.2"
+msgstr "*He bends his knees. He gets a good grip. He counts to three, out loud, and lifts.*"
+
+msgid "bone_jam.3"
+msgstr "*The log has not moved. Caelen has. He is now on the other side of it, on his back.*"
+
+msgid "bone_jam.4"
+msgstr "I'm quite all right! It's a very well-made log!"
+
+msgid "bone_jam.5"
+msgstr "Go on, Sophie! You can do it! *Go, Sophie!*"
+
+msgid "bone_jam.6"
+msgstr "*Nobody has ever cheered for Sophie from the ground before. She looks at him for a moment. Then she takes hold.*"
+
+msgid "bone_jam.7"
+msgstr "*The tangle lifts. Something had made its nest behind it, and it is not at all pleased.*"
+
+msgid "bone_jam.8"
+msgstr "Sophie, *look!* There, right in the middle!"
+
+msgid "bone_jam.9"
+msgstr "*The Bone-Cracker. One piece of ironwood, wedged across the channel, holding the whole jam together.*"
+
+msgid "bone_jam.10"
+msgstr "*Sophie takes one end between her teeth, very gently. Then she pulls.*"
+
+msgid "bone_jam.11"
+msgstr "*The whole jam goes at once. So does the water. It has been waiting all night, and most of it lands on Caelen.*"
+
+msgid "bone_jam.12"
+msgstr "I've been dry for almost an *hour*."
+
+msgid "bone_jam.13"
+msgstr "*Sophie puts the Bone-Cracker down in his lap. Then she sits on his feet. She has decided. He is hers now.*"
+
+msgid "bone_jam.14"
+msgstr "She's never let *anybody* hold it. She doesn't even let me hold it."
+
+msgid "bone_jam.15"
+msgstr "Thank you, Sophie. I'll be very careful with it."
+
+msgid "bone_jam.16"
+msgstr "Let's tell Tilde that the water's on its way."
+
+msgid "bone_done.1"
+msgstr "*(signs)* I felt it in the floor. Water! And flour before supper, if the wind helps."
+
+msgid "bone_done.2"
+msgstr "*(signs)* You are wet again."
+
+msgid "bone_done.3"
+msgstr "*(signs, slowly)* Good... morning... I am... a... fish."
+
+msgid "bone_done.4"
+msgstr "*(signs)* Close enough."
+
+msgid "bone_done.5"
+msgstr "*Tilde looks at the split end of the Bone-Cracker. She holds out her hand, and she waits until Sophie gives it to her.*"
+
+msgid "bone_done.6"
+msgstr "*(signs)* The broken end was no good for chewing. It is very good for this. The rest is still yours."
+
+msgid "bone_done.7"
+msgstr "*An ironwood collar! Sophie turns round three times so that everyone can see it from every side.*"
+
+msgid "bone_done.8"
+msgstr "*(signs)* Benno at the Hammock House has heard who gave the cove its water back. When he is himself again, you will not pay for a hammock there. Ever."
+
+msgid "shed_smell.1"
+msgstr "*Champ stops beside the net-shed. He puts his nose to the sand. It is quite clear that this sand is different from the other sand.*"
+
+msgid "shed_dig.1"
+msgstr "*Champ digs like a dog who has waited all his life for exactly this.*"
+
+msgid "shed_dig.2"
+msgstr "A golden mango? Under the *shed*? ...Champ, did you put that there?"
+
+msgid "shed_dig.3"
+msgstr "*Champ looks at the sky.*"
+
+msgid "home_lanterns_two.1"
+msgstr "Mama's and Papa's lanterns. I lit them the day they sailed. You're not allowed to light your own."
+
+msgid "home_lanterns_two.2"
+msgstr "Three months. They've never once gone out."
+
+msgid "home_lanterns_three.1"
+msgstr "Three lanterns. That one's mine. Somebody else lit it, so now I *have* to come back."
+
+msgid "long_table_bare.1"
+msgstr "The long table. Everybody eats out here when the weather's nice. Nobody's allowed to argue until after the pudding."
+
+msgid "long_table_supper.1"
+msgstr "*There are leftovers. There were leftovers.*"
+
+msgid "net_rack.1"
+msgstr "Nets waiting to be mended. More holes than net, if you ask me."
+
+msgid "net_rack_mended.1"
+msgstr "The shell-bots mended these? Every knot is exactly the same. It's a little bit frightening."
+
+msgid "boat_one.1"
+msgstr "This one leaks. Everybody knows it leaks. It's called the *Leak*."
+
+msgid "boat_two.1"
+msgstr "No name on it yet. Ines and Cal have been painting it since spring."
+
+msgid "odile_window.1"
+msgstr "You can see the whole bay from here. Gran says that's why she never needs a newspaper."
+
+msgid "odile_chart_table.1"
+msgstr "Papa's chart table. There's a pencil line that goes south from the cay. It goes right to the edge of the paper and stops."
+
+msgid "odile_chart_table.2"
+msgstr "There's a question mark at the end. That's Papa's writing. He makes them like fish hooks."
+
+msgid "odile_stove_quiet.1"
+msgstr "The fire's out. Gran's stirring a cold, empty pot."
+
+msgid "odile_stove.1"
+msgstr "Porridge. With lumps. Gran says the lumps are the good part."
+
+msgid "odile_shelf.1"
+msgstr "Jars of beans, jars of buttons, and one jar that says NOT BEANS OR BUTTONS. Nobody has ever dared."
+
+msgid "odile_bed.1"
+msgstr "My bed. Sophie sleeps in the middle. I get the edge."
+
+msgid "odile_dog_beds.1"
+msgstr "*Two dog beds, as good as new. They are for guests.*"
+
+msgid "odile_piggy.1"
+msgstr "Sorry, Pig. It's an emergency. I'll put it all back. I'll put back *more*."
+
+msgid "shop_shelf.1"
+msgstr "Thread, hooks, corks, candles. And buttons. Eighteen of them."
+
+msgid "shop_shelf_two.1"
+msgstr "Philippa keeps the toffees up here, where only grown-ups can reach. They're too tall to see the ones that fall down."
+
+msgid "inn_guitar.1"
+msgstr "Papa taught Benno three chords. He's written forty songs with them."
+
+msgid "inn_pot.1"
+msgstr "*Sophie has decided that she will wait here.*"
+
+msgid "light_hook.1"
+msgstr "An empty hook on the wall. The paint around it is shaped like a shield."
+
+msgid "light_hook_caelen.1"
+msgstr "This is where it hung. He took it down on my first day and said, \"Hold this.\" I thought he wanted to clean the wall."
+
+msgid "light_lamp.1"
+msgstr "The big lamp is out. I've never seen it out. The glass is still warm."
+
+msgid "light_lamp_lit.1"
+msgstr "Papa says you can see it for eighteen miles. So wherever they are, they only have to get within eighteen miles."
+
+msgid "light_window.1"
+msgstr "The fog is a long way out. Your needle points straight into it."
+
+msgid "light_window_before.1"
+msgstr "Water, water, water, fog. Everything interesting is on the other side of the fog."
+
+msgid "light_shelf.1"
+msgstr "*Forty years of lighthouse logs. Nearly every page says the same thing: \"Lit the lamp. Nobody lost.\"*"
+
+msgid "shed_bench.1"
+msgstr "*A half-built shell-bot, a tin of mint polish and a card in small neat writing: \"Sorry about your leg. Tuesday.\"*"
+
+msgid "shed_parts.1"
+msgstr "*Legs, spouts and springs, all from Port Brass by the ferry. The box says HANDLE WITH CARE. Somebody has written \"Yes\" under it.*"
+
+msgid "mill_stone_still.1"
+msgstr "The millstone isn't turning. You can hear the mice. Even *they're* whispering."
+
+msgid "mill_stone.1"
+msgstr "It goes round and round, and flour comes out. Tilde says that's all anybody needs to know about it."
+
+msgid "mill_window.1"
+msgstr "You can see our roof from up here. And the reef, on a clear day."
+
+msgid "road_dry.1"
+msgstr "The old aqueduct. There's not a drop in it. It's supposed to run all the way down to the cove."
+
+msgid "road_running.1"
+msgstr "Listen to that! All the way down to the cove, and only a bit of it on Caelen."
+
+msgid "road_log_west_moved.1"
+msgstr "*That is where the log lives now.*"
+
+msgid "path_cliff.1"
+msgstr "The landing's right down there. It's too steep to climb, though. We'll have to take the skiff."
+
+msgid "path_grapes.1"
+msgstr "*Champ pushes his nose into the sea-grapes. Then his shoulders. Then there is only a tail.*"
+
+msgid "path_grapes.2"
+msgstr "A way through! You'd never see it if you didn't have a nose."
+
+msgid "landing_beam.1"
+msgstr "That's what's left of the pier. It stood there for sixty years."
+
+msgid "landing_beam_east.1"
+msgstr "I did say I was sorry. To the pier. When nobody was listening."
+
+msgid "landing_baskets.1"
+msgstr "Moss baskets. They'd only just started to fill them."
+
+msgid "rise_view.1"
+msgstr "You can see everything from here. The bay, the reef, the cave point. And the fog, all the way round, like a wall."
+
+msgid "rise_spiral.1"
+msgstr "It's a perfect spiral. I walked around it, and I ended up in the middle, and I felt very calm."
+
+msgid "rise_triangle.1"
+msgstr "Marrow's favorite triangle. It has its own little fence now."
+
+msgid "rise_triangle_one.1"
+msgstr "It *is* a very good triangle. Don't tell Marrow I said so."
+
+msgid "rise_bot_home.1"
+msgstr "*The shell-bot waters Ellie's left boot, checks its work and waters it again.*"
+
+msgid "spring_pool.1"
+msgstr "The hill spring. All our water starts here. It tastes like stones. *Good* stones."
+
+msgid "voyage_out.1"
+msgstr "*The core sits in Ellie's fishing basket, on top of the socks. Its light lies on the water like a path.*"
+
+msgid "voyage_out.2"
+msgstr "Follow the green. Nice and steady. Everybody comfortable?"
+
+msgid "voyage_out.3"
+msgstr "*Sophie is most of the boat.*"
+
+msgid "voyage_out.4"
+msgstr "Steer the skiff along the green glints. The light gets weaker when you drift away from them."
+
+msgid "voyage_fog.1"
+msgstr "It's very quiet in here. I can't hear the cove any more."
+
+msgid "voyage_fog.2"
+msgstr "Me neither. ...Wait. Hold the compass up to your ear."
+
+msgid "voyage_fog.3"
+msgstr "*\"Come home when you're ready,\" says the compass, very softly. \"The door's open.\"*"
+
+msgid "voyage_fog.4"
+msgstr "Then we know which way back is. That makes forward much easier."
+
+msgid "voyage_fog.5"
+msgstr "*Champ stands in the bow with one paw up. He smells coal smoke. And frying onions.*"
+
+msgid "voyage_arrival.1"
+msgstr "Oh! Look at it! Look at all those *chimneys!*"
+
+msgid "voyage_arrival.2"
+msgstr "There are more boats in that harbor than there are people on the cay."
+
+msgid "voyage_arrival.3"
+msgstr "*Onions. Sophie is quite sure of it now.*"
+
+msgid "voyage_arrival.4"
+msgstr "Port Brass. All right, needle. Show us who needs help."
+
+msgid "odile_before.1"
+msgstr "The reef won't brush itself, and porridge won't eat itself. In that order."
+
+msgid "odile_before.2"
+msgstr "Yes, Gran."
+
+msgid "odile_before.3"
+msgstr "Is that my good bucket the big one's carrying? ...She may keep it."
+
+msgid "siro_before.1"
+msgstr "Tide's low, wind's fair, and my knee says trouble. My knee's been wrong twice. In sixty years."
+
+msgid "siro_before.2"
+msgstr "What did it say those two times?"
+
+msgid "siro_before.3"
+msgstr "Trouble. It was a very nice day. Both times."
+
+msgid "wren_before.1"
+msgstr "I've got a brush too! And a bucket! And I'm going to have a bird!"
+
+msgid "wren_before.2"
+msgstr "Which bird?"
+
+msgid "wren_before.3"
+msgstr "I haven't asked it yet."
+
+msgid "wren_before.4"
+msgstr "Can I come on the skiff? Not today. *Tomorrow*. Or today."
+
+msgid "ines_before.1"
+msgstr "We're naming the boat! It's going to be the *Morning*... / ...*Haddock*. / ...*Star*, Cal. The *Morning Star*."
+
+msgid "ines_before.2"
+msgstr "There are a hundred *Morning Stars*. / There's a reason for that! / Nobody forgets a haddock."
+
+msgid "cove_villager_before.1"
+msgstr "The nets came up empty again. Third time this week. The fish have gone somewhere else, and they haven't said where."
+
+msgid "philippa_before.1"
+msgstr "Seventeen, eighteen... Good morning, Ellie. Eighteen. I shall open when I know what I have."
+
+msgid "philippa_before.2"
+msgstr "Seventeen, eighteen. There. One can't be too careful with buttons."
+
+msgid "benno_before.1"
+msgstr "You're up early! There's stew. There's always stew. Nobody's ever seen the bottom of that pot, and I'd so like to."
+
+msgid "benno_before.2"
+msgstr "A hammock is ten marks, if you're tired. You don't look tired. The dogs look tired."
+
+msgid "benno_before.3"
+msgstr "Ten marks. Good night!"
+
+msgid "benno_before.4"
+msgstr "Not now, thank you"
+
+msgid "benno_before.5"
+msgstr "Come back when you've ten marks. Or when you're so tired that I can't look at it any more."
+
+msgid "benno_before.6"
+msgstr "Slept well? The hammock on the left snores. It isn't you."
+
+msgid "benno_before.7"
+msgstr "Off you go, then. Mind the tide."
+
+msgid "bastian_before.1"
+msgstr "...Ellie."
+
+msgid "bastian_before.2"
+msgstr "Good morning, Bastian!"
+
+msgid "bastian_before.3"
+msgstr "Sea's quiet. ...Too quiet. I've written it down."
+
+msgid "bastian_before.4"
+msgstr "There's a boy here now, to learn the light. He bows to the kettle. ...He'll do."
+
+msgid "odile_quiet.1"
+msgstr "As you like."
+
+msgid "odile_quiet.2"
+msgstr "I'll be back soon, Gran. ...Don't let the pot burn. If you can."
+
+msgid "siro_quiet_first.1"
+msgstr "*Siro looks past Ellie, at the seabird on the roof behind her. Slowly, he takes off his hat to it.*"
+
+msgid "siro_quiet_first.2"
+msgstr "Siro? What does your knee say?"
+
+msgid "siro_quiet_first.3"
+msgstr "As you like."
+
+msgid "siro_quiet_first.4"
+msgstr "Your knee *never* says that."
+
+msgid "siro_quiet.1"
+msgstr "As you like."
+
+msgid "ines_quiet.1"
+msgstr "Any name will do. / Any name will do."
+
+msgid "ines_quiet.2"
+msgstr "They're *agreeing*. That's the worst thing I've seen all day."
+
+msgid "cove_villager_quiet.1"
+msgstr "It's no trouble. Nothing is any trouble."
+
+msgid "cove_villager_quiet.2"
+msgstr "*Champ drops a stick on their foot. They look at the stick. They go on looking at it.*"
+
+msgid "cove_villager_b_quiet.1"
+msgstr "Was I going somewhere? It doesn't matter. I can stand here."
+
+msgid "philippa_quiet.1"
+msgstr "Some buttons. There are some buttons."
+
+msgid "philippa_quiet.2"
+msgstr "You always count them twice, Philippa."
+
+msgid "philippa_quiet.3"
+msgstr "Some is enough."
+
+msgid "wren_shop.1"
+msgstr "Shop's open! I only know what mangoes cost. Do you want a mango?"
+
+msgid "wren_shop.2"
+msgstr "Show me the mangoes"
+
+msgid "wren_shop.3"
+msgstr "Not now, Wren"
+
+msgid "wren_shop.4"
+msgstr "I counted the buttons for her. Twice. In case she asks."
+
+msgid "wren_shop_first.1"
+msgstr "I asked Mama if I could have cake for supper and she said yes. She just said *yes*. Ellie, I don't want it."
+
+msgid "wren_shop_first.2"
+msgstr "I know. Gran's the same. I'm going to find out what did it."
+
+msgid "wren_shop_first.3"
+msgstr "I'm minding the shop, because nobody else is. I only know what mangoes cost."
+
+msgid "wren_shop_first.4"
+msgstr "*Sophie puts her whole head in Wren's lap. It takes up all of the lap.*"
+
+msgid "wren_shop_first.5"
+msgstr "You're doing everything right, Wren. Keep the shop open. I'll bring everyone back."
+
+msgid "benno_quiet.1"
+msgstr "Sit anywhere. Or don't. It's all the same stew."
+
+msgid "benno_quiet.2"
+msgstr "The hammocks are still here, at least. We could leave ten marks on the counter."
+
+msgid "benno_quiet.3"
+msgstr "Rest until we feel better"
+
+msgid "benno_quiet.4"
+msgstr "Not now"
+
+msgid "benno_quiet.5"
+msgstr "We haven't got ten marks. It wouldn't be right to just take it."
+
+msgid "benno_quiet.6"
+msgstr "Thank you, Benno. The money's on the counter. ...You're supposed to say something about the stew."
+
+msgid "odile_after.1"
+msgstr "Still here? Good. Then you've time to eat something."
+
+msgid "odile_after.2"
+msgstr "The core's warm? Then the well's warm. That's all it is, child. The rest is only sailing."
+
+msgid "odile_after.3"
+msgstr "Go when you're ready. I'll see to the lanterns."
+
+msgid "siro_after_first.1"
+msgstr "Where was I? The knee. I was right about the knee."
+
+msgid "siro_after_first.2"
+msgstr "You were! ...Siro, have you got one more story?"
+
+msgid "siro_after_first.3"
+msgstr "Sit down and listen"
+
+msgid "siro_after_first.4"
+msgstr "Later, I promise"
+
+msgid "siro_after_first.5"
+msgstr "Hah! One more. Tide's out, wind's west, year's... never mind the year. I put a question in a bottle and threw it in, right here."
+
+msgid "siro_after_first.6"
+msgstr "It was for a girl in Fernhollow. She had a laugh like a loose shutter. That's fifty years ago."
+
+msgid "siro_after_first.7"
+msgstr "What did she say?"
+
+msgid "siro_after_first.8"
+msgstr "Hasn't come back yet. It's a slow tide. ...Thank you for asking. People stop asking."
+
+msgid "siro_after_first.9"
+msgstr "I'm not going anywhere. That's what's wrong with the story."
+
+msgid "siro_after.1"
+msgstr "Tide's fair, wind's fair. The knee says nothing at all. I don't trust it when it's quiet."
+
+msgid "wren_after.1"
+msgstr "Mama said *no* to cake! She said no three times! It was *wonderful!*"
+
+msgid "wren_after.2"
+msgstr "When you come back, can I go on the skiff?"
+
+msgid "wren_after.3"
+msgstr "When I come back, you can *steer* the skiff."
+
+msgid "wren_after.4"
+msgstr "I'm going to sit here until you come back."
+
+msgid "ines_after.1"
+msgstr "The *Haddock Star!* / It's a compromise. / It's a terrible name. / It's a terrible name and we *both* hate it!"
+
+msgid "cove_villager_after.1"
+msgstr "It was like being asleep with your eyes open. I'd sooner be cross and awake. I *am* cross. It's lovely."
+
+msgid "cove_villager_b_after.1"
+msgstr "I was on that pier. I counted us off: nine, ten, eleven. That boy of Bastian's never once said it was heavy."
+
+msgid "cove_villager_b_after.2"
+msgstr "It was a little heavy."
+
+msgid "philippa_after.1"
+msgstr "Welcome to the Net and Needle! I've counted everything twice, and there's a proper amount of it."
+
+msgid "philippa_after.2"
+msgstr "Let's have a look"
+
+msgid "philippa_after.3"
+msgstr "Just saying hello"
+
+msgid "philippa_after.4"
+msgstr "And one for the road, for the dogs. I didn't write that one down."
+
+msgid "benno_after_free.1"
+msgstr "The water-bringers! Put that purse away. Tilde told me all about it, with her hands, for half an hour. Hammocks?"
+
+msgid "benno_after_free.2"
+msgstr "Good night, Benno!"
+
+msgid "benno_after_free.3"
+msgstr "Not now, thank you"
+
+msgid "benno_after_free.4"
+msgstr "Up already? There's stew. We're nearly at the bottom. I can *feel* it."
+
+msgid "benno_after_free.5"
+msgstr "They're yours whenever you like. For good. I had it written on the wall."
+
+msgid "benno_after.1"
+msgstr "I burned the stew while I was... away. So I made more stew! A hammock's ten marks. What do you say?"
+
+msgid "benno_after.2"
+msgstr "Ten marks. Good night!"
+
+msgid "benno_after.3"
+msgstr "Not now, thank you"
+
+msgid "benno_after.4"
+msgstr "Oh. Well. Come back when you've ten marks. Take some bread, at least."
+
+msgid "benno_after.5"
+msgstr "Good morning! Sophie ate the bread. And the basket."
+
+msgid "benno_after.6"
+msgstr "The pot's on if you change your mind. The pot's always on."
+
+msgid "bastian_light.1"
+msgstr "All packed?"
+
+msgid "bastian_light.2"
+msgstr "Yes, sir. ...Sir, the shield glowed. In the cave, and before that, at the pier."
+
+msgid "bastian_light.3"
+msgstr "Hm. It was old when I got it."
+
+msgid "bastian_light.4"
+msgstr "...That's all I know about it. I'd tell you, if there were more."
+
+msgid "bastian_light.5"
+msgstr "Write. You needn't write much. \"Still here\" will do."
+
+msgid "marrow_before.1"
+msgstr "Ellie! Lovely morning! Mind the pumpkins! And run along home, your gran's got porridge on, I can smell it from here!"
+
+msgid "marrow_worried.1"
+msgstr "The sails have stopped. All at once, in the middle of a *turn*. And the two in the field say \"as you like\" to my face!"
+
+msgid "marrow_worried.2"
+msgstr "I said, \"Shall I set fire to the barn?\" *As you like!* I haven't even *got* a barn!"
+
+msgid "marrow_shop.1"
+msgstr "Pumpkin loaf, still warm! From round pumpkins, in a *spiral!* It makes all the difference to the crust."
+
+msgid "marrow_shop.2"
+msgstr "One loaf, please"
+
+msgid "marrow_shop.3"
+msgstr "It's a beautiful spiral"
+
+msgid "marrow_shop.4"
+msgstr "*Isn't* it?"
+
+msgid "marrow_quest_wait.1"
+msgstr "Any sign of them? If one asks you what a rhombus is, you say *nothing*."
+
+msgid "marrow_plain.1"
+msgstr "One pumpkin. One pumpkin that the goat hasn't touched. Is that so much to ask of life?"
+
+msgid "tilde_before.1"
+msgstr "*(signs)* Good wind today. You are early. Go home, your grandmother worries. She says she does not."
+
+msgid "tilde_worried.1"
+msgstr "*(signs)* The wind stopped. It has never stopped. I do not like it."
+
+msgid "tilde_worried.2"
+msgstr "*(signs)* Me neither. I'm going to find out why."
+
+msgid "tilde_done.1"
+msgstr "*(signs)* Water, but no wind yet. Half is better than none. The collar suits her."
+
+msgid "tilde_after.1"
+msgstr "*(signs)* Do you feel it in the floor? The stones are turning. I had forgotten how much I missed being shaken."
+
+msgid "twins_before.1"
+msgstr "Hello, Ellie! / Mama says go home, it's early! / Mama didn't say that. / Mama *looked* it."
+
+msgid "twins_worried.1"
+msgstr "Mama says the wind's gone. / Mama says don't be scared. / Mama says we can have a robot. / Mama did *not* say that."
+
+msgid "twins_after.1"
+msgstr "Mama says thank you. / Mama also says you should give us the dogs."
+
+msgid "twins_after.2"
+msgstr "*Champ considers the offer.*"
+
+msgid "twins_after.3"
+msgstr "*Sophie does not.*"
+
+msgid "duchess_tidy.1"
+msgstr "*Duchess is looking at the spiral. She has a plan. It begins at the outside.*"
+
+msgid "duchess_first.1"
+msgstr "*Duchess has won the weighing three times. She did it by eating the competition.*"
+
+msgid "duchess_first.2"
+msgstr "*Sophie and Duchess look at each other. Something is agreed. Nobody else will ever know what.*"
+
+msgid "duchess.1"
+msgstr "*Meh.*"
+
+msgid "rise_villager_before.1"
+msgstr "Morning, Ellie! Off home with you! Wet boots all over my clover!"
+
+msgid "rise_villager_quiet.1"
+msgstr "I was pulling this weed. Or the other one. It's all green."
+
+msgid "rise_villager_quiet.2"
+msgstr "It isn't. That's just it. It isn't green at all."
+
+msgid "rise_villager_after.1"
+msgstr "Somebody pulled up half my carrots while I was Quieted. It was me. I've had a word with myself."
+
+msgid "rise_villager_b_quiet.1"
+msgstr "The sails? Did they turn? I suppose they did."
+
+msgid "rise_villager_b_after.1"
+msgstr "Hear that creak? I used to hate that creak."
+
+msgid "bastian_tea.1"
+msgstr "The robots are gone, the wind's gone, and my pupil's down at the landing. ...Sit. I'll make tea."
+
+msgid "bastian_tea.2"
+msgstr "Sit down. ...I'll make tea."
+
+msgid "bastian_tea.3"
+msgstr "*It is very strong tea. Everybody feels better, and everybody is wide awake.*"
+
+msgid "bastian_tea_again.1"
+msgstr "One cup a visit. ...Any more and you'd see through walls."
+
+msgid "bastian_field.1"
+msgstr "Oil and mint. ...The little one will find them. He has the look."

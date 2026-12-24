@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CharacterDef" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="3"]
 
 [sub_resource type="Resource" id="4"]
 script = ExtResource("1")
@@ -23,13 +23,13 @@ used = "b29 to b30"
 change = "No harness, no coat, sleeves torn, scarred arms, the watch in his hand"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("2")
+script = ExtResource("3")
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("2")
+script = ExtResource("3")
 
 [resource]
-script = ExtResource("3")
+script = ExtResource("2")
 id = "varek"
 display_name = "Admiral Varek"
 role = "Main villain, final boss"

@@ -192,8 +192,9 @@ def helpers(how: str) -> list[str]:
     """Party members a chest cannot be opened without, by the ways the documents say so."""
     names = "|".join(c.capitalize() for c in CHARACTERS if c != "varek")
     acts = "smells|clears|asks|decodes|finds his own|has to be lifted"
-    found = re.findall(rf"\b({names}) (?:{acts})|(?:, |by )({names})(?: only)?$", how)
-    return list(dict.fromkeys((a or b).lower() for a, b in found))
+    found = re.findall(rf"\b({names}) (?:{acts})|(?:, |by )({names})(?: only)?$|"
+                       rf"\b({names})'s lost ship.* asks to carry it", how)
+    return list(dict.fromkeys("".join(names).lower() for names in found))
 
 
 class Extractor:

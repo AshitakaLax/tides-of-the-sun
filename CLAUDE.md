@@ -27,26 +27,39 @@ godot --headless --path . --import                                      # must p
 godot --headless --path . --script res://tests/run_tests.gd             # all tests, nonzero on failure
 godot --headless --path . --script res://tests/run_tests.gd -- --only=maps      # one suite
 godot --headless --path . --script res://tests/run_tests.gd -- --dir=self_check # must fail
+godot --headless --path . --script res://tests/run_tests.gd -- --only=battles --report  # simulator table
 tools/shot.sh title 2400x1080 /tmp/title.png                            # screenshot (needs xvfb-run)
+tools/shot.sh scene 1280x720 /tmp/b04.png --event=b04_guardian --lines=9 --map=map_sea_cave_well --at=11,13 --beats=b01,b02,b03
+                                                                        # also: map, battle, menu, shop, save. See screenshot.gd
 
 python tools/data/extract.py                                            # documents to content.json
 godot --headless --path . --script res://tools/data/build_resources.gd  # content.json to data/
+godot --headless --path . --script res://tools/build.gd                 # map and event texts to scenes/maps, events, text
 python tools/assets/make_manifest.py                                    # docs/ASSETS.csv
 python tools/art/make_title.py                                          # one art tool; each make_*.py
+python tools/audio/make_music.py                                        # and make_sounds.py, then check_audio.py
 ```
 
 All of these are repeatable: same input, same files. CI runs them and fails if git sees a change.
+A tool that stops with `SCRIPT ERROR` still exits with 0, so read its output. An export can break what
+works in the project: `tools/export/smoke.gd` plays the exported game, and its header says how.
 
 ## Where things are
 
 | path | what |
 |---|---|
 | `scripts/core/` | `Main` (screens and fades), `GameSession` (the only autoload), `Content` (look up design data by id), `Balance` (every formula), `Screenshot` |
+| `scripts/party/`, `scripts/battle/` | Party, bag, levels; the battle as plain rules that return events |
+| `scripts/world/`, `scripts/voyage/` | Maps while they are played, people, touch, exits; sailing |
+| `scripts/story/` | Plays events: the steps are listed in `steps.gd`, the conditions in `scripts/core/conditions.gd` |
+| `scripts/menu/` | Menu pages, shop, save slots |
 | `scripts/data/` | Resource classes for the design data |
 | `scripts/ui/`, `scripts/title/`, `scenes/` | Screens |
 | `data/` | Generated `.tres` files. Never edit or add one by hand: the builder removes it |
+| `tools/maps/`, `tools/events/` | Maps and scenes as text. The formats are explained in `map_text.gd` and `event_text.gd` |
+| `scenes/maps/`, `events/`, `text/events.po` | Built from those texts. Never edit them by hand |
 | `text/` | Translation files. Player-facing text lives here, not in code |
-| `assets/` | Made by `tools/art/`. Listed in `docs/ASSETS.csv` |
+| `assets/` | Made by `tools/art/` and `tools/audio/`. Listed in `docs/ASSETS.csv`, laid out as in `docs/ASSET_LAYOUT.md` |
 | `tests/` | `unit`, `content`, `scenes`, and `self_check` (broken on purpose) |
 
 ## Ground rules
@@ -59,6 +72,7 @@ All of these are repeatable: same input, same files. CI runs them and fails if g
   back button sends `cancel`.
 - **Saves:** versioned JSON in `user://saves`, three slots, an autosave and the b18 save. Write a
   temporary file, then replace. Every milestone loads the saves of earlier ones.
+- **Events:** files are read in order of name, and the first event that fits plays.
 - **Data:** never retype a design number. Prose a script cannot parse becomes a hand-written
   resource that names its document. Maps are text grids in `tools/maps/`.
 - **Flags:** the canon's own names. Set once, never unset.

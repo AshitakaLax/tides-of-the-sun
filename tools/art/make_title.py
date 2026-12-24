@@ -10,8 +10,9 @@ from __future__ import annotations
 import numpy as np
 
 import pixel
+from scenery import H, W, bands, bushes, cumulus, facets, ridge, under
 
-W, H, SEA_Y = 640, 240, 134
+SEA_Y = 134
 
 SKY = ["#171b45", "#232757", "#373169", "#573f7b", "#864f85", "#b9637f", "#e28672", "#f6b176", "#fcdb98"]
 SKY_AT = [0, 26, 48, 68, 86, 101, 113, 122, 129]
@@ -19,6 +20,7 @@ CLOUD = ["#6b4a82", "#9a5f8c", "#cf7f85", "#f3b08a", "#fde0b0"]
 SEA = ["#c98a86", "#8f7a96", "#5a7ba0", "#38759c", "#27668f", "#1e567e", "#18476c", "#133a5b"]
 SEA_AT = [0, 3, 8, 16, 28, 46, 68, 90]
 ROCK = ["#2b2440", "#463755", "#6b5268", "#96757c", "#c9a08f"]
+FOAM = ("#a8c4d0", "#e8dcd8")
 LEAF = ["#1f3a3f", "#2c5a48", "#418052", "#6fa85a", "#b3cf6e"]
 SAND = ["#a8765f", "#d9a878", "#f2dda8"]
 MOSS = ["#1f6b62", "#3fb58c", "#7cf2b4", "#d6ffe6"]
@@ -27,53 +29,6 @@ ROOF = ["#6b2b33", "#a34433", "#c8603a", "#ec9258"]
 WOOD = ["#3b2438", "#6b4238", "#9c6a48", "#cf9c68"]
 GLOW = ["#ffc764", "#fff3c0"]
 BLUE = "#6fb7ff"
-
-
-def bands(img: np.ndarray, colors: list[str], starts: list[int], y0: int, y1: int) -> None:
-    """Flat bands. Each border gets two rows of broken pixels, as on a 16-bit console."""
-    for i, (color, start) in enumerate(zip(colors, starts)):
-        pixel.rect(img, 0, y0 + start, W, y1 - y0 - start, color)
-        if i:
-            y = y0 + start
-            pixel.paint(img, _rows(y - 2, lambda x: x % 4 == 0), color)
-            pixel.paint(img, _rows(y - 1, lambda x: x % 2 == 1), color)
-
-
-def _rows(y: int, keep) -> np.ndarray:
-    m = np.zeros((H, W), bool)
-    if 0 <= y < H:
-        m[y] = keep(np.arange(W))
-    return m
-
-
-def cumulus(img: np.ndarray, rng: np.random.Generator, cx: int, base: int, width: int, height: int) -> None:
-    """A trade-wind cloud: a few large lobes whose edges break into small puffs, on a flat foot.
-    The light falls from above and a little from the left."""
-    lobes = []
-    n = max(3, width // 24)
-    for i in range(n):
-        t = (i + 0.5) / n * 2 - 1 + rng.uniform(-0.12, 0.12)
-        r = height * (0.30 + 0.24 * (1 - t * t)) * rng.uniform(0.85, 1.12)
-        lobes.append((cx + t * (width / 2 - r * 0.8), base - r * 0.35 - (1 - t * t) * (height * 0.95 - r * 1.35), r))
-    lobes.sort(key=lambda v: v[1])
-    yy, xx = np.mgrid[0:H, 0:W]
-    lit = np.full((H, W), -9.0)
-    for x, y, r in lobes:
-        puffs = [(x, y, r)]
-        for k in range(int(9 + r * 0.6)):
-            a = np.pi * (-1.12 + 1.24 * k / (8 + r * 0.6)) + rng.uniform(-0.1, 0.1)
-            pr = r * rng.uniform(0.20, 0.36)
-            puffs.append((x + np.cos(a) * (r - pr * 0.35), y + np.sin(a) * (r - pr * 0.35), pr))
-        for px, py, pr in puffs:
-            dx, dy = (xx + 0.5 - px) / pr, (yy + 0.5 - py) / pr
-            inside = dx * dx + dy * dy <= 1
-            whole_lobe = -0.45 * (xx - x) / r - 0.75 * (yy - y) / r
-            own = -0.45 * dx - 0.75 * dy
-            value = 0.60 * whole_lobe + (0.32 * own if pr < r else 0) + 0.45 * (base - yy) / height - 0.10
-            lit[inside] = value[inside]
-    lit[base:] = -9.0
-    for shade, least in enumerate((-8.0, -0.16, 0.12, 0.42, 0.74)):
-        pixel.paint(img, lit >= least, CLOUD[shade])
 
 
 def streaks(img: np.ndarray, rng: np.random.Generator, x0: int, x1: int, y0: int, y1: int, count: int) -> None:
@@ -96,7 +51,7 @@ def sky(img: np.ndarray, rng: np.random.Generator) -> None:
     streaks(img, rng, 214, 296, 112, 130, 7)
     streaks(img, rng, 350, 440, 110, 130, 8)
     for cx, base, w, h in ((214, 112, 92, 26), (438, 108, 76, 22), (72, 98, 150, 54), (560, 90, 176, 60)):
-        cumulus(img, rng, cx, base, w, h)
+        cumulus(img, rng, cx, base, w, h, CLOUD)
 
 
 def dash(img: np.ndarray, x: int, y: int, length: int, color: str) -> None:
@@ -141,69 +96,11 @@ def glints(frames: int = 4) -> np.ndarray:
     return out
 
 
-def ridge(points: list[tuple[int, int]], rough: float, rng: np.random.Generator) -> np.ndarray:
-    """Height of the land for every column, through `points`, with small bumps."""
-    xs, ys = zip(*points)
-    line = np.interp(np.arange(W), xs, ys, left=H * 2, right=H * 2)
-    bumps = np.interp(np.arange(W), np.arange(0, W + 7, 7), rng.uniform(-rough, rough, W // 7 + 2))
-    return np.round(line + bumps)
-
-
-def under(line: np.ndarray, foot: np.ndarray | int) -> np.ndarray:
-    yy = np.arange(H)[:, None]
-    return (yy >= line[None, :]) & (yy < (foot if isinstance(foot, int) else foot[None, :]))
-
-
-def bushes(img: np.ndarray, land: np.ndarray, line: np.ndarray, rng: np.random.Generator,
-           ramp: list[str], count: int, size: tuple[float, float]) -> None:
-    """Rounds of leaves over a hill, drawn from the back to the front."""
-    cols = np.nonzero(land.any(axis=0))[0]
-    spots = []
-    for _ in range(count):
-        x = int(rng.choice(cols))
-        rows = np.nonzero(land[:, x])[0]
-        spots.append((x, int(rows[0] + (rows[-1] - rows[0]) * rng.random() ** 1.3)))
-    for x, y in sorted(spots, key=lambda p: p[1]):
-        r = rng.uniform(*size)
-        cover = pixel.disc(W, H, x, y, r) & (land | (np.arange(H)[:, None] < line[None, :]))
-        pixel.paint(img, cover, ramp[0])
-        pixel.paint(img, pixel.disc(W, H, x - r * 0.12, y - r * 0.16, r * 0.84) & cover, ramp[1])
-        pixel.paint(img, pixel.disc(W, H, x - r * 0.26, y - r * 0.32, r * 0.58) & cover, ramp[2])
-        if r > 3:
-            pixel.paint(img, pixel.disc(W, H, x - r * 0.42, y - r * 0.46, r * 0.26) & cover, ramp[3])
-
-
-def facets(img: np.ndarray, face: np.ndarray, x0: int, x1: int, foot: int, rng: np.random.Generator) -> None:
-    """Upright blocks of rock, each lit on its left and in shade on its right."""
-    yy, xx = np.mgrid[0:H, 0:W]
-    pixel.paint(img, face, ROCK[2])
-    top = int(np.nonzero(face.any(axis=1))[0][0])
-    edges = [x0]
-    while edges[-1] < x1:
-        edges.append(edges[-1] + int(rng.integers(6, 16)))
-    for a, b in zip(edges, edges[1:]):
-        lean = rng.uniform(-0.12, 0.2)
-        left = a + (yy - top) * lean
-        inside = face & (xx >= left) & (xx < left + (b - a))
-        pixel.paint(img, inside & (xx < left + (b - a) * 0.34), ROCK[3])
-        pixel.paint(img, inside & (xx < left + 1.5) & ((yy + a) % 11 < 7), ROCK[4])
-        pixel.paint(img, inside & (xx > left + (b - a) * 0.72), ROCK[1])
-        cut = int(rng.integers(top + 8, foot))
-        pixel.paint(img, inside & (yy == cut) & (xx > left + 2), ROCK[1])
-        pixel.paint(img, inside & (yy == cut + 1) & (xx > left + 2) & (xx < left + (b - a) * 0.7), ROCK[4])
-    pixel.paint(img, face & (yy >= foot - 3), ROCK[0])
-    pixel.paint(img, face & (yy == foot - 4) & (xx % 5 < 3), ROCK[1])
-    # Foam where the swell meets the rock.
-    for x in np.nonzero(face[foot - 1])[0]:
-        if rng.random() < 0.62:
-            pixel.put(img, int(x), foot - 1 + int(rng.random() < 0.35), "#a8c4d0" if rng.random() < 0.6 else "#e8dcd8")
-
-
 def cliff(img: np.ndarray, rng: np.random.Generator) -> None:
     """The north point: layered rock, a green-lit cave mouth and jungle on top."""
     top = ridge([(0, 82), (50, 76), (104, 84), (140, 96), (176, 104), (198, 118), (214, 137), (220, 150)], 2.5, rng)
     yy, xx = np.mgrid[0:H, 0:W]
-    facets(img, under(top, 152), 0, 224, 152, rng)
+    facets(img, under(top, 152), 0, 224, 152, rng, ROCK, FOAM)
     # The cave: a dark mouth inside a mossy lip, light growing toward the water.
     cx, cy = 156, 150
     for r, color in ((19, ROCK[1]), (16.5, MOSS[0]), (14.5, "#123b45"), (11.5, MOSS[0]), (8, MOSS[1]), (4.6, MOSS[2])):
@@ -351,7 +248,7 @@ def village(img: np.ndarray, rng: np.random.Generator) -> None:
     pixel.grid(img, 599, 93, MILL, COT)
     # The lighthouse on its headland, at the near end of the bay.
     crown = ridge([(405, 157), (409, 148), (416, 141), (428, 138), (444, 139), (456, 146), (468, 157)], 0.8, rng)
-    facets(img, under(crown, 158), 404, 470, 158, rng)
+    facets(img, under(crown, 158), 404, 470, 158, rng, ROCK, FOAM)
     grass = under(crown - 1, crown + 3 + np.round(np.sin(np.arange(W) / 2.3)))
     pixel.paint(img, grass, LEAF[2])
     pixel.paint(img, under(crown - 1, crown + 1), LEAF[3])

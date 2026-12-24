@@ -15,3 +15,345 @@ msgstr "Continue"
 
 msgid "title.exit"
 msgstr "Exit"
+
+msgid "got.one"
+msgstr "Got {item}!"
+
+msgid "got.several"
+msgstr "Got {count} × {item}!"
+
+msgid "got.marks"
+msgstr "Got {count} marks!"
+
+msgid "quest.new"
+msgstr "New quest: {quest}"
+
+msgid "quest.done"
+msgstr "Quest finished: {quest}"
+
+msgid "quest.hope"
+msgstr "The Hope Gauge rises by {points}."
+
+msgid "level.up"
+msgstr "{name} reached level {level}!"
+
+msgid "speaker.villager_a"
+msgstr "Fisher"
+
+msgid "speaker.villager_b"
+msgstr "Neighbor"
+
+msgid "battle.attack"
+msgstr "Attack"
+
+msgid "battle.ability"
+msgstr "Ability"
+
+msgid "battle.item"
+msgstr "Item"
+
+msgid "battle.defend"
+msgstr "Defend"
+
+msgid "battle.miss"
+msgstr "Miss"
+
+msgid "battle.weak"
+msgstr "Weak spot!"
+
+msgid "battle.resisted"
+msgstr "Resisted"
+
+msgid "battle.shielded"
+msgstr "Shielded"
+
+msgid "battle.cover"
+msgstr "I've got it."
+
+msgid "battle.steal"
+msgstr "Lost {count} marks!"
+
+msgid "battle.mp"
+msgstr "{count} MP"
+
+msgid "battle.no_effect"
+msgstr "No effect"
+
+msgid "battle.nothing"
+msgstr "Nothing to use."
+
+msgid "battle.everyone"
+msgstr "Everyone"
+
+msgid "battle.no_escape"
+msgstr "There is no way out of this one."
+
+msgid "battle.won"
+msgstr "Victory!"
+
+msgid "battle.reward"
+msgstr "{xp} XP and {marks} marks"
+
+msgid "battle.lost"
+msgstr "The party is worn out"
+
+msgid "battle.lost_text"
+msgstr "Nothing is lost. Catch your breath and try this battle again?"
+
+msgid "battle.retry"
+msgstr "Try again"
+
+msgid "battle.give_up"
+msgstr "To the title"
+
+msgid "battle.boss_old_clamps.claw"
+msgstr "Claw"
+
+msgid "battle.boss_old_clamps.slam"
+msgstr "Shell Slam"
+
+msgid "battle.boss_old_clamps.tuck"
+msgstr "Old Clamps pulls into his shell!"
+
+msgid "battle.boss_old_clamps.hide"
+msgstr "Old Clamps hides in his shell."
+
+msgid "battle.boss_old_clamps.phase_2"
+msgstr "Old Clamps creaks. His lights turn red."
+
+msgid "battle.boss_old_clamps.pulled_out"
+msgstr "His shell springs open!"
+
+msgid "level.learned"
+msgstr "{name} learned {ability}!"
+
+msgid "menu.back"
+msgstr "Back"
+
+msgid "menu.go_on"
+msgstr "Go on"
+
+msgid "status.stun"
+msgstr "Stunned"
+
+msgid "status.slow"
+msgstr "Slowed"
+
+msgid "status.haste"
+msgstr "Quickened"
+
+msgid "status.regen"
+msgstr "Mending"
+
+msgid "status.shielded"
+msgstr "Shielded"
+
+msgid "status.guard_break"
+msgstr "Guard broken"
+
+msgid "status.blind"
+msgstr "Blinded"
+
+msgid "status.sleep"
+msgstr "Asleep"
+
+msgid "status.bound"
+msgstr "Bound"
+
+msgid "menu.items"
+msgstr "Items"
+
+msgid "menu.gear"
+msgstr "Gear"
+
+msgid "menu.status"
+msgstr "Status"
+
+msgid "menu.journal"
+msgstr "Journal"
+
+msgid "menu.options"
+msgstr "Options"
+
+msgid "menu.marks"
+msgstr "{count} marks"
+
+msgid "menu.items_about"
+msgstr "Pick an item to use it."
+
+msgid "menu.empty"
+msgstr "The bag is empty."
+
+msgid "menu.use_on"
+msgstr "{item} ×{count}: for whom?"
+
+msgid "menu.nothing_worn"
+msgstr "Nothing"
+
+msgid "menu.weapon"
+msgstr "Weapon"
+
+msgid "menu.armor"
+msgstr "Armor"
+
+msgid "menu.accessory"
+msgstr "Charm"
+
+msgid "menu.take_off"
+msgstr "Take it off"
+
+msgid "menu.nothing_fits"
+msgstr "Nothing else fits"
+
+msgid "menu.level"
+msgstr "Level {level}"
+
+msgid "menu.next_level"
+msgstr "{xp} XP to the next level"
+
+msgid "menu.abilities"
+msgstr "Abilities"
+
+msgid "stat.max_hp"
+msgstr "HP"
+
+msgid "stat.max_mp"
+msgstr "MP"
+
+msgid "stat.strength"
+msgstr "Strength"
+
+msgid "stat.magic"
+msgstr "Magic"
+
+msgid "stat.defense"
+msgstr "Defense"
+
+msgid "stat.resistance"
+msgstr "Resistance"
+
+msgid "stat.speed"
+msgstr "Speed"
+
+msgid "journal.now"
+msgstr "Now"
+
+msgid "journal.quests"
+msgstr "Quests"
+
+msgid "journal.done"
+msgstr "Done"
+
+msgid "journal.none"
+msgstr "Nobody has asked for help yet."
+
+msgid "journal.hope"
+msgstr "Hope Gauge: {points} of 100"
+
+msgid "options.music"
+msgstr "Music"
+
+msgid "options.effects"
+msgstr "Sounds"
+
+msgid "options.battle_time"
+msgstr "While choosing in battle"
+
+msgid "options.battle_speed"
+msgstr "Battle speed"
+
+msgid "options.title"
+msgstr "To the title"
+
+msgid "options.about"
+msgstr "Options are kept for every save."
+
+msgid "options.title_question"
+msgstr "Leave for the title? Anything since the last save or the last change of place is lost."
+
+msgid "options.off"
+msgstr "Off"
+
+msgid "options.wait"
+msgstr "Time waits"
+
+msgid "options.active"
+msgstr "Time goes on"
+
+msgid "options.slow"
+msgstr "Slow"
+
+msgid "options.normal"
+msgstr "Normal"
+
+msgid "options.fast"
+msgstr "Fast"
+
+msgid "save.title"
+msgstr "Save where?"
+
+msgid "load.title"
+msgstr "Continue from where?"
+
+msgid "load.damaged"
+msgstr "{slot} cannot be read. Another one?"
+
+msgid "save.slot_1"
+msgstr "Slot 1"
+
+msgid "save.slot_2"
+msgstr "Slot 2"
+
+msgid "save.slot_3"
+msgstr "Slot 3"
+
+msgid "save.auto"
+msgstr "Autosave"
+
+msgid "save.before_the_lock"
+msgstr "Before the Lock"
+
+msgid "save.empty"
+msgstr "Empty"
+
+msgid "save.done"
+msgstr "Saved."
+
+msgid "save.failed"
+msgstr "The save could not be written. Is the storage full?"
+
+msgid "shop.leave"
+msgstr "Leave"
+
+msgid "shop.have"
+msgstr "You have {count}."
+
+msgid "goal.sq_runaway_shell_bots.0"
+msgstr "Hear what Marrow and Bastian have to say in the pumpkin field."
+
+msgid "goal.sq_runaway_shell_bots.1"
+msgstr "Follow the smell of oil and mint from shell-bot to shell-bot."
+
+msgid "goal.sq_runaway_shell_bots.2"
+msgstr "The turtle in Spring Cave is afraid. She needs peace and quiet."
+
+msgid "goal.sq_runaway_shell_bots.3"
+msgstr "Something is buried in Spring Cave. Champ can smell it."
+
+msgid "goal.sq_runaway_shell_bots.4"
+msgstr "Tell Marrow at Windmill Rise that the shell-bots are home."
+
+msgid "goal.sq_missing_bone_cracker.0"
+msgstr "Talk to Tilde in the old mill."
+
+msgid "goal.sq_missing_bone_cracker.1"
+msgstr "Clear the three logs from the arches on Aqueduct Road."
+
+msgid "goal.sq_missing_bone_cracker.2"
+msgstr "Only the tangle behind the logs is left."
+
+msgid "goal.sq_missing_bone_cracker.3"
+msgstr "Something nests behind the tangle. Try it again."
+
+msgid "goal.sq_missing_bone_cracker.4"
+msgstr "Tell Tilde in the old mill that the water is back."

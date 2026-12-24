@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CharacterDef" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="3"]
 
 [sub_resource type="Resource" id="4"]
 script = ExtResource("1")
@@ -29,7 +29,7 @@ used = "b30"
 change = "Plain sailor's shirt, hair cut badly, still wearing the compass"
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("2")
+script = ExtResource("3")
 max_hp = 66.0
 max_mp = 10.0
 strength = 13.0
@@ -39,7 +39,7 @@ resistance = 8.0
 speed = 14.0
 
 [sub_resource type="Resource" id="9"]
-script = ExtResource("2")
+script = ExtResource("3")
 max_hp = 11.8
 max_mp = 1.6
 strength = 2.1
@@ -49,7 +49,7 @@ resistance = 1.4
 speed = 1.1
 
 [resource]
-script = ExtResource("3")
+script = ExtResource("2")
 id = "corin"
 display_name = "Corin"
 role = "Rogue duelist: party member, then rival boss, then ally"

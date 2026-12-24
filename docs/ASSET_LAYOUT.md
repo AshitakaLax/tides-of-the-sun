@@ -1,0 +1,78 @@
+# Asset layout
+
+How the pictures and sounds are laid out, so that art tools, audio tools and game code can be
+written apart. File names and sizes of single assets are in `docs/ASSETS.csv`.
+
+## Sprites
+
+PNG with a transparent background. Frames sit in a grid without gaps. Unused frames at the end of a
+row are empty, and the game counts the filled ones.
+
+| kind | frame | columns | rows, top to bottom |
+|---|---|---|---|
+| `field_*` of the cast | from the list | idle, walk 1 to 4 | down, left, right, up |
+| `npc_sprite_*` | 16x24 | idle, walk 1 to 4 | down, left, right, up in normal color, then the same four Quieted, then Stilled |
+| `battle_*` of the cast | from the list | up to 4 frames | idle, ready, attack, cast, hurt, defend, low health, fallen, victory |
+| `special*` of the cast | field size plus 8 each way: 24x32, dogs 32x32 | up to 6 frames | one row per animation, named in the `.json` beside it |
+| `battle_en_*`, bosses | one size per file | up to 4 frames | idle, attack, hurt, defeat, and for a boss the same four again for each later phase |
+| `field_en_*`, `prop_*` | one size per file | up to 4 frames | idle, then any other states the list names |
+| `fx_*` | 64x64, or 640x240 for a whole screen | up to 8 frames | one |
+
+- The party stands on the right and faces left. Enemies stand on the left and face right.
+- Feet rest on the bottom row of the frame, in the middle. A frame never moves the feet by itself.
+- When a file has frames of an unlisted size, a `.json` beside it says `{"frame": [w, h]}`. It may
+  also name its rows: `"states": ["idle", "swim"]`. `scripts/core/sheet_info.gd` reads it.
+- Two people who are always together, and the goat, have wider frames: see `WIDE_PEOPLE` in
+  `tools/assets/make_manifest.py`.
+
+## Interface
+
+| file | size | what is where |
+|---|---|---|
+| `window`, `button*` | 24x24, 16x16 | nine-patches |
+| `dialogue_window` | 72x24 | three nine-patches of 24x24: the box, the frame of the face, the name tab |
+| `save_slot` | 48x24 | two nine-patches of 24x24: plain, chosen |
+| `battle_gauges` | 48x30 | rows of 5: empty bar, HP, low HP, MP, ATB filling, ATB full |
+| `battle_shadow` | 96x24 | rows of 8: small, medium and large fighters |
+| `hope_gauge` | 128x24 | rows of 12: empty, full |
+| `emotes` | 144x16 | surprise, question, dots, heart, sweat, note, anger, sleep, and the mark over things to look at |
+| `touch_stick` | 128x64 | base, thumb |
+| `touch_buttons` | 96x32 | confirm, cancel, menu |
+
+## Tiles
+
+One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
+
+```json
+{"tiles": {"sand": {"at": [0, 0], "count": 4}, "deep": {"at": [0, 1], "frames": 4}},
+ "edges": {"sand/shallow": {"at": [0, 2]}, "shallow/deep": {"at": [0, 5], "frames": 4}},
+ "objects": {"palm": {"at": [0, 20], "size": [3, 4], "frames": 2},
+             "moss": {"at": [6, 20], "size": [1, 1], "frames": 2, "states": ["dark", "lit"]}}}
+```
+
+- `at` is column and row. `count` tiles to the right are variants of the same ground, picked by
+  position. `frames` are animation frames: whole tiles to the right for a tile, whole blocks below
+  one another for edges, whole objects to the right for an object. Up to 4, a quarter second each.
+- **Ground names** are the ones in `scripts/world/map_text.gd`. What is solid is decided there.
+- **Edges** `"a/b"`: ground `a` drawn lying on ground `b`, 47 tiles in reading order, three rows of
+  16 with the last place empty. Bits say which neighbors are also `a`: north 1, north-east 2, east 4,
+  south-east 8, south 16, south-west 32, west 64, north-west 128. A corner bit counts only when both
+  sides next to it are set. The 47 values that can happen, sorted from 0 to 255, are the 47 tiles.
+- **Objects** are anything that stands on the ground: trees, houses, furniture. The bottom row
+  touches the ground, and people walk behind the rest. `states` are rows of the object below one
+  another, in that order. `size` is in tiles.
+- Only the healthy colors are drawn. The game drains color with one shader, so that grey can creep
+  in and color can spread out from the cave.
+
+## Pictures
+
+Battle backgrounds and story pictures are 640x240. The middle 320 pixels must make sense alone,
+because a narrow screen shows only those. In a battle background the ground starts at y = 120, and people
+stand on it from y = 145 to 167. Story pictures are in `assets/story/`.
+
+## Sound
+
+- OGG Vorbis, 44100 Hz; music in stereo, effects in mono.
+- Music loops from the end of the file to `loop_start`, in seconds, written in
+  `assets/music/loops.json` as `{"mus_title": 3.2}`. A track that plays once is not in that file.
+- Peaks stay below -1 dBFS. Music sits near -16 LUFS, effects near -14 LUFS.

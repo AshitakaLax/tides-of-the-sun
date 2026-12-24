@@ -1,0 +1,39 @@
+// Cave Landing. story/islands/01_verbena_cay.md sections 3 and 7.
+family verbena_cay verbena_sea_cave
+music mus_verbena_cay
+
+ground
+^^TT^^^^^TT^^^^^^^^^T^^f^^^^T^
+^^^^^^f^^^^^^^^^^f^^^^^^^^^^^^
+##############################
+##############################
+##############################
+##############################
+##############################
+#............................#
+#....P.....R........R.....P..#
+#..R.........................#
+#.........----===..........R-#
+--.....-------===--....-------
+------------------------------
+---------R------------R-------
+----------~~~~~~--------------
+------~~~~~~~~~~~~~~------~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+objects
+spawn from_cove 7 12 up
+spawn from_cave 15 8 down
+spawn from_path 25 8 down
+exit skiff 6 14 2 1 map_lantern_cove from_landing
+exit to_cave 15 6 1 1 map_sea_cave_mouth from_landing
+exit to_path 25 3 1 1 map_verbena_north_path from_landing if=core_verbena_lent
+bridge ladder 25 4 1 3 rope_ladder if=core_verbena_lent
+flat cave_mouth 14 6 3 1 cave_mouth
+flat skiff_moored 6 15 2 1 skiff
+prop beam_west 13 13 2 1 pier_beam if=pier_saved
+prop beam_east 17 14 2 1 pier_beam if=pier_saved
+prop baskets 19 10 1 1 basket

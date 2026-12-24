@@ -1,0 +1,34 @@
+// Sea Cave: The Tide-Well. story/islands/01_verbena_cay.md sections 9 and 10.
+family verbena_sea_cave
+music mus_sea_cave
+
+ground
+wwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwoooooooowwwwwwww
+wwwwwwoSooooooooSowwwwww
+wwwwwoooooooooooooowwwww
+wwwwoooooooooooooooowwww
+wwwo*oooooooooooooo*owww
+wwwoooooooooooooooooowww
+wwwSooooooooooooooooSwww
+wwwopoooooooooooooppowww
+wwwoooooooooooooooooowww
+wwwwo*oooooooooooo*owwww
+wwwwwoooooooooooooowwwww
+wwwwwwoooooooooooowwwwww
+wwwwwwwwoooooooowwwwwwww
+wwwwwwwwwwwoowwwwwwwwwww
+wwwwwwwwwwwoowwwwwwwwwww
+wwwwwwwwwwwoowwwwwwwwwww
+
+objects
+spawn from_gallery 11 17 up
+exit to_gallery 11 19 2 1 map_sea_cave_gallery from_well
+prop well_siphoned 9 7 6 2 tide_well:siphoned if=!core_verbena_awake
+prop well_awake 9 7 6 2 tide_well:awake if=core_verbena_awake,!core_verbena_lent
+prop well_lent 9 7 6 2 tide_well:lent if=core_verbena_lent
+prop siphon_cracked 16 9 2 1 siphon_cracked if=core_verbena_awake
+trigger guardian 9 12 6 2 if=!core_verbena_awake

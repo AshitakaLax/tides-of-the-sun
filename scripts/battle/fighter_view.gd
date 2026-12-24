@@ -1,0 +1,173 @@
+class_name FighterView
+extends Node2D
+## The body of one fighter on the battle screen. Its position is between its feet.
+
+const FRAME_SECONDS: float = 0.14
+const HERO_ROWS: PackedStringArray = ["idle", "ready", "attack", "cast", "hurt", "defend", "low", "fallen", "victory"]
+const ENEMY_ROWS: PackedStringArray = ["idle", "attack", "hurt", "defeat"]
+const SHADOWS := preload("res://assets/ui/battle_shadow.png")
+const STATUS_ICONS := "res://assets/icons/statuses/%s.png"
+
+var fighter: Fighter
+var home: Vector2
+## Added to the row: a boss has four more rows for each later phase.
+var phase: int = 0
+var hurry: bool = false
+
+var _sprite := Sprite2D.new()
+var _icons := Node2D.new()
+var _frame := Vector2i(32, 48)
+var _pose: String = ""
+var _time: float = 0.0
+var _held: bool = false
+static var _counts: Dictionary[String, int] = {}
+
+
+func _init(who: Fighter = null) -> void:
+	fighter = who
+	_sprite.centered = false
+	_sprite.region_enabled = true
+	add_child(_sprite)
+	add_child(_icons)
+
+
+func _ready() -> void:
+	if fighter.is_enemy:
+		var path := "res://assets/enemies/%s.png" % fighter.id
+		_sprite.texture = load(path) as Texture2D
+		_frame = SheetInfo.of(path, Vector2i(_sprite.texture.get_width() / 4,
+				_sprite.texture.get_height() / (8 if fighter.is_boss else 4)))["frame"]
+	else:
+		_sprite.texture = CastArt.battle(fighter.id)
+		_frame = CastArt.battle_frame(fighter.id)
+	_sprite.offset = Vector2(-_frame.x / 2.0, -_frame.y)
+	var shadow := Sprite2D.new()
+	shadow.texture = SHADOWS
+	shadow.region_enabled = true
+	shadow.region_rect = Rect2(0, 16 if _frame.x > 64 else 8 if _frame.x > 40 or CastArt.battle_frame(fighter.id) == CastArt.LOW else 0, 96, 8)
+	shadow.position = Vector2(2, -2)
+	shadow.show_behind_parent = true
+	add_child(shadow)
+	move_child(shadow, 0)
+	show_rest()
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	var rows := ENEMY_ROWS if fighter.is_enemy else HERO_ROWS
+	var row := rows.find(_pose) + phase * ENEMY_ROWS.size()
+	var count := _frames_in(row)
+	var column := int(_time / FRAME_SECONDS)
+	column = mini(column, count - 1) if _held else column % count
+	_sprite.region_rect = Rect2(Vector2(column, row) * Vector2(_frame), _frame)
+
+
+func frame_size() -> Vector2i:
+	return _frame
+
+
+func middle() -> Vector2:
+	return position - Vector2(0, _frame.y / 2.0)
+
+
+## Changes the pose. A held pose stops on its last frame.
+func pose(name: String, held: bool = false) -> void:
+	if name != _pose:
+		_time = 0.0
+	_pose = name
+	_held = held
+
+
+## The pose between actions, which tells how the fighter is.
+func show_rest() -> void:
+	if fighter.is_down():
+		pose("defeat" if fighter.is_enemy else "fallen", true)
+	elif fighter.is_enemy:
+		pose("idle")
+	elif fighter.defending or fighter.bracing > 0:
+		pose("defend")
+	elif fighter.hp_percent() < 25.0:
+		pose("low")
+	else:
+		pose("idle")
+	_show_statuses()
+
+
+func play(name: String, seconds: float) -> void:
+	pose(name, true)
+	if not hurry:
+		await get_tree().create_timer(seconds).timeout
+
+
+func step_to(point: Vector2, seconds: float) -> void:
+	if hurry:
+		position = point
+		return
+	var tween := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "position", point, seconds)
+	await tween.finished
+
+
+func flash(color: Color) -> void:
+	if hurry:
+		return
+	_sprite.modulate = color
+	create_tween().tween_property(_sprite, "modulate", Color.WHITE, 0.3)
+
+
+## A beaten enemy fades away; a fallen friend stays.
+func vanish() -> void:
+	if hurry:
+		visible = false
+		return
+	var tween := create_tween()
+	tween.tween_property(self, "modulate:a", 0.0, 0.5)
+	await tween.finished
+	visible = false
+
+
+## A number or word that jumps up and fades.
+func show_text(text: String, color: Color) -> void:
+	if hurry:
+		return
+	var label := Label.new()
+	label.text = text
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color("#0B1328"))
+	label.add_theme_constant_override("outline_size", 2)
+	label.z_index = 20
+	get_parent().add_child(label)
+	label.position = (middle() - label.get_minimum_size() / 2.0).round()
+	var tween := label.create_tween()
+	tween.tween_property(label, "position:y", label.position.y - 18.0, 0.25).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "position:y", label.position.y - 12.0, 0.15)
+	tween.tween_interval(0.35)
+	tween.tween_property(label, "modulate:a", 0.0, 0.2)
+	tween.tween_callback(label.queue_free)
+
+
+func _show_statuses() -> void:
+	for icon: Node in _icons.get_children():
+		icon.queue_free()
+	var names := fighter.statuses.keys()
+	if fighter.shield > 0 and not names.has("shielded"):
+		names.append("shielded")
+	for i: int in names.size():
+		var icon := Sprite2D.new()
+		icon.texture = load(STATUS_ICONS % names[i]) as Texture2D
+		icon.position = Vector2((i - (names.size() - 1) / 2.0) * 13.0, -_frame.y - 6)
+		_icons.add_child(icon)
+
+
+## How many frames of a row are drawn. Empty ones stand at its end.
+func _frames_in(row: int) -> int:
+	var key := "%s:%d" % [_sprite.texture.resource_path, row]
+	if not _counts.has(key):
+		var image := _sprite.texture.get_image()
+		var columns := _sprite.texture.get_width() / _frame.x
+		var count := columns
+		if image != null:
+			while count > 1 and image.get_region(Rect2i(Vector2i(count - 1, row) * _frame, _frame)).is_invisible():
+				count -= 1
+		_counts[key] = count
+	return _counts[key]

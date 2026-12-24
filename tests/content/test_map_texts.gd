@@ -1,0 +1,162 @@
+extends TestCase
+## The map texts of `tools/maps` against the design, and whether a player can get everywhere.
+
+const MapText := preload("res://tools/maps/map_text.gd")
+const Progress := preload("res://tests/content/test_progress.gd")
+
+## What cannot be reached on a first visit, and the thing that opens it.
+const LATER: Dictionary[String, String] = {"ch_vc_05": "sky_thruster_part"}
+## The story at some moments of a visit: beats that are over, and quest steps that are done.
+const MOMENTS: Dictionary[String, Dictionary] = {
+	"before anything": {"beats": [], "quests": {}},
+	"after b02": {"beats": ["b01", "b02"], "quests": {}},
+	"after b03": {"beats": ["b01", "b02", "b03"], "quests": {}},
+	"bots in the cave": {"beats": ["b01", "b02", "b03"], "quests": {"sq_runaway_shell_bots": 3}},
+	"after b04": {"beats": ["b01", "b02", "b03", "b04"], "quests": {}},
+	"after all of it": {"beats": ["b01", "b02", "b03", "b04", "b05"],
+			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5}},
+}
+
+
+func test_maps_can_be_read() -> void:
+	for id: String in _written():
+		check(Content.has("maps", id), id + " is a map of the design")
+		var map := MapText.read(id)
+		equal(map.problems, PackedStringArray(), id)
+		equal(map.size(), Vector2i(Content.map(id).width, Content.map(id).height), id + ": size")
+		check(not map.families.is_empty() and map.music.begins_with("mus_"), id + " has a tile family and music")
+		for condition: String in map.music_when:
+			equal(Conditions.problems(condition), PackedStringArray(), id + ": music")
+			check(ResourceLoader.exists("res://assets/music/%s.ogg" % map.music_when[condition]), id + " has the track")
+		for thing: Dictionary in map.objects:
+			equal(Conditions.problems(thing["if"]), PackedStringArray(), "%s: %s" % [id, thing["name"]])
+
+
+func test_maps_hold_what_the_design_places_there() -> void:
+	for id: String in _written():
+		var map := MapText.read(id)
+		var exits: Dictionary[String, bool] = {}
+		for exit: Dictionary in map.of_kind("exit"):
+			exits[exit["map"]] = true
+		for link: MapLink in Content.map(id).links:
+			check(exits.has(link.map), "%s has a way to %s" % [id, link.map])
+		equal(exits.size(), Content.map(id).links.size(), id + ": number of neighbors")
+		for chest: String in Content.ids("chests"):
+			equal(_count(map, "chest", chest), 1 if Content.chest(chest).map == id else 0, "%s in %s" % [chest, id])
+		for npc: String in Content.ids("npcs"):
+			if Content.npc(npc).spots.any(func(spot: NpcSpot) -> bool: return spot.map == id):
+				check(_count(map, "person", npc) >= 1, "%s stands in %s" % [npc, id])
+		for fight: String in Content.ids("encounters"):
+			var encounter := Content.encounter(fight)
+			equal(_count(map, "fight", fight), encounter.times_placed if encounter.map == id else 0,
+					"%s in %s" % [fight, id])
+
+
+func test_exits_lead_to_a_real_place() -> void:
+	for id: String in _written():
+		for exit: Dictionary in MapText.read(id).of_kind("exit"):
+			check(Content.has("maps", exit["map"]), "%s leads to unknown %s" % [id, exit["map"]])
+			if _written().has(exit["map"]):
+				equal(_count(MapText.read(exit["map"]), "spawn", exit["spawn"]), 1,
+						"%s leads to %s at %s" % [id, exit["map"], exit["spawn"]])
+
+
+## Walks through every map at several moments of the story, clearing what can be cleared on the
+## way: a log is out of the way only once somebody has stood in front of it.
+func test_everything_can_be_reached_on_foot() -> void:
+	for moment: String in MOMENTS:
+		_live(MOMENTS[moment])
+		for id: String in _written():
+			var map := MapText.read(id)
+			# The first spawn is the way in. Whoever comes from elsewhere has been through here.
+			GameSession.used.clear()
+			for spawn: Dictionary in map.of_kind("spawn"):
+				if _way_in_is_closed(id, spawn["name"]):
+					continue
+				var where := "%s, %s, from %s" % [moment, id, spawn["name"]]
+				check(map.can_walk(spawn["area"].position, _there), where + ": a free place to stand")
+				var reached := _explore(map, spawn["area"].position)
+				for thing: Dictionary in map.objects:
+					if _there(thing) and not ["flat", "stand", "spawn"].has(thing["kind"]) and thing.get("art", "") != "-":
+						equal(_touches(reached, thing["area"]), _is_open(thing["name"]), "%s: %s" % [where, thing["name"]])
+	GameSession.new_game()
+
+
+## Milestones that are done need every one of their maps.
+func test_finished_milestones_have_all_maps() -> void:
+	var states := Progress.statuses()
+	var written := _written()
+	check(not written.is_empty(), "there are maps")
+	for milestone: int in range(1, 9):
+		if states[milestone] == "done":
+			for id: String in Progress.assigned(milestone):
+				if Content.has("maps", id):
+					check(written.has(id), "%s is drawn" % id)
+
+
+func _written() -> PackedStringArray:
+	var out := PackedStringArray()
+	for file: String in DirAccess.get_files_at("res://tools/maps"):
+		if file.begins_with("map_") and file.ends_with(".txt"):
+			out.append(file.get_basename())
+	return out
+
+
+func _count(map: MapText, kind: String, name: String) -> int:
+	return map.objects.filter(func(thing: Dictionary) -> bool:
+		return thing["kind"] == kind and thing["name"] == name).size()
+
+
+func _there(thing: Dictionary) -> bool:
+	return Conditions.met(thing["if"])
+
+
+## Whether the design lets a player get to a thing by now.
+func _is_open(name: String) -> bool:
+	if Content.has("chests", name) and Content.chest(name).from_quest != "":
+		return GameSession.quest_steps.get(Content.chest(name).from_quest, 0) >= Content.chest(name).from_step
+	return not LATER.has(name)
+
+
+func _live(moment: Dictionary) -> void:
+	GameSession.new_game()
+	for id: String in moment["beats"]:
+		for flag: String in Content.beat(id).sets:
+			GameSession.set_flag(flag)
+		for who: String in Content.beat(id).party:
+			GameSession.party.join(who)
+	for quest: String in moment["quests"]:
+		GameSession.quest_steps[quest] = moment["quests"][quest]
+		if moment["quests"][quest] == Content.quest(quest).steps.size():
+			GameSession.set_flag(Content.quest(quest).done_flag)
+
+
+## An exit elsewhere that leads to this spawn may not be open yet.
+func _way_in_is_closed(id: String, spawn: String) -> bool:
+	for other: String in _written():
+		for exit: Dictionary in MapText.read(other).of_kind("exit"):
+			if exit["map"] == id and exit["spawn"] == spawn:
+				return not _there(exit)
+	return false
+
+
+func _explore(map: MapText, start: Vector2i) -> Dictionary[Vector2i, bool]:
+	while true:
+		var reached := map.reach(start, _there)
+		var before := GameSession.used.size()
+		for thing: Dictionary in map.objects:
+			if _there(thing) and _touches(reached, thing["area"]):
+				GameSession.used[thing["name"]] = true
+		if GameSession.used.size() == before:
+			return reached
+	return {}
+
+
+## A person or chest is reached from the cell beside it, an exit by standing on it.
+func _touches(reached: Dictionary[Vector2i, bool], area: Rect2i) -> bool:
+	for y: int in range(area.position.y, area.end.y):
+		for x: int in range(area.position.x, area.end.x):
+			for step: Vector2i in [Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				if reached.has(Vector2i(x, y) + step):
+					return true
+	return false

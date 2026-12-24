@@ -1,28 +1,28 @@
 [gd_resource type="Resource" script_class="MapDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/map_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/map_link.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_temple_steps"
 
 [sub_resource type="Resource" id="4"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_temple_left_hand"
 
 [sub_resource type="Resource" id="5"]
-script = ExtResource("1")
+script = ExtResource("2")
 map = "map_temple_right_hand"
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "map_temple_hall"
 display_name = "Temple: Hall of Traps"
 kind = "dungeon"
 width = 35
 height = 35
 island = "mistwood_isle"
-links = Array[ExtResource("1")]([SubResource("3"), SubResource("4"), SubResource("5")])
+links = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5")])
 description = "where Kate is found"
 source = "story/islands/03_mistwood_isle.md"

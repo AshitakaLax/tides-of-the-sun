@@ -1,15 +1,15 @@
 [gd_resource type="Resource" script_class="GearDef" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/gear_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
 
 [sub_resource type="Resource" id="3"]
-script = ExtResource("1")
+script = ExtResource("2")
 defense = 5.0
 resistance = 2.0
 
 [resource]
-script = ExtResource("2")
+script = ExtResource("1")
 id = "sun_crest_cuirass"
 display_name = "Sun-Crest Cuirass"
 slot = "armor"

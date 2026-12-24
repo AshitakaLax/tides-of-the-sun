@@ -1,0 +1,101 @@
+// b03. The Boy Under the Pier. story_canon.md Part 2, characters/caelen.md section 4.
+
+event b03_pier
+on enter map_cave_landing
+if compass_points,!caelen_joined
+once
+  title b03
+  place caelen 15 12 up
+  place villager_b 14 10 up
+  place villager_a 16 10 up
+  place villager_a-2 14 11 up
+  place villager_b-2 16 11 up
+  act caelen hold_beam 0.3
+  camera 15 11 1.2
+  sound hit_heavy
+  shake 1.2
+  say villager_b - The landing's going! Keep moving! There are still people out at the end!
+  walk villager_b 12 8 90
+  say - - *A boy stands in the water under the main beam. The whole pier is leaning on his shield.*
+  say caelen resolute Please, take your time. I've got it.
+  sound hit_heavy
+  shake 0.8
+  act caelen hold_beam 0.3
+  say caelen pained ...Perhaps not *all* of your time.
+  say ellie determined Sophie! The beam!
+  walk sophie 14 13 120
+  act sophie haul_log 0.8
+  say sophie stern *...Woof.*
+  say - - *Sophie puts her shoulder under the beam, next to his. It stops sinking.*
+  say caelen startled Oh. Good morning. Thank you. You're very strong.
+  walk champ 19 9 130
+  sound champ_bark
+  say champ alert_ears *Champ barks twice from the rocks. There is another way round, and he has found it.*
+  say ellie determined Everybody follow the little dog! Mind the wet stones!
+  with walk villager_a 19 8 90
+  with walk villager_a-2 20 9 90
+  walk villager_b-2 21 8 90
+  say villager_a - ...nine, ten, eleven. That's all of us. That's everybody off!
+  say ellie worried Everybody but him. If you let go, can you jump?
+  say caelen resolute If I let go, it lands on your dog. So I think I'll stay here. For a bit. It's quite all right.
+  say ellie determined It is *not* all right. Hold on.
+  walk ellie 13 11 100
+  look ellie down
+  music mus_theme_ellie
+  act ellie call_wildlife 1.2
+  sound element_water
+  say ellie determined Wild Call! Anyone down there who can help, please!
+  place sea_turtle 15 15 left
+  act sea_turtle swim 0.1
+  sound water_splash
+  emote caelen surprise
+  say caelen startled Something is standing under me. Something is... *lifting*...
+  say - - *Something large and old and patient has come up beneath his boots.*
+  walk sophie 12 12 110
+  walk sea_turtle 15 14 40
+  walk caelen 11 10 120
+  sound hit_heavy
+  shake 1.5
+  flag pier_saved
+  say - - *The pier comes down behind them. All of it, at once. Then it is very quiet.*
+  walk sea_turtle 15 18 40
+  hide sea_turtle
+  music mus_theme_caelen
+  walk ellie 13 10
+  look ellie caelen
+  look caelen ellie
+  say ellie bright_smile You held up a *pier*.
+  act caelen bow 1.0
+  say - - *The boy bows. He takes one step back to do it properly. There is a tide pool behind him.*
+  sound water_splash
+  act caelen trip_and_recover 1.2
+  say caelen embarrassed Good morning. I'm so sorry. Is this your tide pool?
+  say ellie bright_smile I think it belongs to the crab.
+  look caelen down
+  say caelen embarrassed Then I'm very sorry, crab.
+  look caelen ellie
+  say ellie bright_smile I'm Ellie. That's Champ, and you've met Sophie.
+  say caelen gentle_smile Caelen. I came nine days ago, to learn from Bastian at the lighthouse. I'm going to be a Warden. I'm not very good at it yet.
+  say ellie neutral What does a Warden do?
+  say caelen neutral A Warden stands with the Wellkeeper. That's you, I think. If you'd like. You can say no.
+  say ellie worried It's my gran. Only she's gone all quiet, and she stirs an empty pot, and says yes to everything. So... perhaps it is me. For now.
+  ask caelen neutral I'd still like to stand with you. If that's all right.
+  option yes_plain Yes. I'd like that.
+  option yes_bow Yes, but you don't have to bow.
+  label yes_bow
+  say caelen embarrassed I'm not sure I can stop. I'll try.
+  jump joined
+  label yes_plain
+  say caelen gentle_smile Thank you. I'll try to be useful. And to look behind me.
+  label joined
+  sound element_light
+  say - - *The compass swings towards the cave. As it passes his shield, the sun in the middle of the shield glows. Only for a moment.*
+  say caelen startled It has never done that. It must be the cave.
+  say ellie neutral It must be the cave.
+  say - - *Caelen picks a splinter of the pier out of his sleeve. He looks at it, and puts it in his pocket.*
+  join caelen
+  beat b03
+  tell Caelen joins you! When a friend is badly hurt, he steps in front of the next blow all by himself. Once he has, he needs a moment before he can do it again.
+  say villager_b - We'll carry the moss home and sit with the others. If you're going in there, mind the crabs. They've gone strange.
+  say caelen neutral Bastian is up at Windmill Rise, looking for his garden robots. They've run off. He said "hm" twice. I think he's very upset.
+  say ellie determined Then we've got plenty to do. The needle still says *cave*. But nobody said we have to go this minute.

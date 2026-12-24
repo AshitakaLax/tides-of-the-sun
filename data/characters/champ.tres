@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CharacterDef" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/appearance_def.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/character_def.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="3"]
 
 [sub_resource type="Resource" id="4"]
 script = ExtResource("1")
@@ -23,7 +23,7 @@ used = "b21"
 change = "Wet, tail down, nose to the sand"
 
 [sub_resource type="Resource" id="7"]
-script = ExtResource("2")
+script = ExtResource("3")
 max_hp = 62.0
 max_mp = 8.0
 strength = 13.0
@@ -33,7 +33,7 @@ resistance = 7.0
 speed = 15.0
 
 [sub_resource type="Resource" id="8"]
-script = ExtResource("2")
+script = ExtResource("3")
 max_hp = 11.0
 max_mp = 1.2
 strength = 2.1
@@ -43,7 +43,7 @@ resistance = 1.1
 speed = 1.2
 
 [resource]
-script = ExtResource("3")
+script = ExtResource("2")
 id = "champ"
 display_name = "Champ"
 role = "Scout and fast striker"
