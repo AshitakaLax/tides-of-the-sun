@@ -84,6 +84,12 @@ def copper(variant: int) -> np.ndarray:
             px = x - i // 3
             pixel.put(img, px, (y0 + i + line[px]) % T, r[1] if i < n - 1 else r[0])
             pixel.put(img, px + 1, (y0 + i + line[px]) % T, r[4] if i % 3 else r[3])
+    # Here and there two beds have grown together, so that no seam runs on forever.
+    a, b, row = ((9, 14, 8), (0, 4, 8), (5, 10, 15), (2, 8, 8), (10, 15, 15), (12, 16, 8))[variant]
+    for x in range(a, b):
+        for k in (-1, 0, 1, 2):
+            pixel.put(img, x, (row + k + line[x]) % T, (soft, r[2], r[2], warm)[k + 1])
+        pixel.put(img, x, (row - 2 + line[x]) % T, r[3] if x % 3 else soft)
     # Chips on the ledges.
     for x, y in (((9, 4), (2, 13)), ((3, 5), (13, 3)), ((8, 3), (6, 13)), ((4, 4), (14, 13)), ((13, 5), (11, 13)), ((3, 3), (14, 12)))[variant]:
         pixel.put(img, x, y, r[1])

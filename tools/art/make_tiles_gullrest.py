@@ -415,10 +415,10 @@ def ship_bell(frame: int) -> np.ndarray:
 
 def lantern_post() -> Yard:
     f = Yard(2, 4)
-    f.picture = ground_shadow(f.done([f.limb([(9, 61), (9.6, 34), (9, 8)], [5, 4, 3.4], "bleached", dark=2), f.limb([(9, 11), (23, 7)], [3, 2.2], "bleached"), f.limb([(9, 21), (19, 9)], [2, 2], "bleached"),
-                                      f.rope((22, 8), (22, 13)), f.lamp(20, 13), f.limb([(6.6, 40), (12, 40)], [2.4, 2.4], "canvas"), f.limb([(6.6, 43), (12, 43)], [2.4, 2.4], "canvas")]), 13, 61, 8, 1.8)
+    f.picture = ground_shadow(f.done([f.limb([(15, 61), (15.6, 34), (15, 8)], [5, 4, 3.4], "bleached", dark=2), f.limb([(15, 11), (28, 7)], [3, 2.2], "bleached"), f.limb([(15, 21), (24, 9)], [2, 2], "bleached"),
+                                      f.rope((27, 8), (27, 13)), f.lamp(25, 13), f.limb([(12.6, 40), (18, 40)], [2.4, 2.4], "canvas"), f.limb([(12.6, 43), (18, 43)], [2.4, 2.4], "canvas")]), 19, 61, 8, 1.8)
     a = RAMP["amber"]
-    for x, y in ((22, 11), (18, 16), (26, 16), (19, 13), (25, 13), (19, 20), (25, 20), (22, 22)):
+    for x, y in ((27, 11), (23, 16), (31, 16), (24, 13), (30, 13), (24, 20), (30, 20), (27, 22)):
         pixel.put(f.glow, x, y, a[1])
     return f
 

@@ -769,9 +769,11 @@ def fire_shine(frame: int) -> np.ndarray:
     far = np.hypot((xx + 0.5 - 24) / 23, (yy + 0.5 - 16) / 15) + (0, 0.03, 0.0, -0.03)[frame]
     a = RAMP["amber"]
     img = pixel.new(w, h)
-    pixel.paint(img, (far < 1) & ((xx + yy * 2) % 5 == 0) & (yy % 2 == 0), blend(a[0], a[1], 0.35))
-    pixel.paint(img, (far < 0.7) & ((xx + yy) % 4 == 0) & (yy % 2 == 0), blend(a[1], a[2], 0.3))
-    pixel.paint(img, (far < 0.4) & ((xx + yy) % 4 == 0), a[2])
+    wide = (xx % 4 == 0) & (yy % 4 == 0) | (xx % 4 == 2) & (yy % 4 == 2)
+    pixel.paint(img, (far < 1) & wide, blend(a[0], RAMP["umber"][2], 0.4))
+    pixel.paint(img, (far < 0.76) & (xx % 2 == 0) & (yy % 2 == 0), blend(a[0], a[1], 0.45))
+    pixel.paint(img, (far < 0.5) & ((xx + yy) % 2 == 0) & (yy % 2 == 0), a[1])
+    pixel.paint(img, (far < 0.3) & ((xx + yy) % 2 == 0), blend(a[1], a[2], 0.4))
     return img
 
 

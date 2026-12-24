@@ -1,0 +1,93 @@
+// The Long Spit. story/islands/02_port_brass.md sections 3, 10 and 11.
+family port_brass gullrest
+music mus_port_brass
+dark_when night
+
+ground
+~---===---~~~~~~~----~~~~~~~~~~~~~~~~~~~~~----.^^^^^^^^^^^^^
+~---===---~~~~------------~~--~~~~~~~~~~~~----.^^^^^^^^^^^^^
+~---===--------------------------~~~~~~-----...##^^^^^^^^^^^
+~---===-----------.......------C---~~~------...#############
+~---===-.....................-----------.......#############
+~---===-R.............,,,,......--------...;;,,,,###########
+~---===.............................R.....,,,,,R,,,,,,,,,,,,
+----===::::::::::::::::::::::::....;...,,,P,,,,f,,,,f,,,,,f,
+---.===::::::::::::::::::::::::..;;.,,,,,f,,,,,,,,,,,,,,,,,,
+--..===.....................:::..,,,,,,,,,,,::::::::::::::::
+--.R........;.;.......;..;;.:::..,,,f,,,,,,,::::::::::::::::
+-------........;............::::::::::::::::::,,,,,,,,,,,,,,
+~------.......;.............::::::::::::::::::f,,f,,,,,f,,R,
+~~~~~--........P..;.............,,,,..R...,,,,,,,,,,,,,,,,,,
+~~~~~--..........;.........R........P........;;....;,,,,P,..
+~~~~~--........................---..........................
+~~~~~----.........----....-----------..........-----........
+~~~~~~--------------------------~---------------------------
+~~~~~~-~----C--------------~----~--~--C----------~~---------
+~~~~~~~~~~~~~~-----~~~~~~~~~~~~~~~~~~~~~~~------~~~~~~~~----
+
+objects
+// The way in from Brass Quay, under the copper cliffs.
+spawn from_city 57 9 left
+spawn from_gullrest 5 2 down
+exit to_city 59 9 1 2 map_brass_quay_docks from_spit
+exit to_gullrest 4 0 3 1 map_gullrest from_spit if=core_port_brass_lent
+prop signpost 53 8 1 1 signpost
+prop cart 49 8 3 1 orange_cart
+prop baskets 48 8 1 1 orange_basket
+prop crates_1 56 7 2 1 crates
+look copper_streaks 51 5 4 1
+prop lamp_city 54 11 1 1 lantern_post
+stand lamp_city_light 54 11 1 1 lantern_post_lights if=night
+flat lamp_city_shine 53 11 3 2 fire_shine if=night
+prop view_bench 49 14 2 1 bench
+stand buoy_1 54 18 1 1 buoy
+stand buoy_2 47 18 1 1 buoy_b
+// Ribs on the south beach, and the first bandits.
+prop wreck_ribs 37 15 5 1 wreck_ribs
+fight enc_pb_01 40 13
+prop driftwood_1 43 15 2 1 driftwood
+prop gull_1 36 14 1 1 gull
+prop gull_2 43 4 1 1 gull_b
+// The toll: a bar across the road, and sand on both sides of it to walk around.
+prop toll_bar 28 9 3 1 toll_bar:shut
+prop toll_sign 33 10 1 1 toll_sign
+fight enc_pb_01 29 10
+prop barrels_1 26 9 1 1 barrels
+prop lamp_toll 32 7 1 1 lamp_post
+stand lamp_toll_light 32 7 1 1 lamp_light if=night
+flat lamp_toll_shine 31 7 3 2 fire_shine if=night
+// The camp behind it.
+prop tent_1 20 12 4 1 tent
+prop tent_2 25 13 4 1 tent_b
+prop campfire 24 14 1 1 campfire
+stand campfire_flames 24 14 1 1 campfire_flames
+flat campfire_shine 23 14 3 2 fire_shine if=night
+prop loot 21 14 2 1 loot
+prop crates_2 29 14 2 1 crates
+// The largest wreck.
+prop wreck_big 14 5 8 2 wreck_big
+prop crab_pots 23 6 2 1 crab_pots
+prop gull_3 25 6 1 1 gull
+fight enc_pb_01 17 11
+// The hollow wreck. Champ smells the broth in it.
+prop wreck_hollow 8 12 6 2 wreck_hollow
+stand wreck_hollow_front 8 14 6 1 wreck_hollow_front
+prop wreck_dig 10 14 1 1 dig_spot:covered if=!used:ch_pb_01,used:wreck_scent
+flat wreck_dug 10 14 1 1 dig_spot:dug if=used:ch_pb_01
+scent wreck_scent 10 15 if=!used:wreck_scent
+trigger wreck_smell 10 15 1 1 if=!used:wreck_scent
+chest ch_pb_01 10 14 if=by_scene
+prop driftwood_2 16 15 2 1 driftwood_b
+// Bow in the sand, and the boardwalk to Gullrest.
+prop wreck_bow 9 5 4 1 wreck_bow
+prop plank 4 4 3 1 closing_plank if=!core_port_brass_lent
+prop lamp_west 7 6 1 1 lantern_post
+stand lamp_west_light 7 6 1 1 lantern_post_lights if=night
+flat lamp_west_shine 6 6 3 2 fire_shine if=night
+prop figurehead_west 3 9 1 1 figurehead_mermaid
+prop floats_1 8 10 2 1 floats
+prop anchor_1 5 11 2 1 anchor
+prop gull_4 7 13 1 1 gull_sitting
+stand mooring_1 3 2 1 1 mooring_gull
+stand mooring_2 7 2 1 1 mooring_post
+stand rowboat 0 5 3 1 rowboat
