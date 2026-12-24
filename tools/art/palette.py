@@ -70,6 +70,7 @@ RAMPS: dict[str, list[str]] = {
     "imp": ["#35215c", "#6549a0", "#977fd4", "#c9b8f1", "#f3edff"],
     "dredge": ["#45272a", "#8c5a30", "#c79244", "#e9c26c", "#f9e6ab"],
     "ironwood": ["#2f1820", "#43251f", "#5a3424", "#a8744a"],
+    "dream": ["#33264f", "#5a4687", "#8b74bd", "#c0b0e4", "#f1eafc"],  # sleep, slowness and blindness
 }
 
 # The dark outline that belongs to every shade.

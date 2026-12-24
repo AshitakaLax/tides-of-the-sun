@@ -85,6 +85,7 @@ class Dog:
 
 
 F = Rig(W, H)
+TAIL = (2.8, 2.6, 2.2, 1.6)  # how thick it is, from root to tip
 
 
 def stripes(img: np.ndarray, ramp: list[str], origin: Point, across: bool) -> None:
@@ -117,8 +118,15 @@ def leg(points: list[Point], widths: list[float], coat: str, striped: bool, far:
     return [F.layer(img), F.layer(toes)]
 
 
+def inside(p: Dog, low: float) -> Dog:
+    """The pose with head, tail and paws a pixel inside the frame, so that its edge never cuts the outline."""
+    tail = tuple((min(x, W - 1 - w / 2), y) for (x, y), w in zip(p.tail, TAIL))
+    return replace(p, head=(max(p.head[0], 1), max(p.head[1], 1)), tail=tail, paws=tuple((max(x, low), y) for x, y in p.paws))
+
+
 def draw(p: Dog, who: str, colors: dict[str, str]) -> np.ndarray:
     champ = who == "champ"
+    p = inside(p, 3.7 if champ else 4.7)
     coat, scarf = ("brindle", "teal") if champ else ("redbrown", "red")
     ramp = RAMP[coat]
     (cx, cy), (rx, ry) = p.chest, p.rump
@@ -126,7 +134,7 @@ def draw(p: Dog, who: str, colors: dict[str, str]) -> np.ndarray:
     fw, hw = ([4.6, 3.6, 3.2], [6.4, 4.0, 2.8, 2.8]) if champ else ([6.6, 5.6, 5.2], [8.0, 6.0, 5.0, 5.0])
     front, front_far, hind, hind_far = p.paws
     layers = []
-    tail = F.tone(F.limb_mask(list(p.tail), [2.8, 2.6, 2.2, 1.6][:len(p.tail)]), ramp)
+    tail = F.tone(F.limb_mask(list(p.tail), list(TAIL[:len(p.tail)])), ramp)
     if champ:
         stripes(tail, ramp, p.tail[0], True)
         tip = F.limb_mask([p.tail[-1]], [3.4]) & (tail[..., 3] == 255)
@@ -163,7 +171,7 @@ def draw(p: Dog, who: str, colors: dict[str, str]) -> np.ndarray:
     if champ:
         layers.append(F.grid(ROSE, colors, cx - 4, cy + 3))
         if "pack" not in p.fur:
-            layers.append(F.grid(CHARTS, colors, (cx + rx) / 2 - 1.5, (cy + ry) / 2 - 8.4))
+            layers.append(F.grid(CHARTS, colors, (cx + rx) / 2 - 1.5, (cy + ry) / 2 - 8.4 + p.fur.get("low", 0)))
     else:
         layers.append(F.grid("tTTt.\nTnntt\ntnnmt\n.ttts", colors, cx + 3.6, cy - 6.4))
     for (sx, sy), paw, far in (((cx - 3 * out, cy + 2), front_far, True), ((cx + 2.2, cy + 2.4), front, False)):
@@ -258,6 +266,21 @@ def wind(phase: float, rise: float) -> list[tuple[float, float, str]]:
     return out
 
 
+PUFFS = ("..wv.\n.wwwv\nvwwvu", ".wv..\nwwvwv\n.vuvu", "w..v.\n.v..u")
+
+
+def dust(step: int, spots: tuple[float, ...]) -> list[tuple[float, float, str]]:
+    """Plain puffs on the ground around unlit paws. They rise a little and fall apart with each step."""
+    pale = dict(zip("uvw", RAMP["rock"][1:]))
+    return [(x + c - step, 28 - step + r, pale[v]) for x in spots for r, row in enumerate(PUFFS[step].split("\n")) for c, v in enumerate(row) if v != "."]
+
+
+def gust(rise: float) -> list[tuple[float, float, str]]:
+    """Three short lines of plain air that lift with his bandana."""
+    white = RAMP["white"]
+    return [(x + i, 27 - rise * k, white[3 if i < n - 2 else 1]) for x, n, k in ((0, 4, 0.3), (24, 7, 0.4), (27, 5, 0.75)) for i in range(n)]
+
+
 def quake(x: float, r: float, hop: float) -> list[tuple[float, float, str]]:
     """Rings of amber light and jumping stones around Sophie's paw."""
     out = []
@@ -267,7 +290,7 @@ def quake(x: float, r: float, hop: float) -> list[tuple[float, float, str]]:
             y = 30 + np.sin(a) * rr * 0.24
             if y <= 31:
                 out.append((x + np.cos(a) * rr, y, ("#ffc764", "#fff6d2", "#f08c2a")[(i + k) % 3]))
-    for i, dx in enumerate((-6, -2, 7, 11)):
+    for i, dx in enumerate((-6, 3, 7, 11)):
         if hop:
             y = 28 - hop * (1 + i % 2 * 0.7)
             out += [(x + dx, y, "#b9ac9f"), (x + dx + 1, y, "#857a86"), (x + dx, y - 1, "#e2d6b8")]
@@ -279,7 +302,7 @@ def streak(y: float, count: int, colors: tuple[str, str]) -> list[tuple[float, f
     return [(18 + (k * 5) % 9 + i, y + k * 4, colors[k % 2]) for k in range(count) for i in range(5)]
 
 
-def poses(who: str, colors: dict[str, str]) -> list[list[np.ndarray]]:
+def poses(who: str, colors: dict[str, str], lit: bool) -> list[list[np.ndarray]]:
     champ = who == "champ"
     base = CHAMP if champ else SOPHIE
     rest = "calm" if champ else "grin"
@@ -295,26 +318,31 @@ def poses(who: str, colors: dict[str, str]) -> list[list[np.ndarray]]:
     bite = moved(base, -1, 2.6, (0, 1.6), eyes="fierce", mouth="bark", rump=add(base.rump, 0, -0.6), paws=((9, GROUND), (4.5, GROUND), add(hnear, 1, 0), add(hfar, 1.5, 0)),
                  tail=wag(base, 1, 1), fur={"scarf": 2, "sparks": [(x, y, c) for x, y, c in ((1, 24, "#ffffff"), (0, 27, "#ffffff"), (3, 27, "#fff6c4"), (6, 26, "#fff6c4"), (2, 29, "#ffffff"))]})
     attack = [d(back), d(leap), d(bite), d(moved(crouch, dy=-0.6))]
+    # Before the core wakes nothing glows: dust for the ribbons and the rings, and lines for the shield.
+    whirl = wind if lit else (lambda phase, rise: dust(int(rise > 8), (22, 8)) + gust(rise) if rise > 3 else [])
+    shake = quake if lit else (lambda x, r, hop: dust(int(hop > 3), (-1, 11, 17)) + quake(x, 0, hop))
     if champ:
-        cast = [d(moved(crouch, dy=-0.4, eyes="shut", fur={"sparks": wind(0, 3)})),
-                d(moved(base, dy=0.5, eyes="open", fur={"scarf": 1, "sparks": wind(1.4, 8)})),
-                d(moved(base, head=(0, -0.6), mouth="bark", fur={"scarf": 3, "sparks": wind(2.8, 15)}, paws=((13.5, GROUND), (4.5, 26), hnear, hfar))),
-                d(moved(base, head=(0, -0.6), mouth="bark", fur={"scarf": 4, "sparks": wind(4.2, 21)}, paws=((13.5, GROUND), (4.5, 25), hnear, hfar)))]
+        cast = [d(moved(crouch, dy=-0.4, eyes="shut", fur={"sparks": whirl(0, 3)})),
+                d(moved(base, dy=0.5, eyes="open", fur={"scarf": 1, "sparks": whirl(1.4, 8)})),
+                d(moved(base, head=(0, -0.6), mouth="bark", fur={"scarf": 3, "sparks": whirl(2.8, 15)}, paws=((13.5, GROUND), (4.5, 26), hnear, hfar))),
+                d(moved(base, head=(0, -0.6), mouth="bark", fur={"scarf": 4, "sparks": whirl(4.2, 21)}, paws=((13.5, GROUND), (4.5, 25), hnear, hfar)))]
     else:
         cast = [d(moved(base, 0.3, 0.6, eyes="fierce", mouth="calm")),
                 d(moved(base, 0.3, 0, (0, 0), eyes="fierce", mouth="calm", paws=(fnear, (4.5, 24), hnear, hfar), fur={"scarf": 1})),
-                d(moved(base, -0.6, 1.8, (0, 1), eyes="fierce", mouth="bark", paws=(fnear, (6, GROUND), hnear, hfar), fur={"scarf": 3, "sparks": quake(8, 7, 3)})),
-                d(moved(base, -0.6, 1.4, (0, 1), eyes="fierce", mouth="bark", paws=(fnear, (6, GROUND), hnear, hfar), fur={"scarf": 2, "sparks": quake(9, 12, 7)}))]
+                d(moved(base, -0.6, 1.8, (0, 1), eyes="fierce", mouth="bark", paws=(fnear, (6, GROUND), hnear, hfar), fur={"scarf": 3, "sparks": shake(8, 7, 3)})),
+                d(moved(base, -0.6, 1.4, (0, 1), eyes="fierce", mouth="bark", paws=(fnear, (6, GROUND), hnear, hfar), fur={"scarf": 2, "sparks": shake(9, 12, 7)}))]
     hurt = [d(moved(base, 1.6 if champ else 1, 0.4, (1, -0.4), eyes="hurt", mouth="bark" if champ else "calm", rump=add(base.rump, 0.2, 1), tail=wag(moved(base, 1), 0, 5), fur={"scarf": 2})),
             d(moved(base, 1 if champ else 0.6, 1, (0.6, 0.6), eyes="hurt", mouth="calm", rump=add(base.rump, 0, 1), tail=wag(moved(base, 1), 0, 6)))]
     brace = moved(base, 0.6, 3.4 if champ else 2.2, (0, 0.6), eyes="fierce", mouth="calm", paws=(add(fnear, 1.6, 0), add(ffar, -2.6, 0), add(hnear, 1.6, 0), add(hfar, -1, 0)), tail=wag(moved(base, 0, 2), 0, 4 if champ else 0))
     spark = "#b8fbf4" if champ else "#ffc764"
-    defend = [d(brace), d(moved(brace, dy=0.6, fur={"sparks": [(1 + abs(i - 8) // 4 + k, 13 + i, "#ffffff" if k == 0 and i % 5 < 2 else spark) for i in range(17) for k in (1, 0)]}))]
+    ward = [(1 + abs(i - 8) // 4 + k, 13 + i, "#ffffff" if k == 0 and i % 5 < 2 else spark) for i in range(17) for k in (1, 0)]
+    dig = dust(1, (0, 26)) + [(x, y + i, RAMP["white"][3]) for x, y, n in ((0, 17, 4), (2, 23, 3)) for i in range(n)]
+    defend = [d(brace), d(moved(brace, dy=0.6, fur={"sparks": ward if lit else dig}))]
     droop = tuple(add(p, 0, dy) for p, dy in zip(base.tail, (3, 7, 13, 18))) if champ else tuple(add(p, 0, dy) for p, dy in zip(base.tail, (2, 3, 4)))
     tired = moved(base, 0, 2.2, (0, 3.4), eyes="half", mouth="pant" if champ else "calm", tail=droop)
     low = [d(moved(tired, dy=dy, head=(0, h), tail=droop)) for dy, h in ((0, 0), (0.6, 0.4), (0.8, 1), (0.2, 0.6))]
     flat = Dog(head=(0, 16), chest=(12.5, 25), rump=(22.5, 25), paws=((13, GROUND), (5, GROUND), (27, GROUND), (20, GROUND)),
-               tail=((26, 25), (28.6, 27), (30, 29.4)), eyes="shut", mouth="calm")
+               tail=((26, 25), (28.6, 27), (30, 29.4)), eyes="shut", mouth="calm", fur={"low": 2})
     fallen = [d(flat), d(moved(flat, dy=0.5, head=(0, 0)))]
     sit = moved(base, 0.5, -0.4, (0, 0), mouth="pant" if champ else "grin", rump=(21, 23.4 if champ else 22.4), paws=(add(fnear, 0, 0), ffar, (22.5, GROUND), (18, GROUND)))
     ends = ((23.4, 27), (27, 26), (29.6, 23), (30, 19)) if champ else ((25.4, 27), (28.6, 27), (30.4, 25))
@@ -328,9 +356,9 @@ def main() -> None:
     for who, *look in (("champ", "brindle", "teal", "canvas", "cyan"), ("sophie", "redbrown", "red", "iron", "amber")):
         for version, lit in (("unlit", False), ("default", True)):
             colors = ink(*look, lit) | {"Y": "#e08a2e", "W": "#fffaf0"}
-            pixel.save(pixel.sheet(poses(who, colors), 4), f"characters/{who}/battle_{who}_{version}.png")
+            pixel.save(pixel.sheet(poses(who, colors, lit), 4), f"characters/{who}/battle_{who}_{version}.png")
     colors = ink("redbrown", "red", "iron", "amber", True, collar=True) | {"Y": "#e08a2e", "W": "#fffaf0"}
-    pixel.save(pixel.sheet(poses("sophie", colors), 4), "characters/sophie/battle_sophie_ironwood.png")
+    pixel.save(pixel.sheet(poses("sophie", colors, True), 4), "characters/sophie/battle_sophie_ironwood.png")
 
 
 if __name__ == "__main__":

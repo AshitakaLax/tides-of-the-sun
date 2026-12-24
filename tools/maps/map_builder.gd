@@ -132,7 +132,9 @@ func _tile_for(text: RefCounted, sheet: Dictionary, cell: Vector2i) -> Vector2i:
 		return b if beside[b] > beside[a] else a)
 	var mask := 0
 	for i: int in AROUND.size():
-		if not text.inside(cell + AROUND[i]) or text.ground(cell + AROUND[i]) != under:
+		var there: String = text.ground(cell + AROUND[i]) if text.inside(cell + AROUND[i]) else ground
+		# A wall has a rim toward everything it borders on, not only toward what it touches most.
+		if there != under and not (WALLS.has(ground) and beside.has(there)):
 			mask |= 1 << i
 	for corner: int in [1, 3, 5, 7]:
 		if not (mask >> (corner - 1) & 1 and mask >> ((corner + 1) % 8) & 1):
