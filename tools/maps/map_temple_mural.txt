@@ -63,7 +63,7 @@ flat inlay_d 15 7 1 1 inlay_wave
 flat inlay_e 11 8 1 1 inlay_sun
 flat inlay_f 12 8 1 1 inlay_sun
 flat sun_patch_a 4 8 4 3 sun_patch
-flat sun_patch_b 16 7 4 3 sun_patch
+flat sun_patch_b 16 7 4 3 sun_patch_b
 flat cable_c 10 14 3 1 cable_floor
 flat plant_a 2 5 1 1 orchid
 flat plant_b 2 14 1 1 fern

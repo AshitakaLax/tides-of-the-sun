@@ -41,7 +41,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-64, -48)
 region_enabled = true
-region_rect = Rect2(0, 3696, 128, 48)
+region_rect = Rect2(0, 3680, 128, 48)
 script = ExtResource("4")
 id = "water_light"
 kind = "flat"
@@ -62,7 +62,7 @@ numbers = Dictionary[String, int]({
 glows = true
 frames = 2
 states = PackedStringArray()
-corner = Vector2(0, 3696)
+corner = Vector2(0, 3680)
 
 [node name="inlay_a" type="Sprite2D" parent="Flat"]
 use_parent_material = true
@@ -795,7 +795,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-48, -96)
 region_enabled = true
-region_rect = Rect2(0, 3216, 96, 96)
+region_rect = Rect2(128, 3200, 96, 96)
 script = ExtResource("4")
 id = "cradle_asleep"
 kind = "stand"
@@ -814,7 +814,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray("empty", "asleep", "awake")
-corner = Vector2(0, 3120)
+corner = Vector2(128, 3104)
 
 [node name="cradle_awake" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -823,7 +823,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-48, -96)
 region_enabled = true
-region_rect = Rect2(0, 3312, 96, 96)
+region_rect = Rect2(128, 3296, 96, 96)
 script = ExtResource("4")
 id = "cradle_awake"
 kind = "stand"
@@ -842,7 +842,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray("empty", "asleep", "awake")
-corner = Vector2(0, 3120)
+corner = Vector2(128, 3104)
 
 [node name="cradle_light" type="Sprite2D" parent="Stands"]
 position = Vector2(208, 144)
@@ -850,7 +850,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-48, -96)
 region_enabled = true
-region_rect = Rect2(0, 3408, 96, 96)
+region_rect = Rect2(0, 3392, 96, 96)
 script = ExtResource("4")
 id = "cradle_light"
 kind = "stand"
@@ -871,7 +871,7 @@ numbers = Dictionary[String, int]({
 glows = true
 frames = 2
 states = PackedStringArray()
-corner = Vector2(0, 3408)
+corner = Vector2(0, 3392)
 
 [node name="cradle_empty" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -880,7 +880,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-48, -96)
 region_enabled = true
-region_rect = Rect2(0, 3120, 96, 96)
+region_rect = Rect2(128, 3104, 96, 96)
 script = ExtResource("4")
 id = "cradle_empty"
 kind = "stand"
@@ -899,7 +899,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray("empty", "asleep", "awake")
-corner = Vector2(0, 3120)
+corner = Vector2(128, 3104)
 
 [node name="siphon_running" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -908,7 +908,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-48, -96)
 region_enabled = true
-region_rect = Rect2(0, 3504, 96, 96)
+region_rect = Rect2(0, 3488, 96, 96)
 script = ExtResource("4")
 id = "siphon_running"
 kind = "stand"
@@ -928,7 +928,7 @@ numbers = Dictionary[String, int]({
 })
 frames = 2
 states = PackedStringArray("running", "broken")
-corner = Vector2(0, 3504)
+corner = Vector2(0, 3488)
 
 [node name="siphon_broken" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -937,7 +937,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-48, -96)
 region_enabled = true
-region_rect = Rect2(0, 3600, 96, 96)
+region_rect = Rect2(0, 3584, 96, 96)
 script = ExtResource("4")
 id = "siphon_broken"
 kind = "stand"
@@ -957,7 +957,7 @@ numbers = Dictionary[String, int]({
 })
 frames = 2
 states = PackedStringArray("running", "broken")
-corner = Vector2(0, 3504)
+corner = Vector2(0, 3488)
 
 [node name="siphon_mark" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -1377,7 +1377,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -32)
 region_enabled = true
-region_rect = Rect2(0, 3088, 48, 32)
+region_rect = Rect2(128, 3040, 48, 32)
 script = ExtResource("4")
 id = "watering_can"
 kind = "prop"
@@ -1395,7 +1395,7 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
-corner = Vector2(0, 3088)
+corner = Vector2(128, 3040)
 
 [node name="rake" type="Sprite2D" parent="Stands"]
 use_parent_material = true

@@ -26,9 +26,9 @@ TTTT,,,KKKKKKKKKKKKKKKKKKKK,,,T~~TTTTTTT
 TTTT#######HHHH##################TTTTTTT
 TTTT#######HHHH##################TTTTTTT
 TTTT#######HHHH##################TTTTTTT
-TTT,,,,,,,KKKKKK,,,,,,,,,,,,,,~~~~~,,TTT
-TTT,,,,,,,,KKKK,,,,,,,,,,,,,,,~~~~~,,TTT
-TTT,,,,,,,,KKKK,,,,,,,,,,,,,,,,,,,,,,,TT
+TTT,,,,,,,KKKKKK,,,,,,,,,,,,,K~~~~~K,,TT
+TTT,,,,,,,,KKKK,,,,,,,,,,,,,,K~~~~~K,,TT
+TTT,,,,,,,,KKKK,,,,,,,,,,,,,,KKKKKKK,,TT
 TTT,,,,,,,,KKKKKKKKKKKKKKKKKKKKKKKKKKKKK
 TTT,,,,,,,,KKKKKKKKKKKKKKKKKKKKKKKKKKKKK
 TTTT,,,,,,,,,KKKKKKKKK,,TTTT,,,,,,,,TTTT
@@ -71,7 +71,7 @@ prop hollow_b 30 22 1 1 -
 chest ch_mw_06 29 22
 
 fight enc_mw_03 7 21
-fight enc_mw_03 28 18
+fight enc_mw_03 27 18
 
 prop rota_board 23 22 2 1 rota_board
 look waterfall 31 17 3 1
@@ -103,7 +103,7 @@ prop column_a 9 11 1 1 column
 prop column_b 16 11 1 1 column_broken
 prop amber_leaf 26 20 1 1 amber_leaf
 flat sun_patch_a 20 10 4 3 sun_patch if=kate_joined
-flat sun_patch_b 15 19 4 3 sun_patch if=kate_joined
+flat sun_patch_b 15 19 4 3 sun_patch_b if=kate_joined
 flat sun_patch_c 30 19 4 3 sun_patch if=kate_joined
 flat cable_a 23 9 3 1 cable_floor
 stand cable_b 16 15 4 1 cable_wall
@@ -124,8 +124,7 @@ flat plant_i 17 18 1 1 fern
 flat plant_j 22 21 1 1 tall_grass
 flat plant_k 23 18 1 1 orchid_b
 flat plant_l 27 17 1 1 flowers
-flat plant_m 30 18 1 1 tall_grass
-flat plant_n 35 18 1 1 orchid
+flat plant_n 37 18 1 1 orchid
 flat plant_o 33 21 1 1 flowers
 flat plant_p 31 23 1 1 fern
 flat plant_q 35 21 1 1 tall_grass

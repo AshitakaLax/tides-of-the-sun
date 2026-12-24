@@ -453,13 +453,17 @@ def amber(kind: str) -> np.ndarray:
     return shadow(done(img), w / 2 + 1, h - 1.4, w / 2 - 1, 1.6 + w / 32)
 
 
-def sun_patch() -> np.ndarray:
+def sun_patch(other: bool = False) -> np.ndarray:
     """Where the sun falls through the broken roof: two bands of light with the shadows of leaves in them."""
     img = pixel.new(64, 48)
     yy, xx = coords(img)
     lane = xx + yy * 0.6
     inside = ((lane > 24) & (lane < 38) & (yy > 5) & (yy < 38)) | ((lane > 44) & (lane < 70) & (yy > 9) & (yy < 45) & (xx > 13))
-    for x, y, r in ((36, 14, 3.6), (45, 21, 3), (27, 33, 3.4), (15, 13, 2.6), (38, 40, 3), (52, 12, 2.6)):
+    leaves = ((36, 14, 3.6), (45, 21, 3), (27, 33, 3.4), (15, 13, 2.6), (38, 40, 3), (52, 12, 2.6))
+    if other:  # a broad band first, a narrow one after it
+        inside = ((lane > 20) & (lane < 48) & (yy > 7) & (yy < 41)) | ((lane > 54) & (lane < 64) & (yy > 14) & (yy < 36))
+        leaves = ((19, 12, 3), (31, 18, 3.8), (13, 30, 3), (24, 36, 2.6), (48, 22, 2.4), (22, 24, 2))
+    for x, y, r in leaves:
         inside &= ~ellipse(img, x, y, r * 1.5, r)
     pixel.paint(img, inside & ((xx + yy) % 2 == 0), SLAB[4])
     pixel.paint(img, inside & (yy % 2 == 0) & ((xx * 3 + yy * 5) % 46 == 0), AMBER[4])

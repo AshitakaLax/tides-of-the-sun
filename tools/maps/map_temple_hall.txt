@@ -82,9 +82,9 @@ prop hand_switch 21 17 1 1 hand_switch:off if=kate_joined
 look first_plate 17 30 1 1
 prop hall_tree 28 12 1 1 tree
 flat sun_patch_a 25 14 4 3 sun_patch
-flat sun_patch_b 15 11 4 3 sun_patch
+flat sun_patch_b 15 11 4 3 sun_patch_b
 flat sun_patch_c 7 4 4 3 sun_patch
-flat sun_patch_d 22 4 4 3 sun_patch
+flat sun_patch_d 22 4 4 3 sun_patch_b
 prop amber_beetle 30 16 1 1 amber_beetle
 flat cable_floor_a 9 17 3 1 cable_floor
 flat cable_floor_b 26 33 3 1 cable_floor

@@ -1963,7 +1963,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-32, -48)
 region_enabled = true
-region_rect = Rect2(0, 2880, 64, 48)
+region_rect = Rect2(128, 2992, 64, 48)
 script = ExtResource("4")
 id = "sun_patch_1"
 kind = "flat"
@@ -1982,7 +1982,7 @@ numbers = Dictionary[String, int]({
 })
 glows = true
 states = PackedStringArray()
-corner = Vector2(0, 2880)
+corner = Vector2(128, 2992)
 
 [node name="sun_patch_2" type="Sprite2D" parent="Flat"]
 position = Vector2(144, 512)
@@ -2017,7 +2017,7 @@ texture = ExtResource("1")
 centered = false
 offset = Vector2(-32, -48)
 region_enabled = true
-region_rect = Rect2(0, 2880, 64, 48)
+region_rect = Rect2(128, 2992, 64, 48)
 script = ExtResource("4")
 id = "sun_patch_3"
 kind = "flat"
@@ -2036,7 +2036,7 @@ numbers = Dictionary[String, int]({
 })
 glows = true
 states = PackedStringArray()
-corner = Vector2(0, 2880)
+corner = Vector2(128, 2992)
 
 [node name="sun_patch_4" type="Sprite2D" parent="Flat"]
 position = Vector2(448, 144)

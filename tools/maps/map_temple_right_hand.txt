@@ -251,9 +251,9 @@ stand relief_sun_21 22 34 3 1 relief_sun
 stand wall_light_22 26 34 1 1 wall_light
 stand wall_light_22_on 26 34 1 1 wall_light_on
 flat sun_patch_0 9 36 4 3 sun_patch
-flat sun_patch_1 20 29 4 3 sun_patch
+flat sun_patch_1 20 29 4 3 sun_patch_b
 flat sun_patch_2 7 29 4 3 sun_patch
-flat sun_patch_3 20 18 4 3 sun_patch
+flat sun_patch_3 20 18 4 3 sun_patch_b
 flat sun_patch_4 26 6 4 3 sun_patch
 flat cable_floor_5 11 31 3 1 cable_floor
 stand root_curtain 31 18 1 1 root_curtain

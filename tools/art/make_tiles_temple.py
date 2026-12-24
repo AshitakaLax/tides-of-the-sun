@@ -218,6 +218,7 @@ def growing(page: Page) -> None:
     for kind in things.INSIDE:
         page.thing(f"amber_{kind}", things.amber(kind))
     light(page, "sun_patch", things.sun_patch())
+    light(page, "sun_patch_b", things.sun_patch(True))
     page.new_row()
 
 
