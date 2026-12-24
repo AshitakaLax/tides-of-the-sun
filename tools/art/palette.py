@@ -306,7 +306,10 @@ _add(MISTWOOD)
 # Colors that belong to one group of Mistwood's pictures only.
 KATE: dict[str, list[str]] = {}
 _add(KATE)
-MISTWOOD_PEOPLE: dict[str, list[str]] = {}
+MISTWOOD_PEOPLE: dict[str, list[str]] = {
+    "hair_dark": ["#1f1620", "#36272f", "#4f3b41", "#785c5c"],
+    "hair_silver": ["#3c3a4c", "#74758b", "#a3a5b5", "#d2d4da"],
+}
 _add(MISTWOOD_PEOPLE)
 MISTWOOD_ENEMIES: dict[str, list[str]] = {}
 _add(MISTWOOD_ENEMIES)
