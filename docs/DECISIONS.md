@@ -3,6 +3,90 @@
 Newest milestone first. Each entry says what was chosen and why. Story questions are at the end of
 each milestone, because they also go into its report.
 
+## Milestone 2: Port Brass
+
+- **Things that can be set one way and back again are dials** (`GameSession.dials`): levers, valves, the
+  canal's water, the ship's sails, the evening. Flags stay what the canon makes them, set once and
+  never unset. A dial nobody has touched is at 0, so saves of milestone 1 load without a change. Three
+  of them, written by that milestone's own code, are kept in `tests/saves` and played on.
+- **The gear wheels of the Gear Hall keep a rhythm** instead of waiting for the player: they stand for
+  1.7 seconds and turn for 0.7. Whoever stands on an arm rides along. Nobody can fall or be crushed.
+- **The four who fight are the first four of the party**, and the Party page lets any two change places.
+  Ellie always leads on the map, also from the bench. The bench gets full XP, as the document says.
+- **Lamps are lit whenever it is night**, on a neon evening and in a scene that plays at night. People
+  are tinted with the map, the party a little less, so that one finds it at once.
+- **A neon evening comes on every second visit** to Brass Quay after its core is lent. Going in and out
+  of a house is the same visit; the count goes on when the party has been out of the city.
+
+### How it is built
+
+- **A Sea-Sync waits in the queue** for its partners' bars and then strikes for all of them. Each partner
+  gives a full turn and a quarter of their MP. If one of them falls or is held, it is called off: nobody
+  loses MP, and whoever waited may choose again.
+- **Bosses are scripts of their own** (`boss_script.gd`, one file each), and parts such as an awning or
+  the crane's hook are fighters that belong to them.
+- **The race and the bells are rules with a screen on top**, like the battle. A test runs the
+  race a frame at a time and shows that 75 seconds can be beaten with all three parcels.
+- **The ground goes on past the edge of narrow outdoor maps.** The documents make four of them 30 tiles
+  wide, and a 20:9 display shows 33. The extra columns are only drawn.
+- **Scenes keep people above the dialogue box.** In a room smaller than the screen a scene may push the
+  floor up; at the end of a pier it may put the box at the top (`box top`).
+- **The music and sounds of each milestone have their own size limit** in `check_audio.py`: 12 MB for the
+  first, 8 MB for the second. It uses 6.5 MB, and the whole game is far below the 200 MB of an APK.
+
+### Rules the documents leave open
+
+- **Sea-Syncs are taught in b07**, so nobody has Old Faithfuls before that, whatever their level.
+- **Enemies with the role "swift" dodge 10% of physical blows.** The documents give no number, and
+  Hook Feint needs evasion to mean something.
+- **A thief who has stolen flees on its next turn**, and gets away 60% of the time. Beating it
+  returns the marks.
+- **The Rogue Parrot repeats the last ability an enemy used** in this battle. With none so far it pecks.
+- **The Magpie's awnings** have 24 HP. Up there every blow does 35%. Tearing the awning it sits on or
+  makes for throws it to the ground for a turn. After two swoops all awnings are up again.
+- **The Crane Colossus** holds one person until its hook has taken 150 damage, as the document says. The
+  rest was found with the simulator: swing 74, glare 35, cargo 84 every third turn, last swings 92.
+- **The crane is fair at level 9 and hard at level 8.** Level 9 is what somebody has who fights every
+  placed fight; the party then wins 77 to 100% of simulated battles, depending on who fights. At level 8
+  most parties still win nine of ten, but Ellie, Champ, Corin and Caelen win only 20% with one mango
+  and 71% with six. So the canal has a bell to rest at and a net with three mangoes, just before the well.
+- **There is no healing magic outside battle.** Items, inns, camp and a few resting places do it. The
+  party also rests on the crossing to Port Brass and at the fountain after the Magpie: the scripted
+  player came to that fight with a fifth of its HP and lost five times.
+- **The Static takes a share of the color that depends on the place**: the Terraces 55%, spit and
+  hills 30%, the rest of the city 12% and after b06 40%.
+- **Shops pay half the price.** Things without a price are not for sale. The 15% off after the race holds
+  in every shop on Port Brass.
+- **The race**: a jump takes as long as the button is held, a missed one costs 2.6 seconds, and helping
+  Quillon costs four in all. Losing a parcel or the time means another try; stopping is free.
+
+### Pictures
+
+- **Enemies the documents only name were given a look**: the parrot is a wind-up toy with a chipped beak,
+  the mite two gears with legs, the moth two neon tubes. The crane is painted *Big Nella*, number four.
+- **The windrunner's paddle wheel shows a smiling sun**, and her wheelhouse a teal band, so that the ship
+  is known from every side: at her berth, on deck, on the chart and in the sailing picture.
+- **Port Brass at night is the same map** with lights laid over it, not a second set of tiles.
+
+### Story questions of this milestone
+
+None of these change the plot.
+
+- **The ship has two maps of its own**, `map_windrunner_deck` and `map_windrunner_cabin`. The documents
+  describe deck and cabin and give no ids.
+- **The Undertow got the parts its puzzles need**: a balcony one cannot see from below, a catwalk, a
+  barred third lever, rafts on chains, a second pair of valves and bronze fish for the outfalls. The
+  document names levers, wheels and water levels, and no plan.
+- **The looters in the Tide Canal can be talked out of it** by Tessa, who knows the smallest one from
+  the guild. Whoever would rather fight can.
+- **Small inventions**: the tram's tunnels, the mosaic around the teapot, a cracked bell and a scale for
+  dogs in the armory, the bucket called PRINCE, an empty outline for a child's hammer on Mags's
+  wall, Beppe Marlo with his hat too big for him, a crab's hat that was somebody's
+  grandfather's, and one blue lantern
+  in Lantern Cove for each of the crew, two of them low enough for a dog.
+- **The first crossing goes to Port Brass now.** In milestone 1 it ended in the fog. A save from then has
+  seen the voyage and takes the short way.
+
 ## Milestone 1: Verbena Cay
 
 - **Color is drained by a shader**, not by a second and third copy of each tileset. The Static can

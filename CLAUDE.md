@@ -30,7 +30,7 @@ godot --headless --path . --script res://tests/run_tests.gd -- --dir=self_check 
 godot --headless --path . --script res://tests/run_tests.gd -- --only=battles --report  # simulator table
 tools/shot.sh title 2400x1080 /tmp/title.png                            # screenshot (needs xvfb-run)
 tools/shot.sh scene 1280x720 /tmp/b04.png --event=b04_guardian --lines=9 --map=map_sea_cave_well --at=11,13 --beats=b01,b02,b03
-                                                                        # also: map, battle, menu, shop, save. See screenshot.gd
+                                                                        # also: map, battle, menu, shop, save, chart, race. See screenshot.gd
 
 python tools/data/extract.py                                            # documents to content.json
 godot --headless --path . --script res://tools/data/build_resources.gd  # content.json to data/
@@ -50,7 +50,7 @@ works in the project: `tools/export/smoke.gd` plays the exported game, and its h
 |---|---|
 | `scripts/core/` | `Main` (screens and fades), `GameSession` (the only autoload), `Content` (look up design data by id), `Balance` (every formula), `Screenshot` |
 | `scripts/party/`, `scripts/battle/` | Party, bag, levels; the battle as plain rules that return events |
-| `scripts/world/`, `scripts/voyage/` | Maps while they are played, people, touch, exits; sailing |
+| `scripts/world/`, `scripts/voyage/`, `scripts/ship/`, `scripts/race/` | Maps while they are played, people, touch, exits; the skiff, the chart and the *Windrunner*; the rooftop race |
 | `scripts/story/` | Plays events: the steps are listed in `steps.gd`, the conditions in `scripts/core/conditions.gd` |
 | `scripts/menu/` | Menu pages, shop, save slots |
 | `scripts/data/` | Resource classes for the design data |
@@ -60,7 +60,7 @@ works in the project: `tools/export/smoke.gd` plays the exported game, and its h
 | `scenes/maps/`, `events/`, `text/events.po` | Built from those texts. Never edit them by hand |
 | `text/` | Translation files. Player-facing text lives here, not in code |
 | `assets/` | Made by `tools/art/` and `tools/audio/`. Listed in `docs/ASSETS.csv`, laid out as in `docs/ASSET_LAYOUT.md` |
-| `tests/` | `unit`, `content`, `scenes`, and `self_check` (broken on purpose) |
+| `tests/` | `unit`, `content`, `scenes`, `self_check` (broken on purpose), and `saves` of finished milestones, which must load for ever |
 
 ## Ground rules
 
@@ -72,10 +72,12 @@ works in the project: `tools/export/smoke.gd` plays the exported game, and its h
   back button sends `cancel`.
 - **Saves:** versioned JSON in `user://saves`, three slots, an autosave and the b18 save. Write a
   temporary file, then replace. Every milestone loads the saves of earlier ones.
-- **Events:** files are read in order of name, and the first event that fits plays.
+- **Events:** files are read in order of name, and the first event that fits plays. With `camera COL ROW`
+  people must stand in rows ROW-6 to ROW-1, or the dialogue box hides them. Photograph every scene.
 - **Data:** never retype a design number. Prose a script cannot parse becomes a hand-written
   resource that names its document. Maps are text grids in `tools/maps/`.
-- **Flags:** the canon's own names. Set once, never unset.
+- **Flags:** the canon's own names. Set once, never unset. What goes back and forth (levers, water, night,
+  sails) is a dial in `GameSession.dials`.
 - **Battle:** side-view ATB, wait mode by default, encounters visible on the map, retry after a loss.
 - **Story:** section 3.4 of the canon is binding. Caelen is absent b21 to b26, Corin's look changes
   at b16, nobody guesses the shield's secret before b22, and the tone stays PG.
@@ -93,4 +95,5 @@ works in the project: `tools/export/smoke.gd` plays the exported game, and its h
   test to make it pass.
 - Ask the person only when a choice would change the approved story, cost money or cannot be undone.
   Note other decisions in `docs/DECISIONS.md`.
+- When a milestone ends, keep a save written by its own code in `tests/saves/milestone_N/`.
 - Commit small working steps, and update `docs/PROGRESS.md` before a long one.

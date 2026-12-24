@@ -15,7 +15,8 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 8 | Finale | not started |  | v0.9.0 |
 | 9 | Finish | not started |  | v1.0.0 |
 
-What comes next: milestone 2 is being built. Milestone 1 is merged and waits for somebody to listen to it.
+What comes next: the person merges the pull request of milestone 2, then milestone 3 begins. Milestones 1 and
+2 are `partial` for one reason only: nobody has listened to their music and sounds yet.
 
 Status is `not started`, `in progress`, `partial` or `done`. Marking a milestone `done` switches on
 the strict asset checks for it, so do that last.
@@ -161,6 +162,22 @@ Named here, because the documents describe these tracks without an id: mus_title
    bench page, shops that buy, sea chart, camp, the race, the bell pad.
 3. Story: b06 to b08, both quests, everybody's words in each state, camp talks. They need finished maps.
 4. Playthroughs, balance, screenshots, documents, pull request.
+
+### What is left
+
+Everything below is in the game and tested. The status is `partial` because the 5 tracks and 28 sounds are
+`draft`: nobody has heard them. Please listen, best on a phone's speaker and with headphones:
+
+| track | where it plays |
+|---|---|
+| `mus_port_brass` | the city, its rooms, the spit and the hills |
+| `mus_gullrest` | Gullrest, the yard, the berth, the ship and the camp |
+| `mus_undertow` | the four maps of the Undertow |
+| `mus_theme_tessa` | the chase in b06, the supper in b07, the end of the race |
+| `mus_theme_corin` | his first scene at the end of b06, and the race up the Bell Tower |
+
+The sounds to check first: the gear wheels, the crane's hook, the awnings of the race, the three notes of the
+chorus and `sea_sync`. When they are right, set the rows to `final` in `docs/ASSETS.csv` and this milestone to `done`.
 
 ### Story beats
 

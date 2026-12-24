@@ -47,6 +47,12 @@ func _ready() -> void:
 		walker.look("right")
 		_actors.add_child(walker)
 	_quillon.position = run.place + Vector2(LEAD * 0.4, 0)
+	# White numbers would be lost on a cloud.
+	var plate := StyleBoxFlat.new()
+	plate.bg_color = Color("#0F1B3A")
+	plate.set_content_margin_all(2)
+	plate.content_margin_left = 5
+	_clock.add_theme_stylebox_override("normal", plate)
 	_leave.custom_minimum_size = Vector2(52, ScreenFit.current_touch_row())
 	_leave.pressed.connect(_end.bind(true))
 	run.happened.connect(_on_happened)

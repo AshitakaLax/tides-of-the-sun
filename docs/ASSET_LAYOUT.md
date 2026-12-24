@@ -70,10 +70,16 @@ One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
 |---|---|
 | `brass_quay` | deep, pier, cobble, paving, terrace, stairs, grass |
 | `port_brass` | the ten of `verbena_cay` |
-| `port_brass_interior` | floor, wall, rug, ladder, stairs, grating |
+| `port_brass_interior` | floor, rug, ladder, stairs, grating, pit, and the looks below |
 | `undertow_clockworks` | grating, brick_wall, canal, canal_low, canal_high, canal_rim, pit, ladder, stairs, pool |
 | `windrunner` | deck, hull, deep, floor, wall, ladder |
 
+- In `port_brass_interior` a ground name means one look of a room. Walls: `wall` coral plaster, `terrace`
+  cream, `cliff` mint, `brick_wall` the bare tower, `cave_wall` the inside of a hull. Floors: `floor`
+  parquet, `paving` glazed tiles, `cobble` flagstones, `deck` old ship's boards.
+- `gullrest` has objects only and stands on the ground of `port_brass`.
+- A map may name several families. The first gives the ground, and objects come from the first family
+  that has them, then from `props/`.
 - `terrace` and `brick_wall` are walls like `cliff` and `wall`: a face of two tiles under a top.
 - `canal_low` is the wet bed of the canal, on which people walk. `canal_high` is water up to the rim.
   In both, bridges, floats and doors that depend on the water are objects with `if=dial:canal_water=N`.
@@ -89,6 +95,7 @@ Each has a `.json` with `frame` and, where it has more than one row, `states`.
 | `props/pub_crab` | 32x24 | idle, snap, fed |
 | `props/critters` | 24x24 | kitten, bear, star |
 | `props/windrunner` | 192x144 | canvas_cover, plain, orange, blue, green, violet: seen from the side in her berth |
+| `props/windrunner_lights` | 192x144 | one: the ship's windows and lamps, laid over her at night (`"glow": true`) |
 | `props/tram` | 64x40 | run, stuck |
 | `enemies/miniboss_magpie_awning` | 64x40 | whole, marked, torn |
 | `enemies/boss_crane_colossus_hook` | 32x96 | idle, reach, hold, hurt, broken |
