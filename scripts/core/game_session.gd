@@ -14,6 +14,8 @@ var used: Dictionary[String, bool] = {}
 ## Levers, valves and other things that can be set one way and back again: name to value. A dial
 ## that nobody has touched is at 0.
 var dials: Dictionary[String, int] = {}
+## How dark a scene wants it, from 0 to 1. Null while no scene cares. Never saved.
+var scene_night: Variant = null
 var map: String = ""
 var spawn: String = ""
 var playtime: float = 0.0
@@ -26,6 +28,7 @@ func new_game() -> void:
 	quest_steps.clear()
 	used.clear()
 	dials.clear()
+	scene_night = null
 	bag = Bag.new()
 	party = Party.new()
 	for id: String in Content.beat("b01").party:

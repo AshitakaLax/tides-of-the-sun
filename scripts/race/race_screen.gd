@@ -5,7 +5,7 @@ extends Control
 
 signal over(seconds: float, parcels: int)
 
-const TILES := "res://assets/tiles/canopy_race"
+const TILES := "res://assets/tiles/canopy_race.png"
 const TILE: int = RaceRun.TILE
 const COLORS: PackedStringArray = ["coral", "cream", "mint"]
 const CRITTERS: PackedStringArray = ["kitten", "bear", "star"]
@@ -28,7 +28,7 @@ var run := RaceRun.new()
 ## The scripted player runs by itself and waits for nothing.
 var hurry: bool = false
 
-var _sheet: Texture2D = load(TILES + ".png")
+var _sheet: Texture2D = load(TILES)
 var _objects: Dictionary = {}
 var _tessa := Walker.new("tessa")
 var _quillon := Walker.new("npc_quill_courier")
@@ -40,7 +40,7 @@ var _ended: bool = false
 
 
 func _ready() -> void:
-	_objects = (JSON.parse_string(FileAccess.get_file_as_string(TILES + ".json")) as Dictionary)["objects"]
+	_objects = (JSON.parse_string(FileAccess.get_file_as_string(TILES.get_basename() + ".json")) as Dictionary)["objects"]
 	_tessa.set_sheet(CastArt.field("tessa"))
 	_quillon.set_sheet(CastArt.field("npc_quill_courier"), 12)
 	for walker: Walker in [_quillon, _tessa]:

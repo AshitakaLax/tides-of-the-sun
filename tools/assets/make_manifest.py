@@ -57,6 +57,7 @@ PROPS = [("stranded_seabird", 1, "The bird of b01, caught in the grey water, the
          ("skiff", 1, "Ellie's skiff on the water, 4 directions"),
          ("note_birds", 2, "The three glowing notes of the Parrot Chorus"),
          ("windrunner", 2, "The Windrunner from outside, plain and with the four cosmetic sails"),
+         ("windrunner_lights", 2, "The windows and lanterns of the Windrunner, laid over her at night"),
          ("gear_wheel", 2, "A wheel of the Gear Hall that is also a floor, 16 steps of a full turn"),
          ("pub_crab", 2, "The grumpy crab in a bandit's hat, with note one on his back"),
          ("critters", 2, "Tessa's kitten, teacup bear and star, for scenes and the race"),

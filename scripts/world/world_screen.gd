@@ -70,7 +70,8 @@ var scene_drain: Variant = null
 var box_at_top: bool = false
 ## How much of the color is missing on the screen right now.
 var drain_shown: float = 0.0
-var scene_night: Variant = null
+## The tint that the party has now.
+var _night := Color.WHITE
 ## The scripted player's way of fighting. The game leaves it empty and asks the player.
 var strategy: Callable
 
@@ -187,7 +188,7 @@ func refresh() -> void:
 			walker.set_sheet(CastArt.field(walker.id))
 	show_moods()
 	set_drain(drain_here())
-	set_night(scene_night if scene_night != null else 1.0 if map.is_dark() else 0.0)
+	set_night(GameSession.scene_night if GameSession.scene_night != null else 1.0 if map.is_dark() else 0.0)
 	var music := map.special_music()
 	if music == "":
 		music = QUIET_MUSIC.get(map.music, map.music) if is_drained() else map.music
@@ -249,9 +250,11 @@ func set_drain(amount: float, heart: Vector2 = Vector2.ZERO, radius: float = 0.0
 
 
 func set_night(amount: float) -> void:
+	# A little lighter for the party, so that one finds it at once.
+	_night = Color.WHITE.lerp(NIGHT_TINT, amount * 0.6)
 	(map.material as ShaderMaterial).set_shader_parameter("night", amount)
 	for walker: Walker in party + player.guests():
-		walker.modulate = Color.WHITE.lerp(NIGHT_TINT, amount)
+		walker.modulate = _night
 	for thing: MapThing in map.things:
 		if thing.walker != null:
 			thing.walker.modulate = Color.WHITE.lerp(NIGHT_TINT, amount)
@@ -292,6 +295,7 @@ func gather(point: Vector2, facing: String) -> void:
 	for member: PartyMember in GameSession.party.walkers():
 		var walker := Walker.new(member.id)
 		walker.set_sheet(CastArt.field(member.id))
+		walker.modulate = _night
 		walker.position = point
 		party.append(walker)
 	# Later nodes are drawn above earlier ones on the same spot, and Ellie belongs on top.

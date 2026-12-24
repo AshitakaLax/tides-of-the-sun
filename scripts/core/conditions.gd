@@ -54,6 +54,8 @@ static func _is_true(word: String) -> bool:
 	if word == "by_scene":
 		return false
 	if word == "night":
+		if GameSession.scene_night != null:
+			return GameSession.scene_night > 0.5
 		return GameSession.dials.get("night", 0) == 1
 	if not word.contains(":"):
 		return GameSession.has_flag(word)

@@ -85,7 +85,7 @@ func _end_scene() -> void:
 	world.scene_music = null
 	world.box_at_top = false
 	world.scene_drain = null
-	world.scene_night = null
+	GameSession.scene_night = null
 	world.refresh()
 	if not world.walks_as_it_should():
 		world.gather(world.ellie().position, world.ellie().facing)
@@ -218,7 +218,7 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"goto":
 			_clear_guests()
 			world.scene_drain = null
-			world.scene_night = null
+			GameSession.scene_night = null
 			world.box_at_top = false
 			await world.enter(step[1], step[2], step.size() > 3 and step[3] == "dark")
 			_moved = true
@@ -382,9 +382,11 @@ func _drain(amount: float, seconds: float) -> void:
 
 
 func _night(amount: float, seconds: float) -> void:
-	var before: float = world.scene_night if world.scene_night != null else 1.0 if world.map.is_dark() else 0.0
+	var before: float = GameSession.scene_night if GameSession.scene_night != null else 1.0 if world.map.is_dark() else 0.0
 	await _animate(func(share: float) -> void: world.set_night(lerpf(before, amount, share)), seconds)
-	world.scene_night = amount
+	GameSession.scene_night = amount
+	# Lamps go on and off.
+	world.map.refresh()
 
 
 ## Color runs outward from one place until the whole map has it back.
