@@ -157,7 +157,7 @@ prop barrels_1 17 8 2 1 barrels
 prop coil_1 17 20 1 1 rope_coil
 prop baskets_2 24 20 2 1 fish_baskets
 prop crates_2 31 20 2 1 crates
-prop anchor 45 8 2 1 anchor
+prop anchor 42 8 2 1 anchor
 prop bench_1 36 10 2 1 bench
 prop sign_post 34 12 2 1 sign_post
 stand flags 39 9 8 1 bunting

@@ -3573,7 +3573,7 @@ corner = Vector2(224, 3056)
 
 [node name="anchor" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(736, 144)
+position = Vector2(688, 144)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-16, -32)
@@ -3582,7 +3582,7 @@ region_rect = Rect2(224, 3824, 32, 32)
 script = ExtResource("5")
 id = "anchor"
 kind = "prop"
-area = Rect2i(45, 8, 2, 1)
+area = Rect2i(42, 8, 2, 1)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

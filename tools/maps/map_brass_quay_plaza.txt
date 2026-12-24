@@ -169,7 +169,7 @@ prop cafe_3 6 32 3 1 cafe_table:teal
 look cafe 10 30 3 1
 prop bench_1 15 17 2 1 bench
 prop bench_2 28 17 2 1 bench
-prop bench_3 14 32 2 1 bench
+prop bench_3 13 32 2 1 bench
 prop orange_1 18 12 2 1 orange_tree
 prop orange_2 25 13 2 1 orange_tree
 prop orange_3 13 27 2 1 orange_tree
@@ -185,8 +185,7 @@ prop sacks_1 13 24 2 1 sacks
 prop baskets_1 9 25 2 1 fish_baskets
 prop telescope 28 33 1 1 telescope
 look telescope 28 33 1 1
-stand flags_1 12 17 8 1 bunting
-stand flags_2 25 17 8 1 bunting
+stand flags 18 13 9 1 bunting
 stand pigeons_1 26 24 2 1 pigeons
 stand pigeons_2 18 29 2 1 pigeons
 stand cat 5 26 1 1 cat
@@ -221,12 +220,12 @@ flat lamp_pool_2 12 20 5 3 light_pool:amber if=night
 prop lamp_3 30 21 1 1 lamp_post
 stand lamp_light_3 30 21 1 1 lamp_light if=night
 flat lamp_pool_3 28 20 5 3 light_pool:amber if=night
-prop lamp_4 17 31 1 1 lamp_post
-stand lamp_light_4 17 31 1 1 lamp_light if=night
-flat lamp_pool_4 15 30 5 3 light_pool:amber if=night
-prop lamp_5 27 31 1 1 lamp_post
-stand lamp_light_5 27 31 1 1 lamp_light if=night
-flat lamp_pool_5 25 30 5 3 light_pool:amber if=night
+prop lamp_4 16 33 1 1 lamp_post
+stand lamp_light_4 16 33 1 1 lamp_light if=night
+flat lamp_pool_4 14 32 5 3 light_pool:amber if=night
+prop lamp_5 30 33 1 1 lamp_post
+stand lamp_light_5 30 33 1 1 lamp_light if=night
+flat lamp_pool_5 28 32 5 3 light_pool:amber if=night
 prop lamp_6 3 23 1 1 lamp_post
 stand lamp_light_6 3 23 1 1 lamp_light if=night
 flat lamp_pool_6 1 22 5 3 light_pool:amber if=night
@@ -244,8 +243,8 @@ person villager_c 11 21 right if=!corin_joined
 person villager_b 12 21 left if=!corin_joined
 person villager_h 28 20 left if=!corin_joined
 person villager_a 34 21 up if=!corin_joined
-person villager_d 24 27 up if=!corin_joined
-person villager_f 17 26 right if=!corin_joined
+person villager_d 33 25 up if=!corin_joined
+person villager_f 15 24 right if=!corin_joined
 person villager_e 8 26 up if=!corin_joined
 person villager_c 11 21 down if=corin_joined,!core_port_brass_lent
 person villager_a 34 21 up if=corin_joined,!core_port_brass_lent

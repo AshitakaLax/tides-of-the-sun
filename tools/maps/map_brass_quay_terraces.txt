@@ -288,24 +288,24 @@ flat lamp_pool_9 40 27 5 3 light_pool:amber if=night
 prop lamp_10 7 34 1 1 lamp_post
 stand lamp_light_10 7 34 1 1 lamp_light if=night
 flat lamp_pool_10 5 33 5 3 light_pool:amber if=night
-prop lamp_11 24 34 1 1 lamp_post
-stand lamp_light_11 24 34 1 1 lamp_light if=night
-flat lamp_pool_11 22 33 5 3 light_pool:amber if=night
+prop lamp_11 14 34 1 1 lamp_post
+stand lamp_light_11 14 34 1 1 lamp_light if=night
+flat lamp_pool_11 12 33 5 3 light_pool:amber if=night
 person villager_e 10 18 down if=!core_port_brass_lent
 person villager_e-2 19 18 down if=!core_port_brass_lent
 person villager_a 33 18 down if=!core_port_brass_lent
 person villager_b 40 18 down if=!core_port_brass_lent
 person villager_h 20 7 left if=!corin_joined
-person villager_c 14 31 right if=!corin_joined
+person villager_c 12 31 right if=!corin_joined
 person villager_f 30 7 right if=!corin_joined
 person villager_h 20 7 down if=corin_joined,!core_port_brass_lent
-person villager_c 14 31 down if=corin_joined,!core_port_brass_lent
+person villager_c 12 31 down if=corin_joined,!core_port_brass_lent
 person villager_e 15 18 right if=core_port_brass_lent
 person villager_e-2 16 18 left if=core_port_brass_lent
 person villager_a 33 18 right if=core_port_brass_lent
 person villager_b 34 18 left if=core_port_brass_lent
 person villager_h 20 7 left if=core_port_brass_lent
 person villager_f 30 7 right if=core_port_brass_lent
-person villager_c 14 31 right if=core_port_brass_lent
-person villager_d 15 31 left if=core_port_brass_lent
+person villager_c 12 31 right if=core_port_brass_lent
+person villager_d 13 31 left if=core_port_brass_lent
 person villager_a-2 38 30 down if=core_port_brass_lent
