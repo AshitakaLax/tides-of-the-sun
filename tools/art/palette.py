@@ -349,7 +349,21 @@ MISTWOOD_EFFECTS: dict[str, list[str]] = {
     "monkey": ["#3a2222", "#714630", "#a06b42", "#cb975c"],
 }
 _add(MISTWOOD_EFFECTS)
-FOREST: dict[str, list[str]] = {}
+FOREST: dict[str, list[str]] = {
+    "jungle_floor": ["#1d4234", "#3d7640", "#528c46", "#6ea64f", "#a3c765"],
+    "moss_top": ["#2c4f31", "#5f8c42", "#7ca74a", "#98c052", "#c4dc72"],
+    "treetops": ["#0f2a24", "#173f2d", "#1f5b3a", "#337a45", "#62a553"],
+    "basalt": ["#20272d", "#38434a", "#535e60", "#7a867f", "#b4c4b8"],
+    "mist_sea": ["#12475a", "#1a5a70", "#216c80", "#3f93a0", "#b8e6e0"],
+    "mist_shallow": ["#1d6a72", "#2b8a8a", "#3fa79e", "#7accba", "#e0f8ea"],
+    "mist_deep": ["#44676a", "#638a87", "#83a8a1", "#a9c6bf", "#d8e8e2"],
+    "ceiba_leaf": ["#17392c", "#2a6a3f", "#42904a", "#72b556", "#b4dc72"],
+    "fig_leaf": ["#112f2a", "#1c5138", "#2d7143", "#529a51", "#93c866"],
+    "fern_leaf": ["#17402f", "#2f7340", "#4b9a49", "#7fc45c", "#cdea8c"],
+    "cloud_leaf": ["#1c3b3a", "#2f6355", "#4d8a69", "#86b88a", "#cbe4b8"],
+    "vine": ["#173a2c", "#2d6a3a", "#4c9440", "#82bb55", "#c4dc72"],
+    "ceiba_bark": ["#363a3a", "#696b5f", "#92927c", "#bab99a", "#dedcbd"],
+}
 _add(FOREST)
 FERNHOLLOW: dict[str, list[str]] = {}
 _add(FERNHOLLOW)

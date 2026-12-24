@@ -1,0 +1,75 @@
+// The Berry Grove. story/islands/villages/fernhollow.md sections 6 and 9.
+family mistwood_isle
+music mus_mistwood
+weather sun
+weather showers
+
+ground
+TTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTT
+TTTTTTTTT,iTTTTTTTTT
+TTTTTTy,,yyyyyTTTTTT
+TTTTT,,,,,,,,,,TTTTT
+TTTTy,f,,,,,,,yiTTTT
+TTTT,,,,,,,,,,,TTTTT
+TTTyy,,,,,,,,,,,,TTT
+TTTyy,,,,,,,,--,yTTT
+TTTTf,,,,,,,---,TTTT
+TTTTiy,,,,,,,,,,TTTT
+TTTTT,,,,,,,f,,TTTTT
+TTTTTT,,,,,,,,TTTTTT
+TTTTTTTT,,,TTTTTTTTT
+TTTTTTTT,,,TTTTTTTTT
+TTTTTTTT,,,TTTTTTTTT
+TTTTTTTT,,,TTTTTTTTT
+TTTTTTTT,,,TTTTTTTTT
+
+objects
+// The way in, under the arch.
+spawn from_valley 9 17 up
+exit to_valley 8 19 3 1 map_mossy_valley from_grove if=sq_dino_sitting_duty_done
+stand berry_arch 7 15 5 1 berry_arch
+// What the family keeps here.
+chest ch_mw_05 9 6 if=sq_dino_sitting_duty_done
+flat chest_moss 8 7 4 2 moss_patch
+flat grove_moss 6 12 3 2 moss_patch_b
+prop berry_table 9 9 3 1 berry_table
+prop seat_1 7 10 2 1 stump_seat
+prop bush_red 4 8 2 1 berry_bush
+prop bush_blue 5 6 2 1 berry_bush_b
+prop bush_gold 13 6 2 1 berry_bush_c
+prop bush_red_2 13 13 2 1 berry_bush
+prop bush_blue_2 5 13 2 1 berry_bush_b
+prop grove_frog 11 12 1 1 frog
+stand grove_butterflies 11 7 2 1 butterflies
+stand grove_butterflies_2 5 10 2 1 butterflies_b
+look tiny_footprints 10 13 1 1
+flat footprints 9 13 3 2 tracks
+look spring_bubbles 12 11 2 1
+stand grove_steam 13 10 2 1 steam
+stand grove_lantern 12 5 1 1 lantern
+stand grove_lantern_light 12 5 1 1 lantern_light
+prop gold_mushrooms 7 5 2 1 mushrooms_b
+hum frogs_1 11 12 frogs 7 if=core_mistwood_awake
+// Trees and the roof of leaves.
+stand grove_tree 9 4 3 1 rain_tree
+stand tree_fern_1 16 8 2 1 tree_fern
+stand fig_1 4 6 1 1 fig
+stand canopy_b_1 0 11 2 1 canopy_b
+stand palm_top_1 18 19 1 1 palm_top
+stand canopy_d_1 0 8 1 1 canopy_d
+stand palm_top_2 2 16 1 1 palm_top
+stand canopy_d_2 14 17 1 1 canopy_d
+stand canopy_d_3 18 3 1 1 canopy_d
+stand palm_top_3 19 12 1 1 palm_top
+stand canopy_1 2 19 2 1 canopy
+stand canopy_b_2 18 1 2 1 canopy_b
+stand canopy_d_4 0 6 1 1 canopy_d
+stand canopy_b_3 17 15 2 1 canopy_b
+stand canopy_d_5 15 19 1 1 canopy_d
+stand palm_top_4 14 1 1 1 palm_top
+stand canopy_d_6 5 0 1 1 canopy_d
+stand canopy_d_7 15 3 1 1 canopy_d
+stand canopy_d_8 1 13 1 1 canopy_d
