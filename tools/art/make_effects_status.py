@@ -18,7 +18,7 @@ import math
 import numpy as np
 
 import pixel
-from effects import C, FEET, FX, RIG, S, arc, crumbs, disc, flat, frame, lay, light, mote, puff, ribbon, ring, shrink, streak
+from effects import C, FEET, FX, RIG, S, arc, crumbs, disc, flat, frame, lay, light, mote, ribbon, ring, shrink, streak
 from make_effects_abilities import steel_shield
 from palette import RAMPS
 
