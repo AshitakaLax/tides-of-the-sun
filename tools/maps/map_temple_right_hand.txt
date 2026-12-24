@@ -1,0 +1,109 @@
+// Temple of Two Hands: the Right Hand, light and stone. story/islands/03_mistwood_isle.md section 9, room 4.
+//
+// The wheels of the Left Hand open the gates here and light the crystals. A mirror sends on whatever light reaches it, the way
+// it points. `mirror_N` counts through three ways:
+//   mirror_1   0 right, at the face of a statue   1 up, through the gates to the wave bud    2 down, at the wave pod
+//   mirror_2   0 down, at a wall                  1 up, through the window to the leaf bud   2 right, at mirror_3
+//   mirror_3   0 up, at the chest                 1 right, at a wall                         2 down, at the leaf pod
+//   mirror_4   0 right, at the face of a statue   1 up, at a wall                            2 left, at the sun bud
+// First exchange: mirror_1=2. Second: mirror_2=2 and mirror_3=2. Third: the pod before the last door has three buds, so
+// mirror_4=2, and the first two mirrors have to be turned once more: mirror_2=1 and mirror_1=1.
+// A mirror whose light has reached its bud holds fast. With wheel_3 the first two let go again; their pods are open by then.
+// So no bridge ever closes under anybody.
+family temple_of_two_hands
+music mus_temple
+
+ground
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWvvvvvKKKvvvvKKKKKvvvvKKKKKKKKWWW
+WWWvvvvvKKKvvvvKKKKKvvvvKKKKKKKKWWW
+WWWvvvvvKKKvvvvKKKKKvvvvKKKKKKKKWWW
+WWWvvvvvKKKvvvvKKKKKvvvvKKKKKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWW
+WWWvvvvvvKKKvvvvKKKvvvvvvKKKKKKKWWW
+WWWvvvvvvKKKvvvvKKKvvvvvvvvvvWWKWWW
+WWWKKvvvvKKKvvvvKKKvvvvvKKKKKWWKWWW
+WWWvvvvvvKKKvvvvKKKvvvvvKKKKKWWKWWW
+WWWvvvvvvKKKvvvvKKKvvvvvKKKKKWWKWWW
+WWWvvvvvvKKKKKKKKKKKKKKKKKKKKWWKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWKKKKvvvvvvvKKKKKKKvvvvvvvKKKKWWW
+WWWKKKKvvvvvvvKKKKKKKvvvvvvvKKKKWWW
+WWWKKKKvvvvvvvKKKKKKKvvvvvvvKKKKWWW
+WWWKKKKvvvvvvvKKKKKKKvvvvvvvKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWW
+WWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWW
+WWWWWWWWKKKKKKKKKKKKKKKKKKKWWWWWWWW
+WWWWWWWWKKKKKKKKKKKKKKKKKKKWWWWWWWW
+WWWWWWWWKKKKKKKKKKKKKKKKKKKWWWWWWWW
+WWWWWWWWKKKKKKKKKKKKKKKKKKKWWWWWWWW
+WWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWW
+
+objects
+spawn from_hall 17 37 up
+spawn from_mural 17 3 down
+exit to_hall 16 39 3 1 map_temple_hall from_right
+exit to_mural 16 2 3 1 map_temple_mural from_right if=dial:wheel_3=1,dial:mirror_1=1,dial:mirror_2=1,dial:mirror_4=2
+
+prop gate_1 16 34 3 1 gate_wave:shut if=dial:wheel_1=0
+stand gate_1_open 16 34 3 1 gate_wave:open if=dial:wheel_1=1
+prop crystal_1 5 26 1 1 crystal_wave:dark if=dial:wheel_1=0
+prop crystal_1 5 26 1 1 crystal_wave:lit if=dial:wheel_1=1
+lever mirror_1 17 26 1 1 mirror_1 mirror_1 2 next if=dial:wheel_3=0,!dial:mirror_1=2
+prop mirror_1 17 26 1 1 mirror_set:down if=dial:wheel_3=0,dial:mirror_1=2
+lever mirror_1 17 26 1 1 mirror_1 mirror_1 2 next if=dial:wheel_3=1,!dial:mirror_1=1
+prop mirror_1 17 26 1 1 mirror_set:up if=dial:wheel_3=1,dial:mirror_1=1
+prop pod_1 16 30 3 1 pod_wave:shut if=dial:wheel_2=0,!dial:mirror_1=2
+prop pod_1 16 30 3 1 pod_wave:open if=dial:wheel_2=0,dial:mirror_1=2
+prop pod_1 16 30 3 1 pod_wave:open if=dial:wheel_2=1
+
+prop gate_2 16 23 3 1 gate_leaf:shut if=dial:wheel_2=0
+stand gate_2_open 16 23 3 1 gate_leaf:open if=dial:wheel_2=1
+stand crystal_2 4 15 1 1 crystal_leaf:dark if=dial:wheel_2=0
+stand crystal_2 4 15 1 1 crystal_leaf:lit if=dial:wheel_2=1
+lever mirror_2 10 15 1 1 mirror_2 mirror_2 2 next if=dial:wheel_3=0,!dial:mirror_2=2
+lever mirror_2 10 15 1 1 mirror_2 mirror_2 2 next if=dial:wheel_3=0,dial:mirror_2=2,!dial:mirror_3=2
+prop mirror_2 10 15 1 1 mirror_set:right if=dial:wheel_3=0,dial:mirror_2=2,dial:mirror_3=2
+lever mirror_2 10 15 1 1 mirror_2 mirror_2 2 next if=dial:wheel_3=1,!dial:mirror_2=1
+prop mirror_2 10 15 1 1 mirror_set:up if=dial:wheel_3=1,dial:mirror_2=1
+lever mirror_3 25 15 1 1 mirror_3 mirror_3 2 next if=dial:wheel_3=0,!dial:mirror_3=2
+lever mirror_3 25 15 1 1 mirror_3 mirror_3 2 next if=dial:wheel_3=0,dial:mirror_3=2,!dial:mirror_2=2
+prop mirror_3 25 15 1 1 mirror_set:down if=dial:wheel_3=0,dial:mirror_3=2,dial:mirror_2=2
+prop mirror_3 25 15 1 1 mirror_set:down if=dial:wheel_3=1
+prop pod_2 24 19 3 1 pod_leaf:shut if=dial:wheel_3=0,!dial:mirror_2=2
+prop pod_2 24 19 3 1 pod_leaf:shut if=dial:wheel_3=0,!dial:mirror_3=2
+prop pod_2 24 19 3 1 pod_leaf:open if=dial:wheel_3=0,dial:mirror_2=2,dial:mirror_3=2
+prop pod_2 24 19 3 1 pod_leaf:open if=dial:wheel_3=1
+
+prop gate_3 16 12 3 1 gate_sun:shut if=dial:wheel_3=0
+stand gate_3_open 16 12 3 1 gate_sun:open if=dial:wheel_3=1
+prop crystal_3 24 9 1 1 crystal_sun:dark if=dial:wheel_3=0
+prop crystal_3 24 9 1 1 crystal_sun:lit if=dial:wheel_3=1
+lever mirror_4 24 5 1 1 mirror_4 mirror_4 2 next if=!dial:mirror_4=2
+prop mirror_4 24 5 1 1 mirror_set:left if=dial:mirror_4=2
+prop mirror_5 10 5 1 1 mirror_set:right
+prop pod_3 16 5 3 1 pod_three:shut if=!dial:mirror_1=1
+prop pod_3 16 5 3 1 pod_three:shut if=!dial:mirror_2=1
+prop pod_3 16 5 3 1 pod_three:shut if=!dial:mirror_4=2
+prop pod_3 16 5 3 1 pod_three:open if=dial:mirror_1=1,dial:mirror_2=1,dial:mirror_4=2
+
+chest ch_mw_04 25 13
+fight enc_mw_05 24 30
+fight enc_mw_05 28 13
+fight enc_mw_05 29 8
