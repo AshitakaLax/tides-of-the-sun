@@ -7,6 +7,1137 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "greet_beetle.1"
+msgstr "They're only grumpy because they're *full*. Of sparks! What do we do?"
+
+msgid "greet_beetle.2"
+msgstr "Hum along with them"
+
+msgid "greet_beetle.3"
+msgstr "Stamp our feet"
+
+msgid "greet_beetle.4"
+msgstr "No time. Draw your weapons"
+
+msgid "greet_beetle.5"
+msgstr "*Kate hums, low and steady. One after the other the beetles find the note. The light on their backs goes from white to gold, and they fold their wings.*"
+
+msgid "greet_beetle.6"
+msgstr "*It turns out that beetles feel through their feet.*"
+
+msgid "greet_beetle.7"
+msgstr "Sorry! Sorry! That was *shouting!*"
+
+msgid "greet_golem.1"
+msgstr "Hello, big garden! It's got flowers *all over*. What do we say to it?"
+
+msgid "greet_golem.2"
+msgstr "You've got something growing on you"
+
+msgid "greet_golem.3"
+msgstr "Ask what the flowers are called"
+
+msgid "greet_golem.4"
+msgstr "Nothing. Here it comes"
+
+msgid "greet_golem.5"
+msgstr "Which one's your *favorite?*"
+
+msgid "greet_golem.6"
+msgstr "*The golem looks down at itself for a long time. Then it points to a very small white one, behind its elbow. It turns around, so that everybody can see.*"
+
+msgid "greet_golem.7"
+msgstr "*It looks down. It seems to have been proud of that.*"
+
+msgid "greet_frog.1"
+msgstr "They keep time for the whole forest! And they're *stuck*, listen, they've lost the last bit. What do we do?"
+
+msgid "greet_frog.2"
+msgstr "Sing the last bit back, softly"
+
+msgid "greet_frog.3"
+msgstr "Clap for them"
+
+msgid "greet_frog.4"
+msgstr "Cover your ears and fight"
+
+msgid "greet_frog.5"
+msgstr "*Kate sings four notes, almost in a whisper. The frogs blink. They sing them after her, and then the whole song, from the beginning.*"
+
+msgid "greet_frog.6"
+msgstr "*They think that it is over. They are deeply insulted.*"
+
+msgid "greet_snake.1"
+msgstr "It thinks it's still a cable. It wants to *join up* with something. What do we do?"
+
+msgid "greet_snake.2"
+msgstr "Pick it up and shake hands"
+
+msgid "greet_snake.3"
+msgstr "Stand quite still and let it look"
+
+msgid "greet_snake.4"
+msgstr "Out of the way, quickly"
+
+msgid "greet_snake.5"
+msgstr "*Nobody moves. The snake goes once around Kate's boots and once around Sophie, if she is there, and then it ties itself into a neat bow and goes to sleep.*"
+
+msgid "greet_snake.6"
+msgstr "Ow! It says hello *very loudly!*"
+
+msgid "greet_attendant.1"
+msgstr "They used to hold the door for people! For *hundreds of years!* What do we say?"
+
+msgid "greet_attendant.2"
+msgstr "After you!"
+
+msgid "greet_attendant.3"
+msgstr "Out of the way, please"
+
+msgid "greet_attendant.4"
+msgstr "Nothing. Raise your shields"
+
+msgid "greet_attendant.5"
+msgstr "*The statue bows. It holds out a hand: after* you*. Kate bows back. This goes on for some time.*"
+
+msgid "greet_attendant.6"
+msgstr "*In the end the statue steps aside. It looks as though somebody had finally got it right.*"
+
+msgid "greet_attendant.7"
+msgstr "*One \"please\" is not enough. It has been counting.*"
+
+msgid "dino_offer.1"
+msgstr "One quiet night. *One*. I had a sit-down. I'd just got the hang of it. And then this morning..."
+
+msgid "dino_offer.2"
+msgstr "*Something small, with feathers, is hanging on to the cable by its teeth. It is having a wonderful time. So are the other two.*"
+
+msgid "dino_offer.3"
+msgstr "I've got a net. It's a *soft* net. I knitted it. Nobody'd be hurt, they'd just be somewhere *else*."
+
+msgid "dino_offer.4"
+msgstr "*No nets!* That's Biscuit! And that's Crumb, and that's Toast, and their teeth are *coming in!* You'd chew things, too!"
+
+msgid "dino_offer.5"
+msgstr "I did, I'm told. It was a chair."
+
+msgid "dino_offer.6"
+msgstr "They only want something better to do. I'll sit them. I'm the best there is at dino-sitting. I'm the *only* one there is."
+
+msgid "dino_offer.7"
+msgstr "I should be glad to help. What does one do?"
+
+msgid "dino_offer.8"
+msgstr "You throw a *stick*, Caelen."
+
+msgid "dino_fetch.1"
+msgstr "The mark swings to and fro. Press *confirm* or tap to throw. The stick must land *well away* from the cable masts."
+
+msgid "dino_fetch.2"
+msgstr "*Biscuit brings back the stick. He brings back most of it.*"
+
+msgid "dino_fetch.3"
+msgstr "*Good* boy! One!"
+
+msgid "dino_fetch.4"
+msgstr "*Biscuit gets to the stick, looks at it, looks at the cable next to it, and makes his choice.*"
+
+msgid "dino_fetch.5"
+msgstr "Not by the *mast*, he thinks it's a side dish. Again!"
+
+msgid "dino_fetch.6"
+msgstr "*Crumb gets there first and sits down on the stick. It is hers now.*"
+
+msgid "dino_fetch.7"
+msgstr "Two! That counts! That's how she does it!"
+
+msgid "dino_fetch.8"
+msgstr "*Crumb comes back very quickly, with a small piece of cable. She seems to think it is a trade.*"
+
+msgid "dino_fetch.9"
+msgstr "*Toast runs straight past the stick, falls over, and is delighted.*"
+
+msgid "dino_fetch.10"
+msgstr "*Three!*"
+
+msgid "dino_fetch.11"
+msgstr "*Toast finds the cable again by falling over it.*"
+
+msgid "dino_mangoes.1"
+msgstr "They've stopped. They've *stopped*. What do I do now?"
+
+msgid "dino_mangoes.2"
+msgstr "Now they're hungry. Each of them likes a different mango, and you mustn't get it wrong, because they sulk. Watch the *tail*. Up is yes. A twitch is no. And curly is \"maybe for pudding\"."
+
+msgid "dino_mangoes.3"
+msgstr "Biscuit first! Hold one up. Which one?"
+
+msgid "dino_mangoes.4"
+msgstr "A green one"
+
+msgid "dino_mangoes.5"
+msgstr "A ripe one"
+
+msgid "dino_mangoes.6"
+msgstr "A squashed one"
+
+msgid "dino_mangoes.7"
+msgstr "*Twitch, goes the tail. Biscuit looks at the green mango as if it had said something about his mother.*"
+
+msgid "dino_mangoes.8"
+msgstr "*The tail curls up at the very end. Maybe. For pudding.*"
+
+msgid "dino_mangoes.9"
+msgstr "*Up!* Straight up! Give it, give it!"
+
+msgid "dino_mangoes.10"
+msgstr "Now Crumb. She's particular. What do we hold up?"
+
+msgid "dino_mangoes.11"
+msgstr "The green one"
+
+msgid "dino_mangoes.12"
+msgstr "The ripe one"
+
+msgid "dino_mangoes.13"
+msgstr "The squashed one"
+
+msgid "dino_mangoes.14"
+msgstr "*Her tail curls. She would not say no. But she is not saying yes.*"
+
+msgid "dino_mangoes.15"
+msgstr "*Twitch. Crumb moves a little to one side, so as not to be seen with it.*"
+
+msgid "dino_mangoes.16"
+msgstr "*Up!* The sour one! Oh, I *like* her."
+
+msgid "dino_mangoes.17"
+msgstr "And Toast. Toast's easy. Have a look at Toast. Which one?"
+
+msgid "dino_mangoes.18"
+msgstr "A green one"
+
+msgid "dino_mangoes.19"
+msgstr "A ripe one"
+
+msgid "dino_mangoes.20"
+msgstr "The one that somebody sat on"
+
+msgid "dino_mangoes.21"
+msgstr "*Twitch. It is too round. It might roll off, and then where would one be?*"
+
+msgid "dino_mangoes.22"
+msgstr "*The tail curls. It is very nearly right. It has only not been stepped on yet.*"
+
+msgid "dino_mangoes.23"
+msgstr "*Up goes the tail, and in goes the whole face.*"
+
+msgid "dino_mangoes.24"
+msgstr "...I sat on that one. By accident. Are you telling me I made his *day?*"
+
+msgid "dino_mangoes.25"
+msgstr "*Sophie licks the mango off Toast's face, one side and then the other. Toast holds still for it.*"
+
+msgid "dino_mangoes.26"
+msgstr "They ought to go home now. Their mama'll be counting them. It's through the big ferns, over the stream, where nobody goes."
+
+msgid "dino_mangoes.27"
+msgstr "Their... mama?"
+
+msgid "dino_mangoes.28"
+msgstr "You have to *walk*. If you run they think it's a game. They stop when I stop. I'm very good at stopping. Watch!"
+
+msgid "dino_bram_again.1"
+msgstr "Through the ferns at the west end, over the stream. *Walk*. If anything drops off them on the way that looks like cable, it's mine."
+
+msgid "dino_leave_wrong_way.1"
+msgstr "Not that way! Home's through the big ferns, at the west end!"
+
+msgid "dino_leave_lift.1"
+msgstr "I don't think they'd fit in the basket. I think *they'd* think they would."
+
+msgid "dino_leave_early.1"
+msgstr "Wait, wait, we've got to have all *three!* If we stand still for a bit, they'll come and see what's keeping us."
+
+msgid "dino_valley.1"
+msgstr "*Behind the ferns the path goes down into a valley that is not on any map. Everything in it is soft. There are footprints in the moss, small ones, and some that are not small.*"
+
+msgid "dino_valley.2"
+msgstr "Kate? These ones are bigger than my *head*."
+
+msgid "dino_valley.3"
+msgstr "Yes! Isn't it good?"
+
+msgid "dino_valley_back.1"
+msgstr "We're nearly there! It would be rude to turn round on the doorstep."
+
+msgid "dino_mother.1"
+msgstr "Somebody's missing. Let's stand here for a moment. They can't bear not knowing what we're doing."
+
+msgid "dino_mother.2"
+msgstr "And *that's* how you do it! Nobody ran, nobody fell in, and nobody got eaten!"
+
+msgid "dino_mother.3"
+msgstr "Was that... ever a possibility?"
+
+msgid "dino_mother.4"
+msgstr "*There is a very soft sound behind them. It is the sound of something enormous being careful.*"
+
+msgid "dino_mother.5"
+msgstr "*Champ sits down. All of his fur has gone up.*"
+
+msgid "dino_mother.6"
+msgstr "There's something behind us, isn't there?"
+
+msgid "dino_mother.7"
+msgstr "...It's got *feathers*. It's got so *many* feathers."
+
+msgid "dino_mother.8"
+msgstr "Everybody get behind... No. She's behind... Everybody stay where they are."
+
+msgid "dino_mother.9"
+msgstr "*Sophie does not growl. She lies down and puts her chin on the moss, the way one does in somebody else's house.*"
+
+msgid "dino_mother.10"
+msgstr "Hello. I'm Kate. These are yours. Biscuit's had a ripe one, Crumb's had a green one, and Toast's had one that got sat on. They were *very* good. There was a bit of cable."
+
+msgid "dino_mother.11"
+msgstr "*The great head comes down. It breathes in, slowly, all the way around Kate, until her hair stands up. Then it breathes out.*"
+
+msgid "dino_mother.12"
+msgstr "Oh... She's *bowing*."
+
+msgid "dino_mother.13"
+msgstr "*Kate bows, too. The backpack comes over the top of her head, and she stays down there for a while.*"
+
+msgid "dino_mother.14"
+msgstr "*The mother scratches in the moss and pushes something over to her: a bone whistle, very old, with a hand carved on it.*"
+
+msgid "dino_mother.15"
+msgstr "They're *real*. I thought... The ones you call up, in the battles. The golden ones."
+
+msgid "dino_mother.16"
+msgstr "Those are what the amber remembers. They were a long, long time ago. They come because I say hello, and then they've got to go back."
+
+msgid "dino_mother.17"
+msgstr "But *these* are now. And nobody's supposed to know, because somebody'd want one. So you've got to promise."
+
+msgid "dino_mother.18"
+msgstr "Who'd we tell?"
+
+msgid "dino_mother.19"
+msgstr "*Promise*, Corin."
+
+msgid "dino_mother.20"
+msgstr "...I promise."
+
+msgid "dino_mother.21"
+msgstr "The ferns at the end of the valley have been pushed aside. The *Berry Grove* is open."
+
+msgid "raptors_supper.1"
+msgstr "*Biscuit has come for supper. He would like it to be known that he has not had any supper. There is supper on his nose.*"
+
+msgid "crumb_supper.1"
+msgstr "*Crumb is sitting on something. She gets up just far enough to let you see that it is a spoon, and that it is hers.*"
+
+msgid "toast_supper.1"
+msgstr "*Toast has fallen asleep in a bowl.*"
+
+msgid "joss_shelf.1"
+msgstr "*Stones, in rows, all polished. The labels do not say what kind they are. They say \"Dorothea\", \"The Quiet One\", \"Little Hank\".*"
+
+msgid "joss_postcards.1"
+msgstr "*Postcards from every place that has a plant and a post office. Most of them say, \"You were right about the leaf.\"*"
+
+msgid "joss_drawings.1"
+msgstr "*There is a wall behind here somewhere. Mount Ignis at dawn. Mount Ignis asleep. Mount Ignis, with hat. Mount Ignis saying sorry.*"
+
+msgid "joss_drawing_212.1"
+msgstr "*Number 212. It hangs upside down. The lava is falling up into the sky, and it looks rather pleased about it.*"
+
+msgid "joss_drawing_212_kate.1"
+msgstr "That's 212! It's upside down on *purpose*. It marks the spot. I'm not going to tell you for *what*."
+
+msgid "joss_drawing_212_kate.2"
+msgstr "*She looks very hard at the floor just beside it.*"
+
+msgid "joss_rack.1"
+msgstr "*A letter rack with five hooks. Somebody has carved a name on it, as if they had been getting ready for something for a long time: KATE.*"
+
+msgid "joss_rack_kate.1"
+msgstr "*Five empty hooks, one for each port. Papa Joss has put his chair where he can see it from.*"
+
+msgid "joss_rack_kate.2"
+msgstr "I'll fill it. Every single one."
+
+msgid "joss_marks.1"
+msgstr "*Marks on the doorpost. Kate at four, at five, at six, seven, eight and nine. Next to them is somebody called Biscuit, who has grown two hands since Sunday.*"
+
+msgid "joss_bed.1"
+msgstr "*A bed under a volcano made of blankets. The pillow is the crater.*"
+
+msgid "joss_dino.1"
+msgstr "*A dinosaur made of sticks and string. It has a mango stone for an eye. It has seen everything.*"
+
+msgid "joss_table.1"
+msgstr "*Number 401 is on the table, not finished. It has a very small ship in front of it.*"
+
+msgid "joss_cocoa.1"
+msgstr "*Cocoa with a little chili in it. It is kept warm all day, in case.*"
+
+msgid "joss_jar.1"
+msgstr "*The jar is full of folded slips. It would be greedy to take two in one day.*"
+
+msgid "joss_jar_first.1"
+msgstr "*A jar full of folded slips. \"Take one, and Joss must tell it.\" This one says: \"The time I was wrong about a mushroom.\"*"
+
+msgid "joss_jar_first.2"
+msgstr "Ah. Well. I was *blue* until the Thursday."
+
+msgid "joss_jar_kate.1"
+msgstr "*A jar full of folded slips. \"Take one, and Joss must tell it.\" This one says: \"How Kate came to me.\"*"
+
+msgid "joss_jar_kate.2"
+msgstr "By basket. Her mother and father go where the plants are, and that's wherever nobody's been. She was two. She had a stone in each fist, and she wouldn't let go of either one to eat."
+
+msgid "joss_jar_kate.3"
+msgstr "So he fed me with a *ladle!*"
+
+msgid "seed_shelves.1"
+msgstr "*Packets of seeds stand here like books, with their names on their backs. There is a slip in each of them for the date when they are due back.*"
+
+msgid "seed_chart.1"
+msgstr "*It is an eye chart, but for leaves. The bottom row is only for people who are showing off.*"
+
+msgid "seed_care.1"
+msgstr "*Salves, bandages, and a jar of brass-pollen from Port Brass. There is one spoonful left in it, and a label: \"Thank the runner.\"*"
+
+msgid "seed_care_empty.1"
+msgstr "*Salves, bandages, and an empty jar of brass-pollen. \"On its way\" is written on the label. So is \"still\".*"
+
+msgid "seed_window.1"
+msgstr "*A round window with a reed blind. Two leaves have grown in to see what the fuss was about.*"
+
+msgid "seed_fern.1"
+msgstr "*Whoever stands here is wearing a green hat. It suits nearly everybody.*"
+
+msgid "seed_ladder.1"
+msgstr "*A snail is on its way up the ladder. It started on Tuesday. There is a cushion at the bottom, just in case.*"
+
+msgid "seed_seedlings.1"
+msgstr "*SHH, says a sign. All of the seedlings are leaning toward a small brass horn, through which somebody reads to them in the evening.*"
+
+msgid "seed_stool.1"
+msgstr "*A stool for whispering from. The book on it is \"Tall Trees and How They Did It\".*"
+
+msgid "seed_tree.1"
+msgstr "*Borrowed as a packet. Returned eleven years late, as this. Sorrel has not charged for it.*"
+
+msgid "seed_cart.1"
+msgstr "*A cart of returned packets. A frog has borrowed the top one, and is sitting on it until further notice.*"
+
+msgid "seed_cot.1"
+msgstr "*A bed for patients. There is a small palm in it, tucked in up to the leaves. It is feeling better.*"
+
+msgid "seed_gear.1"
+msgstr "*Staffs and coats, all of them made of something that is still growing a little.*"
+
+msgid "inn_slate.1"
+msgstr "*\"NIGHTS IN BED: 1.\" It has been underlined three times.*"
+
+msgid "inn_slate_none.1"
+msgstr "*\"NIGHTS IN BED: 0.\" The nought has been drawn with great patience, and very often.*"
+
+msgid "inn_keys.1"
+msgstr "*Eleven keys. The inn has no doors. People feel better if they are given one.*"
+
+msgid "inn_railing.1"
+msgstr "*It is still one rope, but next to it lies a good deal of brand-new railing, with a bow on it.*"
+
+msgid "inn_railing_before.1"
+msgstr "*One rope, between the inn and a very long way down. There is a sign on it. It says SOON.*"
+
+msgid "inn_window.1"
+msgstr "*Once this was a knot in the wood, and now it is a window. A leaf is looking in.*"
+
+msgid "inn_steps.1"
+msgstr "*Somebody has drawn a line of chalk around each footprint. They go out to the balcony, stop at the rope, turn on one heel, and come back to bed.*"
+
+msgid "inn_steps.2"
+msgstr "*Champ follows them there and back with his nose. All asleep, he reports.*"
+
+msgid "inn_rings.1"
+msgstr "*Little flags are stuck into the rings of the tree. \"Joss is born.\" \"The big rain.\" \"No idea, but it was a good year.\"*"
+
+msgid "inn_bed.1"
+msgstr "*The bed has bells on it, and sandbags, and a red cord that ties somebody's ankle to the tree. There is nobody in it. The knot has been undone from inside.*"
+
+msgid "inn_guest.1"
+msgstr "*\"...five more minutes,\" says the hammock.*"
+
+msgid "inn_breakfast.1"
+msgstr "*The soup is level. The bowl is not. After a while one gets used to it, and then one goes home and falls over.*"
+
+msgid "hall_carvings.1"
+msgstr "*A hand, a wave and a wheel, all older than the wall that they are in. Children have been measured against the hand for so long that its thumb shines.*"
+
+msgid "hall_strings.1"
+msgstr "*Every house in both villages has a string here, with a knot for each thing it has borrowed. One string in the corner is nearly all knots. The tag says \"Joss (ladder)\".*"
+
+msgid "hall_rota.1"
+msgstr "*Steps, drains, statues, gutters, drains. No name stands here more often than any other. Next to today it says: \"Amaro. AGAIN. He asked for it.\"*"
+
+msgid "hall_banner.1"
+msgstr "*Two hands, and a sun between them that neither one is holding. The last time you saw it, it did not look like a maintenance record.*"
+
+msgid "hall_banner_before.1"
+msgstr "*Two hands, and a sun between them that neither one is holding.*"
+
+msgid "hall_brooms.1"
+msgstr "*Eight brooms, in order of size. The last one is half as long, and it has a ribbon. Four hundred years of wisdom, and it all begins with this.*"
+
+msgid "hall_window.1"
+msgstr "*The clouds use this window as well. They come in at the top and go out by the door.*"
+
+msgid "hall_table.1"
+msgstr "*One long table, with no head and no foot. The chair at the end is Amaro's only because of the draft.*"
+
+msgid "hall_stool.1"
+msgstr "*The highest stool in the room. Whoever is the youngest gets it, so that nobody can talk over their head.*"
+
+msgid "hall_bench.1"
+msgstr "*Brushes, bronze, and a pot of glue. A note says: \"Mend it so that one can see it was mended.\"*"
+
+msgid "hall_sun.1"
+msgstr "*A stone sun that broke in two and has been put together again. The bronze along the crack shines more than the rest of it.*"
+
+msgid "hall_boat.1"
+msgstr "*A little boat of stone. Three people carry an island on their shoulders in it. They do not look as if it were heavy.*"
+
+msgid "hall_tea.1"
+msgstr "*Tea. It is always ready. It has been the same pot since the last council, and perhaps since the first.*"
+
+msgid "hall_buckets.1"
+msgstr "*MONDAY. TUESDAY. WEDNESDAY. Wednesday's bucket has a face on it.*"
+
+msgid "hall_sign.1"
+msgstr "*ASK FIRST, says a sign. It does not say about what.*"
+
+msgid "hall_shoes.1"
+msgstr "*Shoes, from the largest to the smallest. At the end stands a pair no longer than a thumb. Nobody will say whose they are.*"
+
+msgid "hall_stand.1"
+msgstr "*Two open hands of stone, just far enough apart. Now it is plain what they were for.*"
+
+msgid "hall_stand_before.1"
+msgstr "*Two open hands of stone. They are not holding anything. They have been dusted very carefully all the same.*"
+
+msgid "landing_gangway.1"
+msgstr "*A plank leads up to the Windrunner. It bends in the middle, and it squeaks one note higher for every person.*"
+
+msgid "landing_gangway.2"
+msgstr "Go aboard"
+
+msgid "landing_gangway.3"
+msgstr "Stay ashore"
+
+msgid "landing_pool.1"
+msgstr "*A tide pool. A crab looks up out of it.*"
+
+msgid "landing_pool.2"
+msgstr "*Caelen takes one step back, and looks to see what is behind him.*"
+
+msgid "landing_toes.1"
+msgstr "*Small footprints with three toes. They go around the lantern five times. Somebody had a wonderful evening.*"
+
+msgid "landing_toes_before.1"
+msgstr "*Footprints in the black sand. They are small, and they have three toes.*"
+
+msgid "landing_toes_before.2"
+msgstr "A chicken?"
+
+msgid "landing_toes_before.3"
+msgstr "*Next to them something has bitten a piece out of the driftwood.*"
+
+msgid "landing_toes_before.4"
+msgstr "...A chicken with *opinions*."
+
+msgid "landing_mist.1"
+msgstr "*The mist has drawn back to where it belongs, half a mile out. From there it looks at the island like everyone else.*"
+
+msgid "landing_mist_before.1"
+msgstr "*The mist begins twenty steps from the shore. One can hear the sea in there, but it sounds as if it were talking about something else.*"
+
+msgid "trail_down.1"
+msgstr "*Far down in the mist there are treetops. Somewhere below the treetops there is a river. It takes a pebble until the count of seven.*"
+
+msgid "trail_down.2"
+msgstr "That was my lucky pebble."
+
+msgid "trail_ledge.1"
+msgstr "*The ledge below the bridge is empty now. An orchid has it all to itself.*"
+
+msgid "trail_ledge_chest.1"
+msgstr "*Beside the bridge there is a ledge in the rock, with a chest on it. No path goes there. It looks as though the path had fallen off.*"
+
+msgid "trail_ledge_chest.2"
+msgstr "I could jump that. I could jump that *twice*."
+
+msgid "trail_stream.1"
+msgstr "*The stream does not slow down before the edge. It goes over as if it had read about it somewhere and always wanted to try.*"
+
+msgid "trail_beetles.1"
+msgstr "*Holes in the ground, as big as a fist. From inside comes a low hum, like somebody working with the door open.*"
+
+msgid "trail_beetles_before.1"
+msgstr "*Holes in the ground, as big as a fist. They hum, all on one note, and the note is a little too high. The hair on Ellie's arm stands up.*"
+
+msgid "trail_hollow_tree_after.1"
+msgstr "*A hollow in an old tree, about as deep as an arm. A few very small scraps of paper are caught in the moss. There is not a whole word on any of them.*"
+
+msgid "trail_hollow_tree_after.2"
+msgstr "*Corin is looking at something on the other side of the path.*"
+
+msgid "trail_hollow_tree.1"
+msgstr "*An old tree with a hollow in it, about as deep as an arm. It is dry inside. One could keep a secret in there, or a squirrel.*"
+
+msgid "trail_sign.1"
+msgstr "*FERNHOLLOW, this way. TEMPLE, that way. Under that, in crayon: VOLCANOS, very far that way.*"
+
+msgid "trail_sign_landing.1"
+msgstr "*BLACK SAND LANDING. Somebody has added a drawing of a boat, and somebody else has added a face to the boat.*"
+
+msgid "valley_butterflies.1"
+msgstr "*Blue butterflies. They sit down on anything that stands still for long enough. Sophie has four.*"
+
+msgid "valley_puddle.1"
+msgstr "*A warm puddle, exactly deep enough. It is full of footprints from people who found that out.*"
+
+msgid "valley_mango.1"
+msgstr "*A mango has rolled all the way down here from somewhere. It looks tired, but satisfied.*"
+
+msgid "valley_holes.1"
+msgstr "*A beetle looks out, sees how many people there are, and pulls the door shut. It has a door.*"
+
+msgid "valley_footprint.1"
+msgstr "*A footprint. Champ sits down in it, and there is room for a second Champ.*"
+
+msgid "valley_footprint.2"
+msgstr "*He gets out of it again. He does so quite slowly, and looks around.*"
+
+msgid "valley_spring.1"
+msgstr "*Warm water comes up from below and steams between the ferns. Whoever lives here has very good taste.*"
+
+msgid "valley_mother_home.1"
+msgstr "*The great head comes down, looks at every one of you in turn, and counts. Then she counts her own. It comes out right.*"
+
+msgid "grove_prints.1"
+msgstr "*Footprints with three toes lead to the red bush, to the blue bush, to the gold one, and then, much closer together, to a quiet corner.*"
+
+msgid "grove_spring.1"
+msgstr "*Bubbles come up through the spring, and each of them smells faintly of berries. It would be rude to ask how.*"
+
+msgid "hollow_mast_1.1"
+msgstr "*A mast for the solar cables. It hisses, and spits a small white spark at Tessa's boots.*"
+
+msgid "hollow_mast_1.2"
+msgstr "*Rude*."
+
+msgid "hollow_mast_2.1"
+msgstr "*A mast for the solar cables. Bram has tied a rag around the worst place, and another rag around the rag.*"
+
+msgid "hollow_mast_3.1"
+msgstr "*A mast for the solar cables. There is a sign on it: DO NOT TOUCH. Under that: KATE.*"
+
+msgid "hollow_mast_1_after.1"
+msgstr "*A mast for the solar cables. It hums to itself, quietly and in tune.*"
+
+msgid "hollow_mast_2_after.1"
+msgstr "*A mast for the solar cables. All of Bram's rags have been washed, folded, and laid beside it.*"
+
+msgid "hollow_mast_3_after.1"
+msgstr "*A mast for the solar cables. There is a sign on it: DO NOT TOUCH. Under that: KATE. Under that: I DIDN'T.*"
+
+msgid "hollow_basket.1"
+msgstr "*The basket of the lift. It creaks in a friendly way. A note is pinned to the rim: \"You may say thank you to it. Tomasa asks.\"*"
+
+msgid "hollow_sign.1"
+msgstr "*FERNHOLLOW. Below, in several kinds of crayon: \"and Kate\", \"and Biscuit\", \"and also Bean\".*"
+
+msgid "hollow_board_after.1"
+msgstr "*\"Lost: one gloomy feeling. Do not return.\" \"Supper tonight. Also tomorrow.\" \"Whoever has my ladder: keep it, Joss, I give up.\"*"
+
+msgid "hollow_board.1"
+msgstr "*\"Lamps: sorry. Bram.\" \"Lamps: still sorry. Bram.\" \"If you see six people who only sit, please sit with them for a bit.\"*"
+
+msgid "hollow_mail.1"
+msgstr "*A hollow gourd with a door. Somebody has emptied it, dusted it, and painted \"KATE'S LETTERS GO HERE\" on it with an arrow.*"
+
+msgid "hollow_mail_before.1"
+msgstr "*A hollow gourd with a door. It is full of letters about leaves.*"
+
+msgid "hollow_heights.1"
+msgstr "*A notch in the wood for every month of Kate, each with a label like a plant. \"Month 40. Growing. Loud.\"*"
+
+msgid "hollow_volcanoes.1"
+msgstr "*The outside of the house is covered in crayon volcanoes, as high up as a nine-year-old can reach with a chair on a table.*"
+
+msgid "hollow_volcanoes_kate.1"
+msgstr "The ones at the top are from when I found the *second* chair."
+
+msgid "hollow_hats.1"
+msgstr "*Straw hats, every one with a label. \"Bram, for rain.\" \"Bram, for sparks.\" \"Bram, singed.\"*"
+
+msgid "hollow_drums.1"
+msgstr "*A drum made of a log, for calling everybody to supper, and next to it a very small one, for calling somebody very small.*"
+
+msgid "hollow_labels.1"
+msgstr "*The labels are longer than the plants. One of them goes on over the page: \"...and it was at this moment that I understood that it was not a fern at all.\"*"
+
+msgid "hollow_net.1"
+msgstr "*Bram's net. Somebody has turned it into a hammock, about as long as a baby raptor. It is occupied by a mango stone.*"
+
+msgid "hollow_net_before.1"
+msgstr "*Bram's net. It has been mended many times, and it has never caught anything. It is knitted out of very soft wool.*"
+
+msgid "hollow_washing.1"
+msgstr "*Washing. One small coat is nearly all pockets. Something in one of the pockets is still ticking.*"
+
+msgid "hollow_stone.1"
+msgstr "*A carved block, where the cable from the temple comes in. A hand, a leaf, a hand. Somebody has hung a flowerpot on it, and it does not seem to mind.*"
+
+msgid "hollow_boots.1"
+msgstr "*Boots on a porch, side by side, all muddy. One pair has been planted with thyme.*"
+
+msgid "hollow_table.1"
+msgstr "*Bowls, bread, spoons, lamps. Nobody has a place of their own, so everybody has all of them.*"
+
+msgid "hollow_table_before.1"
+msgstr "*A table for thirty. Four bowls are standing on it, close together.*"
+
+msgid "hollow_pot.1"
+msgstr "*The pot on the cooking green is as big as a bathtub. It has not been empty since Mattie Plum was a girl.*"
+
+msgid "hollow_pot_before.1"
+msgstr "*The pot on the cooking green is as big as a bathtub. It is still half full, and there are a great many clean bowls.*"
+
+msgid "hollow_kite.1"
+msgstr "*A kite with a smile, stuck in a tree. It has been there for years. It is said to like the view.*"
+
+msgid "hollow_hammock.1"
+msgstr "*A hammock over nothing at all. It is still warm. Whoever was sleeping in it has walked off, probably without waking.*"
+
+msgid "hollow_curtain.1"
+msgstr "*Giant ferns grow right across the old road. Something small has made a hole in them, low down, and has used it often.*"
+
+msgid "hollow_curtain_kate.1"
+msgstr "There's nothing behind there."
+
+msgid "hollow_curtain_kate.2"
+msgstr "Kate."
+
+msgid "hollow_curtain_kate.3"
+msgstr "There's nothing behind there *yet*."
+
+msgid "joss_before.1"
+msgstr "Sit, sit. Mind the volcanoes, they're still wet. You'll have come about the voice."
+
+msgid "joss_before.2"
+msgstr "We heard somebody in the temple. Is she in trouble?"
+
+msgid "joss_before.3"
+msgstr "Oh, always. It's never been *serious* trouble. She was born asking what the ceiling was for."
+
+msgid "joss_before.4"
+msgstr "She's in the Hall, I should think, up past the Fern Trail. Follow the noise. When it stops to breathe, follow the mango skins."
+
+msgid "joss_with_her.1"
+msgstr "Two conditions, little storm. Say them back to me."
+
+msgid "joss_with_her.2"
+msgstr "A letter from every port, and I sleep next to Sophie, and I don't pat anything with more teeth than me unless it says yes."
+
+msgid "joss_with_her.3"
+msgstr "That's three."
+
+msgid "joss_with_her.4"
+msgstr "The last one's mine!"
+
+msgid "joss_reef.1"
+msgstr "Four hundred drawings on that wall, and I'll be looking at every one of them. When you see the real one, notice what I got wrong."
+
+msgid "joss_reef.2"
+msgstr "You didn't draw them, Papa Joss. *I* did."
+
+msgid "joss_reef.3"
+msgstr "And who held the lamp?"
+
+msgid "joss_cured.1"
+msgstr "She'll talk the whole way there and the whole way back. I would like you to know that you are allowed to say \"in a minute, Kate.\" It works for very nearly a minute."
+
+msgid "joss_cured.2"
+msgstr "But listen now and then. She's right more often than is comfortable."
+
+msgid "bram_before.1"
+msgstr "Don't touch that. Or that. That one *looks* dead, and it's waiting."
+
+msgid "bram_before.2"
+msgstr "The cables... they feel wrong. Like a tooth."
+
+msgid "bram_before.3"
+msgstr "It's the beetles. They chew, they charge up, they sit there and hum. There's a break by the temple stair and I've been *meaning* to... Hold this end."
+
+msgid "bram_before.4"
+msgstr "Ow. There. That's the stair cable mended. You can get up to the temple now, if that's the sort of thing you want."
+
+msgid "bram_before.5"
+msgstr "You've got something on your eyebrow."
+
+msgid "bram_before.6"
+msgstr "What?"
+
+msgid "bram_before.7"
+msgstr "A bit less eyebrow."
+
+msgid "bram_before.8"
+msgstr "It's sparks or it's Kate. On Tuesdays it's both."
+
+msgid "bram_before.9"
+msgstr "Who's Kate?"
+
+msgid "bram_before.10"
+msgstr "Oh, you'll hear her before you see her."
+
+msgid "bram_sparking.1"
+msgstr "It's sparks or it's Kate. On Tuesdays it's both."
+
+msgid "bram_sparking.2"
+msgstr "What day is it today?"
+
+msgid "bram_sparking.3"
+msgstr "*Look* at me."
+
+msgid "bram_with_her.1"
+msgstr "You found her, then. And you're... taking her *along*."
+
+msgid "bram_with_her.2"
+msgstr "I want one quiet week. I've wanted it for nine years. Now I'm going to get it, and I shall hate it, won't I?"
+
+msgid "bram_with_her.3"
+msgstr "I'll come back, Bram! I'll bring you a *bigger* spark!"
+
+msgid "bram_charmed.1"
+msgstr "They come to supper now. All three. They sit under my chair, because I'm the warm one."
+
+msgid "bram_charmed.2"
+msgstr "Haven't chewed a cable since. I left one out for them. An old one. It's not a *present*. It's a decoy."
+
+msgid "bram_cured.1"
+msgstr "Steady as you like. Every lamp. I walked round twice last night with nothing to mend."
+
+msgid "bram_cured.2"
+msgstr "Didn't know what to do with my hands. Learned a card trick. It's not a good one."
+
+msgid "mattie_before.1"
+msgstr "Handsome crew. Sit. No, *you* sit by *me*, big fellow."
+
+msgid "mattie_before.2"
+msgstr "*Caelen looks behind him. There is nobody behind him.*"
+
+msgid "mattie_before.3"
+msgstr "Pot's half cold and half the green won't come down off their porches. They just say \"it's fine, Mattie.\" It's *stew*. It has never once been \"fine\"."
+
+msgid "mattie_before.4"
+msgstr "We heard someone talking. Up in the trees."
+
+msgid "mattie_before.5"
+msgstr "Kate! Oh, you'll hear her before you see her, sugar."
+
+msgid "mattie_with_her.1"
+msgstr "A story pays for a bowl here, and a good one pays for two. That child has had credit since she was four."
+
+msgid "mattie_with_her.2"
+msgstr "I'm on bowl *nine hundred!*"
+
+msgid "mattie_bottle.1"
+msgstr "Port Brass, was it? I knew a sailor from down that way. Fifty years back. He was going to ask me something."
+
+msgid "mattie_bottle.2"
+msgstr "He went red, and then he went to sea. If you ever meet him, handsome, tell him the answer hasn't changed."
+
+msgid "mattie_bottle.3"
+msgstr "What *was* the question?"
+
+msgid "mattie_bottle.4"
+msgstr "If I knew that, sugar, I'd have shouted it down the beach after him."
+
+msgid "mattie_cured.1"
+msgstr "Handsome crew. Sit. No, *you* sit by *me*, big fellow."
+
+msgid "mattie_cured.2"
+msgstr "*Corin takes the seat. She has already filled the bowl.* I've a story about a man called Gus and a fish."
+
+msgid "mattie_cured.3"
+msgstr "Is it true?"
+
+msgid "mattie_cured.4"
+msgstr "The fish is."
+
+msgid "twins_before.1"
+msgstr "She said she'd be back in five minutes."
+
+msgid "twins_before.2"
+msgstr "That was *yesterday*."
+
+msgid "twins_before.3"
+msgstr "We're not worried. We're *resting*."
+
+msgid "twins_before.4"
+msgstr "Where did she go?"
+
+msgid "twins_before.5"
+msgstr "Oh, you'll hear her before you see her."
+
+msgid "twins_with_her.1"
+msgstr "You're really going? On a ship? For *ages?*"
+
+msgid "twins_with_her.2"
+msgstr "I'll tell you all of it! Every single bit! In order!"
+
+msgid "twins_with_her.3"
+msgstr "...How long is ages, exactly?"
+
+msgid "twins_with_her.4"
+msgstr "We could have a turn at talking."
+
+msgid "twins_with_her.5"
+msgstr "What do we *say?*"
+
+msgid "twins_reef.1"
+msgstr "It's so quiet."
+
+msgid "twins_reef.2"
+msgstr "Give it back."
+
+msgid "twins_reef.3"
+msgstr "But I'm right *here!*"
+
+msgid "twins_reef.4"
+msgstr "...It's so loud."
+
+msgid "twins_reef.5"
+msgstr "You can keep it a bit longer."
+
+msgid "twins_cured.1"
+msgstr "We saw the light come on in the temple. All of it. All at once."
+
+msgid "twins_cured.2"
+msgstr "Was that Kate?"
+
+msgid "twins_cured.3"
+msgstr "She hugged it."
+
+msgid "twins_cured.4"
+msgstr "Yes. She does that."
+
+msgid "sorrel_first.1"
+msgstr "Ssh. The lower shelf is asleep. *There, there, small ones. It's only customers.*"
+
+msgid "sorrel_first.2"
+msgstr "The clinic has six people in it who say they feel fine. I'd rather they said *ow*. One can do something about an ow."
+
+msgid "sorrel_first.3"
+msgstr "You're from the race! The brass-pollen came on the ferry with a note. \"Upright, unbroken, early.\""
+
+msgid "sorrel_first.4"
+msgstr "It went to the small ones on the green, for the coughing, and one spoon of it to old Hanno. They all breathed right through the night. I thought that you should know who it was for."
+
+msgid "sorrel_first.5"
+msgstr "It was just a *parcel*. I only thought about the running."
+
+msgid "sorrel_first.6"
+msgstr "Then think about Hanno. He snores. It's wonderful."
+
+msgid "sorrel_first.7"
+msgstr "Water it on Thursdays. Whatever it is."
+
+msgid "sorrel_before.1"
+msgstr "Quietly, please. The bean on the left is having a difficult morning."
+
+msgid "sorrel_before.2"
+msgstr "Mind the ferns on your way out. They mind *you*."
+
+msgid "sorrel_cured.1"
+msgstr "Everything has grown four fingers since Tuesday. I have had to raise the ceiling."
+
+msgid "sorrel_cured.2"
+msgstr "Water it on Thursdays. Whatever it is."
+
+msgid "oriel_first.1"
+msgstr "*The innkeeper is standing very straight behind the desk, with both eyes shut.*"
+
+msgid "oriel_first.2"
+msgstr "...no thank you, I've already got a badger..."
+
+msgid "oriel_first.3"
+msgstr "*Champ puts his nose into the innkeeper's hand.*"
+
+msgid "oriel_first.4"
+msgstr "Oh! Hello. Was I here all the time? Good. Last week I was on the *roof*."
+
+msgid "oriel.1"
+msgstr "Welcome to the Low Branch. If you wake up and I'm walking past the window, please don't shout. We're in a tree."
+
+msgid "oriel_cured.1"
+msgstr "They're putting up a railing! Bram had a quiet evening and a lot of spare cable. I've already leaned on it. Twice. *Awake*."
+
+msgid "inn_offer.1"
+msgstr "A bed's eighty marks. It sways a little, so the first night's always about boats."
+
+msgid "inn_offer.2"
+msgstr "Stay the night (80 marks)"
+
+msgid "inn_offer.3"
+msgstr "Not tonight"
+
+msgid "inn_offer.4"
+msgstr "Sleep well, wherever you do it. I do."
+
+msgid "inn_offer.5"
+msgstr "Good morning! Did I come through in the night? There's a candlestick in the corridor, and I don't own a candlestick."
+
+msgid "inn_offer.6"
+msgstr "Oh, you're short. Then there's the deck of your ship, and the stars are the same ones."
+
+msgid "amaro_busy.1"
+msgstr "People want it to be a prophecy. It's a maintenance record."
+
+msgid "amaro_lent.1"
+msgstr "Lent things come back with stories on them. That's most of the reason for lending."
+
+msgid "amaro_lent.2"
+msgstr "Off you go. My knees and I will be here."
+
+msgid "amaro.1"
+msgstr "People want it to be a prophecy. It's a maintenance record. \"Broken by us, on purpose, on a Wednesday. Please do not repair.\""
+
+msgid "amaro.2"
+msgstr "It doesn't really say Wednesday."
+
+msgid "amaro.3"
+msgstr "It says \"the day after the drains\". We've always done the drains on a Tuesday."
+
+msgid "sefa_first.1"
+msgstr "I'm the youngest. So the meeting stops when *I* understand. It's a lot of work."
+
+msgid "sefa_first.2"
+msgstr "And do you? Understand?"
+
+msgid "sefa_first.3"
+msgstr "I understand. No. Wait. ...Now I understand."
+
+msgid "sefa_first.4"
+msgstr "I want to be the youngest at a meeting!"
+
+msgid "sefa_first.5"
+msgstr "You'd have to stop *talking*."
+
+msgid "sefa_first.6"
+msgstr "...I'll think about it."
+
+msgid "sefa.1"
+msgstr "You have to ask first. Even if nobody answers. *Especially* if nobody answers, because then you have to think about it yourself."
+
+msgid "yara_first.1"
+msgstr "You were *in there* when it woke. So? Did it hum before the light, or after? How many turns in the spiral?"
+
+msgid "yara_first.2"
+msgstr "It was warm. And Kate was hugging it."
+
+msgid "yara_first.3"
+msgstr "\"Warm.\" Four hundred years of keepers, and everybody writes down \"warm\"."
+
+msgid "yara_first.4"
+msgstr "It hummed *first*. One low, two high. The spiral turned left. I counted eleven."
+
+msgid "yara_first.5"
+msgstr "...Would you like a job?"
+
+msgid "yara.1"
+msgstr "Everyone here can tell you *why* they broke it. Nobody can tell me *how*. You don't just drop a thing like that on the floor."
+
+msgid "yara.2"
+msgstr "I've mended every carving in the temple, and there isn't one crack that got there by accident."
+
+msgid "ilan.1"
+msgstr "How long have you been walking? No, don't tell me in *hours*. Three showers? Four?"
+
+msgid "ilan.2"
+msgstr "About a drizzle and a half."
+
+msgid "ilan.3"
+msgstr "That's not far at all, then. Good rain this week. The old waterworks are grumbling, but the beans don't listen."
+
+msgid "tomasa_first.1"
+msgstr "Shoulders. *Shoulders*, young man. You're carrying that shield as if it were bad news."
+
+msgid "tomasa_first.2"
+msgstr "*Caelen stands up straight. He is suddenly two fingers taller.*"
+
+msgid "tomasa_first.3"
+msgstr "There. Now you may look at the cloth. It's lent if you're good, and sold if you're in a hurry."
+
+msgid "tomasa_first.4"
+msgstr "And if you go down by the lift: knees bent, back straight, and say thank you to the basket."
+
+msgid "tomasa.1"
+msgstr "Knees bent, back straight, and say thank you to the basket. It has been going up and down since before your grandmother, and nobody ever *thanks* it."
+
+msgid "tomasa.2"
+msgstr "Chin up. No, *up*. Better."
+
+msgid "quiet_i.1"
+msgstr "It's fine. There's no need to label it."
+
+msgid "quiet_i.2"
+msgstr "*A stack of empty labels lies beside the chair. The top one says \"fern\". It has been crossed out.*"
+
+msgid "quiet_j.1"
+msgstr "I don't mind."
+
+msgid "quiet_j.2"
+msgstr "*A child who does not want to know anything. Ellie looks back at the cables. They flicker, and flicker.*"
+
+msgid "quiet_k.1"
+msgstr "I was going up. Or down. It's the same tree."
+
+msgid "hollow_i.1"
+msgstr "*Polypodium, Asplenium, Gerald.* That one is Gerald. He didn't fit any of the others."
+
+msgid "hollow_j.1"
+msgstr "Why is it a *green*? Why isn't it a *round?* Why do you have two dogs? Is one of them spare?"
+
+msgid "hollow_j.2"
+msgstr "*Sophie and Champ look at each other, to find out which.*"
+
+msgid "hollow_k.1"
+msgstr "I've been up every tree on this side. The best view's from Papa Joss's roof. Don't tell Papa Joss."
+
+msgid "ceiba_i.1"
+msgstr "Fernhollow puts labels on everything. We tie *knots*. Theirs come off in the rain. Ours tell you who's had the ladder since spring."
+
+msgid "ceiba_j.1"
+msgstr "If you walk slowly, it's a cloud. If you walk fast, it's *soup*."
+
+msgid "ceiba_k.1"
+msgstr "I grease the lift. Tomasa thanks the basket. Between us, it's never fallen down."
+
+msgid "ceiba_l.1"
+msgstr "Mondays the steps, Tuesdays the drains, Wednesdays the statues. People come up here to ask us about *mysteries*. I ask them whether they've wiped their feet."
+
+msgid "ceiba_m.1"
+msgstr "You're the ones who woke it. My pumpkins turned round to look."
+
 msgid "b06_arrive.1"
 msgstr "*There are more people on this one quay than on all of Verbena Cay. Most of them are shouting. None of them seem to be cross.*"
 
@@ -4082,135 +5213,189 @@ msgid "camp_talk.4"
 msgstr "You bought it from a man called Gus. I was *there*."
 
 msgid "camp_talk.5"
-msgstr "I've drawn up the bunks! I'm on top. Ellie's by the porthole, and Caelen's by the door in case of emergencies. Corin's at the end, because he snores."
+msgstr "Say it again. *Brachiosaurus.*"
 
 msgid "camp_talk.6"
-msgstr "I do not snore."
+msgstr "Brachiosaurus."
 
 msgid "camp_talk.7"
-msgstr "It's on the list. I've stamped it."
+msgstr "Ankylosaurus!"
 
 msgid "camp_talk.8"
-msgstr "Where do the dogs sleep?"
+msgstr "Anky... losaurus."
 
 msgid "camp_talk.9"
-msgstr "Anywhere they like. *Not* on my bunk."
+msgstr "That's *thirty-eight!* Out of forty! Nobody ever gets thirty-eight!"
 
 msgid "camp_talk.10"
-msgstr "*Champ looks at Corin, with great love.*"
+msgstr "Which two did he miss?"
 
 msgid "camp_talk.11"
-msgstr "I mean it. No dogs. It's a ship, not a kennel."
+msgstr "He called one of them \"the pointy one\". They're *all* the pointy one, Caelen."
 
 msgid "camp_talk.12"
-msgstr "*In the morning there are two dogs on Corin's bunk. Corin is on the floor beside it, under half of a blanket. He says that he fell out.*"
+msgstr "I'll practice."
 
 msgid "camp_talk.13"
-msgstr "Ellie? The voices, in the compass. Is it like... can you *talk* to them?"
+msgstr "*He does. For the rest of the evening he can be heard muttering behind the sail.*"
 
 msgid "camp_talk.14"
-msgstr "No. It's only the once. But it's warm where they are. You can feel it with your thumb."
+msgstr "So they had a key to the whole *sea*. And they snapped it. On purpose."
 
 msgid "camp_talk.15"
-msgstr "Papa's ten days late."
+msgstr "So that nobody could ever steer it all alone. I like that bit best."
 
 msgid "camp_talk.16"
-msgstr "Mine are three months."
+msgstr "You could do a lot of good with a key like that. If you had the right reasons."
 
 msgid "camp_talk.17"
-msgstr "...That's *really* late."
+msgstr "Then you'd ask."
 
 msgid "camp_talk.18"
-msgstr "Mama's always late. She stops to draw things. Papa's late because he waits for her, and then he forgets what they were waiting for."
+msgstr "And if they said no?"
 
 msgid "camp_talk.19"
-msgstr "Mine stops to *help* people! With ropes! He'll have met somebody with a rope!"
+msgstr "Then you'd ask what's *wrong*. That's the next question. It's always the next question."
 
 msgid "camp_talk.20"
-msgstr "*Caelen puts another piece of wood on the fire. He gives Tessa his blanket and says that he is too warm, which is not true.*"
+msgstr "*The fire ticks. Corin looks at it as if it had said something.*"
 
 msgid "camp_talk.21"
-msgstr "*Corin flips a coin, catches it, and puts it away. After a while he does it again.*"
+msgstr "...Is she always like this?"
 
 msgid "camp_talk.22"
-msgstr "You never look."
+msgstr "*Sophie puts her chin on Kate's boots. Yes.*"
 
 msgid "camp_talk.23"
-msgstr "Hm?"
+msgstr "I've drawn up the bunks! I'm on top. Ellie's by the porthole, and Caelen's by the door in case of emergencies. Corin's at the end, because he snores."
 
 msgid "camp_talk.24"
-msgstr "At which side it is. You throw it, and then you never look."
+msgstr "I do not snore."
 
 msgid "camp_talk.25"
-msgstr "If I looked, I'd have to do what it says."
+msgstr "It's on the list. I've stamped it."
 
 msgid "camp_talk.26"
-msgstr "Then why throw it?"
+msgstr "Where do the dogs sleep?"
 
 msgid "camp_talk.27"
-msgstr "Because for as long as it's up there, I haven't decided anything yet. It's the best part of the day."
+msgstr "Anywhere they like. *Not* on my bunk."
 
 msgid "camp_talk.28"
-msgstr "What if you dropped it?"
+msgstr "*Champ looks at Corin, with great love.*"
 
 msgid "camp_talk.29"
-msgstr "Then I suppose somebody'd have to go in after it. Go to *sleep*, the pair of you."
+msgstr "I mean it. No dogs. It's a ship, not a kennel."
 
 msgid "camp_talk.30"
-msgstr "Hold still. Everybody hold *still*. Mama dyed them, there's one each, and there's a wish in every one!"
+msgstr "*In the morning there are two dogs on Corin's bunk. Corin is on the floor beside it, under half of a blanket. He says that he fell out.*"
 
 msgid "camp_talk.31"
-msgstr "Green for Ellie. Blue for Caelen, sorry about the pots. Gold for Champ, he's earned it. Sophie gets two, there's more of her."
+msgstr "Ellie? The voices, in the compass. Is it like... can you *talk* to them?"
 
 msgid "camp_talk.32"
-msgstr "*Sophie has never had two of anything that she was allowed to keep.*"
+msgstr "No. It's only the once. But it's warm where they are. You can feel it with your thumb."
 
 msgid "camp_talk.33"
-msgstr "And red for Corin."
+msgstr "Papa's ten days late."
 
 msgid "camp_talk.34"
-msgstr "I've already got a sash."
+msgstr "Mine are three months."
 
 msgid "camp_talk.35"
-msgstr "It isn't for *wearing*. It's so that if you wander off, they know where to send you back to."
+msgstr "...That's *really* late."
 
 msgid "camp_talk.36"
-msgstr "*Corin winds it round his hand, twice. He does not have a joke ready.*"
+msgstr "Mama's always late. She stops to draw things. Papa's late because he waits for her, and then he forgets what they were waiting for."
 
 msgid "camp_talk.37"
-msgstr "*Caelen cannot sleep. He is carving something small. It might be a bird. It might be a boot.*"
+msgstr "Mine stops to *help* people! With ropes! He'll have met somebody with a rope!"
 
 msgid "camp_talk.38"
-msgstr "Back there, under the tower. You didn't even stop to think."
+msgstr "*Caelen puts another piece of wood on the fire. He gives Tessa his blanket and says that he is too warm, which is not true.*"
 
 msgid "camp_talk.39"
-msgstr "I did. I thought, \"oh no.\""
+msgstr "*Corin flips a coin, catches it, and puts it away. After a while he does it again.*"
 
 msgid "camp_talk.40"
-msgstr "That's *it?* That's the whole of it? Everybody says you're so brave."
+msgstr "You never look."
 
 msgid "camp_talk.41"
-msgstr "I'm scared most of the time. I just try to be scared in a useful direction."
+msgstr "Hm?"
 
 msgid "camp_talk.42"
-msgstr "And if one day it costs you?"
+msgstr "At which side it is. You throw it, and then you never look."
 
 msgid "camp_talk.43"
-msgstr "Then I hope that it's for something good."
+msgstr "If I looked, I'd have to do what it says."
 
 msgid "camp_talk.44"
-msgstr "...Go to bed, Caelen."
+msgstr "Then why throw it?"
 
 msgid "camp_talk.45"
-msgstr "*Corin stays by the fire for a long time after that. He looks at the compass on his coat. It only does north.*"
+msgstr "Because for as long as it's up there, I haven't decided anything yet. It's the best part of the day."
 
 msgid "camp_talk.46"
-msgstr "*Tonight the people fall asleep first. The dogs have the watch.*"
+msgstr "What if you dropped it?"
 
 msgid "camp_talk.47"
-msgstr "*Champ hears a fish jump. He hears a rope creak. He hears six friends breathing, and he counts them. Then he counts them again, because it is the best number that he knows.*"
+msgstr "Then I suppose somebody'd have to go in after it. Go to *sleep*, the pair of you."
 
 msgid "camp_talk.48"
+msgstr "Hold still. Everybody hold *still*. Mama dyed them, there's one each, and there's a wish in every one!"
+
+msgid "camp_talk.49"
+msgstr "Green for Ellie. Blue for Caelen, sorry about the pots. Gold for Champ, he's earned it. Sophie gets two, there's more of her."
+
+msgid "camp_talk.50"
+msgstr "*Sophie has never had two of anything that she was allowed to keep.*"
+
+msgid "camp_talk.51"
+msgstr "And red for Corin."
+
+msgid "camp_talk.52"
+msgstr "I've already got a sash."
+
+msgid "camp_talk.53"
+msgstr "It isn't for *wearing*. It's so that if you wander off, they know where to send you back to."
+
+msgid "camp_talk.54"
+msgstr "*Corin winds it round his hand, twice. He does not have a joke ready.*"
+
+msgid "camp_talk.55"
+msgstr "*Caelen cannot sleep. He is carving something small. It might be a bird. It might be a boot.*"
+
+msgid "camp_talk.56"
+msgstr "Back there, under the tower. You didn't even stop to think."
+
+msgid "camp_talk.57"
+msgstr "I did. I thought, \"oh no.\""
+
+msgid "camp_talk.58"
+msgstr "That's *it?* That's the whole of it? Everybody says you're so brave."
+
+msgid "camp_talk.59"
+msgstr "I'm scared most of the time. I just try to be scared in a useful direction."
+
+msgid "camp_talk.60"
+msgstr "And if one day it costs you?"
+
+msgid "camp_talk.61"
+msgstr "Then I hope that it's for something good."
+
+msgid "camp_talk.62"
+msgstr "...Go to bed, Caelen."
+
+msgid "camp_talk.63"
+msgstr "*Corin stays by the fire for a long time after that. He looks at the compass on his coat. It only does north.*"
+
+msgid "camp_talk.64"
+msgstr "*Tonight the people fall asleep first. The dogs have the watch.*"
+
+msgid "camp_talk.65"
+msgstr "*Champ hears a fish jump. He hears a rope creak. He hears six friends breathing, and he counts them. Then he counts them again, because it is the best number that he knows.*"
+
+msgid "camp_talk.66"
 msgstr "*Sophie moves over until she is touching as many of them as possible.*"
 
 msgid "helm.1"
@@ -4218,6 +5403,15 @@ msgstr "Port Brass. Mags'll be on the dock already, counting planks."
 
 msgid "helm.2"
 msgstr "There's the reef! There's the *lighthouse!* She's too big for the pier, so we'll have to row in."
+
+msgid "helm.3"
+msgstr "No harbor. No lights. Just *trees*, all the way up into the clouds!"
+
+msgid "helm.4"
+msgstr "Nobody pilots in here. You go by the color of the water, and by being lucky."
+
+msgid "helm.5"
+msgstr "Black sand. We can put the gangway straight down on it."
 
 msgid "ashore.1"
 msgstr "*The gangway is down. Gullrest creaks in the wind.*"
@@ -4235,6 +5429,15 @@ msgid "ashore.5"
 msgstr "Row in to Lantern Cove"
 
 msgid "ashore.6"
+msgstr "Stay aboard"
+
+msgid "ashore.7"
+msgstr "*She lies close to a beach of black sand. Frogs are calling from the trees, in time.*"
+
+msgid "ashore.8"
+msgstr "Go ashore"
+
+msgid "ashore.9"
 msgstr "Stay aboard"
 
 msgid "mast.1"
@@ -4303,6 +5506,12 @@ msgstr "I'm quite all right here, thank you. Shout if you need a shield. Or a sa
 msgid "talk_sophie.1"
 msgstr "*Sophie has found the warmest plank on the ship. It is hers now. It has always been hers.*"
 
+msgid "talk_kate.1"
+msgstr "I've drawn a volcano on the inside of the lifeboat! For *morale!*"
+
+msgid "talk_kate_again.1"
+msgstr "I'm on volcano watch. There isn't one yet. That's why somebody has to watch."
+
 msgid "talk_champ.1"
 msgstr "*Champ is on lookout. He has seen a gull. He will be reporting this.*"
 
@@ -4327,6 +5536,9 @@ msgstr "Eleven ribbons, two pillows, one emergency bun. Don't touch the bun."
 msgid "bunk_corin.1"
 msgstr "*It is really two bunks, with the board between them taken out. There are two pillows. Only one of them has been slept on.*"
 
+msgid "dog_corner_kate.1"
+msgstr "*There are two dog blankets here now, and one with volcanoes on it. A letter lies on top, half finished. \"Dear Papa Joss, Sophie snores in B flat.\"*"
+
 msgid "dog_corner.1"
 msgstr "*The dogs have a blanket of their own. They use it to keep Corin's bunk free of cold feet.*"
 
@@ -4338,6 +5550,9 @@ msgstr "Dividers, a pencil, half a biscuit. Mama has a table just like this."
 
 msgid "cabin_table.1"
 msgstr "*Six cups on six hooks. The table has room for eight, if everyone is fond of each other.*"
+
+msgid "cabin_table.2"
+msgstr "*Six cups on six hooks, and a seventh with a footprint painted on it. It has not stopped being knocked over.*"
 
 msgid "cabin_stove.1"
 msgstr "I'm making porridge. It's a bit... It's become quite *independent*."

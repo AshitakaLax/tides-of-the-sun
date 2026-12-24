@@ -22,6 +22,7 @@ const SURROUND: Dictionary[String, Color] = {
 	"port_brass": Color("#2C7DA0"),
 	"mistwood_isle_interior": Color("#1B2A24"), "temple_of_two_hands": Color("#16241F"),
 	"mistwood_isle": Color("#163A2A"),
+	"fernhollow": Color("#163A2A"),
 }
 ## Under the open sky the ground goes on past the edge of a map that is narrower than the widest
 ## display, so nobody sees where it ends. It is only drawn: nobody can go there.

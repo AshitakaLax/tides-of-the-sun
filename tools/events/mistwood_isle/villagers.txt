@@ -307,7 +307,7 @@ on talk npc_old_tomasa
 
 // ===== Whoever has no name =================================================================
 // i  a labeler with ferns on the hat     j  a child under a leaf      k  a climber with a lamp
-// l  a bald keeper with a broom          m  a gardener with a basket
+// l  a bald keeper with a broom          m  a gardener with a basket. These two live in High Ceiba.
 
 event quiet_i
 on talk villager_i
@@ -326,16 +326,6 @@ on talk villager_k
 if map:map_fernhollow,!core_mistwood_awake
   say villager_k - I was going up. Or down. It's the same tree.
 
-event quiet_l
-on talk villager_l
-if map:map_fernhollow,!core_mistwood_awake
-  say villager_l - Whatever you like.
-
-event quiet_m
-on talk villager_m
-if map:map_fernhollow,!core_mistwood_awake
-  say villager_m - Supper? No, thank you. It's a long way down the steps.
-
 event hollow_i
 on talk villager_i
 if map:map_fernhollow
@@ -351,16 +341,6 @@ event hollow_k
 on talk villager_k
 if map:map_fernhollow
   say villager_k - I've been up every tree on this side. The best view's from Papa Joss's roof. Don't tell Papa Joss.
-
-event hollow_l
-on talk villager_l
-if map:map_fernhollow
-  say villager_l - I walked down from High Ceiba for the soup, and I'll be going back up by *basket*. I may never use my legs again.
-
-event hollow_m
-on talk villager_m
-if map:map_fernhollow
-  say villager_m - Onions, taro, two sorts of pepper. Mattie says "bring whatever's nice", and then she uses all of it at once.
 
 event ceiba_i
 on talk villager_i

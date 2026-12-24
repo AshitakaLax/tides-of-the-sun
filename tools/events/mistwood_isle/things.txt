@@ -416,19 +416,111 @@ event hollow_mast_3_after
 on look map_fernhollow mast_3
   say - - *A mast for the solar cables. There is a sign on it: DO NOT TOUCH. Under that: KATE. Under that: I DIDN'T.*
 
-event hollow_fire
-on look map_fernhollow fire_pit
-if core_mistwood_awake
-  say - - *The pot on the cooking green is as big as a bathtub. It has not been empty since Mattie Plum was a girl.*
-
-event hollow_fire_before
-on look map_fernhollow fire_pit
-  say - - *The pot on the cooking green is as big as a bathtub. It is half full. There are a great many clean bowls.*
-
-event hollow_hammock
-on look map_fernhollow hammock
-  say - - *A hammock over nothing at all. The view is excellent, if one lies on one's front.*
-
 event hollow_basket
 on look map_fernhollow basket
   say - - *The basket of the lift. It creaks in a friendly way. A note is pinned to the rim: "You may say thank you to it. Tomasa asks."*
+
+event hollow_sign
+on look map_fernhollow town_sign
+  say - - *FERNHOLLOW. Below, in several kinds of crayon: "and Kate", "and Biscuit", "and also Bean".*
+
+event hollow_board_after
+on look map_fernhollow notice_board
+if core_mistwood_awake
+  say - - *"Lost: one gloomy feeling. Do not return." "Supper tonight. Also tomorrow." "Whoever has my ladder: keep it, Joss, I give up."*
+
+event hollow_board
+on look map_fernhollow notice_board
+  say - - *"Lamps: sorry. Bram." "Lamps: still sorry. Bram." "If you see six people who only sit, please sit with them for a bit."*
+
+event hollow_mail
+on look map_fernhollow mail_box
+if kate_joined
+  say - - *A hollow gourd with a door. Somebody has emptied it, dusted it, and painted "KATE'S LETTERS GO HERE" on it with an arrow.*
+
+event hollow_mail_before
+on look map_fernhollow mail_box
+  say - - *A hollow gourd with a door. It is full of letters about leaves.*
+
+event hollow_heights
+on look map_fernhollow height_chart
+  say - - *A notch in the wood for every month of Kate, each with a label like a plant. "Month 40. Growing. Loud."*
+
+event hollow_volcanoes
+on look map_fernhollow volcano_drawings
+if !kate_joined
+  say - - *The outside of the house is covered in crayon volcanoes, as high up as a nine-year-old can reach with a chair on a table.*
+
+event hollow_volcanoes_kate
+on look map_fernhollow volcano_drawings
+  say kate neutral The ones at the top are from when I found the *second* chair.
+
+event hollow_hats
+on look map_fernhollow hat_rack
+  say - - *Straw hats, every one with a label. "Bram, for rain." "Bram, for sparks." "Bram, singed."*
+
+event hollow_drums
+on look map_fernhollow drums
+  say - - *A drum made of a log, for calling everybody to supper, and next to it a very small one, for calling somebody very small.*
+
+event hollow_labels
+on look map_fernhollow plant_labels
+  say - - *The labels are longer than the plants. One of them goes on over the page: "...and it was at this moment that I understood that it was not a fern at all."*
+
+event hollow_net
+on look map_fernhollow bram_net
+if sq_dino_sitting_duty_done
+  say - - *Bram's net. Somebody has turned it into a hammock, about as long as a baby raptor. It is occupied by a mango stone.*
+
+event hollow_net_before
+on look map_fernhollow bram_net
+  say - - *Bram's net. It has been mended many times, and it has never caught anything. It is knitted out of very soft wool.*
+
+event hollow_washing
+on look map_fernhollow washing
+  say - - *Washing. One small coat is nearly all pockets. Something in one of the pockets is still ticking.*
+
+event hollow_stone
+on look map_fernhollow old_stone
+  say - - *A carved block, where the cable from the temple comes in. A hand, a leaf, a hand. Somebody has hung a flowerpot on it, and it does not seem to mind.*
+
+event hollow_boots
+on look map_fernhollow boots
+  say - - *Boots on a porch, side by side, all muddy. One pair has been planted with thyme.*
+
+event hollow_table
+on look map_fernhollow supper_table
+if core_mistwood_awake
+  say - - *Bowls, bread, spoons, lamps. Nobody has a place of their own, so everybody has all of them.*
+
+event hollow_table_before
+on look map_fernhollow supper_table
+  say - - *A table for thirty. Four bowls are standing on it, close together.*
+
+event hollow_pot
+on look map_fernhollow cauldron
+if core_mistwood_awake
+  say - - *The pot on the cooking green is as big as a bathtub. It has not been empty since Mattie Plum was a girl.*
+
+event hollow_pot_before
+on look map_fernhollow cauldron
+  say - - *The pot on the cooking green is as big as a bathtub. It is still half full, and there are a great many clean bowls.*
+
+event hollow_kite
+on look map_fernhollow kite
+  say - - *A kite with a smile, stuck in a tree. It has been there for years. It is said to like the view.*
+
+event hollow_hammock
+on look map_fernhollow hammock
+  say - - *A hammock over nothing at all. It is still warm. Whoever was sleeping in it has walked off, probably without waking.*
+
+event hollow_curtain
+on look map_fernhollow fern_curtain
+if !kate_joined
+  say - - *Giant ferns grow right across the old road. Something small has made a hole in them, low down, and has used it often.*
+
+event hollow_curtain_kate
+on look map_fernhollow fern_curtain
+  say kate thoughtful There's nothing behind there.
+  say ellie neutral Kate.
+  say kate neutral There's nothing behind there *yet*.
