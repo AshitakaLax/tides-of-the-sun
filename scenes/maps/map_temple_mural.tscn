@@ -689,27 +689,6 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
-[node name="read_mural" type="Sprite2D" parent="Stands"]
-use_parent_material = true
-position = Vector2(192, 176)
-script = ExtResource("4")
-id = "read_mural"
-kind = "trigger"
-area = Rect2i(2, 10, 20, 1)
-words = Dictionary[String, String]({
-"dial": "",
-"sound": "",
-"way": "",
-"who": ""
-})
-numbers = Dictionary[String, int]({
-"reach": 0,
-"to_col": 0,
-"to_row": 0,
-"top": 0
-})
-states = PackedStringArray()
-
 [node name="mural" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(192, 80)

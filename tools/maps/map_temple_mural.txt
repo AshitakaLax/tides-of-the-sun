@@ -33,7 +33,6 @@ spawn from_well 19 6 down
 exit to_left 4 17 3 1 map_temple_left_hand from_mural
 exit to_right 17 17 3 1 map_temple_right_hand from_mural
 exit to_well 18 4 3 1 map_temple_well from_mural
-trigger read_mural 2 10 20 1
 
 stand mural 8 4 8 1 mural:dark if=!sun_key_legend
 stand mural 8 4 8 1 mural:lit if=sun_key_legend

@@ -196,7 +196,7 @@ on call
   box bottom
   say - - *Two hands hold the two halves of a golden sun. One of them is a Needle. The other one is a Face.*
   say kate neutral I know this one! It's my bedtime story! Shall I do it? I'll do it.
-  say kate neutral "Once there were people who built with the tide, and they were called the Tidewrights, and they made a key for the whole sea."
+  say kate neutral "Once there were people who built with the tide, and they were called the Tidewrights." "And they made a key for the whole sea."
   say kate neutral "It had a Needle that finds, and a Face that shelters. Whoever held it could tell the sea where to go, and the sea *went*."
   say kate thoughtful "And they looked at it for a long time. And they said, nobody should ever be able to do that all alone."
   say kate neutral "So they broke it. On purpose. And they gave one half to one friend, and one half to another."
@@ -344,7 +344,7 @@ on call
   camera 11 9 0.1
   music mus_high_ceiba
   fade in 0.8
-  say - - *High Ceiba, above the clouds: a long table, a great many people, and a list on the wall that says whose turn it is to do the gutters. Four of the keepers have carried the core up in a blanket.*
+  say - - *High Ceiba, above the clouds. There is a long table, there are a great many people, and a list says whose turn it is to do the gutters. Four of the keepers have carried the core up in a blanket.*
   say keeper_amaro - They broke their own key. You saw the wall. People want it to be a prophecy. It's a maintenance record. "Do not mend this. We meant it."
   say tessa neutral And the *core?* Is that a part of it?
   say keeper_amaro - The core's what keeps the hill warm. Your ship needs something that holds, I'm told, and ours has done nothing but hold since before there were chairs.
@@ -359,7 +359,7 @@ on call
   sound light_beam
   say ellie neutral *The compass is warm. Ellie opens the lid and holds it out.* Would you say something to it? It keeps voices. Only the once.
   walk keeper_amaro 10 9 40
-  music mus_core
+  music -
   say keeper_amaro - The young ones asked before they touched. Remember that they asked.
   flag voice_mistwood
   flag core_mistwood_lent
@@ -406,7 +406,7 @@ if core_mistwood_lent,!used:supper
   say ellie bright_smile Oh, tell *that* one!
   look caelen ellie
   say caelen embarrassed I'd practiced for nine days. I was going to say, "A Warden stands with the Wellkeeper," and bow. I'd done it in front of a mirror. I'd done it in front of a *goat*.
-  say caelen neutral And there she was, in the middle of the beach, with eleven people shouting and half of the pier coming down. And I bowed.
+  say caelen neutral And there she was, in the middle of the beach. Eleven people were shouting, and half of the pier was coming down. And I bowed.
   say caelen gentle_smile And I went over backward into a tide pool, with the shield on top. There was a crab in it. I said "I'm so sorry, is this yours?"
   sound cheer
   say npc_mattie_plum - And what did *she* say?

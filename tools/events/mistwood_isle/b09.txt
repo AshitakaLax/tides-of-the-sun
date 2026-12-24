@@ -117,14 +117,15 @@ once
   camera 15 17 1.4
   say - - *In the middle of the hall, on the one tile that nobody should sit on, sits a very small girl with a very large backpack. She is sharing a mango with something that has feathers and far too many teeth.*
   act kate talk_to_statue 1.2
-  say kate neutral ...and when it's finished being hot it's a whole *island*, and that's where islands come from, and you've been standing on one all this time! You should be *proud!*
+  say kate neutral ...and when it's finished being hot it's a whole *island!* That's where islands come from! You've been standing on one all this time! You should be *proud!*
   say - - *She is saying this to a statue. The statue, somehow, does look a little proud.*
   say ellie neutral Hello?
   emote kate surprise
   look kate left
   say kate amazed *PEOPLE!*
   act kate arms_up_cheer 1.0
-  say kate neutral Hi! I'm Kate, this is Biscuit, he's a velociraptor, he's a baby, don't step on that tile, what's your dog's name, can I pet both of them?
+  say kate neutral Hi! I'm Kate, this is Biscuit, he's a velociraptor, he's a baby,
+  say kate neutral don't step on that tile, what's your dog's name, can I pet *both* of them?
   say ellie bright_smile That's Champ, and she's Sophie, and I'm...
   walk kate 17 13 90
   say kate eyes_shut_laugh Ellie, it's on your basket! And you've got a *shield*, and you've got *ribbons*, are they for anything? What's your name? What's *your* name?
@@ -143,7 +144,7 @@ once
   walk kate 14 11 80
   look kate down
   say ellie worried Kate, isn't it dangerous in here? There are things outside, all full of sparks.
-  say kate neutral They're only *grumpy*. It's because of the hum. The big amber in the middle's asleep, and it's having a bad dream, and it goes all down the cables. I'd have gone and hugged it, but there are two doors, and there's one of *me*.
+  say kate neutral They're only *grumpy*. It's because of the hum. The big amber in the middle's asleep. It's having a bad dream, and that goes all down the cables. I'd have gone and hugged it, but there are two doors, and there's one of *me*.
   say tessa determined There's *seven* of us now.
   say kate amazed Can I come? Can I *come?* Have you got a ship? Does it go past Mount Ignis? It's the biggest, coolest volcano ever and I've drawn it four hundred times!
   say ellie bright_smile It might. We go where the needle goes. But somebody has to say that you may.

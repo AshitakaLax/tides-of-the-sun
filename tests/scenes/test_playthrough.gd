@@ -63,7 +63,7 @@ func test_the_story_with_every_quest() -> void:
 	await _two_teams(player, true)
 	await _to_the_reef_keel(player, true)
 	_check_end(player, "b10", 48)
-	# The drained channel of the Old Waterworks belongs to a quest of milestone 5.
+	# The drained channel of the Old Waterworks belongs to a quest of milestone 4.
 	_check_everything_seen(player, "mistwood_isle", ["ch_hc_02"])
 
 

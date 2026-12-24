@@ -913,7 +913,7 @@ script = ExtResource("4")
 id = "siphon_running"
 kind = "stand"
 area = Rect2i(12, 8, 2, 1)
-condition = "!core_mistwood_awake"
+condition = "!used:siphon_mistwood"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -942,7 +942,7 @@ script = ExtResource("4")
 id = "siphon_broken"
 kind = "stand"
 area = Rect2i(12, 8, 2, 1)
-condition = "core_mistwood_awake"
+condition = "used:siphon_mistwood"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

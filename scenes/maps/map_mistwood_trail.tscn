@@ -1195,6 +1195,63 @@ script = ExtResource("4")
 id = "hollow_tree"
 kind = "prop"
 area = Rect2i(20, 18, 3, 1)
+condition = "!used:hollow_note"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray("empty", "note")
+corner = Vector2(0, 2400)
+
+[node name="hollow_tree2" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(344, 304)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-32, -80)
+region_enabled = true
+region_rect = Rect2(0, 2480, 64, 80)
+script = ExtResource("4")
+id = "hollow_tree"
+kind = "prop"
+area = Rect2i(20, 18, 3, 1)
+condition = "used:hollow_note,!used:hollow_empty"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray("empty", "note")
+corner = Vector2(0, 2400)
+
+[node name="hollow_tree3" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(344, 304)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-32, -80)
+region_enabled = true
+region_rect = Rect2(0, 2400, 64, 80)
+script = ExtResource("4")
+id = "hollow_tree"
+kind = "prop"
+area = Rect2i(20, 18, 3, 1)
+condition = "used:hollow_empty"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

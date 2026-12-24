@@ -57,7 +57,7 @@ if party:kate
   option still Stand quite still and let it look
   option leave Out of the way, quickly
   label still
-  say - - *Nobody moves. The snake goes once around Kate's boots and once around Sophie, if she is there, and then it ties itself into a neat bow and goes to sleep.*
+  say - - *Nobody moves. The snake goes once around Kate's boots, and thinks. Then it ties itself into a neat bow and goes to sleep.*
   befriend
   end
   label grab

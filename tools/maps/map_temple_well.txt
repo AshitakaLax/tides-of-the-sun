@@ -41,8 +41,8 @@ stand cradle_asleep 12 8 2 1 cradle:asleep if=!core_mistwood_awake
 stand cradle_awake 12 8 2 1 cradle:awake if=core_mistwood_awake,!core_mistwood_lent
 stand cradle_light 12 8 2 1 cradle_light if=core_mistwood_awake,!core_mistwood_lent
 stand cradle_empty 12 8 2 1 cradle:empty if=core_mistwood_lent
-stand siphon_running 12 8 2 1 siphon:running if=!core_mistwood_awake
-stand siphon_broken 12 8 2 1 siphon:broken if=core_mistwood_awake
+stand siphon_running 12 8 2 1 siphon:running if=!used:siphon_mistwood
+stand siphon_broken 12 8 2 1 siphon:broken if=used:siphon_mistwood
 look siphon_mark 12 9 2 1
 look amber_pool 15 9 2 1
 stand vines_0 5 4 2 1 vines_left:against if=!core_mistwood_awake

@@ -87,7 +87,9 @@ look mango_ledge 33 34 1 1
 trigger distant_voice 31 25 4 1
 look long_way_down 27 26 2 1
 // The hollow tree and the room for its scene.
-prop hollow_tree 20 18 3 1 hollow_tree:empty
+prop hollow_tree 20 18 3 1 hollow_tree:empty if=!used:hollow_note
+prop hollow_tree 20 18 3 1 hollow_tree:note if=used:hollow_note,!used:hollow_empty
+prop hollow_tree 20 18 3 1 hollow_tree:empty if=used:hollow_empty
 trigger hollow_tree_scene 13 20 1 4
 prop clearing_seat 27 19 1 1 stump_seat
 flat clearing_moss 23 24 4 2 moss_patch

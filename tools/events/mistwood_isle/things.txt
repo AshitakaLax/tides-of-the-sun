@@ -377,7 +377,7 @@ on look map_mossy_valley mother_home
 
 event grove_prints
 on look map_berry_grove tiny_footprints
-  say - - *Footprints with three toes lead to the red bush, to the blue bush, to the gold one, and then, much closer together, to a quiet corner.*
+  say - - *Footprints with three toes lead to the red bush, the blue bush and the gold one. Then, much closer together, they lead to a quiet corner.*
 
 event grove_spring
 on look map_berry_grove spring_bubbles
@@ -461,7 +461,7 @@ on look map_fernhollow hat_rack
 
 event hollow_drums
 on look map_fernhollow drums
-  say - - *A drum made of a log, for calling everybody to supper, and next to it a very small one, for calling somebody very small.*
+  say - - *A drum made of a log, for calling everybody to supper. Next to it stands a very small one, for calling somebody very small.*
 
 event hollow_labels
 on look map_fernhollow plant_labels

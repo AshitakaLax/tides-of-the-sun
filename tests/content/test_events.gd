@@ -4,6 +4,7 @@ extends TestCase
 
 const MapText := preload("res://tools/maps/map_text.gd")
 const HOME: Array = ["b01", "b02", "b03", "b04", "b05"]
+const SAILING: Array = ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08"]
 ## The states of the story as finished beats, quest steps and used things.
 const MOMENTS: Array[Dictionary] = [
 	{"name": "before the Static", "beats": []},
@@ -35,6 +36,14 @@ const MOMENTS: Array[Dictionary] = [
 	{"name": "after b08, all quests", "beats": HOME + ["b06", "b07", "b08"], "used": ["lanterns_proud"],
 			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5, "sq_great_canopy_race": 4,
 			"sq_clockwork_parrot_chorus": 5}},
+	{"name": "after b09", "beats": SAILING + ["b09"], "used": ["cable_mended"], "dials": {"ship_at": 3}},
+	{"name": "before the farewell supper", "beats": SAILING + ["b09", "b10"], "dials": {"ship_at": 3}},
+	{"name": "after b10", "beats": SAILING + ["b09", "b10"], "used": ["supper"], "dials": {"ship_at": 3}},
+	{"name": "walking the raptors home", "beats": SAILING + ["b09", "b10"], "used": ["supper"],
+			"quests": {"sq_dino_sitting_duty": 3}},
+	{"name": "after b10, all quests", "beats": SAILING + ["b09", "b10"], "used": ["supper"],
+			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5, "sq_great_canopy_race": 4,
+			"sq_clockwork_parrot_chorus": 5, "sq_dino_sitting_duty": 5}},
 ]
 
 var _known: Dictionary[String, Array] = {}
