@@ -31,9 +31,9 @@ TTTTT,,,,,,,,,,,,,,,,,,,,,,,,::,,-----TT
 TTTTTy,::::::::::::::::::::::::,,-----TT
 TTTTTT,::::::::::::::::::::::::,,-----TT
 TTTTTT,::,,,,,,,,,,,,,,,,,,,,,,,,TTTTTTT
-TTTTTT,::,;,,,yy,,,,,T,,,,,,yy,y,,TTTTTT
-TTTTTT,::,,,TTT,,,,,TTyyyyTTfyTTyTTTTTTT
-TTTTTT,::,,yTT-------TTTTTTTTTTTTTTTTTTT
+TTTTTT,::,;,TTTTTTTTTT,,i,,,yy,y,,TTTTTT
+TTTTTT,::,yTTTTTTTTTTTTTTyTTfyTTyTTTTTTT
+TTTTTT,::,iTTT-------TTTTTTTTTTTTTTTTTTT
 TTTTTT,::,,,TT-------TTTTTTTTTTTTTTTTTTT
 T-----,::,,yi,,,,,,,,,yyTTTTTTTTTTTTTTTT
 T-----,::,,,,,,,,,,,,,,,TTTTTTTTTTTTTTTT
@@ -54,7 +54,7 @@ exit to_fernhollow 19 39 3 1 map_fernhollow from_valley
 exit to_grove 3 0 5 1 map_berry_grove from_valley if=sq_dino_sitting_duty_done
 prop fern_curtain 3 5 5 1 fern_curtain if=!sq_dino_sitting_duty_done
 stand curtain_open 3 5 5 1 fern_curtain:parted if=sq_dino_sitting_duty_done
-trigger mother_scene 26 11 1 5
+trigger mother_scene 26 8 1 8
 // What makes small raptors curious, in the order of the walk.
 stand butterflies_1 16 30 2 1 butterflies
 look butterfly_corner 16 30 2 1
@@ -78,8 +78,8 @@ look big_footprint 22 13 3 2
 flat footprints_4 15 23 3 2 tracks
 prop nest_1 10 5 3 1 nest
 prop nest_2 14 5 3 1 nest_b
-prop nest_guard 9 13 2 1 waystone_b
-stand nest_guard_light 9 13 2 1 waystone_b_lights
+prop nest_guard 18 4 2 1 waystone_b
+stand nest_guard_light 18 4 2 1 waystone_b_lights
 look warm_spring 33 20 1 3
 stand steam_1 35 20 2 1 steam
 stand steam_2 35 24 2 1 steam
@@ -145,21 +145,23 @@ stand canopy_d_7 39 26 1 1 canopy_d
 stand canopy_d_8 0 13 1 1 canopy_d
 stand canopy_d_9 39 20 1 1 canopy_d
 stand canopy_d_10 4 15 1 1 canopy_d
+stand canopy_d_11 17 27 1 1 canopy_d
 stand palm_top_4 0 21 1 1 palm_top
 stand palm_top_5 36 38 1 1 palm_top
-stand canopy_d_11 35 29 1 1 canopy_d
+stand canopy_d_12 35 29 1 1 canopy_d
 stand canopy_b_3 38 30 2 1 canopy_b
-stand canopy_d_12 38 6 1 1 canopy_d
-stand canopy_d_13 28 0 1 1 canopy_d
+stand canopy_d_13 38 6 1 1 canopy_d
+stand canopy_d_14 28 0 1 1 canopy_d
 stand palm_top_6 3 18 1 1 palm_top
-stand canopy_d_14 26 34 1 1 canopy_d
-stand canopy_d_15 22 29 1 1 canopy_d
-stand canopy_d_16 0 23 1 1 canopy_d
-stand canopy_d_17 11 0 1 1 canopy_d
-stand canopy_d_18 18 0 1 1 canopy_d
-stand canopy_d_19 39 24 1 1 canopy_d
-stand canopy_d_20 39 35 1 1 canopy_d
-stand canopy_d_21 39 12 1 1 canopy_d
-stand canopy_d_22 32 33 1 1 canopy_d
-stand canopy_d_23 26 32 1 1 canopy_d
-stand canopy_d_24 31 29 1 1 canopy_d
+stand canopy_d_15 26 34 1 1 canopy_d
+stand canopy_d_16 22 29 1 1 canopy_d
+stand canopy_d_17 0 23 1 1 canopy_d
+stand canopy_d_18 11 0 1 1 canopy_d
+stand canopy_d_19 18 0 1 1 canopy_d
+stand canopy_d_20 12 28 1 1 canopy_d
+stand canopy_d_21 39 24 1 1 canopy_d
+stand canopy_d_22 39 35 1 1 canopy_d
+stand canopy_d_23 39 12 1 1 canopy_d
+stand canopy_d_24 32 33 1 1 canopy_d
+stand canopy_d_25 26 32 1 1 canopy_d
+stand canopy_d_26 31 29 1 1 canopy_d
