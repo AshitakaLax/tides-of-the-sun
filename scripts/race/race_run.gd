@@ -33,17 +33,17 @@ const COURSE: Array[Array] = [
 	# The first patched one: jump over it.
 	["bad", 4, 5], ["roof", 10, 5], ["gap", 3, 0], ["roof", 7, 6], ["gap", 3, 0], ["roof", 7, 7], ["gap", 2, 0], ["roof", 9, 5],
 	# Patched first, striped behind it: a long jump.
-	["bad", 3, 4], ["good", 4, 4], ["gap", 3, 0], ["roof", 10, 6], ["gap", 4, 0], ["roof", 8, 6],
+	["bad", 4, 4], ["good", 4, 4], ["gap", 3, 0], ["roof", 10, 6], ["gap", 4, 0], ["roof", 8, 6],
 	# Striped first, patched behind it: a short one.
 	["gap", 1, 0], ["good", 4, 4], ["bad", 4, 4], ["roof", 11, 5], ["gap", 2, 0], ["roof", 5, 6], ["gap", 2, 0], ["roof", 5, 7],
 	["gap", 2, 0], ["roof", 5, 6], ["gap", 4, 0], ["roof", 9, 5],
 	["parcels", 36, 5],
 	["gap", 3, 0], ["roof", 8, 5], ["good", 4, 4], ["gap", 2, 0], ["good", 4, 5], ["gap", 2, 0], ["roof", 9, 7],
 	["gap", 4, 0], ["roof", 8, 5], ["bad", 4, 5], ["roof", 6, 5], ["bad", 4, 5], ["roof", 8, 5], ["gap", 3, 0], ["roof", 6, 6],
-	["bad", 3, 5], ["good", 4, 5], ["bad", 3, 5], ["roof", 10, 6], ["gap", 4, 0], ["roof", 6, 5], ["gap", 4, 0], ["roof", 6, 5],
+	["bad", 4, 5], ["good", 4, 5], ["bad", 4, 5], ["roof", 10, 6], ["gap", 4, 0], ["roof", 6, 5], ["gap", 4, 0], ["roof", 6, 5],
 	["gap", 1, 0], ["good", 4, 3], ["gap", 2, 0], ["good", 4, 4], ["gap", 2, 0], ["good", 4, 5], ["gap", 2, 0], ["roof", 12, 6],
 	["gap", 1, 0], ["good", 4, 5], ["bad", 4, 5], ["roof", 7, 6], ["gap", 3, 0], ["roof", 5, 7], ["gap", 4, 0], ["roof", 8, 5],
-	["bad", 3, 4], ["good", 4, 4], ["gap", 3, 0], ["roof", 8, 6],
+	["bad", 4, 4], ["good", 4, 4], ["gap", 3, 0], ["roof", 8, 6],
 	["gap", 3, 0], ["roof", 8, 4], ["bad", 4, 4], ["roof", 6, 4], ["gap", 2, 0], ["roof", 24, 3],
 ]
 
@@ -192,13 +192,18 @@ func _slip() -> void:
 ## She comes up at the next roof.
 func _climb_up() -> void:
 	climbing = 0.0
+	place = way_up()
+	on_ground = true
+	fall = 0.0
+	happened.emit("up", place)
+
+
+## Where whoever fell gets back on a roof.
+func way_up() -> Vector2:
 	for piece: Piece in pieces:
 		if piece.kind in ["roof", "parcels"] and piece.right > place.x + TILE * 2:
-			place = Vector2(maxf(piece.left + 8.0, place.x), piece.top)
-			on_ground = true
-			fall = 0.0
-			happened.emit("up", place)
-			return
+			return Vector2(maxf(piece.left + 8.0, place.x), piece.top)
+	return place
 
 
 ## One parcel after another falls out of the bag while she runs. A press stops her for a moment and

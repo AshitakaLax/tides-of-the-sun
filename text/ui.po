@@ -477,3 +477,36 @@ msgstr "Something nests behind the tangle. Try it again."
 
 msgid "goal.sq_missing_bone_cracker.4"
 msgstr "Tell Tilde in the old mill that the water is back."
+
+msgid "chart.here"
+msgstr "The ship lies here."
+
+msgid "chart.sail"
+msgstr "Set sail for this island?"
+
+msgid "chart.later"
+msgstr "The story goes on there in the next version of the game."
+
+msgid "bells.listen"
+msgstr "Listen..."
+
+msgid "bells.repeat"
+msgstr "Now you. Play it back in the same order."
+
+msgid "bells.wrong"
+msgstr "The bird shakes its head. Once more!"
+
+msgid "bells.leave"
+msgstr "Leave it for now"
+
+msgid "race.leave"
+msgstr "Stop"
+
+msgid "race.how"
+msgstr "Press or tap to jump, hold for a long jump. Striped awnings bounce, patched ones tear!"
+
+msgid "race.catch"
+msgstr "Quillon's bag tore! Press to send a critter after each parcel."
+
+msgid "race.time"
+msgstr "{time} seconds!"
