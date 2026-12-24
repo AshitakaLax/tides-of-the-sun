@@ -91,37 +91,35 @@ bbbbba....
 bbbba.....
 """)
 TAIL_TWITCH = ("""
-W.....g.g.
-.W...ghghg
-.....hgghg
-W.....gbh.
-.W...cba..
-....cbba..
-..cbbba...
-.cbbbbba..
-....cbbba.
-......bbba
-.....cbba.
-...ccbba..
-..cbba....
-bbbba.....
-bbba......
+.g.g..W.....
+ghghg..W....
+.hgghb.W....
+..ghbbb.....
+....abbbb...
+......abbbb.
+.......cbbba
+....ccbbba..
+..cbbbba....
+..cbbbb.....
+...abbbbbb..
+......abbbbb
+.........bbb
+........bbbb
 """, """
-..........
-...g.g....
-..ghghg.W.
-..hgghg..W
-...hgba.W.
-....bbba.W
-....cbba..
-..cbbbba..
-....cbbba.
-......bbba
-.....cbba.
-...ccbba..
-..cbba....
-bbbba.....
-bbba......
+............
+.W......g.g.
+W......ghghg
+W.....bhggh.
+.W...bbbgh..
+...cbbbb....
+..cbbb......
+..abbbbb....
+....abbbbbb.
+........bbba
+........cbba
+......cbbbb.
+.......bbbbb
+........bbbb
 """)
 TAIL_CURL = ("""
 ...ccbb...
@@ -207,7 +205,7 @@ MANGO = ("""
 ...06.
 ..566.
 """)
-MARKS = {"W": "#fffaf0", "q": RAMP["jungle_bark"][0], "r": RAMP["jungle_bark"][2], "z": RAMP["cable_cyan"][3], "Z": RAMP["cable_cyan"][2],
+MARKS = {"W": "#fffaf0", "q": RAMP["jungle_bark"][2], "r": RAMP["jungle_bark"][3], "z": RAMP["cable_cyan"][3], "Z": RAMP["cable_cyan"][2],
          "4": RAMP["amber_glow"][3], "5": RAMP["amber_glow"][2], "6": RAMP["hearth"][2], "7": RAMP["fern"][2], "0": RAMP["cream"][3]}
 
 
@@ -238,8 +236,13 @@ def baby(name: str, state: str, i: int) -> np.ndarray:
         layers = [layer(saurians.TAILS["level"], ink, 13, 8 - up + i % 2), pixel.move(layer(legs, ink, 6, 0, foot=True), 0, -max(up - 1, 0)),
                   layer(body, ink, 4, 10 - up), layer(face(name, "glad", "open"), ink, 1, 4 - up + (i == 0), line=True)]
         return pixel.stack(layers, LINE)
+    if state == "tail_twitch":
+        # Flat on the ground like a cat behind a bush, with a tail like a flash of lightning.
+        layers = [layer(TAIL_TWITCH[i % 2], ink, 11, 1), layer(CROUCHED_LEGS, ink, 9, 0, foot=True), layer((saurians.FAT if fat else saurians.BODY)["left"], ink, 6, 12),
+                  layer(CROUCHED_LEGS, ink, 9, 0, foot=True), layer(face(name, "open", jaw), ink, 1, 13, line=True)]
+        return pixel.stack(layers, LINE)
     # Everything else is done sitting down, so that only the tail and the face talk.
-    tail, at = {"tail_up": (TAIL_UP[i // 2], (13, 2)), "tail_twitch": (TAIL_TWITCH[i % 2], (14, 5)), "tail_curl": (TAIL_CURL[i // 2], (13, 7))}.get(
+    tail, at = {"tail_up": (TAIL_UP[i // 2], (13, 2)), "tail_curl": (TAIL_CURL[i // 2], (13, 7))}.get(
         state, (TAIL_REST[i // 2], (13, 17 + i // 2)))
     nod = 0
     if state == "sit":
@@ -249,8 +252,7 @@ def baby(name: str, state: str, i: int) -> np.ndarray:
     elif state == "eat":
         eye, jaw, nod = "glad" if i else ("glad" if name == "toast" else "open"), "open" if i in (0, 2) else "shut", (1, 2, 1, 2)[i]
     elif state.startswith("tail"):
-        eye = {"tail_up": "open", "tail_twitch": "open", "tail_curl": "glad"}[state]
-        nod = {"tail_up": -1, "tail_twitch": 1, "tail_curl": 0}[state]
+        eye, nod = ("open", -1) if state == "tail_up" else ("glad", 0)
     rest = layer(tail, ink, *at)
     layers = [rest, layer(SITTING["fat" if fat else "slim"], ink, 3, 12), layer(face(name, eye, jaw), ink, 1, 5 + nod, line=True)]
     if state == "eat":
