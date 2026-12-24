@@ -58,7 +58,7 @@ func test_every_page_has_what_the_player_needs() -> void:
 		menu.show_page(page)
 		await tree.process_frame
 		var words := " ".join(_texts(menu))
-		check(not words.contains("menu.") and not words.contains("journal."), "%s has no missing text: %s" % [page, words])
+		check(not words.contains("menu.") and not words.contains("journal.") and not words.contains("goal."), "%s has no missing text: %s" % [page, words])
 		if page == "journal":
 			check(words.contains(Content.quest("sq_runaway_shell_bots").display_name), "the journal names the quest: " + words)
 		if page == "status":

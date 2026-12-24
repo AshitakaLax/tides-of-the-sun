@@ -499,6 +499,33 @@ msgstr "Something nests behind the tangle. Try it again."
 msgid "goal.sq_missing_bone_cracker.4"
 msgstr "Tell Tilde in the old mill that the water is back."
 
+msgid "goal.sq_great_canopy_race.0"
+msgstr "Quillon wants to race Tessa. The courier waits at Teapot Plaza."
+
+msgid "goal.sq_great_canopy_race.1"
+msgstr "Race Quillon over the roofs. The ferry leaves after 75 seconds."
+
+msgid "goal.sq_great_canopy_race.2"
+msgstr "Three parcels are falling. Help Quillon before you run on."
+
+msgid "goal.sq_great_canopy_race.3"
+msgstr "Bring the jar to Hanna Teague at the ferry."
+
+msgid "goal.sq_clockwork_parrot_chorus.0"
+msgstr "Hear what Professor Chime has to say in the Bell Tower."
+
+msgid "goal.sq_clockwork_parrot_chorus.1"
+msgstr "The first note flew to the docks. It sits on something by the fish crates that pinches."
+
+msgid "goal.sq_clockwork_parrot_chorus.2"
+msgstr "The second note is somewhere in the Dyers' street. Stand still and listen."
+
+msgid "goal.sq_clockwork_parrot_chorus.3"
+msgstr "The third note went into the Guild Hall, and it is learning new words."
+
+msgid "goal.sq_clockwork_parrot_chorus.4"
+msgstr "Bring the three notes to the top of the Bell Tower."
+
 msgid "chart.here"
 msgstr "The ship lies here."
 

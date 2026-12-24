@@ -32,6 +32,10 @@ func test_everything_of_a_closed_milestone_is_in_the_game() -> void:
 		for id: String in Progress.assigned(milestone):
 			check(_is_in_the_game(id), "%s of milestone %d is not in the game" % [id, milestone])
 			looked += 1
+			if Content.has("quests", id):
+				for step: int in Content.quest(id).steps.size():
+					var goal := "goal.%s.%d" % [id, step]
+					check(tr(goal) != goal, "the journal has no words for %s" % goal)
 	check(looked > 0 or not states.values().has("done"), "ids were looked at")
 	check(not _is_in_the_game("mus_theme_kate"), "something of a later milestone is not found")
 	check(not _is_in_the_game("b09"), "nor is its beat")
