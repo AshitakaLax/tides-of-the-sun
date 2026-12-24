@@ -49,7 +49,7 @@ def buildings(page: CityPage) -> None:
         day, lights = both(paint)
         page.thing(name, day)
         page.light(name + "_lit", lights)
-    page.light("tower_tribute", things.tower_tribute(0))
+    page.light("tower_tribute", things.tower_tribute())
     for columns, look in ((7, "coral"), (6, "mint"), (7, "cream"), (4, "rose")):
         day, lights = both(market.roof_front, columns, look)
         page.thing("roof_front_" + look, day)
@@ -84,6 +84,8 @@ def square(page: CityPage) -> None:
     page.thing("courtyard", market.courtyard())
     page.thing("rooftops", market.rooftops("a"))
     page.thing("rooftops_b", market.rooftops("b"))
+    page.thing("rooftops_half", market.rooftops("a")[:, :64])
+    page.thing("rooftops_b_half", market.rooftops("b")[:, :64])
     for name in ("fruit", "fish", "brass", "cloth"):
         stall = getattr(market, "stall_" + name)
         page.thing("stall_" + name, [[stall(False)], [stall(True)]], ["lively", "neat"])

@@ -21,22 +21,19 @@ def lamp_post(night: bool) -> np.ndarray:
     return f.done([f.limb([(8, 60), (8, 12)], [2.6, 2], "iron"), f.limb([(4, 16), (12, 16)], [1.6, 1.6], "iron"), f.limb([(8, 61), (8, 57)], [6, 4], "iron"), head], (10, 62, 7, 1.8))
 
 
-def tower_tribute(frame: int) -> np.ndarray:
-    """What the city put on its tower once the birds sang again: a ring of glass feathers full of light."""
-    f = Town(3, 2)
+def tower_tribute() -> np.ndarray:
+    """What the city put on its tower once the birds sang again: feathers of glass around the clock,
+    full of light. As tall as from the clock down to the door, so that it lies on the tower."""
+    f = Town(5, 10)
     img = f.blank()
-    p, c, a = RAMP["neon_pink"], RAMP["neon_cyan"], AMBER
-    for k in range(9):
-        angle = np.radians(200 + k * 17.5)
-        reach = 15 + (k + frame) % 3 * 2
-        r = (p, c, a)[k % 3]
-        for d in range(7, reach):
-            x, y = int(24 + d * 1.25 * np.cos(angle)), int(15 + d * np.sin(angle))
-            pixel.put(img, x, y, r[3] if d % 4 else r[4])
-            pixel.put(img, x + 1, y, r[2])
-    for x, y in ((24, 1), (13, 5), (35, 5)):
-        if (x + frame) % 2:
-            pixel.put(img, x, y, a[4])
+    ramps = (RAMP["neon_pink"], RAMP["neon_cyan"], AMBER)
+    for k in range(18):
+        angle, r, long_ = np.radians(k * 20 - 90), ramps[k % 3], 23 if k % 2 else 28
+        for d in range(18, long_):
+            x, y = round(40 + d * 1.1 * np.cos(angle)), round(18 + d * np.sin(angle) * 0.95)
+            if 0 <= y < 60:
+                pixel.put(img, x, y, r[4] if d == long_ - 1 else r[3])
+                pixel.put(img, x + 1, y, r[2])
     return img
 
 

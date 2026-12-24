@@ -366,7 +366,7 @@ def rooftops(side: str) -> np.ndarray:
         layers += [f.chimney(20, 2, 8, 14), f.tiles(-6, 58, 8, 50, 6), f.tiles(62, 134, 14, 52, 10), f.chimney(100, 4, 8, 16),
                    f.grid("..33.\n..3kb\n2333.\n.223.\n..1..", {"2": RAMP["steel"][2], "3": WHITE[3], "1": RAMP["steel"][1], "k": RAMP["wood"][0], "b": RAMP["coral_gold"][2]}, 84, 9)]
     else:
-        layers += [f.tiles(-8, 38, 14, 52, 6), f.tiles(42, 100, 6, 50, 9), f.chimney(76, 0, 8, 14), f.tiles(104, 140, 12, 52, 7),
+        layers += [f.tiles(-8, 38, 14, 52, 6), f.tiles(42, 100, 6, 50, 9), f.chimney(76, 0, 8, 14), f.tiles(104, 150, 8, 50, 7),
                    f.creeper([(40, 26, 5), (39, 35, 5), (42, 43, 5)], "coral_gold", 2)]
     return f.done(layers)
 
@@ -532,8 +532,8 @@ c...o............o.o..o.
 
 
 def neon(name: str, on: bool) -> np.ndarray:
-    """A sign of bent glass tubes. The dark one is always there, the light is an object of its own."""
-    f = Town(2, 2)
+    """A sign of bent glass tubes on a pole. The dark one is always there, the light is an object of its own."""
+    f = Town(2, 3)
     first, rows = NEON[name]
     second = "neon_cyan" if first == "neon_pink" else "neon_pink"
     tube = f.blank()
@@ -542,7 +542,7 @@ def neon(name: str, on: bool) -> np.ndarray:
         for dx, ch in enumerate(row):
             if ch != ".":
                 r = RAMP[spots[ch]]
-                x, y = 4 + dx, 9 + dy
+                x, y = 4 + dx, 6 + dy
                 pixel.put(tube, x, y, r[3] if on else blend(r[1], IRON[2], 0.45))
                 if on and tube[y + 1, x, 3] == 0:
                     pixel.put(tube, x, y + 1, r[2])
@@ -557,11 +557,9 @@ def neon(name: str, on: bool) -> np.ndarray:
         pixel.over(halo, tube)
         return halo
     plate = f.blank()
-    pixel.rect(plate, 1, 6, 30, 18, RAMP["hair_black"][1])
-    pixel.rect(plate, 1, 6, 30, 1, RAMP["hair_black"][2])
-    pixel.rect(plate, 6, 0, 1, 6, IRON[2])
-    pixel.rect(plate, 25, 0, 1, 6, IRON[2])
-    return f.done([f.layer(plate), tube])
+    pixel.rect(plate, 1, 3, 30, 18, RAMP["hair_black"][1])
+    pixel.rect(plate, 1, 3, 30, 1, RAMP["hair_black"][2])
+    return f.done([f.limb([(16, 46), (16, 20)], [3, 2.6], "iron"), f.limb([(16, 46), (16, 44)], [7, 4], "iron"), f.layer(plate), tube], (18, 46.6, 8, 1.4))
 
 
 def neon_edge(ramp: str) -> np.ndarray:
@@ -579,9 +577,13 @@ def neon_edge(ramp: str) -> np.ndarray:
 
 
 def light_pool(ramp: str) -> np.ndarray:
-    """Light on wet cobbles: only the heads of the stones catch it, fewer toward the rim."""
+    """Light on wet cobbles: only the heads of the stones catch it, fewer toward the rim. A lamp's own
+    pool is smaller and warmer than that of the tubes."""
     f = Town(5, 3)
     r, img = RAMP[ramp], f.blank()
+    warm = ramp == "amber"
+    if warm:
+        r = [r[0], blend(r[1], r[2], 0.4), blend(r[2], r[3], 0.5), r[4]]
     far = np.hypot((f.xx + 0.5 - 40) / 40, (f.yy + 0.5 - 24) / 24)
     for row in range(12):
         starts = ((0, 5, 11), (3, 8, 13), (1, 6, 12), (4, 10, 14))[row % 4]
@@ -592,7 +594,7 @@ def light_pool(ramp: str) -> np.ndarray:
                     continue
                 d = far[py + 1, px + 1]
                 dice = ((px * 13 + py * 7) % 17) / 17
-                if d + dice * 0.35 < 0.98:
+                if d + dice * 0.35 < (0.74 if warm else 0.98):
                     tone = r[2] if d < 0.42 else r[1]
                     pixel.rect(img, px, py, 3, 1, tone)
                     if d < 0.6:
