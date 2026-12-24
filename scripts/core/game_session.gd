@@ -16,6 +16,9 @@ var used: Dictionary[String, bool] = {}
 var dials: Dictionary[String, int] = {}
 ## Where the other team waits while the party is split: map, spawn, col, row and facing. Empty otherwise.
 var away: Dictionary = {}
+## Where the leader stands while the party is split: col, row and facing. A door between the two teams may
+## have closed since, so a spawn would not do.
+var spot: Dictionary = {}
 ## How dark a scene wants it, from 0 to 1. Null while no scene cares. Never saved.
 var scene_night: Variant = null
 var map: String = ""
@@ -31,6 +34,7 @@ func new_game() -> void:
 	used.clear()
 	dials.clear()
 	away.clear()
+	spot.clear()
 	scene_night = null
 	bag = Bag.new()
 	party = Party.new()
@@ -88,7 +92,7 @@ func save(slot: String) -> Error:
 		"party": party.to_save(), "bag": bag.to_save(), "flags": flags.keys(), "quest_steps": quest_steps.duplicate(),
 		"used": used.keys(), "dials": dials.duplicate(), "map": map, "spawn": spawn, "playtime": playtime,
 		"saved_at": Time.get_datetime_string_from_system(false, true),
-		"split": party.split_to_save(), "away": away.duplicate(),
+		"split": party.split_to_save(), "away": away.duplicate(), "spot": spot.duplicate(),
 	})
 
 
@@ -119,9 +123,12 @@ func load_save(slot: String) -> bool:
 	party = new_party
 	bag = new_bag
 	away.clear()
+	spot.clear()
 	if party.is_split():
-		away = {"map": str(waits["map"]), "spawn": str(waits.get("spawn", "")),
-				"col": int(waits.get("col", -1)), "row": int(waits.get("row", -1)), "facing": str(waits.get("facing", "down"))}
+		away = _place_from(waits)
+		away["map"] = str(waits["map"])
+		away["spawn"] = str(waits.get("spawn", ""))
+		spot = _place_from(data.get("spot"))
 	flags.clear()
 	for flag: Variant in data["flags"]:
 		flags[str(flag)] = true
@@ -141,3 +148,8 @@ func load_save(slot: String) -> bool:
 	spawn = str(data.get("spawn", ""))
 	playtime = float(data.get("playtime", 0.0))
 	return true
+
+
+static func _place_from(data: Variant) -> Dictionary:
+	var place: Dictionary = data if data is Dictionary else {}
+	return {"col": int(place.get("col", -1)), "row": int(place.get("row", -1)), "facing": str(place.get("facing", "down"))}

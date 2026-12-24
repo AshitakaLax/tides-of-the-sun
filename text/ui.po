@@ -61,6 +61,36 @@ msgstr "Salvager"
 msgid "speaker.villager_h"
 msgstr "Lady with a parasol"
 
+msgid "speaker.villager_i"
+msgstr "Labeler"
+
+msgid "speaker.villager_j"
+msgstr "Child under a leaf"
+
+msgid "speaker.villager_k"
+msgstr "Climber"
+
+msgid "speaker.villager_l"
+msgstr "Keeper with a broom"
+
+msgid "speaker.villager_m"
+msgstr "Gardener"
+
+msgid "speaker.raptor_mother"
+msgstr "Mother"
+
+msgid "speaker.raptor_biscuit"
+msgstr "Biscuit"
+
+msgid "speaker.raptor_crumb"
+msgstr "Crumb"
+
+msgid "speaker.raptor_toast"
+msgstr "Toast"
+
+msgid "speaker.dino_professor"
+msgstr "Professor"
+
 msgid "speaker.lantern_man"
 msgstr "Man with a lantern"
 
@@ -291,6 +321,36 @@ msgstr "Back"
 
 msgid "menu.go_on"
 msgstr "Go on"
+
+msgid "menu.teams"
+msgstr "Switch"
+
+msgid "teams.switch"
+msgstr "{name}'s team waits here: {place}. Press Switch to lead them."
+
+msgid "teams.hint"
+msgstr "Press a name to send them through the other door."
+
+msgid "teams.leader"
+msgstr "Ellie and Kate each lead a team."
+
+msgid "teams.full"
+msgstr "Four at most in one team."
+
+msgid "teams.few"
+msgstr "That team is too small. Three at least!"
+
+msgid "teams.left"
+msgstr "The Left Hand"
+
+msgid "teams.right"
+msgstr "The Right Hand"
+
+msgid "teams.go"
+msgstr "Go!"
+
+msgid "befriend.done"
+msgstr "They are {name}'s friends now. Everybody learned something: {xp} XP."
 
 msgid "status.stun"
 msgstr "Stunned"

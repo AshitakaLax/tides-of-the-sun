@@ -28,7 +28,7 @@ func follow(world: WorldScreen, reach: int) -> void:
 	visible = not world.is_busy() and GameSession.party.is_here("champ")
 	if not visible:
 		return
-	var here := world.ellie().cell()
+	var here := world.leader().cell()
 	var best := reach + 1
 	var found: MapThing = null
 	for thing: MapThing in world.map.things:

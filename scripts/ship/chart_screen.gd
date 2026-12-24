@@ -15,7 +15,7 @@ const PICKED: int = 2
 const ISLANDS: Dictionary[String, Array] = {
 	"verbena_cay": [Vector2(198, 158), "", "map_lantern_cove", "skiff"],
 	"port_brass": [Vector2(264, 108), "", "map_windrunner_berth", "from_ship"],
-	"mistwood_isle": [Vector2(336, 150), "windrunner_gained", "", ""],
+	"mistwood_isle": [Vector2(336, 150), "windrunner_gained", "map_mistwood_landing", "from_ship"],
 	"crownhaven_atoll": [Vector2(320, 58), "core_mistwood_lent", "", ""],
 	"starlight_shoals": [Vector2(402, 102), "core_crownhaven_lent", "", ""],
 	"obsidian_channel": [Vector2(408, 158), "ch_never_open", "", ""],

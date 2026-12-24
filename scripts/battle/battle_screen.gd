@@ -8,6 +8,10 @@ signal ended(result: String)
 const PARTY_SPOTS: Array[Vector2] = [Vector2(196, 145), Vector2(228, 152), Vector2(261, 159), Vector2(295, 166),
 		Vector2(186, 170)]
 const DOG_PILE := "res://assets/characters/%s/special_join_dog_pile.png"
+## Partners whom the picture of a Sea-Sync shows by itself, so nobody is seen twice.
+const IN_THE_EFFECT: Dictionary = {"zoomies": ["tessa", "champ"], "dino_stampede": ["sophie"]}
+## Seconds that one frame of an effect lasts when it fills the whole screen.
+const WHOLE_SECONDS: float = 0.1
 const CARGO := "res://assets/enemies/boss_crane_colossus_cargo.png"
 const CARGO_FRAME := Vector2i(32, 32)
 const ENEMY_SPOTS: Dictionary[int, Array] = {
@@ -49,6 +53,8 @@ var _groups: Array[EnemyGroup] = []
 var _how: Dictionary = {}
 var _showing: bool = false
 var _asked: Fighter
+## An ability whose blows land here and there: its effect is shown with each of them.
+var _each_blow: String = ""
 var _tries: int = 0
 
 
@@ -171,6 +177,7 @@ func _show_events(events: Array[BattleEvent]) -> void:
 		var event := events[i]
 		if event.kind == "act":
 			actors = [_views[event.who]]
+			_each_blow = ""
 			if event.note == "sync":
 				for partner: Fighter in battle.partners(event.id):
 					if partner != event.who:
@@ -219,7 +226,10 @@ func _show_act(event: BattleEvent, actors: Array[FighterView]) -> void:
 	if event.id == "cargo":
 		await _drop_cargo()
 	if event.target != null and event.note == "ability":
-		await _show_effect(event.id, event.target, Content.ability(event.id).target, Content.ability(event.id).element)
+		if Content.ability(event.id).target == "random_enemies":
+			_each_blow = event.id
+		else:
+			await _show_effect(event.id, event.target, Content.ability(event.id).target, Content.ability(event.id).element)
 	elif event.target != null and ["move", "repeat", "boss"].has(event.note):
 		await _show_effect(event.who.id, event.target, "one_enemy", event.who.attack_element)
 
@@ -241,8 +251,14 @@ func _show_sync(event: BattleEvent, actors: Array[FighterView]) -> void:
 		for actor: FighterView in actors:
 			actor.pose("attack", true)
 		await _pause(0.25)
+	# Some of them can be seen in the effect itself.
+	for actor: FighterView in actors:
+		if (IN_THE_EFFECT.get(event.id, []) as Array).has(actor.fighter.id):
+			actor.modulate.a = 0.0
 	if event.target != null:
 		await _show_effect(event.id, event.target, Content.sea_sync(event.id).target, "")
+	for actor: FighterView in actors:
+		actor.modulate.a = 1.0
 
 
 ## Crates, a barrel and an anchor, one for each who stands there.
@@ -277,6 +293,8 @@ func _show_event(event: BattleEvent, at_once: bool = false) -> void:
 	var view: FighterView = _views.get(event.target) if event.target != null else null
 	match event.kind:
 		"damage":
+			if _each_blow != "":
+				await _show_effect(_each_blow, event.target, "one_enemy", "")
 			var strong := event.amount * 5 >= event.target.stats["max_hp"]
 			Sound.play("hit_critical" if event.note == "weak" else "hit_heavy" if strong else "hit_light")
 			view.pose("hurt", true)
@@ -467,7 +485,7 @@ func _show_effect(id: String, target: Fighter, target_kind: String, element: Str
 		var whole := EffectSprite.new()
 		whole.position = Vector2(160, 120)
 		_field.add_child(whole)
-		await whole.play(id)
+		await whole.play(id, WHOLE_SECONDS)
 		return
 	var targets: Array[Fighter] = [target]
 	if not target_kind.begins_with("one_") and target_kind != "self":
