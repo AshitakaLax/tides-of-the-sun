@@ -310,7 +310,9 @@ MISTWOOD_PEOPLE: dict[str, list[str]] = {}
 _add(MISTWOOD_PEOPLE)
 MISTWOOD_ENEMIES: dict[str, list[str]] = {}
 _add(MISTWOOD_ENEMIES)
-MISTWOOD_EFFECTS: dict[str, list[str]] = {}
+MISTWOOD_EFFECTS: dict[str, list[str]] = {
+    "monkey": ["#3a2222", "#714630", "#a06b42", "#cb975c"],
+}
 _add(MISTWOOD_EFFECTS)
 FOREST: dict[str, list[str]] = {}
 _add(FOREST)
