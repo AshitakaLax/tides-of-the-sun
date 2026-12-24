@@ -1,0 +1,312 @@
+// Dino-Sitting Duty. villages/fernhollow.md section 9. Nobody fights anybody in it.
+// A number in `quest <id> <n>` is how many steps are done. While three are done the raptors walk behind
+// Kate (scripts/world/herd.gd), and the dial `herd` counts how many of them are close by.
+
+// ----- Three small thieves -----
+
+event dino_offer
+on talk npc_bram
+if core_mistwood_lent,used:supper,party:kate,!quest:sq_dino_sitting_duty>=0
+  say npc_bram - One quiet night. *One*. I had a sit-down. I'd just got the hang of it. And then this morning...
+  fade out 0.4
+  place npc_bram 20 25 left
+  place kate 18 25 right
+  place ellie 21 27 up
+  place champ 22 27 up
+  place sophie 19 27 up
+  place caelen 23 27 up
+  place tessa 17 27 up
+  place corin 24 26 left
+  place raptor_family-1 16 24 down
+  act raptor_family-1 biscuit_chew 0.1
+  place raptor_family-2 34 24 down
+  act raptor_family-2 crumb_chew 0.1
+  place raptor_family-3 27 31 down
+  act raptor_family-3 toast_chew 0.1
+  camera 24 28 0.1
+  music mus_theme_kate
+  fade in 0.4
+  sound raptor
+  say - - *Something small, with feathers, is hanging on to the cable by its teeth. It is having a wonderful time. So are the other two.*
+  say npc_bram - I've got a net. It's a *soft* net. I knitted it. Nobody'd be hurt, they'd just be somewhere *else*.
+  say kate fierce *No nets!* That's Biscuit! And that's Crumb, and that's Toast, and their teeth are *coming in!* You'd chew things, too!
+  say npc_bram - I did, I'm told. It was a chair.
+  quest sq_dino_sitting_duty 0
+  say kate neutral They only want something better to do. I'll sit them. I'm the best there is at dino-sitting. I'm the *only* one there is.
+  say caelen gentle_smile I should be glad to help. What does one do?
+  say kate neutral You throw a *stick*, Caelen.
+  quest sq_dino_sitting_duty 1
+  call dino_fetch
+
+event dino_fetch
+on call
+  tell The mark swings to and fro. Press *confirm* or tap to throw. The stick must land *well away* from the cable masts.
+  label biscuit
+  place kate 19 27 up
+  place raptor_biscuit 16 24 right
+  hide raptor_family-1
+  camera 20 28 0.5
+  label biscuit_again
+  fetch kate raptor_biscuit 19 25 5.5 biscuit_missed
+  say - - *Biscuit brings back the stick. He brings back most of it.*
+  say kate eyes_shut_laugh *Good* boy! One!
+  jump crumb
+  label biscuit_missed
+  say - - *Biscuit gets to the stick, looks at it, looks at the cable next to it, and makes his choice.*
+  say kate neutral Not by the *mast*, he thinks it's a side dish. Again!
+  place raptor_biscuit 16 24 right
+  jump biscuit_again
+  label crumb
+  place kate 31 27 up
+  place raptor_crumb 34 24 left
+  hide raptor_family-2
+  camera 30 28 0.8
+  label crumb_again
+  fetch kate raptor_crumb 31 25 5.5 crumb_missed
+  say - - *Crumb gets there first and sits down on the stick. It is hers now.*
+  say kate neutral Two! That counts! That's how she does it!
+  jump toast
+  label crumb_missed
+  say - - *Crumb comes back very quickly, with a small piece of cable. She seems to think it is a trade.*
+  place raptor_crumb 34 24 left
+  jump crumb_again
+  label toast
+  place kate 24 32 up
+  place raptor_toast 27 31 left
+  hide raptor_family-3
+  camera 24 33 0.8
+  label toast_again
+  fetch kate raptor_toast 24 30 5.5 toast_missed
+  say - - *Toast runs straight past the stick, falls over, and is delighted.*
+  say kate eyes_shut_laugh *Three!*
+  jump done
+  label toast_missed
+  say - - *Toast finds the cable again by falling over it.*
+  place raptor_toast 27 31 left
+  jump toast_again
+  label done
+  quest sq_dino_sitting_duty 2
+  call dino_mangoes
+
+event dino_mangoes
+on call
+  fade out 0.4
+  hide raptor_biscuit
+  hide raptor_crumb
+  hide raptor_toast
+  place raptor_family-1 19 25 down
+  act raptor_family-1 biscuit_sit 0.1
+  place raptor_family-2 21 25 down
+  act raptor_family-2 crumb_sit 0.1
+  place raptor_family-3 23 25 down
+  act raptor_family-3 toast_sit 0.1
+  place kate 21 27 up
+  place npc_bram 24 27 up
+  place ellie 19 28 up
+  place champ 18 28 up
+  place sophie 23 28 up
+  place caelen 25 28 up
+  place tessa 17 27 up
+  place corin 26 27 left
+  camera 21 29 0.1
+  fade in 0.4
+  say npc_bram - They've stopped. They've *stopped*. What do I do now?
+  say kate neutral Now they're hungry. Each of them likes a different mango, and you mustn't get it wrong, because they sulk. Watch the *tail*. Up is yes. A twitch is no. And curly is "maybe for pudding".
+  label biscuit
+  ask kate neutral Biscuit first! Hold one up. Which one?
+  option biscuit_green A green one
+  option biscuit_ripe A ripe one
+  option biscuit_squashed A squashed one
+  label biscuit_green
+  act raptor_family-1 biscuit_tail_twitch 1.2
+  say - - *Twitch, goes the tail. Biscuit looks at the green mango as if it had said something about his mother.*
+  act raptor_family-1 biscuit_sit 0.1
+  jump biscuit
+  label biscuit_squashed
+  act raptor_family-1 biscuit_tail_curl 1.2
+  say - - *The tail curls up at the very end. Maybe. For pudding.*
+  act raptor_family-1 biscuit_sit 0.1
+  jump biscuit
+  label biscuit_ripe
+  act raptor_family-1 biscuit_tail_up 1.2
+  say kate amazed *Up!* Straight up! Give it, give it!
+  act raptor_family-1 biscuit_eat 0.8
+  sound raptor
+  label crumb
+  ask kate neutral Now Crumb. She's particular. What do we hold up?
+  option crumb_green The green one
+  option crumb_ripe The ripe one
+  option crumb_squashed The squashed one
+  label crumb_ripe
+  act raptor_family-2 crumb_tail_curl 1.2
+  say - - *Her tail curls. She would not say no. But she is not saying yes.*
+  act raptor_family-2 crumb_sit 0.1
+  jump crumb
+  label crumb_squashed
+  act raptor_family-2 crumb_tail_twitch 1.2
+  say - - *Twitch. Crumb moves a little to one side, so as not to be seen with it.*
+  act raptor_family-2 crumb_sit 0.1
+  jump crumb
+  label crumb_green
+  act raptor_family-2 crumb_tail_up 1.2
+  say tessa huge_grin *Up!* The sour one! Oh, I *like* her.
+  act raptor_family-2 crumb_eat 0.8
+  sound raptor
+  label toast
+  ask kate neutral And Toast. Toast's easy. Have a look at Toast. Which one?
+  option toast_green A green one
+  option toast_ripe A ripe one
+  option toast_squashed The one that somebody sat on
+  label toast_green
+  act raptor_family-3 toast_tail_twitch 1.2
+  say - - *Twitch. It is too round. It might roll off, and then where would one be?*
+  act raptor_family-3 toast_sit 0.1
+  jump toast
+  label toast_ripe
+  act raptor_family-3 toast_tail_curl 1.2
+  say - - *The tail curls. It is very nearly right. It has only not been stepped on yet.*
+  act raptor_family-3 toast_sit 0.1
+  jump toast
+  label toast_squashed
+  act raptor_family-3 toast_tail_up 1.2
+  say - - *Up goes the tail, and in goes the whole face.*
+  act raptor_family-3 toast_eat 0.8
+  sound raptor
+  say npc_bram - ...I sat on that one. By accident. Are you telling me I made his *day?*
+  say sophie soft_eyes *Sophie licks the mango off Toast's face, one side and then the other. Toast holds still for it.*
+  say kate thoughtful They ought to go home now. Their mama'll be counting them. It's through the big ferns, over the stream, where nobody goes.
+  say ellie neutral Their... mama?
+  say kate neutral You have to *walk*. If you run they think it's a game. They stop when I stop. I'm very good at stopping. Watch!
+  music mus_fernhollow
+  quest sq_dino_sitting_duty 3
+  fade out 0.4
+  gather
+  camera_home 0.1
+  fade in 0.4
+
+event dino_bram_again
+on talk npc_bram
+if quest:sq_dino_sitting_duty=3
+  say npc_bram - Through the ferns at the west end, over the stream. *Walk*. If anything drops off them on the way that looks like cable, it's mine.
+
+// ----- The walk home -----
+
+event dino_leave_wrong_way
+on leave map_fernhollow to_trail
+if quest:sq_dino_sitting_duty=3
+  say kate neutral Not that way! Home's through the big ferns, at the west end!
+
+event dino_leave_lift
+on leave map_fernhollow lift
+if quest:sq_dino_sitting_duty=3
+  say kate thoughtful I don't think they'd fit in the basket. I think *they'd* think they would.
+
+event dino_leave_early
+on leave map_fernhollow to_valley
+if quest:sq_dino_sitting_duty=3,!dial:herd>=3
+  say kate neutral Wait, wait, we've got to have all *three!* If we stand still for a bit, they'll come and see what's keeping us.
+
+event dino_valley
+on enter map_mossy_valley
+if quest:sq_dino_sitting_duty=3
+once
+  camera @v_view 1.6
+  say - - *Behind the ferns the path goes down into a valley that is not on any map. Everything in it is soft. There are footprints in the moss, small ones, and some that are not small.*
+  camera_home 1.2
+  say corin neutral Kate? These ones are bigger than my *head*.
+  say kate neutral Yes! Isn't it good?
+
+event dino_valley_back
+on leave map_mossy_valley to_fernhollow
+if quest:sq_dino_sitting_duty=3
+  say kate neutral We're nearly there! It would be rude to turn round on the doorstep.
+
+event dino_mother
+on step map_mossy_valley mother_scene
+if quest:sq_dino_sitting_duty=3
+  if dial:herd>=3 all
+  if used:herd_hint quiet
+  use herd_hint
+  say kate thoughtful Somebody's missing. Let's stand here for a moment. They can't bear not knowing what we're doing.
+  label quiet
+  end
+  label all
+  quest sq_dino_sitting_duty 4
+  music -
+  place raptor_family-1 @v_biscuit down
+  act raptor_family-1 biscuit_happy 0.1
+  place raptor_family-2 @v_crumb down
+  act raptor_family-2 crumb_sit 0.1
+  place raptor_family-3 @v_toast down
+  act raptor_family-3 toast_happy 0.1
+  place ellie @v_ellie down
+  place kate @v_kate down
+  place caelen @v_caelen down
+  place tessa @v_tessa down
+  place corin @v_corin down
+  place champ @v_champ down
+  place sophie @v_sophie down
+  camera @v_scene 1.0
+  say kate eyes_shut_laugh And *that's* how you do it! Nobody ran, nobody fell in, and nobody got eaten!
+  say caelen neutral Was that... ever a possibility?
+  place raptor_mother @v_mother_far down
+  walk raptor_mother @v_mother 60
+  say - - *There is a very soft sound behind them. It is the sound of something enormous being careful.*
+  say champ worried *Champ sits down. All of his fur has gone up.*
+  say corin guarded There's something behind us, isn't there?
+  wait 0.8
+  look caelen up
+  look corin up
+  look tessa up
+  look ellie up
+  emote tessa surprise
+  say tessa neutral ...It's got *feathers*. It's got so *many* feathers.
+  say caelen startled Everybody get behind... No. She's behind... Everybody stay where they are.
+  say sophie calm *Sophie does not growl. She lies down and puts her chin on the moss, the way one does in somebody else's house.*
+  walk kate @v_kate_near 40
+  look kate up
+  say kate neutral Hello. I'm Kate. These are yours. Biscuit's had a ripe one, Crumb's had a green one, and Toast's had one that got sat on. They were *very* good. There was a bit of cable.
+  wait 1.0
+  say - - *The great head comes down. It breathes in, slowly, all the way around Kate, until her hair stands up. Then it breathes out.*
+  act raptor_mother bow 1.4
+  say ellie joyful_tears Oh... She's *bowing*.
+  act kate sit_quietly 1.2
+  say - - *Kate bows, too. The backpack comes over the top of her head, and she stays down there for a while.*
+  act raptor_mother nuzzle 1.2
+  say - - *The mother scratches in the moss and pushes something over to her: a bone whistle, very old, with a hand carved on it.*
+  quest sq_dino_sitting_duty 5
+  act raptor_mother idle 0.1
+  say ellie neutral They're *real*. I thought... The ones you call up, in the battles. The golden ones.
+  say kate thoughtful Those are what the amber remembers. They were a long, long time ago. They come because I say hello, and then they've got to go back.
+  say kate neutral But *these* are now. And nobody's supposed to know, because somebody'd want one. So you've got to promise.
+  say corin neutral Who'd we tell?
+  say kate neutral *Promise*, Corin.
+  wait 0.8
+  say corin small_true_smile ...I promise.
+  tell The ferns at the end of the valley have been pushed aside. The *Berry Grove* is open.
+  music mus_mistwood
+  fade out 0.5
+  gather
+  camera_home 0.1
+  fade in 0.5
+
+event dino_mother_again
+on step map_mossy_valley mother_scene
+  end
+
+// ----- Supper guests -----
+
+event raptors_supper
+on look map_fernhollow biscuit
+  act biscuit biscuit_happy 0.8
+  sound raptor
+  say - - *Biscuit has come for supper. He would like it to be known that he has not had any supper. There is supper on his nose.*
+
+event crumb_supper
+on look map_fernhollow crumb
+  say - - *Crumb is sitting on something. She gets up just far enough to let you see that it is a spoon, and that it is hers.*
+
+event toast_supper
+on look map_fernhollow toast
+  sound raptor
+  say - - *Toast has fallen asleep in a bowl.*

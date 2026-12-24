@@ -42,6 +42,11 @@ func _ready() -> void:
 	_lay_out()
 
 
+## Ellie's team as it stands now.
+func suggestion() -> PackedStringArray:
+	return _left
+
+
 func _lay_out() -> void:
 	ScreenFit.fit(_safe)
 	var half := floorf(minf(_safe.size.x - 8.0, WIDEST) / 2.0)

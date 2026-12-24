@@ -1,5 +1,5 @@
 // Nights at the brazier. Everybody rests, and one talk plays that has not been heard before.
-// The dial `camp` lights the fire. The talks between b08 and b09 are here.
+// The dial `camp` lights the fire. The talks between b08 and b11 are here.
 
 event camp
 on look map_windrunner_deck brazier
@@ -18,6 +18,9 @@ on look map_windrunner_deck brazier
   place caelen 19 8 left
   place tessa 17 7 down
   place corin 14 7 right
+  if !kate_joined seated
+  place kate 20 10 left
+  label seated
   camera 17 9 0.1
   music mus_gullrest
   fade in 0.8
@@ -36,6 +39,10 @@ on look map_windrunner_deck brazier
 
 event camp_talk
 on call
+  if !kate_joined six
+  if !used:camp_names names
+  if sun_key_legend,!used:camp_key key
+  label six
   if !used:camp_bunks bunks
   if !used:camp_late late
   if !used:camp_coin coin
@@ -50,6 +57,33 @@ on call
   label fish
   say corin crooked_grin I caught that fish, you know. With my *hands*.
   say tessa pouting You bought it from a man called Gus. I was *there*.
+  end
+
+  label names
+  use camp_names
+  say kate neutral Say it again. *Brachiosaurus.*
+  say caelen neutral Brachiosaurus.
+  say kate neutral Ankylosaurus!
+  say caelen gentle_smile Anky... losaurus.
+  say kate eyes_shut_laugh That's *thirty-eight!* Out of forty! Nobody ever gets thirty-eight!
+  say corin crooked_grin Which two did he miss?
+  say kate thoughtful He called one of them "the pointy one". They're *all* the pointy one, Caelen.
+  say caelen embarrassed I'll practice.
+  say - - *He does. For the rest of the evening he can be heard muttering behind the sail.*
+  end
+
+  label key
+  use camp_key
+  say tessa neutral So they had a key to the whole *sea*. And they snapped it. On purpose.
+  say kate neutral So that nobody could ever steer it all alone. I like that bit best.
+  say corin guarded You could do a lot of good with a key like that. If you had the right reasons.
+  say kate neutral Then you'd ask.
+  say corin neutral And if they said no?
+  say kate thoughtful Then you'd ask what's *wrong*. That's the next question. It's always the next question.
+  wait 0.8
+  say - - *The fire ticks. Corin looks at it as if it had said something.*
+  say corin neutral ...Is she always like this?
+  say sophie calm *Sophie puts her chin on Kate's boots. Yes.*
   end
 
   label bunks

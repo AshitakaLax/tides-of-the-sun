@@ -354,8 +354,13 @@ func _emote(who: String, emote: String) -> void:
 	await _wait(RESTS["emote"])
 
 
-## A special animation of the cast, or a state of a prop.
+## A special animation of the cast, or a state of a prop, whether the event or the map put it there.
 func _act(who: String, animation: String, seconds: float) -> void:
+	var thing := world.map.thing(who)
+	if thing != null and thing.walker == null and not _guests.has(who):
+		thing.set_state(animation)
+		await _wait(seconds)
+		return
 	if _on_stage(who).is_empty():
 		return
 	var walker := find(who)

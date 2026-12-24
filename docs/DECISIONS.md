@@ -3,6 +3,64 @@
 Newest milestone first. Each entry says what was chosen and why. Story questions are at the end of
 each milestone, because they also go into its report.
 
+## Milestone 3: Mistwood Isle
+
+- **The two teams of the temple stand still and move in turn.** `Party.split` puts the others on hold,
+  `GameSession.away` remembers their map, and the menu button takes the player to them. Whoever is led
+  is saved with the exact place where they stood, so a save in the middle of the temple keeps both.
+  Ellie leads one team and Kate the other. Nobody goes in with fewer than three.
+- **What one team does for the other is a dial** (`wheel_1`, `mirror_1` and so on), so the two maps need
+  not know about each other. Nothing that somebody can stand on ever goes away again: once a light has
+  woken a pod its mirror holds fast. A team that wants to give up can call the other one back at the door.
+- **Trap tiles hurt nobody.** They puff and put the party back at the door, as the document says. Small
+  footprints show the way, and Champ's scent trail goes around them, too.
+- **Making friends is one question before the fight.** With Kate in the party each of the five enemies of
+  the island has an answer that befriends it. It gives the XP of the fight and no marks. A wrong answer
+  means the fight, and nothing is lost by it. The group stays on the map as friends.
+
+### How it is built
+
+- **Weather is three pictures laid over the map** with an even transparency: mist before Kate joins,
+  showers and shafts of sun after that, wisps of cloud at the ankles on the Cloud Stair.
+- **The baby raptors follow the player's walk, not a script.** They stop when Kate stops and scatter when
+  she runs. A dial counts how many are close by, and the exits ask it.
+- **An ability that strikes here and there shows its effect with each blow.** That is new for Tessa's
+  Cartwheel Combo as well.
+
+### Rules the documents leave open
+
+- **Encounters of the two hands are two levels lower** than their table says, because each is met by three
+  or four people instead of four chosen ones.
+- **The Rootbound Idol was made with the simulator**, for the level at which the scripted player really
+  arrives. When it bows, the vines that heal it fall off as well. Without that a party that had used
+  up its MP could not win any more.
+- **The Idol's raised palm means "please wait".** Kate says so before the fight. Whoever strikes it then gets
+  pushed to the end of the line.
+- **Six neighbors are Quieted in Fernhollow**, as the document says, and nobody else. The island hums on,
+  so it loses only 12% of its color, and Fernhollow 40% until the core wakes.
+
+### Pictures
+
+- **Kate's eyes are green.** They are shut or in shadow on her portrait, and no document names a color.
+- **The Tidewrights have signs of their own**: hand, wave, sun, wheel and leaf. They and the script on the
+  mural are invented and mean nothing in any real writing. No sign of a real people is used.
+- **The golden dinosaurs are light, the babies are animals**: only the ones Kate calls from her amber are
+  amber-colored. The quest rests on that difference.
+
+### Story questions of this milestone
+
+None of these change the plot.
+
+- **`map_canopy_inn`, `map_seedhouse` and `map_keepers_hall` got the furniture their people deserve**: a slate for
+  Oriel's nights in bed, chalk around sleepwalking feet, a frog that has borrowed a packet of seeds, a sign
+  that says ASK FIRST, the mended stones with bronze in the cracks.
+- **Bram mends the torn cable before the temple can be reached.** The documents only say that he runs from mast to mast.
+  It leads the player to Fernhollow first, where everybody says that they will hear Kate before they see her.
+- **The core rests in the Keepers' Hall until it is lent**, on two stone hands that are made for it.
+- **Sefa ends the meeting.** The document says that a council is over when the youngest understands. She is asked
+  before Amaro lends the core.
+- **The mother of the raptors gives Kate the whistle.** The document names the reward and not the giver.
+
 ## Milestone 2: Port Brass
 
 - **Things that can be set one way and back again are dials** (`GameSession.dials`): levers, valves, the

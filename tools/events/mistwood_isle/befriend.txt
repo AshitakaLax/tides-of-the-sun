@@ -1,0 +1,82 @@
+// Kate's way past things that others would fight. `greet <enemy>` plays when the party meets a group with
+// that enemy in front, before the battle. One of the answers makes friends, and then nobody has to fight.
+// Hints are in what people say and in the labels of the Seedhouse.
+
+event greet_beetle
+on greet en_static_beetle
+if party:kate
+  ask kate neutral They're only grumpy because they're *full*. Of sparks! What do we do?
+  option hum Hum along with them
+  option stomp Stamp our feet
+  option leave No time. Draw your weapons
+  label hum
+  say - - *Kate hums, low and steady. One after the other the beetles find the note. The light on their backs goes from white to gold, and they fold their wings.*
+  befriend
+  end
+  label stomp
+  say - - *It turns out that beetles feel through their feet.*
+  say kate amazed Sorry! Sorry! That was *shouting!*
+  label leave
+
+event greet_golem
+on greet en_vine_golem
+if party:kate
+  ask kate neutral Hello, big garden! It's got flowers *all over*. What do we say to it?
+  option weed You've got something growing on you
+  option flower Ask what the flowers are called
+  option leave Nothing. Here it comes
+  label flower
+  say kate eyes_shut_laugh Which one's your *favorite?*
+  say - - *The golem looks down at itself for a long time. Then it points to a very small white one, behind its elbow. It turns around, so that everybody can see.*
+  befriend
+  end
+  label weed
+  say - - *It looks down. It seems to have been proud of that.*
+  label leave
+
+event greet_frog
+on greet en_dart_frog
+if party:kate
+  ask kate neutral They keep time for the whole forest! And they're *stuck*, listen, they've lost the last bit. What do we do?
+  option sing Sing the last bit back, softly
+  option clap Clap for them
+  option leave Cover your ears and fight
+  label sing
+  say - - *Kate sings four notes, almost in a whisper. The frogs blink. They sing them after her, and then the whole song, from the beginning.*
+  befriend
+  end
+  label clap
+  say - - *They think that it is over. They are deeply insulted.*
+  label leave
+
+event greet_snake
+on greet en_cable_snake
+if party:kate
+  ask kate thoughtful It thinks it's still a cable. It wants to *join up* with something. What do we do?
+  option grab Pick it up and shake hands
+  option still Stand quite still and let it look
+  option leave Out of the way, quickly
+  label still
+  say - - *Nobody moves. The snake goes once around Kate's boots and once around Sophie, if she is there, and then it ties itself into a neat bow and goes to sleep.*
+  befriend
+  end
+  label grab
+  sound element_static
+  say kate eyes_shut_laugh Ow! It says hello *very loudly!*
+  label leave
+
+event greet_attendant
+on greet en_stone_attendant
+if party:kate
+  ask kate neutral They used to hold the door for people! For *hundreds of years!* What do we say?
+  option after After you!
+  option out Out of the way, please
+  option leave Nothing. Raise your shields
+  label after
+  say - - *The statue bows. It holds out a hand: after* you*. Kate bows back. This goes on for some time.*
+  say - - *In the end the statue steps aside. It looks as though somebody had finally got it right.*
+  befriend
+  end
+  label out
+  say - - *One "please" is not enough. It has been counting.*
+  label leave

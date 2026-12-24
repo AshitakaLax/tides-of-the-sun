@@ -75,6 +75,8 @@ func _process(_delta: float) -> void:
 			RacePlayer.new((screen as RaceScreen).run).finish()
 		elif screen is BellPad and not screen.is_queued_for_deletion():
 			(screen as BellPad).over.emit(true)
+		elif screen is TeamScreen and not screen.is_queued_for_deletion():
+			(screen as TeamScreen).chosen.emit((screen as TeamScreen).suggestion())
 
 
 ## Waits until the player could walk again.
@@ -161,6 +163,41 @@ func _eat() -> void:
 	for member: PartyMember in GameSession.party.members:
 		while member.hp * 2 < member.stat("max_hp") and GameSession.bag.use("it_mango", [member]):
 			pass
+
+
+## Walks somewhere with the baby raptors: a few steps, a rest until all three are close, and on.
+func herd_to(id: String) -> void:
+	if stuck:
+		return
+	_trace("herd to " + id)
+	var here := world.map
+	var goal := here.thing(id).area
+	Engine.time_scale = 8.0
+	for i: int in PATIENCE:
+		if stuck or world.map != here or goal.has_point(world.leader().cell()) and not world.is_busy():
+			break
+		if world.is_busy():
+			await idle()
+			continue
+		var way := here.path(world.leader().cell(), goal.position)
+		if way.is_empty():
+			problems.append("%s: no way with the raptors to %s" % [here.id, id])
+			return
+		if GameSession.dials.get("herd", 3) == 3:
+			var next := GameMap.point_of(way[0])
+			world.move((next - world.leader().position).limit_length(Walker.WALK_SPEED * get_process_delta_time()))
+		await get_tree().process_frame
+	Engine.time_scale = 1.0
+	await idle()
+
+
+## Leads the other of two teams from here on.
+func change_team() -> void:
+	if stuck:
+		return
+	_trace("change team")
+	await world.switch_team()
+	await idle()
 
 
 ## Goes through an exit, or onto a trigger.
