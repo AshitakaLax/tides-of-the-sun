@@ -330,7 +330,20 @@ MISTWOOD_PEOPLE: dict[str, list[str]] = {
     "trike_frill": ["#33345a", "#6a6fa3", "#94a3cc", "#c3cfe8"],
 }
 _add(MISTWOOD_PEOPLE)
-MISTWOOD_ENEMIES: dict[str, list[str]] = {}
+MISTWOOD_ENEMIES: dict[str, list[str]] = {
+    "root_bark": ["#2c1c26", "#5a3a36", "#875d44", "#b5895e", "#dcbb88"],
+    "root_ill": ["#2d2442", "#5b5180", "#9086b4", "#c3bbdc", "#f0ecfa"],  # the Static in the tips of roots
+    "root_grey": ["#2c1c26", "#58504e", "#827a72", "#aaa296", "#cfc8ba"],
+    "root_far": ["#251a28", "#49323a", "#6c4b42", "#8f6c52", "#b08f6c"],
+    "root_ill_far": ["#2a2240", "#4c446c", "#756b98", "#a097bc", "#cdc6e0"],
+    "vine_thick": ["#143a30", "#2a7a3e", "#4aa84a", "#8ad65c", "#d6f59a"],
+    "sunhat": ["#2b4a2c", "#5d8a35", "#93b83f", "#c9da62", "#f1f3a6"],
+    "beetle": ["#1a1846", "#2c3c94", "#4668d6", "#7fb4f4", "#e4f6ff"],
+    "beetle_sheen": ["#3a184f", "#7d3096", "#b956bf", "#ea9bdc", "#ffe6fb"],
+    "frog_gold": ["#5e2a14", "#c56a1c", "#f7a82c", "#ffd75c", "#fff6c0"],
+    "frog_blue": ["#17255c", "#2a4bb0", "#4179e0", "#83b8f8", "#e0f2ff"],
+    "sheath": ["#1b2034", "#38425c", "#586884", "#8a9cb4", "#cfdbe4"],
+}
 _add(MISTWOOD_ENEMIES)
 MISTWOOD_EFFECTS: dict[str, list[str]] = {
     "monkey": ["#3a2222", "#714630", "#a06b42", "#cb975c"],
