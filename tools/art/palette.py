@@ -126,3 +126,23 @@ RAMPS |= CAVES
 for _ramp in CAVES.values():
     for _shade in _ramp:
         LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# The enemies of Port Brass: tin and enamel of the Magpie, faded toy paint, neon tubes, timber of the crane.
+BRASS_ENEMIES = {
+    "magpie_ink": ["#12142c", "#23284a", "#38416a", "#5d6d9c", "#a9bfe4"],
+    "magpie_sheen": ["#0e2a44", "#155a72", "#1f8b98", "#4fc7b8", "#c0f5dc"],
+    "enamel": ["#4d4a6c", "#a3a6c0", "#dcdfe6", "#fbfaf2", "#ffffff"],
+    "toy_red": ["#4a1a2e", "#93374a", "#c65a55", "#e88f74", "#ffd2ae"],
+    "toy_green": ["#1c3b3f", "#3a7261", "#68a57c", "#a4cf98", "#e2f3c4"],
+    "toy_blue": ["#23305c", "#43639c", "#6d97c4", "#a5cbe0", "#e4f6f6"],
+    "neon_pink": ["#6b1f5c", "#c22f85", "#ff5fa2", "#ffa6cb", "#fff0f6"],  # anchor: base
+    "neon_cyan": ["#134f78", "#1b9cc4", "#4de8ff", "#aef6ff", "#f2ffff"],  # anchor: base
+    "timber": ["#2e1a26", "#5a3530", "#8a5638", "#b98150", "#e0b27c"],
+    "timber_far": ["#2e1a26", "#452a2c", "#653f32", "#85583c"],
+    "dark_brass": ["#38202a", "#6f4426", "#a8722f", "#d6a349", "#f8dd8c"],
+}
+RAMPS |= BRASS_ENEMIES
+for _ramp in BRASS_ENEMIES.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
