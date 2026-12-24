@@ -199,7 +199,7 @@ BBBBB.
 ...BBBBb.
 .BBBBBBBb
 BBBB...bB
-""", 5),
+""", 4),
     "one up": ("""
 ......
 BBB...
@@ -246,7 +246,7 @@ BBBB..
 BBB.....
 BBBBBB..
 ...BBBBB
-""", 5),
+""", 3),
     "open": ("""
 .BBBB.
 BBBBBB
@@ -319,15 +319,14 @@ Anf.
 nnn.
 """
 COMPASS = """
-...111...
-.1134311.
-.14DDD31.
-13DD6DC21
-14D6xDC31
-13xDDCC21
-.13CCC21.
-.1122211.
-...111...
+..4443...
+.4DDDC3..
+4DDD6DC3.
+4DD6DDC2.
+4DxDDCC2.
+3xDDCCC2.
+.3CCCC2..
+..2222...
 """
 CHAIN = """
 .....44
@@ -372,13 +371,13 @@ def coat(e: Easel) -> list[np.ndarray]:
     left.rim(R["red"][2], 1, 0).strand(1, 2, (18, 48), (18.6, 57), (23, 68))
     right = e.part("harbor_teal", (51.6, 40.6, 0), (54.6, 46), (53, 53), (43, 71, 0), (36.6, 71, 0), (39.6, 60), (45, 51))
     right.rim(R["red"][2], -1, 0).strand(1, 2.4, (53.4, 46), (51.6, 54), (43, 68))
-    for lapel, spots in ((left, ((20, 53), (21.6, 60))), (right, ((49, 48), (46.6, 54), (42.4, 60)))):  # curls of thread
+    for lapel, spots in ((left, ((20, 53), (21.6, 60))), (right, ((51.4, 46.6), (51, 53), (48.6, 59.6)))):  # curls of thread
         for x, y in spots:
             lapel.fill(e.pen((x - 1.6, y + 1.4), (x, y - 1), (x + 1.6, y + 0.6)), 3)
     strap = e.part("leather", (10, 54.6, 0), (14, 52.8, 0), (30, 62), (40, 71, 0), (32, 71, 0), (22, 63))
     strap.strand(3, 1.4, (12.6, 54), (24, 61.4), (35, 70)).rim(1, 0, 1)
     return [back.layer(), neck.layer(), vest.layer(), *(flap.layer() for flap in shirt), far.layer(), near.layer(), left.layer(), strap.layer(), right.layer(),
-            e.stamp(CHAIN, 44, 47, True), e.stamp(COMPASS, 39, 54, True)]
+            e.stamp(CHAIN, 44, 47, True), e.stamp(COMPASS, 40, 55, True)]
 
 
 def head(e: Easel) -> list[np.ndarray]:
