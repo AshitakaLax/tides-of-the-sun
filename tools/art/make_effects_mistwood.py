@@ -323,11 +323,12 @@ def living_current() -> list[np.ndarray]:
     water_wall(img, 200, 84, 0.95, 7, ((FISH, 44, 0.24, True), (SMALL_FISH, 72, 0.16, True)), 1.15)
     rng = np.random.default_rng(31)
     lumps = []
-    for turn, long, wide in ((-168, 58, 8), (-148, 74, 9), (-126, 92, 10), (-106, 84, 11), (-86, 88, 10), (-64, 64, 9)):  # a crown of spray
+    crown = ((-174, 66), (-162, 44), (-151, 82), (-139, 56), (-128, 98), (-116, 66), (-105, 94), (-93, 58), (-81, 86), (-68, 50), (-56, 62))
+    for turn, long in crown:  # spray flies up all round
         c, n = steady.cos(math.radians(turn)), steady.sin(math.radians(turn))
-        for t in along(0, 1, int(long / 6)):
-            lumps.append((178 + c * long * t + rng.uniform(-2, 2), 172 + n * long * t * (1.08 - 0.2 * t) + rng.uniform(-2, 2), wide * (1.1 - 0.75 * t)))
-        lumps.append((178 + c * long * 1.16, 172 + n * long, 1.8))
+        for t in along(0.2, 1, int(long / 6)):
+            lumps.append((180 + c * long * t * 1.15 + rng.uniform(-1.6, 1.6), 172 + n * long * t + t * t * 9 + rng.uniform(-1.6, 1.6), 5.4 * (1.15 - 0.85 * t)))
+        lumps.append((180 + c * long * 1.36, 180 + n * long * 1.12, 1.7))
     lumps += [(float(rng.uniform(106, 240)), float(rng.uniform(160, 176)), float(rng.uniform(4, 8))) for _ in range(22)]
     foam(img, lumps)
     spray(img, 26, 24, 92, 256, 60, 140, 4)
