@@ -5,8 +5,6 @@ She rates her own landings: `vault` and `cartwheel` end with both arms in the ai
 
 from __future__ import annotations
 
-import math
-
 import numpy as np
 
 import palette
@@ -16,7 +14,7 @@ from portrait import Easel
 from posing import Spot, Stage, look, save
 
 R = palette.RAMPS
-E = Stage(24, 32, INK | {"C": "#d8413f", "D": R["bow"][4]}, (4, 8))
+E = Stage(24, 32, INK | {"C": "#d8413f", "L": R["skin"][0], "D": R["bow"][4]}, (4, 8))
 E_LINE = Easel(24, 32, INK)  # for its curves
 STAND = LEGS["side"][0]
 PINK, LILAC = (R["bow"][3], R["bow"][2]), (R["ribbon"][3], R["ribbon"][1])
@@ -71,11 +69,13 @@ bp...
 ....k
 """,
     "brow": """
-..bbb
-.ppb.
-bb...
-bkk..
-.kkk.
+....bbbb
+..qbbLLL
+.qqLL...
+bbL.....
+kkk.....
+.jkk....
+..jk....
 """,
 }
 STAMP = """
@@ -92,23 +92,35 @@ BBBBB
 """
 SEALED = """
 BBBBB
-BjCBB
 BCCCB
-BjCBB
+BCBCB
+BCCCB
 BBBBB
 """
 # The wheel, seen from the front: on her side with the crown to the left, and upside down.
 SIDE_HEAD = """
 ..fffeed..
-.ffeebbba.
-ffefebXXb.
-feeeebbbb.
-fefefbbbbM
-eeeeebbbbM
-eeefebXXb.
-deeeebbba.
-.ddedbbba.
-..ddddaa..
+.effffbbba
+eefffebXXb.
+effffeebbb.
+eefffebbbbM
+eeefeebbbbM
+deeeeebXXb.
+deeeeebbba.
+.ddedbbba..
+..ddddaa...
+"""
+TURNED_HEAD = """
+..bbffffe..
+.abbbefffee
+.bXXbefffeed
+.bbbbeefeeed
+Mbbbbefeeeed
+Mbbbbeeeeedd
+.bXXbeeeeedd
+.abbbeeeedd.
+..abbbdedd..
+...aadddd...
 """
 SIDE_BODY = """
 .kkjk....
@@ -220,7 +232,7 @@ def front(facing: str = "down", up: float = 0, legs: str = LEGS["front"][0], pos
         layers.append(E.part(flip(SLEEVE), 11, 14 - up, line=True))
     layers += [E.part(BOW, 2, 5 - up, line=True), E.part(flip(BOW), 11, 5 - up, line=True)]
     if pose == "salute":
-        layers.append(E.part(ARMS["brow"], 0, 9 - up, line=True))
+        layers.append(E.part(ARMS["brow"], -2, 8 - up))
     return finish(layers, (7, 1 - up), over, behind)
 
 
@@ -238,65 +250,58 @@ def vault() -> list[np.ndarray]:
 
 def wheel_side(turned: bool) -> np.ndarray:
     """Halfway to her hands, or halfway back to her feet."""
-    light = str.maketrans("fdca", "dfac")
-
     def grid(rows: str, x: float, y: float, line: bool = False) -> np.ndarray:
         if not turned:
             return E.part(rows, x, y, line=line)
-        width = max(map(len, rows.strip("\n").split("\n")))
-        return E.part(flip("\n".join(row.ljust(width, ".") for row in rows.strip("\n").split("\n"))).translate(light if rows is SIDE_HEAD else {}), 16 - x - width, y, line=line)
+        lines = rows.strip("\n").split("\n")
+        width = max(map(len, lines))
+        return E.part(flip("\n".join(row.ljust(width, ".") for row in lines)), 16 - x - width, y, line=line)
 
-    layers = [grid("..bbkk\n.bb.jk\nbp....", 0, 2, True), grid(SIDE_LEGS, 11, 6), grid("kk\nkj\nbb\nbb\nbb\npb", 6, 17), grid(SIDE_BODY, 5, 10, True),
-              grid(SIDE_HEAD, -3, 8, True), grid("eee..\ndeeee\n..ddd", -2, 3), grid("eed\need\ned.\ned.\nd..", -2, 18), grid("43\n33\nt.", -2, 6, True), grid("t.\n33\n32", -2, 16, True)]
+    layers = [grid("..bbkk\n.bb.jk\nbp....", 0, 2, True), grid(SIDE_LEGS, 11, 6), grid("kk\nkj\nbb\nbb\nbb\npb", 6, 17), grid(SIDE_BODY, 5, 10, True)]
+    layers.append(E.part(TURNED_HEAD, 7, 8, line=True) if turned else E.part(SIDE_HEAD, -3, 8, line=True))
+    layers += [grid("eee..\ndeeee\n..ddd", -2, 3), grid("eed\need\ned.\ned.\nd..", -2, 18), grid("43\n33\nt.", -2, 6, True), grid("t.\n33\n32", -2, 16, True)]
     path = [(20, 8), (14, 3), (5, 4), (1, 10)] if not turned else [(3, 8), (9, 3), (18, 4), (22, 10)]
     return finish(layers, (99, 0), None, band(path, LILAC))
 
 
 def cartwheel() -> list[np.ndarray]:
-    arm = "kk.\nkkj\n.kk\n.bb\n.bb\nbb.\nbb.\nbb.\nbb.\npp.\nbb."
-    over = [E.part(OVER_LEGS, 0, 0), E.part(OVER_BODY, 0, 4, True), E.part(flip(arm), 1, 9), E.part(arm, 12, 9), E.part("ee.\need\nede\n.ed\n.d.", 2, 17, True), E.part(".ee\need\needd\n.ed\n..d", 11, 17, True),
-            E.part(OVER_HEAD, 0, 10, True), E.part("t..\n332\n3.4", 3, 16, True), E.part("..t\n332\n4.3", 10, 16, True)]
+    """Hand, hand, foot, foot. Upside down she looks straight at whoever is watching."""
+    arm = "kk.\nkkj\n.kk\n.bb\n.bb\nbb.\nbb.\nbb.\nbb.\nbb.\nqq.\npb.\nbb."
+    over = [E.part(OVER_LEGS, 0, 1), E.part(OVER_BODY, 0, 5, True), E.part(flip(arm), 0, 10, True), E.part(arm, 13, 10, True), E.part("ee.\need\nede\n.ed\n.d.", 2, 18), E.part(".ee\need\needd\n.ed\n..d", 11, 18),
+            E.part(OVER_HEAD, 2, 11, True), E.part("t..\n332\n3.4", 3, 17, True), E.part("..t\n332\n4.3", 10, 17, True)]
     return [
-        front(tail=0, behind=band([(20, 18), (23, 24), (18, 30), (8, 29)])),
+        front(behind=band([(20, 18), (23, 24), (18, 30), (8, 29)])),
         wheel_side(False),
-        finish(over, (99, 0), None, band([(2, 22), (0, 12), (6, 4), (16, 3), (22, 10), (22, 20)], LILAC)),
+        finish(over, (99, 0), None, band([(1, 24), (0, 13), (6, 4), (16, 3), (23, 12), (22, 24)], LILAC)),
         wheel_side(True),
         side(head=(-1, 3), body=(0, 2), legs=CROUCH, arm="back", arm_at=(8, 15), far="front", far_at=(-1, 16), tail=1, tail_at=(0, -2), eyes="shut", behind=band([(3, 30), (12, 30), (22, 26), (21, 19)])),
-        front(tail=0, wand=True, behind=band([(3, 12), (8, 6), (17, 5), (22, 11), (20, 20), (22, 27), (15, 30)]), over=star(2, 27, True) + star(21, 24)),
+        front(behind=band([(1, 26), (6, 30), (18, 30), (23, 25), (22, 20)]), over=star(2, 11, True) + star(21, 9) + star(12, 5)),
     ]
 
 
-def coil(phase: float, low: float, high: float, turns: float, wide: float = 10.5) -> tuple[list[Spot], list[Spot]]:
-    """Loops of ribbon around her: what lies behind her, and what passes in front. Never across her face."""
-    behind, before = [], []
-    n = 110
-    for i in range(n):
-        t = i / (n - 1)
-        a = t * turns + phase
-        x, y = 12 + math.sin(a) * wide * (1 - 0.25 * t), low - t * (low - high) + math.cos(a) * 1.4
-        light, shade = PINK if t < 0.45 else (R["ribbon"][3], R["ribbon"][2]) if t < 0.75 else LILAC
-        hidden = math.cos(a) < 0 or (6 < x < 18 and 11 < y < 23)
-        (behind if hidden else before).extend([(x, y + 1, shade), (x, y, light)])
-    return (sorted(behind, key=lambda s: s[2] in (PINK[0], LILAC[0])), sorted(before, key=lambda s: s[2] in (PINK[0], LILAC[0])))
-
-
 def ribbon_twirl() -> list[np.ndarray]:
-    """Once around on her toes, and the ribbon keeps going when she has stopped."""
+    """Once around on her toes, and the ribbon keeps going when she has stopped. It never crosses her face."""
+    # Which way she looks, the ribbon behind her, and the ribbon in front of her.
+    turns: list[tuple[str, list[tuple[float, float]], list[tuple[float, float]]]] = [
+        ("left", [(2, 26), (7, 24), (17, 24), (22, 27)], [(2, 26), (7, 30), (16, 30), (22, 27)]),
+        ("down", [(22, 22), (23, 16), (19, 11)], [(1, 21), (5, 26), (17, 27), (22, 22)]),
+        ("right", [(1, 19), (2, 12), (8, 7), (15, 6)], [(1, 19), (5, 26), (16, 27), (22, 24)]),
+        ("up", [(2, 21), (0, 13), (5, 6), (14, 4), (21, 7)], [(2, 21), (7, 26), (17, 26), (22, 21)]),
+        ("left", [(1, 13), (4, 6), (12, 3), (20, 7), (23, 15), (21, 22)], [(21, 22), (15, 27), (6, 27), (1, 23)]),
+        ("left", [(1, 11), (5, 5), (13, 3), (20, 7), (22, 15), (20, 23), (22, 28), (15, 30), (5, 30)], []),
+    ]
     out = []
-    for i, (facing, low, high, turns) in enumerate((("left", 29, 25, 3.4), ("down", 29, 20, 5), ("right", 29, 12, 7), ("up", 29, 5, 9), ("left", 28, 3, 9.4), ("left", 23, 3, 7))):
-        behind, before = coil(-1.2 + i * 1.5, low, high, turns)
+    for i, (facing, hidden, near) in enumerate(turns):
+        up = 0 if i in (0, 5) else 1
+        behind, before = band(hidden, LILAC), band(near) if near else []
         if facing in ("down", "up"):
-            out.append(front(facing, up=1 if i else 0, legs=LEGS["front"][2], tail=1, behind=behind, over=before))
-        elif facing == "right":
-            shape = side(up=1, legs=LEGS["side"][2], far="ahead", far_at=(-1, 10), tail=1, bag=False)
-            img = E.dots(behind)
-            pixel.over(img, pixel.flip(shape))
-            pixel.over(img, E.dots(before))
-            out.append(img)
-        else:
-            last = i == 5
-            out.append(side(up=0 if last or not i else 1, legs=STAND if last or not i else LEGS["side"][2], far="ahead", far_at=(-1, 10), tail=0 if last else 1, eyes="shut" if last else "open",
-                            behind=behind, over=before + (star(2, 7, True) + star(21, 12) if last else [])))
+            out.append(front(facing, up=up, legs=LEGS["front"][2], tail=1, wand=facing == "down", behind=behind, over=before))
+            continue
+        shape = side(up=up, legs=LEGS["side"][2] if up else STAND, far="ahead", far_at=(-1, 10), tail=1 if i < 5 else 0, bag=facing == "left", eyes="shut" if i == 5 else "open", wand=wand_at(-2, 3 - up))
+        img = E.dots(behind)
+        pixel.over(img, shape if facing == "left" else pixel.flip(shape))
+        pixel.over(img, E.dots(before + (star(21, 11, True) + star(2, 27) if i == 5 else [])))
+        out.append(img)
     return out
 
 
@@ -308,13 +313,13 @@ def salute() -> list[np.ndarray]:
         front(pose="turn", up=3, legs=LEGS["front"][3], tail=0, wand=True, behind=low),
         front(pose="salute", tail=1, wand=True, behind=low),
         front(pose="salute", wand=True, behind=low),
-        front(pose="salute", wand=True, wink=True, behind=low, over=star(17, 17, True)),
+        front(pose="salute", wand=True, wink=True, behind=low, over=star(20, 11, True)),
         front(pose="salute", wand=True, wink=True, behind=low),
     ]
 
 
 def stamp_slip() -> list[np.ndarray]:
-    """The slip on her palm, the stamp up, down, and a red star on it. Signed for."""
+    """The slip on her palm, the stamp up, down, and a red ring on it. Signed for."""
     def paper(rows: str, x: float, y: float) -> list[np.ndarray]:
         return [E.part(rows, x, y, line=True), E.part("bb\nap", x + 3, y + 4, line=True)]
 
@@ -344,8 +349,6 @@ def hop_in_place() -> list[np.ndarray]:
         side(up=3, legs=REACH, legs_at=(0, 19), arm="back", arm_at=(8, 13), far="ahead", far_at=(-1, 10), tail=1, tail_at=(0, -4), wand=wand_at(-2, 3), behind=trail(2)),
         side(wand=hold(0), behind=trail(0), tail=1, tail_at=(0, -1)),
     ]
-
-
 
 
 def main() -> None:
