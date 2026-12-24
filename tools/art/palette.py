@@ -304,7 +304,16 @@ _add(MISTWOOD)
 
 
 # Colors that belong to one group of Mistwood's pictures only.
-KATE: dict[str, list[str]] = {}
+KATE: dict[str, list[str]] = {
+    "hair_gold": ["#6a4024", "#b3823c", "#dcb565", "#f5dc8e", "#fef4c8"],  # anchor: base
+    "coat": ["#4a1a22", "#8f3527", "#c4512c", "#e98549"],  # anchor: base
+    "tan_cuff": ["#523629", "#956c45", "#c79a62", "#e8c891"],  # anchor: base
+    "sweater": ["#6b5a56", "#c3b195", "#efe6d2", "#fffbee"],  # anchor: base
+    "cargo": ["#2a2f25", "#484b2f", "#66683c", "#8f915a"],  # anchor: base
+    "hiking_boot": ["#22171d", "#46322a", "#654a3b", "#916f55"],  # anchor: shade
+    "backpack": ["#2c1a20", "#4f3227", "#764a30", "#a9754a"],
+    "raptor": ["#153f42", "#297167", "#3f9f8a", "#7fd0ae", "#d2f4d8"],  # anchor: base
+}
 _add(KATE)
 MISTWOOD_PEOPLE: dict[str, list[str]] = {
     "hair_dark": ["#1f1620", "#36272f", "#4f3b41", "#785c5c"],
