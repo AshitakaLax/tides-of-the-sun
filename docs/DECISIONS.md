@@ -47,9 +47,9 @@ each milestone, because they also go into its report.
 - **The Crane Colossus** holds one person until its hook has taken 150 damage, as the document says. The
   rest was found with the simulator: swing 74, glare 35, cargo 84 every third turn, last swings 92.
 - **The crane is fair at level 9 and hard at level 8.** Level 9 is what somebody has who fights every
-  placed fight; the party then wins 77 to 100% of simulated battles, depending on who fights. At level 8
-  most parties still win nine of ten, but Ellie, Champ, Corin and Caelen win only 20% with one mango
-  and 71% with six. So the canal has a bell to rest at and a net with three mangoes, just before the well.
+  placed fight; the party then wins 77 to 100% of simulated battles, depending on who fights. Three parties
+  were tried at level 8. Two of them win more than nine of ten, but Ellie, Champ, Corin and Caelen win only
+  20% with one mango and 71% with six. So the canal has a bell to rest at and a net with three mangoes, just before the well.
 - **There is no healing magic outside battle.** Items, inns, camp and a few resting places do it. The
   party also rests on the crossing to Port Brass and at the fountain after the Magpie: the scripted
   player came to that fight with a fifth of its HP and lost five times.
