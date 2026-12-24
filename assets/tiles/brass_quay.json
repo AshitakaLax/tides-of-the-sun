@@ -27,6 +27,31 @@
   "stairs/deep": {"at": [0, 38], "frames": 4}
  },
  "objects": {
-
+  "house_coral": {"at": [0, 50], "size": [5, 7]},
+  "house_coral_lit": {"at": [5, 50], "size": [5, 7], "glow": true},
+  "house_cream": {"at": [10, 50], "size": [4, 8]},
+  "house_cream_lit": {"at": [0, 58], "size": [4, 8], "glow": true},
+  "house_mint": {"at": [4, 58], "size": [5, 7]},
+  "house_mint_lit": {"at": [9, 58], "size": [5, 7], "glow": true},
+  "house_tall": {"at": [0, 66], "size": [4, 9]},
+  "house_tall_lit": {"at": [4, 66], "size": [4, 9], "glow": true},
+  "house_arcade": {"at": [8, 66], "size": [6, 7]},
+  "house_arcade_lit": {"at": [0, 75], "size": [6, 7], "glow": true},
+  "house_white": {"at": [6, 75], "size": [4, 6]},
+  "house_white_lit": {"at": [10, 75], "size": [4, 6], "glow": true},
+  "guild_hall": {"at": [0, 82], "size": [8, 9]},
+  "guild_hall_lit": {"at": [8, 82], "size": [8, 9], "glow": true},
+  "salt_cellar": {"at": [0, 91], "size": [6, 8]},
+  "salt_cellar_lit": {"at": [6, 91], "size": [6, 8], "glow": true},
+  "armory": {"at": [0, 99], "size": [5, 7]},
+  "armory_lit": {"at": [5, 99], "size": [5, 7], "glow": true},
+  "ribbon_shop": {"at": [10, 99], "size": [6, 7]},
+  "ribbon_shop_lit": {"at": [0, 106], "size": [6, 7], "glow": true},
+  "ferry_office": {"at": [6, 106], "size": [5, 6]},
+  "ferry_office_lit": {"at": [11, 106], "size": [5, 6], "glow": true},
+  "warehouse": {"at": [0, 113], "size": [6, 8]},
+  "warehouse_lit": {"at": [6, 113], "size": [6, 8], "glow": true},
+  "bell_tower": {"at": [0, 121], "size": [6, 15]},
+  "bell_tower_lit": {"at": [6, 121], "size": [6, 15], "glow": true}
  }
 }

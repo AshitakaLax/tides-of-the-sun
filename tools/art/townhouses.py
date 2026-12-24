@@ -201,14 +201,17 @@ class Town(House):
         inner = self.box(x + 2, y + 2, w - 4, h - 2)
         if open:
             pixel.paint(img, inner, AMBER[2] if self.night else ROOM)
-            back = self.box(x + 5, y + 5, w - 8, h - 9)
-            pixel.paint(img, back, AMBER[3] if self.night else blend(RAMP["leather"][1], AMBER[1], 0.35))
-            pixel.rect(img, x + 2, y + h - 4, w - 4, 4, AMBER[3] if self.night else blend(AMBER[1], AMBER[2], 0.35))
-            pixel.rect(img, x + 3, y + h - 2, w - 6, 2, AMBER[4] if self.night else AMBER[3])
-            for lx, tone in ((x + 2, 2), (x + w - 5, 1)):  # both leaves, swung in
-                pixel.rect(img, lx, y + 2, 3, h - 2, r[tone])
+            pixel.rect(img, x + 4, y + h // 3, w - 7, h - h // 3, AMBER[3] if self.night else blend(RAMP["leather"][1], AMBER[1], 0.35))
+            pixel.rect(img, x + 2, y + h - 6, w - 4, 6, AMBER[3] if self.night else blend(AMBER[1], AMBER[2], 0.4))
+            pixel.rect(img, x + 4, y + h - 3, w - 8, 3, AMBER[4] if self.night else AMBER[3])
+            n = max(3, w // 5)
+            for lx, tone in ((x + 2, 2), (x + w - 2 - n, 1)):  # both leaves, swung in
+                pixel.rect(img, lx, y + 2, n, h - 2, r[tone])
                 pixel.rect(img, lx, y + 2, 1, h - 2, r[tone + 1])
-                pixel.put(img, lx + 1, y + h // 2, RAMP["brass"][3])
+                pixel.rect(img, lx + (n - 1 if tone == 2 else 0), y + 2, 1, h - 2, r[0])
+                for k in (h // 4, h * 2 // 3):
+                    pixel.rect(img, lx + 1, y + k, n - 2, 1, r[tone - 1])
+                pixel.put(img, lx + n // 2, y + h // 2, RAMP["brass"][3])
         else:
             pixel.paint(img, inner, r[2])
             pixel.rect(img, x + 2, y + 2, 1, h - 2, r[3])

@@ -2,16 +2,14 @@
 
 from __future__ import annotations
 
-import numpy as np
-
 import city_ground as streets
 import city_houses as houses
 import ground
-from tiles import Page
+from city_sheet import CityPage
 from townhouses import both
 
 
-def grounds(page: Page) -> None:
+def grounds(page: CityPage) -> None:
     page.animated("deep", [streets.harbor(f) for f in range(4)])
     page.ground("cobble", [streets.setts(v) for v in range(4)])
     page.ground("paving", [streets.slabs(v) for v in range(4)])
@@ -35,19 +33,13 @@ def grounds(page: Page) -> None:
     page.edge("stairs/deep", streets.stair_in_water, 4)
 
 
-def glowing(page: Page, name: str, pictures: list[list[np.ndarray]] | np.ndarray, states: list[str] | None = None) -> None:
-    """A light: neither night nor the Static dims it."""
-    page.thing(name, pictures, states)
-    page.info["objects"][name]["glow"] = True
-
-
-def build() -> Page:
-    page = Page()
+def build() -> CityPage:
+    page = CityPage()
     grounds(page)
     for name, paint in (houses.HOMES | houses.PUBLIC).items():
         day, lights = both(paint)
         page.thing(name, day)
-        glowing(page, name + "_lit", lights)
+        page.light(name + "_lit", lights)
     return page
 
 

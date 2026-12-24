@@ -15,9 +15,9 @@ from townhouses import Town
 WHITE = "wall_white"
 
 
-def door_column(column: int) -> int:
-    """Left edge of a door of 14 pixels in the middle of a tile column."""
-    return column * 16 + 1
+def door_column(column: int, wide: int = 14) -> int:
+    """Left edge of a door in the middle of a tile column."""
+    return column * 16 + 8 - wide // 2
 
 
 # Homes ---------------------------------------------------------------------------------------------
@@ -26,10 +26,10 @@ def house_coral(night: bool) -> np.ndarray:
     """Coral plaster, mint shutters, and a balcony where somebody grows far too many flowers."""
     f = Town(5, 7, night)
     return f.done([
-        f.chimney(58, 1, 8, 16),
+        f.chimney(58, 2, 8, 16),
         f.plaster(5, 30, 70, 82, "wall_coral", 5, bare=((62, 72),)),
         f.quoins(5, 32, 34), f.quoins(75, 32, 34, True),
-        f.tiles(1, 79, 5, 28),
+        f.tiles(1, 79, 10, 28),
         f.sash(13, 38, 11, 23, "wall_mint", arch=True), f.sash(35, 38, 11, 23, "wall_mint", arch=True, who="person"), f.sash(57, 38, 11, 23, "wall_mint", arch=True, dark=True),
         f.balcony(9, 51, 62, "coral_pink"),
         f.sash(41, 77, 11, 15, "wall_mint", box="coral_gold", curtain="cream"), f.sash(61, 77, 9, 15, curtain="cream"),
@@ -281,7 +281,7 @@ def salt_cellar(night: bool) -> np.ndarray:
         f.sash(54, 50, 11, 18, "leaf", arch=True), f.sash(73, 50, 11, 18, "leaf", arch=True, dark=True),
         f.balcony(9, 60, 38, "blue"), f.balcony(49, 60, 38, "coral_gold"),
         f.cornice(4, 79, 88),
-        f.door(door_column(2), 98, 28, 14, "blue", open=True), f.awning(26, 85, 30, 8, "blue"),
+        f.door(door_column(2, 18), 98, 28, 18, "blue", open=True), f.awning(26, 85, 30, 8, "blue"),
         f.board(66, 83, 20, 20, "slate", SHAKER, ink, chains=True),
         f.sash(10, 100, 12, 14, box="blue"), f.sash(70, 108, 12, 12, curtain="olive"),
         f.lamp(26, 101), f.lamp(56, 101), f.step(28, 24), f.pot(1, 118), f.pot(60, 118, "coral_gold"),
@@ -337,7 +337,7 @@ def armory(night: bool) -> np.ndarray:
         f.layer(brick), f.cornice(4, 60, 72),
         f.layer(window), *ware, f.layer(bars),
         f.awning(40, 72, 28, 7, "red"),
-        f.door(door_column(1), 85, 27, 14, "leather", open=True),
+        f.door(door_column(1, 18), 85, 27, 18, "green", open=True),
         f.board(14, 66, 19, 17, "red", SHIELD_PAW, palette.keys(**{"0123": "brass"}) | {"b": RAMP["blue"][2]}, chains=True),
         f.lamp(33, 88), f.step(13, 22), f.barrel(0, 101),
         f.limb([(76, 111), (74, 88)], [2, 1.6], "wood"), f.cloth([(70, 89), (73, 84), (79, 86), (78, 90)], "steel"),
@@ -389,7 +389,7 @@ def ribbon_shop(night: bool) -> np.ndarray:
         f.washing(27, 38, 42, 39, "r", 2), f.washing(54, 38, 69, 38, "bg", 2),
         f.cornice(4, 63, 88), f.layer(show),
         f.awning(38, 67, 48, 8, "bougain", wide=4),
-        f.door(door_column(1), 85, 26, 14, "wall_mint", open=True), *over,
+        f.door(door_column(1, 18), 84, 27, 18, "wall_mint", open=True), *over,
         f.board(27, 66, 14, 15, "wall_cream", roll, palette.keys(**{"0123": "coral_pink"}), chains=True),
         f.step(13, 22), f.pot(1, 102), f.pot(87, 102, "coral_gold"),
     ], (90, 110, 5, 2))
@@ -444,7 +444,7 @@ def warehouse(night: bool) -> np.ndarray:
     b, t = RAMP["roof"], RAMP["timber"]
     dull = [b[0], blend(b[1], b[0], 0.3), blend(b[2], b[1], 0.55), blend(b[2], b[3], 0.25)]
     wall = f.blank()
-    area = pixel.poly(f.w, f.h, [(48, 14), (90, 44), (90, 128), (6, 128), (6, 44)])
+    area = pixel.poly(f.w, f.h, [(48, 4), (90, 37), (90, 128), (6, 128), (6, 37)])
     row = f.yy // 4
     at = f.xx + row % 2 * 4
     pixel.paint(wall, area, dull[2])
@@ -501,12 +501,13 @@ def bell_tower(night: bool) -> np.ndarray:
     round_ = pixel.shape(f.w, f.h, lambda d, s: d.pieslice([26 * s, 12 * s, 70 * s, 60 * s], 180, 360, fill=255))
     r = RAMP["roof"]
     pixel.paint(dome, round_, r[2])
-    bend = (f.xx + 0.5 - 48) / np.sqrt(np.clip(1 - ((f.yy - 36) / 24.0) ** 2, 0.02, 1))
-    pixel.paint(dome, round_ & (np.floor(bend + 22) % 6 == 0), blend(r[2], r[1], 0.7))
-    pixel.paint(dome, round_ & (f.yy % 5 == 1) & (np.floor(bend + 22) % 6 > 3), r[1])
-    pixel.paint(dome, round_ & (bend < -8), blend(r[2], r[3], 0.5))
-    pixel.paint(dome, round_ & (bend < -8) & (f.yy % 5 == 3), r[3])
-    pixel.paint(dome, round_ & (bend > 10), blend(r[2], r[1], 0.55))
+    bend = np.degrees(np.arcsin(np.clip((f.xx + 0.5 - 48) / (22 * np.sqrt(np.clip(1 - ((36 - f.yy) / 24.0) ** 2, 0.02, 1))), -1, 1)))
+    rib = np.floor((bend + 90) / 20)
+    pixel.paint(dome, round_ & (bend < -14), blend(r[2], r[3], 0.5))
+    pixel.paint(dome, round_ & (bend > 34), blend(r[2], r[1], 0.55))
+    pixel.paint(dome, round_ & ((f.yy + rib * 2) % 5 == 1), r[1])
+    pixel.paint(dome, round_ & ((f.yy + rib * 2) % 5 == 2) & (bend < 20), r[3])
+    pixel.paint(dome, round_ & (rib != np.floor((np.roll(bend, 1, axis=1) + 90) / 20)), r[1])
     pixel.paint(dome, round_ & ~pixel.shift(round_, 1, 1), r[3])
     belfry = f.blank()
     pixel.rect(belfry, 26, 40, 44, 30, w[3])
@@ -546,8 +547,8 @@ def bell_tower(night: bool) -> np.ndarray:
         layers.append(f.sash(42, y, 12, 18, "wall_mint", arch=True, dark=y == 148))
     layers += [shaft(15, 180, 66, 60), f.layer(base), f.quoins(15, 182, 45), f.quoins(81, 182, 45, True),
                f.sash(23, 192, 9, 14, "wall_mint"), f.sash(64, 192, 9, 14, "wall_mint", who="person"),
-               f.layer(foot), f.door(41, 208, 32, 14, "wall_mint", frame="terrace", open=True), f.step(35, 26, 3),
-               f.lamp(33, 212), f.lamp(57, 212),
+               f.layer(foot), f.door(35, 204, 34, 26, "wall_mint", frame="terrace", open=True), f.step(31, 34, 3),
+               f.lamp(26, 212), f.lamp(64, 212),
                f.creeper([(17, 222, 5), (15, 212, 4), (18, 230, 6), (24, 233, 4)], seed=1)]
     return f.done(layers, (84, 237, 8, 3))
 
