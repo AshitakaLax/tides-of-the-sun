@@ -69,12 +69,10 @@ def wheel(turn: float) -> np.ndarray:
     pixel.paint(img, edge, PLATE[0])
     pixel.paint(img, facing(edge | floor, 0, 1), PIT[0])
     pixel.paint(img, floor, PLATE[2])
-    # Plates: a joint every tile, and worn paths where people have walked for three hundred years.
+    # Plates: a joint every tile.
     pixel.paint(img, floor & (np.abs(np.abs(v) - 8) < 0.62) & (np.abs(u) < HALF + 34), PLATE[1])
     for at in (-8, 8, 24, 40):
         pixel.paint(img, floor & (np.abs(u - at) < 0.62), PLATE[1])
-    worn = floor & (((v + 2) / 6) ** 2 + ((u - 32) / 5) ** 2 < 1)
-    pixel.paint(img, worn, mix(PLATE[2], PLATE[3], 0.45))
     for pu in (-20, -12, -4, 4, 12, 20, 28, 36, 44):
         for pv in (-18.6, 18.6):
             x, y = spot(pu, pv)

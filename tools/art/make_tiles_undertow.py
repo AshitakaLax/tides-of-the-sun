@@ -66,6 +66,7 @@ def build() -> Page:
     page.thing("tide_gauge", [[things.tide_gauge(t)] for t in range(3)], LEVELS)
     page.thing("hatch", [[things.hatch("shut")], [things.hatch("open")]], ["shut", "open"])
     page.thing("save_bell", four(things.save_bell))
+    page.thing("lever_barred", [[things.lever_barred("left")], [things.lever_barred("right")]], ["left", "right"])
     page.thing("notice", things.notice())
     page.thing("dock_side", things.dock(False))
     page.thing("barrel", things.barrel())

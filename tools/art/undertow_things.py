@@ -339,6 +339,19 @@ def lever(state: str) -> np.ndarray:
     return shadow(out, 9, 30, 8, 2)
 
 
+def lever_barred(state: str) -> np.ndarray:
+    """The same switch between bars, in the gap beside the gate: a hand gets through, a person does not."""
+    img = tiles(1, 2)
+    for x in (0, 13):
+        pipe(img, x, 4, 27, 3, IRON, True)
+        pixel.rect(img, x, 3, 3, 2, BRASS[3])
+        pixel.rect(img, x, 30, 3, 1, IRON[0])
+    pixel.rect(img, 0, 20, 16, 2, IRON[3])
+    pixel.rect(img, 0, 22, 16, 1, IRON[1])
+    pixel.over(img, lever(state))
+    return img
+
+
 def valve(up: bool, turn: int) -> np.ndarray:
     """A hand wheel on a post. The plate below says up or down."""
     f = Rig(32, 32)
