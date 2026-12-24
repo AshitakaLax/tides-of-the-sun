@@ -126,3 +126,29 @@ RAMPS |= CAVES
 for _ramp in CAVES.values():
     for _shade in _ramp:
         LINE_OF.setdefault(rgb(_shade), _ramp[0])
+
+
+# Lane coast: Port Brass outside the city, Gullrest and the Windrunner.
+COAST = {
+    "harbor_deep": ["#143c5e", "#1f6087", "#2c7da0", "#519fbd", "#a9d8df"],  # anchor: base
+    "harbor_shallow": ["#2a7a92", "#3f9bab", "#5cb6b9", "#97d6ca", "#e8f8ea"],
+    "gold_sand": ["#7d5548", "#c08f68", "#dcb786", "#ebcf9e", "#f9e9c6"],
+    "gold_wet": ["#6a4b45", "#9b7458", "#b8946c", "#cdac84"],
+    "dry_grass": ["#4a5236", "#878d4a", "#a6a75a", "#c4c173", "#e6de9e"],
+    "red_earth": ["#6a3536", "#a45b40", "#c17e58", "#d99e76"],
+    "copper_rock": ["#4d2b38", "#935541", "#c17d55", "#dfa473", "#f5d2a4"],
+    "macchia": ["#26392f", "#3f5f3a", "#66843f", "#97a94f", "#d0cc77"],
+    "olive_leaf": ["#2d3b35", "#566b4a", "#83965f", "#b2bd88", "#dce0b6"],
+    "orange_leaf": ["#17382f", "#2b6239", "#478a40", "#80b24c", "#bfdb6e"],
+    "cypress": ["#17302e", "#234a3a", "#356347", "#568350"],
+    "bleached": ["#4f4651", "#8b8079", "#b9ae9c", "#d8cfbb", "#efe8d6"],  # anchor: base
+    "tar": ["#1f1a23", "#2c262a", "#3a3330", "#5b514b", "#8a7d74"],  # anchor: base
+    "rusty": ["#42211f", "#793a27", "#a6522e", "#cc7e49", "#e9af7b"],  # anchor: base
+    "signal": ["#6e3d1d", "#c48823", "#f3c13a", "#fbe17c", "#fff6c9"],  # anchor: base
+    "straw": ["#6f5b36", "#9f8646", "#c6ab5d", "#e1cd84", "#f5eab8"],
+    "sailcloth": ["#5a4f57", "#a89d94", "#d3c9b5", "#efe7d2", "#fffaf0"],
+}
+RAMPS |= COAST
+for _ramp in COAST.values():
+    for _shade in _ramp:
+        LINE_OF.setdefault(rgb(_shade), _ramp[0])
