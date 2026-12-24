@@ -107,3 +107,108 @@ chest ch_mw_04 25 13
 fight enc_mw_05 24 30
 fight enc_mw_05 28 13
 fight enc_mw_05 29 8
+
+// Signs in the floor show where each light belongs in the end: straight up from the first mirror and from the second.
+flat inlay_1a 17 24 1 1 inlay_wave
+flat inlay_1b 17 19 1 1 inlay_wave
+flat inlay_1c 17 14 1 1 inlay_wave
+flat inlay_1d 17 8 1 1 inlay_wave
+flat inlay_2a 10 13 1 1 inlay_leaf
+flat inlay_2b 10 8 1 1 inlay_leaf
+flat inlay_3a 24 7 1 1 inlay_sun
+flat inlay_3b 19 5 1 1 inlay_sun
+
+// The light: first from each crystal to its mirror, then the three ways each mirror can send it.
+flat ray_1_0 6 26 4 1 beam_h_4 if=dial:wheel_1=1
+flat ray_1_1 10 26 4 1 beam_h_4 if=dial:wheel_1=1
+flat ray_1_2 14 26 2 1 beam_h_2 if=dial:wheel_1=1
+flat ray_1_3 16 26 1 1 beam_h_1 if=dial:wheel_1=1
+flat ray_1_right 17 26 1 1 beam_from_left:right if=dial:wheel_1=1,dial:mirror_1=0
+flat ray_1a_0 18 26 4 1 beam_h_4 if=dial:wheel_1=1,dial:mirror_1=0
+flat ray_1a_1 22 26 4 1 beam_h_4 if=dial:wheel_1=1,dial:mirror_1=0
+flat ray_1a_2 26 26 1 1 beam_h_1 if=dial:wheel_1=1,dial:mirror_1=0
+flat ray_1a_end 27 26 1 1 beam_end:right if=dial:wheel_1=1,dial:mirror_1=0
+flat ray_1_up 17 26 1 1 beam_from_left:up if=dial:wheel_1=1,dial:mirror_1=1
+flat ray_1b_0 17 25 1 1 beam_v_1 if=dial:wheel_1=1,dial:mirror_1=1
+flat ray_1b_end 17 24 1 1 beam_end:up if=dial:wheel_1=1,dial:mirror_1=1,dial:wheel_2=0
+flat ray_1c_0 17 7 1 4 beam_v_4 if=dial:wheel_3=1,dial:mirror_1=1
+flat ray_1c_1 17 11 1 4 beam_v_4 if=dial:wheel_3=1,dial:mirror_1=1
+flat ray_1c_2 17 15 1 4 beam_v_4 if=dial:wheel_3=1,dial:mirror_1=1
+flat ray_1c_3 17 19 1 4 beam_v_4 if=dial:wheel_3=1,dial:mirror_1=1
+flat ray_1c_4 17 23 1 2 beam_v_2 if=dial:wheel_3=1,dial:mirror_1=1
+flat ray_1c_end 17 6 1 1 beam_end:up if=dial:wheel_3=1,dial:mirror_1=1
+flat ray_1_down 17 26 1 1 beam_from_left:down if=dial:wheel_1=1,dial:mirror_1=2
+flat ray_1d_0 17 27 1 2 beam_v_2 if=dial:wheel_1=1,dial:mirror_1=2
+flat ray_1d_1 17 29 1 1 beam_v_1 if=dial:wheel_1=1,dial:mirror_1=2
+flat ray_2_0 5 15 4 1 beam_h_4 if=dial:wheel_2=1
+flat ray_2_1 9 15 1 1 beam_h_1 if=dial:wheel_2=1
+flat ray_2_down 10 15 1 1 beam_from_left:down if=dial:wheel_2=1,dial:mirror_2=0
+flat ray_2a_0 10 16 1 4 beam_v_4 if=dial:wheel_2=1,dial:mirror_2=0
+flat ray_2a_end 10 20 1 1 beam_end:down if=dial:wheel_2=1,dial:mirror_2=0
+flat ray_2_up 10 15 1 1 beam_from_left:up if=dial:wheel_2=1,dial:mirror_2=1
+flat ray_2b_0 10 14 1 1 beam_v_1 if=dial:wheel_2=1,dial:mirror_2=1
+flat ray_2b_end 10 13 1 1 beam_end:up if=dial:wheel_2=1,dial:mirror_2=1,dial:wheel_3=0
+flat ray_2c_0 10 13 1 1 beam_v_1 if=dial:wheel_3=1,dial:mirror_2=1
+flat ray_2d_0 10 6 1 4 beam_v_4 if=dial:wheel_3=1,dial:mirror_2=1
+flat ray_2_turn 10 5 1 1 beam_from_below:right if=dial:wheel_3=1,dial:mirror_2=1
+flat ray_2e_0 11 5 4 1 beam_h_4 if=dial:wheel_3=1,dial:mirror_2=1
+flat ray_2e_1 15 5 1 1 beam_h_1 if=dial:wheel_3=1,dial:mirror_2=1
+flat ray_2_right 10 15 1 1 beam_from_left:right if=dial:wheel_2=1,dial:mirror_2=2
+flat ray_2f_0 11 15 4 1 beam_h_4 if=dial:wheel_2=1,dial:mirror_2=2
+flat ray_2f_1 15 15 4 1 beam_h_4 if=dial:wheel_2=1,dial:mirror_2=2
+flat ray_2f_2 19 15 4 1 beam_h_4 if=dial:wheel_2=1,dial:mirror_2=2
+flat ray_2f_3 23 15 2 1 beam_h_2 if=dial:wheel_2=1,dial:mirror_2=2
+flat ray_3_up 25 15 1 1 beam_from_left:up if=dial:wheel_2=1,dial:mirror_2=2,dial:mirror_3=0
+flat ray_3a_end 25 14 1 1 beam_end:up if=dial:wheel_2=1,dial:mirror_2=2,dial:mirror_3=0
+flat ray_3_right 25 15 1 1 beam_from_left:right if=dial:wheel_2=1,dial:mirror_2=2,dial:mirror_3=1
+flat ray_3b_0 26 15 2 1 beam_h_2 if=dial:wheel_2=1,dial:mirror_2=2,dial:mirror_3=1
+flat ray_3b_end 28 15 1 1 beam_end:right if=dial:wheel_2=1,dial:mirror_2=2,dial:mirror_3=1
+flat ray_3_down 25 15 1 1 beam_from_left:down if=dial:wheel_2=1,dial:mirror_2=2,dial:mirror_3=2
+flat ray_3c_0 25 16 1 2 beam_v_2 if=dial:wheel_2=1,dial:mirror_2=2,dial:mirror_3=2
+flat ray_3c_1 25 18 1 1 beam_v_1 if=dial:wheel_2=1,dial:mirror_2=2,dial:mirror_3=2
+flat ray_4_0 24 6 1 2 beam_v_2 if=dial:wheel_3=1
+flat ray_4_1 24 8 1 1 beam_v_1 if=dial:wheel_3=1
+flat ray_4_right 24 5 1 1 beam_from_below:right if=dial:wheel_3=1,dial:mirror_4=0
+flat ray_4a_0 25 5 4 1 beam_h_4 if=dial:wheel_3=1,dial:mirror_4=0
+flat ray_4a_end 29 5 1 1 beam_end:right if=dial:wheel_3=1,dial:mirror_4=0
+flat ray_4_up 24 5 1 1 beam_from_below:up if=dial:wheel_3=1,dial:mirror_4=1
+flat ray_4b_0 24 4 1 1 beam_v_1 if=dial:wheel_3=1,dial:mirror_4=1
+flat ray_4b_end 24 3 1 1 beam_end:up if=dial:wheel_3=1,dial:mirror_4=1
+flat ray_4_left 24 5 1 1 beam_from_below:left if=dial:wheel_3=1,dial:mirror_4=2
+flat ray_4c_0 19 5 4 1 beam_h_4 if=dial:wheel_3=1,dial:mirror_4=2
+flat ray_4c_1 23 5 1 1 beam_h_1 if=dial:wheel_3=1,dial:mirror_4=2
+
+// What the light touches.
+stand crystal_1_light 5 26 1 1 crystal_light if=dial:wheel_1=1
+stand crystal_2_light 4 15 1 1 crystal_light if=dial:wheel_2=1
+stand crystal_3_light 24 9 1 1 crystal_light if=dial:wheel_3=1
+prop grumble 28 26 2 1 statue_nose:plain if=dial:wheel_1=0
+prop grumble 28 26 2 1 statue_nose:plain if=dial:wheel_1=1,!dial:mirror_1=0
+prop grumble 28 26 2 1 statue_nose:smiling if=dial:wheel_1=1,dial:mirror_1=0
+stand grumble_light 28 26 2 1 statue_nose_light if=dial:wheel_1=1,dial:mirror_1=0
+prop grumble_two 30 5 2 1 statue_nose:plain if=dial:wheel_3=0
+prop grumble_two 30 5 2 1 statue_nose:plain if=dial:wheel_3=1,!dial:mirror_4=0
+prop grumble_two 30 5 2 1 statue_nose:smiling if=dial:wheel_3=1,dial:mirror_4=0
+stand grumble_two_light 30 5 2 1 statue_nose_light if=dial:wheel_3=1,dial:mirror_4=0
+stand chest_glint 25 13 1 1 sparkle if=dial:wheel_2=1,dial:mirror_2=2,dial:mirror_3=0
+stand window_leaf 10 12 1 1 window_leaf:shut if=dial:wheel_3=0
+stand window_leaf 10 12 1 1 window_leaf:open if=dial:wheel_3=1,!dial:mirror_2=1
+stand window_leaf 10 12 1 1 window_leaf:lit if=dial:wheel_3=1,dial:mirror_2=1
+stand bud_leaf 16 5 1 1 bud_light if=dial:wheel_3=1,dial:mirror_2=1
+stand bud_wave 17 5 1 1 bud_light if=dial:wheel_3=1,dial:mirror_1=1
+stand bud_sun 18 5 1 1 bud_light if=dial:wheel_3=1,dial:mirror_4=2
+
+// To look at. The curtain of roots hides the way to the ledge behind the third mirror.
+prop stone_1 20 35 1 1 stone_wave:dark if=dial:wheel_1=0
+prop stone_1 20 35 1 1 stone_wave:lit if=dial:wheel_1=1
+stand stone_1_light 20 35 1 1 stone_wave_light if=dial:wheel_1=1
+prop stone_2 14 24 1 1 stone_leaf:dark if=dial:wheel_2=0
+prop stone_2 14 24 1 1 stone_leaf:lit if=dial:wheel_2=1
+stand stone_2_light 14 24 1 1 stone_leaf_light if=dial:wheel_2=1
+prop stone_3 19 18 1 1 stone_sun:dark if=dial:wheel_3=0
+prop stone_3 19 18 1 1 stone_sun:lit if=dial:wheel_3=1
+stand stone_3_light 19 18 1 1 stone_sun_light if=dial:wheel_3=1
+look dark_depth 14 19 3 1
+look root_curtain 31 18 1 1
+look three_buds 16 5 3 1
+look old_mirror 10 5 1 1
