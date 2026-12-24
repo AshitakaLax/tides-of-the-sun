@@ -424,22 +424,23 @@ def iron_stair() -> np.ndarray:
     w, h = 64, 96
     layers = []
     f = Rig(w, h)
-    cx, foot = 32.0, 84.0
-    count = 24
+    cx, foot = 32.0, 86.0
+    count = 22
+    rise, deep = 5.0, 5.4
     treads = []
     for i in range(count):
         a = math.radians(90 + i * 30)
-        y = foot - i * 3.9
+        y = foot - i * rise
         treads.append((math.sin(a), i, a, y))
     back = [t for t in treads if t[0] < 0]
     front = [t for t in treads if t[0] >= 0]
 
     def tread(a: float, y: float) -> np.ndarray:
         half = math.radians(17)
-        points = [(cx + math.cos(a) * 3, y + math.sin(a) * 1.4)]
+        points = [(cx + math.cos(a) * 3, y + math.sin(a) * 0.9)]
         for k in range(5):
             b = a - half + 2 * half * k / 4
-            points.append((cx + math.cos(b) * 26, y + math.sin(b) * 9.5))
+            points.append((cx + math.cos(b) * 26, y + math.sin(b) * deep))
         mask = pixel.poly(w, h, points)
         img = pixel.new(w, h)
         thick = (pixel.shift(mask, 0, 1) | pixel.shift(mask, 0, 2)) & ~mask
@@ -451,14 +452,14 @@ def iron_stair() -> np.ndarray:
 
     def rail(some: list) -> None:
         for _, i, a, y in some:
-            x, base = cx + math.cos(a) * 25.4, y + math.sin(a) * 9.2
+            x, base = cx + math.cos(a) * 25.4, y + math.sin(a) * deep
             post = pixel.new(w, h)
             pixel.rect(post, int(x), int(base) - 12, 1, 12, BRASS[2])
             layers.append(post)
 
     def hand(some: list) -> None:
         for _, i, a, y in some:
-            points = [(cx + math.cos(a + math.radians(d)) * 25.6, y - d / 30 * 3.9 + math.sin(a + math.radians(d)) * 9.3 - 12) for d in (-15, 0, 15)]
+            points = [(cx + math.cos(a + math.radians(d)) * 25.6, y - d / 30 * rise + math.sin(a + math.radians(d)) * deep - 12) for d in (-15, 0, 15)]
             layers.append(f.layer(f.tone(f.limb_mask(points, [2.2, 2.2, 2.2]), BRASS, 1, 0)))
 
     for t in sorted(back, key=lambda v: v[1]):
@@ -679,7 +680,11 @@ def puddle(small: bool, frame: int) -> np.ndarray:
     img = tiles(1 if small else 2, 1)
     w = img.shape[1]
     yy, xx = np.mgrid[0:16, 0:w]
-    d = np.hypot((xx + 0.5 - w / 2) / (w / 2 - 1.5), (yy + 0.5 - 8.5) / 4.8) + 0.1 * np.sin(xx * 0.9) + 0.08 * np.sin(yy * 2.1 + xx * 0.5)
+    if small:
+        spots = ((7, 7.5, 5.6, 3.6), (9.5, 9.5, 5, 3.2))
+    else:
+        spots = ((12, 7.5, 10.5, 4), (20, 9.5, 10, 3.6), (26, 7, 4, 2.4))
+    d = np.min([np.hypot((xx + 0.5 - cx) / rx, (yy + 0.5 - cy) / ry) for cx, cy, rx, ry in spots], axis=0)
     pixel.paint(img, d < 1, IRON[1])
     pixel.paint(img, d < 0.86, CANAL[1])
     pixel.paint(img, d < 0.68, CANAL[2])
@@ -702,10 +707,12 @@ def moss_patch(variant: int) -> np.ndarray:
 def weeds() -> np.ndarray:
     """Water weed that hangs from a coping."""
     img = tiles(1, 2)
-    for x, drop in ((2, 12), (4, 20), (6, 15), (8, 24), (10, 18), (12, 22), (13, 11)):
+    for x, drop, tone in ((1, 11, 0), (5, 17, 0), (9, 22, 0), (13, 13, 0), (3, 20, 1), (7, 26, 1), (11, 18, 1)):
         for y in range(3, drop):
-            pixel.put(img, x + (y // 5) % 2, y, VERDE[2] if (y + x) % 4 == 0 else VERDE[1])
-        pixel.put(img, x + (drop // 5) % 2, drop, VERDE[3])
+            at = x + (y // 4) % 2
+            pixel.rect(img, at, y, 2 if y < drop - 5 else 1, 1, VERDE[tone])
+            if tone and y % 4 < 2:
+                pixel.put(img, at, y, VERDE[2])
     pixel.grid(img, 1, 1, "..bcbbcbcbcb..\n.bbcbccbbcbbcb\n..abbabbabbab.", {"a": VERDE[0], "b": VERDE[1], "c": VERDE[2]})
     return img
 
@@ -932,25 +939,21 @@ def raft(w: int, h: int, frame: int, aground: bool = False) -> np.ndarray:
     return img
 
 
-def gangway(across: bool) -> np.ndarray:
-    """A plank with cleats from a raft over the rim of the canal."""
-    img = pixel.new(16, 32) if across else pixel.new(32, 16)
+def plank(down: bool) -> np.ndarray:
+    """A short bridge with cleats from a raft over the rim of the canal, two people wide. `down` is for
+    walking up and down, the other one for walking to the side."""
+    img = tiles(2, 1) if down else tiles(1, 2)
     h, w = img.shape[:2]
-    pixel.rect(img, 1, 1, w - 2, h - 2, WOOD[2])
-    for k in range(1, (h if across else w) - 2, 4):
-        pixel.rect(img, *((1, k, w - 2, 1) if not across else (k if k < w - 1 else 1, 1, 1, h - 2)), WOOD[3])
-    if across:  # people walk to the side
-        for y in range(1, h - 1, 5):
-            pixel.rect(img, 1, y, w - 2, 1, WOOD[1])
-        for x in (3, 9):
-            pixel.rect(img, x, 1, 2, h - 2, WOOD[4])
-    else:
-        for x in range(1, w - 1, 5):
-            pixel.rect(img, x, 1, 1, h - 2, WOOD[1])
-        for y in (3, 9):
-            pixel.rect(img, 1, y, w - 2, 2, WOOD[4])
-            pixel.rect(img, 1, y + 2, w - 2, 1, WOOD[1])
-    return done(img)
+    for k in range(2, (w if down else h) - 2):  # boards along the way people walk
+        shade = 4 if k % 7 == 2 else 1 if k % 7 == 1 else 3
+        pixel.rect(img, *((k, 0, 1, h) if down else (0, k, w, 1)), WOOD[shade])
+    for k in (2, 7, 12):
+        pixel.rect(img, *((3, k, w - 6, 2) if down else (k, 3, 2, h - 6)), WOOD[2])
+        pixel.rect(img, *((3, k + 1, w - 6, 1) if down else (k + 1, 3, 1, h - 6)), WOOD[0])
+    for side in (0, (w if down else h) - 2):
+        pixel.rect(img, *((side, 0, 2, h) if down else (0, side, w, 2)), BRASS[1])
+        pixel.rect(img, *((side, 0, 1, h) if down else (0, side, w, 1)), BRASS[3])
+    return img
 
 
 def bank(long: int, state: str) -> np.ndarray:
@@ -1106,13 +1109,7 @@ def plaque() -> np.ndarray:
     return done(img)
 
 
-def notice() -> np.ndarray:
-    """An enamel sign beside the first wheel: a figure on an arm, and which way it swings."""
-    img = tiles(1, 2)
-    pixel.rect(img, 7, 17, 2, 13, IRON[2])
-    pixel.rect(img, 7, 17, 1, 13, IRON[3])
-    block(img, 1, 4, 14, 14, [IRON[0], "#b9c4bc", "#eef0e2", "#ffffff"])
-    pixel.grid(img, 2, 5, """
+SIGN_WHEEL = """
 ..rrrrr.....
 .r.....r....
 r..kk...r.r.
@@ -1123,7 +1120,29 @@ r..kk...r.r.
 bbbbbbbbbbb.
 ...bbb......
 ..b...b.....
-""", {"r": RED[2], "k": IRON[0], "b": BRASS[1]})
+"""
+SIGN_TIDE = """
+............
+.bbbb...rr..
+.bbbb..rrrr.
+wwwwwww.rr..
+............
+.bbbb.......
+.bbbb...rr..
+wwwwwwwrrrr.
+........rr..
+kkkkkkkkkkkk
+"""
+
+
+def notice(what: str = SIGN_WHEEL) -> np.ndarray:
+    """An enamel sign. Beside the first wheel: a figure on an arm, and which way it swings. By the canal:
+    a raft that lies higher or lower with the water."""
+    img = tiles(1, 2)
+    pixel.rect(img, 7, 17, 2, 13, IRON[2])
+    pixel.rect(img, 7, 17, 1, 13, IRON[3])
+    block(img, 1, 4, 14, 14, [IRON[0], "#b9c4bc", "#eef0e2", "#ffffff"])
+    pixel.grid(img, 2, 5, what, {"r": RED[2], "k": IRON[0], "b": BRASS[1], "w": CANAL[2]})
     return shadow(done(img), 9, 30, 5, 1.6)
 
 
