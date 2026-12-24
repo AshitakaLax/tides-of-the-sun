@@ -1,0 +1,64 @@
+// The Keepers' Hall. story/islands/villages/high_ceiba.md sections 2, 4, 5 and 8.
+// Everything here is put away. The rug before the table stays free for the scene in b10 (6 to 17, 9 to 13):
+// Keeper Amaro lends the Amber Core aloud and by name. It lies on the stone hands until then.
+family mistwood_isle_interior
+music mus_high_ceiba
+
+ground
+BBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBB
+BKKKKKKKKKKKKKKKKKKKKKKB
+BKKKKKKKKKKKKKKKKKKKKKKB
+BKKKKKKKKKKKKKKKKKKKKKKB
+BKKKKKKKKKKKKKKKKKKKKKKB
+BKKKKKKKKKKKKKKKKKKKKKKB
+BKKKKKKKKKKKKKKKKKKKKKKB
+BKKKKKrrrrrrrrrrrrKKKKKB
+BKKKKKrrrrrrrrrrrrKKKKKB
+BKKKKKrrrrrrrrrrrrKKKKKB
+BKKKKKrrrrrrrrrrrrKKKKKB
+BKKKKKrrrrrrrrrrrrKKKKKB
+BKKKKKKKKKKKKKKKKKKKKKKB
+BBBBBBBBBBBKKBBBBBBBBBBB
+
+objects
+spawn door 11 14 up
+exit out 11 15 2 1 map_high_ceiba from_hall
+flat door_glow 10 13 4 2 door_light
+flat doormat 11 15 2 1 doormat_wide
+flat door_posts 10 15 4 1 door_posts_wide
+flat lamps_1 1 1 3 2 root_lamps
+flat lamps_1_light 1 1 3 2 root_lamps_light
+flat strings_art 4 1 3 2 string_board
+look string_board 4 2 3 1
+flat rota_art 7 1 4 2 rota
+look rota 7 2 4 1
+flat banner 11 1 2 2 two_hands_banner
+look banner 11 2 2 1
+flat brooms_art 13 1 4 2 brooms
+look brooms 13 2 4 1
+flat window_art 17 1 3 2 hall_window
+look window 17 2 3 1
+flat lamps_2 20 1 3 2 root_lamps
+flat lamps_2_light 20 1 3 2 root_lamps_light
+stand table_art 7 6 10 1 long_table
+prop table 7 6 10 1 -
+person keeper_amaro 6 6 down
+person npc_little_sefa 17 5 down
+prop counter 17 6 1 1 tall_stool
+prop core_stand 11 8 2 1 core_stand:core if=core_mistwood_awake,!core_mistwood_lent
+stand core_light 11 8 2 1 core_light if=core_mistwood_awake,!core_mistwood_lent
+prop core_stand 11 8 2 1 core_stand:empty if=core_mistwood_lent
+prop core_stand 11 8 2 1 core_stand:empty if=!core_mistwood_awake
+prop mending_bench 1 6 4 1 mending_bench
+prop mended_sun 1 9 2 1 mended_sun
+prop mended_boat 1 12 2 1 mended_boat
+prop tea 21 5 2 1 tea_brazier
+prop buckets 20 8 3 1 buckets
+flat ask_art 21 10 2 2 ask_sign
+prop shoes 7 14 3 1 shoe_row
+prop plant_1 1 14 1 1 plant_fine
+prop plant_2 22 14 1 1 plant_orchid
+flat cloud_1 14 14 3 1 cloud_wisp
+flat cloud_2 17 4 3 1 cloud_wisp

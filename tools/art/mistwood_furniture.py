@@ -84,24 +84,26 @@ def knot_window() -> np.ndarray:
     return f.end([f.fill(*layers), canopy(f, hole, 8, 10, 17, 13), f.paint((7, 22, 18, 2, TREE[3]), (7, 23, 18, 1, TREE[1])), leaf(f, 25, 11, 150, 9, 2.4, FERN)])
 
 
-def floor_light() -> np.ndarray:
-    """Green light that a window lays on the floor: loose pixels, never a paler floor."""
-    f = Room(3, 2)
-    patch = f.shape([(6, 1), (30, 1), (42, 30), (18, 30)])
+def spill(f: Room, points: list[tuple[float, float]], heart: tuple[float, float]) -> np.ndarray:
+    """Light on a floor: loose pixels, never a paler floor. They lie closer together near its `heart`."""
+    patch = f.shape(points)
+    far = np.hypot(f.xx + 0.5 - heart[0], f.yy + 0.5 - heart[1])
+    number = (f.xx * 5 + f.yy * 9) % 17
     img = pixel.new(f.w, f.h)
-    pixel.paint(img, patch & ((f.xx + f.yy * 2) % 5 == 0), LIGHT[3])
-    pixel.paint(img, patch & ((f.xx + f.yy * 2) % 10 == 0) & (f.yy < 18), LIGHT[4])
+    pixel.paint(img, patch & (number == 0), LIGHT[3])
+    pixel.paint(img, patch & (number == 7) & (far < 16), LIGHT[4])
+    pixel.paint(img, patch & (number == 12) & (far < 9), LIGHT[4])
     return img
+
+
+def floor_light() -> np.ndarray:
+    """Green light that a window lays on the floor."""
+    return spill(Room(3, 2), [(6, 1), (30, 1), (42, 30), (18, 30)], (22, 14))
 
 
 def door_light() -> np.ndarray:
     """Daylight that comes in at the door."""
-    f = Room(3, 2)
-    patch = f.shape([(17, 32), (31, 32), (43, 6), (5, 6)])
-    img = pixel.new(f.w, f.h)
-    pixel.paint(img, patch & ((f.xx + f.yy * 2) % 5 == 0) & (f.yy > 13), LIGHT[4])
-    pixel.paint(img, patch & ((f.xx + f.yy * 2) % 10 == 0), LIGHT[4])
-    return img
+    return spill(Room(3, 2), [(17, 32), (31, 32), (43, 4), (5, 4)], (24, 28))
 
 
 def door_posts(columns: int = 1) -> np.ndarray:
@@ -625,6 +627,751 @@ def pod_stand_light(frame: int) -> np.ndarray:
     return f.raw([f.rays(11, 13.5, 6.6, frame, CYAN[2]), pod(f, 7, 7, True)])
 
 
+# The Seedhouse ---------------------------------------------------------------------------------------
+
+SKY = ("#bfe6e4", "#d8f2ea", "#f2fcf4")
+
+
+def glass_roof(kind: str) -> np.ndarray:
+    """Panes of the glass roof, over the back wall. Leaves lie on it, and rain, and somebody's belly."""
+    f = Room(4, 1)
+    img = pixel.new(f.w, f.h)
+    pixel.rect(img, 0, 0, 64, 16, SKY[1])
+    pixel.paint(img, (f.xx + f.yy * 2) % 32 < 7, SKY[2])
+    pixel.paint(img, (f.xx * 3 + f.yy * 5) % 23 == 0, SKY[0])
+    shade = blend(LIGHT[1], SKY[0], 0.35)
+    above = lambda *of: f.fill((leaf(f, *of, FERN)[..., 3] == 255, shade), line=False)
+    if kind == "leaves":
+        for of in ((3, 3, 20, 11, 2.4), (28, 13, -25, 10, 2.4), (44, 4, 40, 9, 2.4), (60, 12, 200, 9, 2.4)):
+            pixel.over(img, above(*of))
+    elif kind == "frog":  # seen from below, and very much at home
+        legs = f.stroke((20, 10), (16, 13)) | f.stroke((28, 10), (32, 13)) | f.stroke((21, 7), (17, 5)) | f.stroke((27, 7), (31, 5))
+        toes = f.box(14, 13, 3, 1) | f.box(32, 13, 3, 1) | f.box(15, 4, 2, 2) | f.box(32, 4, 2, 2)
+        pixel.paint(img, f.oval(24, 9, 5, 4) | f.oval(24, 5, 3.4, 2.8) | legs | toes, FERN[1])
+        pixel.paint(img, f.oval(24, 9, 4, 3.2) | f.oval(24, 5, 2.6, 2), FERN[3])
+        pixel.paint(img, f.oval(24, 9.4, 2.8, 2.2), MOSS[4])
+        pixel.over(img, above(45, 12, -20, 12, 2.6))
+    else:
+        for x, y, n in ((5, 2, 6), (13, 6, 7), (27, 1, 9), (38, 5, 5), (55, 3, 8)):
+            pixel.rect(img, x, y, 1, n, "#ffffff")
+            pixel.rect(img, x, y + n, 2, 2, "#ffffff")
+            pixel.put(img, x + 1, y + n + 1, SKY[0])
+    b = BAMBOO
+    for x in (0, 16, 32, 48):
+        for dx, color in enumerate((b[0], b[3], b[1])):
+            pixel.rect(img, x + dx, 0, 1, 16, color)
+    pixel.rect(img, 0, 0, 64, 1, b[0])
+    pixel.rect(img, 0, 1, 64, 1, b[2])
+    return img
+
+
+SEED_INK = (AMBER[2], RED[2], FERN[3], ORCHID[3], "#fff4d8", HEARTH[2], CYAN[2], MOSS[3])
+
+
+def seed_shelf(seed: int) -> np.ndarray:
+    """Seeds stand here like books: one packet, one spine, one drawing of what it means to become."""
+    f = Room(4, 2)
+    w = WOOD
+    layers = [f.paint((1, 1, 62, 30, w[2]), (1, 1, 62, 1, w[4]), (1, 1, 2, 30, w[3]), (61, 1, 2, 30, w[1]), (3, 3, 58, 26, "#43302c"))]
+    layers.append(f.paint((0, 0, 64, 1, BRASS[4]), (0, 1, 64, 1, BRASS[1]), line=False))
+    img = pixel.new(f.w, f.h)
+    spines = (JUNGLE[3], REED[2], FERN[1], HEARTH[1], OLIVE[2], CREAM[2], TEAL[1], EARTH[3], MOSS[1])
+    for row, y in enumerate((4, 12)):
+        x, k = 4, seed * 5 + row * 7
+        while x < 58:
+            color = spines[(k * 4 + row) % 9]
+            if (k * 3 + row) % 13 == 5:  # a gap, and the next one leans into it
+                for j in range(6):
+                    pixel.rect(img, x + j // 3, y + j + 1, 2, 1, color)
+                x += 5
+                k += 1
+                continue
+            wide, low = 3 + (k * 7 % 5 == 0), int((k * 5) % 3 == 0)
+            pixel.rect(img, x, y + low, wide, 7 - low, color)
+            pixel.rect(img, x, y + low, 1, 7 - low, blend(color, "#fffaf0", 0.3))
+            pixel.rect(img, x + wide - 1, y + low, 1, 7 - low, blend(color, "#2f1b2e", 0.35))
+            pixel.rect(img, x, y + 2 + low, wide, 2, "#fff4d8")
+            pixel.rect(img, x + 1, y + 2 + low, 1, 2, SEED_INK[k % 8])
+            x += wide
+            k += 1
+        pixel.rect(img, 3, y + 7, 58, 1, w[3])
+    for k in range(7):  # jars for those who will not stay in a packet
+        x = 4 + k * 8
+        color = SEED_INK[(k * 3 + seed) % 8]
+        pixel.rect(img, x, 21, 6, 7, "#9cc4bc")
+        pixel.rect(img, x, 21, 1, 7, "#e6fbf2")
+        high = (4, 3, 5, 2, 4, 3, 5)[(k + seed) % 7]
+        pixel.rect(img, x + 1, 28 - high, 5, high, color)
+        for j in range(high):
+            pixel.put(img, x + 1 + (j * 2 + k) % 5, 28 - high + j, blend(color, "#2f1b2e", 0.3))
+        pixel.rect(img, x, 20, 6, 1, REED[3])
+    pixel.rect(img, 3, 28, 58, 1, w[3])
+    layers.append(f.layer(img, line=False))
+    return f.end(layers)
+
+
+def rail_ladder() -> np.ndarray:
+    """It runs along a brass rail in front of the shelves. The snail on its third rung has been climbing since Tuesday."""
+    f = Room(1, 3)
+    b = BAMBOO
+    rungs = [f.paint((4, y, 9, 2, b[3]), (4, y + 1, 9, 1, b[1])) for y in range(6, 44, 7)]
+    rails = [f.limb([(4.5, 1), (2.5, 45)], [2.2, 2.4], "bamboo"), f.limb([(12, 1), (14, 45)], [2.2, 2.4], "bamboo")]
+    wheels = f.paint((2, 45, 3, 2, BRASS[2]), (12, 45, 3, 2, BRASS[2]), (3, 0, 4, 2, BRASS[3]), (10, 0, 4, 2, BRASS[3]))
+    snail = f.grid("....f.f\n.ss..ff\nsSss.ff\nssSsfff\n.fffff.", {"s": HEARTH[1], "S": HEARTH[3], "f": CREAM[3]}, 5, 15)
+    return f.end(rungs + rails + [wheels, snail], (10, 46.6, 7, 1.2))
+
+
+def seed_counter() -> np.ndarray:
+    """The shop: brass scales that can weigh a single seed, packets in a rack, a bell, two golden mangoes."""
+    f = Room(5, 2)
+    front = pixel.new(f.w, f.h)
+    for x in range(5, 74, 12):
+        for dx, dy in ((4, 0), (3, 1), (4, 1), (5, 1), (2, 2), (4, 2), (6, 2), (3, 3), (4, 3), (5, 3), (4, 4)):
+            pixel.put(front, x + dx, 22 + dy, FERN[4])
+    scale = f.grid(".....B.....\nbbbbbBbbbbb\nd....b....d\nbbb..b..bbb\n.b...b...b.\n....bbb....\n...bbbbb...", {"b": BRASS[2], "B": BRASS[4], "d": BRASS[1]}, 5, 7)
+    rack = [f.paint((24 + k * 5, 7 + k % 2, 4, 7, "#fff4d8"), (24 + k * 5, 7 + k % 2, 4, 2, c), (25 + k * 5, 10 + k % 2, 2, 2, d))
+            for k, (c, d) in enumerate(((FERN[2], AMBER[2]), (HEARTH[2], RED[2]), (ORCHID[2], ORCHID[1]), (CYAN[1], FERN[2])))]
+    tray = f.paint((22, 13, 23, 4, REED[2]), (22, 13, 23, 1, REED[4]), (22, 16, 23, 1, REED[1]))
+    book = f.merge([f.paint((49, 12, 12, 5, "#fffaf0"), (55, 12, 1, 5, CREAM[1]), (49, 17, 12, 1, JUNGLE[2])), f.scribble(50, 13, 5, 2), f.scribble(57, 13, 4, 2)])
+    chime = f.paint((64, 12, 5, 3, BRASS[2]), (64, 12, 2, 2, BRASS[4]), (66, 11, 1, 1, BRASS[3]), (63, 15, 7, 1, BRASS[1]))
+    mangoes = []
+    for x, y in ((73, 15), (75.4, 12.4)):
+        skin = f.oval(x, y, 2.6, 2.2)
+        mangoes.append(f.fill((skin, AMBER[2]), (skin & (f.xx > x) & (f.yy > y), HEARTH[2]), (f.oval(x - 0.6, y - 0.6, 1.4, 1), AMBER[4])))
+    return f.end([f.bench(1, 12, 78, 7, "wood", "fern"), f.layer(front, line=False), scale, *rack, tray, book, chime, *mangoes])
+
+
+def seedling_table(frame: int) -> np.ndarray:
+    """The nursery. The sign says SHH. All of them lean toward the brass horn, in case somebody whispers."""
+    f = Room(4, 2)
+    layers = [f.bench(1, 17, 62, 7, "bamboo"), f.paint((5, 10, 40, 3, WOOD[3]), (5, 10, 40, 1, WOOD[4]), (5, 12, 40, 1, WOOD[1]), (7, 13, 2, 5, WOOD[2]), (41, 13, 2, 5, WOOD[1]))]
+    for row, y in enumerate((10, 20)):
+        for k in range(6):
+            x = 7 + k * 6 + row * 2
+            cup = (CLAY[2], HEARTH[3], CREAM[2], TEAL[2])[(k + row * 2) % 4]
+            layers.append(f.paint((x, y - 2, 4, 4, cup), (x, y - 2, 4, 1, EARTH[1]), (x, y - 1, 1, 3, blend(cup, "#fffaf0", 0.35))))
+            lean, kind = 1 + ((frame + k + row) % 4 == 0), (k * 3 + row) % 4
+            sprout, high = pixel.new(f.w, f.h), (3, 4, 5, 3)[kind]
+            for j in range(high):
+                pixel.put(sprout, x + 1 + (lean if j > high // 2 else 0), y - 3 - j, FERN[1])
+            top, tip = y - 3 - high, x + 1 + lean
+            for dx, dy, color in ((-1, 0, FERN[2]), (1, 0, FERN[3]), (0, 0, FERN[2]), (-1, -1, FERN[3]), (1, -1, FERN[4])) + (((0, -1, ORCHID[3]),) if kind == 2 else ()):
+                pixel.put(sprout, tip + dx, top + dy, color)
+            layers.append(f.layer(sprout))
+    horn = f.shape([(47, 8), (58, 3), (60, 13), (48, 11)])
+    layers += [f.limb([(50, 10), (52, 14), (52, 18)], [2, 2, 2], "wood"), f.fill((horn, BRASS[2]), (horn & (f.yy < 7), BRASS[4]), (horn & (f.yy > 10), BRASS[1]), (f.oval(58.6, 8, 1.8, 4.6), BRASS[0]))]
+    layers += [f.paint((49, 20, 13, 7, "#fffaf0"), (49, 26, 13, 1, CREAM[1])), f.words("SHH", 50, 21, JUNGLE[2])]
+    return f.end(layers, (34, 30.4, 30, 1.6))
+
+
+def whisper_stool() -> np.ndarray:
+    """Sorrel sits here at closing time and tells them how the day was."""
+    f = Room(1, 1)
+    return f.end([f.paint((3, 9, 2, 6, WOOD[2]), (11, 9, 2, 6, WOOD[1]), (7, 10, 2, 5, WOOD[1])), f.fill((f.oval(8, 7.6, 6, 3), WOOD[1]), (f.oval(8, 6.6, 6, 3), FERN[2]), (f.oval(7, 6, 3.4, 1.4), FERN[3]))], (9, 14.4, 7, 1.6))
+
+
+def care_shelf() -> np.ndarray:
+    """The clinic's shelf: drops, bandages, a mortar, and a jar of brass-pollen with one spoonful left in it."""
+    f = Room(2, 2)
+    layers = [f.paint((1, 14, 30, 2, WOOD[3]), (1, 14, 30, 1, WOOD[4]), (1, 24, 30, 2, WOOD[3]), (1, 24, 30, 1, WOOD[4]))]
+    for x, r in ((3, TEAL), (8, ORCHID), (13, FERN)):
+        layers.append(f.paint((x, 8, 4, 6, r[2]), (x, 8, 1, 6, r[3]), (x + 1, 6, 2, 2, CREAM[2]), (x + 1, 10, 3, 2, "#fffaf0")))
+    for x, y in ((19, 11), (24, 11), (21, 8)):
+        layers.append(f.fill((f.oval(x + 2, y + 1.6, 2.6, 2.2), "#fffaf0"), (f.oval(x + 2, y + 1.6, 1, 0.8), CREAM[1])))
+    layers.append(f.fill((f.oval(7, 20, 4.4, 4) & (f.yy >= 20), STONE[3]), (f.box(3, 19, 9, 2), STONE[4])))
+    layers.append(f.limb([(8, 19), (11, 15.6)], [1.8, 1.8], "wood"))
+    layers.append(f.paint((17, 17, 10, 7, "#bcd9cf"), (17, 17, 2, 7, "#f4fffa"), (19, 23, 5, 1, BRASS[3]), (20, 22, 2, 1, BRASS[4]), (17, 16, 10, 1, BRASS[2]), (26, 18, 1, 6, "#8fb8ae")))
+    return f.end(layers)
+
+
+def leaf_chart() -> np.ndarray:
+    """An eye chart, but for leaves: large ones above, and at the bottom a line that only Sorrel can read."""
+    f = Room(2, 2)
+    layers = [f.paper(5, 5, 22, 21), f.paint((4, 4, 24, 2, WOOD[3]), (4, 4, 24, 1, WOOD[4]), (4, 25, 24, 1, WOOD[2])), leaf(f, 11, 13, -18, 11, 2.8, JUNGLE)]
+    layers += [f.grid(".gg\nggg\ngg.", {"g": JUNGLE[3]}, x, 15, line=False) for x in (9, 15, 21)]
+    layers += [f.grid(".g\ngg", {"g": JUNGLE[3]}, x, 19, line=False) for x in (8, 12, 16, 20, 24)]
+    layers.append(f.dots([(x, 23, JUNGLE[3]) for x in range(8, 25, 2)]))
+    return f.end(layers)
+
+
+def clinic_cot() -> np.ndarray:
+    """The cot is for people. But the little palm was so tired, and nobody had the heart."""
+    f = Room(2, 2)
+    b = BAMBOO
+    bed = f.paint((1, 12, 30, 14, CREAM[3]), (1, 12, 30, 1, "#fffdf6"), (1, 25, 30, 1, CREAM[1]))
+    quilt = f.paint((14, 11, 17, 15, TEAL[2]), (14, 11, 17, 1, TEAL[3]), (14, 12, 3, 14, "#fffaf0"), (17, 16, 14, 1, TEAL[3]), (17, 21, 14, 1, TEAL[3]), (30, 12, 1, 14, TEAL[1]))
+    pillow = f.paint((2, 13, 8, 9, "#fffaf0"), (2, 21, 8, 1, CREAM[1]), (9, 14, 1, 7, CREAM[2]))
+    frame = f.paint((0, 26, 32, 2, b[2]), (0, 26, 32, 1, b[4]), (1, 28, 2, 3, b[1]), (29, 28, 2, 3, b[1]))
+    patient = [leaf(f, 10, 18, a, n, 1.8, FERN) for a, n in ((-178, 9), (155, 8), (-150, 9), (-118, 9), (-85, 8))]
+    return f.end([bed, frame, pillow, f.limb([(10, 18), (15, 18)], [2.6, 2.6], "wood"), *patient, quilt], (17, 30.4, 15, 1.4))
+
+
+def clinic_screen() -> np.ndarray:
+    """Three frames of reed cloth. The painted leaf means: here nobody taps on the glass."""
+    f = Room(2, 2)
+    layers = []
+    for k, x in enumerate((1, 11, 21)):
+        y, h = 3 + k % 2 * 2, 25 - k % 2
+        cloth = f.box(x, y, 9, h)
+        edge_light, edge_dark = cloth & ((f.xx == x) | (f.yy < y + 2)), cloth & ((f.xx == x + 8) | (f.yy > y + 22))
+        layers.append(f.fill((cloth, CREAM[3]), (cloth & ((f.xx + f.yy) % 4 == 0), CREAM[2]), (edge_light, BAMBOO[3]), (edge_dark, BAMBOO[1])))
+        layers.append(f.paint((x, y + 24, 2, 4, BAMBOO[2]), (x + 7, y + 24, 2, 4, BAMBOO[1])))
+    layers.append(leaf(f, 16, 21, -90, 12, 3, FERN))
+    return f.end(layers, (17, 30, 15, 1.4))
+
+
+def overdue_tree() -> np.ndarray:
+    """A packet that somebody brought back eleven years late. By then it was no longer a packet. The card still hangs on it."""
+    f = Room(3, 4)
+    trunk = f.limb([(23, 52), (22, 42), (25, 32), (22, 22)], [7, 5.4, 4.4, 3.4], "wood")
+    arms = [f.limb([(24, 36), (34, 28), (37, 22)], [3, 2.4, 1.8], "wood"), f.limb([(22, 40), (12, 32), (9, 26)], [2.8, 2.2, 1.6], "wood")]
+    crown = [leaf(f, x, y, a, n, w, FERN, t) for x, y, a, n, w, t in (
+        (22, 24, -170, 19, 5, 1), (24, 24, -8, 20, 5, 1), (22, 22, -140, 20, 5.4, 1), (24, 22, -42, 20, 5.4, 1), (9, 27, 150, 9, 3, 2), (37, 23, 25, 10, 3.2, 2),
+        (22, 20, -115, 19, 5, 2), (25, 20, -64, 19, 5, 2), (10, 28, -120, 10, 3, 2), (36, 24, -70, 11, 3.2, 2), (23, 23, -90, 16, 4.6, 2))]
+    fruit = [f.fill((f.oval(x, y, 2.4, 2.8), HEARTH[2]), (f.oval(x - 0.6, y - 1, 1, 1), AMBER[3])) for x, y in ((15, 31), (32, 32), (27, 28))]
+    card = f.merge([f.fill((f.stroke((36, 27), (38, 36)), CANVAS[3])), f.paint((34, 36, 9, 12, "#fff4d8"), (34, 36, 9, 3, FERN[1]), (34, 47, 9, 1, CREAM[1])), f.scribble(36, 41, 6, 3)])
+    tub = f.drum(23, 52, 13, 4.4, 8, "wood", EARTH[1], (3, 7), "brass")
+    crack = f.dots([(16, 57, WOOD[0]), (17, 58, WOOD[0]), (17, 59, WOOD[0]), (18, 60, WOOD[0])])
+    return f.end([tub, trunk, *arms, *crown, *fruit, card, crack], (27, 62, 18, 1.8))
+
+
+def gear_rack() -> np.ndarray:
+    """What the Seedhouse grows for travelers: a staff that has not quite finished, a robe, plate of ceiba bark."""
+    f = Room(3, 2)
+    pole = f.paint((1, 4, 46, 2, BAMBOO[2]), (1, 4, 46, 1, BAMBOO[4]), (2, 6, 2, 24, BAMBOO[2]), (44, 6, 2, 24, BAMBOO[1]), (0, 29, 6, 2, BAMBOO[1]), (42, 29, 6, 2, BAMBOO[1]))
+    robe = f.cloth([(18, 8), (12, 12), (10, 20), (14, 21), (13, 28), (27, 28), (26, 21), (30, 20), (28, 12), (22, 8)], "fern", folds=[((17, 18), (16, 27)), ((23, 18), (24, 27))], lights=[((15, 12), (15, 18))])
+    trim = f.paint((14, 26, 12, 1, AMBER[3]), (19, 9, 2, 16, AMBER[3]), (19, 7, 2, 2, BRASS[3]), line=False)
+    bark = f.cloth([(33, 9), (42, 9), (43, 18), (40, 25), (35, 25), (32, 18)], "jungle_bark", folds=[((36, 10), (35, 23)), ((40, 11), (39, 22))], lights=[((34, 11), (34, 18))])
+    knot = f.fill((f.oval(37.5, 16, 2.2, 2.4), AMBER[2]), (f.oval(37, 15.4, 1, 1), AMBER[4]))
+    staff = [f.limb([(8, 30), (7, 18), (8, 7)], [2.2, 2.2, 2], "wood"), leaf(f, 8, 8, -120, 8, 2.2, FERN), leaf(f, 8, 8, -50, 7, 2, FERN), leaf(f, 7, 15, 200, 5, 1.6, FERN)]
+    return f.end([pole, robe, trim, bark, knot, *staff], (25, 30.4, 21, 1.4))
+
+
+def watering_can() -> np.ndarray:
+    f = Room(1, 1)
+    can = f.fill((f.box(4, 6, 7, 8), CYAN[1]), (f.box(4, 6, 2, 8), CYAN[2]), (f.box(4, 6, 7, 1), CYAN[3]), (f.box(4, 13, 7, 1), CYAN[0]))
+    return f.end([f.limb([(5, 11), (1.6, 6)], [1.8, 1.6], "cable_cyan"), f.limb([(9, 6), (13, 6), (13, 11), (10, 12)], [1.2] * 4, "cable_cyan"), can, f.paint((0, 4, 3, 2, BRASS[3]))], (8, 14.4, 6, 1.4))
+
+
+# The Low Branch --------------------------------------------------------------------------------------
+
+def tree_rings() -> np.ndarray:
+    """The floor of the inn is one slice of the tree. Four paper flags stand in it: somebody has begun to count."""
+    f = Room(8, 8)
+    r = RINGS
+    cx, cy = 61.0, 65.0
+    a = steady.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx)
+    d = np.hypot(f.xx + 0.5 - cx, (f.yy + 0.5 - cy) * 1.12) + steady.sin(a * 3 + 0.6) * 1.8 + steady.sin(a * 5) * 0.9
+    img = pixel.new(f.w, f.h)
+    soft, clear = blend(r[2], r[1], 0.45), blend(r[2], r[1], 0.85)
+    at = 3.0
+    for k in range(17):
+        ring = np.abs(d - at) < 0.62
+        gaps = np.mod(np.floor((a + 4) * 4 + k * 1.7), 9) == 0
+        pixel.paint(img, ring & ~gaps, clear if k % 4 == 1 else soft)
+        at += (3.2, 3.8, 2.6, 4.2, 3.0)[k % 5]
+    pixel.paint(img, d < 1.8, r[1])
+    for turn, near, far in ((0.5, 5, 24), (2.7, 9, 36), (-1.9, 4, 20), (-0.6, 30, 50)):  # cracks from the heart outward
+        p = lambda t, bend: (cx + float(steady.cos(turn + bend)) * t, cy + float(steady.sin(turn + bend)) * t * 0.9)
+        pixel.paint(img, f.stroke(p(near, 0), p((near + far) / 2, 0.05)) | f.stroke(p((near + far) / 2, 0.05), p(far, 0)), r[1])
+    layers = [img]
+    for x, y, color in ((68, 60, RED[2]), (84, 48, CYAN[2]), (38, 84, AMBER[2]), (100, 82, ORCHID[2])):
+        layers.append(f.merge([f.paint((x, y - 7, 1, 8, WOOD[1]), line=False), f.paint((x + 1, y - 7, 5, 4, color), (x + 1, y - 7, 5, 1, "#fffaf0"), line=False)]))
+    return f.raw(layers)
+
+
+def low_branch() -> np.ndarray:
+    """The branch that gave the inn its name comes in through one wall. Nobody had the heart to argue with it, so
+    somebody planed the top flat and called it a counter."""
+    f = Room(8, 3)
+    limb = f.limb([(0, 36), (24, 35), (52, 34), (84, 33), (100, 30), (113, 22), (120, 12)], [15, 14, 13, 12, 9, 6, 3.4], "jungle_bark", lit=2, dark=3)
+    bark = pixel.new(f.w, f.h)
+    solid = limb[..., 3] == 255
+    pixel.paint(bark, solid & ((f.xx + f.yy * 3) % 17 < 4) & (f.yy % 3 == 1) & (f.yy > 32), BARK[1])
+    pixel.paint(bark, solid & ((f.xx * 2 + f.yy * 5) % 29 < 5) & (f.yy > 31) & (f.yy < 38), BARK[3])
+    twig = [f.limb([(96, 32), (106, 34), (114, 31)], [4, 3, 2], "jungle_bark"), f.limb([(108, 27), (103, 16), (105, 8)], [3.4, 2.6, 1.6], "jungle_bark")]
+    leaves = [leaf(f, x, y, a, n, w, FERN, t) for x, y, a, n, w, t in (
+        (120, 12, -30, 8, 2.6, 2), (119, 13, -150, 10, 3, 1), (120, 11, -95, 10, 3, 2), (105, 9, -150, 10, 3, 2), (105, 8, -60, 9, 2.8, 2), (104, 14, 190, 9, 2.6, 1), (113, 31, 10, 11, 3, 2), (112, 32, 60, 10, 2.8, 1),
+        (114, 21, 15, 10, 2.8, 1), (115, 20, -60, 8, 2.4, 2))]
+    plank = f.paint((8, 23, 80, 6, WOOD[3]), (8, 23, 80, 1, WOOD[4]), (20, 26, 22, 1, WOOD[2]), (52, 25, 18, 1, WOOD[2]), (8, 29, 80, 3, WOOD[2]), (8, 31, 80, 1, WOOD[1]))
+    moss = f.fill((((f.oval(94, 28, 7, 3) | f.oval(3, 30, 5, 3)) & solid), MOSS[2]), (f.oval(92, 27, 4, 1.4) & solid, MOSS[3]))
+    props = f.paint((14, 41, 4, 7, BARK[2]), (14, 41, 1, 7, BARK[3]), (78, 38, 4, 10, BARK[2]), (78, 38, 1, 10, BARK[3]))
+    book = f.merge([f.paint((44, 22, 14, 6, "#fffaf0"), (50, 22, 1, 6, CREAM[1]), (44, 28, 14, 1, ORCHID[1])), f.scribble(45, 23, 5, 2), f.scribble(52, 23, 5, 2)])
+    chime = f.paint((64, 22, 6, 3, BRASS[2]), (64, 22, 2, 2, BRASS[4]), (66, 20, 2, 2, BRASS[3]), (63, 25, 8, 1, BRASS[1]))
+    jug = f.fill((f.oval(18, 21, 4, 4.4), CYAN[1]), (f.oval(17, 20, 2.2, 2.6), CYAN[2]), (f.box(16, 14, 4, 4), CYAN[1]), (f.box(16, 14, 4, 1), CYAN[3]))
+    flowers = [f.grid(".p.\npyp\n.p.", {"p": p, "y": AMBER[3]}, x, y) for x, y, p in ((14, 9, ORCHID[3]), (18, 8, HEARTH[3]), (16, 11, "#fffaf0"))]
+    cups = f.merge([f.paint((x, 23, 4, 4, c), (x, 23, 4, 1, "#fffaf0"), (x + 3, 24, 1, 3, d)) for x, c, d in ((26, HEARTH[3], HEARTH[2]), (32, FERN[3], FERN[2]))])
+    # A cord that is tied to the branch at one end. The other end is tied to the innkeeper.
+    cord = f.limb([(74, 24), (76, 34), (72, 41), (77, 45)], [1.6] * 4, "red")
+    return f.end([props, *twig, limb, f.layer(bark, line=False), moss, plank, jug, *flowers, cups, book, chime, cord, *leaves], (52, 46.4, 44, 1.6))
+
+
+QUILTS = {"orchid": (ORCHID[1], ORCHID[2], ORCHID[4]), "teal": (TEAL[1], TEAL[2], CREAM[3]), "hearth": (HEARTH[1], HEARTH[2], AMBER[3]), "fern": (FERN[1], FERN[2], CREAM[3])}
+
+
+def bunk(low: str, high: str, lift: int) -> np.ndarray:
+    """Two beds, one over the other. `lift` moves the upper one: no two in this house are level, and the guests choose."""
+    f = Room(2, 3)
+    r = WOOD
+
+    def bed(y: int, quilt: str) -> np.ndarray:
+        dark, mid, trim = QUILTS[quilt]
+        return f.merge([f.paint((2, y, 28, 10, CREAM[3]), (2, y + 9, 28, 1, CREAM[1])), f.paint((4, y + 1, 8, 6, "#fffaf0"), (4, y + 6, 8, 1, CREAM[1])),
+                        f.paint((13, y, 17, 10, mid), (13, y, 2, 10, trim), (15, y + 4, 15, 1, trim), (13, y + 9, 17, 1, dark), (29, y, 1, 10, dark)),
+                        f.paint((1, y + 10, 30, 4, r[2]), (1, y + 10, 30, 1, r[4]), (1, y + 13, 30, 1, r[1]))])
+
+    top = 8 + lift
+    posts = f.paint((0, 2 + lift, 3, 45 - lift, r[2]), (0, 2 + lift, 1, 45 - lift, r[4]), (29, 2 + lift, 3, 45 - lift, r[2]), (31, 2 + lift, 1, 45 - lift, r[1]))
+    dim = f.paint((3, top + 14, 26, 32 - top - 12, "#4a3230"), line=False)
+    ladder = f.merge([f.paint((22, top + 8, 2, 38 - top, BAMBOO[3]), (28, top + 8, 2, 38 - top, BAMBOO[2])), f.paint(*[(22, y, 8, 1, BAMBOO[4]) for y in range(top + 12, 45, 5)], line=False)])
+    return f.end([dim, bed(31, low), bed(top, high), posts, ladder], (18, 46.4, 15, 1.4))
+
+
+def hammock(ramp: list[str], sag: int, guest: bool = False) -> np.ndarray:
+    """A hammock between two living posts. In one of them lies the first guest of the evening, or the last of the morning."""
+    f = Room(3, 2)
+    y = 8 + sag
+    post = lambda x, light: f.merge([f.limb([(x, 30), (x, 3)], [3.6, 3], "tree_wall"), leaf(f, x, 4, light, 8, 2, FERN), leaf(f, x, 6, -90, 6, 1.8, FERN)])
+    cloth = f.shape([(6, y - 2), (13, y + 3), (24, y + 6), (35, y + 3), (42, y - 2), (39, y + 8), (32, y + 13), (24, y + 14), (16, y + 13), (9, y + 8)])
+    bow = (np.abs(f.xx - 23.5) ** 2) / 46
+    lane = np.floor((f.yy + bow - y) / 2).astype(int)
+    img = pixel.new(f.w, f.h)
+    pixel.paint(img, cloth, ramp[2])
+    pixel.paint(img, cloth & (lane % 3 == 1), CREAM[3])
+    pixel.paint(img, cloth & ~pixel.shift(cloth, 0, -2), ramp[1])
+    cords = f.fill((f.stroke((2, y - 4), (7, y)) | f.stroke((46, y - 4), (41, y)) | f.stroke((2, y - 4), (8, y + 5)) | f.stroke((46, y - 4), (40, y + 5)), CANVAS[3]))
+    fringe = f.dots([(x, y + 14 + x % 4 // 2, CREAM[3]) for x in range(17, 32, 2)])
+    layers = [post(3, -20), post(45, 200), cords]
+    if guest:
+        s = RAMP["skin_brown"]
+        body = f.fill((f.oval(22, y + 4, 12, 4.4), BLUE[2]), (f.oval(20, y + 2.6, 8, 2), BLUE[3]))
+        hat = f.merge([f.fill((f.oval(14, y - 3.4, 4, 3.8), REED[3]), (f.oval(14, y - 3.4, 4, 3.8) & (f.xx > 15), REED[2])), f.paint((10, y - 2, 8, 2, HEARTH[2])), f.fill((f.oval(14, y + 0.6, 7.4, 1.8), REED[3]), (f.oval(14, y + 1.4, 7, 1), REED[1]))])
+        feet = f.merge([f.paint((x, y - 5 + k, 3, 8, s[2]), (x, y - 5 + k, 1, 8, s[3]), (x, y - 5 + k, 3, 1, s[3])) for k, x in enumerate((32, 36))])
+        layers += [feet, body, hat]
+    else:
+        layers.append(f.paint((10, y - 1, 8, 4, "#fffaf0"), (10, y + 2, 8, 1, CREAM[1])))
+    return f.end(layers + [f.layer(img), fringe], (25, 30.4, 18, 1.6))
+
+
+def balcony() -> np.ndarray:
+    """The finest view in Fernhollow, from two branches up. Where the railing ought to be hangs one rope,
+    and on the rope a small board: SOON."""
+    f = Room(4, 2)
+    hole = f.oval(32, 18, 27, 15) & (f.yy < 18) | f.box(5, 17, 54, 15)
+    ring = f.oval(32, 17, 31, 17) & (f.yy < 18) | f.box(1, 17, 62, 15)
+    img = pixel.new(f.w, f.h)
+    pixel.paint(img, hole, LIGHT[4])
+    pixel.paint(img, hole & (f.yy > 7), MIST[3])
+    for cx, top, half in ((17, 9, 13), (32, 6, 14), (48, 10, 12)):  # the three peaks
+        peak = hole & (f.yy > top + np.abs(f.xx - cx) * (22 - top) / half)
+        pixel.paint(img, peak, blend(JUNGLE[3], MIST[2], 0.62))
+        pixel.paint(img, peak & (f.xx < cx), blend(JUNGLE[4], MIST[2], 0.6))
+    pixel.paint(img, hole & (f.yy > 15 + np.floor(steady.sin(f.xx * 0.35) * 1.6 + 0.5)), MIST[2])
+    pixel.paint(img, hole & (f.yy > 18 + np.floor(steady.sin(f.xx * 0.8 + 1) * 1.5 + 0.5)), FERN[2])
+    pixel.paint(img, hole & (f.yy > 18 + np.floor(steady.sin(f.xx * 0.8 + 1) * 1.5 + 0.5)) & ((f.xx * 3 + f.yy * 2) % 9 < 3), FERN[3])
+    pixel.paint(img, hole & (f.yy > 22 + np.floor(steady.sin(f.xx * 0.6 + 3) * 1.5 + 0.5)), FERN[1])
+    pixel.paint(img, hole & (f.yy > 23 + np.floor(steady.sin(f.xx * 0.6 + 3) * 1.5 + 0.5)) & ((f.xx + f.yy * 3) % 7 < 2), FERN[2])
+    pixel.paint(img, hole & f.stroke((5, 12), (58, 5)), BARK[2])  # the basket lift, far away
+    pixel.paint(img, hole & f.box(40, 8, 3, 3), REED[1])
+    r = TREE
+    frame = ring & ~hole
+    wood = f.fill((frame, r[2]), (frame & ((f.xx + f.yy // 3) % 4 == 0), r[1]), (frame & (f.xx < 4), r[3]), (frame & (f.oval(32, 16, 28.6, 16) & ~f.oval(32, 17, 27.6, 15.4)) & (f.yy < 18), r[3]))
+    sill = f.paint((1, 29, 62, 3, BAMBOO[2]), (1, 29, 62, 1, BAMBOO[4]), (1, 31, 62, 1, BAMBOO[0]))
+    rope = f.limb([(3, 17), (16, 21), (32, 23), (48, 21), (61, 17)], [2] * 5, "canvas")
+    pegs = f.paint((2, 15, 3, 14, WOOD[2]), (2, 15, 1, 14, WOOD[4]), (59, 15, 3, 14, WOOD[2]), (59, 15, 1, 14, WOOD[4]))
+    board = f.merge([f.paint((23, 22, 18, 7, WOOD[4]), (23, 28, 18, 1, WOOD[2])), f.words("SOON", 24, 23, WOOD[0])])
+    sock = f.grid("rr.\nrr.\ncc.\nrrr", {"r": RED[2], "c": CREAM[3]}, 50, 22)
+    return f.end([f.layer(img, line=False), wood, sill, pegs, rope, board, sock])
+
+
+def night_slate() -> np.ndarray:
+    """NIGHTS IN BED, it says, and below it a number that has been wiped away many times."""
+    f = Room(2, 2)
+    chalk, faint = "#f4f0e4", "#6b7a80"
+    smear = f.fill((f.oval(16, 20.5, 10, 3.6) & ((f.xx + f.yy) % 2 == 0), faint), line=False)
+    zero = f.grid(".cc.\nc..c\nc..c\nc..c\n.cc.", {"c": chalk}, 14, 18, line=False)
+    return f.end([f.paint((2, 4, 28, 22, WOOD[2]), (2, 4, 28, 1, WOOD[4]), (2, 25, 28, 1, WOOD[1]), (3, 5, 26, 19, "#34444a")), f.words("NIGHTS", 5, 6, chalk), f.words("IN BED", 5, 12, chalk), smear, zero])
+
+
+def key_board() -> np.ndarray:
+    """The keys of rooms that have no doors. Each hangs on a leaf of another tree."""
+    f = Room(2, 2)
+    layers = [f.paint((2, 6, 28, 18, WOOD[2]), (2, 6, 28, 1, WOOD[4]), (2, 23, 28, 1, WOOD[1]))]
+    for k, (x, y) in enumerate(((5, 8), (12, 8), (19, 8), (8, 16), (15, 16), (22, 16))):
+        r = (FERN, HEARTH, ORCHID, TEAL, MOSS, AMBER)[k]
+        layers.append(f.paint((x, y, 1, 4, BRASS[4]), (x, y + 2, 2, 1, BRASS[3]), line=False))
+        layers.append(f.grid(".l.\nlLm\nlmm\n.m.", {"l": r[3], "L": r[3], "m": r[2]}, x + 1, y + 2, line=False))
+    return f.end(layers)
+
+
+def sleep_steps(back: bool) -> np.ndarray:
+    """Chalk round two bare feet. By day Oriel draws in where the night went: there, and thank goodness, back."""
+    f = Room(1, 1)
+    foot = "c.c.c\n.c.c.\n.ccc.\nccccc\n.ccc.\n..cc.\n.ccc.\n.ccc."
+    ink = {"c": "#fffaf0" if not back else CYAN[3]}
+    left, right = f.grid(foot, ink, 2, 7, line=False), pixel.flip(f.grid(foot, ink, 2, 0, line=False))
+    img = f.merge([left, right])
+    return img[::-1].copy() if back else img
+
+
+def stump_table() -> np.ndarray:
+    """Breakfast on a stump. The soup in the blue bowl is level. The bowl is not."""
+    f = Room(2, 2)
+    top = f.oval(16, 14, 14.4, 7)
+    side = pixel.shift(top, 0, 9) | f.box(2, 14, 29, 9)
+    drum = f.fill((side, TREE[2]), (side & (f.xx % 5 == 0), TREE[1]), (side & (f.xx < 6), TREE[3]), (side & (f.xx > 24), TREE[1]), (top, RINGS[3]), (top & ~f.oval(16, 14, 13, 6), BARK[2]),
+                  (f.oval(16, 14, 9, 4) & ~f.oval(16, 14, 8, 3.3), RINGS[1]), (f.oval(16, 14, 4.4, 2) & ~f.oval(16, 14, 3.4, 1.3), RINGS[1]))
+    bowl = f.fill((f.oval(9, 12.4, 4, 2.8), CYAN[1]), (f.oval(9, 11.4, 4, 1.8), CYAN[3]), (f.oval(9.8, 11.8, 2.8, 1), HEARTH[2]))
+    bread = f.fill((f.oval(21, 11, 5, 3), RAMP["coral_gold"][1]), (f.oval(20, 10, 4, 1.8), RAMP["coral_gold"][3]), (f.stroke((19, 9), (18, 11)) | f.stroke((22, 9), (21, 11)), RAMP["coral_gold"][1]))
+    mango = f.fill((f.oval(15, 17.4, 2.6, 2), AMBER[2]), (f.oval(14.4, 16.8, 1.2, 0.8), AMBER[4]))
+    return f.end([drum, bowl, bread, mango, f.paint((24, 15, 3, 3, "#fffaf0"), (24, 15, 3, 1, EARTH[1]))], (18, 30, 14, 1.6))
+
+
+def stump_stool() -> np.ndarray:
+    f = Room(1, 1)
+    top = f.oval(8, 7, 5.6, 2.8)
+    side = pixel.shift(top, 0, 6) | f.box(3, 7, 11, 6)
+    return f.end([f.fill((side, TREE[2]), (side & (f.xx % 4 == 0), TREE[1]), (side & (f.xx < 5), TREE[3]), (top, RINGS[3]), (f.oval(8, 7, 2.8, 1.2), RINGS[1]))], (9, 14.6, 6, 1.4))
+
+
+def innkeeper_bed() -> np.ndarray:
+    """Oriel's own bed: a bell on each corner, sandbags on the quilt, and nobody in it."""
+    f = Room(2, 2)
+    dark, mid, trim = QUILTS["fern"]
+    frame = f.paint((1, 9, 30, 17, WOOD[2]), (1, 9, 30, 1, WOOD[4]), (1, 26, 30, 4, WOOD[2]), (1, 29, 30, 1, WOOD[1]))
+    sheet = f.paint((3, 11, 26, 14, CREAM[3]), (3, 24, 26, 1, CREAM[1]))
+    pillow = f.paint((4, 12, 8, 9, "#fffaf0"), (4, 20, 8, 1, CREAM[1]))
+    quilt = f.cloth([(14, 11), (29, 11), (29, 25), (17, 25), (19, 19), (14, 17)], "fern", folds=[((20, 13), (23, 23))], lights=[((16, 12), (27, 12))])
+    bags = [f.fill((f.oval(x, y, 3.4, 2.4), CANVAS[2]), (f.oval(x - 0.8, y - 0.8, 1.8, 1), CANVAS[3])) for x, y in ((21, 15), (26, 21))]
+    bells = [f.merge([f.paint((x, y, 3, 3, BRASS[2]), (x, y, 1, 2, BRASS[4])), f.dots([(x + 1, y + 3, BRASS[1])])]) for x, y in ((0, 5), (29, 5), (0, 26), (29, 26))]
+    posts = f.paint((1, 3, 1, 7, WOOD[3]), (30, 3, 1, 7, WOOD[3]))
+    return f.end([posts, frame, sheet, pillow, quilt, *bags, *bells], (17, 30.6, 15, 1.2))
+
+
+def sway_lamp(lit: bool, frame: int) -> np.ndarray:
+    """A pod on a long cord. It is the only thing in the house that hangs straight."""
+    f = Room(1, 2)
+    dx = (0, 1, 0, -1)[frame]
+    if lit:
+        return f.raw([f.rays(8 + dx, 19.5, 7, frame, CYAN[2]), pod(f, 4 + dx, 13, True)])
+    return f.end([f.fill((f.stroke((8, 0), (8 + dx, 14)), BARK[2])), pod(f, 4 + dx, 13)])
+
+
+def book_cart() -> np.ndarray:
+    """Packets that want to go back on their shelf. A frog has taken out the top one."""
+    f = Room(2, 2)
+    w = WOOD
+    packs = []
+    for row, y in enumerate((8, 18)):
+        x = 4
+        for k in range(6):
+            wide, high = 3 + (k + row) % 2, 6 + (k * 3 + row) % 2
+            color = (FERN[1], HEARTH[1], REED[2], ORCHID[1], TEAL[1], MOSS[1])[(k * 5 + row * 2) % 6]
+            packs.append(f.paint((x, y + 7 - high, wide, high, color), (x, y + 7 - high, 1, high, blend(color, "#fffaf0", 0.3)), (x, y + 2, wide, 2, "#fff4d8"), line=False))
+            x += wide
+    frame = f.paint((2, 15, 28, 2, w[3]), (2, 15, 28, 1, w[4]), (2, 25, 28, 2, w[3]), (2, 25, 28, 1, w[4]), (2, 5, 2, 22, w[3]), (28, 5, 2, 22, w[2]))
+    back = f.paint((3, 8, 26, 17, "#5a4038"))
+    wheels = [f.fill((f.oval(x, 28.4, 2.8, 2.8), BRASS[1]), (f.oval(x, 28.4, 1.2, 1.2), BRASS[4])) for x in (6.5, 25.5)]
+    frog = f.grid(".k...k.\nggg.ggg\n.ggggg.\ngGGGGGg\nggGGGgg", {"g": FERN[2], "G": MOSS[4], "k": WOOD[0]}, 19, 3)
+    return f.end([back, *packs, frame, *wheels, frog], (18, 30.6, 14, 1.2))
+
+
+def floor_strip(side: str) -> np.ndarray:
+    """The border of the bamboo floor, for corners that lie beside a wall."""
+    f = Room(1, 1)
+    b = BAMBOO
+    if side == "left":
+        return f.paint((0, 0, 1, 16, b[0]), (1, 0, 1, 16, b[3]), (2, 0, 1, 16, b[1]), line=False)
+    if side == "right":
+        return f.paint((15, 0, 1, 16, b[0]), (14, 0, 1, 16, b[3]), (13, 0, 1, 16, b[1]), line=False)
+    return f.paint((0, 13, 16, 1, b[1]), (0, 14, 16, 1, b[3]), (0, 15, 16, 1, b[0]), line=False)
+
+
+# The Keepers' Hall -----------------------------------------------------------------------------------
+
+STRINGS = (HEARTH[2], CYAN[2], ORCHID[2], FERN[3], AMBER[2], RED[2], TEAL[2], DAWN[2])
+
+
+def knots(f: Room, x: int, y: int, long: int, color: str, count: int) -> np.ndarray:
+    """A string that says who has it now. The household is in the color, the person in the number of knots."""
+    img = pixel.new(f.w, f.h)
+    pixel.rect(img, x, y, 1, long, color)
+    for k in range(count):
+        pixel.rect(img, x - 1, y + 2 + k * 3, 3, 2, color)
+        pixel.put(img, x - 1, y + 2 + k * 3, blend(color, "#fffaf0", 0.5))
+    pixel.put(img, x + 1, y + long, color)
+    return f.layer(img)
+
+
+def long_table() -> np.ndarray:
+    """Ten tiles of one plank. Each tool on it has its string hanging over the edge, so that everybody can read
+    from the door who borrowed what."""
+    f = Room(10, 2)
+    w = WOOD
+    legs = f.paint(*[(x, 22, 8, 9, STONE[2]) for x in (8, 76, 144)], *[(x, 22, 2, 9, STONE[3]) for x in (8, 76, 144)], *[(x + 6, 22, 2, 9, STONE[1]) for x in (8, 76, 144)], *[(x, 22, 8, 1, STONE[4]) for x in (8, 76, 144)])
+    top = f.paint((1, 5, 158, 14, w[3]), (1, 5, 158, 1, w[4]), (1, 19, 158, 4, w[2]), (1, 19, 158, 1, w[4]), (1, 22, 158, 1, w[1]), (158, 5, 1, 14, w[2]))
+    marks = f.paint(*[(x, y, n, 1, blend(w[3], w[2], 0.6)) for x, y, n in ((6, 9, 18), (40, 7, 12), (60, 15, 22), (98, 9, 14), (126, 14, 20), (30, 16, 10))], line=False)
+    carve = f.paint(*[(x, 20, 3, 1, w[1]) for x in range(6, 156, 8)], line=False)
+    stick = lambda a, b, wide=2.0, ramp="wood": f.limb([a, b], [wide, wide], ramp)
+    tools = [
+        # A mallet, a trowel, three chisels in order, a brush, a level, shears, a saw, a lantern, a bucket of pegs.
+        stick((10, 14), (18, 10), 1.8), f.paint((16, 6, 6, 6, WOOD[1]), (16, 6, 6, 1, WOOD[3])),
+        f.fill((f.shape([(27, 7), (36, 10), (27, 14)]), STEEL[2]), (f.shape([(27, 7), (36, 10), (27, 10)]), STEEL[3])), stick((24, 10), (27, 10), 2.4, "rust"),
+        *[f.merge([f.paint((44 + k * 5, 6, 2, 5, STEEL[2]), (44 + k * 5, 6, 1, 5, STEEL[3])), f.paint((44 + k * 5, 11, 2, 5, (RED, BLUE, FERN)[k][2]))]) for k in range(3)],
+        f.merge([f.paint((66, 9, 9, 3, WOOD[1]), (66, 9, 9, 1, WOOD[3])), f.paint((66, 12, 9, 3, CREAM[3]), *[(x, 13, 1, 2, CREAM[1]) for x in (67, 69, 71, 73)])]),
+        f.merge([f.paint((82, 9, 16, 4, BRASS[2]), (82, 9, 16, 1, BRASS[4])), f.paint((88, 10, 4, 2, CYAN[3]), (90, 10, 1, 2, "#ffffff"), line=False)]),
+        f.limb([(104, 7), (112, 12)], [1.8, 1.8], "steel"), f.limb([(104, 13), (112, 8)], [1.8, 1.8], "steel"), f.fill((f.oval(115, 8, 2.6, 2) & ~f.oval(115, 8, 1.2, 0.8), RED[2]), (f.oval(115, 13, 2.6, 2) & ~f.oval(115, 13, 1.2, 0.8), RED[2])),
+        f.merge([f.fill((f.shape([(122, 9), (136, 8), (136, 12), (122, 15)]), STEEL[2])), f.dots([(x, 14 - (x - 122) // 5, STEEL[0]) for x in range(123, 136, 2)]), f.paint((135, 7, 5, 6, WOOD[2]), (137, 9, 1, 2, WOOD[0]))]),
+        f.merge([f.paint((146, 6, 6, 9, CYAN[1]), (147, 7, 4, 7, CYAN[3]), (146, 5, 6, 1, BRASS[3]), (146, 15, 6, 1, BRASS[2])), f.fill((f.stroke((147, 4), (149, 2)) | f.stroke((149, 2), (151, 4)), BRASS[1]))]),
+    ]
+    strings = [knots(f, x, 17, n, STRINGS[k], c) for k, (x, n, c) in enumerate(((13, 11, 2), (28, 9, 1), (50, 13, 3), (70, 10, 2), (90, 12, 3), (108, 9, 1), (130, 11, 2), (149, 13, 3)))]
+    return f.end([legs, top, marks, carve, *tools, *strings], (84, 30.6, 76, 1.4))
+
+
+def rota() -> np.ndarray:
+    """The most sacred writing in High Ceiba: whose turn it is. A knotted string marks today."""
+    f = Room(4, 2)
+    layers = [f.paint((1, 2, 62, 25, WOOD[2]), (1, 2, 62, 1, WOOD[4]), (1, 26, 62, 1, WOOD[1]), (3, 4, 58, 21, "#fff4d8"), (3, 24, 58, 1, "#dcc49a")), f.words("ROTA", 24, 5, HEARTH[1])]
+    lines = f.paint(*[(x, 11, 1, 13, "#dcc49a") for x in range(17, 60, 7)], *[(4, y, 56, 1, "#dcc49a") for y in (11, 17)], line=False)
+    icons = {"b": ("w..\n.w.\nyyy", {"w": WOOD[2], "y": AMBER[1]}), "c": ("ccc\nccC\ncC.", {"c": CYAN[1], "C": CYAN[2]}), "p": ("s.s\nsss\n.s.", {"s": STEEL[1]}), "l": (".l.\nlLl\n.l.", {"l": AMBER[2], "L": AMBER[4]})}
+    marks = []
+    for row, (y, week) in enumerate(((12, "bclpbc"), (18, "pbcblc"))):
+        for k, letter in enumerate(week):
+            grid, ink = icons[letter]
+            marks.append(f.grid(grid, ink, 19 + k * 7, y + 1, line=False))
+        who = (FERN, ORCHID)[row]
+        marks.append(f.grid(".hh.\n.ss.\nrrrr", {"h": (WOOD[1], "#d3d2d8")[row], "s": RAMP["skin_brown"][2], "r": who[2]}, 6 + row, y + 1, line=False))
+        marks.append(f.paint((11, y + 2, 4, 1, INK), line=False))
+    today = f.merge([f.paint((39, 9, 7, 1, RED[2]), (39, 23, 7, 1, RED[2]), (38, 9, 1, 15, RED[2]), (45, 9, 1, 15, RED[2]), line=False), knots(f, 42, 23, 7, RED[2], 1)])
+    return f.end([*layers, lines, *marks, today])
+
+
+def brooms() -> np.ndarray:
+    """Eight brooms, bristles up, a hand's breadth apart. The last one is half as long and has a ribbon."""
+    f = Room(4, 2)
+    layers = [f.paint((1, 14, 62, 2, WOOD[2]), (1, 14, 62, 1, WOOD[4]))]
+    for k in range(8):
+        x, small = 4 + k * 8, k == 7
+        y = 10 if small else 3
+        layers.append(f.paint((x, y + 6, 2, 25 - y, WOOD[3]), (x + 1, y + 6, 1, 25 - y, WOOD[1])))
+        head = f.shape([(x - 0.6, y + 7), (x + 2.6, y + 7), (x + 4.4, y), (x - 2.4, y)])
+        r = RAMP["straw"] if k % 2 else RAMP["thatch"]
+        layers.append(f.fill((head, r[2]), (head & (f.xx % 2 == 0), r[3]), (head & (f.xx > x + 2), r[1])))
+        layers.append(f.paint((x - 1, y + 5, 4, 2, ORCHID[2] if small else (HEARTH[2], JUNGLE[3])[k % 2])))
+        if not small:
+            layers.append(f.paint((x - 1, 15, 4, 2, BRASS[2]), (x - 1, 15, 3, 1, BRASS[4]), line=False))
+    layers.append(f.grid("p.p\n.P.\np.p", {"p": ORCHID[3], "P": ORCHID[4]}, 59, 18))
+    return f.end(layers)
+
+
+def mending_bench() -> np.ndarray:
+    """Yara's bench: a stone hand with a seam of bronze, a sun in five numbered pieces, glue, and tea for the long wait."""
+    f = Room(4, 2)
+    s = STONE
+    hand = f.grid("....SS......\n..SSssSS....\n..SsSsSsSS..\n..SsSsSsSs..\n..SsSsSsSs.S\n..SsbsssSsSs\n..Sssbsssss.\n...sssbssss.\n....sssbss..\n....sssssd..\n....sssssd..\n...SSSSSSSS.\n...sssssddd.", {"S": s[4], "s": s[3], "d": s[2], "b": BRASS[3]}, 5, 2)
+    wheel = []
+    for k, (cx, cy, a0) in enumerate(((31, 12, -90), (36, 14, -20), (34, 17, 50), (27, 17, 130), (26, 13, 200))):
+        a = np.degrees(steady.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx))
+        d = np.hypot(f.xx + 0.5 - cx, (f.yy + 0.5 - cy) * 1.25)
+        piece = (d < 6.4) & (d > 1) & (np.mod(a - a0 + 36 + 720, 360) < 72)
+        wheel.append(f.fill((piece, s[3]), (piece & (d > 4.6), s[4]), (piece & (d < 2.4), AMBER[2])))
+    pot_ = f.merge([f.paint((44, 12, 6, 6, EARTH[2]), (44, 12, 6, 1, EARTH[4]), (45, 13, 4, 1, BRASS[3])), f.limb([(47, 13), (50, 7)], [1.6, 1.4], "wood")])
+    cup = f.paint((54, 13, 5, 4, CYAN[2]), (54, 13, 5, 1, MOSS[1]), (59, 14, 1, 2, CYAN[2]), (54, 16, 5, 1, CYAN[1]))
+    clamp = f.merge([f.paint((3, 13, 14, 2, IRON[2]), (3, 13, 14, 1, IRON[3]))])
+    return f.end([f.bench(1, 15, 62, 7, "wood"), hand, clamp, *wheel, pot_, cup, knots(f, 56, 22, 8, FERN[3], 2)], (34, 30.4, 30, 1.4))
+
+
+def mended_carving(kind: str) -> np.ndarray:
+    """A stone from the temple, whole again. The seams are bronze, and nobody hides them."""
+    f = Room(2, 2)
+    s = STONE
+    block = f.box(3, 5, 26, 24)
+    img = f.fill((block, s[3]), (block & (f.xx < 5), s[4]), (block & (f.yy < 7), s[4]), (block & (f.xx > 26), s[2]), (block & (f.yy > 26), s[2]))
+    dark, light = s[1], s[4]
+    art = pixel.new(f.w, f.h)
+    if kind == "sun":  # two halves of one sun, and the hands that hold them
+        disc, core = f.oval(16, 14, 7, 6.4), f.oval(16, 14, 4, 3.6)
+        pixel.paint(art, disc & ~core, dark)
+        pixel.paint(art, core & (f.xx != 15) & (f.xx != 16), AMBER[2])
+        for k in range(10):
+            x, y = 16 + float(steady.cos(k * 0.6283 + 0.3)) * 9.4, 14 + float(steady.sin(k * 0.6283 + 0.3)) * 8.2
+            pixel.rect(art, int(x), int(y), 1, 1, dark)
+        for side in (-1, 1):
+            for x, y in ((9, 21), (8, 20), (7, 19), (6, 18), (8, 22), (9, 23), (10, 24), (7, 21), (6, 20), (8, 23), (11, 24)):
+                pixel.put(art, x if side < 0 else 31 - x, y, dark)
+    else:  # a boat on three waves
+        for x, y, n in ((9, 16, 14), (10, 17, 12), (11, 18, 10)):
+            pixel.rect(art, x, y, n, 1, dark)
+        for k in range(8):
+            pixel.rect(art, 16, 8 + k, k + 1, 1, dark if k == 7 else blend(s[3], dark, 0.45))
+        pixel.rect(art, 15, 7, 1, 9, dark)
+        for y in (21, 24):
+            for x in range(6, 26):
+                pixel.put(art, x, y + (x // 2 % 3 == 1), dark)
+    seam = pixel.new(f.w, f.h)
+    spots = ((5, 11), (6, 12), (7, 12), (8, 13), (9, 13), (10, 14), (11, 15), (12, 16), (13, 17), (13, 18), (14, 19), (15, 20), (16, 21), (17, 21), (18, 22), (19, 23), (20, 24), (21, 25), (21, 26)) if kind == "sun" else (
+        (22, 6), (21, 7), (21, 8), (20, 9), (20, 10), (21, 11), (22, 12), (23, 13), (24, 14), (25, 14), (26, 15), (27, 15))
+    for x, y in spots:
+        pixel.put(seam, x, y, BRASS[3])
+    _ = light
+    return f.end([img, f.layer(art, line=False), f.layer(seam, line=False), f.paint((3, 25, 5, 3, MOSS[2]), (3, 25, 4, 1, MOSS[3]), line=False)])
+
+
+def string_board() -> np.ndarray:
+    """One nail for each household, one string for each thing it has borrowed. Row four has not brought back the good ladder."""
+    f = Room(3, 2)
+    layers = [f.paint((1, 4, 46, 5, WOOD[2]), (1, 4, 46, 1, WOOD[4]), (1, 8, 46, 1, WOOD[1]))]
+    for k in range(9):
+        x = 5 + k * 5 - (k > 5)
+        layers.append(knots(f, x, 8, (12, 16, 10, 18, 13, 9, 17, 12, 15)[k], STRINGS[(k * 3) % 8], (2, 4, 1, 5, 3, 1, 4, 2, 3)[k]))
+        layers.append(f.paint((x, 6, 1, 1, BRASS[4]), line=False))
+    return f.end(layers)
+
+
+def tall_stool() -> np.ndarray:
+    """The youngest sits at every meeting, so somebody built a stool that brings her up to the table. It has been
+    made lower four times: there was always a youngest."""
+    f = Room(1, 2)
+    legs = [f.limb([(4, 16), (2.6, 30)], [2.4, 2.4], "wood"), f.limb([(12, 16), (13.4, 30)], [2.4, 2.4], "wood")]
+    rungs = f.paint((3, 20, 10, 2, WOOD[3]), (3, 21, 10, 1, WOOD[1]), (3, 26, 10, 2, WOOD[3]), (3, 27, 10, 1, WOOD[1]))
+    seat = f.fill((f.oval(8, 16.4, 7, 2.8), WOOD[1]), (f.oval(8, 15.2, 7, 2.8), ORCHID[2]), (f.oval(7, 14.4, 4.4, 1.4), ORCHID[3]))
+    return f.end([*legs, rungs, seat], (9, 30.6, 7, 1.2))
+
+
+def core_stand(state: str) -> np.ndarray:
+    """Two stone hands, held out. `empty` they wait, `core` they carry the Amber Core and do not close."""
+    f = Room(2, 2)
+    s = STONE
+    foot = f.paint((8, 22, 16, 8, s[2]), (8, 22, 16, 1, s[4]), (8, 23, 3, 7, s[3]), (21, 23, 3, 7, s[1]), (5, 28, 22, 3, s[2]), (5, 28, 22, 1, s[4]), (5, 30, 22, 1, s[1]), (14, 24, 4, 3, s[0]), (15, 25, 2, 1, CYAN[3]))
+    left = f.merge([f.limb([(13, 23), (8, 18), (5, 11)], [5, 4, 2.4], "temple_stone"), f.limb([(9, 18), (9, 12)], [2.4, 1.8], "temple_stone")])
+    right = f.merge([f.limb([(19, 23), (24, 18), (27, 11)], [5, 4, 2.4], "temple_stone"), f.limb([(23, 18), (23, 12)], [2.4, 1.8], "temple_stone")])
+    palm = f.fill((f.oval(16, 21, 7, 2.6), s[3]), (f.oval(16, 20.4, 5, 1.4), s[4]))
+    moss = f.paint((6, 27, 4, 2, MOSS[2]), (6, 27, 3, 1, MOSS[3]), (22, 29, 4, 1, MOSS[2]), line=False)
+    core = []
+    if state == "core":
+        gem = f.shape([(16, 2), (22, 8), (21, 17), (16, 21), (11, 17), (10, 8)])
+        fern = f.grid("..k..\nk.k.k\n.kkk.\n..k..\nk.k.k\n.kkk.\n..k..", {"k": AMBER[1]}, 14, 8, line=False)
+        core = [f.fill((gem, AMBER[2]), (gem & (f.xx < 15) & (f.yy < 14), AMBER[3]), (gem & (f.xx > 18) & (f.yy > 10), AMBER[1]), (f.shape([(16, 3), (19, 7), (16, 9), (12, 7)]), AMBER[4])), fern]
+    return f.end([foot, moss, palm, *core, left, right], (18, 30.6, 13, 1.4))
+
+
+def core_light(frame: int) -> np.ndarray:
+    """The light of the Amber Core over its stand: slow, warm, like something that breathes in its sleep."""
+    f = Room(4, 3)
+    cx, cy = 32, 27
+    d = np.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
+    a = np.mod(np.degrees(steady.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx)) + 360, 360)
+    reach = (17, 19, 21, 19)[frame]
+    img = pixel.new(f.w, f.h)
+    beam = np.mod(a + 11, 45) < 9
+    pixel.paint(img, beam & (d > 12) & (d < reach) & ((f.xx + f.yy) % 2 == 0), AMBER[3])
+    pixel.paint(img, (d > 11) & (d < 13 + frame % 3) & ((f.xx * 5 + f.yy * 9) % 11 == 0), AMBER[4])
+    for k in range(5):  # sparks that rise
+        x, y = 18 + k * 7, 40 - (frame * 3 + k * 5) % 24
+        pixel.put(img, x, y, AMBER[4])
+        pixel.put(img, x, y + 1, AMBER[2])
+    heart = f.shape([(cx, cy - 6), (cx + 3, cy - 1), (cx, cy + 5), (cx - 3, cy - 1)])
+    pixel.paint(img, heart, AMBER[4])
+    return img
+
+
+def hall_window() -> np.ndarray:
+    """Three openings without glass. Up here the clouds use them as well."""
+    f = Room(3, 2)
+    s = STONE
+    layers = [f.paint((2, 3, 44, 22, s[1]), (2, 3, 44, 1, s[4]), (1, 24, 46, 2, s[3]), (1, 24, 46, 1, s[4]), (1, 25, 46, 1, s[1]))]
+    img = pixel.new(f.w, f.h)
+    for x in (4, 18, 32):
+        hole = f.box(x, 7, 12, 17) | f.box(x + 2, 5, 8, 2)
+        pixel.paint(img, hole, DAWN[3])
+        pixel.paint(img, hole & (f.yy < 10), DAWN[4])
+        pixel.paint(img, hole & (f.yy > 15 + np.floor(steady.sin(f.xx * 0.4) * 2 + 0.5)), MIST[3])
+        pixel.paint(img, hole & (f.yy > 19 + np.floor(steady.sin(f.xx * 0.7 + 2) * 1.4 + 0.5)), MIST[2])
+    for x, top in ((19, 14), (34, 12)):  # tops of other ridges
+        peak = (f.yy > top + np.abs(f.xx - x - 5) * 0.8) & (f.yy < 18) & (((f.xx >= 18) & (f.xx < 30)) | ((f.xx >= 32) & (f.xx < 44))) & (np.abs(f.xx - x - 5) < 6)
+        pixel.paint(img, peak, blend(JUNGLE[4], DAWN[3], 0.5))
+    vine = [leaf(f, x, y, a_, n, 1.8, FERN) for x, y, a_, n in ((4, 4, 80, 8), (45, 4, 110, 9), (31, 4, 95, 7))]
+    return f.end([*layers, f.layer(img, line=False), *vine])
+
+
+def two_hands_banner() -> np.ndarray:
+    """Woven in green and gold: one hand below, one above, and between them a sun that neither of them holds."""
+    f = Room(2, 2)
+    cloth = f.shape([(4, 5), (28, 5), (28, 26), (22, 29), (16, 26), (10, 29), (4, 26)])
+    img = f.fill((cloth, JUNGLE[2]), (cloth & (f.xx < 6), JUNGLE[3]), (cloth & (f.xx > 25), JUNGLE[1]), (cloth & ((f.xx == 7) | (f.xx == 24)), AMBER[2]), (cloth & ((f.xx + f.yy) % 6 == 0) & (f.xx > 7) & (f.xx < 24), blend(JUNGLE[2], JUNGLE[3], 0.6)))
+    hand = "o.o.o..\no.o.o.o\nooooo.o\noooooo.\n.oooo.."
+    ink = {"o": AMBER[3]}
+    up, down = f.grid(hand, ink, 12, 20, line=False), f.grid("\n".join(row[::-1] for row in hand.split("\n")[::-1]), ink, 13, 7, line=False)
+    sun = f.fill((f.oval(16, 16, 2.8, 2.8), HEARTH[2]), (f.oval(16, 16, 1.4, 1.4), AMBER[4]), line=False)
+    return f.end([img, up, down, sun, f.paint((2, 4, 28, 2, WOOD[3]), (2, 4, 28, 1, WOOD[4]))])
+
+
+def ask_sign() -> np.ndarray:
+    """ASK FIRST. It does not say whom."""
+    f = Room(2, 2)
+    cords = f.fill((f.stroke((8, 10), (16, 4)) | f.stroke((24, 10), (16, 4)), CANVAS[3]))
+    return f.end([cords, f.paint((3, 9, 26, 16, WOOD[3]), (3, 9, 26, 1, WOOD[4]), (3, 24, 26, 1, WOOD[1]), (28, 9, 1, 16, WOOD[1])), f.words("ASK", 11, 11, JUNGLE[0]), f.words("FIRST", 6, 17, JUNGLE[0]), f.paint((15, 3, 2, 2, BRASS[3]))])
+
+
+def root_lamps(lit: bool, frame: int = 0) -> np.ndarray:
+    """A root of the great tree has come through the wall. It was offered the lamps, and it holds them."""
+    f = Room(3, 2)
+    spots = ((9, 10), (32, 12))
+    if lit:
+        return f.raw([f.merge([f.rays(x + 4, y + 6.5, 7.4, (frame + k * 2) % 4, CYAN[2]), pod(f, x, y, True)]) for k, (x, y) in enumerate(spots)])
+    root = [f.limb([(0, 6), (12, 9), (24, 5), (36, 10), (47, 7)], [6, 5, 5, 4, 3], "jungle_bark"), f.limb([(22, 6), (24, 14), (21, 22), (23, 28)], [4, 3.4, 2.6, 1.6], "jungle_bark"), f.limb([(40, 10), (44, 18), (43, 25)], [3, 2.4, 1.4], "jungle_bark"),
+            f.limb([(6, 8), (4, 16), (6, 22)], [3, 2.2, 1.4], "jungle_bark")]
+    moss = f.paint((14, 5, 6, 2, MOSS[2]), (14, 5, 5, 1, MOSS[3]), (30, 6, 4, 2, MOSS[2]), line=False)
+    return f.end([*root, moss] + [pod(f, x, y) for x, y in spots])
+
+
+def buckets() -> np.ndarray:
+    """Large, medium, small. The cloths over them are folded in three, as the rota says."""
+    f = Room(3, 1)
+    layers = []
+    for x, w, h, c in ((2, 14, 10, HEARTH), (19, 12, 9, TEAL), (34, 10, 7, ORCHID)):
+        y = 14 - h
+        layers.append(f.merge([f.paint((x, y, w, h, IRON[2]), (x, y, 2, h, IRON[3]), (x + w - 2, y, 2, h, IRON[1]), (x, y, w, 1, STEEL[3]), (x, y + 3, w, 1, IRON[1])), f.paint((x + 3, y - 1, w - 7, h - 3, c[2]), (x + 3, y - 1, w - 7, 1, c[3]), (x + 3, y + h - 5, w - 7, 1, CREAM[3]))]))
+    return f.end(layers, (25, 14.6, 22, 1.2))
+
+
+def shoe_row() -> np.ndarray:
+    """Everybody leaves their shoes at the door, from the largest to the smallest. The smallest are the straightest."""
+    f = Room(3, 1)
+    layers = [f.paint((1, 10, 46, 3, WOOD[3]), (1, 10, 46, 1, WOOD[4]), (1, 12, 46, 1, WOOD[1]))]
+    for k, (x, w, h) in enumerate(((3, 4, 9), (12, 4, 8), (21, 3, 7), (29, 3, 6), (37, 2, 4))):
+        r = (RAMP["leather"], HEARTH, FERN, BLUE, ORCHID)[k]
+        for side in (0, w):
+            layers.append(f.paint((x + side, 11 - h, w, h, r[2]), (x + side, 11 - h, 1, h, r[3]), (x + side + (1 if w > 2 else 0), 12 - h, max(1, w - 2), 2, r[0])))
+    return f.end(layers, (25, 14, 22, 1.2))
+
+
+def tea_brazier(frame: int) -> np.ndarray:
+    """A kettle over a dish of coals. The meeting lasts as long as the tea, and the tea lasts as long as the meeting."""
+    f = Room(2, 2)
+    dish = f.drum(16, 22, 11, 3.4, 6, "temple_stone", "#3a1722")
+    coals = f.dots([(9 + k * 2, 22 + k % 2, (HEARTH[2], AMBER[3], HEARTH[2], RED[2])[(k + frame) % 4]) for k in range(7)])
+    tripod = f.fill((f.stroke((16, 2), (6, 27)) | f.stroke((16, 2), (26, 27)), IRON[1]))
+    kettle = f.fill((f.oval(16, 15, 6, 4.6), RAMP["copper"][2]), (f.oval(14.4, 13.6, 3, 2), RAMP["copper"][3]), (f.oval(16, 15, 6, 4.6) & (f.yy > 17), RAMP["copper"][1]))
+    spout = f.limb([(21, 14), (25, 11)], [2.4, 1.8], "copper")
+    handle = f.fill((f.stroke((12, 11), (16, 7)) | f.stroke((20, 11), (16, 7)), IRON[2]))
+    steam = f.dots([(26 + (frame + k) % 2, 8 - (frame + k * 3) % 8, "#fffaf0") for k in range(3)])
+    return f.end([tripod, dish, f.layer(coals, line=False), handle, kettle, spout, f.paint((15, 9, 2, 2, BRASS[3])), f.layer(steam, line=False)], (18, 30, 12, 1.4))
+
+
+def cloud_wisp(frame: int) -> np.ndarray:
+    """Cloud on the floor, ankle high. It has come in by the window, and it will leave by the door when it is ready."""
+    f = Room(3, 1)
+    dx = (0, 1, 2, 1)[frame]
+    img = pixel.new(f.w, f.h)
+    for cx, cy, rx, ry in ((14, 9, 11, 3), (24, 7, 10, 3), (33, 10, 11, 2.6)):
+        pixel.paint(img, f.oval(cx + dx, cy, rx, ry) & ((f.xx + f.yy) % 2 == 0), MIST[3])
+    for cx, cy, rx, ry in ((16, 8, 7, 1.6), (29, 8, 8, 1.6)):
+        pixel.paint(img, f.oval(cx + dx, cy, rx, ry), MIST[3])
+    pixel.paint(img, f.oval(21 + dx, 6.6, 5, 1), MIST[4])
+    return img
+
+
 # The page --------------------------------------------------------------------------------------------
 
 def furnish(page: Page) -> None:
@@ -656,7 +1403,6 @@ def furnish(page: Page) -> None:
     put("door_posts_wide", door_posts(2))
     page.new_row()
 
-    put("drawings_a", drawings(4, 1))
     put("drawings_b", drawings(3, 40))
     put("drawings_c", drawings(2, 77))
     put("drawing_line_a", drawing_line(120))
@@ -693,6 +1439,80 @@ def furnish(page: Page) -> None:
     put("cocoa_stove", *[cocoa_stove(k) for k in range(4)], frames=4)
     page.new_row()
     put("letter_rack", *[letter_rack(k) for k in range(6)], states=["empty", "one", "two", "three", "four", "five"])
+    page.new_row()
+
+    for kind in ("leaves", "frog", "rain"):
+        put("glass_roof_" + kind, glass_roof(kind))
+    page.new_row()
+    for k in range(2):
+        put(f"seed_shelf_{'ab'[k]}", seed_shelf(k))
+    page.new_row()
+    put("rail_ladder", rail_ladder())
+    put("seed_counter", seed_counter())
+    put("gear_rack", gear_rack())
+    put("care_shelf", care_shelf())
+    put("leaf_chart", leaf_chart())
+    put("whisper_stool", whisper_stool())
+    put("watering_can", watering_can())
+    page.new_row()
+    put("seedling_table", *[seedling_table(k) for k in range(4)], frames=4)
+    page.new_row()
+    put("clinic_cot", clinic_cot())
+    put("clinic_screen", clinic_screen())
+    put("overdue_tree", overdue_tree())
+    page.new_row()
+
+    put("tree_rings", tree_rings())
+    page.new_row()
+    put("low_branch", low_branch())
+    put("bunk_a", bunk("teal", "orchid", 0))
+    put("bunk_b", bunk("hearth", "fern", 4))
+    page.new_row()
+    put("hammock_a", hammock(HEARTH, 0))
+    put("hammock_b", hammock(TEAL, 3))
+    put("hammock_guest", hammock(FERN, 2, True))
+    page.new_row()
+    put("balcony", balcony())
+    put("night_slate", night_slate())
+    put("key_board", key_board())
+    put("sleep_steps_there", sleep_steps(False))
+    put("sleep_steps_back", sleep_steps(True))
+    put("stump_table", stump_table())
+    put("stump_stool", stump_stool())
+    page.new_row()
+    put("innkeeper_bed", innkeeper_bed())
+    put("book_cart", book_cart())
+    put("sway_lamp", *[sway_lamp(False, k) for k in range(4)], frames=4)
+    put("sway_lamp_light", *[sway_lamp(True, k) for k in range(4)], frames=4, glow=True)
+    for side in ("left", "right", "low"):
+        put("floor_strip_" + side, floor_strip(side))
+    page.new_row()
+
+    put("long_table", long_table())
+    put("rota", rota())
+    page.new_row()
+    put("brooms", brooms())
+    put("mending_bench", mending_bench())
+    put("string_board", string_board())
+    put("hall_window", hall_window())
+    put("two_hands_banner", two_hands_banner())
+    page.new_row()
+    put("mended_sun", mended_carving("sun"))
+    put("mended_boat", mended_carving("boat"))
+    put("ask_sign", ask_sign())
+    put("root_lamps", root_lamps(False))
+    put("tall_stool", tall_stool())
+    put("buckets", buckets())
+    put("shoe_row", shoe_row())
+    page.new_row()
+    put("root_lamps_light", *[root_lamps(True, k) for k in range(4)], frames=4, glow=True)
+    page.new_row()
+    put("cloud_wisp", *[cloud_wisp(k) for k in range(4)], frames=4)
+    page.new_row()
+    put("tea_brazier", *[tea_brazier(k) for k in range(4)], frames=4)
+    put("core_stand", core_stand("empty"), core_stand("core"), states=["empty", "core"])
+    page.new_row()
+    put("core_light", *[core_light(k) for k in range(4)], frames=4, glow=True)
     page.new_row()
 
     for name in glowing:

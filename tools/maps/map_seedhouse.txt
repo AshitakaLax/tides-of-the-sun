@@ -1,0 +1,66 @@
+// The Seedhouse. story/islands/villages/fernhollow.md sections 2, 5, 6 and 12.
+// The shop is on the left, the clinic on the bamboo floor on the right.
+family mistwood_isle_interior
+music mus_fernhollow
+
+ground
+WWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWW
+WKKKKKKKKKKK_____W
+WKKKKKKKKKKK_____W
+WKKKKKKKKKKK_____W
+WKKKKKKKKKKK_____W
+WKKKKKKKKKKKKKKKKW
+WKKKKKKKKKKKKKKKKW
+WKKKKKKKKKKKKKKKKW
+WKKKKKKKKKKKKKKKKW
+WKKKKKKKKKKKKKKKKW
+WKKKKKKKKKKKKKKKKW
+WWWWWWWWKWWWWWWWWW
+
+objects
+spawn door 8 12 up
+exit out 8 13 1 1 map_fernhollow from_seedhouse
+flat door_glow 7 11 3 2 door_light
+flat doormat 8 13 1 1 doormat
+flat door_posts 7 13 3 1 door_posts
+flat roof_1 1 0 4 1 glass_roof_leaves
+flat roof_2 5 0 4 1 glass_roof_frog
+flat roof_3 9 0 4 1 glass_roof_rain
+flat roof_4 13 0 4 1 glass_roof_leaves
+flat sun_1 4 8 3 2 floor_light
+flat sun_2 9 8 3 2 floor_light
+flat sun_3 12 4 3 2 floor_light
+flat shelf_1 1 1 4 2 seed_shelf_a
+flat shelf_2 5 1 4 2 seed_shelf_b
+look seed_shelves 1 2 8 1
+prop ladder 8 3 1 1 rail_ladder
+stand counter_art 3 5 5 1 seed_counter
+prop counter 3 5 5 1 -
+person npc_sorrel 5 4 down
+prop gear_rack 1 8 3 1 gear_rack
+flat lamp_1 9 1 1 2 pod_lamp
+flat lamp_1_light 9 1 1 2 pod_lamp_light:steady
+flat window_art 10 1 2 2 window
+flat chart_art 12 1 2 2 leaf_chart
+look leaf_chart 12 2 2 1
+flat care_art 14 1 2 2 care_shelf
+look care_shelf 14 2 2 1
+flat fern 16 1 1 2 hanging_fern
+prop screen 12 6 2 1 clinic_screen
+prop cot 15 5 2 1 clinic_cot
+prop seedlings 2 11 4 1 seedling_table
+prop whisper_stool 6 11 1 1 whisper_stool
+prop overdue_tree 14 11 3 1 overdue_tree
+prop plant_1 10 12 1 1 plant_thirsty
+prop plant_2 11 12 1 1 plant_mended
+prop plant_3 12 12 1 1 plant_new
+prop plant_4 13 12 1 1 plant_cactus
+prop plant_5 1 12 1 1 plant_orchid
+prop plant_6 1 5 1 1 plant_happy
+prop plant_7 16 7 1 1 plant_fine
+prop book_cart 9 5 2 1 book_cart
+flat strip_1 12 3 1 1 floor_strip_left
+flat strip_2 16 6 1 1 floor_strip_low
+prop watering_can 15 9 1 1 watering_can
