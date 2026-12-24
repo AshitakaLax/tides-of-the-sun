@@ -1,4 +1,4 @@
-"""The synthesizer: a dozen voices, a drum kit, an echo and the mixer that renders a Song.
+"""The synthesizer: some twenty voices, a drum kit, an echo and the mixer that renders a Song.
 
 Every channel plays one note at a time, like a channel of a 16-bit console, and a new note cuts
 the old one. A song has at most eight channels, so no more than eight notes ever sound at once.
@@ -161,6 +161,76 @@ def drip(f: float, n: int, vel: float) -> np.ndarray:
     return bubble * rise(n, 0.002) + 0.12 * decaying(f * 2.7, n, [(1, 1, 0.02)])
 
 
+def trumpet(f: float, n: int, vel: float) -> np.ndarray:
+    angle = bend(f, n, 10.0, 5.3, 0.24, 40, 0.022)
+    push = rise(n, 0.028) * (0.8 + 0.2 * np.exp(-times(n) / 0.16))
+    out = np.zeros(n)
+    for k in range(1, 25):
+        if f * k < 9000:
+            strength = 1 / k ** 0.6 / (1 + (f * k / (1500 + 1500 * vel)) ** 2.2)
+            out += strength * push ** (1 + 0.3 * (k - 1)) * np.sin(k * angle)
+    lips = noise(n, dsp.band(1800, 0.8), seed="lips") * np.exp(-times(n) / 0.012)
+    return dsp.shaped(out, dsp.peak(1250, 1.1, 4.0)) + 0.12 * lips
+
+
+def muted_trumpet(f: float, n: int, vel: float) -> np.ndarray:
+    """A cork mute takes the body away and leaves a thin, nosy tone."""
+    return dsp.shaped(trumpet(f, n, vel), dsp.high(620, 0.6), dsp.peak(1750, 2.2, 8.0), dsp.peak(3400, 2.0, 4.0))
+
+
+def tres(f: float, n: int, vel: float) -> np.ndarray:
+    """A small Cuban guitar with pairs of steel strings that are never quite in tune."""
+    fall, partials = 0.85 * (330 / f) ** 0.4, []
+    for detuned, weight in ((2 ** (-4 / 1200), 1.0), (2 ** (4.5 / 1200), 0.85)):
+        partials += [(detuned * k * (1 + 5e-5 * k * k),
+                      weight * abs(np.sin(np.pi * k * 0.14)) / k ** (1.2 - 0.25 * vel),
+                      fall / (1 + 0.22 * (k - 1))) for k in range(1, 19)]
+    pick = noise(n, dsp.band(3300, 0.9), seed="pick") * np.exp(-times(n) / 0.003)
+    return decaying(f, n, partials) * rise(n, 0.0015) + 0.12 * vel * pick
+
+
+def accordion(f: float, n: int, vel: float) -> np.ndarray:
+    """Three reeds for each key, one a little low and one a little high, so the tone trembles."""
+    out, t = np.zeros(n), times(n)
+    for layer, (cents, level) in enumerate(((-8.0, 0.75), (0.0, 1.0), (9.0, 0.75))):
+        reed, start = f * 2 ** (cents / 1200), seeded("reed", layer).uniform(0, 2 * np.pi, 24)
+        for k in range(1, 23):
+            if reed * k < 9000:
+                strength = (1.0 if k % 2 else 0.75) / k ** 0.8 / (1 + (reed * k / (1900 + 1500 * vel)) ** 2)
+                out += level * strength * np.sin(2 * np.pi * reed * k * t + start[k])
+    bellows = 0.86 + 0.14 * np.clip(t / 0.25, 0, 1) + 0.12 * np.exp(-t / 0.05)
+    air = noise(n, dsp.band(2400, 0.6), seed="bellows") * np.exp(-t / 0.03)
+    return (dsp.shaped(out, dsp.peak(850, 1.0, 3.0)) * bellows + 0.08 * air) * rise(n, 0.022)
+
+
+def solo_fiddle(f: float, n: int, vel: float) -> np.ndarray:
+    """One fiddle: a slide into the note, a bite of the bow and the hollow wooden body."""
+    start = seeded("one bow").uniform(0, 2 * np.pi, 26)
+    angle = bend(f, n, 11.0, 5.7, 0.2, 38, 0.02)
+    tone = np.zeros(n)
+    for k in range(1, 25):
+        if f * k < 9500:
+            tone += np.sin(k * angle + start[k]) / k ** 0.95
+    body = dsp.shaped(tone, dsp.peak(290, 2.0, 4.0), dsp.peak(480, 2.0, 4.0), dsp.peak(1150, 1.6, 3.0),
+                      dsp.peak(2700, 1.2, 4.0 + 2.0 * vel), dsp.low(5600))
+    hair = noise(n, dsp.band(2700, 0.7), dsp.high(900), seed="bow hair")
+    bite = 0.7 + 0.3 * np.exp(-times(n) / 0.08)
+    return (body * bite + hair * (0.05 + 0.3 * vel * np.exp(-times(n) / 0.016))) * rise(n, 0.016)
+
+
+def clarinet(f: float, n: int, vel: float) -> np.ndarray:
+    """A tube closed at one end sounds hollow: mostly odd partials."""
+    return _blown(f, n, (1, 0.03, 0.52 * vel, 0.04, 0.3 * vel, 0.05, 0.17 * vel, 0.04, 0.09 * vel), 0.035, 0.04, 6)
+
+
+def hand_bell(f: float, n: int, vel: float) -> np.ndarray:
+    """A small brass bell, like the two in Tessa's hair."""
+    fall = 0.7 * (1320 / f) ** 0.4
+    metal = decaying(f, n, [(1, 1, fall), (1.004, 0.4, fall), (2.0, 0.35, fall * 0.6), (2.76, 0.3 * vel, fall * 0.4),
+                            (5.4, 0.2 * vel, fall * 0.16), (8.2, 0.08 * vel, 0.03)])
+    return metal * rise(n, 0.0012) + 0.05 * noise(n, dsp.band(5200, 1.2), seed="tongue") * np.exp(-times(n) / 0.002)
+
+
 @dataclass(frozen=True)
 class Voice:
     make: Callable[[float, int, float], np.ndarray]
@@ -173,6 +243,9 @@ VOICES = {
     "strings": Voice(strings, 0.16), "fiddles": Voice(fiddles, 0.07),
     "flute": Voice(flute, 0.07), "whistle": Voice(whistle, 0.06), "horn": Voice(horn, 0.09),
     "music_box": Voice(music_box, 0.35), "drip": Voice(drip, 0.2),
+    "trumpet": Voice(trumpet, 0.05), "muted_trumpet": Voice(muted_trumpet, 0.05), "tres": Voice(tres, 0.11),
+    "accordion": Voice(accordion, 0.045), "solo_fiddle": Voice(solo_fiddle, 0.06),
+    "clarinet": Voice(clarinet, 0.06), "hand_bell": Voice(hand_bell, 0.4),
 }
 
 
@@ -229,6 +302,78 @@ def _crash(n: int) -> np.ndarray:
     return _rattle(n, 5200, 0.002, 0.45) + 0.5 * _rattle(n, 2900, 0.004, 0.25)
 
 
+def _clock(n: int, f: float, case: float) -> np.ndarray:
+    """One beat of a wall clock: a pallet falls on a tooth, and the wooden case answers."""
+    tooth = decaying(f, n, [(1, 1, 0.012), (1.53, 0.7, 0.008), (2.31, 0.4, 0.005)])
+    box = decaying(case, n, [(1, 1, 0.03), (2.2, 0.5, 0.018)])
+    return tooth * rise(n, 0.0005) + 0.7 * box * rise(n, 0.002) + 0.2 * _rattle(n, 4600, 0.001, 0.004)
+
+
+def _clave(n: int) -> np.ndarray:
+    return decaying(2480, n, [(1, 1, 0.032), (1.006, 0.5, 0.03), (2.7, 0.15, 0.008)]) * rise(n, 0.0006)
+
+
+def _cowbell(n: int, fall: float) -> np.ndarray:
+    side = decaying(587, n, [(1, 1, fall), (1.503, 0.95, fall * 0.8), (2.71, 0.45, fall * 0.45),
+                             (3.9, 0.35, fall * 0.3), (5.6, 0.2, fall * 0.2)])
+    return side * rise(n, 0.001) + 0.3 * _rattle(n, 3000, 0.001, 0.006)
+
+
+def _foot(n: int) -> np.ndarray:
+    """A boot on a pub floor."""
+    return _skin(n, 88, 0.07, 0.35, 0.7, 520) + 0.35 * _skin(n, 205, 0.04, 0.1, 0, 400)
+
+
+def _claps(n: int) -> np.ndarray:
+    """Three people clap, not quite together."""
+    out = np.zeros(n)
+    for late, f, level in ((0, 1350, 1.0), (350, 1750, 0.8), (820, 1150, 0.7)):
+        out[late:] += level * _rattle(n, f, 0.001, 0.032)[:n - late]
+    return out
+
+
+def _cog(n: int, f: float, fall: float) -> np.ndarray:
+    """An iron tooth drops into its gap: a dull knock, then a little ring."""
+    iron = decaying(f * 4.3, n, [(1, 1, fall), (1.47, 0.7, fall * 0.8), (2.09, 0.5, fall * 0.5),
+                                 (3.4, 0.25, fall * 0.25)])
+    return _skin(n, f, fall * 0.6, 0.25, 0.8, f * 5) + 0.45 * iron * rise(n, 0.001)
+
+
+def _ratchet(n: int) -> np.ndarray:
+    """A catch slides over three teeth."""
+    out = np.zeros(n)
+    for i in range(3):
+        at = i * RATE // 24
+        if at < n:
+            out[at:] += (0.6 + 0.2 * i) * _clock(n - at, 1700 + 160 * i, 520)
+    return out
+
+
+def _steam(n: int) -> np.ndarray:
+    return _rattle(n, 4300, 0.05, 0.16) + 0.4 * _rattle(n, 2000, 0.03, 0.1)
+
+
+def _gull(n: int) -> np.ndarray:
+    """Three cries of a gull. Songs keep it far away."""
+    out = np.zeros(n)
+    for at, seconds, high in ((0.0, 0.34, 1.0), (0.42, 0.3, 0.94), (0.78, 0.42, 0.88)):
+        first, size = int(at * RATE), int(seconds * RATE)
+        if first + size > n:
+            break
+        x = np.linspace(0, 1, size)
+        cry = high * (980 + 620 * np.sin(np.pi * np.minimum(x * 1.7, 1) ** 0.7) - 120 * x)
+        angle = 2 * np.pi * np.cumsum(cry) / RATE
+        throat = sum(np.sin(k * angle) / k ** 0.7 for k in range(1, 6))
+        out[first:first + size] += throat * np.sin(np.pi * x) ** 0.6 * (1 - 0.4 * x)
+    return dsp.shaped(out, dsp.band(2100, 0.7))
+
+
+def _wash(n: int) -> np.ndarray:
+    """A small wave under a pier."""
+    x = np.linspace(0, 1, n)
+    return noise(n, dsp.band(700, 0.5), dsp.low(2600), seed="pier") * np.sin(np.pi * x ** 0.6) ** 2
+
+
 DRUMS: dict[str, Callable[[int], np.ndarray]] = {
     "low": lambda n: _skin(n, 98, 0.26, 0.10, 0.35, 900),
     "open": lambda n: _skin(n, 196, 0.17, 0.05, 0.4, 1500),
@@ -238,6 +383,10 @@ DRUMS: dict[str, Callable[[int], np.ndarray]] = {
     "brush": lambda n: _rattle(n, 4800, 0.03, 0.03),
     "boom": _boom, "snare": _snare, "clap": _clap, "clank": _clank, "block": _block,
     "tick": _tick, "crash": _crash,
+    "clock_tick": lambda n: _clock(n, 2750, 610), "clock_tock": lambda n: _clock(n, 2050, 455),
+    "clave": _clave, "cowbell": lambda n: _cowbell(n, 0.09), "cowbell_short": lambda n: 0.7 * _cowbell(n, 0.03),
+    "foot": _foot, "claps": _claps, "ratchet": _ratchet, "steam": _steam, "gull": _gull, "wash": _wash,
+    "cog": lambda n: _cog(n, 104, 0.16), "cog_small": lambda n: 0.8 * _cog(n, 236, 0.07),
 }
 
 
@@ -302,6 +451,16 @@ def echoed(send: np.ndarray, delay: float, feedback: float = 0.42) -> np.ndarray
                      np.fft.irfft(right * same + left * across, size)[:n]], axis=1)
 
 
+def roomed(send: np.ndarray, seconds: float) -> np.ndarray:
+    """A room around the players. `seconds` is the time in which it falls by 60 dB."""
+    n, size = int(seconds * 1.1 * RATE), dsp.fft_size(len(send) + RATE * 3)
+    fades = np.exp(-6.9 * times(n) / seconds) * rise(n, 0.012) * np.minimum(1, (n - np.arange(n)) / (0.1 * n))
+    walls = np.stack([noise(n, dsp.low(3000), dsp.high(250), seed=("wall", side)) * fades for side in range(2)], axis=1)
+    walls /= np.sqrt((walls ** 2).sum(axis=0))
+    both = np.fft.rfft(send, size, axis=0) * np.fft.rfft(walls, size, axis=0)
+    return np.fft.irfft(both, size, axis=0)[:len(send)]
+
+
 def render(song: Song) -> tuple[np.ndarray, int]:
     """The finished stereo sound, and the sample where the loop starts."""
     assert len(song.channels) <= 8, f"{song.name} has more than eight channels"
@@ -325,8 +484,11 @@ def render(song: Song) -> tuple[np.ndarray, int]:
         sides = np.outer(stem, [np.cos(angle), np.sin(angle)])
         dry += sides
         send += sides * channel.echo
+    wet = echoed(send, song.echo_time)
+    if song.room:
+        wet = wet + roomed(send, song.room)
     # A little presence, then the soft top of an old console
-    mix = dsp.shaped(dry + echoed(send, song.echo_time), dsp.high(35), dsp.peak(4200, 0.6, 5.0),
+    mix = dsp.shaped(dry + wet, dsp.high(35), dsp.peak(4200, 0.6, 5.0),
                      dsp.low(11000))
     if not song.loops:
         mix = mix[:end]

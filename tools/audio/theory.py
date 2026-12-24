@@ -11,6 +11,7 @@ from motifs import DOG_TUNE_A, DOG_TUNE_B, HOME, SHIELD, VERBENA_TUNE
 from score import Chord, Note, Song, tune
 
 SCALE = {0, 2, 4, 5, 7, 9, 11}
+STRONG = {3: (0,), 4: (0, 2), 5: (0, 3), 6: (0, 3)}  # beats to the bar: where the weight falls
 NAMES = ("C", "C#", "D", "Eb", "E", "F", "F#", "G", "G#", "A", "Bb", "B")
 
 
@@ -50,17 +51,23 @@ def _place(song: Song, beat: Fraction) -> str:
     return f"bar {int(bar) + 1} beat {float(rest) + 1:g}"
 
 
+def _strong_beats(beats: int, n: Note) -> list[Fraction]:
+    """The strong beats on which a note sounds."""
+    first, last = int(n.start // beats), int((n.start + n.length) // beats)
+    found = [Fraction(bar * beats + s) for bar in range(first, last + 1) for s in STRONG[beats]]
+    return [b for b in found if n.start <= b < n.start + n.length]
+
+
 def faults(song: Song) -> tuple[list[str], list[str]]:
     """(mistakes, intended exceptions). Pitches are named as written, in C major or A minor.
 
     1. A note outside the key must belong to the chord of the moment.
-    2. On strong beats (1 and 3, or 1 in three-time) a melody must sound a chord tone.
+    2. On strong beats (STRONG) a melody must sound a chord tone.
     3. Two notes a half tone, or an octave and a half tone, apart must not be held together for
        half a beat or longer.
     """
     found: list[tuple[int, str, str]] = []
     pitched = {name: notes for name, notes in song.notes.items() if song.channels[name].voice != "drums"}
-    strong = 2 if song.beats == 4 else song.beats
     for name, notes in pitched.items():
         for n in notes:
             chord = _chord_at(song, n.start)
@@ -70,13 +77,11 @@ def faults(song: Song) -> tuple[list[str], list[str]]:
                                          f"key and the chord {chord.name}"))
             if not song.channels[name].melodic:
                 continue
-            beat = -(-n.start // strong) * Fraction(strong)
-            while beat < n.start + n.length:
+            for beat in _strong_beats(song.beats, n):
                 chord = _chord_at(song, beat)
                 if n.pitch % 12 not in chord.tones and n.start + n.length - beat >= Fraction(1, 2):
                     found.append((int(beat // song.beats) + 1, name,
                                   f"{_place(song, beat)}: {named(n.pitch)} against {chord.name}"))
-                beat += strong
     names = list(pitched)
     for i, first in enumerate(names):
         for second in names[i + 1:]:
