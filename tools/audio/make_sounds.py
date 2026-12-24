@@ -683,7 +683,8 @@ def valve() -> np.ndarray:
     """A stiff hand wheel gives way in two turns, and water starts to hiss in the pipe."""
     n, m = size(0.3), size(0.85)
     squeal = sum(glide(n, f * 0.94, f, f * 1.05, f * 0.97) * g for f, g in ((910, 1), (1385, 0.7), (2290, 0.4)))
-    turn = squeal * (0.6 + 0.4 * np.sin(angle(curve(n, 30, 42)))) * hump(n, 0.55) + 0.8 * creak(n, 38, 60, "valve") * hump(n, 0.5)
+    turn = squeal * (0.6 + 0.4 * np.sin(angle(curve(n, 30, 42)))) * hump(n, 0.55) + 0.8 * creak(n, 38, 60,
+                                                                                                "valve") * hump(n, 0.5)
     pipe = sweep(m, 900, 2100, 2600, 1900, width=1.0, seed="pipe") * curve(m, 0, 0.5, 1, 0.5, 0)
     return mix((0, 0.45 * turn), (0.31, 0.5 * turn), (0.1, 0.9 * pipe), (0.62, 0.4 * _iron(470, 0.25, 0.05)))
 
@@ -697,7 +698,8 @@ def coin() -> np.ndarray:
     def tink(strength: float, seconds: float) -> np.ndarray:
         n = size(seconds)
         disc = decaying(3150, n, [(1, 1, 0.09), (1.007, 0.6, 0.08), (1.62, 0.6, 0.05), (2.41, 0.3, 0.03)])
-        return strength * disc * rise(n, 0.0006) * closing(n) + 0.25 * strength * burst(seconds, 1500, 1, 0.004, "counter")
+        return strength * disc * rise(n, 0.0006) * closing(n) + 0.25 * strength * burst(seconds, 1500, 1, 0.004,
+                                                                                        "counter")
     dance = [(at, tink(0.75 - 0.08 * i, 0.12)) for i, at in enumerate((0.17, 0.28, 0.35, 0.4, 0.435, 0.462))]
     return mix((0, tink(1.0, 0.3)), *dance)
 
@@ -723,7 +725,8 @@ def crane_hook() -> np.ndarray:
         at += 0.052 * 0.965 ** i
     n = size(at)
     fall_down = sweep(n, 500, 900, 1500, width=1.0, seed="hook falls") * hump(n, 0.85)
-    grab = mix((0, thump(0.35, 190, 74, 0.08, 0.7)), (0, 0.9 * _iron(440, 0.5, 0.13)), (0.03, 0.5 * _iron(660, 0.45, 0.1)),
+    grab = mix((0, thump(0.35, 190, 74, 0.08, 0.7)), (0, 0.9 * _iron(440, 0.5, 0.13)),
+               (0.03, 0.5 * _iron(660, 0.45, 0.1)),
                (0, 0.8 * burst(0.12, 2000, 0.7, 0.02, "jaw")))
     return mix((0, 0.5 * fall_down), *links, (at + 0.03, 1.3 * grab))
 
@@ -734,12 +737,15 @@ def cargo() -> np.ndarray:
     """Crates come down. The biggest one is first, and one plank is late."""
     def crate(low: float, seed: str) -> np.ndarray:
         n = size(0.4)
-        boards = decaying(low, n, [(1, 1, 0.05), (1.83, 0.7, 0.04), (2.9, 0.5, 0.03), (4.4, 0.3, 0.02)]) * rise(n, 0.001)
+        boards = decaying(low, n, [(1, 1, 0.05), (1.83, 0.7, 0.04), (2.9, 0.5, 0.03), (4.4, 0.3, 0.02)]) * rise(n,
+                                                                                                                0.001)
         return mix((0, 0.8 * thump(0.3, low * 1.1, low * 0.6, 0.06, 0.8)), (0, 0.9 * boards * closing(n)),
-                   (0, 1.6 * burst(0.35, 1100, 0.5, 0.06, seed)), (0.02, 0.7 * burst(0.3, 2700, 0.7, 0.07, seed + " splinters")))
+                   (0, 1.6 * burst(0.35, 1100, 0.5, 0.06, seed)),
+                   (0.02, 0.7 * burst(0.3, 2700, 0.7, 0.07, seed + " splinters")))
     n = size(0.7)
     splinters = grains(n, 60, 1200, 4200, 0.004, "splinters") * curve(n, 1, 0.6, 0.2, 0)
-    return mix((0, 1.2 * crate(190, "crate 1")), (0.17, 0.75 * crate(265, "crate 2")), (0.31, 0.95 * crate(220, "crate 3")),
+    return mix((0, 1.2 * crate(190, "crate 1")), (0.17, 0.75 * crate(265, "crate 2")),
+               (0.31, 0.95 * crate(220, "crate 3")),
                (0.2, 0.4 * splinters), (0.7, 0.6 * step_wood()), (0.83, 0.4 * step_wood()), (0.92, 0.25 * step_wood()))
 
 
@@ -777,7 +783,8 @@ def ship_horn() -> np.ndarray:
     for note, level in (("D3", 1.0), ("A3", 0.7)):
         for cents in (-5, 6):
             turn = angle(hz(note) * 2 ** (cents / 1200) * (1 - 0.04 * np.exp(-t / 0.07)) * np.ones(n))
-            tone += level * sum(np.sin(k * turn + k) / k ** 0.7 / (1 + (k * hz(note) / 1700) ** 2) for k in range(1, 18))
+            tone += level * sum(np.sin(k * turn + k) / k ** 0.7 / (1 + (k * hz(note) / 1700) ** 2) for k in range(1,
+                                                                                                                  18))
     tone = dsp.shaped(tone, dsp.peak(620, 0.8, 6))
     steam = noise(n, dsp.band(1900, 0.7), seed="steam") * 0.9
     horn = (tone + steam * (0.12 + 0.5 * np.exp(-t / 0.05))) * rise(n, 0.07) * np.clip((1.5 - t) / 0.22, 0, 1)
@@ -795,7 +802,8 @@ def water_level() -> np.ndarray:
     for i in range(17):
         m = size(rng.uniform(0.05, 0.1))
         f = rng.uniform(260, 720)
-        bubbles.append((0.03 + 0.058 * i + rng.uniform(0, 0.02), rng.uniform(0.35, 0.8) * glide(m, f, f * 1.7) * hump(m, 0.25)))
+        bubbles.append((0.03 + 0.058 * i + rng.uniform(0, 0.02),
+                        rng.uniform(0.35, 0.8) * glide(m, f, f * 1.7) * hump(m, 0.25)))
     return mix((0, rush), (0, 0.14 * deep), *bubbles)
 
 
@@ -859,11 +867,13 @@ def note_1() -> np.ndarray:
 
 
 def note_2() -> np.ndarray:
-    return _chirps(((0, hz("B5"), 0.17), (0.2, hz("B5"), 0.34)), -0.05, (1, 0.12, 0.62, 0.08, 0.34, 0.05, 0.16), 0.75, 0.06, 0.012)
+    return _chirps(((0, hz("B5"), 0.17), (0.2, hz("B5"), 0.34)), -0.05, (1, 0.12, 0.62, 0.08, 0.34, 0.05, 0.16), 0.75,
+                   0.06, 0.012)
 
 
 def note_3() -> np.ndarray:
-    return _chirps(((0, hz("F#6"), 0.09), (0.115, hz("F#6"), 0.09), (0.23, hz("F#6"), 0.3)), 0.3, (1, 0.03), 0.0, 0.4, 0.012)
+    return _chirps(((0, hz("F#6"), 0.09), (0.115, hz("F#6"), 0.09), (0.23, hz("F#6"), 0.3)), 0.3, (1, 0.03), 0.0, 0.4,
+                   0.012)
 
 
 def cheer() -> np.ndarray:
@@ -878,7 +888,8 @@ def cheer() -> np.ndarray:
         line = curve(n, base * 0.88, base * 1.32, base * 1.38, base * 1.2, base * 0.92)
         line = line * (1 + 0.012 * np.sin(2 * np.pi * rng.uniform(4.5, 6) * times(n) + i))
         voice = _throat(line, 0.18, vowels[i % 3], 0.22, f"person {i}")
-        parts.append((0.02 + 0.03 * (i % 5) + rng.uniform(0, 0.09), rng.uniform(0.55, 1) * voice * curve(n, 0, 1, 0.95, 0.7, 0.35, 0)))
+        parts.append((0.02 + 0.03 * (i % 5) + rng.uniform(0, 0.09),
+                      rng.uniform(0.55, 1) * voice * curve(n, 0, 1, 0.95, 0.7, 0.35, 0)))
     for i in range(34):
         at = 0.35 + 1.4 * rng.random()
         hand = burst(0.05, rng.uniform(1100, 1900), 1.0, 0.009, f"hand {i}")
