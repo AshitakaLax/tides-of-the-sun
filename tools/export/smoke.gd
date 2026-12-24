@@ -32,6 +32,9 @@ func _run() -> void:
 	OS.low_processor_usage_mode_sleep_usec = 1
 	var session := root.get_node("GameSession")
 	session.set("save_dir", "user://smoke_saves")
+	# With a save from an earlier run the title would begin on Continue.
+	for file: String in DirAccess.get_files_at("user://smoke_saves"):
+		DirAccess.remove_absolute("user://smoke_saves/" + file)
 	var project := (get_script() as Script).resource_path.get_base_dir().get_base_dir().get_base_dir()
 	_check(ProjectSettings.globalize_path("res://").trim_suffix("/") != project, "run this from outside the project")
 	for folder: String in ["data", "events"]:
