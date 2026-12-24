@@ -173,57 +173,60 @@ msgid "b06_magpie.30"
 msgstr "*Caelen stands up, bows to the teapot, and says that he is sorry.*"
 
 msgid "b06_magpie.31"
-msgstr "We have to find a way *down*. The needle points into the ground. Under the bell tower, I think."
+msgstr "*Tessa comes back with a paper bag full of fried dough. For a while nobody says anything at all, and everybody feels a good deal better.*"
 
 msgid "b06_magpie.32"
-msgstr "There's nothing under the bell tower."
+msgstr "We have to find a way *down*. The needle points into the ground. Under the bell tower, I think."
 
 msgid "b06_magpie.33"
-msgstr "Well. There's a cellar. There's rather a *lot* of cellar."
+msgstr "There's nothing under the bell tower."
 
 msgid "b06_magpie.34"
-msgstr "We'll show you! I know all the roofs, and he knows all the back doors. Don't you? Corin? You're coming, aren't you?"
+msgstr "Well. There's a cellar. There's rather a *lot* of cellar."
 
 msgid "b06_magpie.35"
-msgstr "Just as far as the next street."
+msgstr "We'll show you! I know all the roofs, and he knows all the back doors. Don't you? Corin? You're coming, aren't you?"
 
 msgid "b06_magpie.36"
-msgstr "*Tessa's short cut goes along the Dyers' street. She says that it saves four seconds. The gutters run grey here, and nobody is shouting.*"
+msgstr "Just as far as the next street."
 
 msgid "b06_magpie.37"
-msgstr "And that's the wall I broke, and that's the wall that broke *me*, and that's the best roof in the quarter, and that's..."
+msgstr "*Tessa's short cut goes along the Dyers' street. She says that it saves four seconds. The gutters run grey here, and nobody is shouting.*"
 
 msgid "b06_magpie.38"
-msgstr "*In the window of a ribbon shop a woman folds a red ribbon in half. She unfolds it. She folds it in half.*"
+msgstr "And that's the wall I broke! And that's the wall that broke *me!* And that's the best roof in the quarter, and that's..."
 
 msgid "b06_magpie.39"
-msgstr "..."
+msgstr "*In the window of a ribbon shop a woman folds a red ribbon in half. She unfolds it. She folds it in half.*"
 
 msgid "b06_magpie.40"
-msgstr "Tessa? Who's that?"
+msgstr "..."
 
 msgid "b06_magpie.41"
-msgstr "That's Mama."
+msgstr "Tessa? Who's that?"
 
 msgid "b06_magpie.42"
-msgstr "She's been folding that one since yesterday. And Papa's ferry is ten days late. He's never late. We don't *do* late, in our house."
+msgstr "That's Mama."
 
 msgid "b06_magpie.43"
-msgstr "*Corin does not make a joke. He looks as though he had one, and put it back.*"
+msgstr "She's been folding that one since yesterday. And Papa's ferry is ten days late. He's never late. We don't *do* late, in our house."
 
 msgid "b06_magpie.44"
-msgstr "My gran was like that. She woke up. She was furious about the soup."
+msgstr "*Corin does not make a joke. He looks as though he had one, and put it back.*"
 
 msgid "b06_magpie.45"
-msgstr "*For the length of one breath, Tessa does not smile. Then she puts it back on, the way you would put on a hat.*"
+msgstr "My gran was like that. She woke up. She was furious about the soup."
 
 msgid "b06_magpie.46"
-msgstr "Right! Bell tower! Keep up!"
+msgstr "*For the length of one breath, Tessa does not smile. Then she puts it back on, the way you would put on a hat.*"
 
 msgid "b06_magpie.47"
-msgstr "Tessa and Corin have joined. Four can fight at once. In the menu, *Party* lets you choose who, whenever you are not in a battle."
+msgstr "Right! Bell tower! Keep up!"
 
 msgid "b06_magpie.48"
+msgstr "Tessa and Corin have joined. Four can fight at once. In the menu, *Party* lets you choose who, whenever you are not in a battle."
+
+msgid "b06_magpie.49"
 msgstr "Where a pink ribbon hangs from a ledge, Tessa can vault across and take everyone with her. The best streets in Brass Quay are the roofs."
 
 msgid "b07_tower.1"
@@ -1494,6 +1497,12 @@ msgstr "*\"LOW: the floor is dry. MIDDLE: the rafts lie to the east. HIGH: the r
 
 msgid "canal_loot.1"
 msgstr "*A sack of brass cogs, half full. Somebody has already sorted them by size.*"
+
+msgid "canal_bell.1"
+msgstr "*An old bell on a hook, beside a pipe that is as warm as a stove. Everybody sits down on it in a row and dries their socks.*"
+
+msgid "canal_bell.2"
+msgstr "Somebody's left a net of mangoes here. There's a slip on it: \"For whoever gets this far. You look tired.\""
 
 msgid "siphon_mark_running.1"
 msgstr "*Iron teeth, red lamps, and on the biggest plate a mark: a ship's wheel with an eye in it, struck out.*"
@@ -2951,7 +2960,7 @@ msgid "skiff_choice.7"
 msgstr "Not quite yet"
 
 msgid "skiff_choice.8"
-msgstr "*The fog knows the skiff by now. It lets her through.*"
+msgstr "*The fog knows the skiff by now. It lets her through. There is time to sleep on the way.*"
 
 msgid "cove_proud.1"
 msgstr "*Somebody has seen the masts from the lighthouse. By the time that the skiff touches the pier, everybody in Lantern Cove is standing on it. It creaks.*"
@@ -4073,7 +4082,7 @@ msgid "camp_talk.4"
 msgstr "You bought it from a man called Gus. I was *there*."
 
 msgid "camp_talk.5"
-msgstr "I've drawn up the bunks! I'm on top, Ellie's by the porthole, Caelen's by the door in case of emergencies, and Corin's at the end, because he snores."
+msgstr "I've drawn up the bunks! I'm on top. Ellie's by the porthole, and Caelen's by the door in case of emergencies. Corin's at the end, because he snores."
 
 msgid "camp_talk.6"
 msgstr "I do not snore."

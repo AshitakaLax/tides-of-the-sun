@@ -164,7 +164,8 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"night":
 			await _night(step[1].to_float(), step[2].to_float())
 		"vault":
-			await find(step[1]).vault_to(GameMap.point_of(Vector2i(step[2].to_int(), step[3].to_int())), hurry)
+			for walker: Walker in _on_stage(step[1]):
+				await walker.vault_to(GameMap.point_of(Vector2i(step[2].to_int(), step[3].to_int())), hurry)
 		"heal_land":
 			await _heal_land(GameMap.point_of(Vector2i(step[1].to_int(), step[2].to_int())), step[3].to_float())
 		"effect":
@@ -283,19 +284,31 @@ func _place(who: String, cell: Vector2i, dir: String) -> void:
 	walker.look(dir)
 
 
+## Whoever a step is about. Somebody on the bench may speak, but is not seen: their steps do nothing.
+func _on_stage(who: String) -> Array[Walker]:
+	if who == "party":
+		return world.party
+	var walker := find(who)
+	if walker != null:
+		return [walker]
+	if not GameSession.party.has(who):
+		push_error("Nobody called '%s' is here" % who)
+	return []
+
+
 func _walk(step: PackedStringArray) -> void:
 	var walker := find(step[1])
 	var goal := GameMap.point_of(Vector2i(step[2].to_int(), step[3].to_int()))
-	if walker == null:
-		push_error("Nobody called '%s' is here" % step[1])
-	elif hurry:
+	if _on_stage(step[1]).is_empty():
+		return
+	if hurry:
 		walker.position = goal
 	else:
 		await walker.walk_to(goal, step[4].to_float() if step.size() > 4 else Walker.WALK_SPEED)
 
 
 func _look(who: String, where: String) -> void:
-	for walker: Walker in (world.party if who == "party" else [find(who)] as Array[Walker]):
+	for walker: Walker in _on_stage(who):
 		if Walker.DIRECTIONS.has(where):
 			walker.look(where)
 		elif find(where) != null and find(where) != walker:
@@ -306,13 +319,15 @@ func _emote(who: String, emote: String) -> void:
 	var picture := AtlasTexture.new()
 	picture.atlas = load("res://assets/ui/emotes.png") as Texture2D
 	picture.region = Rect2(Steps.EMOTES.find(emote) * 16, 0, 16, 16)
-	for walker: Walker in (world.party if who == "party" else [find(who)] as Array[Walker]):
+	for walker: Walker in _on_stage(who):
 		walker.show_emote(picture, 0.01 if hurry else RESTS["emote"])
 	await _wait(RESTS["emote"])
 
 
 ## A special animation of the cast, or a state of a prop.
 func _act(who: String, animation: String, seconds: float) -> void:
+	if _on_stage(who).is_empty():
+		return
 	var walker := find(who)
 	if walker.is_prop():
 		walker.set_state(animation)

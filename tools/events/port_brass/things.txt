@@ -6,7 +6,7 @@ event timetable_sinking
 on look map_brass_quay_docks timetable
 if corin_joined,!core_port_brass_lent
   say - - *The timetable. Someone has written ON TIME beside every ferry in the same tidy hand.*
-  say tessa worried Nothing's *ever* on time here. It's how you know that people are talking to each other.
+  say tessa pouting Nothing's *ever* on time here. It's how you know that people are talking to each other.
 
 event timetable
 on look map_brass_quay_docks timetable
@@ -178,7 +178,7 @@ event market_quiet
 on call
   say - - *"The price is the price," says the stallkeeper. The scale is polished. Nobody is haggling.*
   shop shop_brass_quay_market
-  say tessa worried I offered her *half*, and she just nodded. That isn't right. That isn't right at *all*.
+  say tessa pouting I offered her *half*, and she just nodded. That isn't right. That isn't right at *all*.
 
 event market_west
 on look map_brass_quay_plaza market_west
@@ -364,7 +364,7 @@ on look map_port_brass_hills view_sea
 event cannon
 on look map_port_brass_hills cannon
   say - - *An old bronze cannon. It has been fired once, at a wedding.*
-  say champ curious *Champ looks inside. There are bees.*
+  say champ head_tilt *Champ looks inside. There are bees.*
 
 event hills_telescope
 on look map_port_brass_hills telescope
@@ -648,7 +648,7 @@ on look map_undertow_gears old_tools
 event gears_depth
 on look map_undertow_gears depth
   say - - *It goes down a long way. Something turns at the bottom, slowly, like a thought.*
-  say sophie worried *Sophie takes hold of Ellie's cloak, just a little, with her teeth.*
+  say sophie side_eye *Sophie takes hold of Ellie's cloak, just a little, with her teeth.*
 
 event lever_vault
 on look map_undertow_gears vault_lever
@@ -670,6 +670,17 @@ on look map_undertow_canal canal_notice
 event canal_loot
 on look map_undertow_canal loot_b
   say - - *A sack of brass cogs, half full. Somebody has already sorted them by size.*
+
+event canal_bell
+on look map_undertow_canal canal_bell
+  say - - *An old bell on a hook, beside a pipe that is as warm as a stove. Everybody sits down on it in a row and dries their socks.*
+  if used:canal_supper rested
+  use canal_supper
+  say caelen gentle_smile Somebody's left a net of mangoes here. There's a slip on it: "For whoever gets this far. You look tired."
+  give it_mango 3
+  label rested
+  rest
+  save
 
 event siphon_mark_running
 on look map_undertow_well siphon_mark
@@ -872,7 +883,7 @@ on look map_quay_armory dog_drawings
 
 event armory_form
 on look map_quay_armory dog_form
-  say champ curious *Champ sniffs the wooden dog. The wooden dog does not sniff back. Champ decides that it is shy.*
+  say champ head_tilt *Champ sniffs the wooden dog. The wooden dog does not sniff back. Champ decides that it is shy.*
 
 event armory_scale
 on look map_quay_armory dog_scale

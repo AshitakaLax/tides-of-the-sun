@@ -3,7 +3,8 @@ extends TestCase
 ## without something to say, and that every line fits into the dialogue box.
 
 const MapText := preload("res://tools/maps/map_text.gd")
-## The states of the story on Verbena Cay, as flags, finished quest steps and used things.
+const HOME: Array = ["b01", "b02", "b03", "b04", "b05"]
+## The states of the story as finished beats, quest steps and used things.
 const MOMENTS: Array[Dictionary] = [
 	{"name": "before the Static", "beats": []},
 	{"name": "after b01", "beats": ["b01"]},
@@ -20,6 +21,20 @@ const MOMENTS: Array[Dictionary] = [
 	{"name": "after b05", "beats": ["b01", "b02", "b03", "b04", "b05"]},
 	{"name": "after b05, all quests", "beats": ["b01", "b02", "b03", "b04", "b05"],
 			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5}},
+	{"name": "after b06", "beats": HOME + ["b06"], "used": ["tower_hatch"]},
+	{"name": "after b07", "beats": HOME + ["b06", "b07"]},
+	{"name": "race signed, notes lost", "beats": HOME + ["b06", "b07"],
+			"quests": {"sq_great_canopy_race": 1, "sq_clockwork_parrot_chorus": 1}},
+	{"name": "one note home", "beats": HOME + ["b06", "b07"], "quests": {"sq_clockwork_parrot_chorus": 2}},
+	{"name": "two notes home", "beats": HOME + ["b06", "b07"], "quests": {"sq_clockwork_parrot_chorus": 3}},
+	{"name": "three notes home", "beats": HOME + ["b06", "b07"], "quests": {"sq_clockwork_parrot_chorus": 4}},
+	{"name": "after b07, all quests", "beats": HOME + ["b06", "b07"],
+			"quests": {"sq_great_canopy_race": 4, "sq_clockwork_parrot_chorus": 5}},
+	{"name": "after b08", "beats": HOME + ["b06", "b07", "b08"]},
+	{"name": "at anchor in Lantern Cove", "beats": HOME + ["b06", "b07", "b08"], "dials": {"ship_at": 1}},
+	{"name": "after b08, all quests", "beats": HOME + ["b06", "b07", "b08"], "used": ["lanterns_proud"],
+			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5, "sq_great_canopy_race": 4,
+			"sq_clockwork_parrot_chorus": 5}},
 ]
 
 var _known: Dictionary[String, Array] = {}
@@ -47,11 +62,14 @@ func _check_start(event: StoryEvent, at: String) -> void:
 			check(Content.has("maps", words[1]), at + event.on)
 			check(_thing_names(words[1]).has(words[2]), at + "nothing is called so: " + event.on)
 		"meet":
-			check(_things(words[1]).any(func(thing: Dictionary) -> bool: return thing["kind"] == "fight"
-					and "%s@%d,%d" % [thing["name"], thing["area"].position.x, thing["area"].position.y] == words[2]),
-					at + "no fight is there: " + event.on)
+			var fights := PackedStringArray()
+			for thing: Dictionary in _things(words[1]):
+				if thing["kind"] == "fight":
+					fights.append("%s@%d,%d" % [thing["name"], thing["area"].position.x, thing["area"].position.y])
+			check(fights.has(words[2]), at + "no fight is there: " + event.on)
 		"talk":
-			check(Content.has("npcs", words[1]) or words[1].begins_with("villager_"), at + event.on)
+			check(Content.has("npcs", words[1]) or CastArt.is_cast(words[1]) or words[1].begins_with("villager_"),
+					at + event.on)
 
 
 func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String) -> void:
@@ -107,7 +125,7 @@ func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String)
 		"goto":
 			check(_thing_names(word).has(step[2]), at + "spawn " + step[2])
 		"call":
-			check(_events().any(func(event: StoryEvent) -> bool: return event.id == word), at + "event " + word)
+			check(_books().any(func(book: EventBook) -> bool: return book.event(word) != null), at + "event " + word)
 
 
 ## Whoever stands on a map in any state of the story answers when spoken to.
@@ -115,12 +133,12 @@ func test_everybody_has_something_to_say() -> void:
 	for moment: Dictionary in MOMENTS:
 		_live(moment)
 		for id: String in Content.ids("maps"):
-			if Content.map(id).island != "verbena_cay":
+			if not _is_built(id):
 				continue
 			GameSession.map = id
 			for thing: Dictionary in _things(id):
 				if thing["kind"] == "person" and Conditions.met(thing["if"]):
-					check(_book().find("talk " + CastArt.kind_of(thing["name"])) != null, "%s, %s: %s is silent" % [moment["name"], id, thing["name"]])
+					check(_book(id).find("talk " + CastArt.kind_of(thing["name"])) != null, "%s, %s: %s is silent" % [moment["name"], id, thing["name"]])
 
 
 ## Nobody is in two places at once.
@@ -129,7 +147,7 @@ func test_people_are_in_one_place() -> void:
 		_live(moment)
 		var seen: Dictionary[String, String] = {}
 		for id: String in Content.ids("maps"):
-			if Content.map(id).island != "verbena_cay":
+			if not _is_built(id):
 				continue
 			GameSession.map = id
 			for thing: Dictionary in _things(id):
@@ -144,7 +162,7 @@ func test_every_look_and_trigger_has_an_event() -> void:
 	for event: StoryEvent in _events():
 		starts.append(event.on)
 	for id: String in Content.ids("maps"):
-		if Content.map(id).island == "verbena_cay":
+		if _is_built(id):
 			for thing: Dictionary in _things(id):
 				if thing["kind"] == "look":
 					check(starts.has("look %s %s" % [id, thing["name"]]), "%s: nothing happens at %s" % [id, thing["name"]])
@@ -173,6 +191,10 @@ func _live(moment: Dictionary) -> void:
 			GameSession.party.join(who)
 		for flag: String in Content.beat(beat).sets:
 			GameSession.set_flag(flag)
+	for name: String in moment.get("used", []):
+		GameSession.used[name] = true
+	for dial: String in moment.get("dials", {}):
+		GameSession.dials[dial] = moment["dials"][dial]
 	var quests: Dictionary = moment.get("quests", {})
 	for quest: String in quests:
 		GameSession.quest_steps[quest] = quests[quest]
@@ -180,12 +202,27 @@ func _live(moment: Dictionary) -> void:
 			GameSession.set_flag(Content.quest(quest).done_flag)
 
 
-func _book() -> EventBook:
-	return load("res://events/verbena_cay.tres") as EventBook
+## The events that a map can play.
+func _book(map: String) -> EventBook:
+	return load("res://events/%s.tres" % WorldScreen.book_of(map)) as EventBook
+
+
+func _books() -> Array[EventBook]:
+	var out: Array[EventBook] = []
+	for file: String in DirAccess.get_files_at("res://events"):
+		out.append(load("res://events/" + file.trim_suffix(".remap")) as EventBook)
+	return out
 
 
 func _events() -> Array[StoryEvent]:
-	return _book().events
+	var out: Array[StoryEvent] = []
+	for book: EventBook in _books():
+		out.append_array(book.events)
+	return out
+
+
+func _is_built(map: String) -> bool:
+	return ResourceLoader.exists("res://scenes/maps/%s.tscn" % map)
 
 
 func _things(map: String) -> Array[Dictionary]:

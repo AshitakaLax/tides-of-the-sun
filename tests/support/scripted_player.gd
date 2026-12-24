@@ -15,6 +15,8 @@ var answers: Dictionary[String, int] = {}
 ## What to buy when a shop opens, once each.
 var shopping: PackedStringArray = []
 var bought: PackedStringArray = []
+## How much of something to have in the bag after a visit to a shop.
+var larder: Dictionary[String, int] = {}
 var problems: PackedStringArray = []
 ## The island to choose on the sea chart. Nothing means to close it.
 var sail_to: String = ""
@@ -27,7 +29,10 @@ var visited: Dictionary[String, bool] = {}
 
 func _trace(text: String) -> void:
 	if OS.get_cmdline_user_args().has("--trace"):
-		printerr("%6d  %s %s: %s" % [Engine.get_process_frames(), world.map.id, world.ellie().cell(), text])
+		var health := GameSession.party.members.map(func(one: PartyMember) -> String:
+			return "%s %d: %d/%d" % [one.id, one.level, one.hp, one.stat("max_hp")])
+		printerr("%6d  %s %s: %s  (%s)" % [Engine.get_process_frames(), world.map.id, world.ellie().cell(), text,
+				", ".join(PackedStringArray(health))])
 
 
 ## Begins or continues the current run.
@@ -131,11 +136,31 @@ func use(id: String) -> void:
 	world.ellie().position = GameMap.point_of(cell)
 	for way: String in Walker.DIRECTIONS:
 		world.ellie().look(way)
-		if world.in_front() == thing:
+		if world.in_front() != null and world.in_front().id == id:
 			world.interact()
 			await idle()
 			return
 	problems.append("%s: %s does nothing" % [world.map.id, id])
+
+
+## Fights everybody on this map who can be reached from here.
+func fight_all() -> void:
+	var here := world.map
+	for thing: MapThing in here.things:
+		if thing.kind != "fight" or not thing.present or stuck or world.map != here:
+			continue
+		var cell := GameMap.cell_of(thing.position)
+		if not here.path(world.ellie().cell(), cell).is_empty():
+			_trace("fight " + thing.id)
+			_eat()
+			await go(cell)
+
+
+## Whoever is badly hurt eats a mango before the next fight.
+func _eat() -> void:
+	for member: PartyMember in GameSession.party.members:
+		while member.hp * 2 < member.stat("max_hp") and GameSession.bag.use("it_mango", [member]):
+			pass
 
 
 ## Goes through an exit, or onto a trigger.
@@ -155,6 +180,41 @@ func enter(id: String) -> void:
 				await go(cell)
 				return
 	problems.append("%s: no way to %s" % [before.id, id])
+
+
+## Crosses the Gear Hall: steps onto each wheel while it rests, is carried along, and gets off where
+## the way to the cell is open. Time runs faster meanwhile, because the wheels keep their own.
+func ride(wheels: PackedStringArray, cell: Vector2i) -> void:
+	if stuck:
+		return
+	var here := world.map
+	Engine.time_scale = 8.0
+	for id: String in wheels:
+		_trace("ride " + id)
+		var wheel: GearWheel = here.gears.filter(func(one: GearWheel) -> bool: return one.id == id)[0]
+		await _walk_when_open(GameMap.cell_of(wheel.middle()))
+	await _walk_when_open(cell)
+	Engine.time_scale = 1.0
+
+
+## Waits for the way to a cell, and goes there before the wheels turn again.
+func _walk_when_open(cell: Vector2i) -> void:
+	var here := world.map
+	for i: int in PATIENCE * 4:
+		if stuck or world.map != here or world.ellie().cell() == cell:
+			return
+		if world.is_busy():
+			await idle()
+			continue
+		var way := world.map.path(world.ellie().cell(), cell)
+		if not way.is_empty() and not world.is_riding():
+			for next: Vector2i in way:
+				var goal := GameMap.point_of(next)
+				for step: int in STEPS:
+					if not world.is_busy() and world.map == here and world.ellie().position.distance_to(goal) > 0.5:
+						world.move((goal - world.ellie().position).limit_length(STEP))
+		await get_tree().process_frame
+	problems.append("%s: the wheels never led from %s to %s" % [here.id, world.ellie().cell(), cell])
 
 
 ## A counter may stand between Ellie and somebody.
@@ -188,4 +248,6 @@ func _shop(screen: ShopScreen) -> void:
 	for entry: ShopEntry in screen.on_sale():
 		if shopping.has(entry.item) and not bought.has(entry.item) and screen.buy(entry):
 			bought.append(entry.item)
+		while GameSession.bag.count_of(entry.item) < larder.get(entry.item, 0) and screen.buy(entry):
+			pass
 	screen.closed.emit()

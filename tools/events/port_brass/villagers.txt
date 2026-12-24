@@ -85,7 +85,7 @@ event nettie_half
 on talk npc_nettie_brill
 if !corin_joined
   say npc_nettie_brill - Hello. Not you. *You*. Hello, you two! Who's a well-built dog? Who has *excellent* shoulders?
-  say sophie happy *Sophie, who has never been measured in her life, stands up very straight.*
+  say sophie big_grin *Sophie, who has never been measured in her life, stands up very straight.*
   say ellie bright_smile Her name's Sophie. I'm...
   say npc_nettie_brill - Is she comfortable across the chest? Does it rub? Oh, and you can stay as well, I suppose.
 
@@ -100,12 +100,12 @@ event nettie_in_tune
 on talk npc_nettie_brill
 if sq_clockwork_parrot_chorus_done
   say npc_nettie_brill - The chime makes every dog in the quarter howl. At sunset. In *harmony*. I've started taking notes.
-  say sophie happy *Sophie holds one long, low note, to show that she could, if asked.*
+  say sophie big_grin *Sophie holds one long, low note, to show that she could, if asked.*
 
 event nettie_cured
 on talk npc_nettie_brill
   say npc_nettie_brill - Ninety-one. Ninety-one around the chest! I've been wanting to measure her properly since you walked in.
-  say sophie proud *Sophie has no idea what ninety-one is. She can tell that it is a great deal.*
+  say sophie big_grin *Sophie has no idea what ninety-one is. She can tell that it is a great deal.*
   say npc_nettie_brill - The dockhand harness, if you're buying. It has a pocket. Every dog should have a pocket.
 
 // ----- Fenn Copperjaw -----
@@ -298,14 +298,14 @@ event hawker_docks_half
 on talk villager_c
 if !corin_joined,map:map_brass_quay_docks
   say villager_c - Fish on a stick! Fruit on a stick! Stick! Two for one, one for two, what have you *got*?
-  say ellie joyful Hello! I'm Ellie.
+  say ellie bright_smile Hello! I'm Ellie.
   say villager_c - And I'm in a hurry, my lovely! Everybody is! You'll get used to it!
 
 event hawker_plaza_half
 on talk villager_c
 if !corin_joined,map:map_brass_quay_plaza
   say villager_c - Buy a bun, sign for the bun, argue about the bun. That's breakfast! Never seen a town before?
-  say champ curious *Champ has never seen a bun this large before.*
+  say champ head_tilt *Champ has never seen a bun this large before.*
 
 event dockhand_half
 on talk villager_d
@@ -531,7 +531,7 @@ on talk npc_two_coats
 event perpetua
 on talk npc_figurehead
   say - - *Saint Perpetua looks out over the boardwalk with great patience. Somebody has painted her crown this spring.*
-  say champ curious *Champ sits down in front of her and waits for a pat. He has waited longer for less.*
+  say champ head_tilt *Champ sits down in front of her and waits for a pat. He has waited longer for less.*
 
 event dogwatch_ship
 on talk npc_dogwatch

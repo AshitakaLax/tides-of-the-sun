@@ -194,7 +194,9 @@ once
   say caelen embarrassed *Caelen stands up, bows to the teapot, and says that he is sorry.*
   fade out 0.3
   place caelen 21 24 right
+  rest
   fade in 0.3
+  say - - *Tessa comes back with a paper bag full of fried dough. For a while nobody says anything at all, and everybody feels a good deal better.*
   say ellie bright_smile We have to find a way *down*. The needle points into the ground. Under the bell tower, I think.
   say corin neutral There's nothing under the bell tower.
   say corin crooked_grin Well. There's a cellar. There's rather a *lot* of cellar.
@@ -213,7 +215,7 @@ once
   camera 30 18 0.1
   fade in 0.8
   say - - *Tessa's short cut goes along the Dyers' street. She says that it saves four seconds. The gutters run grey here, and nobody is shouting.*
-  say tessa huge_grin And that's the wall I broke, and that's the wall that broke *me*, and that's the best roof in the quarter, and that's...
+  say tessa huge_grin And that's the wall I broke! And that's the wall that broke *me!* And that's the best roof in the quarter, and that's...
   wait 0.9
   say - - *In the window of a ribbon shop a woman folds a red ribbon in half. She unfolds it. She folds it in half.*
   say tessa neutral ...

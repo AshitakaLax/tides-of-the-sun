@@ -162,7 +162,7 @@ func set_map(map_id: String, spawn: String) -> void:
 	var start := map.spawn_point(spawn)
 	gather(GameMap.point_of(start.area.position), start.facing)
 	camera = null
-	_on_exit = true
+	_on_exit = map.thing_at(ellie().cell(), ["exit"]) != null
 	refresh()
 	_place_camera()
 
@@ -437,6 +437,10 @@ func _run_gears(delta: float) -> void:
 			var away := wheel.middle().distance_to(ellie().position) / GameMap.TILE
 			if away < 14.0:
 				Sound.play("gears")
+
+
+func is_riding() -> bool:
+	return _ride != null
 
 
 func _carry(wheel: GearWheel, angle: float) -> void:

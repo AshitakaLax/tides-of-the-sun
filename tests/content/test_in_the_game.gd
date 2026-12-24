@@ -6,7 +6,8 @@ const Progress := preload("res://tests/content/test_progress.gd")
 const Events := preload("res://tests/content/test_events.gd")
 ## Tracks that the code starts by itself, in scripts.
 const CODE: PackedStringArray = ["res://scripts/core/main.gd", "res://scripts/world/world_screen.gd",
-		"res://scripts/battle/battle_screen.gd", "res://scripts/voyage/voyage_screen.gd"]
+		"res://scripts/battle/battle_screen.gd", "res://scripts/voyage/voyage_screen.gd",
+		"res://scripts/race/race_screen.gd", "res://scripts/ship/chart_screen.gd"]
 
 ## Kind of thing on a map and its id, for example "chest ch_vc_01".
 var _placed: Dictionary[String, bool] = {}
@@ -33,7 +34,7 @@ func test_everything_of_a_closed_milestone_is_in_the_game() -> void:
 			looked += 1
 	check(looked > 0 or not states.values().has("done"), "ids were looked at")
 	check(not _is_in_the_game("mus_theme_kate"), "something of a later milestone is not found")
-	check(not _is_in_the_game("b06"), "nor is its beat")
+	check(not _is_in_the_game("b09"), "nor is its beat")
 
 
 func _is_in_the_game(id: String) -> bool:

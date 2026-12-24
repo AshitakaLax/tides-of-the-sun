@@ -54,7 +54,7 @@ on call
 
   label bunks
   use camp_bunks
-  say tessa huge_grin I've drawn up the bunks! I'm on top, Ellie's by the porthole, Caelen's by the door in case of emergencies, and Corin's at the end, because he snores.
+  say tessa huge_grin I've drawn up the bunks! I'm on top. Ellie's by the porthole, and Caelen's by the door in case of emergencies. Corin's at the end, because he snores.
   say corin guarded I do not snore.
   say tessa proud It's on the list. I've stamped it.
   say caelen neutral Where do the dogs sleep?

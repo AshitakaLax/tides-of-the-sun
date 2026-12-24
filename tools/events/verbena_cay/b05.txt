@@ -120,13 +120,15 @@ if core_verbena_lent
   option stay Not quite yet
   label go
   sail
+  rest
   use first_sailing
   goto map_brass_quay_docks from_skiff
   end
   label known
   fade out 0.6
   sound step_water
-  say - - *The fog knows the skiff by now. It lets her through.*
+  say - - *The fog knows the skiff by now. It lets her through. There is time to sleep on the way.*
+  rest
   goto map_brass_quay_docks from_skiff
   end
   label stay
