@@ -95,9 +95,30 @@ jobs:
           /tmp/tools/bin/python tools/data/extract.py --check
           /tmp/tools/bin/python tools/assets/make_manifest.py --check
           for tool in tools/art/make_*.py; do /tmp/tools/bin/python "$tool"; done
-          "$HOME/godot/godot" --headless --path . --script res://tools/data/build_resources.gd
+          # Godot ends with 0 after a script error, so the log decides.
+          "$HOME/godot/godot" --headless --path . --script res://tools/data/build_resources.gd 2>&1 | tee /tmp/build.log
+          "$HOME/godot/godot" --headless --path . --script res://tools/build.gd 2>&1 | tee -a /tmp/build.log
+          if grep 'SCRIPT ERROR' /tmp/build.log; then
+            echo "::error::A build tool stopped with a script error."
+            exit 1
+          fi
           git status --porcelain
           test -z "$(git status --porcelain)"
+
+      # Rendering the music again could differ in the last bit on another processor, so the
+      # finished files are measured instead.
+      - name: Check the music and sounds
+        run: /tmp/tools/bin/python tools/audio/check_audio.py
+
+      # The export once lost every list in the design data, and only the exported game showed it.
+      - name: Play the start of the exported game
+        run: |
+          set -euo pipefail
+          mkdir -p build /tmp/empty
+          "$HOME/godot/godot" --headless --path . --export-pack "Android" build/game.pck
+          repo="$PWD"
+          cd /tmp/empty
+          "$HOME/godot/godot" --headless --main-pack "$repo/build/game.pck" --script "$repo/tools/export/smoke.gd"
 
       - name: Build a debug APK
         run: |
