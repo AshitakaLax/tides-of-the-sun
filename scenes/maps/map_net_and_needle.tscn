@@ -1,0 +1,251 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://assets/tiles/verbena_cay_interior.png" id="1"]
+[ext_resource type="TileSet" path="res://assets/tiles/verbena_cay_interior.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/world/game_map.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/world/map_thing.gd" id="4"]
+[ext_resource type="Shader" path="res://shaders/static_tide.gdshader" id="5"]
+
+[sub_resource type="ShaderMaterial" id="6"]
+shader = ExtResource("5")
+shader_parameter/drain = 0.0
+shader_parameter/heart = Vector2(0, 0)
+shader_parameter/healthy_radius = 0.0
+
+[node name="NetAndNeedle" type="Node2D"]
+texture_filter = 1
+material = SubResource("6")
+script = ExtResource("3")
+id = "map_net_and_needle"
+music = "mus_verbena_cay"
+cells = Vector2i(12, 10)
+open_ground = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEAAAEBAQEBAQEBAQEAAAEBAQEBAQEBAQEAAAEBAQEBAQEBAQEAAAEBAQEBAQEBAQEAAAEBAQEBAQEBAQEAAAAAAAABAAAAAAAA")
+footing = "                                     wwwwwwwwww  wwwwwwwwww  wwwwwwwwww  wwwwwwwwww  wwwwwwwwww  wwwwwwwwww      w      "
+
+[node name="Ground" type="TileMapLayer" parent="."]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAAAAAAAAAFAAAAAAABAAAAAAAFAAAAAAACAAAAAAAFAAAAAAADAAAAAAAFAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAFAAAAAAAHAAAAAAAFAAAAAAAIAAAAAAAFAAAAAAAJAAAAAAAFAAAAAAAKAAAAAAAFAAAAAAALAAAAAAAFAAAAAAAAAAEAAAAFAAAAAAABAAEAAAAGAAAAAAACAAEAAAAIAAAAAAADAAEAAAAHAAAAAAAEAAEAAAAIAAAAAAAFAAEAAAAIAAAAAAAGAAEAAAAHAAAAAAAHAAEAAAAIAAAAAAAIAAEAAAAHAAAAAAAJAAEAAAAHAAAAAAAKAAEAAAAGAAAAAAALAAEAAAAFAAAAAAAAAAIAAAAMAAMAAAABAAIAAAALAAAAAAACAAIAAAALAAAAAAADAAIAAAAKAAAAAAAEAAIAAAAKAAAAAAAFAAIAAAAJAAAAAAAGAAIAAAALAAAAAAAHAAIAAAALAAAAAAAIAAIAAAALAAAAAAAJAAIAAAAKAAAAAAAKAAIAAAAKAAAAAAALAAIAAAAJAAMAAAAAAAMAAAAKAAMAAAABAAMAAAAKAAQAAAACAAMAAAAPAAUAAAADAAMAAAAPAAUAAAAEAAMAAAAPAAUAAAAFAAMAAAAPAAUAAAAGAAMAAAAPAAUAAAAHAAMAAAAPAAUAAAAIAAMAAAAPAAUAAAAJAAMAAAAPAAUAAAAKAAMAAAAKAAUAAAALAAMAAAAMAAEAAAAAAAQAAAAKAAMAAAABAAQAAAAMAAQAAAACAAQAAAABAAAAAAADAAQAAAAEAAAAAAAEAAQAAAADAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAADAAAAAAAHAAQAAAACAAAAAAAIAAQAAAACAAAAAAAJAAQAAAACAAAAAAAKAAQAAAAKAAYAAAALAAQAAAAMAAEAAAAAAAUAAAAKAAMAAAABAAUAAAAMAAQAAAACAAUAAAABAAAAAAADAAUAAAAEAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAABAAAAAAAGAAUAAAADAAAAAAAHAAUAAAACAAAAAAAIAAUAAAABAAAAAAAJAAUAAAACAAAAAAAKAAUAAAAKAAYAAAALAAUAAAAMAAEAAAAAAAYAAAAKAAMAAAABAAYAAAAMAAQAAAACAAYAAAAAAAAAAAADAAYAAAACAAAAAAAEAAYAAAAEAAAAAAAFAAYAAAACAAAAAAAGAAYAAAAEAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAKAAYAAAALAAYAAAAMAAEAAAAAAAcAAAAKAAMAAAABAAcAAAAMAAQAAAACAAcAAAAAAAAAAAADAAcAAAAEAAAAAAAEAAcAAAABAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAADAAAAAAAHAAcAAAACAAAAAAAIAAcAAAADAAAAAAAJAAcAAAACAAAAAAAKAAcAAAAKAAYAAAALAAcAAAAMAAEAAAAAAAgAAAAKAAMAAAABAAgAAAAEAAQAAAACAAgAAAAEAAYAAAADAAgAAAAEAAYAAAAEAAgAAAAEAAYAAAAFAAgAAAAHAAYAAAAGAAgAAAAEAAYAAAAHAAgAAAAEAAYAAAAIAAgAAAAEAAYAAAAJAAgAAAAEAAYAAAAKAAgAAAACAAYAAAALAAgAAAAMAAEAAAAAAAkAAAANAAMAAAABAAkAAAAPAAIAAAACAAkAAAAPAAIAAAADAAkAAAAPAAIAAAAEAAkAAAAKAAIAAAAFAAkAAAAGAAQAAAAGAAkAAAAKAAEAAAAHAAkAAAAPAAIAAAAIAAkAAAAPAAIAAAAJAAkAAAAPAAIAAAAKAAkAAAAPAAIAAAALAAkAAAABAAMAAAA=")
+tile_set = ExtResource("2")
+
+[node name="Flat" type="Node2D" parent="."]
+use_parent_material = true
+
+[node name="net_left" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(32, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(0, 224, 32, 32)
+script = ExtResource("4")
+id = "net_left"
+kind = "flat"
+area = Rect2i(1, 2, 2, 1)
+states = PackedStringArray()
+corner = Vector2(0, 224)
+
+[node name="net_right" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(160, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(0, 224, 32, 32)
+script = ExtResource("4")
+id = "net_right"
+kind = "flat"
+area = Rect2i(9, 2, 2, 1)
+states = PackedStringArray()
+corner = Vector2(0, 224)
+
+[node name="window_art" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(88, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -32)
+region_enabled = true
+region_rect = Rect2(64, 160, 16, 32)
+script = ExtResource("4")
+id = "window_art"
+kind = "flat"
+area = Rect2i(5, 2, 1, 1)
+states = PackedStringArray()
+corner = Vector2(64, 160)
+
+[node name="wall_light" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(120, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -32)
+region_enabled = true
+region_rect = Rect2(112, 224, 16, 32)
+script = ExtResource("4")
+id = "wall_light"
+kind = "flat"
+area = Rect2i(7, 2, 1, 1)
+frames = 4
+states = PackedStringArray()
+corner = Vector2(112, 224)
+
+[node name="doormat" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(88, 160)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -16)
+region_enabled = true
+region_rect = Rect2(240, 272, 16, 16)
+script = ExtResource("4")
+id = "doormat"
+kind = "flat"
+area = Rect2i(5, 9, 1, 1)
+states = PackedStringArray()
+corner = Vector2(240, 272)
+
+[node name="Stands" type="Node2D" parent="."]
+y_sort_enabled = true
+use_parent_material = true
+
+[node name="door" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(88, 144)
+script = ExtResource("4")
+id = "door"
+kind = "spawn"
+area = Rect2i(5, 8, 1, 1)
+facing = "up"
+states = PackedStringArray()
+
+[node name="to_cove" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(88, 160)
+script = ExtResource("4")
+id = "to_cove"
+kind = "exit"
+area = Rect2i(5, 9, 1, 1)
+to_map = "map_lantern_cove"
+to_spawn = "from_shop"
+states = PackedStringArray()
+
+[node name="counter" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(88, 96)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-40, -16)
+region_enabled = true
+region_rect = Rect2(0, 192, 80, 16)
+script = ExtResource("4")
+id = "counter"
+kind = "prop"
+area = Rect2i(3, 5, 5, 1)
+states = PackedStringArray()
+corner = Vector2(0, 192)
+
+[node name="shelf_1" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(32, 64)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -16)
+region_enabled = true
+region_rect = Rect2(32, 208, 32, 16)
+script = ExtResource("4")
+id = "shelf_1"
+kind = "prop"
+area = Rect2i(1, 3, 2, 1)
+states = PackedStringArray()
+corner = Vector2(32, 208)
+
+[node name="shelf_2" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(144, 64)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -16)
+region_enabled = true
+region_rect = Rect2(32, 208, 32, 16)
+script = ExtResource("4")
+id = "shelf_2"
+kind = "prop"
+area = Rect2i(8, 3, 2, 1)
+states = PackedStringArray()
+corner = Vector2(32, 208)
+
+[node name="crates" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(152, 128)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -16)
+region_enabled = true
+region_rect = Rect2(208, 208, 16, 16)
+script = ExtResource("4")
+id = "crates"
+kind = "prop"
+area = Rect2i(9, 7, 1, 1)
+states = PackedStringArray()
+corner = Vector2(208, 208)
+
+[node name="nets" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(24, 128)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -16)
+region_enabled = true
+region_rect = Rect2(192, 272, 16, 16)
+script = ExtResource("4")
+id = "nets"
+kind = "prop"
+area = Rect2i(1, 7, 1, 1)
+states = PackedStringArray()
+corner = Vector2(192, 272)
+
+[node name="npc_philippa" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(88, 80)
+script = ExtResource("4")
+id = "npc_philippa"
+kind = "person"
+area = Rect2i(5, 4, 1, 1)
+condition = "!static_seen"
+facing = "down"
+states = PackedStringArray()
+
+[node name="npc_philippa2" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(136, 80)
+script = ExtResource("4")
+id = "npc_philippa"
+kind = "person"
+area = Rect2i(8, 4, 1, 1)
+condition = "static_seen,!core_verbena_lent"
+facing = "down"
+states = PackedStringArray()
+
+[node name="npc_philippa3" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(88, 80)
+script = ExtResource("4")
+id = "npc_philippa"
+kind = "person"
+area = Rect2i(5, 4, 1, 1)
+condition = "core_verbena_lent"
+facing = "down"
+states = PackedStringArray()
+
+[node name="npc_wren" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(88, 80)
+script = ExtResource("4")
+id = "npc_wren"
+kind = "person"
+area = Rect2i(5, 4, 1, 1)
+condition = "static_seen,!core_verbena_lent"
+facing = "down"
+states = PackedStringArray()

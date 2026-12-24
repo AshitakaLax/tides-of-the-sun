@@ -1,0 +1,284 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://assets/tiles/verbena_cay_interior.png" id="1"]
+[ext_resource type="TileSet" path="res://assets/tiles/verbena_cay_interior.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/world/game_map.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/world/map_thing.gd" id="4"]
+[ext_resource type="Shader" path="res://shaders/static_tide.gdshader" id="5"]
+
+[sub_resource type="ShaderMaterial" id="6"]
+shader = ExtResource("5")
+shader_parameter/drain = 0.0
+shader_parameter/heart = Vector2(0, 0)
+shader_parameter/healthy_radius = 0.0
+
+[node name="OdileCottage" type="Node2D"]
+texture_filter = 1
+material = SubResource("6")
+script = ExtResource("3")
+id = "map_odile_cottage"
+music = "mus_verbena_cay"
+cells = Vector2i(16, 12)
+open_ground = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAAABAQEBAQEBAQEBAQEBAQAAAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAAABAQEBAQEBAQEBAQEBAQAAAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAAABAQEBAQEBAQEBAQEBAQAAAAAAAAAAAQAAAAAAAAAA")
+footing = "                                                 wwwwwwwwwwwwww  wwwwwwwwwwwwww  wwwwwwwwwwwwww  wwwwwwwwwwwwww  wwwwwwwwwwwwww  wwwwwwwwwwwwww  wwwwwwwwwwwwww  wwwwwwwwwwwwww        w        "
+
+[node name="Ground" type="TileMapLayer" parent="."]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAAAAAAAAAFAAAAAAABAAAAAAAFAAAAAAACAAAAAAAFAAAAAAADAAAAAAAFAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAFAAAAAAAHAAAAAAAFAAAAAAAIAAAAAAAFAAAAAAAJAAAAAAAFAAAAAAAKAAAAAAAFAAAAAAALAAAAAAAFAAAAAAAMAAAAAAAFAAAAAAANAAAAAAAFAAAAAAAOAAAAAAAFAAAAAAAPAAAAAAAFAAAAAAAAAAEAAAAFAAAAAAABAAEAAAAGAAAAAAACAAEAAAAIAAAAAAADAAEAAAAHAAAAAAAEAAEAAAAIAAAAAAAFAAEAAAAIAAAAAAAGAAEAAAAHAAAAAAAHAAEAAAAIAAAAAAAIAAEAAAAHAAAAAAAJAAEAAAAHAAAAAAAKAAEAAAAGAAAAAAALAAEAAAAGAAAAAAAMAAEAAAAGAAAAAAANAAEAAAAGAAAAAAAOAAEAAAAHAAAAAAAPAAEAAAAFAAAAAAAAAAIAAAAMAAMAAAABAAIAAAALAAAAAAACAAIAAAALAAAAAAADAAIAAAAKAAAAAAAEAAIAAAAKAAAAAAAFAAIAAAAJAAAAAAAGAAIAAAALAAAAAAAHAAIAAAALAAAAAAAIAAIAAAALAAAAAAAJAAIAAAAKAAAAAAAKAAIAAAAKAAAAAAALAAIAAAALAAAAAAAMAAIAAAAJAAAAAAANAAIAAAAKAAAAAAAOAAIAAAAKAAAAAAAPAAIAAAAJAAMAAAAAAAMAAAAKAAMAAAABAAMAAAAKAAQAAAACAAMAAAAPAAUAAAADAAMAAAAPAAUAAAAEAAMAAAAPAAUAAAAFAAMAAAAPAAUAAAAGAAMAAAAPAAUAAAAHAAMAAAAPAAUAAAAIAAMAAAAPAAUAAAAJAAMAAAAPAAUAAAAKAAMAAAAPAAUAAAALAAMAAAAPAAUAAAAMAAMAAAAPAAUAAAANAAMAAAAPAAUAAAAOAAMAAAAKAAUAAAAPAAMAAAAMAAEAAAAAAAQAAAAKAAMAAAABAAQAAAAMAAQAAAACAAQAAAABAAAAAAADAAQAAAAEAAAAAAAEAAQAAAADAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAADAAAAAAAHAAQAAAACAAAAAAAIAAQAAAACAAAAAAAJAAQAAAACAAAAAAAKAAQAAAACAAAAAAALAAQAAAAEAAAAAAAMAAQAAAADAAAAAAANAAQAAAACAAAAAAAOAAQAAAAKAAYAAAAPAAQAAAAMAAEAAAAAAAUAAAAKAAMAAAABAAUAAAAMAAQAAAACAAUAAAABAAAAAAADAAUAAAAEAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAABAAAAAAAGAAUAAAADAAAAAAAHAAUAAAACAAAAAAAIAAUAAAABAAAAAAAJAAUAAAACAAAAAAAKAAUAAAAEAAAAAAALAAUAAAADAAAAAAAMAAUAAAAAAAAAAAANAAUAAAABAAAAAAAOAAUAAAAKAAYAAAAPAAUAAAAMAAEAAAAAAAYAAAAKAAMAAAABAAYAAAAMAAQAAAACAAYAAAAAAAAAAAADAAYAAAACAAAAAAAEAAYAAAAEAAAAAAAFAAYAAAACAAAAAAAGAAYAAAAKAAcAAAAHAAYAAAAPAAgAAAAIAAYAAAAKAAgAAAAJAAYAAAAAAAAAAAAKAAYAAAACAAAAAAALAAYAAAACAAAAAAAMAAYAAAADAAAAAAANAAYAAAACAAAAAAAOAAYAAAAKAAYAAAAPAAYAAAAMAAEAAAAAAAcAAAAKAAMAAAABAAcAAAAMAAQAAAACAAcAAAAAAAAAAAADAAcAAAAEAAAAAAAEAAcAAAABAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAMAAcAAAAHAAcAAAAMAAAAAAAIAAcAAAAKAAkAAAAJAAcAAAACAAAAAAAKAAcAAAACAAAAAAALAAcAAAADAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAKAAYAAAAPAAcAAAAMAAEAAAAAAAgAAAAKAAMAAAABAAgAAAAMAAQAAAACAAgAAAAEAAAAAAADAAgAAAABAAAAAAAEAAgAAAAEAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAEAAcAAAAHAAgAAAAEAAkAAAAIAAgAAAACAAkAAAAJAAgAAAAAAAAAAAAKAAgAAAACAAAAAAALAAgAAAADAAAAAAAMAAgAAAACAAAAAAANAAgAAAACAAAAAAAOAAgAAAAKAAYAAAAPAAgAAAAMAAEAAAAAAAkAAAAKAAMAAAABAAkAAAAMAAQAAAACAAkAAAAEAAAAAAADAAkAAAAEAAAAAAAEAAkAAAACAAAAAAAFAAkAAAAEAAAAAAAGAAkAAAACAAAAAAAHAAkAAAADAAAAAAAIAAkAAAABAAAAAAAJAAkAAAAEAAAAAAAKAAkAAAABAAAAAAALAAkAAAACAAAAAAAMAAkAAAAEAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAKAAYAAAAPAAkAAAAMAAEAAAAAAAoAAAAKAAMAAAABAAoAAAAEAAQAAAACAAoAAAAEAAYAAAADAAoAAAAEAAYAAAAEAAoAAAAEAAYAAAAFAAoAAAAEAAYAAAAGAAoAAAAEAAYAAAAHAAoAAAAHAAYAAAAIAAoAAAAEAAYAAAAJAAoAAAAEAAYAAAAKAAoAAAAEAAYAAAALAAoAAAAEAAYAAAAMAAoAAAAEAAYAAAANAAoAAAAEAAYAAAAOAAoAAAACAAYAAAAPAAoAAAAMAAEAAAAAAAsAAAANAAMAAAABAAsAAAAPAAIAAAACAAsAAAAPAAIAAAADAAsAAAAPAAIAAAAEAAsAAAAPAAIAAAAFAAsAAAAPAAIAAAAGAAsAAAAKAAIAAAAHAAsAAAAGAAQAAAAIAAsAAAAKAAEAAAAJAAsAAAAPAAIAAAAKAAsAAAAPAAIAAAALAAsAAAAPAAIAAAAMAAsAAAAPAAIAAAANAAsAAAAPAAIAAAAOAAsAAAAPAAIAAAAPAAsAAAABAAMAAAA=")
+tile_set = ExtResource("2")
+
+[node name="Flat" type="Node2D" parent="."]
+use_parent_material = true
+
+[node name="window_art" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(136, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -32)
+region_enabled = true
+region_rect = Rect2(64, 160, 16, 32)
+script = ExtResource("4")
+id = "window_art"
+kind = "flat"
+area = Rect2i(8, 2, 1, 1)
+states = PackedStringArray()
+corner = Vector2(64, 160)
+
+[node name="pans" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(192, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 32)
+script = ExtResource("4")
+id = "pans"
+kind = "flat"
+area = Rect2i(11, 2, 2, 1)
+states = PackedStringArray()
+corner = Vector2(64, 224)
+
+[node name="picture" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(72, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -32)
+region_enabled = true
+region_rect = Rect2(96, 224, 16, 32)
+script = ExtResource("4")
+id = "picture"
+kind = "flat"
+area = Rect2i(4, 2, 1, 1)
+states = PackedStringArray()
+corner = Vector2(96, 224)
+
+[node name="wall_light" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(40, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -32)
+region_enabled = true
+region_rect = Rect2(112, 224, 16, 32)
+script = ExtResource("4")
+id = "wall_light"
+kind = "flat"
+area = Rect2i(2, 2, 1, 1)
+frames = 4
+states = PackedStringArray()
+corner = Vector2(112, 224)
+
+[node name="doormat" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(120, 192)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -16)
+region_enabled = true
+region_rect = Rect2(240, 272, 16, 16)
+script = ExtResource("4")
+id = "doormat"
+kind = "flat"
+area = Rect2i(7, 11, 1, 1)
+states = PackedStringArray()
+corner = Vector2(240, 272)
+
+[node name="Stands" type="Node2D" parent="."]
+y_sort_enabled = true
+use_parent_material = true
+
+[node name="door" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(120, 176)
+script = ExtResource("4")
+id = "door"
+kind = "spawn"
+area = Rect2i(7, 10, 1, 1)
+facing = "up"
+states = PackedStringArray()
+
+[node name="to_cove" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(120, 192)
+script = ExtResource("4")
+id = "to_cove"
+kind = "exit"
+area = Rect2i(7, 11, 1, 1)
+to_map = "map_lantern_cove"
+to_spawn = "from_cottage"
+states = PackedStringArray()
+
+[node name="stove" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(192, 64)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -16)
+region_enabled = true
+region_rect = Rect2(0, 256, 32, 16)
+script = ExtResource("4")
+id = "stove"
+kind = "prop"
+area = Rect2i(11, 3, 2, 1)
+frames = 4
+states = PackedStringArray()
+corner = Vector2(0, 256)
+
+[node name="shelf" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(224, 64)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -16)
+region_enabled = true
+region_rect = Rect2(32, 208, 32, 16)
+script = ExtResource("4")
+id = "shelf"
+kind = "prop"
+area = Rect2i(13, 3, 2, 1)
+states = PackedStringArray()
+corner = Vector2(32, 208)
+
+[node name="kitchen_table" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(184, 128)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-24, -16)
+region_enabled = true
+region_rect = Rect2(144, 192, 48, 16)
+script = ExtResource("4")
+id = "kitchen_table"
+kind = "prop"
+area = Rect2i(10, 7, 3, 1)
+states = PackedStringArray()
+corner = Vector2(144, 192)
+
+[node name="chart_table" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(96, 64)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -16)
+region_enabled = true
+region_rect = Rect2(192, 192, 32, 16)
+script = ExtResource("4")
+id = "chart_table"
+kind = "prop"
+area = Rect2i(5, 3, 2, 1)
+states = PackedStringArray()
+corner = Vector2(192, 192)
+
+[node name="ellies_bed" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(24, 96)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -32)
+region_enabled = true
+region_rect = Rect2(48, 160, 16, 32)
+script = ExtResource("4")
+id = "ellies_bed"
+kind = "prop"
+area = Rect2i(1, 4, 1, 2)
+states = PackedStringArray()
+corner = Vector2(48, 160)
+
+[node name="dog_beds" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(32, 144)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -16)
+region_enabled = true
+region_rect = Rect2(64, 208, 32, 16)
+script = ExtResource("4")
+id = "dog_beds"
+kind = "prop"
+area = Rect2i(1, 8, 2, 1)
+states = PackedStringArray()
+corner = Vector2(64, 208)
+
+[node name="plant" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(232, 160)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -16)
+region_enabled = true
+region_rect = Rect2(208, 272, 16, 16)
+script = ExtResource("4")
+id = "plant"
+kind = "prop"
+area = Rect2i(14, 9, 1, 1)
+states = PackedStringArray()
+corner = Vector2(208, 272)
+
+[node name="window" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(136, 48)
+script = ExtResource("4")
+id = "window"
+kind = "look"
+area = Rect2i(8, 2, 1, 1)
+states = PackedStringArray()
+
+[node name="gran_odile" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(184, 96)
+script = ExtResource("4")
+id = "gran_odile"
+kind = "person"
+area = Rect2i(11, 5, 1, 1)
+condition = "!core_verbena_awake"
+facing = "up"
+states = PackedStringArray()
+
+[node name="gran_odile2" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(184, 96)
+script = ExtResource("4")
+id = "gran_odile"
+kind = "person"
+area = Rect2i(11, 5, 1, 1)
+condition = "core_verbena_lent"
+facing = "down"
+states = PackedStringArray()
+
+[node name="ch_lc_02" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(56, 64)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -16)
+region_enabled = true
+region_rect = Rect2(144, 160, 16, 16)
+script = ExtResource("4")
+id = "ch_lc_02"
+kind = "chest"
+area = Rect2i(3, 3, 1, 1)
+states = PackedStringArray("closed", "open")
+corner = Vector2(144, 160)
