@@ -445,3 +445,85 @@ def lamp(img: np.ndarray, x: int, y: int, cord: int, reach: float = 15) -> None:
     pixel.paint(img, (glow < reach * 0.62) & ((XX + YY) % 2 == 0), AMBER[2])
     pixel.rect(img, x, y - cord, 1, cord, BARK[1])
     pixel.grid(img, x - 3, y, "..ddd..\n.dbbbd.\nddccddd\ndcwwacd\ndcwwacd\ndccaacd\nddbbbdd\n..ddd..", {"d": AMBER[0], "b": AMBER[1], "a": AMBER[2], "c": AMBER[3], "w": AMBER[4]})
+
+
+def standing(img: np.ndarray, draw, shade: str = "#20303a", part: float = 0.5, dx: int = 4, dy: int = 2, foot: int = H) -> np.ndarray:
+    """Draws something that stands in front of a wall, with the shadow it throws on it to the lower right. Returns its shape."""
+    layer = pixel.new(W, H)
+    draw(layer)
+    mask = layer[..., 3] > 0
+    dark = np.zeros_like(mask)
+    for k in range(1, dx + 1):
+        dark |= pixel.shift(mask, k, round(dy * k / dx))
+    wash(img, dark & ~mask & (YY < foot), shade, part)
+    pixel.over(img, layer)
+    return mask
+
+
+# Hands and gardeners ---------------------------------------------------------------------------------
+
+FINGERS = [(-18, -17, -28, -47, 10), (-7, -22, -11, -62, 11), (5, -22, 6, -65, 11), (16, -17, 23, -56, 11)]  # foot, tip, thickness
+PALM = [(-23, -18), (-12, -25), (10, -25), (21, -19), (25, -4), (23, 14), (17, 28), (-16, 28), (-22, 12)]
+
+
+def open_hand(img: np.ndarray, x: float, y: float, size: float, tilt: float, side: int, ramp: list[str], cut: str | None = None, wrist: float = 70) -> np.ndarray:
+    """An open hand, its palm toward us and its thumb toward the side `side`. `size` is its measure in
+    percent: 100 is a hand of 95 pixels with a wrist below it. `cut` is the color of the lines in the palm. Returns its shape."""
+    a, s = math.radians(tilt), size / 100
+
+    def at(px: float, py: float) -> tuple[float, float]:
+        px *= side * s
+        py *= s
+        return x + px * steady.cos(a) - py * steady.sin(a), y + px * steady.sin(a) + py * steady.cos(a)
+
+    edge = max(round(2.4 * s), 1)
+    whole = np.zeros((H, W), bool)
+    parts = [pixel.poly(W, H, [at(-14, 24), at(15, 24), at(19, wrist), at(-18, wrist)])]
+    parts += [PAPER.limb_mask([at(fx, fy), at((fx + tx) / 2 - 1, (fy + ty) / 2), at(tx, ty)], [thick * s * 1.08, thick * s, thick * s * 0.84]) for fx, fy, tx, ty, thick in FINGERS]
+    parts += [pixel.poly(W, H, [at(*p) for p in PALM]), PAPER.limb_mask([at(13, 16), at(30, 2), at(39, -15), at(41, -24)], [21 * s, 15 * s, 11.6 * s, 8.6 * s])]
+    for mask in parts:
+        solid(img, mask, ramp, edge)
+        whole |= mask
+    palm = pixel.poly(W, H, [at(px * 0.86, py * 0.9) for px, py in PALM])
+    pixel.paint(img, palm & ~parts[-1], ramp[2])
+    for fx, fy, tx, ty, thick in FINGERS:  # the joints
+        for t in (0.42, 0.72):
+            jx, jy = fx + (tx - fx) * t, fy + (ty - fy) * t
+            pixel.paint(img, PAPER.stroke(at(jx - thick * 0.3, jy + 0.6), at(jx + thick * 0.3, jy)) & whole, ramp[1])
+    if cut:
+        for line in (((-20, -6), (-6, -11), (8, -9), (15, -13)), ((-18, 4), (-6, 1), (6, 3), (14, 9)), ((14, -4), (6, 4), (4, 14), (7, 24))):
+            for p, q in zip(line, line[1:]):
+                pixel.paint(img, PAPER.stroke(at(*p), at(*q)) & palm, cut)
+    return whole
+
+
+def gardener(img: np.ndarray, x: int, foot: int, ramp: list[str], rng: np.random.Generator, way: int = 1) -> None:
+    """A statue of a gardener in a broad sunhat who holds out both palms and seems to like the visitor."""
+    def p(points: list[tuple[float, float]]) -> np.ndarray:
+        return pixel.poly(W, H, [(x + px * way, foot + py) for px, py in points])
+
+    slab(img, x - 20, foot - 9, 40, 9, ramp)
+    slab(img, x - 16, foot - 13, 32, 5, ramp, 1)
+    robe = p([(-9, -48), (9, -48), (13, -30), (15, -13), (-15, -13), (-13, -30)])
+    solid(img, robe, ramp, 2)
+    for a, b in (((-6, -30), (-9, -14)), ((0, -28), (0, -14)), ((6, -30), (9, -14))):
+        pixel.paint(img, PAPER.stroke((x + a[0], foot + a[1]), (x + b[0], foot + b[1])), ramp[1])
+    pixel.paint(img, robe & (YY == foot - 18) & (XX % 4 < 3), CYAN[1])
+    pixel.paint(img, robe & (YY == foot - 31), ramp[1])
+    pixel.paint(img, robe & (YY == foot - 32), ramp[3])
+    for side in (-1, 1):  # sleeves, and hands with their palms up
+        solid(img, PAPER.limb_mask([(x + side * 9, foot - 44), (x + side * 15, foot - 34), (x + side * 18, foot - 31)], [8, 8, 9]), ramp)
+        solid(img, PAPER.limb_mask([(x + side * 17, foot - 33), (x + side * 23, foot - 34)], [5, 5]), ramp)
+        for k in range(3):
+            pixel.rect(img, x + side * (21 + k * 2) - (side < 0), foot - 38 + k // 2, 1, 4, ramp[0] if k == 1 else ramp[3])
+    head = ((XX + 0.5 - x) / 9.5) ** 2 + ((YY + 0.5 - foot + 56) / 9.5) ** 2 < 1
+    solid(img, head, ramp, 2)
+    pixel.grid(img, x - 6, foot - 57, "a...a...a...a\n.aaa.....aaa.\n......b......\n.....bb......\n...a.....a...\n....aaaaa....", {"a": ramp[0], "b": ramp[1]})
+    brim = ((XX + 0.5 - x) / 19) ** 2 + ((YY + 0.5 - foot + 62) / 4.6) ** 2 < 1
+    crown = (((XX + 0.5 - x) / 10) ** 2 + ((YY + 0.5 - foot + 63) / 9) ** 2 < 1) & (YY < foot - 62)
+    solid(img, brim, ramp)
+    solid(img, crown, ramp, 2)
+    pixel.paint(img, crown & (YY >= foot - 65), ramp[1])
+    pixel.paint(img, brim & (YY > foot - 61), ramp[1])
+    mossy(img, (brim | crown) & (noise(rng, XX / 5.0 + x, YY / 4.0) + (foot - 64 - YY) * 0.09 > 0.02) & (YY < foot - 60), rng)
+    mossy(img, (robe | (YY > foot - 14) & (YY < foot - 8) & (np.abs(XX - x) < 20)) & (noise(rng, XX / 5.0 + x + 9, YY / 5.0) > 0.42), rng)
