@@ -870,10 +870,10 @@ CHEST_OPEN = "..bbbbbbbbbbbb..\n.b333333333333b.\n.b322222222223b.\n.b2222222222
 
 
 def chest(open_: bool) -> np.ndarray:
-    """A chest of woven reed with a leaf on either side of the lock."""
+    """A chest lacquered red, so that it stands out on planks, with a leaf on either side of the lock."""
     f = Garden(1, 1)
     rows = CHEST_OPEN if open_ else CHEST_SHUT
-    ink = {str(i): c for i, c in enumerate(WOVEN)} | {"b": BARK[2], "t": AMBER[2], "T": AMBER[3], "M": BARK[0], "g": FERN[1], "G": FERN[3], "k": AMBER[2], "0": BARK[0]}
+    ink = {str(i): c for i, c in enumerate(RAMP["red"])} | {"b": BARK[1], "t": AMBER[2], "T": AMBER[3], "M": BARK[0], "g": AMBER[2], "G": AMBER[3], "k": AMBER[2], "0": BARK[0]}
     return f.done([f.grid(rows, ink, 0, 15 - len(rows.split("\n")))], (9, 15, 8, 1))
 
 

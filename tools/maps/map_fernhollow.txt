@@ -6,7 +6,7 @@ weather mist !kate_joined
 weather showers
 
 ground
-TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTT--TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
 TTTTTTTTTTTT--TTTTTTTTYTTTTTTTTTTTTTTTTTTTTTTTTTTT
 TYTTTTTTTTTT--TTTTTTTTTTTTTTTTYTTTTTTTTTTTTTTTTTTT
 TTTT^^^^^^^^--^^^TTTTTTTT===TTTTTTTTTTTTTTTTTTTTTT
@@ -17,8 +17,8 @@ TTT^^^^^^^^====i^^^^^==========================TTT
 TTT^^^^^^^^====^^^^^^==========================TTT
 TTT#####==######HH###TTTTTTTTTTTTTLTTTTTTT=====TTY
 TTT#####==######HH###TTTTTTTTTTTTTLTTTTTTTTTTTTTTT
-TTTTTTTT==T-~~~-::,,,,TTiTTT,,,,,,::,,,y,TTTTyTTTT
-TYTTTTTT==T-~~--::,,,,TybTTT,,,y,,::,,,,,TTTyTTTTT
+TTTTTTTT==T-~~~-::,,,,TTTTTT,,,,,,::,,,y,TTTTyTTTT
+TYTTTTTT==T-~~--::,,,,TyTTTT,,,y,,::,,,,,TTTyTTTTT
 TTTTYTTT==T----,::y,,,TTTTTy,,,,,i:::,,,,,,,,TTTYT
 TTTTTTTT==T,--,y::,,,,,,y,,,,,,,,,,::y,,,,,,,TTTTT
 TTTTTTYT==T,--,R::,,,,,,,,,,,,,,,,,::,,,,,,,RTTTTT
@@ -29,13 +29,13 @@ TT========T--T:::,,,KKKKKKKKKKK,,,:::,,,,,,f,b,TTT
 TTTTTTTTLTT--T::,,,,,KKKKKKKKK,,,,,::,,;,,,,,,TTTT
 TTTTTTTTLTT--T::,,,,,,,KKKKK,,,,,,,::,y,,,,,,,TTYT
 TT,,b,;,,,,--,::,,f,,,,,,,,,,,,,f,,::,,,,,,,,yTTTT
-YT,,,,,,,,,--,::,,,,,,,,,,,,,,,,,,,::,,,,,,,,,TTTT
+YT,,,,,,,,,--,::,,,,f,,,,,,,,,,,,,,::,,,,,,,,,TTTT
 TT,,::::::====::,,,,,,,,,,,,,f,,,,,::,,,,,,,,,iTTT
 TT,,::::::====::,,,,,,f,,,,,,,,,,,,::::::::::,,TTT
 TT,y,,,,,,--,,::,,,,,,,,,,,,,,,,,f,::::::::::,,TTT
 TY,,,,,f,,--,,::,,f,,,,,,,,,,,,,,,,::,,,,,,,,,TTYT
-TTT,,,,,,,--,,::,,,,,,,,,,,,,,,f,,,::,,,TTTT;TTTTT
-TTT,,,,,,,---,:::,,,,,,,,,,,,,,,,,:::,,,TTTTTTTTTT
+TTT,,,,,,,--,,::,,,,,,,f,,,,,,,f,,,::,,,TTTT;TTTTT
+TTT,,,,,,,---,:::,,,,,,,,f,,,,,,,,:::,,,TTTTTTTTTT
 TT,,,,,,,,y--R,::::,f,,,,,,,,,,,::::,,,,TTTTTTTTTT
 YT,,,,,,,,,--,,,:::::::::::::::::::,,,R,TTTTTTTTYT
 TT;,,,,,,----i,,,:::::::::::::::::,,,,,TTTTTTTTTTT
@@ -46,7 +46,7 @@ TY,,,,,,--y,f,b,,,,,,,,,:::,,,,,,,,,,yTTTLTTTTTTTT
 TTT,,R,---,,,,,,f,,,,,,::::,,,,,,,,,,,,TTLTTTTTTTT
 TTT,,,,--,::::::::,,,,,::::,y,,,,,f,,,,,,:,,,,,TTT
 :::::::--,::::::::::::::::::::::,,,,,,f::::,,yTTYT
-:::::::--,R,,,,,,::::::::::::::::::::::::::,,TTTTT
+:::::::--,,,,,,,,::::::::::::::::::::::::::,,TTTTT
 TTTT,,,,--,iy,y,,,,,,,,,:::,y,,:::::::::,,,,,iTTTT
 TbTTTTyT--TTTTTTTTTTyTTy:::iTbTTyTTTyTTTTTbTTTTTTT
 TTyTbTTT--yTbTTbTyTbTyTT:::TTTybTTyTbTTTTyTTTTTYTT
@@ -105,13 +105,15 @@ flat bridge_1 25 7 4 2 rope_bridge
 flat bridge_2 27 7 4 2 rope_bridge
 stand rail_0 21 8 4 1 rope_rail_4
 stand rail_1 25 8 4 1 rope_rail_4
-stand rail_2 2 19 4 1 rope_rail_4
-stand rail_3 6 19 2 1 rope_rail_2
-stand rail_4 39 35 2 1 rope_rail_2
-stand rail_5 42 35 4 1 rope_rail_4
-stand rail_6 42 9 1 1 rope_rail_1
-stand rail_7 46 9 1 1 rope_rail_1
-stand rail_8 25 4 2 1 rope_rail_2
+stand rail_2 29 8 2 1 rope_rail_2
+stand rail_3 2 19 4 1 rope_rail_4
+stand rail_4 6 19 2 1 rope_rail_2
+stand rail_5 39 35 2 1 rope_rail_2
+stand rail_6 42 35 4 1 rope_rail_4
+stand rail_7 42 9 1 1 rope_rail_1
+stand rail_8 46 9 1 1 rope_rail_1
+stand rail_9 25 4 1 1 rope_rail_1
+stand rail_10 27 4 1 1 rope_rail_1
 flat broken_bridge 25 5 3 2 broken_bridge
 vault tree_gap 26 7 1 1 26 4 all
 vault tree_gap_back 26 4 1 1 26 7 all
@@ -129,21 +131,21 @@ prop table_east 29 19 5 1 long_table:empty if=!core_mistwood_awake
 prop table_east 29 19 5 1 long_table:supper if=core_mistwood_awake
 stand candles_west 17 19 5 1 candle_light if=night,core_mistwood_awake
 stand candles_east 29 19 5 1 candle_light if=night,core_mistwood_awake
-person npc_bram 17 22 left
+person npc_bram 16 26 left
 person npc_mattie_plum 27 20 left
-person npc_twig_and_bean 21 32 down
+person npc_twig_and_bean 15 29 down
 person villager_i-1 21 15 down if=!core_mistwood_awake
 person villager_k-1 30 15 down if=!core_mistwood_awake
 person villager_j-1 5 18 down if=!core_mistwood_awake
 person villager_j-2 5 32 down if=!core_mistwood_awake
 person villager_i-2 32 39 down if=!core_mistwood_awake
 person villager_k-2 43 34 down if=!core_mistwood_awake
-person villager_i-1 18 18 down if=core_mistwood_awake
-person villager_j-1 20 18 down if=core_mistwood_awake
-person villager_k-1 30 18 down if=core_mistwood_awake
-person villager_i-2 32 18 down if=core_mistwood_awake
-person villager_j-2 21 20 up if=core_mistwood_awake
-person villager_k-2 29 20 up if=core_mistwood_awake
+person villager_i-1 23 17 down if=core_mistwood_awake
+person villager_j-1 18 20 right if=core_mistwood_awake
+person villager_k-1 27 17 down if=core_mistwood_awake
+person villager_i-2 31 20 up if=core_mistwood_awake
+person villager_j-2 21 20 right if=core_mistwood_awake
+person villager_k-2 29 20 left if=core_mistwood_awake
 prop biscuit 19 20 1 1 raptor_family:biscuit_sit if=sq_dino_sitting_duty_done
 prop crumb 17 20 1 1 raptor_family:crumb_happy if=sq_dino_sitting_duty_done
 prop toast 33 20 1 1 raptor_family:toast_eat if=sq_dino_sitting_duty_done
@@ -285,8 +287,8 @@ stand lanterns_north_lit 23 12 5 1 paper_lanterns_lit if=night
 // What people have put down.
 prop firewood 22 19 2 1 firewood
 prop drums 27 15 2 1 drums
-prop stool_1 23 16 1 1 stool
-prop stool_2 27 16 1 1 stool_b
+prop stool_1 22 15 1 1 stool
+prop stool_2 34 20 1 1 stool_b
 prop mangoes 35 19 1 1 mango_baskets
 prop mangoes_seed 45 25 1 1 mango_baskets
 prop bram_net 13 28 1 1 bram_net
@@ -301,7 +303,7 @@ prop bed_3 3 34 4 1 plant_bed_c
 prop washing 41 17 5 1 washing
 prop kite_tree 38 32 1 1 kite_tree
 stand bunting_1 42 35 4 1 bunting
-flat puddle 20 33 3 1 puddle
+flat puddle 15 30 3 1 puddle
 flat stones_1 7 39 2 1 stepping_stones
 flat stones_2 7 40 2 1 stepping_stones
 stand waterfall 11 11 4 1 waterfall
