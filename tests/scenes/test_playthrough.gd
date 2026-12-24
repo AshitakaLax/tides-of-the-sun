@@ -306,6 +306,8 @@ func _through_the_undertow(player: ScriptedPlayer, everything: bool) -> void:
 	await player.fight_all()
 	await player.use("canal_bell")
 	await player.enter("to_well")
+	# `test_battles.gd` tries the Crane Colossus at these levels.
+	equal(GameSession.party.member("ellie").level, 9 if everything else 8, "Ellie's level at the Crane Colossus")
 	await player.enter("boss_line")
 	_check_beat("b07")
 	equal(player.world.map.id, "map_odalys_shop", "there is supper at Odalys's")

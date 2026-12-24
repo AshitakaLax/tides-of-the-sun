@@ -15,7 +15,7 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 8 | Finale | not started |  | v0.9.0 |
 | 9 | Finish | not started |  | v1.0.0 |
 
-What comes next: milestone 3, once the follow-up to milestone 2 (one repaired test) is merged. Milestones 1 and
+What comes next: milestone 3, once the follow-up to milestone 2 (an easier Crane Colossus and one repaired test) is merged. Milestones 1 and
 2 are `partial` for one reason only: nobody has listened to their music and sounds yet.
 
 Status is `not started`, `in progress`, `partial` or `done`. Marking a milestone `done` switches on

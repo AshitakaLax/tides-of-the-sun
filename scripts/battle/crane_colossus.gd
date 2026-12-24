@@ -12,13 +12,13 @@ const HOOK_SPOT := Vector2(150, 118)
 ## Its own turns for which a beaten hook hangs still.
 const HOOK_REST: int = 2
 const HOOK_PACE: float = 1.0
-const SWING_POWER: int = 74
-const GLARE_POWER: int = 35
+const SWING_POWER: int = 53
+const GLARE_POWER: int = 25
 const GLARE_BLIND: int = 25
-const CARGO_POWER: int = 84
+const CARGO_POWER: int = 60
 const CARGO_EVERY: int = 3
 const HURRY: float = 1.3
-const LAST_SWING_POWER: int = 92
+const LAST_SWING_POWER: int = 65
 
 var phase: int = 1
 var hook: Fighter
