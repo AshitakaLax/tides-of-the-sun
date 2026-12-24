@@ -24,7 +24,6 @@ anchor_bottom = 1.0
 mouse_filter = 2
 
 [node name="Columns" type="HBoxContainer" parent="Safe"]
-custom_minimum_size = Vector2(312, 0)
 layout_mode = 1
 anchors_preset = 13
 anchor_left = 0.5

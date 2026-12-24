@@ -30,17 +30,18 @@ func build() -> void:
 	scroll.add_child(facts)
 	facts.add_child(label(gauges(_member)))
 	facts.add_child(label(tr("menu.next_level").format({"xp": Balance.xp_to_next(_member.level) - _member.xp}), DIM))
-	var numbers := GridContainer.new()
-	numbers.columns = 2
-	numbers.add_theme_constant_override("h_separation", 12)
+	var numbers := HFlowContainer.new()
+	numbers.add_theme_constant_override("h_separation", 8)
 	numbers.add_theme_constant_override("v_separation", 1)
 	for stat: String in StatBlock.NAMES:
 		if not stat.begins_with("max_"):
-			numbers.add_child(label("%s %d" % [tr("stat." + stat), _member.stat(stat)]))
+			var number := label("%s %d" % [tr("stat." + stat), _member.stat(stat)])
+			number.custom_minimum_size.x = 84
+			numbers.add_child(number)
 	facts.add_child(numbers)
 	facts.add_child(label(tr("menu.abilities"), GOLD))
 	for id: String in _member.abilities(GameSession.has_flag):
 		var ability := Content.ability(id)
 		var cost := "  %d MP" % ability.mp if ability.mp > 0 else ""
 		facts.add_child(label(ability.display_name + cost))
-		facts.add_child(label(ability.effect_text, DIM, true))
+		facts.add_child(label(ListButton.sentence(ability.effect_text), DIM, true))

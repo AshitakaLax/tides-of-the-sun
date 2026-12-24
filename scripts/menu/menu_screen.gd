@@ -5,6 +5,9 @@ extends Control
 signal closed
 signal title_chosen
 
+## Five of them and the marks fill the screen.
+const TALLEST_TAB: int = 39
+const WIDEST: float = 400.0
 const PAGES: PackedStringArray = ["items", "gear", "status", "journal", "options"]
 
 @onready var _tabs: VBoxContainer = $Safe/Columns/Tabs
@@ -15,13 +18,13 @@ var _open: MenuPage
 
 
 func _ready() -> void:
-	resized.connect(func() -> void: ScreenFit.fit($Safe as Control))
-	ScreenFit.fit($Safe as Control)
+	resized.connect(_lay_out)
+	_lay_out()
 	for i: int in PAGES.size():
 		var tab := Button.new()
 		tab.name = PAGES[i]
 		tab.text = tr("menu." + PAGES[i])
-		tab.custom_minimum_size = Vector2(76, mini(ScreenFit.current_touch_row(), 34))
+		tab.custom_minimum_size = Vector2(76, mini(ScreenFit.current_touch_row(), TALLEST_TAB))
 		tab.focus_entered.connect(show_page.bind(PAGES[i]))
 		tab.pressed.connect(_enter_page)
 		_tabs.add_child(tab)
@@ -30,6 +33,15 @@ func _ready() -> void:
 	_show_marks()
 	Sound.play("menu_confirm")
 	(_tabs.get_child(0) as Button).grab_focus()
+
+
+func _lay_out() -> void:
+	var safe := $Safe as Control
+	ScreenFit.fit(safe)
+	var half := floorf(minf(safe.size.x - 8.0, WIDEST) / 2.0)
+	var columns := $Safe/Columns as Control
+	columns.offset_left = -half
+	columns.offset_right = half
 
 
 func show_page(name: String) -> void:

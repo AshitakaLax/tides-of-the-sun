@@ -10,6 +10,8 @@ the person or tool that made the asset, so they are kept when the file is writte
     todo   not made yet
     draft  made, but not looked at closely, or known to need work
     final  opened, compared with its description, and good enough to ship
+
+A sound becomes final when a person has listened to it, because no script can.
 """
 
 from __future__ import annotations
@@ -30,6 +32,8 @@ BATTLE = "idle, ready, attack, cast, hurt, defend, low health, fallen, victory"
 VILLAGER = "4 directions, idle and walk; normal, Quieted and Stilled looks"
 TALL = {"varek": ("24x32", "48x64"), "levi": ("20x28", "40x52")}
 DOGS = {"champ", "sophie"}
+# Two people who are always together share a picture, and a goat is wider than a miller.
+WIDE_PEOPLE = {"npc_ines_and_cal": "32x24", "npc_pip_and_dot": "32x24", "npc_duchess": "24x24"}
 
 ELEMENTS = "physical nature water wind fire light time static".split()
 STATUSES = "stun slow haste regen shielded guard_break blind sleep bound".split()
@@ -74,7 +78,8 @@ TITLE_ART = {"back": ("640x240", "Dawn over Verbena Cay"), "glints": ("640x424",
              "skiff": ("72x66", "Ellie's skiff with Ellie and the dogs"),
              "windmill_sails": ("116x29", "Turning windmill sails, 4 frames")}
 
-PICTURES = [("ship_deck", 2, "The Windrunner's deck, for camp scenes and voyages"),
+PICTURES = [("port_brass_in_sight", 1, "Port Brass from the sea, where the fog opens at the end of b05"),
+            ("ship_deck", 2, "The Windrunner's deck, for camp scenes and voyages"),
             ("lantern_night", 5, "Driftlight on Lantern Night, before and after the red light"),
             ("pillar_of_light", 6, "Caelen holds the Tide-Lock open"),
             ("caldera", 8, "The Heart of the Caldera and the Tide-Engine"),
@@ -90,12 +95,14 @@ INTERFACE = [("logo", 0, "260x63", "Title lettering with the sun emblem", "asset
              ("button_pressed", 0, "16x16", "Pressed button", "assets/ui/button_pressed.png"),
              ("divider", 0, "121x9", "Brass rule for title cards", "assets/ui/divider.png"),
              ("cursor", 1, "16x16", "Pointer for lists and battle targets", ""),
-             ("dialogue_window", 1, "", "Dialogue box with name tab and bust frame", ""),
-             ("touch_stick", 1, "64x64", "Floating stick, base and thumb", ""),
-             ("touch_buttons", 1, "", "Confirm, cancel and menu buttons for touch", ""),
-             ("battle_gauges", 1, "", "HP, MP and ATB gauges", ""),
-             ("save_slot", 1, "", "Save slot frame with party faces", ""),
-             ("hope_gauge", 1, "", "Hope Gauge", ""),
+             ("dialogue_window", 1, "72x24", "Dialogue box, name tab and bust frame, three nine-patches", ""),
+             ("touch_stick", 1, "128x64", "Floating stick, base and thumb", ""),
+             ("touch_buttons", 1, "96x32", "Confirm, cancel and menu buttons for touch", ""),
+             ("battle_gauges", 1, "48x30", "HP, MP and ATB gauges", ""),
+             ("battle_shadow", 1, "96x24", "Shadows under fighters, three sizes", ""),
+             ("emotes", 1, "144x16", "Speech bubbles for surprise, love and seven other moods", ""),
+             ("save_slot", 1, "48x24", "Save slot, plain and chosen, two nine-patches", ""),
+             ("hope_gauge", 1, "128x24", "Hope Gauge", ""),
              ("air_gauge", 5, "", "Air left outside the diving bell", ""),
              ("sync_gauge", 2, "", "Sea-Sync prompt and gauge", ""),
              ("sea_chart", 2, "640x240", "Sea chart of the seven islands, revealed island by island", ""),
@@ -161,6 +168,8 @@ def rows() -> list[dict[str, object]]:
     for who in data["characters"]:
         name, folder = who["id"], f"assets/characters/{who['id']}"
         field, battle = TALL.get(name, ("24x24", "32x32") if name in DOGS else ("16x24", "32x48"))
+        # Kneeling and jumping need 8 pixels more than standing.
+        special = "x".join(str(int(side) + 8) for side in field.split("x"))
         for look in who["appearances"]:
             what = f"{who['display_name']}, {look['used']}".replace("`", "").replace("**", "")
             add(f"field_{look['id']}", "field_sprite", f"{folder}/field_{look['id']}.png", field, when[look["id"]],
@@ -171,11 +180,11 @@ def rows() -> list[dict[str, object]]:
         later = LATER.get(name, {})
         if unknown := set(later) - set(who["special_animations"]) - set(who["expressions"]):
             sys.exit(f"{name} has no animation or face called {', '.join(sorted(unknown))}")
-        add(f"anim_{name}", "battle_sprite", f"{folder}/special.png", battle, when[name],
+        add(f"anim_{name}", "battle_sprite", f"{folder}/special.png", special, when[name],
             "Special animations: " + ", ".join(x for x in who["special_animations"] if x not in later))
         for move in who["special_animations"]:
             if move in later:
-                add(f"anim_{name}_{move}", "battle_sprite", f"{folder}/special_{move}.png", battle, later[move],
+                add(f"anim_{name}_{move}", "battle_sprite", f"{folder}/special_{move}.png", special, later[move],
                     f"Special animation: {move}")
         # The portrait shows Corin after the betrayal, so his faces are drawn twice.
         looks = [("", when[name], f"from portraits/{who['portrait']}")]
@@ -189,8 +198,8 @@ def rows() -> list[dict[str, object]]:
             add(f"status_{name}_{prefix}".rstrip("_"), "status_art", f"{folder}/status_{prefix}".rstrip("_") + ".png",
                 "96x128", milestone, f"Status screen picture {source}")
     for person in data["npcs"]:
-        add(f"npc_sprite_{person['id'].removeprefix('npc_')}", "villager", f"assets/people/{person['id']}.png", "16x24",
-            when[person["id"]], f"{person['display_name']}, {person['spots'][0]['role']}: {VILLAGER}")
+        add(f"npc_sprite_{person['id'].removeprefix('npc_')}", "villager", f"assets/people/{person['id']}.png",
+            WIDE_PEOPLE.get(person["id"], "16x24"), when[person["id"]], f"{person['display_name']}, {person['spots'][0]['role']}: {VILLAGER}")
     for name, (milestone, what) in SCENE_PEOPLE.items():
         add(f"npc_sprite_{name}", "villager", f"assets/people/{name}.png", "16x24", milestone, what)
 
@@ -207,7 +216,8 @@ def rows() -> list[dict[str, object]]:
             what += f", and each of its {len(enemy['phases'])} phases"
         add(f"battle_{name}", "boss_sprite" if boss else "enemy_sprite", f"assets/enemies/{name}.png",
             "96 to 160 wide" if boss else "32x32 to 64x64", when[name], what)
-        add(f"field_{name}", "enemy_sprite", f"assets/enemies/field_{name}.png", "16x24 or 24x24", when[name],
+        add(f"field_{name}", "enemy_sprite", f"assets/enemies/field_{name}.png",
+            "48x48" if boss else "24x24", when[name],
             f"{enemy['display_name']} standing on the map")
         if enemy["ability_name"]:
             add(f"fx_{name}", "effect", f"assets/effects/{name}.png", "", when[name],

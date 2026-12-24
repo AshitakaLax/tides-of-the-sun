@@ -8,6 +8,9 @@ const MIN_TOUCH_DP: float = 48.0
 const MIN_ROW: int = 24
 const MAX_ROW: int = 48
 
+## Tests and screenshots set this to see the screens with the rows of a real phone.
+static var forced_row: int = 0
+
 
 ## Whole number of screen pixels per game pixel, as Godot's integer stretch picks it.
 static func scale_for(window: Vector2i, base_height: int = 240) -> int:
@@ -45,6 +48,8 @@ static func fit(control: Control) -> void:
 
 
 static func current_touch_row() -> int:
+	if forced_row > 0:
+		return forced_row
 	return touch_row(DisplayServer.screen_get_dpi(), scale_for(DisplayServer.window_get_size()))
 
 

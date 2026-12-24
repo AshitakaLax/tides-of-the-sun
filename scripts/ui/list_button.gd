@@ -23,6 +23,23 @@ static func make(title: String, number: String, picture: Texture2D, usable: bool
 	return button
 
 
+## An effect the way the documents write it, "cures blind and guard_break", as a sentence for players.
+static func sentence(effect: String) -> String:
+	if effect == "":
+		return ""
+	for found: RegExMatch in RegEx.create_from_string("[a-z]+(_[a-z]+)+").search_all(effect):
+		var id := found.get_string()
+		var name: String
+		if Content.has("abilities", id):
+			name = Content.ability(id).display_name
+		elif StatBlock.NAMES.has(id):
+			name = TranslationServer.translate("stat." + id)
+		else:
+			name = String(TranslationServer.translate("status." + id)).to_lower()
+		effect = effect.replace(id, name)
+	return effect[0].to_upper() + effect.substr(1) + ("" if effect[-1] in [".", "!", "?"] else ".")
+
+
 ## Rows that cannot be used stay in the list, but dim, so the player can read what they do.
 func set_usable(usable: bool) -> void:
 	modulate = Color.WHITE if usable else Color(1, 1, 1, 0.5)

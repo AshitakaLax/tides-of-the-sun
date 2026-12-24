@@ -1,15 +1,16 @@
 class_name MemberTabs
-extends HBoxContainer
+extends HFlowContainer
 ## The faces of the party in a row. Choosing one shows that member's page.
 
 
 static func make(shown: PartyMember, chosen: Callable) -> MemberTabs:
 	var row := MemberTabs.new()
-	row.add_theme_constant_override("separation", 2)
+	row.add_theme_constant_override("h_separation", 2)
+	row.add_theme_constant_override("v_separation", 0)
 	for member: PartyMember in GameSession.party.members:
 		var button := Button.new()
 		button.icon = MenuPage.face(member.id)
-		button.custom_minimum_size = Vector2(36, 34)
+		button.custom_minimum_size = Vector2(40, ScreenFit.current_touch_row())
 		button.tooltip_text = CastArt.name_of(member.id)
 		button.modulate = Color.WHITE if member == shown else Color(0.6, 0.6, 0.7)
 		button.pressed.connect(chosen.bind(member))

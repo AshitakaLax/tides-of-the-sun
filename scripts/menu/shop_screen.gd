@@ -69,7 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _show_about(text: String, item: String) -> void:
-	_about.text = "%s %s" % [text, tr("shop.have").format({"count": GameSession.bag.count_of(item)})]
+	_about.text = "%s %s" % [ListButton.sentence(text), tr("shop.have").format({"count": GameSession.bag.count_of(item)})]
 
 
 func _refresh() -> void:

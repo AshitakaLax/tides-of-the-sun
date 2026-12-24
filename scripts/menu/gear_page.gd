@@ -24,7 +24,7 @@ func build() -> void:
 		var id: String = _member.gear.get(slot, "")
 		var row := ListButton.make(EventPlayer.name_of_item(id) if id != "" else tr("menu.nothing_worn"), tr("menu." + slot),
 				_icon(id), true)
-		row.focus_entered.connect(func() -> void: about.text = Content.gear(id).effect_text if id != "" else "")
+		row.focus_entered.connect(func() -> void: about.text = ListButton.sentence(Content.gear(id).effect_text) if id != "" else "")
 		row.pressed.connect(_open_slot.bind(slot))
 		add_child(row)
 	add_child(about)
@@ -59,7 +59,7 @@ func _build_choices() -> void:
 		if Content.gear(id).slot == _slot and _member.can_wear(Content.gear(id)):
 			var row := ListButton.make(Content.gear(id).display_name, "×%d" % GameSession.bag.count_of(id), _icon(id), true)
 			row.focus_entered.connect(func() -> void:
-				about.text = Content.gear(id).effect_text
+				about.text = ListButton.sentence(Content.gear(id).effect_text)
 				_show_change(change, id))
 			row.pressed.connect(func() -> void:
 				GameSession.bag.equip(_member, id)

@@ -49,6 +49,7 @@ func _run() -> void:
 				var name: String = method["name"]
 				if not name.begins_with("test_"):
 					continue
+				_forget_saves()
 				var test := script.new() as TestCase
 				test.tree = self
 				await test.call(name)
@@ -68,3 +69,9 @@ func _run() -> void:
 	if passed == 0 and failures.is_empty():
 		print("No tests were found.")
 	quit(0 if failures.is_empty() and passed > 0 else 1)
+
+
+## No test may see what another one saved.
+func _forget_saves() -> void:
+	for file: String in DirAccess.get_files_at("user://test_saves"):
+		DirAccess.remove_absolute("user://test_saves/" + file)

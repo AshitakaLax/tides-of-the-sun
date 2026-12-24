@@ -18,6 +18,8 @@ static func wanted() -> bool:
 
 
 func take() -> void:
+	# The rows of a phone: 32 on most, 36 with a dense display.
+	ScreenFit.forced_row = _option("row").to_int()
 	await _open(_option("shot"))
 	await _main.get_tree().create_timer(0.5).timeout
 	await RenderingServer.frame_post_draw

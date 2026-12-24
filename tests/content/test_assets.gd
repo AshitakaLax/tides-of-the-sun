@@ -5,7 +5,8 @@ const Progress := preload("res://tests/content/test_progress.gd")
 const MANIFEST := "res://docs/ASSETS.csv"
 const STATES: PackedStringArray = ["todo", "draft", "final"]
 ## Files under assets/ that belong to a listed asset or hold no art of their own.
-const COMPANIONS: PackedStringArray = ["res://assets/fonts/tide.fnt", "res://assets/ui/game_theme.tres"]
+const COMPANIONS: PackedStringArray = ["res://assets/fonts/tide.fnt", "res://assets/ui/game_theme.tres",
+		"res://assets/music/loops.json", "res://assets/sounds/loops.json"]
 
 
 func test_rows_are_valid() -> void:
@@ -44,16 +45,21 @@ func test_used_assets_are_listed() -> void:
 	check(used.size() > 10, "the scenes use assets")
 	for path: String in used:
 		check(FileAccess.file_exists(path), "%s uses %s, which does not exist" % [used[path], path])
-		if not COMPANIONS.has(path):
+		if not _is_companion(path, state):
 			check(state.get(path, "todo") != "todo", "%s uses %s, which is not made in the manifest" % [used[path], path])
 
 
 func test_every_asset_file_is_listed() -> void:
-	var listed: Dictionary[String, bool] = {}
+	var listed: Dictionary[String, String] = {}
 	for row: Dictionary in _rows():
-		listed["res://" + row["file"]] = true
+		listed["res://" + row["file"]] = row["state"]
 	for path: String in find_files("res://assets", ["import", "uid"], true):
-		check(listed.has(path) or COMPANIONS.has(path), path + " is not in docs/ASSETS.csv")
+		check(listed.has(path) or _is_companion(path, listed), path + " is not in docs/ASSETS.csv")
+
+
+## A .json or .tres of the same name beside a listed picture tells its frames or its tiles.
+static func _is_companion(path: String, listed: Dictionary[String, String]) -> bool:
+	return COMPANIONS.has(path) or (path.get_extension() in ["json", "tres"] and listed.has(path.get_basename() + ".png"))
 
 
 ## Files under `dir` whose extension is in `extensions`, or is not, when `except` is true.

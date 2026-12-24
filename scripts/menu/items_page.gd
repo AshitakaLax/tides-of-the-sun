@@ -35,7 +35,7 @@ func _add(rows: VBoxContainer, id: String, kind: String, text: String, about: La
 	var usable := kind == "items" and _helps_somebody(id)
 	var count := "×%d" % GameSession.bag.count_of(id) if kind == "items" else ""
 	var row := ListButton.make(EventPlayer.name_of_item(id), count, load("res://assets/icons/%s/%s.png" % [kind, id]) as Texture2D, usable or kind != "items")
-	row.focus_entered.connect(func() -> void: about.text = text)
+	row.focus_entered.connect(func() -> void: about.text = ListButton.sentence(text))
 	row.pressed.connect(_on_item.bind(id, usable))
 	rows.add_child(row)
 

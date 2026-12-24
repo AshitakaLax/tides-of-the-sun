@@ -1,4 +1,4 @@
-extends TestCase
+extends ScreenTest
 ## Loads every scene, and drives the title screen the way a player does.
 
 const Assets := preload("res://tests/content/test_assets.gd")
@@ -6,8 +6,6 @@ const MAIN := preload("res://scenes/main/main.tscn")
 const TITLE := preload("res://scenes/title/title_screen.tscn")
 const CARD := preload("res://scenes/ui/place_card.tscn")
 const THEME := preload("res://assets/ui/game_theme.tres")
-
-var _root_size: Vector2i
 
 
 ## The runner reports any error Godot logs here, such as a missing resource.
@@ -107,18 +105,21 @@ func test_menu_fits_with_the_largest_rows() -> void:
 
 
 ## The card is on screen before the fade ends. Keys must wait, or two fades would run at once.
-func test_card_ignores_keys_until_the_fade_ends() -> void:
+func test_card_ignores_keys_until_it_is_shown() -> void:
 	_resize(Vector2i(426, 240))
 	var main := show(MAIN.instantiate()) as Main
 	await _until(func() -> bool: return not main.is_changing())
-	await _press("confirm")
-	await _until(func() -> bool: return main.get_node("Screen").get_child(0) is PlaceCard)
+	var card := CARD.instantiate() as PlaceCard
+	var ended := [0]
+	card.finished.connect(func() -> void: ended[0] += 1)
+	main.change_to(card)
+	await _until(func() -> bool: return card.is_inside_tree())
 	check(main.is_changing(), "the card is still fading in")
 	await _press("confirm")
 	await _press("cancel")
 	await _until(func() -> bool: return not main.is_changing())
 	equal((main.get_node("Fade") as ColorRect).color.a, 0.0, "the fade ran to its end")
-	check(main.get_node("Screen").get_child(0) is PlaceCard, "the card is still there")
+	equal(ended[0], 0, "the card is still there")
 
 
 func test_card_waits_while_the_game_is_paused() -> void:
@@ -184,23 +185,31 @@ func test_place_card_names_the_place() -> void:
 	equal(ended[0], 1, "confirm ends the card once")
 
 
-## From the entry scene: New Game shows the first beat's card and comes back to the title.
+## From the entry scene, with keys only: New Game, the card of the first beat, the first scene, and
+## then Ellie walks.
 func test_new_game_from_the_entry_scene() -> void:
 	_resize(Vector2i(426, 240))
 	var main := show(MAIN.instantiate()) as Main
-	await _until(func() -> bool: return main.get_node("Screen").get_child_count() == 1 and not main.is_changing())
-	check(main.get_node("Screen").get_child(0) is TitleScreen, "the game opens on the title")
+	var screen := main.get_node("Screen")
+	await _until(func() -> bool: return screen.get_child_count() == 1 and not main.is_changing())
+	check(screen.get_child(0) is TitleScreen, "the game opens on the title")
 	await _press("confirm")
-	await _until(func() -> bool: return main.get_node("Screen").get_child(0) is PlaceCard and not main.is_changing())
-	await _press("confirm")
-	await _until(func() -> bool: return main.get_node("Screen").get_child(0) is TitleScreen and not main.is_changing())
-	check(main.get_node("Screen").get_child(0) is TitleScreen, "the card returns to the title")
-
-
-func clean_up() -> void:
-	super()
-	if _root_size != Vector2i.ZERO:
-		tree.root.size = _root_size
+	await _until(func() -> bool: return screen.get_child(0) is WorldScreen and not main.is_changing())
+	var world := screen.get_child(0) as WorldScreen
+	equal(world.map.id, "map_verbena_shallows", "the story begins on the reef")
+	await _until(func() -> bool: return not world.find_children("*", "PlaceCard", true, false).is_empty())
+	var seen := [false]
+	await _until(func() -> bool:
+		seen[0] = seen[0] or world.dialogue.visible
+		_press("confirm")
+		return seen[0] and not world.is_busy())
+	check(seen[0], "somebody spoke")
+	var before := world.ellie().position
+	for key: InputEvent in InputMap.action_get_events("move_right"):
+		if key is InputEventKey:
+			await _hold(key as InputEventKey, 0.5)
+			break
+	check(world.ellie().position.x > before.x + 8.0, "Ellie walks: %s to %s" % [before, world.ellie().position])
 
 
 func _title(size: Vector2i) -> TitleScreen:
@@ -211,39 +220,3 @@ func _title(size: Vector2i) -> TitleScreen:
 	await tree.process_frame
 	await tree.process_frame
 	return title
-
-
-func _resize(size: Vector2i) -> void:
-	if _root_size == Vector2i.ZERO:
-		_root_size = tree.root.size
-	tree.root.size = size
-
-
-## Presses the first key of an action. Mapped events stand for every device; real ones have one.
-func _press(action: String) -> void:
-	for event: InputEvent in InputMap.action_get_events(action):
-		if event is InputEventKey:
-			var key := event.duplicate() as InputEventKey
-			key.device = 0
-			key.keycode = key.physical_keycode
-			await _send(key)
-			return
-
-
-## Sends an event as pressed, then as released, through the same path as real input.
-func _send(event: InputEvent) -> void:
-	for pressed: bool in [true, false]:
-		var step := event.duplicate() as InputEvent
-		step.set("pressed", pressed)
-		Input.parse_input_event(step)
-		Input.flush_buffered_events()
-		await tree.process_frame
-
-
-func _until(done: Callable) -> void:
-	var limit := Time.get_ticks_msec() + 10000
-	while not done.call():
-		if Time.get_ticks_msec() > limit:
-			check(false, "waited too long")
-			return
-		await tree.process_frame

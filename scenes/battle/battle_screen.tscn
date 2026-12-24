@@ -80,12 +80,12 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -160.0
-offset_top = -72.0
+offset_top = -74.0
 offset_right = -40.0
-offset_bottom = -2.0
+offset_bottom = -1.0
 grow_vertical = 0
 theme_override_constants/h_separation = 2
-theme_override_constants/v_separation = 2
+theme_override_constants/v_separation = 1
 columns = 2
 
 [node name="List" type="PanelContainer" parent="Safe/Menu"]

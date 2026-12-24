@@ -35,6 +35,8 @@ func _ready() -> void:
 		button.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(_on_command.bind(command))
 		_commands.add_child(button)
+	# Two rows of 36 fit under the fighters. Only a very dense display needs more.
+	_commands.offset_top = _commands.offset_bottom - maxf(73.0, ScreenFit.current_touch_row() * 2.0 + 1.0)
 	_catcher.gui_input.connect(_on_tap)
 	close()
 
@@ -115,7 +117,7 @@ func _open_list(ids: PackedStringArray, kind: String) -> void:
 		var usable := ability == null or (_who.mp >= ability.mp and not _who.has_status("bound"))
 		var entry := ListButton.make(name, number, load(icon) as Texture2D, usable)
 		entry.focus_entered.connect(func() -> void:
-			_about.text = ability.effect_text if ability != null else Content.item(id).effect_text)
+			_about.text = ListButton.sentence(ability.effect_text if ability != null else Content.item(id).effect_text))
 		entry.pressed.connect(_on_entry.bind(kind, id, usable))
 		_entries.add_child(entry)
 	if ids.is_empty():
@@ -184,7 +186,10 @@ func _point(index: int) -> void:
 
 func _fire() -> void:
 	var command := _aiming
-	command.targets = _possible.duplicate() if _all else [_possible[_index]] as Array[Fighter]
+	if _all:
+		command.targets = _possible.duplicate()
+	else:
+		command.targets = [_possible[_index]]
 	Sound.play("menu_confirm")
 	_stop_aiming()
 	chosen.emit(command)
