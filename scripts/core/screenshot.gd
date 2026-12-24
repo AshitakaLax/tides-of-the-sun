@@ -123,10 +123,21 @@ func _open_overlay(screen: String) -> void:
 
 ## `--shot=battle --fight=enc_vc_05 --background=sea_cave_mouth --party=ellie,champ --wait=6`
 ## `--show=` opens the `ability` or `item` list, or the window after a `won` or `lost` battle.
+## `--level=9` raises everybody, and `--sync=dog_pile` lets them play that Sea-Sync again and again.
 func _open_battle() -> void:
 	_live_beats()
+	for one: PartyMember in GameSession.party.members:
+		one.level = maxi(one.level, _option("level").to_int())
+		one.hp = one.stat("max_hp")
+		one.mp = one.stat("max_mp")
 	var battle := WorldScreen.BATTLE.instantiate() as BattleScreen
 	await _main.change_to(battle)
+	if _option("sync") != "":
+		battle.strategy = func(rules: Battle, who: Fighter) -> BattleCommand:
+			if rules.sync_problem(who, _option("sync")) == "":
+				var all := Content.sea_sync(_option("sync")).target == "all_allies"
+				return BattleCommand.make("sync", who, [rules.standing(rules.party if all else rules.enemies)[0]], _option("sync"))
+			return BattleCommand.make("defend", who)
 	var groups: Array[EnemyGroup] = []
 	if Content.has("encounters", _option("fight")):
 		groups = Content.encounter(_option("fight")).groups

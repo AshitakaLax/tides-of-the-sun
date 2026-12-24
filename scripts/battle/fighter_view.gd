@@ -7,6 +7,8 @@ const HERO_ROWS: PackedStringArray = ["idle", "ready", "attack", "cast", "hurt",
 const ENEMY_ROWS: PackedStringArray = ["idle", "attack", "hurt", "defeat"]
 const SHADOWS := preload("res://assets/ui/battle_shadow.png")
 const STATUS_ICONS := "res://assets/icons/statuses/%s.png"
+# Fighters are no Controls, so the theme of the screen does not reach what they say.
+const THEME: Theme = preload("res://assets/ui/game_theme.tres")
 
 var fighter: Fighter
 var home: Vector2
@@ -23,6 +25,8 @@ var _pose: String = ""
 var _time: float = 0.0
 var _held: bool = false
 var _special: Sprite2D
+## What it says at the moment: labels, some of them gone.
+var _words: Array = []
 static var _counts: Dictionary[String, int] = {}
 
 
@@ -164,24 +168,36 @@ func vanish() -> void:
 	visible = false
 
 
-## A number or word that jumps up and fades.
+## A number or word that jumps up and fades. One that comes while another is there stands above it.
 func show_text(text: String, color: Color) -> void:
 	if hurry:
 		return
-	var label := Label.new()
-	label.text = text
-	label.add_theme_color_override("font_color", color)
-	label.add_theme_color_override("font_outline_color", Color("#0B1328"))
-	label.add_theme_constant_override("outline_size", 2)
+	_words = _words.filter(func(one: Variant) -> bool: return is_instance_valid(one))
+	var label := _word(text, color)
+	# The pixel font has no outline of its own.
+	for side: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN, Vector2.ONE]:
+		var line := _word(text, Color("#0B1328"))
+		line.show_behind_parent = true
+		line.position = side
+		label.add_child(line)
 	label.z_index = 20
 	get_parent().add_child(label)
-	label.position = (middle() - label.get_minimum_size() / 2.0).round()
+	label.position = (middle() - label.get_minimum_size() / 2.0 - Vector2(0, 11 * _words.size())).round()
+	_words.append(label)
 	var tween := label.create_tween()
 	tween.tween_property(label, "position:y", label.position.y - 18.0, 0.25).set_ease(Tween.EASE_OUT)
 	tween.tween_property(label, "position:y", label.position.y - 12.0, 0.15)
 	tween.tween_interval(0.35)
 	tween.tween_property(label, "modulate:a", 0.0, 0.2)
 	tween.tween_callback(label.queue_free)
+
+
+func _word(text: String, color: Color) -> Label:
+	var label := Label.new()
+	label.theme = THEME
+	label.text = text
+	label.add_theme_color_override("font_color", color)
+	return label
 
 
 func _show_statuses() -> void:

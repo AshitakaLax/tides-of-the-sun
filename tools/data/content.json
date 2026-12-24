@@ -13639,7 +13639,7 @@
   },
   {
    "id": "shop_brass_quay_market",
-   "display_name": "market",
+   "display_name": "Market",
    "settlement": "brass_quay",
    "stock": [
     {
@@ -13835,7 +13835,7 @@
   },
   {
    "id": "shop_high_ceiba_tomasas_loom",
-   "display_name": "Tomasa's loom",
+   "display_name": "Tomasa's Loom",
    "settlement": "high_ceiba",
    "stock": [
     {
@@ -13867,7 +13867,7 @@
   },
   {
    "id": "shop_kingsreach_flower_market",
-   "display_name": "flower market",
+   "display_name": "Flower Market",
    "settlement": "kingsreach",
    "stock": [
     {

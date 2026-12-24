@@ -603,7 +603,8 @@ class Extractor:
 
         def shop(doc: dd.Doc, name: str) -> dict:
             sid = f"shop_{doc.meta['id']}_{slug(name)}"
-            return shops.setdefault(sid, {"id": sid, "display_name": name, "settlement": doc.meta["id"],
+            title = " ".join(w if w in ("and", "of") else w[0].upper() + w[1:] for w in name.split())
+            return shops.setdefault(sid, {"id": sid, "display_name": title, "settlement": doc.meta["id"],
                                           "stock": [], "source": doc.rel})
 
         for sid in SETTLEMENTS:
