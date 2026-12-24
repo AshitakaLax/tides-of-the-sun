@@ -142,7 +142,6 @@ def moss(lit: bool, frame: int) -> np.ndarray:
     return img
 
 
-CHIP = RAMP["cyan"]
 LANTERN = """
 ................
 .....aaaaa......

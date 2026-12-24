@@ -11,9 +11,10 @@ import sys
 
 import numpy as np
 
+import cave_things as things
 import palette
 import pixel
-from make_backgrounds import CLOUD, FAR_LEAF, GROUND_Y, NEAR_LEAF, SEA_Y, SKY, SKY_AT, STONE, XX, YY, noise, open_sea, windmill
+from make_backgrounds import CLOUD, FAR_LEAF, GROUND_Y, NEAR_LEAF, SEA_Y, SKY, SKY_AT, STONE, XX, YY, noise, open_sea
 from rig import Rig
 from scenery import H, W, bands, bushes, cumulus, facets, ridge, under
 
@@ -214,7 +215,7 @@ def fence(img: np.ndarray, posts: list[tuple[int, int]]) -> None:
     for i, ((x0, y0), (x1, y1)) in enumerate(zip(posts, posts[1:])):
         tall = 9 + i * 1.6
         for part in (0.42, 0.8):
-            a, b = PAPER.stroke((x0, y0 - tall * part), (x1, y1 - (tall + 1.6) * part)), None
+            a = PAPER.stroke((x0, y0 - tall * part), (x1, y1 - (tall + 1.6) * part))
             pixel.paint(img, pixel.shift(a, 0, 1) | pixel.shift(a, 0, 2), w[1])
             pixel.paint(img, a, w[3])
             pixel.paint(img, pixel.shift(a, 0, 3), w[0])
@@ -727,7 +728,237 @@ def stepping_snail(img: np.ndarray, x: int, y: int, way: int) -> None:
     pixel.rect(img, x - 13, y + 4, 24, 1, POOL[3])
 
 
-SCENES = {"verbena_hill_road": verbena_hill_road, "verbena_north_path": verbena_north_path, "sea_cave_mouth": sea_cave_mouth, "sea_cave_gallery": sea_cave_gallery}
+def gem(img: np.ndarray, x: float, foot: float, tall: float, broad: float, lean: float, ramp: list[str]) -> None:
+    """One crystal, from `cave_things`."""
+    w, h = int(broad + abs(lean) * 2) + 10, int(tall) + 6
+    art = pixel.outline(things.prism(pixel.new(w, h), w / 2, h - 2, tall, broad, lean, ramp), {}, ramp[0])
+    pixel.over(img, art, round(x - w / 2), round(foot - h + 2))
+
+
+def cluster(img: np.ndarray, x: float, foot: float, size: float, ramp: list[str]) -> None:
+    halo = ((XX + 0.5 - x) / (size * 1.25)) ** 2 + ((YY + 0.5 - foot + 1) / (size * 0.3)) ** 2 <= 1
+    pixel.paint(img, halo & ((XX + YY) % 2 == 0), ramp[2])
+    for dx, up, tall, broad, lean in ((-0.55, 0.12, 0.62, 0.3, -0.3), (0.52, 0.12, 0.7, 0.32, 0.3), (-0.2, 0.08, 1.0, 0.36, -0.1), (0.22, 0.02, 0.84, 0.34, 0.14), (-0.44, -0.04, 0.36, 0.24, -0.2), (0.62, -0.04, 0.34, 0.22, 0.24)):
+        gem(img, x + dx * size, foot - up * size, tall * size, broad * size, lean * size, ramp)
+
+
+def sea_cave_well() -> np.ndarray:
+    """The chamber of the Tide-Well. The core hangs dark in the siphon's tongs, and the crystals of the
+    walls give the only light. A round floor lies ready for whoever guards it."""
+    rng = np.random.default_rng(1207)
+    img = pixel.new(W, H)
+    cx = 336
+    dusk = "#2a2450"
+    dark = [mix(c, dusk, 0.55) for c in TOP[:4]]
+    dim = [dark[0], "#322f5c", "#434274", "#575a8c"]
+    soft = [dark[0], "#484678", "#61649a", "#8288b6"]
+    built = [mix(c, "#5a5596", 0.34) for c in RAMP["rock"]]
+    gold = [mix(c, "#5a5596", 0.18) for c in RAMP["brass"]]
+    out = (XX - cx) / 330.0
+    foot = 118 + 20 * out ** 2
+    level = 0.1 + 1.5 * np.exp(-(((XX - cx) / 210.0) ** 2 + ((YY - 84) / 46.0) ** 2)) + 0.8 * np.exp(-(((np.abs(XX - cx) - 260) / 50.0) ** 2 + ((YY - 110) / 30.0) ** 2))
+    rock_face(img, YY < 145, rng, [dark, dim, soft], level, (28, 18))
+    # Two bands of dressed stone run round the wall, bent like the room itself.
+    band = YY - foot
+    for top, tall, wave in ((-50, 15, True), (-13, 13, False)):
+        here = (band >= top) & (band < top + tall)
+        block = np.floor((XX - cx + (9 if wave else 0)) / 18)
+        pixel.paint(img, here, built[1])
+        pixel.paint(img, here & (np.abs(out) < 0.62), mix(built[1], built[2], 0.55))
+        pixel.paint(img, here & (np.abs(out) < 0.36), built[2])
+        pixel.paint(img, here & (np.roll(block, 1, axis=1) != block), built[0])
+        pixel.paint(img, here & (band < top + 1), built[3])
+        pixel.paint(img, here & (band >= top + tall - 1), built[0])
+        pixel.paint(img, (band >= top + tall) & (band < top + tall + 1.5), dark[0])
+        if wave:
+            curve = np.round(3.4 * np.sin((XX - cx) / 18.0 * 2 * np.pi))
+            line = here & (np.abs(band - top - 7 - curve) < 0.9)
+            pixel.paint(img, pixel.shift(line, 0, 1) & here, built[3])
+            pixel.paint(img, line, built[0])
+            pixel.paint(img, here & (np.abs(XX - cx) % 18 == 9) & (np.abs(band - top - 7) < 1.5), gold[3])
+    # A great sun is cut into the wall behind the well.
+    d, a = np.hypot(XX + 0.5 - cx, (YY + 0.5 - 76)), np.degrees(np.arctan2(YY + 0.5 - 76, XX + 0.5 - cx))
+    up = YY < 116
+    disc = (d < 62) & up
+    pixel.paint(img, (d < 64) & up, dark[0])
+    pixel.paint(img, disc, built[1])
+    pixel.paint(img, disc & (XX + YY < cx + 60), mix(built[1], built[2], 0.6))
+    turn = (a + 7.5) % 15 - 7.5
+    ray = disc & (d < 59 - 6 * (np.round(a / 15) % 2)) & (np.abs(turn) * d / 57.3 < 4.2 - (d - 40) * 0.11)
+    pixel.paint(img, ray, gold[1])
+    pixel.paint(img, ray & (turn < 0), gold[2])
+    pixel.paint(img, disc & (d > 60), built[3])
+    pixel.paint(img, disc & (d > 60) & (XX > cx + 20), built[0])
+    # Dripstone round the vault, moss that has gone dark.
+    for x, long, thick in ((18, 40, 18), (70, 26, 14), (112, 42, 17), (158, 24, 12), (204, 30, 13), (246, 14, 9), (424, 16, 9), (468, 32, 14), (514, 22, 12), (560, 44, 18), (604, 28, 14), (632, 36, 16)):
+        spike(img, x, 0, long, thick, dim)
+    old = [mix(c, dusk, 0.2) for c in RAMP["moss_dark"]] + [mix(MOSS[1], RAMP["moss_dark"][3], 0.5)]
+    for x0, x1, y in ((86, 108, 56), (176, 198, 46), (476, 500, 46), (572, 594, 58)):
+        strands(img, x0, x1, y, (5, 20), old, rng)
+    # Niches with crystal lights.
+    for x, y, ramp in ((132, 104, "violet"), (540, 104, "violet"), (206, 96, "cyan"), (466, 96, "cyan")):
+        for rx, ry, color in ((13, 19, built[0]), (12, 18, built[2]), (9.4, 15, dark[0]), (7.6, 12, mix(RAMP[ramp][0], dark[0], 0.3))):
+            pixel.paint(img, ((((XX + 0.5 - x) / rx) ** 2 + ((YY + 0.5 - y + 4) / ry) ** 2 <= 1) & (YY < y - 4)) | ((np.abs(XX + 0.5 - x) < rx) & (YY >= y - 4) & (YY < y + 8 + (rx > 10))), color)
+        pixel.rect(img, x - 14, y + 8, 28, 2, built[3])
+        pixel.rect(img, x - 14, y + 10, 28, 1, built[0])
+        for dx, tall, lean in ((-4, 9, -2), (4, 10, 2), (0, 16, 0)):
+            gem(img, x + dx, y + 7, tall, 6, lean, RAMP[ramp])
+    # Floor, with rings and rays of inlay so worn that they are only a shade darker.
+    ground = YY >= np.round(foot)
+    near, u, v = depth()
+    light = 1.0 - np.clip(np.hypot((XX - 326) / 330.0, (YY - 178) / 74.0) - 0.42, 0, 2) * 0.95
+    tones = ["#3f3d69", "#605f8c", "#8585a9", "#a3a2bf", "#bfbdd0"]
+    cave_floor(img, rng, ground, tones, light, 170)
+    e = np.hypot((XX + 0.5 - 330) / 250.0, (YY + 0.5 - 184) / 47.0)
+    ang = np.degrees(np.arctan2((YY + 0.5 - 184) / 47.0, (XX + 0.5 - 330) / 250.0))
+    thin = np.where(np.abs(np.sin(np.radians(ang))) > 0.35, 0.014, 0.007)
+    ring = (np.abs(e - 1.0) < thin) | (np.abs(e - 0.93) < thin) | (np.abs(e - 0.4) < thin * 1.6)
+    round_ = e * np.hypot(250 * np.sin(np.radians(ang)), 47 * np.cos(np.radians(ang))) * np.pi / 180
+    spoke = (e > 0.46) & (e < 0.86) & (np.abs((ang + 11.25) % 22.5 - 11.25) * round_ < (0.88 - e) * 13)
+    worn = noise(rng, u * 2.1 + 13, v * 5 + 40) < 0.3
+    pixel.paint(img, ground & spoke, "#9694b4")
+    pixel.paint(img, ground & spoke & (light < 0.7), "#77769d")
+    pixel.paint(img, ground & ring & worn, "#77769d")
+    pixel.paint(img, ground & ~pixel.shift(ground, 0, 1), dark[0])
+    # The well itself, as large as a house beside the people in front of it.
+    hollow = ((XX - cx) / 62.0) ** 2 + ((YY - 134) / 9.0) ** 2 <= 1
+    pixel.paint(img, hollow & ground, "#605f8c")
+    pixel.paint(img, hollow & ground & ((XX + YY) % 2 == 0), "#4a4874")
+    pixel.over(img, things.tide_well("siphoned", 0), cx - 48, 44)
+    for x, y, n in ((296, 143, 9), (318, 145, 12), (346, 144, 14), (370, 142, 8)):  # its red lights on the wet stone
+        pixel.rect(img, x, y, n, 1, mix(RAMP["red"][2], tones[1], 0.35))
+    water = [dark[0], "#1f3f6a", "#2d6390", "#4d92b8", "#bfeaf2"]
+    stone = [dark[0], "#565a88", "#7f86ae", "#a7adca", "#d2d5e2"]
+    for x, y, rx, ry in ((92, 154, 44, 7), (572, 154, 46, 7), (30, 226, 78, 15), (614, 226, 78, 15)):
+        basin(img, x, y, rx, ry, rng, water, stone)
+    for x, y, size, ramp in ((26, 158, 26, "cyan"), (148, 147, 17, "violet"), (520, 147, 17, "violet"), (620, 158, 28, "cyan"), (124, 236, 24, "violet"), (522, 238, 22, "cyan")):
+        cluster(img, x, y, size, RAMP[ramp])
+    for x, y, long, thick in ((58, 146, 26, 13), (500, 143, 16, 9), (602, 148, 34, 15), (170, 144, 13, 8)):
+        spike(img, x, y, long, thick, soft, True)
+    return img
+
+
+# Spring Cave ---------------------------------------------------------------------------------------
+
+def spring_cave() -> np.ndarray:
+    """The spring that feeds the aqueduct: a small sunlit cave with a hole in its roof, ferns and clear water."""
+    rng = np.random.default_rng(88)
+    img = pixel.new(W, H)
+    cx = 322
+    bright = ["#7a5a4c", "#c2a079", "#e6cfa0", "#f8eac2", "#fffbe8"]
+    warm = ["#6b4d4c", "#a8876c", "#cdb084", "#e6d0a2", "#f8eac2"]
+    shade = ["#4c4050", "#7d6a66", "#a08b77", "#bfa98a", "#dcc9a2"]
+    # Daylight comes in from the top left and lands on the right of the spring.
+    beam = (XX - 262 - YY * 0.62 > 0) & (XX - 352 - YY * 0.95 < 0)
+    level = 0.25 + 1.55 * np.exp(-(((XX - 340) / 180.0) ** 2 + ((YY - 60) / 80.0) ** 2)) + 0.75 * beam
+    rock_face(img, YY < 140, rng, [shade, warm, bright], level, (34, 20))
+    for x0, x1, part in ((262, 300, 0.4), (312, 352, 0.4)):
+        ray = (YY < 122) & (XX > x0 + YY * 0.62) & (XX < x1 + YY * 0.8)
+        for tone in np.unique(img[ray][:, :3], axis=0):
+            here = ray & np.all(img[..., :3] == tone, axis=2)
+            pixel.paint(img, here, mix("#%02x%02x%02x" % tuple(int(v) for v in tone), bright[4], part))
+    # The hole in the roof, with sky and leaves.
+    a = np.arctan2(YY + 0.0, (XX - 306.0) / 2.2)
+    sky_hole = np.hypot((XX - 306) / 2.4, YY + 4) + 2.4 * np.sin(a * 9) + 1.6 * np.sin(a * 17 + 1) < 26
+    pixel.paint(img, pixel.grow(pixel.grow(sky_hole)), shade[0])
+    pixel.paint(img, sky_hole, SKY[2])
+    pixel.paint(img, sky_hole & (YY > 9 + np.sin(XX / 5.0)), SKY[4])
+    for x, y, r in ((286, 10, 9), (299, 7, 11), (314, 12, 8)):
+        pixel.paint(img, sky_hole & pixel.disc(W, H, x, y, r), CLOUD[3])
+        pixel.paint(img, sky_hole & pixel.disc(W, H, x - 1, y - 2, r - 2), CLOUD[4])
+    rim = pixel.grow(pixel.grow(pixel.grow(sky_hole))) & ~sky_hole & (YY > 2)
+    clumps(img, rim, rng, LEAF[:4], 54, (3, 6))
+    for x0, x1, y, long in ((238, 256, 14, 30), (352, 372, 14, 36), (262, 274, 22, 14), (338, 350, 22, 16)):
+        strands(img, x0, x1, y, (6, long), [LEAF[0], LEAF[1], LEAF[2], LEAF[3], LEAF[4]], rng)
+    for x, long, thick in ((22, 40, 18), (74, 28, 14), (128, 34, 16), (182, 20, 11), (212, 26, 11), (398, 24, 11), (440, 34, 14), (486, 20, 11), (532, 38, 16), (580, 26, 14), (622, 42, 18)):
+        spike(img, x, 0, long, thick, warm if abs(x - cx) < 170 else shade)
+    # The first arch of the aqueduct: the water leaves the cave through it, on the right.
+    for rx, ry, color in ((29, 35, warm[0]), (28, 34, bright[2]), (20, 26, warm[0]), (19, 25, "#2f5f6a"), (14, 19, "#7fc4bf"), (9, 12, SKY[5])):
+        pixel.paint(img, ((((XX + 0.5 - 470) / rx) ** 2 + ((YY + 0.5 - 92) / ry) ** 2 <= 1) & (YY < 92)) | ((np.abs(XX + 0.5 - 470) < rx) & (YY >= 92) & (YY < 124)), color)
+    d, turn = np.hypot((XX + 0.5 - 470) / 28, (YY + 0.5 - 92) / 34), np.degrees(np.arctan2(92.5 - YY, XX + 0.5 - 470))
+    ring = (d <= 1) & (np.hypot((XX + 0.5 - 470) / 20, (YY + 0.5 - 92) / 26) > 1) & (YY < 92)
+    pixel.paint(img, ring & (turn % 22.5 < 3), warm[1])
+    pixel.paint(img, ring & (d > 0.95) & (XX < 480), bright[4])
+    pixel.rect(img, 490, 92, 8, 40, bright[2])
+    pixel.rect(img, 498, 92, 1, 40, warm[0])
+    pixel.rect(img, 489, 92, 1, 40, warm[0])
+    for x in (442, 490):
+        for y in (92, 103, 114, 125):
+            pixel.rect(img, x, y, 8, 1, bright[4])
+            pixel.rect(img, x, y + 10, 8, 1, warm[1])
+    # The spring: a carved shell high in the rock, and the water that falls from it.
+    water = [RAMP["shallow"][0], RAMP["shallow"][1], RAMP["shallow"][2], RAMP["shallow"][3], RAMP["shallow"][4]]
+    sheet = (np.abs(XX + 0.5 - cx) < 7 + (YY - 58) * 0.05 + 0.8 * np.sin(YY * 0.5)) & (YY >= 57) & (YY < 124)
+    pixel.paint(img, pixel.grow(sheet) & (YY > 58), warm[1])
+    pixel.paint(img, sheet, water[3])
+    streak = noise(rng, XX / 1.7, YY / 19.0)
+    pixel.paint(img, sheet & (streak > 0.12), water[4])
+    pixel.paint(img, sheet & (streak < -0.3), water[2])
+    pixel.paint(img, sheet & (streak > 0.5), "#ffffff")
+    shell = (((XX + 0.5 - cx) / 21) ** 2 + ((YY + 0.5 - 59) / 19) ** 2 <= 1) & (YY < 59)
+    fan = np.degrees(np.arctan2(62.0 - YY, XX + 0.5 - cx))
+    pixel.paint(img, pixel.grow(shell), warm[0])
+    pixel.paint(img, shell, bright[3])
+    pixel.paint(img, shell & (fan % 20 < 5), warm[1])
+    pixel.paint(img, shell & ((XX > cx + 12) | (YY > 55)), bright[2])
+    pixel.paint(img, shell & (np.hypot(XX + 0.5 - cx, YY + 0.5 - 59) < 8), RAMP["amber"][3])
+    pixel.paint(img, shell & (np.hypot(XX + 0.5 - cx, YY + 0.5 - 59) < 5), RAMP["amber"][4])
+    pixel.rect(img, cx - 16, 58, 32, 3, bright[4])
+    pixel.rect(img, cx - 16, 61, 32, 1, warm[0])
+    pixel.paint(img, sheet & (YY < 64) & (YY > 58), water[4])
+    # Pool and channel.
+    pool = (YY >= 119) & (((XX - cx) / 122.0) ** 2 + ((YY - 122) / 15.0) ** 2 <= 1 + 0.06 * np.sin(XX / 6.0))
+    channel = (YY >= 119) & (YY < 129) & (XX >= 380) & (XX < 490)
+    pool |= channel
+    pillar = (XX >= 489) & (XX < 499) & (YY < 134)
+    inside = (np.abs(XX + 0.5 - 470) < 19) & (YY >= 106) & (YY < 119)
+    pixel.paint(img, inside, water[2])
+    pixel.paint(img, inside & ((YY == 106) | ((XX * 3 + YY * 7) % 17 < 5)), water[3])
+    ground = (YY >= 119) & ~pillar
+    near, u, v = depth()
+    light = 0.98 - ((XX - 330) / 340.0) ** 2 * 0.7
+    tones = ["#a08b77", "#c9b088", "#dfc99a", "#efdfb2", "#faf1d0"]
+    cave_floor(img, rng, ground, tones, light, 210)
+    curb = pixel.shift(pool, 0, 2) | pixel.shift(pool, 0, 4) | pixel.shift(pool, 3, 1) | pixel.shift(pool, -3, 1) | pool
+    curb &= ~pillar
+    pixel.paint(img, pixel.shift(curb, 0, 2) & ~curb & ~pillar, warm[1])
+    pixel.paint(img, curb, bright[3])
+    pixel.paint(img, curb & ((XX // 13 * 13) == XX), warm[1])
+    pixel.paint(img, curb & ~pixel.shift(curb, 0, -1), warm[0])
+    pixel.paint(img, pool, water[2])
+    pixel.paint(img, pool & ~pixel.shift(pool, 0, 2) & ~pixel.shift(inside, 0, 2), water[0])
+    pixel.paint(img, pool & (np.hypot((XX - cx) / 74.0, (YY - 124) / 8.0) < 1), water[3])
+    pixel.paint(img, pool & (np.abs(np.hypot((XX - cx) / 2.6, YY - 123) - 12) < 0.8), water[4])
+    pixel.paint(img, pool & (np.abs(np.hypot((XX - cx) / 2.6, YY - 123) - 7) < 0.8), "#ffffff")
+    for _ in range(46):
+        x, y, n = int(rng.integers(200, 490)), int(rng.integers(121, 136)), int(rng.integers(3, 10))
+        pixel.paint(img, pool & (YY == y) & (XX >= x) & (XX < x + n), water[4] if rng.random() < 0.5 else water[3])
+    for x, y, r in ((cx - 8, 122, 4), (cx + 8, 122, 4), (cx, 124, 5), (cx - 14, 124, 2.6), (cx + 14, 124, 2.6)):
+        pixel.paint(img, pixel.disc(W, H, x, y, r) & (YY < 126), "#ffffff" if r > 3 else water[4])
+    # The deep pool on the left reaches the sea, and the old turtle rests there. A small one on the right.
+    stone = [warm[0], warm[1], warm[2], bright[2], bright[4]]
+    deep = [water[0], RAMP["deep"][2], mix(RAMP["deep"][3], water[1], 0.5), water[2], water[4]]
+    basin(img, 138, 148, 60, 11, rng, deep, stone)
+    head = things.turtle(0)[:21]
+    pixel.over(img, pixel.flip(head), 116, 127)
+    pixel.rect(img, 112, 148, 54, 1, water[4])
+    pixel.rect(img, 118, 149, 38, 1, water[3])
+    basin(img, 600, 214, 74, 17, rng, deep, stone)
+    # Ferns, grass and flowers where the light reaches.
+    for x, y, reach in ((213, 137, 26), (517, 135, 30), (546, 141, 19), (24, 166, 34), (630, 166, 34), (16, 240, 46), (510, 243, 30)):
+        for i, t in enumerate((0, 1, 0.14, 0.86, 0.3, 0.7, 0.5)):
+            frond(img, x, y, -166 + 152 * t, reach * (0.8 + 0.3 * math.sin(t * math.pi)), reach * 0.42, max(reach * 0.15, 3), LEAF[:4] if i < 3 else [LEAF[0], LEAF[1], mix(LEAF[2], LEAF[3], 0.45), LEAF[4]])
+    turf = ground & ~pool & (np.abs(XX - 322) > 262 - np.clip(YY - 200, 0, 40) * 0.5 + 9 * np.sin(YY / 7.0) + 12 * noise(rng, u * 2, v * 3)) & (YY > 136)
+    turf &= ~((np.hypot((XX - 600) / 80.0, (YY - 214) / 20.0) < 1.08) | (np.hypot((XX - 138) / 66.0, (YY - 148) / 14.0) < 1.08))
+    patches(img, turf, noise(rng, u * 2 + 5, v * 3 + 30), [GRASS[1], GRASS[2], GRASS[3]], [-0.3, 0.35])
+    tufts(img, pixel.grow(turf), rng, GRASS, 420, (3, 9))
+    flowers(img, rng, [(232, 139, 6, 5), (494, 138, 7, 6), (60, 226, 20, 14), (590, 238, 16, 8)], ["white", "coral_gold", "coral_pink"])
+    pebbles(img, ground & ~pool & ((YY > 228) | (YY < 146)), rng, warm, 34)
+    return img
+
+
+SCENES = {"verbena_hill_road": verbena_hill_road, "verbena_north_path": verbena_north_path, "sea_cave_mouth": sea_cave_mouth, "sea_cave_gallery": sea_cave_gallery,
+          "sea_cave_well": sea_cave_well, "spring_cave": spring_cave}
 
 
 def main() -> None:
