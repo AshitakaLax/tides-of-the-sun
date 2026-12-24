@@ -6,6 +6,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from houses import RAMP, blend
 from townhouses import LAMP_OFF, Town
 
@@ -30,7 +31,7 @@ def tower_tribute() -> np.ndarray:
     for k in range(18):
         angle, r, long_ = np.radians(k * 20 - 90), ramps[k % 3], 23 if k % 2 else 28
         for d in range(18, long_):
-            x, y = round(40 + d * 1.1 * np.cos(angle)), round(18 + d * np.sin(angle) * 0.95)
+            x, y = round(40 + d * 1.1 * steady.cos(angle)), round(18 + d * steady.sin(angle) * 0.95)
             if 0 <= y < 60:
                 pixel.put(img, x, y, r[4] if d == long_ - 1 else r[3])
                 pixel.put(img, x + 1, y, r[2])
@@ -206,7 +207,7 @@ def cafe_table(ramp: str) -> np.ndarray:
         half = 5 + (y - 4) * 1.35
         for x in range(int(24 - half), int(24 + half) + 1):
             part = (x + 0.5 - 24) / half
-            stripe = int(np.floor((np.degrees(np.arcsin(max(-1, min(1, part)))) + 90) / 30))
+            stripe = int(np.floor((np.degrees(steady.arcsin(max(-1, min(1, part)))) + 90) / 30))
             color = r if stripe % 2 == 0 else c
             pixel.put(shade, x, y, color[3] if part < -0.4 and stripe % 2 == 0 else color[2] if part < 0.45 else blend(color[2], color[1], 0.6))
     for x in range(1, 47):
@@ -446,13 +447,13 @@ def painted_wall(state: str) -> np.ndarray:
     sea, sky, c = RAMP["harbor"], RAMP["cyan"], RAMP["wall_cream"]
     pixel.rect(img, 1, 3, 110, 60, blend(sky[3], c[2], 0.35))
     pixel.paint(img, f.box(1, 40, 110, 23), sea[2])
-    pixel.paint(img, f.box(1, 40, 110, 23) & ((f.yy + np.round(np.sin(f.xx / 5.0)).astype(int)) % 6 == 0), sea[3])
+    pixel.paint(img, f.box(1, 40, 110, 23) & ((f.yy + np.round(steady.sin(f.xx / 5.0)).astype(int)) % 6 == 0), sea[3])
     pixel.paint(img, pixel.disc(f.w, f.h, 20, 21, 11), RAMP["amber"][3])
     pixel.paint(img, pixel.disc(f.w, f.h, 20, 21, 8), RAMP["amber"][4])
     for k in range(10):
         a = np.radians(k * 36)
-        pixel.paint(img, f.stroke((20 + 13 * np.cos(a), 21 + 13 * np.sin(a)), (20 + 16 * np.cos(a), 21 + 16 * np.sin(a))), RAMP["amber"][2])
-    hills = f.yy > 40 - 9 * np.exp(-((f.xx - 98) / 13.0) ** 2) - 5 * np.exp(-((f.xx - 80) / 9.0) ** 2)
+        pixel.paint(img, f.stroke((20 + 13 * steady.cos(a), 21 + 13 * steady.sin(a)), (20 + 16 * steady.cos(a), 21 + 16 * steady.sin(a))), RAMP["amber"][2])
+    hills = f.yy > 40 - 9 * steady.exp(-((f.xx - 98) / 13.0) ** 2) - 5 * steady.exp(-((f.xx - 80) / 9.0) ** 2)
     pixel.paint(img, hills & f.box(62, 20, 49, 20), RAMP["leaf"][2])
     layers = [f.layer(img)]
     for x, y, ramp in ((14, 45, "wall_coral"), (96, 47, "coral_gold")):

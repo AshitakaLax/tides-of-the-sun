@@ -118,3 +118,17 @@ func _rows() -> Array[Dictionary]:
 			row[head[i]] = cells[i]
 		out.append(row)
 	return out
+
+
+## Sines and angles differ in the last digit from one processor to the next. `tools/art/steady.py`
+## leaves that digit out, so that every computer draws the same pictures.
+func test_art_tools_calculate_the_same_everywhere() -> void:
+	var loose := RegEx.create_from_string("\\b(np|math)\\.(sin|cos|tan|arcsin|arccos|arctan2?|asin|acos|atan2?|exp|power|pow)\\(")
+	var seen := 0
+	for file: String in DirAccess.get_files_at("res://tools/art"):
+		if not file.ends_with(".py") or file == "steady.py":
+			continue
+		seen += 1
+		var found := loose.search(FileAccess.get_file_as_string("res://tools/art/" + file))
+		check(found == null, "%s uses %s instead of steady" % [file, found.get_string() if found != null else ""])
+	check(seen > 50, "the art tools were read")

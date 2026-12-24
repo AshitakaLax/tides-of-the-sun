@@ -9,6 +9,7 @@ import numpy as np
 import make_busts_corin as corin
 import palette
 import pixel
+import steady
 from make_status import FLOOR, H, W, boot, limb
 from portrait import Easel, Mood, Part
 
@@ -64,7 +65,7 @@ BUCKLE = "3443\n4114\n4114\n3223"
 def cutlass(e: Easel, hand: tuple[float, float], turn: float, side: int, size: float) -> list[np.ndarray]:
     """A curved blade of plain steel with a hook on its back. `turn` is where it points, in degrees clockwise
     from straight up, and `side` which way the edge bends."""
-    c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    c, s = steady.cos(math.radians(turn)), steady.sin(math.radians(turn))
 
     def at(u: float, v: float, *corner: int) -> tuple:
         u, v = u * (size if u > 5 else 1), v * side

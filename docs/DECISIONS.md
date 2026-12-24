@@ -31,6 +31,10 @@ each milestone, because they also go into its report.
   wide, and a 20:9 display shows 33. The extra columns are only drawn.
 - **Scenes keep people above the dialogue box.** In a room smaller than the screen a scene may push the
   floor up; at the end of a pier it may put the box at the top (`box top`).
+- **Pictures come out the same on every processor.** GitHub's computers calculated an angle of the gear
+  wheel differently in its last digit, and pixels on an edge changed sides. All art tools now take
+  sines, angles and powers from `tools/art/steady.py`, which rounds to nine decimals. Tried by moving
+  every result by one unit in its last digit: before, about 17 pictures changed, and now none.
 - **The music and sounds of each milestone have their own size limit** in `check_audio.py`: 12 MB for the
   first, 8 MB for the second. It uses 6.5 MB, and the whole game is far below the 200 MB of an APK.
 
@@ -45,11 +49,13 @@ each milestone, because they also go into its report.
 - **The Magpie's awnings** have 24 HP. Up there every blow does 35%. Tearing the awning it sits on or
   makes for throws it to the ground for a turn. After two swoops all awnings are up again.
 - **The Crane Colossus** holds one person until its hook has taken 150 damage, as the document says. The
-  rest was found with the simulator: swing 74, glare 35, cargo 84 every third turn, last swings 92.
-- **The crane is fair at level 9 and hard at level 8.** Level 9 is what somebody has who fights every
-  placed fight; the party then wins 77 to 100% of simulated battles, depending on who fights. Three parties
-  were tried at level 8. Two of them win more than nine of ten, but Ellie, Champ, Corin and Caelen win only
-  20% with one mango and 71% with six. So the canal has a bell to rest at and a net with three mangoes, just before the well.
+  rest was found with the simulator: swing 53, glare 25, cargo 60 every third turn, last swings 65.
+- **The Crane Colossus is made for level 8.** Level 9 needs every enemy of the Undertow, but they can be
+  walked around, and the scripted player who fights what it meets comes at level 8. The first numbers were
+  made for level 9, and at 8 the four who start the game won 1% of simulated battles with one mango. With the
+  attacks at 70% they win 86%, and seven different parties win 83 to 100%. At level 9 all of them win. The
+  playthrough checks the level it arrives with, so that the simulator cannot assume another one again.
+  Just before the well there are a bell to rest at and a net with three mangoes.
 - **There is no healing magic outside battle.** Items, inns, camp and a few resting places do it. The
   party also rests on the crossing to Port Brass and at the fountain after the Magpie: the scripted
   player came to that fight with a fifth of its HP and lost five times.

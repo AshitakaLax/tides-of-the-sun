@@ -9,6 +9,7 @@ from __future__ import annotations
 import numpy as np
 
 import pixel
+import steady
 
 W, H = 640, 240
 
@@ -48,7 +49,7 @@ def cumulus(img: np.ndarray, rng: np.random.Generator, cx: int, base: int, width
         for k in range(int(9 + r * 0.6)):
             a = np.pi * (-1.12 + 1.24 * k / (8 + r * 0.6)) + rng.uniform(-0.1, 0.1)
             pr = r * rng.uniform(0.20, 0.36)
-            puffs.append((x + np.cos(a) * (r - pr * 0.35), y + np.sin(a) * (r - pr * 0.35), pr))
+            puffs.append((x + steady.cos(a) * (r - pr * 0.35), y + steady.sin(a) * (r - pr * 0.35), pr))
         for px, py, pr in puffs:
             dx, dy = (xx + 0.5 - px) / pr, (yy + 0.5 - py) / pr
             inside = dx * dx + dy * dy <= 1

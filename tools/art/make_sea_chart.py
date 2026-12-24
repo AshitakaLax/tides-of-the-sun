@@ -17,6 +17,7 @@ import math
 import numpy as np
 
 import pixel
+import steady
 from houses import RAMP, blend
 from rooms import AMBER, BRASS, CREAM, IRON, RED, ROCK, WOOD, Room
 
@@ -48,14 +49,14 @@ def rose(f: Room, img: np.ndarray, cx: int, cy: int, r: int) -> None:
     pixel.paint(img, d < r + 1.5, INK)
     pixel.paint(img, d < r + 0.5, PAPER[4])
     pixel.paint(img, (d < r - 2) & (d > r - 3.2), PAPER[1])
-    a = np.degrees(np.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx))
+    a = np.degrees(steady.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx))
     pixel.paint(img, (d < r + 0.5) & (d > r - 2) & (np.mod(a, 20) < 10), BRASS[2])
     for k in range(8):
         turn = k * math.pi / 4
         long, wide = ((r + 5, 4.2) if k % 2 == 0 else (r - 5, 3.4))
-        tip = (cx + math.cos(turn) * long, cy + math.sin(turn) * long)
+        tip = (cx + steady.cos(turn) * long, cy + steady.sin(turn) * long)
         for side in (-1, 1):
-            root = (cx + math.cos(turn + side * math.pi / 4) * wide * 1.3, cy + math.sin(turn + side * math.pi / 4) * wide * 1.3)
+            root = (cx + steady.cos(turn + side * math.pi / 4) * wide * 1.3, cy + steady.sin(turn + side * math.pi / 4) * wide * 1.3)
             mask = f.shape([(cx, cy), root, tip])
             dark, light = (RED[1], RED[3]) if k == 6 else (RAMP["teal"][1], RAMP["teal"][3]) if k % 2 == 0 else (BRASS[1], BRASS[4])
             pixel.paint(img, mask, dark if side == 1 else light)
@@ -146,7 +147,7 @@ def sheet() -> np.ndarray:
     for cx, cy, n in ((206, 58, 16), (560, 176, 16)):
         for k in range(n):
             a = k * 2 * math.pi / n + 0.01
-            mask = f.stroke((cx, cy), (cx + math.cos(a) * 700, cy + math.sin(a) * 700))
+            mask = f.stroke((cx, cy), (cx + steady.cos(a) * 700, cy + steady.sin(a) * 700))
             pixel.paint(img, mask & inside, blend(PAPER[3], FAINT, 0.55))
     # Shoals: dotted lines around the places where the land is.
     for k, (x, y) in enumerate(PLACES.values()):
@@ -328,7 +329,7 @@ def clouds(f: Room, seed: int) -> np.ndarray:
     # A line inside each puff, on its lower right side, and a curl in three of them.
     ink = "#b89f7c"
     for k, (x, y, r) in enumerate(puffs[:5]):
-        d, a = np.hypot(f.xx + 0.5 - x, f.yy + 0.5 - y), np.degrees(np.arctan2(f.yy + 0.5 - y, f.xx + 0.5 - x))
+        d, a = np.hypot(f.xx + 0.5 - x, f.yy + 0.5 - y), np.degrees(steady.arctan2(f.yy + 0.5 - y, f.xx + 0.5 - x))
         layers.append(f.fill((whole & (np.abs(d - r + 2) < 0.6) & (a > -40) & (a < 60), ink), line=False))
         if k in (0, 2, 3):
             c = [(x - 3, y + 3), (x - 4, y), (x - 2, y - 3), (x + 1, y - 3), (x + 2, y - 1), (x + 1, y + 1), (x - 1, y + 1)]

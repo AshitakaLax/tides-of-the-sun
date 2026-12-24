@@ -8,6 +8,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 import walker
 from fighter import GROUND, H, W, Fighter, Pose
 from portrait import Easel
@@ -334,7 +335,7 @@ def wheel(x: float, y: float, turn: float) -> list[list[Point]]:
     """The ribbon as a shield: a spiral that is higher than it is wide."""
     a = turn + np.linspace(0, 4.4 * np.pi, 26)
     r = np.linspace(0.2, 1, 26)
-    return [[(x + np.cos(t) * k * 6.2, y + np.sin(t) * k * 13) for t, k in zip(a, r)]]
+    return [[(x + steady.cos(t) * k * 6.2, y + steady.sin(t) * k * 13) for t, k in zip(a, r)]]
 
 
 def main() -> None:

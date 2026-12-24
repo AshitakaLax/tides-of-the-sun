@@ -221,6 +221,7 @@ func test_save_and_load_by_keys() -> void:
 ## A real battle: the menu opens when somebody is ready, and Attack hits what the pointer shows.
 func test_battle_by_keys() -> void:
 	var battle := await _battle("enc_vc_01", 426)
+	_only_ready(battle, 1)
 	Engine.time_scale = 6.0
 	var menu := battle.find_children("*", "BattleMenu", true, false)[0] as BattleMenu
 	await _until(func() -> bool: return menu.find_child("Commands", true, false).visible)
@@ -236,6 +237,25 @@ func test_battle_by_keys() -> void:
 	check((menu.find_child("List", true, false) as Control).visible, "Ability opens a list")
 	await _press("cancel")
 	check((menu.find_child("Commands", true, false) as Control).visible, "cancel goes back")
+
+
+## When two are ready at once, wait mode stops the time until both have a command. Then both strike.
+func test_two_who_are_ready_at_once() -> void:
+	var battle := await _battle("enc_vc_01", 426)
+	_only_ready(battle, 2)
+	Engine.time_scale = 6.0
+	var rules := battle.battle
+	var menu := battle.find_children("*", "BattleMenu", true, false)[0] as BattleMenu
+	await _until(func() -> bool: return menu.find_child("Commands", true, false).visible)
+	equal(rules.chooser(), rules.party[0], "the first is asked first")
+	await _press("confirm")
+	await _press("confirm")
+	await _until(func() -> bool: return rules.chooser() == rules.party[1] and menu.find_child("Commands", true, false).visible)
+	check(rules.enemies.all(func(one: Fighter) -> bool: return one.hp == one.stats["max_hp"]), "nobody strikes while the second is asked")
+	await _press("confirm")
+	await _press("move_right")
+	await _press("confirm")
+	await _until(func() -> bool: return rules.enemies.all(func(one: Fighter) -> bool: return one.hp < one.stats["max_hp"]))
 
 
 ## Everything that can be pressed lies on the screen and is at least 48dp high and wide.
@@ -467,6 +487,14 @@ func _battle(encounter: String, width: int) -> BattleScreen:
 	battle.start(Content.encounter(encounter).groups, {"background": "verbena_shallows"})
 	await tree.process_frame
 	return battle
+
+
+## Fills the bars of the first members and empties all others. A battle begins with random bars.
+func _only_ready(battle: BattleScreen, count: int) -> void:
+	for one: Fighter in battle.battle.everyone():
+		one.atb = 0.0
+	for i: int in count:
+		battle.battle.party[i].atb = Balance.ATB_FULL
 
 
 func _with_theme(screen: Control) -> void:

@@ -10,6 +10,7 @@ import numpy as np
 
 import emblem
 import pixel
+import steady
 
 SKY = ["#1b2a5a", "#3b3f7c", "#7a4f86", "#c26a7a", "#f0a070"]
 SEA = ["#114a6b", "#1f6f9e", "#2f9bb0", "#3fc1c0", "#a8ecd8"]
@@ -19,7 +20,7 @@ def wave(size: int, top: float, length: float, height: float, phase: float) -> n
     """Everything under a row of leaning crests."""
     yy, xx = np.mgrid[0:size, 0:size]
     t = ((xx + phase) % length) / length
-    crest = np.where(t < 0.62, (t / 0.62) ** 1.7, ((1 - t) / 0.38) ** 0.8)
+    crest = np.where(t < 0.62, steady.power(np.clip(t / 0.62, 0, None), 1.7), steady.power(np.clip((1 - t) / 0.38, 0, None), 0.8))
     return yy >= np.round(top - crest * height)
 
 

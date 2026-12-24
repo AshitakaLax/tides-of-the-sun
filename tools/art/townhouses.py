@@ -10,6 +10,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from houses import GLASS, LINE, RAMP, ROOF, House, blend
 from pixel import rgb
 
@@ -375,11 +376,11 @@ class Town(House):
         """A toothed wheel with spokes."""
         b, img = RAMP[ramp], self.blank()
         dx, dy = self.xx + 0.5 - cx, self.yy + 0.5 - cy
-        far, angle = np.hypot(dx, dy), (np.degrees(np.arctan2(dy, dx)) + turn) % (360 / teeth) / (360 / teeth)
+        far, angle = np.hypot(dx, dy), (np.degrees(steady.arctan2(dy, dx)) + turn) % (360 / teeth) / (360 / teeth)
         body = far < r - 1.6
         body |= (far < r) & (angle > 0.22) & (angle < 0.78)
         if hole and r > 7:
-            spoke = (np.degrees(np.arctan2(dy, dx)) + turn) % 72
+            spoke = (np.degrees(steady.arctan2(dy, dx)) + turn) % 72
             body &= ~((far > r * 0.32) & (far < r - 4) & (spoke > 16) & (spoke < 56))
         pixel.paint(img, body, b[2])
         pixel.paint(img, body & (dx + dy > r * 0.55), b[1])

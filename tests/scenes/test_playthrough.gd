@@ -83,6 +83,33 @@ func test_saves_from_milestone_1_go_on() -> void:
 		await tree.process_frame
 
 
+## Saves that milestone 2 wrote: after the Magpie, and at the end without and with every quest.
+func test_saves_from_milestone_2_go_on() -> void:
+	for slot: String in ["slot_1", "slot_2", "slot_3"]:
+		var old := SaveFile.read("res://tests/saves/milestone_2", slot)
+		var was := GameSession.save_dir
+		GameSession.save_dir = "res://tests/saves/milestone_2"
+		check(GameSession.load_save(slot), slot + " loads")
+		GameSession.save_dir = was
+		equal(GameSession.map, old["map"], slot + " is where it was")
+		equal(GameSession.bag.marks, int(old["bag"]["marks"]), slot + " has its marks")
+		equal(GameSession.flags.size(), (old["flags"] as Array).size(), slot + " has its flags")
+		equal(GameSession.party.members.size(), 6, slot + " has everybody")
+		for i: int in 6:
+			equal(GameSession.party.members[i].level, int(old["party"][i]["level"]), slot + " has their levels")
+		var player := show(ScriptedPlayer.new()) as ScriptedPlayer
+		await player.begin()
+		equal(player.world.map.id, old["map"], slot + " goes on where it was")
+		if slot == "slot_1":
+			await _through_the_undertow(player, false)
+		else:
+			await player.enter("hatch" if slot == "slot_2" else "to_berth")
+			equal(player.world.map.id, "map_windrunner_cabin" if slot == "slot_2" else "map_windrunner_berth", slot + " walks on")
+		equal(player.problems, PackedStringArray(), slot)
+		player.queue_free()
+		await tree.process_frame
+
+
 func _check_everything_seen(player: ScriptedPlayer, island: String, later: Array[String]) -> void:
 	for id: String in Content.ids("chests"):
 		if Content.map(Content.chest(id).map).island == island and not later.has(id):
@@ -306,6 +333,8 @@ func _through_the_undertow(player: ScriptedPlayer, everything: bool) -> void:
 	await player.fight_all()
 	await player.use("canal_bell")
 	await player.enter("to_well")
+	# `test_battles.gd` tries the Crane Colossus at these levels.
+	equal(GameSession.party.member("ellie").level, 9 if everything else 8, "Ellie's level at the Crane Colossus")
 	await player.enter("boss_line")
 	_check_beat("b07")
 	equal(player.world.map.id, "map_odalys_shop", "there is supper at Odalys's")

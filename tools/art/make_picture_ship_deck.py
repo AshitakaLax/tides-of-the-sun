@@ -13,6 +13,7 @@ import numpy as np
 
 import pixel
 import scenery
+import steady
 from houses import RAMP, blend
 from rooms import BRASS, CANVAS, WOOD, Room
 from windrunner_things import DECK, HULL, SAIL, barrel, boat, coil, engine, helm, laundry, mast, paddle_box, rail_lantern, ship_bell, stern_lantern, windlass
@@ -93,8 +94,8 @@ def hull(f: Room, img: np.ndarray) -> None:
 
 def foam(f: Room, img: np.ndarray) -> None:
     x, y = f.xx, f.yy
-    wave = np.round(1.6 * np.sin(x / 9) + 1.2 * np.sin(x / 5 + 1))
-    bow = 11 * np.exp(-((x - 118) / 20) ** 2)
+    wave = np.round(1.6 * steady.sin(x / 9) + 1.2 * steady.sin(x / 5 + 1))
+    bow = 11 * steady.exp(-((x - 118) / 20) ** 2)
     on = (x > 96) & (x < 556)
     pixel.paint(img, on & (y >= WATER - 1 - bow) & (y < WATER + 4 + wave), "#e2faec")
     pixel.paint(img, on & (y >= WATER + 4 + wave) & (y < WATER + 6 + wave) & (x % 11 < 7), "#8accd6")
@@ -131,7 +132,7 @@ def sail(f: Room, points: list[tuple[float, float]], lean: float, seams: int, pa
 
 def curve(a: tuple[float, float], b: tuple[float, float], push: tuple[float, float], n: int = 8) -> list[tuple[float, float]]:
     """Points from a to b along a bow."""
-    return [(a[0] + (b[0] - a[0]) * t + push[0] * math.sin(t * math.pi), a[1] + (b[1] - a[1]) * t + push[1] * math.sin(t * math.pi)) for t in (i / n for i in range(n + 1))]
+    return [(a[0] + (b[0] - a[0]) * t + push[0] * steady.sin(t * math.pi), a[1] + (b[1] - a[1]) * t + push[1] * steady.sin(t * math.pi)) for t in (i / n for i in range(n + 1))]
 
 
 def rigging(f: Room, img: np.ndarray) -> None:

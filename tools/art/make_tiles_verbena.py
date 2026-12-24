@@ -9,6 +9,7 @@ import numpy as np
 import ground
 import palette
 import pixel
+import steady
 from rig import Rig
 from tiles import T, Page
 
@@ -49,7 +50,7 @@ def palm(frame: int) -> np.ndarray:
         points, widths = [], []
         for i in range(7):
             t = i / 6
-            points.append((crown[0] + math.cos(a) * length * t + sway * t * 1.6, crown[1] + math.sin(a) * length * t * 0.8 + droop * t * t))
+            points.append((crown[0] + steady.cos(a) * length * t + sway * t * 1.6, crown[1] + steady.sin(a) * length * t * 0.8 + droop * t * t))
             widths.append((2.0, 4.2, 5.2, 5.2, 4.4, 3.2, 1.6)[i])
         mask = f.limb_mask(points, widths)
         spine = np.zeros_like(mask)
@@ -223,7 +224,7 @@ def arch(running: bool) -> np.ndarray:
     stones(img, wall, 6, 8, 3)
     # The ring of wedge stones around the arch.
     ring = (dist >= radius) & (dist < radius + 6) & (yy < spring)
-    angle = np.degrees(np.arctan2(spring - yy - 0.5, xx + 0.5 - cx))
+    angle = np.degrees(steady.arctan2(spring - yy - 0.5, xx + 0.5 - cx))
     pixel.paint(img, ring, r[3])
     pixel.paint(img, ring & (angle % 18 < 2.6), r[1])
     pixel.paint(img, ring & (dist >= radius + 5), r[1])
@@ -520,7 +521,7 @@ def cave_mouth() -> np.ndarray:
 
     ring = dome(22, 27)
     pixel.paint(img, ring, r[2])
-    a = np.degrees(np.arctan2(30 - yy - 0.5, xx + 0.5 - 24))
+    a = np.degrees(steady.arctan2(30 - yy - 0.5, xx + 0.5 - 24))
     blocks = np.where(yy < 30, np.floor(a / 22), 20 + yy // 7)
     joint = (blocks != np.roll(blocks, 1, axis=1)) | (blocks != np.roll(blocks, 1, axis=0))
     pixel.paint(img, ring & (xx + yy * 0.6 < 34), r[3])

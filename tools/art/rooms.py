@@ -8,6 +8,7 @@ from __future__ import annotations
 import numpy as np
 
 import pixel
+import steady
 import tiles
 from houses import LINE, RAMP, blend
 from make_tiles_verbena_interior import Room as SmallRoom
@@ -106,7 +107,7 @@ class Room(SmallRoom):
         for k in range(8):
             a, bright = k * np.pi / 4, k % 2 == frame // 2
             for step in (r + 1, r) if bright else (r,):
-                pixel.put(img, int(cx + np.cos(a) * step), int(cy + np.sin(a) * step), color)
+                pixel.put(img, int(cx + steady.cos(a) * step), int(cy + steady.sin(a) * step), color)
         return img
 
     def raw(self, layers: list[np.ndarray]) -> np.ndarray:

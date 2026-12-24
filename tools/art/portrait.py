@@ -14,6 +14,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from rig import Rig
 
 
@@ -30,7 +31,7 @@ class Easel(Rig):
         self.angle, self.dx, self.dy, self.pivot = math.radians(turn), dx, dy, pivot
 
     def at(self, x: float, y: float) -> tuple[float, float]:
-        c, s = math.cos(self.angle), math.sin(self.angle)
+        c, s = steady.cos(self.angle), steady.sin(self.angle)
         x, y = x - self.pivot[0], y - self.pivot[1]
         return self.pivot[0] + x * c - y * s + self.dx, self.pivot[1] + x * s + y * c + self.dy
 
@@ -87,7 +88,7 @@ class Easel(Rig):
             (ax, ay), (bx, by) = line[max(i - 1, 0)], line[min(i + 1, len(line) - 1)]
             long = math.hypot(bx - ax, by - ay) or 1
             t = i / (len(line) - 1)
-            half = width / 2 * (math.sqrt(1 - t) if tip else math.sin(math.pi * t) ** 0.6)
+            half = width / 2 * (math.sqrt(1 - t) if tip else steady.sin(math.pi * t) ** 0.6)
             nx, ny = -(by - ay) / long * half, (bx - ax) / long * half
             left.append((x + nx, y + ny))
             right.append((x - nx, y - ny))

@@ -8,6 +8,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 import walker
 from fighter import GROUND, Fighter, Pose, head
 from rig import add
@@ -137,9 +138,9 @@ def ribbon(phase: float, height: float) -> list[tuple[float, float, str]]:
     for i in range(70):
         t = i / 69
         a = t * 8.0 + phase
-        x, y = 16 + np.sin(a) * (13 - 7 * t), 45 - t * height
-        if np.cos(a) > -0.2 and not (9 < x < 21 and 12 < y < 23):  # never across her face
-            out += [(x, y + 1, "#8fce4a"), (x, y, "#fdffd8" if np.sin(a) < 0 else "#e6f58a")]
+        x, y = 16 + steady.sin(a) * (13 - 7 * t), 45 - t * height
+        if steady.cos(a) > -0.2 and not (9 < x < 21 and 12 < y < 23):  # never across her face
+            out += [(x, y + 1, "#8fce4a"), (x, y, "#fdffd8" if steady.sin(a) < 0 else "#e6f58a")]
     return sorted(out, key=lambda dot: dot[2] != "#8fce4a")
 
 
@@ -149,7 +150,7 @@ def halo(x: float, y: float, r: float) -> list[tuple[float, float, str]]:
     for k in range(3, 8):
         a = k * np.pi / 4
         for d in (0, 1) if k % 2 else (0, 1, 2):
-            out.append((x + np.cos(a) * (r + d), y + np.sin(a) * (r + d), "#e0ffec" if d == 0 else "#7cf2b4"))
+            out.append((x + steady.cos(a) * (r + d), y + steady.sin(a) * (r + d), "#e0ffec" if d == 0 else "#7cf2b4"))
     return out
 
 
@@ -161,7 +162,7 @@ def swing(cx: float, cy: float, r: float, start: float, stop: float) -> list[tup
         a = np.radians(start + (stop - start) * t)
         for d, color in ((0, "#fdffd8"), (1, "#b6f0c0"), (2, "#7cf2b4")):
             if d <= t * 2.6:
-                out.append((cx - np.sin(a) * (r - d), cy - np.cos(a) * (r - d), color))
+                out.append((cx - steady.sin(a) * (r - d), cy - steady.cos(a) * (r - d), color))
     return out
 
 

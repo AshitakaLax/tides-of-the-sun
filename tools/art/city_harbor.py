@@ -7,6 +7,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from houses import LINE, RAMP, blend
 from make_tiles_verbena import shadow
 from townhouses import Town
@@ -399,7 +400,7 @@ def dye_in_water(frame: int) -> np.ndarray:
         pixel.rect(img, x0 - 1 - frame % 2, 14, 9, 1, r[3])
         for y in range(48):
             t = y / 47
-            sway = round(3 * np.sin((y + frame * 3 + i * 9) / 7.0) * min(1.3, y / 9) * (0.3 + t))
+            sway = round(3 * steady.sin((y + frame * 3 + i * 9) / 7.0) * min(1.3, y / 9) * (0.3 + t))
             wide = 8 - round(3 * t)
             for k in range(wide):
                 x = x0 - 1 + sway + k
@@ -419,7 +420,7 @@ def memorial() -> np.ndarray:
     b, v, gold = RAMP["dredge"], RAMP["verdigris"], RAMP["coral_gold"]
     cx, cy = 24, 27
     dx, dy = f.xx + 0.5 - cx, f.yy + 0.5 - cy
-    far, angle = np.hypot(dx, dy), np.degrees(np.arctan2(dy, dx)) % 45
+    far, angle = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) % 45
     wheel = f.blank()
     spokes = (far < 22) & (np.minimum(angle, 45 - angle) * np.maximum(far, 1) * 0.01745 < 1.3)
     knobs = (far > 17) & (far < 23) & (np.minimum(angle, 45 - angle) * far * 0.01745 < 2)

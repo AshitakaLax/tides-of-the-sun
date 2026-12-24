@@ -14,6 +14,7 @@ import numpy as np
 
 import critters
 import pixel
+import steady
 from effects import (C, FEET, FX, LEAVES, RIG, S, arc, burst, crumbs, disc, flat, frame, lay, leaf, light, mote, puff, ribbon, ring, shrink, spokes, stone,
                      streak, swell)
 from make_effects_abilities import ROWS, split_ground, steel_shield
@@ -61,7 +62,7 @@ def dash(img: np.ndarray, a: Point, b: Point, wide: float) -> None:
     long = math.hypot(dx, dy)
     path = []
     for t in np.linspace(0, 0.8, n):
-        off = math.sin(t * 10) * 3
+        off = steady.sin(t * 10) * 3
         path.append((a[0] + dx * t - dy / long * off, a[1] + dy * t + dx / long * off))
     band = ribbon(path, [1.4 + 2 * t for t in np.linspace(0, 1, n)])
     flat(img, pixel.grow(band) & ~band, RAMPS["teal"][1])
@@ -236,7 +237,7 @@ def harbor_rivals() -> list[np.ndarray]:
         light(img, streak((-2, y - 2), (8, y - 2), 3.4, 0.8), "hook", heart=1)
     steel_shield(img, 47, 33, 20, 0.72)
     hook(img, 13, 36, 168, True)
-    thread(img, [(0 + t * 12, 44 + math.sin(t * 5) * 3) for t in along(0, 1, 12)], 2)
+    thread(img, [(0 + t * 12, 44 + steady.sin(t * 5) * 3) for t in along(0, 1, 12)], 2)
     out.append(img)
     img = frame()
     two_suns(img, 32, 13, 15)
@@ -247,7 +248,7 @@ def harbor_rivals() -> list[np.ndarray]:
     two_suns(img, 24, 9, 0, 1)
     light(img, arc(40, 36, 34, 30, 292, 150, 9, 0.6, -14), "light")
     light(img, arc(24, 28, 34, 30, 112, -30, 9, 0.6, -14), "hook")
-    thread(img, [(20 + t * 34, 58 - t * 12 + math.sin(t * 6) * 3) for t in along(0, 1, 20)], 2.4)
+    thread(img, [(20 + t * 34, 58 - t * 12 + steady.sin(t * 6) * 3) for t in along(0, 1, 20)], 2.4)
     out.append(img)
     img = frame()  # and turn, and once more, together
     two_suns(img, 34, 14, 0)
@@ -266,7 +267,7 @@ def harbor_rivals() -> list[np.ndarray]:
     far = spokes(C, 32, 27, 36, 12, 0, 3, every=0.3)
     light(img, far & (COLS > C - 1), "light", heart=1)
     light(img, far & (COLS <= C - 1), "hook", heart=1)
-    thread(img, [(8 + t * 22, 46 + math.sin(t * 5) * 4) for t in along(0, 1, 16)], 1.6)
+    thread(img, [(8 + t * 22, 46 + steady.sin(t * 5) * 4) for t in along(0, 1, 16)], 1.6)
     picture(img, STAR_SMALL, letters("sblg", "light"), 42, 30)
     picture(img, STAR_SMALL, letters("sblg", "hook"), 23, 28)
     confetti(img, [(20, 20), (45, 17), (30, 58), (12, 30), (52, 60)], 1)
@@ -298,7 +299,7 @@ def big_silk(img: np.ndarray, path: list[Point], wide: float, twists: float, pha
     runs: list[tuple[bool, list[Point], list[float]]] = []
     for i, spot in enumerate(path):
         t = i / (n - 1)
-        turn = math.cos(math.pi * (twists * t + phase))
+        turn = steady.cos(math.pi * (twists * t + phase))
         w = max(1.6, wide * (0.3 + 0.7 * abs(turn)) * min(1.0, 0.2 + 8 * min(t, 1 - t)))
         if not runs or runs[-1][0] != (turn >= 0):
             runs.append((turn >= 0, [path[i - 1]] if i else [], [w] if i else []))
@@ -316,12 +317,12 @@ def big_silk(img: np.ndarray, path: list[Point], wide: float, twists: float, pha
 def gale(img: np.ndarray, tail_x: float, head: float, y: float, wide: float, curl: float, up: bool) -> None:
     """Ellie's wind, one long line of it with a rolled head."""
     side = -1 if up else 1
-    path = [(tail_x + (head - tail_x) * t, y + math.sin(t * math.pi * 2.6) * 4) for t in along(0, 1, 40)]
+    path = [(tail_x + (head - tail_x) * t, y + steady.sin(t * math.pi * 2.6) * 4) for t in along(0, 1, 40)]
     widths = [1 + wide * swell(t * 0.62, 0.62) for t in along(0, 1, 40)]
     for t in along(0, 1, 40)[1:]:
         a = t * 1.6 * 2 * math.pi
         r = curl * (1 - t * 0.74)
-        path.append((head - math.sin(a) * r, y + side * curl - side * math.cos(a) * r))
+        path.append((head - steady.sin(a) * r, y + side * curl - side * steady.cos(a) * r))
         widths.append(max(1.4, wide * (1 - t * 0.72)))
     light(img, band(path, widths), "wind")
 
@@ -334,12 +335,12 @@ def tempest(img: np.ndarray, turn: float, grow: float) -> None:
         turns, run, last = 3.4, [], None
         for t in along(0, 1, 400):
             a = turn + lag + t * turns * 2 * math.pi
-            r = (30 + 88 * t ** 0.9) * grow
-            here = math.sin(a) > -0.12
+            r = (30 + 88 * steady.power(t, 0.9)) * grow
+            here = steady.sin(a) > -0.12
             if last is not None and here != last:
                 front.append((last, cloth, run))
                 run = run[-1:]
-            run.append((EYE + math.sin(turn + t * 5) * 6 + math.cos(a) * r, 176 - t * 132 + math.sin(a) * r * 0.23))
+            run.append((EYE + steady.sin(turn + t * 5) * 6 + steady.cos(a) * r, 176 - t * 132 + steady.sin(a) * r * 0.23))
             last = here
         front.append((last, cloth, run))
     for near, cloth, run in front:
@@ -372,7 +373,7 @@ def ribbon_tempest() -> list[np.ndarray]:
     img = sky()
     gale(img, 470, 322, 66, 7, 10, True)
     gale(img, 520, 352, 44, 5, 8, False)
-    big_silk(img, [(450 - 150 * t, 82 - math.sin(t * 5.2) * 15 - t * 14) for t in along(0, 1, 60)], 7, 5)
+    big_silk(img, [(450 - 150 * t, 82 - steady.sin(t * 5.2) * 15 - t * 14) for t in along(0, 1, 60)], 7, 5)
     critters.draw(img, "star", "up", 288, 68)
     for k, (x, y) in enumerate(scatter(7, 3, 300, 470, 30, 90)):
         far_leaf(img, x, y, k)
@@ -382,7 +383,7 @@ def ribbon_tempest() -> list[np.ndarray]:
     gale(img, 430, 196, 60, 10, 15, True)
     gale(img, 336, 150, 108, 9, 14, False)
     gale(img, 350, 214, 150, 7, 11, True)
-    big_silk(img, [(440 - 320 * t, 70 - math.sin(t * 8.4) * 18 + max(t - 0.25, 0) * 70) for t in along(0, 1, 90)], 10, 7)
+    big_silk(img, [(440 - 320 * t, 70 - steady.sin(t * 8.4) * 18 + max(t - 0.25, 0) * 70) for t in along(0, 1, 90)], 10, 7)
     critters.draw(img, "star", "down", 112, 116)
     critters.draw(img, "kitten", "jump", 330, 66, True)
     for k, (x, y) in enumerate(scatter(10, 5, 130, 420, 36, 160)):
@@ -416,7 +417,7 @@ def ribbon_tempest() -> list[np.ndarray]:
     img = sky()
     for k, (y, r) in enumerate(((164, 52), (142, 74), (118, 96), (92, 118), (66, 134), (42, 146))):
         for a in (k * 53 % 50 - 20, k * 53 % 50 + 76, k * 53 % 50 + 150):
-            path = [(EYE - 8 + math.cos(math.radians(a + 44 * t)) * r, y - 4 + math.sin(math.radians(a + 44 * t)) * r * 0.24) for t in along(0, 1, 24)]
+            path = [(EYE - 8 + steady.cos(math.radians(a + 44 * t)) * r, y - 4 + steady.sin(math.radians(a + 44 * t)) * r * 0.24) for t in along(0, 1, 24)]
             if max(x for x, _ in path) > 346 and y > 88:  # not into the party
                 continue
             if k % 2:
@@ -435,14 +436,14 @@ def ribbon_tempest() -> list[np.ndarray]:
     # 5: and what is left comes down like the end of a parade.
     img = sky()
     for x0, y0, side in ((120, 96, 1), (196, 60, -1), (268, 86, 1), (330, 66, -1), (160, 140, -1), (300, 142, 1)):
-        big_silk(img, [(x0 + side * 22 * t, y0 + t * 13 + math.sin(t * 6.4) * 3.4) for t in along(0, 1, 24)], 3.6, 2)
+        big_silk(img, [(x0 + side * 22 * t, y0 + t * 13 + steady.sin(t * 6.4) * 3.4) for t in along(0, 1, 24)], 3.6, 2)
     for k, (x, y) in enumerate(scatter(6, 17, 90, 390, 70, 184)):
         far_leaf(img, x, y, k)
     confetti(img, scatter(24, 18, 84, 388, 60, 184))
     for x, y in ((118, 128), (326, 156), (160, 50)):  # where the critters were
         for k in range(6):
             a = k * math.pi / 3
-            mote(img, x + math.cos(a) * 9, y - 6 + math.sin(a) * 9, 1, ("ribbon", "lilac", "gold")[k % 3])
+            mote(img, x + steady.cos(a) * 9, y - 6 + steady.sin(a) * 9, 1, ("ribbon", "lilac", "gold")[k % 3])
     return out + [img]
 
 

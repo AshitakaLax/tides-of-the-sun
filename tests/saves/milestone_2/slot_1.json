@@ -1,0 +1,152 @@
+{
+	"bag": {
+		"gear": {},
+		"items": {
+			"it_smoke_shell": 2
+		},
+		"key_items": [
+			"sun_shield",
+			"core_verbena",
+			"tide_compass",
+			"compass_chain"
+		],
+		"marks": 866
+	},
+	"dials": {},
+	"flags": [
+		"wild_call_awake",
+		"game_started",
+		"static_seen",
+		"gran_quieted",
+		"compass_points",
+		"pier_saved",
+		"caelen_joined",
+		"shield_glow_1",
+		"siphon_seen",
+		"core_verbena_awake",
+		"kindled_verbena",
+		"gran_cured",
+		"voice_verbena",
+		"core_verbena_lent",
+		"port_brass_open",
+		"magpie_beaten",
+		"tessa_joined",
+		"corin_joined"
+	],
+	"map": "map_brass_quay_terraces",
+	"party": [
+		{
+			"gear": {
+				"armor": "cove_tunic",
+				"weapon": "lantern_branch"
+			},
+			"hp": 99,
+			"id": "ellie",
+			"level": 6,
+			"mp": 40,
+			"xp": 166
+		},
+		{
+			"gear": {
+				"armor": "compass_rose_harness",
+				"weapon": "good_teeth"
+			},
+			"hp": 117,
+			"id": "champ",
+			"level": 6,
+			"mp": 14,
+			"xp": 166
+		},
+		{
+			"gear": {
+				"armor": "sunstone_harness",
+				"weapon": "better_teeth"
+			},
+			"hp": 161,
+			"id": "sophie",
+			"level": 6,
+			"mp": 13,
+			"xp": 166
+		},
+		{
+			"gear": {
+				"armor": "sun_crest_cuirass",
+				"weapon": "squires_sunguard"
+			},
+			"hp": 132,
+			"id": "caelen",
+			"level": 6,
+			"mp": 21,
+			"xp": 182
+		},
+		{
+			"gear": {
+				"armor": "bell_and_star_vest",
+				"weapon": "courier_ribbon"
+			},
+			"hp": 93,
+			"id": "tessa",
+			"level": 6,
+			"mp": 29,
+			"xp": 75
+		},
+		{
+			"gear": {
+				"armor": "harbor_coat",
+				"weapon": "dockside_hooks"
+			},
+			"hp": 125,
+			"id": "corin",
+			"level": 6,
+			"mp": 18,
+			"xp": 75
+		}
+	],
+	"playtime": 6.70329166666665,
+	"quest_steps": {},
+	"saved_at": "2026-12-24 15:17:52",
+	"spawn": "from_ribbons",
+	"used": [
+		"b01_open",
+		"brush_north",
+		"brush_south",
+		"brush_middle",
+		"beat:en_tide_slime",
+		"b02_beach",
+		"siro_quiet_first",
+		"wren_met",
+		"b02_gran",
+		"b02_skiff_left",
+		"b03_pier",
+		"cave_steps",
+		"beat:en_stray_crab_bot",
+		"enc_vc_04@14,16",
+		"enc_vc_04@15,11",
+		"gallery_enter",
+		"beat:en_grey_gull",
+		"enc_vc_05@19,30",
+		"moss_1",
+		"enc_vc_05@15,21",
+		"moss_2",
+		"beat:en_wind_imp",
+		"enc_vc_06@25,19",
+		"moss_3",
+		"enc_vc_05@26,12",
+		"ch_vc_04",
+		"enc_vc_06@25,9",
+		"shell_lantern_seen",
+		"well_enter",
+		"clamps_met",
+		"beat:boss_old_clamps",
+		"b04_outside",
+		"b05_home",
+		"first_sailing",
+		"b06_arrive",
+		"b06_snatch",
+		"compass_gone",
+		"b06_plaza",
+		"b06_magpie",
+		"beat:miniboss_magpie"
+	],
+	"version": 1
+}

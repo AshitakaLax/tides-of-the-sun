@@ -18,6 +18,7 @@ import math
 import numpy as np
 
 import pixel
+import steady
 from effects import C, FEET, FX, RIG, S, arc, crumbs, disc, flat, frame, lay, light, mote, ribbon, ring, shrink, streak
 from make_effects_abilities import steel_shield
 from palette import RAMPS
@@ -66,8 +67,8 @@ def stun() -> list[np.ndarray]:
         r = (9, 16, 19, 19, 19, 19, 23)[i]
         for k in range(3):
             a = math.radians(i * 40 + k * 120)
-            spot = (C + math.cos(a) * r, CROWN + math.sin(a) * 4 - (i == 6) * 3)
-            (near if math.sin(a) > 0 else far).append(spot)
+            spot = (C + steady.cos(a) * r, CROWN + steady.sin(a) * 4 - (i == 6) * 3)
+            (near if steady.sin(a) > 0 else far).append(spot)
         if i < 6:
             path = ring(C, CROWN, r, 4.4, 1.2, 9, 0.5, i * 0.33)
             flat(img, path, RAMPS["brass"][2])
@@ -242,7 +243,7 @@ def shielded() -> list[np.ndarray]:
         img = frame()
         closing = {0: 110, 1: 220}.get(i, 360)
         yy, xx = np.mgrid[0:S, 0:S]
-        angle = (np.degrees(np.arctan2(yy + 0.5 - C, xx + 0.5 - C)) - 90) % 360  # from the ground up both sides
+        angle = (np.degrees(steady.arctan2(yy + 0.5 - C, xx + 0.5 - C)) - 90) % 360  # from the ground up both sides
         open_ = np.minimum(angle, 360 - angle) <= closing / 2
         film = ring(C, C, r, r, 3) & open_
         if i == 5:
@@ -413,7 +414,7 @@ def sleep() -> list[np.ndarray]:
             age = i - k * 1.4
             if 0 <= age <= 4.6:
                 size = 1 if age < 1 else 2 if age < 2.4 else 3
-                x, y = 31 + age * 5.4 + math.sin(age * 1.6) * 2.4, 34 - age * 6.4
+                x, y = 31 + age * 5.4 + steady.sin(age * 1.6) * 2.4, 34 - age * 6.4
                 if i == 7:
                     size = 1
                 picture(img, ZED[size], ink, x, y)

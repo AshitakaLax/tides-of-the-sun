@@ -17,6 +17,7 @@ import city_market as market
 import city_things as things
 import palette
 import pixel
+import steady
 from city_sheet import settle
 from make_backgrounds import CLOUD, GROUND_Y, HAZE, SEA_Y, SKY, SKY_AT, XX, YY, noise, open_sea
 from scenery import H, W, bands, bushes, cumulus, ridge, under
@@ -140,7 +141,7 @@ def street(img: np.ndarray, rng: np.random.Generator, puddles: list[tuple[int, i
 def corners(img: np.ndarray) -> None:
     """The bottom corners fall into shade, so that the eye stays in the middle."""
     side = np.minimum(XX, W - 1 - XX)
-    far = np.hypot(side / 120.0, (H - 1 - YY) / 40.0) + 0.05 * np.sin(XX / 5.0) + 0.04 * np.sin(YY / 3.0 + XX / 11.0)
+    far = np.hypot(side / 120.0, (H - 1 - YY) / 40.0) + 0.05 * steady.sin(XX / 5.0) + 0.04 * steady.sin(YY / 3.0 + XX / 11.0)
     shade = (far < 1) & ((XX + YY) % 2 == 0) | (far < 0.62) & (YY % 2 == 0) | (far < 0.4)
     area = shade & (img[..., 3] > 0)
     img[area, :3] = (img[area, :3] * np.array([0.84, 0.84, 0.9])).astype(np.uint8)

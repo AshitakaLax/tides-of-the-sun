@@ -18,6 +18,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from clockwork import LINE, RAMP, ball, beam, bolts, bulk, burst, flat, gear, lens, lined, mark, polar, poly, puff, rope, sparks, stamp, tube, turned
 from rig import Point, between
 
@@ -344,7 +345,7 @@ def winch(p: Crane, at) -> list[np.ndarray]:
             layers.append(flat(ball(SIZE, q, 1.2) & hole, BRASS[0]))
     if p.door == "open":  # swung back on its hinge, seen from the side
         hinge = at(35, 104)
-        leaf = poly(SIZE, turned([(math.cos(math.radians(k * 24)) * 5.4 - 5, math.sin(math.radians(k * 24)) * 17) for k in range(15)], hinge, p.tilt - 4))
+        leaf = poly(SIZE, turned([(steady.cos(math.radians(k * 24)) * 5.4 - 5, steady.sin(math.radians(k * 24)) * 17) for k in range(15)], hinge, p.tilt - 4))
         layers.append(lined(bulk(leaf, DARK, deep=2, lit=2)))
         layers.append(lined(flat(tube(SIZE, [hinge, (hinge[0] + 4, hinge[1])], [3, 3]), IRON[2])))
     return layers
@@ -460,7 +461,7 @@ def poses() -> list[list[Crane]]:
 
 def clouds(k: int) -> tuple[tuple[float, float, float], ...]:
     """Steam from its joints, which rises and grows over four frames."""
-    return tuple((x + math.sin(k + i) * 2, y - (k * 5 + i * 7) % 20, 2.4 + ((k * 5 + i * 7) % 20) * 0.2) for i, (x, y) in enumerate(((8, 86), (14, 80), (98, 62), (106, 60), (84, 60), (62, 58))))
+    return tuple((x + steady.sin(k + i) * 2, y - (k * 5 + i * 7) % 20, 2.4 + ((k * 5 + i * 7) % 20) * 0.2) for i, (x, y) in enumerate(((8, 86), (14, 80), (98, 62), (106, 60), (84, 60), (62, 58))))
 
 
 def defeat(a: Crane) -> list[Crane]:

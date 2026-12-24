@@ -14,6 +14,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from palette import RAMPS
 from rig import Point, Rig
 
@@ -77,12 +78,12 @@ def lay(img: np.ndarray, layers: list[np.ndarray]) -> None:
 def swell(t: float, peak: float) -> float:
     """0 at both ends, 1 at `peak`, with round shoulders."""
     side = t / peak if t < peak else (1 - t) / (1 - peak)
-    return math.sin(max(0.0, min(1.0, side)) * math.pi / 2)
+    return steady.sin(max(0.0, min(1.0, side)) * math.pi / 2)
 
 
 def turned(x: float, y: float, turn: float) -> Point:
     a = math.radians(turn)
-    return x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+    return x * steady.cos(a) - y * steady.sin(a), x * steady.sin(a) + y * steady.cos(a)
 
 
 def arc(cx: float, cy: float, rx: float, ry: float, start: float, stop: float, wide: float, peak: float = 0.6, turn: float = 0) -> np.ndarray:
@@ -93,7 +94,7 @@ def arc(cx: float, cy: float, rx: float, ry: float, start: float, stop: float, w
         a = math.radians(start + (stop - start) * t)
         w = wide * swell(t, peak) / 2
         for side, sign in ((outer, 1), (inner, -1)):
-            x, y = turned(math.cos(a) * (rx + sign * w), math.sin(a) * (ry + sign * w), turn)
+            x, y = turned(steady.cos(a) * (rx + sign * w), steady.sin(a) * (ry + sign * w), turn)
             side.append((cx + x, cy + y))
     return pixel.poly(S, S, outer + inner[::-1])
 
@@ -122,7 +123,7 @@ def ring(cx: float, cy: float, rx: float, ry: float, wide: float, gaps: int = 0,
     if rx > wide and ry > wide * ry / rx:
         out &= (x / (rx - wide)) ** 2 + (y / max(ry - max(wide * (0.6 if ry < rx * 0.7 else 1), 1), 0.1)) ** 2 > 1
     if gaps:
-        out &= ((np.arctan2(y / ry, x / rx) / (2 * np.pi) * gaps + phase) % 1) < keep
+        out &= ((steady.arctan2(y / ry, x / rx) / (2 * np.pi) * gaps + phase) % 1) < keep
     return out
 
 
@@ -137,7 +138,7 @@ def burst(cx: float, cy: float, out: float, inner: float, points: int, turn: flo
     for i in range(points * 2):
         a = math.radians(turn) + math.pi * i / points
         r = inner if i % 2 else out * (1 - uneven * (i // 2 % 2))
-        shape.append((cx + math.cos(a) * r, cy + math.sin(a) * r * squash))
+        shape.append((cx + steady.cos(a) * r, cy + steady.sin(a) * r * squash))
     return pixel.poly(S, S, shape)
 
 
@@ -145,8 +146,8 @@ def petals(cx: float, cy: float, r: float, depth: float, count: int, turn: float
     """A round flower with `count` soft petals; `depth` is how deep the notches between them go."""
     yy, xx = np.mgrid[0:S, 0:S]
     x, y = xx + 0.5 - cx, (yy + 0.5 - cy) / squash
-    a = np.arctan2(y, x) - math.radians(turn)
-    return np.hypot(x, y) <= r * (1 - depth + depth * np.abs(np.cos(a * count / 2)))
+    a = steady.arctan2(y, x) - math.radians(turn)
+    return np.hypot(x, y) <= r * (1 - depth + depth * np.abs(steady.cos(a * count / 2)))
 
 
 def ribbon(points: list[Point], widths: list[float]) -> np.ndarray:
@@ -159,7 +160,7 @@ def spokes(cx: float, cy: float, near: float, far: float, count: int, turn: floa
     for i in range(count):
         a = math.radians(turn + 360 * i / count)
         f = far - (far - near) * every * (i % 2)
-        mask |= streak((cx + math.cos(a) * near, cy + math.sin(a) * near * squash), (cx + math.cos(a) * f, cy + math.sin(a) * f * squash), wide, peak)
+        mask |= streak((cx + steady.cos(a) * near, cy + steady.sin(a) * near * squash), (cx + steady.cos(a) * f, cy + steady.sin(a) * f * squash), wide, peak)
     return mask
 
 
@@ -234,4 +235,4 @@ def crumbs(img: np.ndarray, spots: list[Point], kind: str = "dust") -> None:
 
 def around(count: int, r: float, turn: float = 0, squash: float = 1, cx: float = C, cy: float = C) -> list[Point]:
     """Points spread over an ellipse."""
-    return [(cx + math.cos(math.radians(turn + 360 * i / count)) * r, cy + math.sin(math.radians(turn + 360 * i / count)) * r * squash) for i in range(count)]
+    return [(cx + steady.cos(math.radians(turn + 360 * i / count)) * r, cy + steady.sin(math.radians(turn + 360 * i / count)) * r * squash) for i in range(count)]

@@ -15,6 +15,7 @@ import math
 import numpy as np
 
 import pixel
+import steady
 from houses import blend
 from rig import Point
 from shipwright import GULL_CALL, GULL_STAND, RAMP, Yard, chance, curve, gull
@@ -144,10 +145,10 @@ def paddle(f: Yard) -> list[np.ndarray]:
     for k in range(12):
         t = math.pi * 2 * k / 12 + 0.13
         for s in np.linspace(4, 24, 41):
-            pixel.put(wheel, int(cx + math.cos(t) * s), int(cy + math.sin(t) * s), r[2])
+            pixel.put(wheel, int(cx + steady.cos(t) * s), int(cy + steady.sin(t) * s), r[2])
         for s in np.linspace(-3.6, 3.6, 15):
             for off, shade in ((19, red[1]), (20, red[2]), (21, red[2]), (22, red[3])):
-                pixel.put(wheel, int(cx + math.cos(t) * off - math.sin(t) * s), int(cy + math.sin(t) * off + math.cos(t) * s), shade)
+                pixel.put(wheel, int(cx + steady.cos(t) * off - steady.sin(t) * s), int(cy + steady.sin(t) * off + steady.cos(t) * s), shade)
     pixel.paint(wheel, (far < 25) & (far > 23), r[3])
     pixel.paint(wheel, (far < 15) & (far > 13), r[3])
     pixel.paint(wheel, (far < 25) & (far > 23) & (f.xx > cx + 4), r[2])
@@ -155,7 +156,7 @@ def paddle(f: Yard) -> list[np.ndarray]:
     # The box: a half sun, painted by somebody with more joy than skill.
     box = (far < 28) & (f.yy < cy + 1)
     img = pixel.new(W, H)
-    ray = np.floor((np.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx) + math.pi) / (math.pi / 9)).astype(int)
+    ray = np.floor((steady.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx) + math.pi) / (math.pi / 9)).astype(int)
     cream, gold, fire, teal = RAMP["cream"], RAMP["signal"], RAMP["coral_gold"], RAMP["teal"]
     pixel.paint(img, box, cream[2])
     pixel.paint(img, box & (ray % 2 == 1) & (f.xx > cx + 12), blend(cream[2], cream[1], 0.5))
@@ -173,7 +174,7 @@ def paddle(f: Yard) -> list[np.ndarray]:
     f.glow[box] = 0
     ink = "#3b2438"
     face = f.dots([(cx + dx, cy + dy, ink) for dx, dy in ((-4, -7), (3, -7), (-3, -5), (-2, -4), (-1, -4), (0, -4), (1, -4), (2, -5))])
-    studs = f.dots([(cx + math.cos(t) * 26, cy + math.sin(t) * 26, RAMP["brass"][4]) for t in (math.pi + k * math.pi / 8 for k in range(1, 8))])
+    studs = f.dots([(cx + steady.cos(t) * 26, cy + steady.sin(t) * 26, RAMP["brass"][4]) for t in (math.pi + k * math.pi / 8 for k in range(1, 8))])
     return [dark, f.layer(wheel), f.layer(img), face, studs]
 
 
@@ -217,8 +218,8 @@ def sail(f: Yard, points: list[Point], ramp: list[str], seams: int, lean: float,
     u, v = (f.xx - x0) / max(x1 - x0, 1), (f.yy - y0) / max(y1 - y0, 1)
     u = u + (v - 0.5) * lean
     # The belly of the sail bends its folds, and the yard above throws a little shade.
-    u = u + 0.10 * np.sin(v * math.pi) - 0.05
-    swell = 0.74 - 2.0 * np.abs(u - 0.27) ** 1.7 - 0.30 * np.clip(v - 0.35, 0, 1) ** 2 + 0.05 * np.sin(u * 21 + seed)
+    u = u + 0.10 * steady.sin(v * math.pi) - 0.05
+    swell = 0.74 - 2.0 * steady.power(np.abs(u - 0.27), 1.7) - 0.30 * np.clip(v - 0.35, 0, 1) ** 2 + 0.05 * steady.sin(u * 21 + seed)
     swell = swell - 0.35 * (f.yy < y0 + 3)
     img = pixel.new(W, H)
     pixel.paint(img, mask, ramp[2])
@@ -307,10 +308,10 @@ def pennant(f: Yard, x: int, y: int, frame: int, ramp: str) -> np.ndarray:
     img = pixel.new(W, H)
     for i in range(24):
         turn = i * 0.42 - frame * math.pi / 2
-        up = round(math.sin(turn) * (0.4 + i * 0.075))
+        up = round(steady.sin(turn) * (0.4 + i * 0.075))
         half = max(0, round((24 - i) / 24 * 3))
         for k in range(-half, half + 1):
-            pixel.put(img, x + i, y + up + k, r[3] if k == -half else r[2] if math.sin(turn + 0.8) > -0.2 else r[1])
+            pixel.put(img, x + i, y + up + k, r[3] if k == -half else r[2] if steady.sin(turn + 0.8) > -0.2 else r[1])
     return f.layer(img)
 
 
@@ -327,7 +328,7 @@ def canvas(f: Yard) -> list[np.ndarray]:
     # Folds hang from the masts and widen toward the hem. Over the box of the wheel and over the boiler
     # the cloth is stretched, so that one can guess what is there.
     fan = np.where(f.xx < 94, (f.xx - FORE) / (0.45 + down), (f.xx - MAIN) / (0.45 + down))
-    value = 0.30 + np.sin(fan * 0.30 + 0.8) * (0.30 + 0.45 * down) - down * 0.55 - np.clip(f.xx - 150, 0, 40) * 0.008
+    value = 0.30 + steady.sin(fan * 0.30 + 0.8) * (0.30 + 0.45 * down) - down * 0.55 - np.clip(f.xx - 150, 0, 40) * 0.008
     far = np.hypot(f.xx - WHEEL[0], f.yy - WHEEL[1] - 1)
     lean = (WHEEL[0] - f.xx + WHEEL[1] - f.yy) / np.maximum(far, 1)
     value = np.where(far < 30, 0.10 + lean * 0.42 - np.clip(far - 27, 0, 3) * 0.10, value)
@@ -344,7 +345,7 @@ def canvas(f: Yard) -> list[np.ndarray]:
     # Seams between the old sails.
     for x in (50, 138, 164):
         for y in range(H):
-            px = x + round(math.sin(y * 0.09) * 1.5)
+            px = x + round(steady.sin(y * 0.09) * 1.5)
             if mask[y, px] and y % 3:
                 pixel.put(img, px, y, r[1])
     out = [f.layer(img)]
@@ -370,7 +371,7 @@ def sea(ship: np.ndarray, frame: int) -> np.ndarray:
     wet = np.zeros((H, W), bool)
     for y in range(WATER, H):
         d = y - WATER
-        sway = round(math.sin(d * 1.3 + frame * math.pi / 2) * 1.6)
+        sway = round(steady.sin(d * 1.3 + frame * math.pi / 2) * 1.6)
         wet[y, 37 + d + sway:178 - d * 2 + sway] = True
     pixel.paint(out, wet, r[1])
     pixel.paint(out, wet & (yy < WATER + 5) & (chance((xx + frame * 2) // 7, yy, 4) < 150), r[0])

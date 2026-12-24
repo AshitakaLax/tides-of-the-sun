@@ -12,6 +12,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from scenery import H, W, bands, bushes, cumulus, facets, ridge, under
 
 RAMP, mix = palette.RAMPS, palette.mix
@@ -54,7 +55,7 @@ def far_shore(img: np.ndarray, rng: np.random.Generator) -> None:
     # The sea cave's cliff, at the near end of the island.
     crown = ridge([(338, 94), (343, 84), (352, 78), (372, 76), (394, 80), (410, 88), (418, 95)], 0.7, rng)
     facets(img, under(crown, SEA_Y + 3), 336, 420, SEA_Y + 3, rng, STONE, ("#e8f6f0", "#ffffff"))
-    pixel.paint(img, under(crown - 1, crown + 2 + np.round(np.sin(np.arange(W) / 2.1))), NEAR_LEAF[2])
+    pixel.paint(img, under(crown - 1, crown + 2 + np.round(steady.sin(np.arange(W) / 2.1))), NEAR_LEAF[2])
     pixel.paint(img, under(crown - 1, crown), NEAR_LEAF[3])
     for rx, ry, color in ((5.6, 8, STONE[1]), (4.6, 7, RAMP["moss"][0]), (3.2, 5, RAMP["moss"][1]), (1.8, 3, RAMP["moss"][3])):
         pixel.paint(img, (((XX + 0.5 - 366) / rx) ** 2 + ((YY + 0.5 - 95) / ry) ** 2 <= 1) & (YY < SEA_Y + 3), color)
@@ -102,12 +103,12 @@ def static_tide(img: np.ndarray, rng: np.random.Generator) -> None:
     """The Static Tide on the left horizon: grey water with a silent grey bank on it, edged in red."""
     s, red = RAMP["static"], RAMP["static_edge"]
     x = np.arange(W)
-    reach = 250 + 24 * np.sin(np.arange(H) * 0.9) - np.clip(np.arange(H) - SEA_Y, 0, 30) * 4.5
+    reach = 250 + 24 * steady.sin(np.arange(H) * 0.9) - np.clip(np.arange(H) - SEA_Y, 0, 30) * 4.5
     water = (XX < reach[:, None]) & (YY >= SEA_Y) & (YY < GROUND_Y - 4)
     broken = (XX > reach[:, None] - 60) & ((XX + YY * 3) % 4 < 2)
     pixel.paint(img, water & ~broken, mix(s[2], SEA[1], 0.35))
     pixel.paint(img, water & ~broken & ((XX * 3 + YY * 17) % 23 < 6) & (YY % 3 == 1), mix(s[3], SEA[0], 0.3))
-    top = SEA_Y - 2 - np.round(9 * np.clip((262 - x) / 150, 0, 1) ** 0.7 + 1.6 * np.sin(x / 9) * (x < 230) + 1.2 * np.sin(x / 3.7) * (x < 215))
+    top = SEA_Y - 2 - np.round(9 * steady.power(np.clip((262 - x) / 150, 0, 1), 0.7) + 1.6 * steady.sin(x / 9) * (x < 230) + 1.2 * steady.sin(x / 3.7) * (x < 215))
     bank = under(np.where(x < 262, top, H), SEA_Y + 1)
     pixel.paint(img, bank, mix(s[2], HAZE, 0.25))
     pixel.paint(img, bank & ~pixel.shift(bank, 0, 1), mix(s[3], HAZE, 0.35))
@@ -125,7 +126,7 @@ def reef_flat(img: np.ndarray, rng: np.random.Generator) -> None:
     u, v = (XX - 320) / (18 + 74 * near), 5.2 / (0.32 + near)
     hills = 0.65 * noise(rng, u + 20, v * 1.5 + 9) + 0.35 * noise(rng, u * 2.3 + 40, v * 3.4)
     bar = 1.15 - np.abs((XX - 318) / 262.0) ** 3 - ((YY - 190) / 64.0) ** 2 * 0.9 + 0.42 * hills
-    ground = YY >= GROUND_Y - 4 + np.round(1.5 * np.sin(XX / 17) + np.sin(XX / 5.3))
+    ground = YY >= GROUND_Y - 4 + np.round(1.5 * steady.sin(XX / 17) + steady.sin(XX / 5.3))
     tones = [mix(c[1], RAMP["deep"][3], 0.25), c[2], mix(c[2], c[3], 0.55), mix(c[3], sand[3], 0.42), mix(c[3], sand[3], 0.78)]
     for tone, least in zip(tones, (-9, -0.25, 0.18, 0.52, 0.86)):
         pixel.paint(img, ground & (bar >= least), tone)
@@ -145,7 +146,7 @@ def reef_flat(img: np.ndarray, rng: np.random.Generator) -> None:
             if t > 0.3 and b < 0.52:
                 pixel.rect(img, x + 2, y + 1, max(n - 3, 1), 1, tones[0] if b < 0.18 else c[2])
     # The swell breaks on the outer edge of the reef.
-    edge = GROUND_Y - 4 + np.round(1.5 * np.sin(np.arange(W) / 17) + np.sin(np.arange(W) / 5.3)).astype(int)
+    edge = GROUND_Y - 4 + np.round(1.5 * steady.sin(np.arange(W) / 17) + steady.sin(np.arange(W) / 5.3)).astype(int)
     for x in range(W):
         k = (x * 13 + (x // 11) * 7) % 29
         if k < 21:
@@ -210,7 +211,7 @@ def brain(w: int, h: int, ramp: list[str]) -> np.ndarray:
     pixel.paint(img, mask, ramp[2])
     pixel.paint(img, mask & (dx * 0.6 + dy * 0.8 < -0.45), ramp[3])
     pixel.paint(img, mask & (dx * 0.6 + dy * 0.4 > 0.3), ramp[1])
-    groove = np.sin(xx * 1.05 + 1.8 * np.sin(yy * 0.8 + xx * 0.2)) + np.sin(yy * 1.25 + 1.5 * np.sin(xx * 0.55)) > 0.95
+    groove = steady.sin(xx * 1.05 + 1.8 * steady.sin(yy * 0.8 + xx * 0.2)) + steady.sin(yy * 1.25 + 1.5 * steady.sin(xx * 0.55)) > 0.95
     pixel.paint(img, mask & groove & (dx * 0.6 + dy * 0.8 < 0.35), mix(ramp[1], ramp[2], 0.4))
     pixel.paint(img, mask & groove & (dx * 0.6 + dy * 0.8 >= 0.35), mix(ramp[1], ramp[0], 0.3))
     return pixel.outline(img, palette.LINE_OF, ramp[0])
@@ -220,9 +221,9 @@ def fan(w: int, h: int, ramp: list[str]) -> np.ndarray:
     """A flat sea fan with a net of holes and three ribs."""
     img = pixel.new(w, h)
     yy, xx = np.mgrid[0:h, 0:w]
-    a = np.degrees(np.arctan2(h - 1 - yy, xx + 0.5 - w / 2))
+    a = np.degrees(steady.arctan2(h - 1 - yy, xx + 0.5 - w / 2))
     r = np.hypot((xx + 0.5 - w / 2) / (w / 2 - 1), (h - 1 - yy) / (h - 2))
-    mask = (r < 0.94 + 0.06 * np.sin(np.radians(a) * 11)) & (a > 22) & (a < 158) & (yy < h - 1)
+    mask = (r < 0.94 + 0.06 * steady.sin(np.radians(a) * 11)) & (a > 22) & (a < 158) & (yy < h - 1)
     tones(mask, ramp, img)
     pixel.paint(img, mask & (r > 0.3) & (r < 0.86) & ((xx + yy) % 3 == 0) & ((xx - yy) % 3 == 0), ramp[0])
     for angle in (52, 90, 128):
@@ -234,7 +235,7 @@ def mound(img: np.ndarray, x: int, foot: int, w: int, h: int, dead: bool) -> Non
     """The old reef a group of corals grows on, just under the surface."""
     c = RAMP["shallow"]
     rock = [mix(a, c[0], 0.42) for a in (RAMP["static"] if dead else RAMP["rock"])]
-    lump = np.round(1.4 * np.sin(XX / 3.1 + x) + 1.1 * np.sin(XX / 7.3))
+    lump = np.round(1.4 * steady.sin(XX / 3.1 + x) + 1.1 * steady.sin(XX / 7.3))
     body = (((XX + 0.5 - x) / (w / 2)) ** 2 + ((YY + 0.5 - foot - lump) / h) ** 2 <= 1) & (YY <= foot + 1)
     shade = ((XX + 0.5 - x - 2) / (w * 0.56)) ** 2 + ((YY + 0.5 - foot) / max(h * 0.55, 2.5)) ** 2 <= 1
     pixel.paint(img, shade, c[1])

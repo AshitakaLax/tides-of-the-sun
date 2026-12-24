@@ -15,6 +15,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from rig import Point, Rig, between
 
 RAMP, LINE = palette.RAMPS, palette.LINE_OF
@@ -85,7 +86,7 @@ def whirl(f: Rig, cx: float, foot: float, top: float, bottom: float, width: floa
         t = (y - top) / max(bottom - top, 1)
         # Every fourth row or so a turn of the wind stands out.
         half = width / 2 * (1 - t) ** 0.75 + 0.9 + (1.1 if (y + phase * 1.6) % 5 < 1.6 and 0.1 < t < 0.85 else 0)
-        mid = cx + (foot - cx) * t + math.sin(t * 5.5 + phase) * 2.2 * t
+        mid = cx + (foot - cx) * t + steady.sin(t * 5.5 + phase) * 2.2 * t
         for x in range(round(mid - half), round(mid + half)):
             side = (x + 0.5 - mid) / half
             band = (y * 1.0 - side * 1.6 + phase * 1.6) % 5
@@ -295,7 +296,7 @@ def gull(p: Gull) -> np.ndarray:
     for i, r in enumerate(p.rings):
         for k in range(-30, 31):
             a = k / 30 * 1.1
-            x, y = hx + 7 + math.cos(a) * r, hy + 1.6 + math.sin(a) * (r + 2) * 1.3
+            x, y = hx + 7 + steady.cos(a) * r, hy + 1.6 + steady.sin(a) * (r + 2) * 1.3
             if (k + i * 5) % 15 > 2 and x < 47.4:
                 pixel.put(out, math.floor(x), math.floor(y), STATIC[3] if i % 2 else PALE)
                 pixel.put(out, math.floor(x) + 1, math.floor(y), STATIC[1])

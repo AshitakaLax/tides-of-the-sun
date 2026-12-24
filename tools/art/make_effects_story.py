@@ -7,6 +7,7 @@ import math
 import numpy as np
 
 import pixel
+import steady
 from effects import C, FX, S, around, disc, flat, frame, leaf, light, mote, petals, ring, shrink
 from palette import RAMPS
 
@@ -14,7 +15,7 @@ def front(x: float, lobe: float, phase: float) -> np.ndarray:
     """Everything left of a scalloped line near x, as a wave drawn with scissors."""
     yy, xx = np.mgrid[0:S, 0:S]
     y = yy + 0.5 + phase
-    return xx + 0.5 < x + lobe * np.abs(np.sin(y * math.pi / 14)) ** 0.7 + 2.4 * np.sin(y * 0.11)
+    return xx + 0.5 < x + lobe * steady.power(np.abs(steady.sin(y * math.pi / 14)), 0.7) + 2.4 * steady.sin(y * 0.11)
 
 
 def static_tide() -> list[np.ndarray]:
@@ -23,7 +24,7 @@ def static_tide() -> list[np.ndarray]:
     out = []
     grey = RAMPS["static"]
     yy, xx = np.mgrid[0:S, 0:S]
-    bed = ((xx + 0.5 - C) / 31) ** 2 + ((yy + 0.5 - C) / (24 + 2 * np.sin(xx * 0.32))) ** 2 <= 1
+    bed = ((xx + 0.5 - C) / 31) ** 2 + ((yy + 0.5 - C) / (24 + 2 * steady.sin(xx * 0.32))) ** 2 <= 1
     for ahead, behind in ((11, -20), (23, -20), (36, -20), (49, -20), (60, -6), (64, 13), (64, 35), (64, 53)):
         img = frame()
         for lag, lobe, phase, shade in ((0, 5, 0, grey[3]), (11, 5, 7, grey[2]), (23, 5, 2, grey[1])):
@@ -50,7 +51,7 @@ def rays(near: float, far: float, count: int, turn: float, wide: float, every: f
     mask = np.zeros((S, S), bool)
     for i in range(count):
         a = math.radians(turn + 360 * i / count)
-        c, n = math.cos(a), math.sin(a)
+        c, n = steady.cos(a), steady.sin(a)
         f = far - (far - near) * every * (i % 2)
         mask |= pixel.poly(S, S, [(C + c * near - n * wide / 2, C + n * near + c * wide / 2), (C + c * f - n * 0.5, C + n * f + c * 0.5),
                                   (C + c * f + n * 0.5, C + n * f - c * 0.5), (C + c * near + n * wide / 2, C + n * near - c * wide / 2)])

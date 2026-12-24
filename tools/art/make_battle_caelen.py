@@ -9,6 +9,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 import walker
 from fighter import GROUND, Fighter, Pose, head
 from rig import Point, add
@@ -167,7 +168,7 @@ def slash(cx: float, cy: float, r: float, start: float, stop: float) -> list[tup
         a = np.radians(start + (stop - start) * t)
         for d, color in ((0, "#ffffff"), (1, "#e4ecf0"), (2, "#ffdf8a")):
             if d <= t * 2.6:
-                out.append((cx - np.sin(a) * (r - d), cy - np.cos(a) * (r - d), color))
+                out.append((cx - steady.sin(a) * (r - d), cy - steady.cos(a) * (r - d), color))
     return out
 
 
@@ -176,7 +177,7 @@ def ring(cx: float, cy: float, rx: float, ry: float, count: int) -> list[tuple[f
     out = []
     for i in range(count):
         a = 2 * np.pi * i / count
-        out.append((cx + np.cos(a) * rx, cy + np.sin(a) * ry, ("#ffc764", "#fff6d2", "#f08c2a")[i % 3]))
+        out.append((cx + steady.cos(a) * rx, cy + steady.sin(a) * ry, ("#ffc764", "#fff6d2", "#f08c2a")[i % 3]))
     return out
 
 

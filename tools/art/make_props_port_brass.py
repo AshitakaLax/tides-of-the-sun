@@ -14,6 +14,7 @@ import numpy as np
 import critters
 import palette
 import pixel
+import steady
 from make_effects_status import HEART
 from make_props_verbena import oval, save
 from rig import Rig
@@ -98,7 +99,7 @@ def glow(img: np.ndarray, who: str, cx: float, cy: float, frame: int) -> None:
     ramp = NOTES[who]
     for k in range(4):
         a = math.radians(k * 90 + frame * 22.5)
-        x, y = round(cx + math.cos(a) * 7.4), round(cy + math.sin(a) * 7.4)
+        x, y = round(cx + steady.cos(a) * 7.4), round(cy + steady.sin(a) * 7.4)
         if 0 <= x < img.shape[1] and 0 <= y < img.shape[0] and not img[y, x, 3]:
             pixel.put(img, x, y, ramp[3 if (k + frame) % 2 else 2])
 

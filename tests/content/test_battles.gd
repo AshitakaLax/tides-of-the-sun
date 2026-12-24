@@ -47,7 +47,9 @@ const BOSSES: Array[Array] = [
 	["boss_old_clamps", FOUR, 3, 4],
 	# Tessa drops in at her own level.
 	["miniboss_magpie", FOUR, 5, 6],
-	["boss_crane_colossus", FOUR, 9, 10],
+	# Level 9 needs every enemy of the Undertow, and they can be walked around. The scripted player
+	# misses two and comes at level 8.
+	["boss_crane_colossus", FOUR, 8, 9],
 ]
 
 

@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-import math
 
 import numpy as np
 
+import steady
 from make_ellie import BODY, HEAD, INK, LEGS, SLEEVE, STAFF, TAIL
 from posing import Spot, Stage, look, save
 
@@ -116,9 +116,9 @@ def ribbon(phase: float, low: float, high: float) -> list[Spot]:
     for i in range(n):
         t = i / (n - 1)
         a = t * 7.5 + phase
-        x, y = 12 + math.sin(a) * (10.5 - 2 * t), low - t * (low - high)
-        if math.cos(a) > -0.15 and not (7 < x < 18 and 13 < y < 22):
-            out.append((x, y, GREENS[0] if math.sin(a) < 0.2 else GREENS[1]))
+        x, y = 12 + steady.sin(a) * (10.5 - 2 * t), low - t * (low - high)
+        if steady.cos(a) > -0.15 and not (7 < x < 18 and 13 < y < 22):
+            out.append((x, y, GREENS[0] if steady.sin(a) < 0.2 else GREENS[1]))
             if 0.12 < t < 0.9:
                 out.append((x, y + 1, GREENS[3]))
     return sorted(out, key=lambda spot: spot[2] != GREENS[3])

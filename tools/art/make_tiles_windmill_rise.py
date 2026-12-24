@@ -12,6 +12,7 @@ import numpy as np
 import make_props_verbena as props
 import palette
 import pixel
+import steady
 from houses import LINE, RAMP, ROOF, House, blend
 from make_tiles_verbena import shadow, stones
 from tiles import Page
@@ -46,8 +47,8 @@ def sails(f: House, cx: float, cy: float, angle: float) -> np.ndarray:
     dx, dy = f.xx + 0.5 - cx, f.yy + 0.5 - cy
     for k in range(4):
         a = math.radians(angle + 90 * k)
-        out = dx * math.cos(a) + dy * math.sin(a)
-        over = -dx * math.sin(a) + dy * math.cos(a)
+        out = dx * steady.cos(a) + dy * steady.sin(a)
+        over = -dx * steady.sin(a) + dy * steady.cos(a)
         cloth = (out >= 9) & (out < 36) & (over >= 0.8) & (over < 10.5)
         pixel.paint(img, cloth, c[3])
         pixel.paint(img, cloth & (over > 6.6), c[2])
@@ -78,7 +79,7 @@ def windmill(angle: float, shut: bool = False) -> np.ndarray:
     pixel.paint(stone, disc & ~pixel.disc(f.w, f.h, 22, 118, 7.4), r[1])
     for k in range(6):
         a = math.radians(k * 60 + 15)
-        pixel.paint(stone, f.stroke((23 + math.cos(a) * 3, 119 + math.sin(a) * 3), (23 + math.cos(a) * 6, 119 + math.sin(a) * 6)), r[1])
+        pixel.paint(stone, f.stroke((23 + steady.cos(a) * 3, 119 + steady.sin(a) * 3), (23 + steady.cos(a) * 6, 119 + steady.sin(a) * 6)), r[1])
     pixel.paint(stone, pixel.disc(f.w, f.h, 23, 119, 1.8), r[0])
     layers += [f.window(36, 82, 8, 11, frame="cream"), f.shut_door(33, 100, "paint_teal", 23, 14, "wood") if shut else f.open_door(33, 100, "green", 23), f.steps(31, 121, 18, "rock"), f.lantern(48, 103), f.layer(stone),
                f.grid(SACK, SACK_INK, 57, 115), f.grid(SACK, SACK_INK, 50, 117)]
@@ -287,7 +288,7 @@ def pumpkins_spiral() -> np.ndarray:
     def at(t: float) -> tuple[float, float]:
         a = t * turns * 2 * math.pi - 0.9
         r = 1 + 27 * t
-        return cx + math.cos(a) * r, cy + math.sin(a) * r * 0.74
+        return cx + steady.cos(a) * r, cy + steady.sin(a) * r * 0.74
 
     spots, last = [], None
     for i in range(3000):

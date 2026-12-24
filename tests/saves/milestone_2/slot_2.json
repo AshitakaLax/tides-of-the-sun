@@ -1,0 +1,201 @@
+{
+	"bag": {
+		"gear": {},
+		"items": {
+			"it_aloe_salve": 3,
+			"it_cove_stew": 1,
+			"it_smoke_shell": 2,
+			"it_storm_broth": 1
+		},
+		"key_items": [
+			"sun_shield",
+			"core_verbena",
+			"tide_compass",
+			"compass_chain",
+			"core_port_brass"
+		],
+		"marks": 1952
+	},
+	"dials": {
+		"canal_water": 1,
+		"gear_1": 1,
+		"gear_2": 1,
+		"gear_3": 1,
+		"night": 0
+	},
+	"flags": [
+		"wild_call_awake",
+		"game_started",
+		"static_seen",
+		"gran_quieted",
+		"compass_points",
+		"pier_saved",
+		"caelen_joined",
+		"shield_glow_1",
+		"siphon_seen",
+		"core_verbena_awake",
+		"kindled_verbena",
+		"gran_cured",
+		"voice_verbena",
+		"core_verbena_lent",
+		"port_brass_open",
+		"magpie_beaten",
+		"tessa_joined",
+		"corin_joined",
+		"core_port_brass_awake",
+		"kindled_port_brass",
+		"voice_port_brass",
+		"core_port_brass_lent",
+		"siphons_linked",
+		"windrunner_gained",
+		"ship_paddle_engine",
+		"corin_ship_story"
+	],
+	"map": "map_windrunner_deck",
+	"party": [
+		{
+			"gear": {
+				"armor": "cove_tunic",
+				"weapon": "lantern_branch"
+			},
+			"hp": 63,
+			"id": "ellie",
+			"level": 10,
+			"mp": 10,
+			"xp": 428
+		},
+		{
+			"gear": {
+				"armor": "compass_rose_harness",
+				"weapon": "good_teeth"
+			},
+			"hp": 96,
+			"id": "champ",
+			"level": 10,
+			"mp": 2,
+			"xp": 428
+		},
+		{
+			"gear": {
+				"armor": "harbor_coat",
+				"weapon": "dockside_hooks"
+			},
+			"hp": 90,
+			"id": "corin",
+			"level": 10,
+			"mp": 3,
+			"xp": 305
+		},
+		{
+			"gear": {
+				"armor": "sun_crest_cuirass",
+				"weapon": "squires_sunguard"
+			},
+			"hp": 135,
+			"id": "caelen",
+			"level": 10,
+			"mp": 4,
+			"xp": 444
+		},
+		{
+			"gear": {
+				"armor": "bell_and_star_vest",
+				"weapon": "courier_ribbon"
+			},
+			"hp": 129,
+			"id": "tessa",
+			"level": 10,
+			"mp": 39,
+			"xp": 305
+		},
+		{
+			"gear": {
+				"armor": "sunstone_harness",
+				"weapon": "better_teeth"
+			},
+			"hp": 221,
+			"id": "sophie",
+			"level": 10,
+			"mp": 17,
+			"xp": 428
+		}
+	],
+	"playtime": 50.451475291659,
+	"quest_steps": {},
+	"saved_at": "2026-12-24 15:18:11",
+	"spawn": "camp",
+	"used": [
+		"b01_open",
+		"brush_north",
+		"brush_south",
+		"brush_middle",
+		"beat:en_tide_slime",
+		"b02_beach",
+		"siro_quiet_first",
+		"wren_met",
+		"b02_gran",
+		"b02_skiff_left",
+		"b03_pier",
+		"cave_steps",
+		"beat:en_stray_crab_bot",
+		"enc_vc_04@14,16",
+		"enc_vc_04@15,11",
+		"gallery_enter",
+		"beat:en_grey_gull",
+		"enc_vc_05@19,30",
+		"moss_1",
+		"enc_vc_05@15,21",
+		"moss_2",
+		"beat:en_wind_imp",
+		"enc_vc_06@25,19",
+		"moss_3",
+		"enc_vc_05@26,12",
+		"ch_vc_04",
+		"enc_vc_06@25,9",
+		"shell_lantern_seen",
+		"well_enter",
+		"clamps_met",
+		"beat:boss_old_clamps",
+		"b04_outside",
+		"b05_home",
+		"first_sailing",
+		"b06_arrive",
+		"b06_snatch",
+		"compass_gone",
+		"b06_plaza",
+		"b06_magpie",
+		"beat:miniboss_magpie",
+		"b07_tower",
+		"tower_hatch",
+		"b07_cellar",
+		"beat:en_rogue_parrot",
+		"beat:en_neon_moth",
+		"enc_pb_03@11,8",
+		"enc_pb_03@12,16",
+		"enc_pb_03@21,6",
+		"b07_gears",
+		"beat:en_gear_mite",
+		"enc_pb_04@24,35",
+		"enc_pb_04@9,23",
+		"enc_pb_04@40,11",
+		"enc_pb_04@18,5",
+		"b07_canal",
+		"enc_pb_05@10,23",
+		"enc_pb_05@22,18",
+		"beat:en_bandit_bruiser",
+		"beat:en_dock_bandit",
+		"enc_pb_06@16,3",
+		"b07_chalk",
+		"looters_met",
+		"enc_pb_06@30,5",
+		"canal_supper",
+		"b07_well",
+		"beat:boss_crane_colossus",
+		"b08_spit",
+		"b08_gullrest",
+		"b08_yard",
+		"b08_berth",
+		"canvas_off"
+	],
+	"version": 1
+}

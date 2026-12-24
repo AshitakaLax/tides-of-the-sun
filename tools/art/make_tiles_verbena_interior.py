@@ -8,6 +8,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 import tiles
 from houses import LINE, RAMP, ROOF, House, blend
 from make_tiles_lantern_cove import glow
@@ -441,7 +442,7 @@ def grindstone() -> np.ndarray:
     pixel.paint(stone, side & (f.xx < 26), r[2])
     pixel.paint(stone, side & (f.xx < 13), r[3])
     pixel.paint(stone, lid, r[3])
-    a = np.degrees(np.arctan2((f.yy + 0.5 - 12) * 3, f.xx + 0.5 - 23))
+    a = np.degrees(steady.arctan2((f.yy + 0.5 - 12) * 3, f.xx + 0.5 - 23))
     pixel.paint(stone, lid & (np.mod(a, 45) < 9), r[2])
     pixel.paint(stone, lid & (f.xx + f.yy * 2 < 38) & (np.mod(a, 45) >= 9), r[4])
     hopper = f.cloth([(14, 1), (32, 1), (27, 10), (19, 10)], "wood", folds=[((20, 2), (21, 9)), ((26, 2), (25, 9))])
@@ -761,7 +762,7 @@ def lamp_window() -> np.ndarray:
         pixel.rect(view, x, y, 4, 1, s[3])
     g = RAMP["leaf"]
     for x in range(26, 54):
-        top = 15 - round(4 * math.sin((x - 26) / 28 * math.pi) + (x % 7 == 3))
+        top = 15 - round(4 * steady.sin((x - 26) / 28 * math.pi) + (x % 7 == 3))
         pixel.rect(view, x, top, 1, 16 - top, g[2])
         pixel.put(view, x, top, g[3])
     pixel.rect(view, 24, 16, 32, 1, RAMP["sand"][3])

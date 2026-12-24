@@ -10,6 +10,7 @@ from __future__ import annotations
 import numpy as np
 
 import pixel
+import steady
 from scenery import H, W, bands, bushes, cumulus, facets, ridge, under
 
 SEA_Y = 134
@@ -112,7 +113,7 @@ def cliff(img: np.ndarray, rng: np.random.Generator) -> None:
         pixel.put(img, x, y + 1, MOSS[1])
     for i, (y, w) in enumerate(((153, 20), (155, 16), (157, 18), (160, 12), (163, 14), (167, 8), (171, 9))):
         dash(img, cx - w // 2 + (i % 3) * 3 - 3, y, w, MOSS[1] if i % 2 else MOSS[0])
-    green = under(top - 2, top + 12 + 4 * np.sin(np.arange(W) / 9))
+    green = under(top - 2, top + 12 + 4 * steady.sin(np.arange(W) / 9))
     green &= xx < 205
     pixel.paint(img, green, LEAF[1])
     bushes(img, green, top, rng, LEAF, 170, (3.0, 6.5))
@@ -249,12 +250,12 @@ def village(img: np.ndarray, rng: np.random.Generator) -> None:
     # The lighthouse on its headland, at the near end of the bay.
     crown = ridge([(405, 157), (409, 148), (416, 141), (428, 138), (444, 139), (456, 146), (468, 157)], 0.8, rng)
     facets(img, under(crown, 158), 404, 470, 158, rng, ROCK, FOAM)
-    grass = under(crown - 1, crown + 3 + np.round(np.sin(np.arange(W) / 2.3)))
+    grass = under(crown - 1, crown + 3 + np.round(steady.sin(np.arange(W) / 2.3)))
     pixel.paint(img, grass, LEAF[2])
     pixel.paint(img, under(crown - 1, crown + 1), LEAF[3])
     pixel.grid(img, 423, 110, LIGHT, COT)
     # The beach, then cottages on stilts with their feet in the shallows.
-    shore = np.round(156 + 3 * np.sin(np.arange(W) / 23) + np.where(np.arange(W) < 470, (470 - np.arange(W)) * 0.1, 0))
+    shore = np.round(156 + 3 * steady.sin(np.arange(W) / 23) + np.where(np.arange(W) < 470, (470 - np.arange(W)) * 0.1, 0))
     beach = under(shore - 7, shore) & (xx > 452)
     pixel.paint(img, beach, SAND[1])
     pixel.paint(img, beach & under(shore - 7, shore - 3), SAND[2])
@@ -395,7 +396,7 @@ def blades(frames: int = 4) -> np.ndarray:
     for f in range(frames):
         for arm in range(4):
             a = np.radians(arm * 90 + f * 90 / frames + 12)
-            ux, uy = np.sin(a), -np.cos(a)
+            ux, uy = steady.sin(a), -steady.cos(a)
             px, py = -uy, ux
             sail = [(c + ux * r + px * s, c + uy * r + py * s) for r, s in ((3.5, 0.2), (13.4, 0.2), (13.4, 4.0), (4.5, 3.2))]
             spar = [(c + ux * r + px * s, c + uy * r + py * s) for r, s in ((0, -0.7), (14.2, -0.7), (14.2, 0.6), (0, 0.6))]
