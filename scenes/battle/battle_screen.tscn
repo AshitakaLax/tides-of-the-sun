@@ -97,9 +97,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -160.0
-offset_top = -160.0
-offset_right = 40.0
-offset_bottom = -2.0
+offset_top = -236.0
+offset_right = 28.0
+offset_bottom = -76.0
 
 [node name="Lines" type="VBoxContainer" parent="Safe/Menu/List"]
 layout_mode = 2
@@ -116,7 +116,7 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 1
 
 [node name="About" type="Label" parent="Safe/Menu/List/Lines"]
-custom_minimum_size = Vector2(180, 24)
+custom_minimum_size = Vector2(160, 24)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.66, 0.7, 0.78, 1)
 autowrap_mode = 2

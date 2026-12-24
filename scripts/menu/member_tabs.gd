@@ -28,4 +28,7 @@ static func make(shown: PartyMember, chosen: Callable) -> MemberTabs:
 ## Puts the focus back on a member after the page was built again.
 static func focus_in(page: MenuPage, member: PartyMember) -> void:
 	var row := page.get_child(0) as MemberTabs
+	# A list of the page may have opened in the meantime.
+	if row == null:
+		return
 	(row.get_child(GameSession.party.members.find(member)) as Button).grab_focus()

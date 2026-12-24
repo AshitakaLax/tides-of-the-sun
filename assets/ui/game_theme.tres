@@ -69,6 +69,27 @@ texture_margin_top = 4.0
 texture_margin_right = 4.0
 texture_margin_bottom = 5.0
 
+[sub_resource type="StyleBoxFlat" id="scroll_track"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.0588235, 0.105882, 0.2, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="scroll_grabber"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.647059, 0.415686, 0.156863, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.972549, 0.85098, 0.439216, 1)
+anti_aliasing = false
+
 [resource]
 default_font = ExtResource("1")
 default_font_size = 11
@@ -94,3 +115,8 @@ SaveSlot/styles/focus = SubResource("slot_focus")
 SaveSlot/styles/hover = SubResource("slot")
 SaveSlot/styles/normal = SubResource("slot")
 SaveSlot/styles/pressed = SubResource("slot_focus")
+VScrollBar/styles/grabber = SubResource("scroll_grabber")
+VScrollBar/styles/grabber_highlight = SubResource("scroll_grabber")
+VScrollBar/styles/grabber_pressed = SubResource("scroll_grabber")
+VScrollBar/styles/scroll = SubResource("scroll_track")
+VScrollBar/styles/scroll_focus = SubResource("scroll_track")

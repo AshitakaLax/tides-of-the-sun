@@ -18,6 +18,8 @@ static func wanted() -> bool:
 
 
 func take() -> void:
+	# Never touch the saves of whoever plays here.
+	GameSession.save_dir = "user://screenshot_saves"
 	# The rows of a phone: 32 on most, 36 with a dense display.
 	ScreenFit.forced_row = _option("row").to_int()
 	await _open(_option("shot"))
@@ -67,7 +69,8 @@ func _live_beats() -> void:
 		GameSession.used[name] = true
 
 
-## `--page=gear` shows that page of the menu, and `--shop=<id>` a shop.
+## `--page=gear` shows that page of the menu, `--press=5` presses its sixth button, and `--shop=<id>`
+## shows a shop.
 func _open_overlay(screen: String) -> void:
 	var world := _main.find_child("WorldScreen", true, false) as WorldScreen
 	GameSession.bag.earn(240)
@@ -82,13 +85,21 @@ func _open_overlay(screen: String) -> void:
 			menu.show_page(_option("page"))
 			await _main.get_tree().process_frame
 			menu._enter_page()
+			if _option("press") != "":
+				for i: int in _option("press").to_int():
+					menu.get_viewport().gui_get_focus_owner().find_next_valid_focus().grab_focus()
+				(menu.get_viewport().gui_get_focus_owner() as Button).pressed.emit()
+				await _main.get_tree().process_frame
 		"shop":
 			world.open_shop(_option("shop"))
 		"save":
+			for slot: String in ["slot_1", "slot_3"]:
+				GameSession.save(slot)
 			world.open_save()
 
 
 ## `--shot=battle --fight=enc_vc_05 --background=sea_cave_mouth --party=ellie,champ --wait=6`
+## `--show=` opens the `ability` or `item` list, or the window after a `won` or `lost` battle.
 func _open_battle() -> void:
 	_live_beats()
 	var battle := WorldScreen.BATTLE.instantiate() as BattleScreen
@@ -101,7 +112,15 @@ func _open_battle() -> void:
 		group.enemy = _option("fight")
 		groups.append(group)
 	battle.start(groups, {"background": _option("background")})
+	match _option("show"):
+		"won":
+			battle._summary.show_reward({"xp": 46, "marks": 24, "drops": {"it_mango": 1}, "leveled": PackedStringArray(["champ", "caelen"])})
+		"lost":
+			battle._summary.ask_again()
 	await _main.get_tree().create_timer(_option("wait").to_float()).timeout
+	if ["ability", "item"].has(_option("show")):
+		battle._menu._on_command(_option("show"))
+		await _main.get_tree().process_frame
 
 
 ## `--shot=map --map=map_lantern_cove --at=30,20 --beats=b01,b02 --quests=sq_x=2`: a place as it

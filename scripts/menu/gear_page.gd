@@ -15,6 +15,8 @@ func build() -> void:
 		_build_choices()
 		return
 	add_child(MemberTabs.make(_member, func(member: PartyMember) -> void:
+		if _slot != "":
+			return
 		_member = member
 		rebuild()
 		MemberTabs.focus_in(self, member)))
