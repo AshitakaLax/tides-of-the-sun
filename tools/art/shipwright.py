@@ -174,13 +174,15 @@ class Yard(House):
     def barnacles(self, img: np.ndarray, spots: list[tuple[int, int, int]], seed: int = 0) -> None:
         """Barnacles and a little dry weed on wood that was once under water. A spot is x, y, reach."""
         b, g = RAMP["bleached"], RAMP["olive"]
+        solid = img[..., 3] == 255
         for i, (cx, cy, reach) in enumerate(spots):
-            luck = chance(self.xx, self.yy, seed + i)
             near = np.hypot(self.xx - cx, (self.yy - cy) * 1.7)
-            solid = img[..., 3] == 255
-            pixel.paint(img, solid & (near < reach) & (luck < 80), b[4])
-            pixel.paint(img, solid & (near < reach) & (luck > 80) & (luck < 120), b[1])
-            pixel.paint(img, solid & (near < reach + 1) & (luck > 226), g[2])
+            weed = solid & (near < reach + 1) & (chance(self.xx, self.yy // 3, seed + i + 40) < 34)
+            pixel.paint(img, weed, blend(b[1], g[1], 0.6))
+            shell = solid & (near < reach) & (chance(self.xx // 2, self.yy // 2, seed + i) < 70) & (self.xx % 2 + self.yy % 2 < 2)
+            pixel.paint(img, shell, b[3])
+            pixel.paint(img, shell & (self.xx % 2 == 0) & (self.yy % 2 == 0), b[4])
+            pixel.paint(img, solid & pixel.shift(shell, 0, 1) & ~shell, b[1])
 
     # Openings ------------------------------------------------------------------------------------
 

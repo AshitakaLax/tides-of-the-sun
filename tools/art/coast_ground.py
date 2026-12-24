@@ -63,30 +63,36 @@ ROAD = [
 
 
 def copper(variant: int) -> np.ndarray:
-    """A cliff of copper-red layers. The layers meet at the sides of every variant, so that a face of
-    any width can be built. Green streaks where the copper has bled out."""
+    """A cliff of copper-red rock: broad beds with thin dark seams between them, split by long cracks.
+    The beds meet at the sides of every variant, so that a face of any width can be built. In one of
+    the six the copper has bled out green."""
     r, v = RAMP["copper_rock"], RAMP["verdigris"]
     img = flat(r[2])
-    lines = ([0, 0, 0, 1, 1, 1, 0, 0, 0, 0, -1, -1, -1, 0, 0, 0], [0, 0, 1, 1, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0, 0, 0],
-             [0, 0, 0, 0, -1, -1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0], [0, 0, 0, 1, 1, 0, 0, -1, -1, 0, 0, 0, 1, 0, 0, 0])[variant]
-    # First row and shade of each layer: a lit ledge, its face, and the dark crack under it.
-    soft, warm = palette.mix(r[2], r[3], 0.5), palette.mix(r[1], r[2], 0.5)
-    layers = [(0, r[4]), (1, r[3]), (3, soft), (5, r[1]), (6, r[3]), (7, soft), (9, r[2]), (10, warm), (11, r[0]), (12, r[3]), (13, r[2]), (15, r[1])]
+    waves = ([0, 0, 1, 1, 1, 0, 0, 0, -1, -1, -1, 0, 0, 0, 0, 0], [0, 0, 0, -1, -1, -1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+             [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, -1, -1, 0, 0, 0, 0])
+    line = waves[variant % 3]
+    soft, warm, low = palette.mix(r[2], r[3], 0.55), palette.mix(r[1], r[2], 0.55), palette.mix(r[1], r[2], 0.25)
+    # First row and shade: a broad bed, a thin one set back, a middle one.
+    beds = [(0, r[4]), (1, r[3]), (2, soft), (5, r[2]), (7, warm), (8, r[0]), (9, low), (10, r[1]), (11, r[3]), (12, soft), (14, warm), (15, r[1])]
     for x in range(T):
-        for i, (top, shade) in enumerate(layers):
-            low = layers[i + 1][0] if i + 1 < len(layers) else T
-            for y in range(top, low):
-                pixel.put(img, x, (y + lines[x]) % T, shade)
-    # Upright cracks break the layers into blocks.
-    for x, y0, n in (((4, 1, 4), (11, 6, 5)), ((8, 1, 4), (2, 6, 5), (13, 12, 3)), ((12, 1, 4), (6, 7, 4)), ((3, 6, 5), (10, 1, 4), (7, 12, 3)))[variant]:
-        for y in range(y0, y0 + n):
-            pixel.put(img, x, (y + lines[x]) % T, r[1] if y < y0 + n - 1 else r[0])
-            pixel.put(img, x + 1, (y + lines[x]) % T, r[4] if y % 3 else r[3])
-    if variant == 2:
-        for x, y0, n in ((3, 6, 8), (4, 6, 6), (5, 7, 3), (9, 0, 5)):
+        for i, (top, shade) in enumerate(beds):
+            for y in range(top, beds[i + 1][0] if i + 1 < len(beds) else T):
+                pixel.put(img, x, (y + line[x]) % T, shade)
+    cracks = (((5, 1, 7), (13, 11, 4)), ((9, 1, 7),), ((3, 1, 7), (11, 11, 4)), ((12, 1, 7), (6, 11, 4)), ((2, 11, 4), (7, 1, 4)), ((10, 1, 7),))[variant]
+    for x, y0, n in cracks:
+        for i in range(n):
+            px = x - i // 3
+            pixel.put(img, px, (y0 + i + line[px]) % T, r[1] if i < n - 1 else r[0])
+            pixel.put(img, px + 1, (y0 + i + line[px]) % T, r[4] if i % 3 else r[3])
+    # Chips on the ledges.
+    for x, y in (((9, 4), (2, 13)), ((3, 5), (13, 3)), ((8, 3), (6, 13)), ((4, 4), (14, 13)), ((13, 5), (11, 13)), ((3, 3), (14, 12)))[variant]:
+        pixel.put(img, x, y, r[1])
+        pixel.put(img, x + 1, y, r[1])
+        pixel.put(img, x, y + 1, r[3])
+    if variant == 5:
+        for x, y0, n in ((4, 3, 5), (5, 3, 3), (4, 11, 4), (14, 12, 2)):
             for y in range(y0, y0 + n):
-                pixel.put(img, x, y, v[2] if (x + y) % 3 else v[3])
-        pixel.put(img, 3, 14, v[1])
+                pixel.put(img, x, y, palette.mix(v[2], r[2], 0.25) if (x + y) % 3 else palette.mix(v[3], r[3], 0.3))
     return img
 
 
@@ -99,12 +105,12 @@ def boards(variant: int) -> np.ndarray:
         x = i * 4
         pixel.rect(img, x, 0, 4, T, tones[i])
         pixel.rect(img, x, 0, 1, T, b[3] if i != 3 else palette.mix(b[3], b[4], 0.5))
-        pixel.rect(img, x + 3, 0, 1, T, palette.mix(b[0], b[1], 0.35))
+        pixel.rect(img, x + 3, 0, 1, T, palette.mix(b[0], b[1], 0.6))
         grain = (i * 5 + variant * 3) % 11
         pixel.rect(img, x + 1 + (i + variant) % 2, grain, 1, 4, palette.mix(b[1], b[2], 0.3))
     for x in (1, 6, 9, 14):  # nails, always in the same rows
-        pixel.put(img, x, 3, b[0])
-        pixel.put(img, x, 11, b[0])
+        pixel.put(img, x, 3, palette.mix(b[0], b[1], 0.7))
+        pixel.put(img, x, 11, palette.mix(b[0], b[1], 0.7))
     if variant == 1:  # a worn hole and a crack
         pixel.rect(img, 5, 6, 2, 2, b[0])
         pixel.put(img, 6, 8, b[1])
@@ -186,4 +192,4 @@ def under_boards(water: str):
 
 land.CALM_GRASS = marked("grass", 2, [(4, 6, BLADE), (12, 12, "1")])
 land.CALM_ROAD = marked("road", 2, [(4, 7, "1"), (11, 10, "3")])
-land.limestone = copper
+land.limestone = lambda number: copper((0, 1, 2, 3, 4, 0, 1, 5)[number % 8])

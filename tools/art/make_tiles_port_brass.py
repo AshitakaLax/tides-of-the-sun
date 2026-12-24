@@ -280,7 +280,7 @@ def wreck_hollow() -> np.ndarray:
     pixel.paint(mouth, ring & (angle % 15 < 1.8), r[1])
     pixel.paint(mouth, ring & (xx > cx + 6) & (angle % 15 >= 1.8), blend(r[2], r[1], 0.45))
     # Snapped board ends stand out around the mouth.
-    snapped = [f.limb([(cx - 28, 34), (cx - 34, 27)], [3, 1.6], "bleached"), f.limb([(cx - 17, 16), (cx - 21, 8)], [3, 1.6], "bleached"),
+    snapped = [f.limb([(cx - 24, 34), (cx - 33, 25)], [3.4, 1.6], "bleached"), f.limb([(cx - 14, 18), (cx - 23, 7)], [3.4, 1.6], "bleached"),
                f.limb([(cx + 6, 8), (cx + 8, 1)], [3, 1.6], "bleached")]
     pixel.paint(mouth, (yy >= 60) & (np.abs(xx + 0.5 - cx) < 20), RAMP["gold_sand"][1])
     pixel.paint(mouth, (yy >= 61) & (np.abs(xx + 0.5 - cx) < 17), RAMP["gold_sand"][2])
@@ -365,34 +365,34 @@ def fence() -> np.ndarray:
 
 
 def stone_wall(ends: str) -> np.ndarray:
-    """Dry stones without mortar, three tiles long. `ends` says which side has an end of its own."""
+    """Field stones laid without mortar, three tiles long. `ends` says which side has an end of its own."""
     w = 48
     img = pixel.new(w, 16)
-    r = RAMP["copper_rock"]
-    x = 0
-    for row, (y, tall, start) in enumerate(((2, 4, 0), (6, 5, -3), (11, 5, -6))):
-        x, k = start, row * 3
-        while x < w:
-            wide = (6, 9, 7, 8, 5, 10)[k % 6]
-            tone = (r[3], blend(r[3], r[2], 0.5), r[2], blend(r[3], r[4], 0.4), blend(r[2], RAMP["rock"][2], 0.5))[(k * 3 + row) % 5]
-            pixel.rect(img, x, y, wide - 1, tall - 1, tone)
-            pixel.rect(img, x, y, wide - 1, 1, r[4] if row == 0 else r[3])
-            pixel.rect(img, x, y + tall - 2, wide - 1, 1, r[1])
-            pixel.rect(img, x + wide - 1, y, 1, tall, r[0])
-            pixel.rect(img, x, y + tall - 1, wide, 1, r[0])
-            x += wide
-            k += 1
-    pixel.rect(img, 0, 1, w, 1, r[0])
-    for x, y in ((9, 5), (10, 5), (30, 10), (31, 10), (22, 5)):
-        pixel.put(img, x, y, RAMP["macchia"][3])
-    if "l" in ends:
-        img[:, 0] = 0
-        img[1:3, 1] = 0
-        pixel.rect(img, 1, 3, 1, 12, r[0])
-    if "r" in ends:
-        img[:, w - 1] = 0
-        img[1:3, w - 2] = 0
-        pixel.rect(img, w - 2, 3, 1, 12, r[0])
+    r, c = RAMP["rock"], RAMP["copper_rock"]
+    yy, xx = np.mgrid[0:16, 0:w]
+    pixel.rect(img, 0, 3, w, 12, r[0])
+    # center, half width, half height of every stone; those that cross an end come back on the other side
+    stones_ = [(4, 11.6, 4.6, 3.2), (13, 12.2, 4.8, 2.6), (22, 11.4, 4.4, 3.4), (31, 12.2, 5, 2.6), (40, 11.6, 4.4, 3.2),
+               (0, 7, 4.2, 2.6), (9, 7.2, 4.6, 2.4), (18, 6.8, 4.4, 2.6), (27, 7.4, 4.6, 2.2), (36, 7, 4.6, 2.6), (44.6, 7.6, 3.6, 2.2),
+               (5, 3.6, 4.8, 2.2), (14, 3.2, 4.4, 2.2), (22.6, 3.8, 4.4, 2), (32, 3.4, 5.2, 2.2), (41.4, 3.6, 4.6, 2.2)]
+    for i, (cx, cy, rx, ry) in enumerate(stones_):
+        tone = [r[2], r[3], blend(r[2], c[2], 0.55), r[2], blend(r[3], c[3], 0.5)][i * 7 % 5]
+        for off in (-w, 0, w):
+            dx, dy = (xx + 0.5 - cx - off) / rx, (yy + 0.5 - cy) / ry
+            m = np.abs(dx) ** 2.6 + np.abs(dy) ** 2.6 <= 1
+            pixel.paint(img, m, tone)
+            pixel.paint(img, m & ~pixel.shift(m, 1, 1), blend(tone, r[4], 0.6))
+            pixel.paint(img, m & ~pixel.shift(m, -1, -1), blend(tone, r[1], 0.6))
+    for x, y in ((9, 9), (10, 9), (17, 10), (30, 9), (31, 10), (32, 9), (45, 10), (3, 14), (4, 14), (26, 14), (27, 14), (28, 14)):
+        pixel.put(img, x, y, RAMP["macchia"][3 if x % 2 else 2])
+    solid = img[..., 3] > 0
+    pixel.paint(img, ~solid & pixel.shift(solid, 0, -1), r[0])
+    for side, x in (("l", 0), ("r", w - 1)):
+        if side in ends:
+            step = 1 if x == 0 else -1
+            img[:, x] = 0
+            img[:4, x + step] = 0
+            pixel.paint(img, (xx == x + step) & (img[..., 3] > 0), r[0])
     return img
 
 
@@ -943,7 +943,7 @@ def horizon() -> np.ndarray:
     pixel.paint(img, water & (dash > 246) & (yy % 2 == 0), sea[1])
     pixel.paint(img, water & (np.abs(xx - 150 - (yy - line) * 0.3) < 3 + (yy - line) * 0.7) & (dash < 90) & (yy % 2 == 1), "#f6efc9")
     # Sails.
-    for x, y, tall, color in ((92, 44, 7, "#fffaf0"), (102, 43, 5, "#fbe17c"), (250, 47, 9, "#f5a37c"), (546, 46, 8, "#fffaf0"), (566, 43, 5, "#fffaf0"), (28, 52, 11, "#fffaf0")):
+    for x, y, tall, color in ((92, 44, 7, "#fffaf0"), (102, 43, 5, "#fbe17c"), (232, 47, 9, "#f5a37c"), (546, 46, 8, "#fffaf0"), (566, 43, 5, "#fffaf0"), (28, 52, 11, "#fffaf0")):
         for k in range(tall):
             pixel.rect(img, x, y - tall + k, 1 + k * 2 // 3, 1, color)
         pixel.rect(img, x - 2, y, tall // 2 + 5, 1, "#4d3b45")
@@ -973,8 +973,8 @@ def build() -> Page:
     page.ground("road", coast.ROAD)
     page.new_row()
     page.ground("pier", [coast.boards(v) for v in (0, 0, 3, 0, 1, 0, 2, 3, 0, 0, 4, 0)])
-    page.ground("cliff", [coast.copper(v) for v in range(4)])
     page.new_row()
+    page.ground("cliff", [coast.copper(v) for v in (0, 1, 2, 3, 4, 0, 1, 5)])
     page.ground("cliff_top", coast.CLIFF_TOP)
     page.ground("stairs", [land.steps()])
     page.ground("thicket", land.THICKET)
@@ -989,7 +989,7 @@ def build() -> Page:
     page.edge("cliff/grass", land.cliff_foot("grass"))
     page.edge("cliff/sand", land.cliff_foot("sand"))
     page.edge("pier/shallow", coast.boardwalk_side)
-    for other in ("deep", "sand", "grass"):
+    for other in ("deep", "sand", "grass", "road"):
         page.same_edge("pier/" + other, "pier/shallow")
     page.edge("shallow/pier", coast.under_boards("shallow"), 4)
     page.edge("deep/pier", coast.under_boards("deep"), 4)

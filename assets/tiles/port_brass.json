@@ -6,10 +6,10 @@
   "grass": {"at": [4, 1], "count": 5},
   "road": {"at": [9, 1], "count": 4},
   "pier": {"at": [0, 2], "count": 12},
-  "cliff": {"at": [12, 2], "count": 4},
-  "cliff_top": {"at": [0, 3], "count": 3},
-  "stairs": {"at": [3, 3], "count": 1},
-  "thicket": {"at": [4, 3], "count": 4}
+  "cliff": {"at": [0, 3], "count": 8},
+  "cliff_top": {"at": [8, 3], "count": 3},
+  "stairs": {"at": [11, 3], "count": 1},
+  "thicket": {"at": [12, 3], "count": 4}
  },
  "edges": {
   "shallow/deep": {"at": [0, 4], "frames": 4},
@@ -26,6 +26,7 @@
   "pier/deep": {"at": [0, 49]},
   "pier/sand": {"at": [0, 49]},
   "pier/grass": {"at": [0, 49]},
+  "pier/road": {"at": [0, 49]},
   "shallow/pier": {"at": [0, 52], "frames": 4},
   "deep/pier": {"at": [0, 64], "frames": 4}
  },
