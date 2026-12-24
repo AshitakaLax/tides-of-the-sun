@@ -21,6 +21,10 @@ const SURROUND: Dictionary[String, Color] = {
 	# Gullrest's small maps lie in the harbor.
 	"port_brass": Color("#2C7DA0"),
 }
+## Under the open sky the ground goes on past the edge of a map that is narrower than the widest
+## display, so nobody sees where it ends. It is only drawn: nobody can go there.
+const OUTDOORS: PackedStringArray = ["verbena_cay", "port_brass"]
+const WIDEST: int = 40
 const FOOTING: Dictionary[String, String] = {
 	"sand": "s", "grass": "g", "road": "g", "cliff_top": "g", "pier": "w", "floor": "w", "rug": "w",
 	"ladder": "w", "stairs": "t", "cave_floor": "t", "shallow": "~", "cobble": "t", "paving": "t", "deck": "w",
@@ -36,6 +40,8 @@ var _masks: Array[int] = []
 var _failed: bool = false
 ## Which look of the canal is being drawn, or empty while the rest of the ground is.
 var _level: String = ""
+## Columns that are drawn beyond each side of the map.
+var _apron: int = 0
 
 
 ## Returns false when something is wrong with a map or a sheet.
@@ -131,10 +137,11 @@ func _draw_ground(text: RefCounted) -> TileMapLayer:
 	var layer := TileMapLayer.new()
 	layer.name = "Ground"
 	layer.tile_set = _tile_set(family)
+	_apron = maxi(0, ceili((WIDEST - text.size().x) / 2.0)) if OUTDOORS.has(family) else 0
 	for y: int in text.size().y:
-		for x: int in text.size().x:
+		for x: int in range(-_apron, text.size().x + _apron):
 			var cell := Vector2i(x, y)
-			if (text.ground(cell) == "canal" and not text.levels.is_empty()) != (_level != ""):
+			if (_ground(text, cell) == "canal" and not text.levels.is_empty()) != (_level != ""):
 				continue
 			var at := _tile_for(text, sheet, cell)
 			if at.x >= 0:
@@ -142,8 +149,20 @@ func _draw_ground(text: RefCounted) -> TileMapLayer:
 	return layer
 
 
+func _inside(text: RefCounted, cell: Vector2i) -> bool:
+	return text.inside(Vector2i(_column(text, cell.x), cell.y)) and cell.x >= -_apron and cell.x < text.size().x + _apron
+
+
+func _ground(text: RefCounted, cell: Vector2i) -> String:
+	return text.ground(Vector2i(_column(text, cell.x), cell.y))
+
+
+func _column(text: RefCounted, x: int) -> int:
+	return clampi(x, 0, text.size().x - 1)
+
+
 func _tile_for(text: RefCounted, sheet: Dictionary, cell: Vector2i) -> Vector2i:
-	var ground: String = text.ground(cell)
+	var ground: String = _ground(text, cell)
 	if ground == "nothing":
 		return Vector2i(-1, -1)
 	if _level != "":
@@ -155,8 +174,8 @@ func _tile_for(text: RefCounted, sheet: Dictionary, cell: Vector2i) -> Vector2i:
 	# The neighbor that this ground lies on: the one with an edge that touches it most.
 	var beside: Dictionary[String, int] = {}
 	for step: Vector2i in AROUND:
-		if text.inside(cell + step):
-			var other: String = text.ground(cell + step)
+		if _inside(text, cell + step):
+			var other: String = _ground(text, cell + step)
 			if sheet["edges"].has("%s/%s" % [ground, other]):
 				beside[other] = beside.get(other, 0) + 1
 	if beside.is_empty():
@@ -165,7 +184,7 @@ func _tile_for(text: RefCounted, sheet: Dictionary, cell: Vector2i) -> Vector2i:
 		return b if beside[b] > beside[a] else a)
 	var mask := 0
 	for i: int in AROUND.size():
-		var there: String = text.ground(cell + AROUND[i]) if text.inside(cell + AROUND[i]) else ground
+		var there: String = _ground(text, cell + AROUND[i]) if _inside(text, cell + AROUND[i]) else ground
 		# A wall has a rim toward everything it borders on, not only toward what it touches most.
 		if there != under and not (WALLS.has(ground) and beside.has(there)):
 			mask |= 1 << i
@@ -180,7 +199,7 @@ func _tile_for(text: RefCounted, sheet: Dictionary, cell: Vector2i) -> Vector2i:
 func _face_of(text: RefCounted, sheet: Dictionary, cell: Vector2i, ground: String) -> String:
 	for depth: int in 2:
 		var below := cell + Vector2i(0, depth + 1)
-		if text.inside(below) and text.ground(below) != ground and text.ground(below) != "nothing":
+		if _inside(text, below) and _ground(text, below) != ground and _ground(text, below) != "nothing":
 			var name: String = ground + ["_foot", "_face"][depth]
 			return name if sheet["tiles"].has(name) else ""
 	return ""
