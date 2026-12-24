@@ -10,6 +10,8 @@ const PARTY_SPOTS: Array[Vector2] = [Vector2(196, 145), Vector2(228, 152), Vecto
 const DOG_PILE := "res://assets/characters/%s/special_join_dog_pile.png"
 ## Partners whom the picture of a Sea-Sync shows by itself, so nobody is seen twice.
 const IN_THE_EFFECT: Dictionary = {"zoomies": ["tessa", "champ"], "dino_stampede": ["sophie"]}
+## Whoever is called has a voice of their own.
+const CRIES: Dictionary[String, String] = {"dino_call_raptor": "raptor", "dino_call_triceratops": "dino_roar", "dino_stampede": "dino_roar"}
 ## Seconds that one frame of an effect lasts when it fills the whole screen.
 const WHOLE_SECONDS: float = 0.1
 const CARGO := "res://assets/enemies/boss_crane_colossus_cargo.png"
@@ -479,7 +481,9 @@ func _show_effect(id: String, target: Fighter, target_kind: String, element: Str
 	var path := "res://assets/effects/%s.png" % id
 	if hurry or not ResourceLoader.exists(path):
 		return
-	if element != "":
+	if CRIES.has(id):
+		Sound.play(CRIES[id])
+	elif element != "":
 		Sound.play("element_" + element)
 	if EffectSprite.frame_of(load(path) as Texture2D) == EffectSprite.WHOLE_SCREEN:
 		var whole := EffectSprite.new()

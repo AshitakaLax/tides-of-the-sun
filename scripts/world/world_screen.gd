@@ -20,6 +20,8 @@ const RUN_SPEED: float = 120.0
 const FOOT := Vector2(5, 3)
 const FOLLOW_STEPS: int = 9
 const SMELL_CELLS: int = 9
+## What a lever sounds like, by the first word of its dial.
+const TURNS: Dictionary[String, String] = {"wheel": "water_wheel", "mirror": "mirror_turn"}
 const TALKABLE: PackedStringArray = ["person", "chest", "prop", "look", "save", "lever", "vault"]
 const TALK_THROUGH: PackedStringArray = ["counter"]
 ## How much color the Static has taken, by map or by island: a condition and a share. The first that
@@ -561,13 +563,20 @@ func _use_lever(thing: MapThing) -> void:
 	unlock()
 
 
+## How many seed pods the light has woken here.
+func _open_pods() -> int:
+	return map.things.filter(func(thing: MapThing) -> bool:
+		return thing.present and thing.id.begins_with("pod_") and thing.is_in_state("open")).size()
+
+
 ## Sets a dial, and lets the map answer: wheels swing the other way, water rises or falls.
 func turn(dial: String, value: int) -> void:
 	var before: int = GameSession.dials.get(dial, 0)
 	if dial == map.level_dial:
 		Sound.play("valve")
 	elif map.things.any(func(thing: MapThing) -> bool: return thing.kind == "lever" and thing.words["dial"] == dial):
-		Sound.play("lever")
+		Sound.play(TURNS.get(dial.get_slice("_", 0), "lever") as String)
+	var open := _open_pods()
 	GameSession.dials[dial] = value
 	if dial == map.level_dial and value != before and not player.hurry:
 		Sound.play("water_level")
@@ -575,6 +584,8 @@ func turn(dial: String, value: int) -> void:
 		await get_tree().create_timer(0.7).timeout
 		shake = 0.0
 	refresh()
+	if _open_pods() > open:
+		Sound.play("pod_open")
 	if dial == map.level_dial and party.any(func(walker: Walker) -> bool: return not _fits(walker.position)):
 		gather(leader().position, leader().facing)
 

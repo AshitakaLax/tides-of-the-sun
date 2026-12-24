@@ -524,3 +524,70 @@ on look map_fernhollow fern_curtain
   say kate thoughtful There's nothing behind there.
   say ellie neutral Kate.
   say kate neutral There's nothing behind there *yet*.
+
+// ----- The Cloud Stair ---------------------------------------------------------------------
+
+event stair_wheel
+on look map_cloud_stair lift_wheel
+if core_mistwood_lent
+  say - - *The big wheel of the lift goes round and round. It squeaks at one place, once in every turn, and the basket seems to wait for it.*
+
+event stair_wheel_before
+on look map_cloud_stair lift_wheel
+  say - - *The wheel of a lift. It stands still. Moss has begun to grow on the lowest spoke, as if to say that it can wait.*
+
+event stair_arch
+on look map_cloud_stair arch_carving
+  say - - *Carved into the old arch are people with buckets, all in a row, each handing one to the next. The last one gives his to a flower.*
+
+event stair_west
+on look map_cloud_stair view_west
+  say - - *Treetops, and then mist, and then, very small, a jetty with a very small ship. One can just see the laundry.*
+
+event stair_water
+on look map_cloud_stair falling_water
+  say - - *The water falls so far that it forgets that it was water. What gets to the bottom is a cloud.*
+
+event stair_east
+on look map_cloud_stair view_east
+if core_mistwood_awake
+  say - - *Below lies the forest, and there is a thread of light in it, going from the temple to every house. It does not flicker.*
+
+event stair_east_before
+on look map_cloud_stair view_east
+  say - - *Below lies the forest, and there is a thread of light in it, going from the temple to every house. It flickers like somebody trying to remember a word.*
+
+event stair_lift_down
+on leave map_cloud_stair lift
+  if used:lift_thanked again
+  use lift_thanked
+  say tessa huge_grin It's *open!* There isn't any *side!* This is the best thing on the whole island!
+  say caelen embarrassed Knees bent. Back straight.
+  say kate eyes_shut_laugh *Thank you, basket!*
+  say sophie side_eye *Sophie sits down in the middle of the basket. It is now a somewhat lower basket.*
+  call lift_down
+  end
+  label again
+  say - - *"Thank you," says everybody to the basket.*
+  call lift_down
+
+event lift_down
+on call
+  sound basket_lift
+  fade out 0.8
+  wait 0.6
+  goto map_fernhollow from_lift
+
+event hollow_lift_up
+on leave map_fernhollow lift
+  ask - - *The basket creaks, and looks as if it had been expecting somebody.*
+  option up Up to the Cloud Stair
+  option stay Stay down here
+  label up
+  say - - *"Thank you," says everybody to the basket.*
+  sound basket_lift
+  fade out 0.8
+  wait 0.6
+  goto map_cloud_stair from_lift
+  end
+  label stay
