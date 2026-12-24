@@ -43,11 +43,13 @@ prop gear_rack 1 8 3 1 gear_rack
 flat lamp_1 9 1 1 2 pod_lamp
 flat lamp_1_light 9 1 1 2 pod_lamp_light:steady
 flat window_art 10 1 2 2 window
+look window 10 2 2 1
 flat chart_art 12 1 2 2 leaf_chart
 look leaf_chart 12 2 2 1
 flat care_art 14 1 2 2 care_shelf
 look care_shelf 14 2 2 1
-flat fern 16 1 1 2 hanging_fern
+flat fern_art 16 1 1 2 hanging_fern
+look hanging_fern 16 2 1 1
 prop screen 12 6 2 1 clinic_screen
 prop cot 15 5 2 1 clinic_cot
 prop seedlings 2 11 4 1 seedling_table

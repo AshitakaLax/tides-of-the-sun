@@ -180,16 +180,6 @@ def pod_light(state: str, frame: int) -> np.ndarray:
     return f.raw([f.rays(8, 15.5, 7.4, frame, CYAN[2]), pod(f, 4, 9, True)])
 
 
-def pod_string(lit: bool, frame: int = 0) -> np.ndarray:
-    """A cable that hangs in two bows, with three pods on it."""
-    f = Room(4, 2)
-    spots = ((8, 7), (28, 10), (48, 7))
-    if lit:
-        return f.raw([f.merge([f.rays(x + 4, y + 6.5, 7.4, (frame + k) % 4, CYAN[2]), pod(f, x, y, True)]) for k, (x, y) in enumerate(spots)])
-    cable = f.limb([(0, 3), (12, 8), (22, 7), (32, 11), (42, 7), (52, 8), (63, 3)], [1.4] * 7, "jungle_bark")
-    return f.end([cable] + [pod(f, x, y) for x, y in spots])
-
-
 # Plants in every state of care -----------------------------------------------------------------------
 
 CLAY = RAMP["roof"]
@@ -404,7 +394,7 @@ def drawing_pile(tall: bool) -> np.ndarray:
         dx = (0, 1, 0, -1, 1, 0, 2, 1, 0)[k]
         layers.append(f.paint((2 + dx, 28 - k * 2, 11, 2, SHEET[k % 2]), (2 + dx, 29 - k * 2, 11, 1, SHEET[2]), line=k % 3 == 0))
     top = 28 - (n - 1) * 2 - 6
-    return f.end(layers + [sketch(f, 2 + (0 if tall else 0), top, 12, 8, 3 if tall else 11)], (10, 30, 7, 1.6))
+    return f.end(layers + [sketch(f, 2, top, 12, 8, 3 if tall else 11)], (10, 30, 7, 1.6))
 
 
 def drawings_floor(first: int) -> np.ndarray:
@@ -943,10 +933,10 @@ def hammock(ramp: list[str], sag: int, guest: bool = False) -> np.ndarray:
     fringe = f.dots([(x, y + 14 + x % 4 // 2, CREAM[3]) for x in range(17, 32, 2)])
     layers = [post(3, -20), post(45, 200), cords]
     if guest:
-        s = RAMP["skin_brown"]
+        s = RAMP["skin_tan"]
         body = f.fill((f.oval(22, y + 4, 12, 4.4), BLUE[2]), (f.oval(20, y + 2.6, 8, 2), BLUE[3]))
-        hat = f.merge([f.fill((f.oval(14, y - 3.4, 4, 3.8), REED[3]), (f.oval(14, y - 3.4, 4, 3.8) & (f.xx > 15), REED[2])), f.paint((10, y - 2, 8, 2, HEARTH[2])), f.fill((f.oval(14, y + 0.6, 7.4, 1.8), REED[3]), (f.oval(14, y + 1.4, 7, 1), REED[1]))])
-        feet = f.merge([f.paint((x, y - 5 + k, 3, 8, s[2]), (x, y - 5 + k, 1, 8, s[3]), (x, y - 5 + k, 3, 1, s[3])) for k, x in enumerate((32, 36))])
+        hat = f.merge([f.paint((12, y - 8, 7, 5, REED[3]), (17, y - 8, 2, 5, REED[2]), (12, y - 5, 7, 2, RED[2])), f.paint((7, y - 3, 17, 2, REED[4]), (8, y - 1, 15, 1, REED[2]))])
+        feet = f.merge([f.paint((x, y - 5 + k, 3, 8, s[2]), (x, y - 5 + k, 1, 8, s[3]), (x, y - 5 + k, 3, 1, s[3])) for k, x in enumerate((31, 35))])
         layers += [feet, body, hat]
     else:
         layers.append(f.paint((10, y - 1, 8, 4, "#fffaf0"), (10, y + 2, 8, 1, CREAM[1])))
@@ -1007,9 +997,9 @@ def key_board() -> np.ndarray:
 def sleep_steps(back: bool) -> np.ndarray:
     """Chalk round two bare feet. By day Oriel draws in where the night went: there, and thank goodness, back."""
     f = Room(1, 1)
-    foot = "c.c.c\n.c.c.\n.ccc.\nccccc\n.ccc.\n..cc.\n.ccc.\n.ccc."
+    foot = "cc.c..\ncc...c\n......\n.cccc.\n.cccc.\n..ccc.\n..cc..\n.ccc..\n.cc..."
     ink = {"c": "#fffaf0" if not back else CYAN[3]}
-    left, right = f.grid(foot, ink, 2, 7, line=False), pixel.flip(f.grid(foot, ink, 2, 0, line=False))
+    left, right = pixel.flip(f.grid(foot, ink, 8, 7, line=False)), f.grid(foot, ink, 9, 0, line=False)
     img = f.merge([left, right])
     return img[::-1].copy() if back else img
 
@@ -1117,7 +1107,7 @@ def long_table() -> np.ndarray:
         # A mallet, a trowel, three chisels in order, a brush, a level, shears, a saw, a lantern, a bucket of pegs.
         stick((10, 14), (18, 10), 1.8), f.paint((16, 6, 6, 6, WOOD[1]), (16, 6, 6, 1, WOOD[3])),
         f.fill((f.shape([(27, 7), (36, 10), (27, 14)]), STEEL[2]), (f.shape([(27, 7), (36, 10), (27, 10)]), STEEL[3])), stick((24, 10), (27, 10), 2.4, "rust"),
-        *[f.merge([f.paint((44 + k * 5, 6, 2, 5, STEEL[2]), (44 + k * 5, 6, 1, 5, STEEL[3])), f.paint((44 + k * 5, 11, 2, 5, (RED, BLUE, FERN)[k][2]))]) for k in range(3)],
+        *[f.merge([f.paint((44 + k * 5, 6, 2, 5, STEEL[2]), (44 + k * 5, 6, 1, 5, STEEL[3])), f.paint((44 + k * 5, 11, 2, 5, HEARTH[1]), (44 + k * 5, 11, 1, 5, HEARTH[2]))]) for k in range(3)],
         f.merge([f.paint((66, 9, 9, 3, WOOD[1]), (66, 9, 9, 1, WOOD[3])), f.paint((66, 12, 9, 3, CREAM[3]), *[(x, 13, 1, 2, CREAM[1]) for x in (67, 69, 71, 73)])]),
         f.merge([f.paint((82, 9, 16, 4, BRASS[2]), (82, 9, 16, 1, BRASS[4])), f.paint((88, 10, 4, 2, CYAN[3]), (90, 10, 1, 2, "#ffffff"), line=False)]),
         f.limb([(104, 7), (112, 12)], [1.8, 1.8], "steel"), f.limb([(104, 13), (112, 8)], [1.8, 1.8], "steel"), f.fill((f.oval(115, 8, 2.6, 2) & ~f.oval(115, 8, 1.2, 0.8), RED[2]), (f.oval(115, 13, 2.6, 2) & ~f.oval(115, 13, 1.2, 0.8), RED[2])),
@@ -1182,39 +1172,38 @@ def mending_bench() -> np.ndarray:
 
 
 def mended_carving(kind: str) -> np.ndarray:
-    """A stone from the temple, whole again. The seams are bronze, and nobody hides them."""
+    """A stone from the temple, whole again and waiting on its trestle. The seams are bronze, and nobody hides them."""
     f = Room(2, 2)
     s = STONE
-    block = f.box(3, 5, 26, 24)
-    img = f.fill((block, s[3]), (block & (f.xx < 5), s[4]), (block & (f.yy < 7), s[4]), (block & (f.xx > 26), s[2]), (block & (f.yy > 26), s[2]))
-    dark, light = s[1], s[4]
-    art = pixel.new(f.w, f.h)
+    block = f.box(3, 2, 24, 21)
+    side = f.fill((f.box(27, 3, 3, 21) | f.box(5, 23, 25, 1), s[1]), line=True)
+    img = f.fill((block, s[3]), (block & (f.xx < 5), s[4]), (block & (f.yy < 4), s[4]), (block & (f.yy > 21), s[2]))
+    trestle = f.paint((5, 23, 3, 8, WOOD[2]), (5, 23, 1, 8, WOOD[4]), (24, 23, 3, 8, WOOD[1]), (2, 23, 28, 2, WOOD[3]), (2, 23, 28, 1, WOOD[4]), (7, 28, 18, 1, WOOD[1]))
+    dark = s[1]
+    art, seam = pixel.new(f.w, f.h), pixel.new(f.w, f.h)
     if kind == "sun":  # two halves of one sun, and the hands that hold them
-        disc, core = f.oval(16, 14, 7, 6.4), f.oval(16, 14, 4, 3.6)
+        disc, core = f.oval(15, 10, 6, 5.4), f.oval(15, 10, 3.6, 3.2)
         pixel.paint(art, disc & ~core, dark)
-        pixel.paint(art, core & (f.xx != 15) & (f.xx != 16), AMBER[2])
+        pixel.paint(art, core & (f.xx != 14) & (f.xx != 15), AMBER[2])
         for k in range(10):
-            x, y = 16 + float(steady.cos(k * 0.6283 + 0.3)) * 9.4, 14 + float(steady.sin(k * 0.6283 + 0.3)) * 8.2
-            pixel.rect(art, int(x), int(y), 1, 1, dark)
-        for side in (-1, 1):
-            for x, y in ((9, 21), (8, 20), (7, 19), (6, 18), (8, 22), (9, 23), (10, 24), (7, 21), (6, 20), (8, 23), (11, 24)):
-                pixel.put(art, x if side < 0 else 31 - x, y, dark)
-    else:  # a boat on three waves
-        for x, y, n in ((9, 16, 14), (10, 17, 12), (11, 18, 10)):
+            pixel.put(art, int(15 + float(steady.cos(k * 0.6283 + 0.3)) * 8.4), int(10 + float(steady.sin(k * 0.6283 + 0.3)) * 7), dark)
+        for x, y in ((9, 16), (8, 15), (7, 14), (6, 13), (8, 17), (9, 18), (10, 19), (7, 16), (6, 15), (11, 19)):
+            pixel.put(art, x, y, dark)
+            pixel.put(art, 29 - x, y, dark)
+        spots = ((5, 7), (6, 8), (7, 8), (8, 9), (9, 9), (10, 10), (11, 11), (12, 12), (13, 13), (13, 14), (14, 15), (15, 16), (16, 17), (17, 17), (18, 18), (19, 19), (20, 20), (21, 21))
+    else:  # a boat on two waves
+        for x, y, n in ((8, 12, 14), (9, 13, 12), (10, 14, 10)):
             pixel.rect(art, x, y, n, 1, dark)
-        for k in range(8):
-            pixel.rect(art, 16, 8 + k, k + 1, 1, dark if k == 7 else blend(s[3], dark, 0.45))
-        pixel.rect(art, 15, 7, 1, 9, dark)
-        for y in (21, 24):
-            for x in range(6, 26):
+        for k in range(7):
+            pixel.rect(art, 15, 4 + k, k + 1, 1, dark if k == 6 else blend(s[3], dark, 0.45))
+        pixel.rect(art, 14, 4, 1, 8, dark)
+        for y in (16, 19):
+            for x in range(5, 25):
                 pixel.put(art, x, y + (x // 2 % 3 == 1), dark)
-    seam = pixel.new(f.w, f.h)
-    spots = ((5, 11), (6, 12), (7, 12), (8, 13), (9, 13), (10, 14), (11, 15), (12, 16), (13, 17), (13, 18), (14, 19), (15, 20), (16, 21), (17, 21), (18, 22), (19, 23), (20, 24), (21, 25), (21, 26)) if kind == "sun" else (
-        (22, 6), (21, 7), (21, 8), (20, 9), (20, 10), (21, 11), (22, 12), (23, 13), (24, 14), (25, 14), (26, 15), (27, 15))
+        spots = ((21, 3), (20, 4), (20, 5), (19, 6), (19, 7), (20, 8), (21, 9), (22, 10), (23, 10), (24, 11), (25, 11), (26, 12))
     for x, y in spots:
         pixel.put(seam, x, y, BRASS[3])
-    _ = light
-    return f.end([img, f.layer(art, line=False), f.layer(seam, line=False), f.paint((3, 25, 5, 3, MOSS[2]), (3, 25, 4, 1, MOSS[3]), line=False)])
+    return f.end([trestle, side, img, f.layer(art, line=False), f.layer(seam, line=False), f.paint((3, 2, 5, 2, MOSS[2]), (3, 2, 4, 1, MOSS[3]), line=False)], (17, 30.4, 15, 1.4))
 
 
 def string_board() -> np.ndarray:
@@ -1240,19 +1229,26 @@ def tall_stool() -> np.ndarray:
 
 def core_stand(state: str) -> np.ndarray:
     """Two stone hands, held out. `empty` they wait, `core` they carry the Amber Core and do not close."""
-    f = Room(2, 2)
-    s = STONE
-    foot = f.paint((8, 22, 16, 8, s[2]), (8, 22, 16, 1, s[4]), (8, 23, 3, 7, s[3]), (21, 23, 3, 7, s[1]), (5, 28, 22, 3, s[2]), (5, 28, 22, 1, s[4]), (5, 30, 22, 1, s[1]), (14, 24, 4, 3, s[0]), (15, 25, 2, 1, CYAN[3]))
-    left = f.merge([f.limb([(13, 23), (8, 18), (5, 11)], [5, 4, 2.4], "temple_stone"), f.limb([(9, 18), (9, 12)], [2.4, 1.8], "temple_stone")])
-    right = f.merge([f.limb([(19, 23), (24, 18), (27, 11)], [5, 4, 2.4], "temple_stone"), f.limb([(23, 18), (23, 12)], [2.4, 1.8], "temple_stone")])
-    palm = f.fill((f.oval(16, 21, 7, 2.6), s[3]), (f.oval(16, 20.4, 5, 1.4), s[4]))
-    moss = f.paint((6, 27, 4, 2, MOSS[2]), (6, 27, 3, 1, MOSS[3]), (22, 29, 4, 1, MOSS[2]), line=False)
+    f = Room(3, 2)
+    s = [STONE[0], STONE[2], STONE[3], STONE[4]]
+    foot = f.paint((15, 24, 18, 7, s[2]), (15, 24, 18, 1, s[3]), (15, 25, 3, 6, s[3]), (30, 25, 3, 6, s[1]), (11, 28, 26, 3, s[2]), (11, 28, 26, 1, s[3]), (11, 30, 26, 1, s[1]), (22, 25, 4, 3, s[0]), (23, 26, 2, 1, CYAN[3]))
+    moss = f.paint((12, 28, 5, 2, MOSS[2]), (12, 28, 4, 1, MOSS[3]), (31, 29, 4, 1, MOSS[2]), line=False)
+
+    def hand(flip: int) -> tuple[np.ndarray, np.ndarray]:
+        x = lambda v: v if not flip else 47 - v
+        part = lambda *points, wide=3.0: f.layer(f.tone(f.limb_mask([(x(a), b) for a, b in points], [wide] * len(points)), s))
+        fingers = [part((12, 19), (6, 15), (4, 10), wide=2.6), part((13, 17), (9, 11), (8, 5), wide=2.6), part((15, 17), (13, 10), (13, 4), wide=2.6), part((17, 18), (17, 12), (18, 7), wide=2.6)]
+        palm = part((13, 20), (19, 23), wide=8.0)
+        thumb = part((18, 21), (21, 19), (22, 16), wide=2.8)
+        return f.merge(fingers), f.merge([palm, thumb])
+
+    (behind, before), (behind_2, before_2) = hand(0), hand(1)
     core = []
     if state == "core":
-        gem = f.shape([(16, 2), (22, 8), (21, 17), (16, 21), (11, 17), (10, 8)])
-        fern = f.grid("..k..\nk.k.k\n.kkk.\n..k..\nk.k.k\n.kkk.\n..k..", {"k": AMBER[1]}, 14, 8, line=False)
-        core = [f.fill((gem, AMBER[2]), (gem & (f.xx < 15) & (f.yy < 14), AMBER[3]), (gem & (f.xx > 18) & (f.yy > 10), AMBER[1]), (f.shape([(16, 3), (19, 7), (16, 9), (12, 7)]), AMBER[4])), fern]
-    return f.end([foot, moss, palm, *core, left, right], (18, 30.6, 13, 1.4))
+        gem = f.shape([(24, 0), (31, 7), (30.4, 17), (24, 22), (17.6, 17), (17, 7)])
+        fern = f.grid("..k..\nk.k.k\n.kkk.\n..k..\nk.k.k\n.kkk.\n..k..", {"k": AMBER[1]}, 22, 8, line=False)
+        core = [f.fill((gem, AMBER[2]), (gem & (f.xx < 23) & (f.yy < 14), AMBER[3]), (gem & (f.xx > 26) & (f.yy > 10), AMBER[1]), (f.shape([(24, 2), (27, 6), (24, 8), (20, 6)]), AMBER[4])), fern]
+    return f.end([foot, moss, behind, behind_2, *core, before, before_2], (26, 30.6, 15, 1.4))
 
 
 def core_light(frame: int) -> np.ndarray:
@@ -1260,18 +1256,15 @@ def core_light(frame: int) -> np.ndarray:
     f = Room(4, 3)
     cx, cy = 32, 27
     d = np.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
-    a = np.mod(np.degrees(steady.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx)) + 360, 360)
-    reach = (17, 19, 21, 19)[frame]
     img = pixel.new(f.w, f.h)
-    beam = np.mod(a + 11, 45) < 9
-    pixel.paint(img, beam & (d > 12) & (d < reach) & ((f.xx + f.yy) % 2 == 0), AMBER[3])
-    pixel.paint(img, (d > 11) & (d < 13 + frame % 3) & ((f.xx * 5 + f.yy * 9) % 11 == 0), AMBER[4])
+    wide = (0, 1, 2, 1)[frame]
+    pixel.paint(img, (d > 13) & (d < 17 + wide) & ((f.xx * 5 + f.yy * 9) % 11 == 0), AMBER[4])
+    pixel.paint(img, (d > 17) & (d < 23 + wide) & ((f.xx * 5 + f.yy * 9) % 17 == 0), AMBER[3])
     for k in range(5):  # sparks that rise
-        x, y = 18 + k * 7, 40 - (frame * 3 + k * 5) % 24
+        x, y = 16 + k * 8, 34 - (frame * 6 + k * 9) % 32
         pixel.put(img, x, y, AMBER[4])
         pixel.put(img, x, y + 1, AMBER[2])
-    heart = f.shape([(cx, cy - 6), (cx + 3, cy - 1), (cx, cy + 5), (cx - 3, cy - 1)])
-    pixel.paint(img, heart, AMBER[4])
+    pixel.paint(img, f.shape([(cx - 1, cy - 8), (cx + 1.6, cy - 4), (cx - 1, cy), (cx - 3.6, cy - 4)]), AMBER[4])
     return img
 
 
@@ -1309,8 +1302,8 @@ def two_hands_banner() -> np.ndarray:
 def ask_sign() -> np.ndarray:
     """ASK FIRST. It does not say whom."""
     f = Room(2, 2)
-    cords = f.fill((f.stroke((8, 10), (16, 4)) | f.stroke((24, 10), (16, 4)), CANVAS[3]))
-    return f.end([cords, f.paint((3, 9, 26, 16, WOOD[3]), (3, 9, 26, 1, WOOD[4]), (3, 24, 26, 1, WOOD[1]), (28, 9, 1, 16, WOOD[1])), f.words("ASK", 11, 11, JUNGLE[0]), f.words("FIRST", 6, 17, JUNGLE[0]), f.paint((15, 3, 2, 2, BRASS[3]))])
+    return f.end([f.paint((14, 17, 4, 13, WOOD[2]), (14, 17, 1, 13, WOOD[4]), (9, 28, 14, 3, WOOD[2]), (9, 28, 14, 1, WOOD[4])), f.paint((3, 3, 26, 16, WOOD[3]), (3, 3, 26, 1, WOOD[4]), (3, 18, 26, 1, WOOD[1]), (28, 3, 1, 16, WOOD[1])),
+                  f.words("ASK", 11, 5, JUNGLE[0]), f.words("FIRST", 6, 11, JUNGLE[0])], (18, 30.4, 10, 1.4))
 
 
 def root_lamps(lit: bool, frame: int = 0) -> np.ndarray:
@@ -1326,12 +1319,16 @@ def root_lamps(lit: bool, frame: int = 0) -> np.ndarray:
 
 
 def buckets() -> np.ndarray:
-    """Large, medium, small. The cloths over them are folded in three, as the rota says."""
+    """Large, medium, small. The cloths over their rims are folded in three, as the rota says."""
     f = Room(3, 1)
     layers = []
-    for x, w, h, c in ((2, 14, 10, HEARTH), (19, 12, 9, TEAL), (34, 10, 7, ORCHID)):
-        y = 14 - h
-        layers.append(f.merge([f.paint((x, y, w, h, IRON[2]), (x, y, 2, h, IRON[3]), (x + w - 2, y, 2, h, IRON[1]), (x, y, w, 1, STEEL[3]), (x, y + 3, w, 1, IRON[1])), f.paint((x + 3, y - 1, w - 7, h - 3, c[2]), (x + 3, y - 1, w - 7, 1, c[3]), (x + 3, y + h - 5, w - 7, 1, CREAM[3]))]))
+    for x, w, top, c in ((1, 14, 5, HEARTH), (18, 12, 7, TEAL), (33, 10, 8, ORCHID)):
+        body = f.shape([(x, top), (x + w, top), (x + w - 2, 15), (x + 2, 15)])
+        rim, cx = f.oval(x + w / 2, top, w / 2, 2), x + w / 2
+        grip = f.oval(cx, top, w / 2 - 0.6, top - 0.6) & ~f.oval(cx, top, w / 2 - 1.6, top - 1.6) & (f.yy < top)
+        layers.append(f.fill((grip, IRON[2]), line=False))
+        layers.append(f.fill((body, STEEL[2]), (body & (f.xx < x + w * 0.35), STEEL[3]), (body & (f.xx > x + w * 0.7), STEEL[1]), (body & (f.yy == 12), IRON[1]), (rim, STEEL[4]), (f.oval(cx, top, w / 2 - 1.4, 1.1), "#4f8f90")))
+        layers.append(f.paint((x + 3, top, 4, 6, c[2]), (x + 3, top, 1, 6, c[3]), (x + 3, top + 4, 4, 1, CREAM[3])))
     return f.end(layers, (25, 14.6, 22, 1.2))
 
 
@@ -1347,16 +1344,17 @@ def shoe_row() -> np.ndarray:
 
 
 def tea_brazier(frame: int) -> np.ndarray:
-    """A kettle over a dish of coals. The meeting lasts as long as the tea, and the tea lasts as long as the meeting."""
+    """A kettle on a dish of coals. The meeting lasts as long as the tea, and the tea lasts as long as the meeting."""
     f = Room(2, 2)
-    dish = f.drum(16, 22, 11, 3.4, 6, "temple_stone", "#3a1722")
-    coals = f.dots([(9 + k * 2, 22 + k % 2, (HEARTH[2], AMBER[3], HEARTH[2], RED[2])[(k + frame) % 4]) for k in range(7)])
-    tripod = f.fill((f.stroke((16, 2), (6, 27)) | f.stroke((16, 2), (26, 27)), IRON[1]))
-    kettle = f.fill((f.oval(16, 15, 6, 4.6), RAMP["copper"][2]), (f.oval(14.4, 13.6, 3, 2), RAMP["copper"][3]), (f.oval(16, 15, 6, 4.6) & (f.yy > 17), RAMP["copper"][1]))
-    spout = f.limb([(21, 14), (25, 11)], [2.4, 1.8], "copper")
-    handle = f.fill((f.stroke((12, 11), (16, 7)) | f.stroke((20, 11), (16, 7)), IRON[2]))
-    steam = f.dots([(26 + (frame + k) % 2, 8 - (frame + k * 3) % 8, "#fffaf0") for k in range(3)])
-    return f.end([tripod, dish, f.layer(coals, line=False), handle, kettle, spout, f.paint((15, 9, 2, 2, BRASS[3])), f.layer(steam, line=False)], (18, 30, 12, 1.4))
+    dish = f.drum(16, 20, 12, 4, 8, "temple_stone", "#3a1722", (5,), "copper")
+    coals = f.dots([(8 + k * 2, 20 + k % 3, (HEARTH[2], AMBER[3], HEARTH[2], RED[2])[(k + frame) % 4]) for k in range(9)])
+    body = f.oval(16, 14, 7.4, 5.6)
+    copper = RAMP["copper"]
+    kettle = f.fill((body, copper[2]), (body & (f.yy > 16), copper[1]), (f.oval(13.6, 12, 3.4, 2), copper[3]))
+    handle = f.paint((10, 2, 12, 1, IRON[3]), (9, 3, 1, 8, IRON[2]), (22, 3, 1, 8, IRON[1]), line=False)
+    steam = f.dots([(27 + (frame + k) % 2, 8 - (frame * 2 + k * 3) % 9, "#fffaf0") for k in range(3)])
+    lid = f.paint((13, 8, 7, 2, copper[3]), (15, 6, 3, 2, BRASS[3]))
+    return f.end([dish, f.layer(coals, line=False), handle, f.limb([(22, 13), (27, 9)], [2.8, 2], "copper"), kettle, lid, f.layer(steam, line=False)], (18, 30, 13, 1.4))
 
 
 def cloud_wisp(frame: int) -> np.ndarray:
@@ -1395,8 +1393,6 @@ def furnish(page: Page) -> None:
     for kind in ("happy", "fine", "thirsty", "mended", "new", "cactus", "orchid"):
         put("plant_" + kind, plant(kind))
     page.new_row()
-    put("pod_string_light", *[pod_string(True, k) for k in range(4)], frames=4, glow=True)
-    put("pod_string", pod_string(False))
     put("doormat", doormat(1))
     put("doormat_wide", doormat(2))
     put("door_posts", door_posts())

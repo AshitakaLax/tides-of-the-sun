@@ -143,7 +143,7 @@ def stone_face(variant: int) -> np.ndarray:
     pixel.rect(img, 0, 5, T, 11, blend(r[2], r[3], 0.35))
     pixel.rect(img, 15, 5, 1, 11, r[1])
     pixel.rect(img, 0, 5, 1, 11, r[3])
-    pixel.grid(img, 3, 5, list(CARVINGS.values())[variant], {"o": blend(r[2], r[1], 0.8), "x": blend(r[3], r[4], 0.7)})
+    pixel.grid(img, 3, 5, list(CARVINGS.values())[variant], {"o": r[1], "x": blend(r[3], r[4], 0.8)})
     for x, n, h in (((1, 4, 1), (11, 3, 2)), ((8, 5, 1),), ((3, 2, 2), (4, 5, 1)), ((12, 3, 1),), ((0, 2, 1), (6, 3, 2)))[variant]:
         pixel.rect(img, x, 1, n, h, MOSS[2])
         pixel.rect(img, x, 1, n - 1, 1, MOSS[3])
