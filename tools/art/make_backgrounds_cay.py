@@ -390,7 +390,344 @@ def grape(img: np.ndarray, x: int, y: int, scale: float, rng: np.random.Generato
             pixel.grid(img, int(x + dx + (k % 3) * 2 - (k > 4)), int(y + dy + k // 3 * 3), "aa\nab", {"a": "#a573ad", "b": "#6d3f78"})
 
 
-SCENES = {"verbena_hill_road": verbena_hill_road, "verbena_north_path": verbena_north_path}
+# Caves ---------------------------------------------------------------------------------------------
+
+CAVE, TOP, POOL, FLOOR = (RAMP[n] for n in ("cave", "cave_top", "cave_pool", "cave_floor"))
+
+
+def tinted(ramp: list[str], color: str, part: float) -> list[str]:
+    return [mix(c, color, part) for c in ramp]
+
+
+def rock_face(img: np.ndarray, area: np.ndarray, rng: np.random.Generator, ramps: list[list[str]], level: np.ndarray, size: tuple[int, int]) -> None:
+    """Rounded blocks of limestone, each lit on its top left. `level` picks a ramp for every block: 0 is
+    the one that lies in the dark, the last one stands in the light."""
+    w, h = size
+    points = [(x + rng.uniform(-0.42, 0.42) * w + (row % 2) * w / 2, y + rng.uniform(-0.4, 0.4) * h) for row, y in enumerate(range(-h, H + h, h)) for x in range(-w, W + w, w)]
+    best, block = np.full((H, W), 1e9), np.zeros((H, W), int)
+    for i, (x, y) in enumerate(points):
+        d = ((XX - x + 0.25 * (YY - y)) / w) ** 2 + ((YY - y) / h) ** 2
+        closer = d < best
+        best[closer], block[closer] = d[closer], i
+    shade = np.array([level[min(max(int(y), 0), H - 1), min(max(int(x), 0), W - 1)] for x, y in points]) + rng.uniform(-0.35, 0.35, len(points))
+    shade = np.clip(np.round(shade), 0, len(ramps) - 1).astype(int)[block]
+
+    def border(dx: int, dy: int) -> np.ndarray:
+        return np.roll(block, (-dy, -dx), axis=(0, 1)) != block
+
+    marks = [(border(3, 0) | border(0, 3), 1.5), (border(0, -3) | border(-3, 0), 2.5), (border(0, -1) | border(-1, 0), 3), (border(1, 0) | border(0, 1), 1), (border(1, 0) & border(0, 1), 0)]
+    for i, r in enumerate(ramps):
+        here = area & (shade == i)
+        pixel.paint(img, here, r[2])
+        for mark, tone in marks:
+            color = r[int(tone)] if tone == int(tone) else mix(r[int(tone)], r[int(tone) + 1], 0.5)
+            pixel.paint(img, here & mark, color)
+
+
+def spike(img: np.ndarray, x: float, y: float, long: float, thick: float, ramp: list[str], up: bool = False) -> None:
+    """A stalactite from (x, y) down, or with `up` a stalagmite."""
+    s = -1 if up else 1
+    t = np.clip((YY + 0.5 - y) * s / long, 0, 1)
+    half = thick / 2 * (1 - t) ** 0.75 * (1 + 0.1 * np.sin(YY * 0.9 + x)) + 0.4
+    body = (abs(XX + 0.5 - x) < half) & ((YY + 0.5 - y) * s >= 0) & ((YY + 0.5 - y) * s < long)
+    pixel.paint(img, pixel.grow(body) & ((YY + 0.5 - y) * s >= 0), ramp[0])
+    side = (XX + 0.5 - x) / np.maximum(half, 0.5)
+    pixel.paint(img, body, ramp[2])
+    pixel.paint(img, body & (side < -0.3), ramp[3])
+    pixel.paint(img, body & (side > 0.35), ramp[1])
+    pixel.paint(img, body & ((YY + int(x) + (side * -1.5).astype(int)) % 7 == 0) & (side > -0.5) & (t < 0.75), ramp[1])
+    if len(ramp) > 4:
+        pixel.paint(img, body & (side < -0.55) & (t > 0.35), ramp[4])
+
+
+def basin(img: np.ndarray, x: float, y: float, rx: float, ry: float, rng: np.random.Generator, water: list[str], stone: list[str]) -> np.ndarray:
+    """A pool in the floor: a lit ledge, the dark drop behind it, water in two tones with short glints."""
+    a = np.arctan2((YY + 0.5 - y) / ry, (XX + 0.5 - x) / rx)
+    d = np.hypot((XX + 0.5 - x) / rx, (YY + 0.5 - y) / ry) + 0.05 * np.sin(a * 5 + x) + 0.035 * np.sin(a * 11 + y)
+    rim, hole = d < 1 + 2.6 / ry, d < 1
+    pixel.paint(img, rim, stone[3])
+    pixel.paint(img, rim & ~pixel.shift(rim, 0, 1), stone[4])
+    pixel.paint(img, rim & (YY > y) & ~pixel.shift(rim, 0, -1), stone[1])
+    pixel.paint(img, hole, water[2])
+    pixel.paint(img, hole & ~pixel.shift(hole, 0, max(int(ry / 7), 2)), stone[0])
+    pixel.paint(img, hole & ~pixel.shift(hole, 0, 1), stone[1])
+    pixel.paint(img, hole & (YY > y + ry * 0.35) & ((XX + YY) % 2 == 0), water[3])
+    pixel.paint(img, hole & (YY > y + ry * 0.62), water[3])
+    for _ in range(int(rx * ry / 26) + 3):
+        px, py, n = int(x + rng.uniform(-0.8, 0.8) * rx), int(y + rng.uniform(-0.45, 0.8) * ry), int(rng.integers(3, 5 + int(rx / 9)))
+        pixel.paint(img, hole & pixel.shift(hole, 0, 3) & (YY == py) & (XX >= px) & (XX < px + n), water[4] if rng.random() < 0.35 else water[3])
+    return hole
+
+
+def cushion(img: np.ndarray, x: float, y: float, r: float, ramp: list[str], rng: np.random.Generator, sprouts: bool = True) -> None:
+    """A mound of glowing moss with its light on the ground around it."""
+    halo = ((XX + 0.5 - x) / (r * 1.9)) ** 2 + ((YY + 0.5 - y) / (r * 0.62)) ** 2 <= 1
+    pixel.paint(img, halo & ((XX + YY) % 2 == 0), ramp[2])
+    lumps = [(x + r * k, y - r * lift, r * s) for k, lift, s in ((-0.62, 0.18, 0.5), (0.6, 0.16, 0.52), (-0.18, 0.34, 0.66), (0.28, 0.3, 0.58))]
+    body = np.zeros((H, W), bool)
+    for lx, ly, lr in lumps:
+        body |= pixel.disc(W, H, lx, ly, lr)
+    body &= YY < y + r * 0.22
+    pixel.paint(img, pixel.grow(body), ramp[0])
+    pixel.paint(img, body, ramp[1])
+    for lx, ly, lr in lumps:
+        pixel.paint(img, pixel.disc(W, H, lx - lr * 0.15, ly - lr * 0.2, lr * 0.8) & body, ramp[2])
+        pixel.paint(img, pixel.disc(W, H, lx - lr * 0.3, ly - lr * 0.4, lr * 0.45) & body, ramp[3])
+    pixel.paint(img, body & ((XX * 5 + YY * 3) % 11 == 0), ramp[1])
+    if sprouts:
+        for k in range(int(r / 3)):
+            sx, tall = int(x + rng.uniform(-0.7, 0.7) * r), int(rng.uniform(0.35, 0.7) * r)
+            base = int(y - r * 0.6)
+            pixel.rect(img, sx, base - tall, 1, tall, ramp[2])
+            pixel.grid(img, sx - 1, base - tall - 2, ".a.\naba\n.a.", {"a": ramp[3], "b": ramp[4]})
+
+
+def strands(img: np.ndarray, x0: int, x1: int, top: np.ndarray | int, long: tuple[int, int], ramp: list[str], rng: np.random.Generator) -> None:
+    """Moss that hangs from a mound on a ledge, with a light at the end of the longer threads."""
+    for x in range(x0, x1):
+        t = (x + 0.5 - x0) / (x1 - x0) * 2 - 1
+        wave = 0.5 + 0.5 * math.sin(x * 0.42 + x0) * math.cos(x * 0.13)
+        n = int((long[0] + (long[1] - long[0]) * wave * rng.uniform(0.5, 1)) * (1 - 0.35 * t * t))
+        y = (top if isinstance(top, int) else int(top[x])) + round(1.6 * t * t + math.sin(x * 0.9))
+        rise = int((x1 - x0) * 0.12 * (1 - t * t))
+        for i in range(rise):
+            pixel.put(img, x, y - 1 - i, ramp[2] if i >= rise - 2 and x % 6 < 4 else ramp[1])
+        for i in range(n):
+            pixel.put(img, x, y + i, ramp[0] if x % 4 == 3 and i > 2 else ramp[2] if (i * 3 + x) % 7 == 0 else ramp[1])
+        if n > long[1] * 0.62:
+            pixel.put(img, x, y + n, ramp[3])
+            pixel.put(img, x, y + n + 1, ramp[4])
+
+
+def cave_floor(img: np.ndarray, rng: np.random.Generator, ground: np.ndarray, tones: list[str], light: np.ndarray, count: int = 200) -> None:
+    """Worn wet stone. `light` is about 0 in the dark and 1 where the floor is brightest."""
+    near, u, v = depth()
+    value = light + 0.24 * noise(rng, u * 0.9 + 7, v * 2.2 + 2) + 0.14 * noise(rng, u * 2.6 + 21, v * 4.8 + 5)
+    patches(img, ground, value, tones, [0.2, 0.45, 0.7, 0.98])
+    dashes(img, ground & (value > 0.45), rng, tones[2:], count)
+
+
+def sea_cave_mouth() -> np.ndarray:
+    """Just inside the sea cave. The arch stands open to the sea, and daylight lies on the wet floor."""
+    rng = np.random.default_rng(31)
+    img = pixel.new(W, H)
+    sky(img, rng, [(282, 74, 104, 34), (398, 60, 84, 26), (352, 86, 44, 10)])
+    open_sea(img, rng)
+    # What is left of the old landing.
+    for x, tall in ((262, 18), (276, 12), (290, 20), (420, 9), (408, 15)):
+        pixel.rect(img, x - 1, 110 - tall, 6, tall + 2, RAMP["wood"][0])
+        pixel.rect(img, x, 111 - tall, 4, tall, RAMP["wood"][2])
+        pixel.rect(img, x, 111 - tall, 1, tall, RAMP["wood"][3])
+        pixel.rect(img, x - 3, 111, 10, 1, RAMP["shallow"][4])
+    pixel.paint(img, PAPER.limb_mask([(258, 98), (298, 92)], [4, 4]), RAMP["wood"][0])
+    pixel.paint(img, PAPER.limb_mask([(258, 97.6), (298, 91.6)], [2.4, 2.4]), RAMP["wood"][3])
+    strip = YY >= 112 + np.round(np.sin(XX / 11.0) + 0.7 * np.sin(XX / 4.0))
+    pixel.paint(img, strip, SAND[3])
+    pixel.paint(img, strip & ~pixel.shift(strip, 0, 2), RAMP["shallow"][4])
+    pixel.paint(img, strip & pixel.shift(strip, 0, 2) & ~pixel.shift(strip, 0, 4), RAMP["wet_sand"][3])
+    # The rock around the opening, lighter the nearer it is to the day.
+    a = np.arctan2(YY - 106.0, (XX - 332.0) * 0.8)
+    rough = 6 * np.sin(a * 7 + 1) + 4 * np.sin(a * 13) + 7 * noise(rng, XX / 15.0, YY / 12.0)
+    reach = np.hypot((XX - 332) / 1.28, np.minimum(YY - 104, 0) * 1.0) + rough * 0.55
+    rock = (reach > 90) & (YY < 134)
+    dark = [TOP[0], mix(TOP[0], TOP[1], 0.5), TOP[2], TOP[3]]
+    dim = [TOP[0], TOP[2], mix(CAVE[1], TOP[2], 0.55), mix(CAVE[1], CAVE[2], 0.3)]
+    middle = [CAVE[0], mix(CAVE[1], TOP[2], 0.25), mix(CAVE[1], CAVE[2], 0.45), mix(CAVE[2], CAVE[3], 0.35)]
+    day = [RAMP["rock"][0], RAMP["rock"][1], RAMP["rock"][2], RAMP["rock"][3]]
+    level = 3.35 - (reach - 90) / 38
+    rock_face(img, rock, rng, [dark, dim, middle, day], level, (25, 17))
+    lip = rock & (reach < 95)
+    pixel.paint(img, lip & (XX > 332), RAMP["rock"][4])
+    pixel.paint(img, lip & (XX <= 332), RAMP["rock"][1])
+    pixel.paint(img, rock & pixel.grow(~rock & (YY < 112)), CAVE[0])
+    for x, y, long, thick, r in ((248, 30, 26, 10, day), (274, 14, 34, 11, day), (300, 9, 17, 8, day), (322, 6, 27, 9, day), (352, 7, 14, 7, day), (378, 12, 30, 10, day), (404, 22, 18, 9, day), (424, 36, 20, 9, day),
+                                 (60, 0, 48, 20, dark), (130, 0, 36, 16, dim), (196, 0, 30, 14, dim), (468, 0, 34, 14, dim), (530, 0, 52, 20, dark), (598, 0, 38, 16, dark)):
+        spike(img, x, y, long, thick, r)
+    for x0, x1, y in ((150, 176, 58), (92, 116, 78), (486, 510, 62), (548, 578, 80), (20, 44, 56), (606, 632, 60)):
+        strands(img, x0, x1, y, (3, 15), MOSS, rng)
+    # Floor: the light of the opening falls toward the viewer and spreads.
+    ground = YY >= 122 + np.round(1.6 * np.sin(XX / 15.0) + np.sin(XX / 6.0)) - 4 * (abs(XX - 332) < 104)
+    near, u, v = depth()
+    beam = 1.12 - np.clip((np.abs(XX - 330 + (YY - 120) * 0.12) - 96 - (YY - 120) * 1.15) / 95.0, 0, 1.2)
+    tones = [mix(CAVE[1], TOP[2], 0.4), mix(CAVE[1], FLOOR[1], 0.55), mix(FLOOR[1], FLOOR[2], 0.7), mix(FLOOR[2], SAND[2], 0.42), mix(SAND[3], FLOOR[3], 0.35)]
+    cave_floor(img, rng, ground, tones, beam)
+    # The bright sea mirrored in the wettest part of the floor.
+    wet = ground & (YY < 146) & (abs(XX - 332) < 92 - (YY - 120) * 0.9)
+    ripple = noise(rng, u * 1.6 + 3, v * 9)
+    pixel.paint(img, wet & (ripple > 0.12), mix(SAND[3], SKY[4], 0.42))
+    pixel.paint(img, wet & (ripple > 0.42), mix(SAND[4], SKY[5], 0.5))
+    stone = [CAVE[0], CAVE[1], CAVE[2], CAVE[3], RAMP["rock"][3]]
+    sea = [RAMP["shallow"][0], RAMP["shallow"][0], RAMP["shallow"][1], RAMP["shallow"][2], RAMP["shallow"][4]]
+    for x, y, rx, ry in ((112, 143, 46, 7), (548, 145, 50, 8), (38, 212, 74, 18), (606, 216, 70, 18)):
+        basin(img, x, y, rx, ry, rng, sea, stone)
+    for x, y, long, thick in ((190, 133, 30, 14), (204, 135, 16, 10), (470, 134, 24, 13), (488, 137, 36, 15), (22, 150, 44, 22), (622, 152, 40, 22)):
+        spike(img, x, y, long, thick, middle + [CAVE[3]], True)
+    star(img, 92, 206, 7, RAMP["coral_gold"])
+    star(img, 566, 211, 8, RAMP["coral_pink"])
+    star(img, 160, 232, 6, RAMP["coral_pink"])
+    pebbles(img, ground & ((YY > 228) | (YY < 146)) & (beam > 0.5), rng, RAMP["rock"], 40)
+    cushion(img, 146, 134, 8, MOSS, rng)
+    cushion(img, 512, 135, 9, MOSS, rng)
+    return img
+
+
+def star(img: np.ndarray, x: float, y: float, r: float, ramp: list[str]) -> None:
+    """A starfish."""
+    points = []
+    for i in range(10):
+        a = math.radians(-90 + i * 36 + 8)
+        k = r if i % 2 == 0 else r * 0.42
+        points.append((x + math.cos(a) * k * 1.25, y + math.sin(a) * k * 0.7))
+    body = pixel.poly(W, H, points)
+    pixel.paint(img, pixel.grow(body), ramp[0])
+    pixel.paint(img, body, ramp[2])
+    pixel.paint(img, body & ~pixel.shift(body, 1, 1), ramp[3])
+
+
+HAND_ARM = [(-64, 13), (-40, 9), (-24, 5), (-16, -1), (-7, -14), (-1, -17), (3, -14), (1, -6), (2, 1), (14, 3), (30, -2), (46, -11), (52, -12), (54, -8), (47, -2), (56, -5), (60, -2), (56, 3), (47, 7), (56, 5), (59, 8), (55, 12), (44, 15), (50, 16), (50, 20), (42, 22), (24, 25), (4, 27), (-16, 27), (-38, 26), (-64, 30)]
+HAND_LINES = [((30, 4), (47, -2)), ((30, 11), (47, 7)), ((28, 17), (45, 15)), ((-9, 9), (2, 1)), ((-14, 14), (-9, 9)), ((2, 13), (16, 16))]
+
+
+def great_mural(img: np.ndarray, cx: int, cy: int, wide: int, tall: int, rng: np.random.Generator) -> None:
+    """The mural of the gallery: an open hand that offers a light. The paint is old and has gaps."""
+    mist = mix(MOSS[1], CAVE[2], 0.5)  # everything here lies in the green light of the hall
+    amber, roof, tide = tinted(RAMP["amber"], mist, 0.1), tinted(RAMP["roof"], mist, 0.3), tinted(RAMP["teal"], mist, 0.15)
+    wall = tinted(RAMP["rock"], mist, 0.34)
+    x0, x1, y0, y1 = cx - wide // 2, cx + wide // 2, cy - tall // 2, cy + tall // 2
+    chip = noise(rng, XX / 11.0, YY / 8.0) + 0.45 * noise(rng, XX / 4.0, YY / 3.0)
+    # A field with a low round top. Its rim has crumbled back to the living rock.
+    bow = y0 + 15 * np.abs((XX - cx) / (wide / 2)) ** 2.4
+    inner = np.minimum(np.minimum(XX - x0, x1 - 1 - XX), np.minimum(YY - bow, (y1 - 1 - YY) * 1.0))
+    frame = (inner > -8) & (chip < 0.62 + (inner > -1) * 9)
+    panel = inner >= 0
+    pixel.paint(img, pixel.grow(frame), wall[0])
+    pixel.paint(img, frame, wall[2])
+    around = np.where(YY > bow + 4, YY // 13 * 7, np.floor((XX - cx) / 17))
+    pixel.paint(img, frame & (np.roll(around, 1, axis=0) != around) & (YY > bow), wall[1])
+    pixel.paint(img, frame & (np.roll(around, 1, axis=1) != around) & (YY <= bow + 1), wall[1])
+    pixel.paint(img, frame & (~pixel.shift(frame, 0, 1) | ~pixel.shift(frame, 1, 0)), wall[3])
+    pixel.paint(img, frame & ~panel & pixel.grow(panel), wall[1])
+    ground = mix(wall[3], wall[2], 0.45)
+    pixel.paint(img, panel, ground)
+    pixel.paint(img, panel & (inner < 2) & (YY < y1 - 3), wall[1])
+    pixel.paint(img, panel & (chip > 0.1) & (chip < 0.3), mix(ground, wall[3], 0.6))
+    # Sea along the foot, then the hand, then the light it gives.
+    teal = [mix(c, ground, 0.28) for c in tide]
+    for k, (color, base) in enumerate(((teal[3], y1 - 15), (teal[2], y1 - 10), (teal[1], y1 - 5))):
+        line = base + np.round(2.2 * np.sin(XX / 5.5 + k * 2.1))
+        pixel.paint(img, panel & (YY >= line) & (YY < y1 - 1), color)
+        pixel.paint(img, panel & (YY == line), mix(tide[3], wall[4], 0.5))
+    hx, hy = cx - 6, cy + 6
+    hand = pixel.poly(W, H, [(hx + x, hy + y) for x, y in HAND_ARM]) & panel
+    clay = [mix(c, ground, 0.16) for c in roof]
+    pixel.paint(img, pixel.grow(hand) & panel, clay[0])
+    pixel.paint(img, hand, clay[2])
+    pixel.paint(img, hand & ~pixel.shift(hand, 0, 2), clay[3])
+    pixel.paint(img, hand & ~pixel.shift(hand, 0, -3), clay[1])
+    for (ax, ay), (bx, by) in HAND_LINES:
+        pixel.paint(img, PAPER.stroke((hx + ax, hy + ay), (hx + bx, hy + by)) & hand, clay[0])
+    cuff = hand & (XX < hx - 47) & (XX > hx - 53)
+    pixel.paint(img, cuff, mix(amber[2], ground, 0.25))
+    lx, ly = hx + 22, hy - 25
+    d, angle = np.hypot(XX + 0.5 - lx, YY + 0.5 - ly), np.degrees(np.arctan2(YY + 0.5 - ly, XX + 0.5 - lx))
+    pixel.paint(img, panel & (d > 13) & (d < 22 + 3 * (np.round(angle / 22.5) % 2)) & (np.abs((angle + 11.25) % 22.5 - 11.25) < 3.4 - (d - 13) * 0.12), mix(amber[2], ground, 0.15))
+    for rr, color in ((10.6, amber[1]), (9.6, amber[2]), (7.6, amber[3]), (4.4, amber[4])):
+        pixel.paint(img, d < rr, color)
+    gone = panel & (chip > 0.6) & (d > 13)
+    pixel.paint(img, gone, wall[2])
+    pixel.paint(img, gone & ~pixel.shift(gone, 1, 1), wall[1])
+    for x, y, steps in ((x0 + 27, y0 + 6, 17), (x1 - 20, y0 + 20, 22), (x0 + 60, y1 - 26, 14)):
+        for i in range(steps):
+            x += int(rng.integers(-1, 2))
+            pixel.put(img, x, y + i, wall[0])
+
+
+def sea_cave_gallery() -> np.ndarray:
+    """The Moss Gallery: a high green hall, still pools, and the old picture of a hand that gives."""
+    rng = np.random.default_rng(404)
+    img = pixel.new(W, H)
+    green = mix(MOSS[0], TOP[0], 0.45)
+    deep = tinted(TOP[:4], green, 0.5)
+    dim = [deep[0], mix(TOP[2], MOSS[0], 0.5), mix(CAVE[1], MOSS[0], 0.62), mix(CAVE[1], MOSS[1], 0.5)]
+    lit = [deep[0], mix(CAVE[1], MOSS[0], 0.55), mix(CAVE[2], MOSS[1], 0.5), mix(CAVE[3], MOSS[2], 0.45)]
+    level = 0.2 + 1.7 * np.exp(-(((XX - 330) / 170.0) ** 2 + ((YY - 74) / 52.0) ** 2)) + 0.9 * np.exp(-(((XX - 60) / 60.0) ** 2 + ((YY - 100) / 34.0) ** 2)) + 0.9 * np.exp(-(((XX - 590) / 60.0) ** 2 + ((YY - 100) / 34.0) ** 2))
+    rock_face(img, YY < 126, rng, [deep, dim, lit], level, (30, 20))
+    great_mural(img, 330, 60, 150, 72, rng)
+    # Columns where dripstone from above and below has met.
+    for x, thick, r in ((224, 24, lit), (438, 26, lit), (118, 34, dim), (536, 36, dim)):
+        t = np.abs(YY - 62) / 62.0
+        half = thick / 2 * (0.62 + 0.55 * np.clip(t, 0, 1.1) ** 2.2) + 1.1 * np.sin(YY / 4.0 + x)
+        body = (abs(XX + 0.5 - x) < half) & (YY < 127)
+        side = (XX + 0.5 - x) / half
+        pixel.paint(img, pixel.grow(body), deep[0])
+        pixel.paint(img, body, r[2])
+        pixel.paint(img, body & (side < -0.25), mix(r[2], r[3], 0.5))
+        pixel.paint(img, body & (side < -0.62), r[3])
+        pixel.paint(img, body & (side > 0.35), mix(r[1], r[2], 0.4))
+        pixel.paint(img, body & (side > 0.7), r[1])
+        pixel.paint(img, body & ((YY + (np.abs(side) * -3).astype(int) + x) % 9 == 0) & (side > -0.6), r[1])
+        pixel.paint(img, body & ((YY + (np.abs(side) * -3).astype(int) + x) % 9 == 1) & (side < 0.5), r[3])
+    for x, long, thick in ((20, 44, 18), (66, 30, 14), (168, 34, 15), (196, 20, 10), (262, 16, 9), (300, 12, 8), (366, 14, 8), (404, 18, 10), (482, 38, 16), (590, 48, 20), (628, 28, 14)):
+        spike(img, x, 0, long, thick, dim)
+    for x0, x1, y, long in ((84, 104, 34, 30), (132, 152, 30, 26), (206, 224, 22, 22), (440, 460, 20, 24), (500, 522, 34, 30), (552, 570, 28, 30), (0, 16, 26, 30), (608, 624, 34, 26)):
+        strands(img, x0, x1, y, (6, long), MOSS, rng)
+    # Still water along the wall, with the glow and the picture lying in it.
+    water = (YY >= 112) & (YY < 142)
+    pool = [mix(POOL[0], MOSS[0], 0.4), mix(POOL[1], MOSS[0], 0.35), mix(POOL[2], MOSS[1], 0.35), mix(POOL[3], MOSS[2], 0.4), MOSS[4]]
+    pixel.paint(img, water, pool[1])
+    glow = noise(rng, XX / 26.0, YY / 5.0) + 0.9 * np.exp(-((XX - 330) / 120.0) ** 2)
+    patches(img, water, glow, [pool[0], pool[1], pool[2]], [-0.2, 0.55])
+    mirror = water & (abs(XX - 347 + 2 * np.sin(YY * 1.4)) < 15 - (YY - 114) * 0.4) & (YY % 3 != 2)
+    pixel.paint(img, mirror, mix(RAMP["amber"][3], pool[2], 0.3))
+    pixel.paint(img, water & (YY == 112), pool[4])
+    pixel.paint(img, water & (YY == 113) & (XX % 7 < 4), pool[3])
+    for _ in range(90):
+        x, y, n = int(rng.integers(0, W)), int(rng.integers(115, 132)), int(rng.integers(4, 13))
+        pixel.rect(img, x, y, n, 1, pool[3] if rng.random() < 0.7 else pool[4])
+    for x, y, way in ((262, 127, 1), (376, 129, -1), (478, 124, -1), (166, 124, 1)):
+        stepping_snail(img, x, y, way)
+    # The floor.
+    ground = YY >= 135 + np.round(2 * np.sin(XX / 19.0) + 1.2 * np.sin(XX / 7.0))
+    near, u, v = depth()
+    light = 1.02 - ((XX - 325) / 330.0) ** 2 * 0.75 - np.clip((YY - 226) / 40.0, 0, 1)
+    tones = [mix(CAVE[1], MOSS[0], 0.6), mix(FLOOR[1], MOSS[1], 0.5), mix(FLOOR[2], MOSS[1], 0.3), mix(FLOOR[2], MOSS[2], 0.24), mix(FLOOR[3], MOSS[3], 0.26)]
+    cave_floor(img, rng, ground, tones, light)
+    drop = (pixel.shift(ground, 0, -3) | pixel.shift(ground, 0, -2) | pixel.shift(ground, 0, -1)) & ~ground
+    pixel.paint(img, drop, pool[0])
+    pixel.paint(img, ground & ~pixel.shift(ground, 0, 2), tones[4])
+    pixel.paint(img, ground & ~pixel.shift(ground, 0, 1) & (XX % 9 < 7), MOSS[4])
+    stone = [CAVE[0], mix(CAVE[1], MOSS[0], 0.4), mix(CAVE[2], MOSS[1], 0.3), mix(CAVE[3], MOSS[2], 0.25), mix(CAVE[4], MOSS[3], 0.3)]
+    for x, y, rx, ry in ((60, 220, 84, 15), (600, 222, 84, 15), (84, 151, 48, 6), (566, 152, 46, 6)):
+        basin(img, x, y, rx, ry, rng, [pool[0], pool[0], pool[1], pool[2], pool[4]], stone)
+    for x, y, r in ((22, 146, 15), (142, 143, 10), (504, 144, 11), (614, 148, 16), (156, 230, 13), (502, 233, 13), (10, 196, 13), (632, 198, 13)):
+        cushion(img, x, y, r, MOSS, rng)
+    return img
+
+
+def stepping_snail(img: np.ndarray, x: int, y: int, way: int) -> None:
+    """One of the gallery's snails, seen from the side, its shell above the water. `way` is -1 or 1."""
+    body, shell = RAMP["coral_pink"], RAMP["cream"]
+    foot = PAPER.limb_mask([(x - 13 * way, y), (x, y - 1), (x + 12 * way, y - 2)], [3, 7, 6])
+    pixel.paint(img, pixel.grow(foot), body[0])
+    pixel.paint(img, foot, body[2])
+    pixel.paint(img, foot & ~pixel.shift(foot, 0, 1), body[3])
+    for dx in (11 * way, 15 * way):
+        pixel.rect(img, x + dx, y - 9, 1, 6, body[2])
+        pixel.rect(img, x + dx, y - 11, 2, 2, "#ffffff")
+        pixel.put(img, x + dx + (way > 0), y - 10, RAMP["eye"][0])
+    d = np.hypot(XX + 0.5 - x + 1, (YY + 0.5 - y + 7) * 1.1)
+    a = np.arctan2(YY + 0.5 - y + 7, XX + 0.5 - x + 1) / (2 * np.pi)
+    disc = d < 9
+    pixel.paint(img, d < 10, shell[0])
+    pixel.paint(img, disc, shell[2])
+    pixel.paint(img, disc & (XX + YY < x + y - 13), shell[3])
+    pixel.paint(img, disc & (XX + YY > x + y - 2), shell[1])
+    pixel.paint(img, disc & (d > 1) & (d < 8.4) & ((d / 4.2 + a) % 1 < 0.26), RAMP["roof"][2])
+    pixel.rect(img, x - 17, y + 3, 34, 1, POOL[4])
+    pixel.rect(img, x - 13, y + 4, 24, 1, POOL[3])
+
+
+SCENES = {"verbena_hill_road": verbena_hill_road, "verbena_north_path": verbena_north_path, "sea_cave_mouth": sea_cave_mouth, "sea_cave_gallery": sea_cave_gallery}
 
 
 def main() -> None:
