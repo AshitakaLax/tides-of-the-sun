@@ -13,6 +13,7 @@ and 75 (cloud).
 
 from __future__ import annotations
 
+import json
 import math
 
 import numpy as np
@@ -23,6 +24,7 @@ import steady
 
 MIST, WATER, AMBER = (palette.RAMPS[n] for n in ("mist", "jungle_water", "amber_glow"))
 mix = palette.mix
+FRAMES = {"splash": [16, 16], "cloud": [96, 16]}  # written beside the picture, for the game
 
 
 def mist() -> np.ndarray:
@@ -190,6 +192,8 @@ def main() -> None:
     for name, img in (("mist", mist()), ("rain", rain()), ("splash", splash()), ("sun", sun()), ("cloud", cloud())):
         pixel.save(img, f"effects/weather_{name}.png")
         solid = (img[..., 3] > 0).mean()
+        if name in FRAMES:
+            (pixel.ASSETS / f"effects/weather_{name}.json").write_text(json.dumps({"frame": FRAMES[name]}) + "\n")
         print(f"weather_{name}: {img.shape[1]}x{img.shape[0]}, {math.floor(solid * 100)} percent filled")
 
 
