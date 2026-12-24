@@ -454,14 +454,15 @@ def amber(kind: str) -> np.ndarray:
 
 
 def sun_patch() -> np.ndarray:
-    """Where the sun falls through the broken roof: loose pixels in its color on the floor."""
+    """Where the sun falls through the broken roof: two bands of light with the shadows of leaves in them."""
     img = pixel.new(64, 48)
     yy, xx = coords(img)
-    lane = (xx + yy * 0.6)
-    inside = (lane > 18) & (lane < 34) | (lane > 42) & (lane < 66)
-    edge = (np.abs(yy - 24) < 22) & inside
-    pixel.paint(img, edge & ((xx + yy * 2) % 4 == 0) & (yy % 2 == 0), SLAB[4])
-    pixel.paint(img, edge & ((xx * 3 + yy * 5) % 23 == 0), AMBER[4])
+    lane = xx + yy * 0.6
+    inside = ((lane > 24) & (lane < 38) & (yy > 5) & (yy < 38)) | ((lane > 44) & (lane < 70) & (yy > 9) & (yy < 45) & (xx > 13))
+    for x, y, r in ((36, 14, 3.6), (45, 21, 3), (27, 33, 3.4), (15, 13, 2.6), (38, 40, 3), (52, 12, 2.6)):
+        inside &= ~ellipse(img, x, y, r * 1.5, r)
+    pixel.paint(img, inside & ((xx + yy) % 2 == 0), SLAB[4])
+    pixel.paint(img, inside & (yy % 2 == 0) & ((xx * 3 + yy * 5) % 46 == 0), AMBER[4])
     return img
 
 
@@ -475,7 +476,7 @@ def print_(kind: str, way: str) -> np.ndarray:
              "down": "..m.....\n.mmm....\nmmmmm...\nm.m..m..\nm.m.mmm.\n..mmmmmm\n...m.m.m\n...m.m.m\n.....m.."}
     rows = (boots if kind == "boot" else claws)["up" if way in ("up", "left") else "down"]
     img = tiles(1, 1)
-    pixel.grid(img, 4, 3, rows, {"m": mix(MUD[2], SLAB[2], 0.12) if kind == "boot" else mix(MUD[1], SLAB[2], 0.3)})
+    pixel.grid(img, 4, 3, rows, {"m": mix(MUD[2], SLAB[2], 0.12) if kind == "boot" else MUD[1]})
     return np.transpose(img, (1, 0, 2)).copy() if way in ("left", "right") else img
 
 
@@ -773,6 +774,52 @@ def sea_view() -> np.ndarray:
     for x in (12, 58, 104, 126):
         moss(img, x, 51, "cddcdc\nbccbcb\n.b..b.")
     return img
+
+
+def waterfall(frame: int) -> np.ndarray:
+    """Clear water over the edge of the terrace, two tiles wide, with foam where it lands."""
+    img = tiles(2, 4)
+    yy, xx = coords(img)
+    edge = 4 + ((yy // 7) % 2)
+    body = (xx >= edge) & (xx < 32 - edge) & (yy > 2) & (yy < 58)
+    pixel.paint(img, body, WATER[3])
+    for x in range(4, 28):
+        lane = (x * 7) % 5
+        tone = (WATER[4], WATER[2], WATER[3], CYAN[4], WATER[3])[lane]
+        for y in range(3, 58):
+            if (y - frame * 4 + x * 11) % 16 < 9:
+                pixel.paint(img, body & (xx == x) & (yy == y), tone)
+    pixel.paint(img, body & (facing(body, -1, 0) | facing(body, 1, 0)), WATER[1])
+    pixel.paint(img, (yy > 1) & (yy < 5) & (xx > 3) & (xx < 28), WATER[4])
+    for i in range(9):
+        x, y = 2 + (i * 11 + frame * 3) % 27, 55 + (i * 5 + frame * 2) % 8
+        pixel.paint(img, ellipse(img, x + 0.5, y + 0.5, 2.6, 1.7), CYAN[4] if i % 3 else WATER[4])
+    moss(img, 0, 0, "cddcdc\nbccbcb\n.bcb..\n.b.b..\n...b..")
+    moss(img, 25, 0, "cdcddc\nbccbcb\n..bcb.\n...b..")
+    return img
+
+
+def rota_board() -> np.ndarray:
+    """The cleaning rota of High Ceiba: names, days, small suns for whoever has been. And a broom."""
+    img = tiles(2, 2)
+    wood = RAMP["wood"]
+    for x in (6, 21):
+        block(img, x, 8, 3, 23, wood)
+    block(img, 3, 5, 24, 17, wood)
+    pixel.rect(img, 5, 7, 20, 13, CREAM[3])
+    pixel.rect(img, 5, 19, 20, 1, CREAM[1])
+    for r, y in enumerate((9, 12, 15)):
+        pixel.rect(img, 7, y, 5 + r % 2, 1, MUD[0])
+        for c in range(4):
+            if (r * 3 + c * 5) % 7 < 5:
+                pixel.rect(img, 15 + c * 3 - (c > 2), y - 1, 2, 2, AMBER[2] if c % 2 else FERN[2])
+    pixel.rect(img, 4, 3, 22, 2, wood[4])
+    out = done(img)
+    broom = tiles(2, 2)
+    pixel.rect(broom, 29, 6, 1, 17, BARK[3])
+    pixel.grid(broom, 27, 22, ".bbb.\nbcbcb\nbcbcb\nbcbcb\nb.b.b", {"b": RAMP["thatch"][1], "c": RAMP["thatch"][3]})
+    pixel.over(out, done(broom))
+    return shadow(out, 16, 30.4, 12, 1.6)
 
 
 # The mural -----------------------------------------------------------------------------------------

@@ -200,11 +200,14 @@ def building(page: Page) -> None:
     page.thing("sea_view", things.sea_view())
     page.thing("fallen_stone", [[things.fallen_stone(False)], [things.fallen_stone(True)]], ["fallen", "aside"])
     page.thing("rubble", things.rubble())
+    page.thing("waterfall", four(things.waterfall))
+    page.thing("rota_board", things.rota_board())
     page.new_row()
 
 
 def growing(page: Page) -> None:
     page.thing("vines", [[things.vines(t, n) for n in range(4)] for t in (False, True)], ["against", "toward"])
+    page.thing("vines_left", [[pixel.flip(things.vines(t, n)) for n in range(4)] for t in (False, True)], ["against", "toward"])
     page.thing("root_curtain", things.root_curtain())
     page.thing("roots_wall", things.roots("wall"))
     page.thing("roots_floor", things.roots("floor"))
