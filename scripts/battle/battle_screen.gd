@@ -12,6 +12,7 @@ const ENEMY_SPOTS: Dictionary[int, Array] = {
 	4: [Vector2(38, 134), Vector2(100, 136), Vector2(48, 164), Vector2(112, 166)],
 	5: [Vector2(32, 132), Vector2(82, 134), Vector2(132, 136), Vector2(52, 166), Vector2(108, 168)],
 }
+const TRIES_IN_A_HURRY: int = 5
 const HURT := Color("#FFF6E0")
 const HEAL := Color("#8CF0A0")
 const WEAK := Color("#FFC764")
@@ -86,9 +87,10 @@ func view_of(who: Fighter) -> FighterView:
 func _process(delta: float) -> void:
 	if _showing or battle.result != "":
 		return
-	if hurry:
-		delta = 0.1
 	var events := battle.tick(delta * Settings.battle_speed)
+	if hurry:
+		while events.is_empty() and battle.chooser() == null and battle.result == "":
+			events = battle.tick(0.1)
 	_show_aim()
 	if not events.is_empty():
 		await _show_events(events)
@@ -310,7 +312,10 @@ func _finish() -> void:
 		"lost":
 			Sound.music("mus_defeat")
 			if hurry:
-				ended.emit("lost")
+				if _tries < TRIES_IN_A_HURRY:
+					start(_groups, _how)
+				else:
+					ended.emit("gave_up")
 			elif await _summary.ask_again() == 0:
 				start(_groups, _how)
 			else:

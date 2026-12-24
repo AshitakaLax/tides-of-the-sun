@@ -1,0 +1,388 @@
+// The two quests of Windmill Rise. villages/windmill_rise.md section 9.
+// A number in `quest <id> <n>` is how many steps are done.
+
+// ----- The Runaway Shell-Bots -----
+
+event bots_marrow_first
+on talk npc_marrow
+if caelen_joined,!quest:sq_runaway_shell_bots>=0
+  emote npc_marrow anger
+  say npc_marrow - Isosceles! They have made my prize-winners *isosceles!*
+  say ellie bright_smile Good morning, Marrow. Who has?
+  say npc_marrow - Bastian's shell-bots! Six of them, on six little legs apiece! I turned my back for one nap!
+  say npc_marrow - Rows, Ellie. Pumpkins grow in *rows*. My grandmother would lie down in the road.
+  quest sq_runaway_shell_bots 0
+  use marrow_told
+  say npc_marrow - He's over by the triangles, being sorry at them. Go and ask him to be sorry *faster*.
+
+event bots_bastian_first
+on talk bastian
+if caelen_joined,!quest:sq_runaway_shell_bots>=0,map:map_bastian_shed
+  look bastian caelen
+  say bastian - You're wet.
+  say caelen embarrassed Yes, sir. The pier fell down. I'm sorry about the pier.
+  say bastian - Hm. ...Anyone under it?
+  say caelen neutral No, sir. Not in the end.
+  say bastian - ...Hm.
+  say caelen gentle_smile *(That was a good "hm.")*
+  say bastian - My shell-bots have run off. All six. They water the gardens. Something calls them, and they go.
+  say bastian - Marrow has views. You'd better hear them.
+  quest sq_runaway_shell_bots 0
+  use bastian_told
+  fade out 0.5
+  sound door
+  say - - *Bastian takes his hat, apologizes to the chair he bumps into, and goes out to the pumpkin field.*
+  use bastian_went
+
+event bots_marrow_second
+on talk npc_marrow
+if quest:sq_runaway_shell_bots=0,!used:marrow_told
+  say npc_marrow - Isosceles! They have made my prize-winners *isosceles!*
+  say champ head_tilt *Champ walks all the way round one of the triangles. He finds nothing wrong with it.*
+  say npc_marrow - Bring those tin tortoises back before they discover the *hexagon*.
+  use marrow_told
+  call bots_go
+
+event bots_bastian_second
+on talk bastian
+if quest:sq_runaway_shell_bots=0,!used:bastian_told
+  say bastian - They are meant to water. ...I did not teach them geometry.
+  say caelen neutral Did something break, sir?
+  say bastian - No. They work very well. They're listening to somebody else.
+  use bastian_told
+  call bots_go
+
+event bots_go
+  if used:marrow_told next
+  say bastian - Marrow will want to tell you about it. ...Loudly. Hear Marrow out, would you?
+  end
+  label next
+  if used:bastian_told both
+  say npc_marrow - Bastian's over there by the triangles. Do go and talk to him, before he apologizes to every pumpkin by name.
+  end
+  label both
+  say bastian - I polish them with mint. Oil and mint. If a nose could follow that...
+  say champ proud *Champ has already sat down in front of him, very straight, like a dog who has been asked.*
+  quest sq_runaway_shell_bots 1
+  tell Champ smells oil and mint! When something hidden is close by, a trail of golden dots leads to it.
+
+event bots_wait_bastian
+on talk bastian
+if quest:sq_runaway_shell_bots=0
+  say bastian - Marrow first. ...I'll wait. I'm good at it.
+
+event bots_wait_marrow
+on talk npc_marrow
+if quest:sq_runaway_shell_bots=0
+  say npc_marrow - Look at them. *Look* at them. The corners are perfect. That's what makes it so insulting.
+
+event bots_one
+on look map_windmill_rise bot_1
+  act champ point_with_paw 1.0
+  say - - *A clay pot on six legs is trying to roll a pumpkin uphill. It beeps when it sees Champ. Champ beeps back, more or less.*
+  say ellie bright_smile Hello, you. Home time. Bastian's worried about you.
+  use bot_1
+  sound item_get
+  say - - *The shell-bot folds up its measuring string and trots off to the shed. One of six!*
+  say champ alert_ears *Champ's nose is already pointing west.*
+
+event bots_two
+on look map_windmill_rise bot_2
+  act champ point_with_paw 1.0
+  say - - *This one is watering the road. It has been watering the road for some time.*
+  say caelen gentle_smile Excuse me. I think the road has had enough. Thank you for being so careful with it.
+  use bot_2
+  sound item_get
+  say - - *The shell-bot thinks that over, salutes with its spout and goes home. Two of six!*
+
+event bots_three
+on look map_windmill_rise bot_3
+  act champ point_with_paw 1.0
+  say - - *The third shell-bot is stuck in a gap in the hedge, still walking. It is trying to get to the hill spring.*
+  walk sophie 6 19 90
+  act sophie haul_log 0.8
+  say sophie big_grin *Sophie picks it up by the handle and puts it down facing the other way.*
+  use bot_3
+  sound item_get
+  say - - *Three of six! But the smell of mint goes on, up to the cave where the spring comes out.*
+  gather
+
+event bots_turtle_meet
+on enter map_spring_cave
+if quest:sq_runaway_shell_bots=1,used:bot_3
+once
+  quest sq_runaway_shell_bots 2
+  camera 11 9 1.2
+  say ellie bright_smile Oh! It's *you!*
+  say - - *The great turtle from the landing has come up through the underground pool. She is wedged across the only way on, and her eyes are very wide.*
+  say caelen gentle_smile Good morning, ma'am. Thank you again for the lift.
+  say champ alert_ears *Behind her, something beeps. The turtle flinches.*
+  say ellie worried The beeping frightens her. She came up to get away from the grey water, and now she's stuck between two bad things.
+  camera_home 0.6
+
+event bots_turtle_calm
+on step map_spring_cave turtle_near
+if quest:sq_runaway_shell_bots=2
+  say ellie neutral She's shaking. Everybody stop. No pushing, no calling, no being helpful.
+  say ellie neutral We just sit down, and we don't do *anything*.
+  act ellie kneel_to_animal 0.8
+  tell Let go of everything and wait. Touch nothing at all.
+  label again
+  still 5 moved
+  jump calm
+  label moved
+  sound water_splash
+  say - - *The turtle jerks her head back. Something moved.*
+  say ellie worried Sorry! Sorry. We'll sit still. Really still, this time.
+  jump again
+  label calm
+  say - - *Nobody says anything for a while. Water drips. Caelen's nose itches, and he is very brave about it.*
+  say - - *Slowly, the turtle puts her chin down on Ellie's knee and lets out a long, long breath.*
+  say ellie bright_smile There. You only needed the room to be quiet.
+  fade out 0.5
+  sound water_splash
+  quest sq_runaway_shell_bots 3
+  fade in 0.5
+  say - - *She turns round, one flipper at a time, and slides back into the pool. She stays there, watching.*
+  say champ alert_ears *Mint! Lots of mint. And under the mint, under the *floor*, something that does not smell right at all.*
+
+event bots_turtle_wait
+on look map_spring_cave turtle
+if !quest:sq_runaway_shell_bots>=2
+  say ellie neutral It's the turtle from the landing! She doesn't want to be bothered. Let's leave her be for now.
+
+event bots_turtle_early
+on look map_spring_cave turtle
+if quest:sq_runaway_shell_bots=2
+  say ellie neutral Not from the side, that's rude. Let's sit down in front of her, where she can see us.
+
+event bots_in_cave
+on look map_spring_cave bots_1
+  say - - *The shell-bot is walking against the wall. Bip, says something under the floor. Bip, says the shell-bot.*
+
+event bots_in_cave_2
+on look map_spring_cave bots_2
+  say caelen neutral They've all lined up around the same spot. It's like a very small, very worried meeting.
+
+event bots_in_cave_3
+on look map_spring_cave bots_3
+  say sophie side_eye *Sophie sits down next to the shell-bot. It stops walking. She has that effect on people.*
+
+event bots_beacon
+on look map_spring_cave beacon
+if quest:sq_runaway_shell_bots=3
+  act champ sniff_trail 1.0
+  say champ alert_ears *Champ digs. Gravel flies. Some of it hits Caelen, who says "excuse me."*
+  sound chest_open
+  say - - *It is a metal box as big as a loaf, with a wire and a red light on top. It says bip.*
+  say caelen neutral There's a mark on it. A ship's wheel, with an eye struck out.
+  if siphon_seen known
+  say ellie worried Somebody *buried* this. They knew the way in, and they never said hello to anyone.
+  jump fight
+  label known
+  say ellie worried The same as on the thing in the well. But look how rusty it is. They were here *months* ago.
+  label fight
+  sound static_hum
+  shake 0.8
+  say - - *The red light turns brighter. BIP, says the box. Three crab-bots drop out of the dark and answer.*
+  battle quest:sq_runaway_shell_bots=4
+  say sophie stern *Sophie puts one paw on the box and leans. The light goes out.*
+  quest sq_runaway_shell_bots 4
+  say - - *All at once, three shell-bots look around as if they had just woken up. They trot home in a line.*
+  say ellie determined Bastian needs to see this.
+
+event bots_return_bastian
+on talk bastian
+if quest:sq_runaway_shell_bots=4,!used:beacon_shown
+  say caelen neutral We found this under the spring cave, sir. It was calling them.
+  say - - *Bastian turns the box over. He looks at the mark for a long time.*
+  say bastian - ...I don't know it. I wish I did.
+  say bastian - Whoever it was wanted to see how far it could be heard. From one end of an island to the other.
+  say caelen pained And now they know.
+  say bastian - Now they know. ...You did well. All four of you. Go and tell Marrow. I'd like to stay out of reach.
+  use beacon_shown
+
+event bots_return_bastian_again
+on talk bastian
+if quest:sq_runaway_shell_bots=4
+  say bastian - Marrow's waiting for you. ...I'm just checking this fence. Over here.
+
+event bots_done
+on talk npc_marrow
+if quest:sq_runaway_shell_bots=4
+  say npc_marrow - They're back! All six, and they *bowed* to me! One of them watered my hat!
+  say ellie bright_smile They were being called by something, Marrow. They didn't mean it. We'll help you put it all back in rows.
+  say npc_marrow - Yes. Rows. Quite right. Only...
+  say npc_marrow - Leave me one triangle. That one, there. It's *growing* on me.
+  say caelen gentle_smile It is a very good triangle.
+  fade out 0.6
+  wait 0.4
+  quest sq_runaway_shell_bots 5
+  fade in 0.6
+  say npc_marrow - And would you look at that. While I wasn't looking they did a *spiral*. ...Nobody touch it!
+  say npc_marrow - I've loaves to sell again, now there's a pumpkin to spare. And the bots have mended every net in the cove. Philippa's making stew!
+
+// ----- Sophie's Missing Bone-Cracker -----
+
+event bone_tilde
+on talk npc_tilde
+if caelen_joined,!quest:sq_missing_bone_cracker>=0
+  say npc_tilde - *(signs)* No wind. And now no water. The aqueduct went dry in the night.
+  say caelen startled *(whispers)* Are you... talking with your hands?
+  say ellie neutral She's deaf. Everybody up here signs. Badly, if you're me.
+  say caelen neutral How do I say, "Good morning, I'm sorry about your water"?
+  act caelen bow 0.8
+  emote npc_tilde heart
+  say npc_tilde - *(signs)* He asked. I like him. ...Your brown one is sad.
+  say sophie soft_eyes *Sophie is lying with her chin on the floor. She has looked under every sack in the mill.*
+  say ellie worried It's her Bone-Cracker. It's a piece of ironwood as long as my arm. She's had it since she was a puppy, and it's been gone since the storm.
+  say npc_tilde - *(signs)* The storm took many things down to the arches. Driftwood. My good bucket. Look there, for the water. Perhaps for the bone.
+  quest sq_missing_bone_cracker 0
+  quest sq_missing_bone_cracker 1
+
+event bone_tilde_wait
+on talk npc_tilde
+if quest:sq_missing_bone_cracker>=1,!quest:sq_missing_bone_cracker>=4
+  say npc_tilde - *(signs)* The arches on the road below. When the wood is out of the way, the water will find its own way down. Water is good at that.
+
+event bone_arches
+on enter map_verbena_hill_road
+if quest:sq_missing_bone_cracker=1
+once
+  say ellie neutral The aqueduct crosses the road at the second row of arches. If something's stuck, that's where it'll be.
+  say sophie stern *Sophie walks faster than usual.*
+
+event bone_log_early_west
+on look map_verbena_hill_road log_west
+if !quest:sq_missing_bone_cracker>=1
+  say ellie neutral Storm wood. It's all jammed up under the arch. Somebody ought to move it.
+
+event bone_log_early_middle
+on look map_verbena_hill_road log_middle
+if !quest:sq_missing_bone_cracker>=1
+  say ellie neutral Three big logs and a whole tangle behind them. That was quite a storm.
+
+event bone_log_early_east
+on look map_verbena_hill_road log_east
+if !quest:sq_missing_bone_cracker>=1
+  say champ tongue_out *Champ walks along the log and back again. It is a good log.*
+
+event bone_log_west
+on look map_verbena_hill_road log_west
+if quest:sq_missing_bone_cracker=1
+  act sophie haul_log 1.0
+  sound hit_heavy
+  shake 0.4
+  use log_west
+  say sophie calm *Sophie rolls the log up the bank. It stays there. It would not dare do anything else.*
+  gather
+  call bone_logs_check
+
+event bone_log_east
+on look map_verbena_hill_road log_east
+if quest:sq_missing_bone_cracker=1
+  act sophie haul_log 1.0
+  sound hit_heavy
+  shake 0.4
+  use log_east
+  say sophie big_grin *One good shove. Caelen claps. Sophie pretends that she has not noticed.*
+  gather
+  call bone_logs_check
+
+event bone_log_middle_stuck
+on look map_verbena_hill_road log_middle
+if quest:sq_missing_bone_cracker=1,!used:log_west
+  act sophie haul_log 1.0
+  sound hit_heavy
+  say - - *The middle log rolls out, bumps against the one to the west and rolls straight back again.*
+  say sophie side_eye *Sophie looks at the log. The log looks at Sophie.*
+  say ellie neutral The ones on the outside are holding it in. Those first, I think.
+
+event bone_log_middle_stuck_east
+on look map_verbena_hill_road log_middle
+if quest:sq_missing_bone_cracker=1,!used:log_east
+  act sophie haul_log 1.0
+  sound hit_heavy
+  say - - *The middle log rolls out, bumps against the one to the east and rolls straight back again.*
+  say caelen neutral One side is free now. I think it needs both.
+
+event bone_log_middle
+on look map_verbena_hill_road log_middle
+if quest:sq_missing_bone_cracker=1
+  act sophie haul_log 1.0
+  sound hit_heavy
+  shake 0.6
+  use log_middle
+  say sophie stern *Woof. The middle log goes up the bank, and it does not come back.*
+  gather
+  call bone_logs_check
+
+event bone_logs_check
+  if !used:log_west more
+  if !used:log_middle more
+  if !used:log_east more
+  quest sq_missing_bone_cracker 2
+  say ellie bright_smile That's three! There's just the tangle at the back now.
+  label more
+
+event bone_jam_early
+on look map_verbena_hill_road log_jam
+if !quest:sq_missing_bone_cracker>=2
+  say ellie neutral There's no getting at the tangle while the big logs are in front of it.
+
+event bone_jam
+on look map_verbena_hill_road log_jam
+if quest:sq_missing_bone_cracker>=2
+  if quest:sq_missing_bone_cracker>=3 nest
+  say caelen resolute Sophie has done three. Let me do this one. It's only fair.
+  act caelen raise_shield 0.8
+  say - - *He bends his knees. He gets a good grip. He counts to three, out loud, and lifts.*
+  sound hit_heavy
+  act caelen trip_and_recover 1.2
+  say - - *The log has not moved. Caelen has. He is now on the other side of it, on his back.*
+  say caelen embarrassed I'm quite all right! It's a very well-made log!
+  walk sophie 18 28 90
+  say caelen gentle_smile Go on, Sophie! You can do it! *Go, Sophie!*
+  say sophie soft_eyes *Nobody has ever cheered for Sophie from the ground before. She looks at him for a moment. Then she takes hold.*
+  quest sq_missing_bone_cracker 3
+  label nest
+  act sophie haul_log 1.0
+  sound hit_heavy
+  shake 1.0
+  say - - *The tangle lifts. Something had made its nest behind it, and it is not at all pleased.*
+  battle quest:sq_missing_bone_cracker=4
+  say ellie bright_smile Sophie, *look!* There, right in the middle!
+  say - - *The Bone-Cracker. One piece of ironwood, wedged across the channel, holding the whole jam together.*
+  say sophie big_grin *Sophie takes one end between her teeth, very gently. Then she pulls.*
+  sound water_splash
+  shake 1.4
+  quest sq_missing_bone_cracker 4
+  say - - *The whole jam goes at once. So does the water. It has been waiting all night, and most of it lands on Caelen.*
+  act caelen trip_and_recover 1.0
+  say caelen startled I've been dry for almost an *hour*.
+  walk sophie 17 29 90
+  act sophie lean_on_ally 1.0
+  say sophie soft_eyes *Sophie puts the Bone-Cracker down in his lap. Then she sits on his feet. She has decided. He is hers now.*
+  say ellie bright_smile She's never let *anybody* hold it. She doesn't even let me hold it.
+  say caelen gentle_smile Thank you, Sophie. I'll be very careful with it.
+  gather
+  say ellie neutral Let's tell Tilde that the water's on its way.
+
+event bone_done
+on talk npc_tilde
+if quest:sq_missing_bone_cracker=4
+  say npc_tilde - *(signs)* I felt it in the floor. Water! And flour before supper, if the wind helps.
+  say npc_tilde - *(signs)* You are wet again.
+  say caelen embarrassed *(signs, slowly)* Good... morning... I am... a... fish.
+  say npc_tilde - *(signs)* Close enough.
+  say - - *Tilde looks at the split end of the Bone-Cracker. She holds out her hand, and she waits until Sophie gives it to her.*
+  fade out 0.6
+  sound hit_light
+  wait 0.4
+  sound hit_light
+  wait 0.4
+  fade in 0.6
+  say npc_tilde - *(signs)* The broken end was no good for chewing. It is very good for this. The rest is still yours.
+  quest sq_missing_bone_cracker 5
+  say sophie big_grin *An ironwood collar! Sophie turns round three times so that everyone can see it from every side.*
+  say npc_tilde - *(signs)* Benno at the Hammock House has heard who gave the cove its water back. When he is himself again, you will not pay for a hammock there. Ever.

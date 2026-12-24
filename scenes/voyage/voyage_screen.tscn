@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/voyage/voyage_screen.gd" id="1"]
+[ext_resource type="Shader" path="res://shaders/fog.gdshader" id="2"]
+[ext_resource type="Texture2D" path="res://assets/pictures/port_brass_in_sight.png" id="3"]
+
+[sub_resource type="ShaderMaterial" id="1"]
+shader = ExtResource("2")
+
+[node name="VoyageScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Dark" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.12156863, 0.43529412, 0.61960787, 1)
+
+[node name="Sea" type="Node2D" parent="."]
+
+[node name="Fog" type="ColorRect" parent="."]
+material = SubResource("1")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Arrival" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 240.0
+mouse_filter = 2
+texture = ExtResource("3")

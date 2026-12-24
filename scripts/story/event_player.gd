@@ -2,6 +2,7 @@ class_name EventPlayer
 extends Node
 ## Plays the steps of story events on the world screen. `Steps` lists every step.
 
+const PLACE_CARD := preload("res://scenes/ui/place_card.tscn")
 const RESTS: Dictionary[String, float] = {"emote": 0.9, "act": 1.0, "fade": 0.5}
 
 var world: WorldScreen
@@ -13,6 +14,11 @@ var played: PackedStringArray = []
 ## People and props an event put on the map itself.
 var _guests: Dictionary[String, Walker] = {}
 var _depth: int = 0
+## Something worth keeping happened in the scene that is playing.
+var _changed: bool = false
+var _moved: bool = false
+## The player left for the title in the middle of a scene.
+var _over: bool = false
 
 
 func play(event: StoryEvent) -> void:
@@ -36,6 +42,9 @@ func play(event: StoryEvent) -> void:
 			"if":
 				if Conditions.met(step[1]):
 					at = _label(event, step[2])
+			"still":
+				if not await _hold_still(step[1].to_float()):
+					at = _label(event, step[2])
 			"ask":
 				var answers := PackedStringArray()
 				var labels := PackedStringArray()
@@ -48,16 +57,31 @@ func play(event: StoryEvent) -> void:
 				pass
 			_:
 				await _take(step, event)
-		if not is_inside_tree():
+		if _over or not is_inside_tree():
 			return
 	_depth -= 1
 	if _depth == 0:
-		_clear_guests()
-		world.camera = null
-		world.refresh()
-		if world.party.size() != GameSession.party.active().size():
-			world.gather(world.ellie().position, world.ellie().facing)
+		await _end_scene()
 	world.unlock()
+	if _depth == 0 and _moved:
+		_moved = false
+		await world.play_event("enter " + world.map.id)
+	if _depth == 0 and _changed:
+		_changed = false
+		GameSession.save("auto")
+
+
+## Gives the map back to the player.
+func _end_scene() -> void:
+	_clear_guests()
+	_send_home()
+	world.camera = null
+	world.scene_music = null
+	world.scene_drain = null
+	world.refresh()
+	if world.party.size() != GameSession.party.active().size():
+		world.gather(world.ellie().position, world.ellie().facing)
+	await world.curtain(0.0, RESTS["fade"])
 
 
 ## Somebody an event can talk about: a member of the party, a guest or a person of the map.
@@ -128,6 +152,7 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 			world.shake = 0.0
 		"drain":
 			await _drain(step[1].to_float(), step[2].to_float())
+			world.scene_drain = step[1].to_float()
 		"heal_land":
 			await _heal_land(GameMap.point_of(Vector2i(step[1].to_int(), step[2].to_int())), step[3].to_float())
 		"effect":
@@ -137,7 +162,8 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"sound":
 			Sound.play(step[1])
 		"music":
-			Sound.music("" if step[1] == "-" else step[1])
+			world.scene_music = "" if step[1] == "-" else step[1]
+			Sound.music(world.scene_music as String)
 		"flag":
 			GameSession.set_flag(step[1])
 			world.refresh()
@@ -148,19 +174,29 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 			world.refresh()
 		"join":
 			GameSession.party.join(step[1])
+			Sound.play("level_up")
 		"give":
 			await give(step[1], step[2].to_int() if step.size() > 2 else 1)
 		"take":
 			GameSession.bag.remove(step[1], step[2].to_int() if step.size() > 2 else 1)
 		"earn":
 			await earn(step[1].to_int())
+		"pay":
+			GameSession.bag.pay(step[1].to_int())
+		"open":
+			await world.open_chest(step[1])
 		"quest":
 			await _quest(step[1], step[2].to_int())
 		"battle":
 			await _battle(step[1], step[2] if step.size() > 2 else "")
 		"goto":
 			_clear_guests()
+			world.scene_drain = null
 			await world.enter(step[1], step[2])
+			_moved = true
+			_changed = true
+		"sail":
+			await world.sail()
 		"rest":
 			GameSession.party.restore()
 			Sound.play("heal")
@@ -212,12 +248,14 @@ func _place(who: String, cell: Vector2i, dir: String) -> void:
 	var walker := find(who)
 	if walker == null:
 		walker = Walker.new(who)
-		if CastArt.is_cast(who) or ResourceLoader.exists("res://assets/people/%s.png" % who):
-			walker.set_sheet(CastArt.field(who), 4 if CastArt.is_cast(who) else 12)
-		else:
-			# Two of the same prop are told apart by a number: `skiff`, `skiff_2`.
-			var name := who if ResourceLoader.exists("res://assets/props/%s.png" % who) else who.get_slice("-", 0)
+		# Two of the same kind are told apart by a number: `villager_a`, `villager_a-2`.
+		var name := who.get_slice("-", 0)
+		if CastArt.is_cast(name) or ResourceLoader.exists("res://assets/people/%s.png" % name):
+			walker.set_sheet(CastArt.field(name), 4 if CastArt.is_cast(name) else 12)
+		elif ResourceLoader.exists("res://assets/props/%s.png" % name):
 			walker.set_prop("res://assets/props/%s.png" % name)
+		else:
+			walker.set_prop("res://assets/enemies/field_%s.png" % name)
 		_guests[who] = walker
 		world.map.stands.add_child(walker)
 	walker.visible = true
@@ -260,11 +298,18 @@ func _act(who: String, animation: String, seconds: float) -> void:
 		walker.set_state(animation)
 		await _wait(seconds)
 		return
-	var row := Content.character(who).special_animations.find(animation)
-	var frame := CastArt.battle_frame(who)
 	if hurry:
 		return
-	await walker.play(CastArt.special(who), frame, row, CastArt.special_frames(who, row), seconds)
+	var row := Content.character(who).special_animations.find(animation)
+	await walker.play(CastArt.special(who), CastArt.special_frame(who), row, CastArt.special_frames(who, row), seconds)
+
+
+## People of the map go back to where they belong after a scene moved them.
+func _send_home() -> void:
+	for thing: MapThing in world.map.things:
+		if thing.kind == "person" and thing.walker != null:
+			thing.walker.position = thing.position - Vector2(0, 2)
+			thing.walker.look(thing.facing)
 
 
 func _clear_guests() -> void:
@@ -296,7 +341,21 @@ func _heal_land(heart: Vector2, seconds: float) -> void:
 	var far := Vector2(world.map.cells * GameMap.TILE).length()
 	await _animate(func(share: float) -> void:
 		world.set_drain(WorldScreen.STATIC_DRAIN, heart, far * share * share), seconds)
+	world.scene_drain = null
 	world.set_drain(0.0)
+
+
+## True after `seconds` in which nobody pressed or touched anything.
+func _hold_still(seconds: float) -> bool:
+	if hurry:
+		return true
+	var quiet := 0.0
+	while quiet < seconds:
+		await get_tree().process_frame
+		if Input.is_anything_pressed() and quiet > 0.4:
+			return false
+		quiet += 0.0 if Input.is_anything_pressed() else get_process_delta_time()
+	return true
 
 
 func _effect(id: String, point: Vector2) -> void:
@@ -311,7 +370,7 @@ func _effect(id: String, point: Vector2) -> void:
 func _title(beat: String) -> void:
 	if hurry:
 		return
-	var card := Main.PLACE_CARD.instantiate() as PlaceCard
+	var card := PLACE_CARD.instantiate() as PlaceCard
 	world.overlay.add_child(card)
 	card.show_beat(beat)
 	await card.finished
@@ -333,6 +392,7 @@ func _animate(change: Callable, seconds: float) -> void:
 ## Sets the flags that are still missing, hands out what the beat gives, and its XP.
 func _finish_beat(id: String) -> void:
 	var beat := Content.beat(id)
+	_changed = true
 	for flag: String in beat.sets:
 		GameSession.set_flag(flag)
 	for item: String in beat.items_gained:
@@ -348,6 +408,7 @@ func _quest(id: String, steps: int) -> void:
 	if GameSession.quest_steps.get(id, -1) >= steps:
 		return
 	GameSession.quest_steps[id] = steps
+	_changed = true
 	if steps == 0:
 		await _tell(tr("quest.new").format({"quest": quest.display_name}))
 	elif steps == quest.steps.size():
@@ -381,7 +442,7 @@ func _battle(fight: String, how: String) -> void:
 		var group := EnemyGroup.new()
 		group.enemy = fight
 		groups.append(group)
-	await world.fight(groups, {"safe": how == "safe"})
+	_over = await world.fight(groups, {"safe": how == "safe"}) == "gave_up"
 
 
 func _inn(id: String) -> void:

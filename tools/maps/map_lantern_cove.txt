@@ -100,4 +100,5 @@ person bastian 32 17 left if=core_verbena_awake,!core_verbena_lent
 prop buried_spot 24 23 1 1 dig_spot:covered if=!used:ch_lc_03,used:shed_scent
 flat dug_spot 24 23 1 1 dig_spot:dug if=used:ch_lc_03
 scent shed_scent 24 24 if=!used:shed_scent
+trigger shed_smell 24 24 1 1 if=!used:shed_scent
 chest ch_lc_03 24 23 if=by_scene

@@ -41,15 +41,18 @@ layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 
-[node name="Text" type="Label" parent="Safe/Panel/Row"]
-custom_minimum_size = Vector2(218, 0)
+[node name="Text" type="RichTextLabel" parent="Safe/Panel/Row"]
+custom_minimum_size = Vector2(212, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/line_separation = 5
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
 autowrap_mode = 2
-max_lines_visible = 3
 visible_characters_behavior = 1
-theme_override_constants/line_spacing = 5
 
 [node name="More" type="Label" parent="Safe/Panel"]
 layout_mode = 2

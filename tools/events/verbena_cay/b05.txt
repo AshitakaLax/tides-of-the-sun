@@ -81,6 +81,7 @@ once
   say caelen neutral I'm fine.
   wait 0.8
   say caelen embarrassed ...I'm a little nervous.
+  fade out 0.8
   beat b05
   tell Ellie carries a First Voice. The Hope Gauge in the Journal counts the people who are with you. Helping someone on the way makes it rise.
   tell The skiff can now cross the fog. She is at the end of the pier whenever you are ready.
@@ -102,5 +103,8 @@ if core_verbena_lent
   option stay Not quite yet
   label go
   sail
+  use first_sailing
+  goto map_lantern_cove bell
+  tell Port Brass is in sight! The story goes on there in the next version of the game. Your saves are kept. Until then, the cay is yours.
   end
   label stay

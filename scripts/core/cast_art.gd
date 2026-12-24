@@ -11,6 +11,7 @@ const LOOKS: Dictionary[String, Array] = {
 			["sophie_default", ""]],
 	"caelen": [["caelen_pier", ""]],
 }
+const SPECIAL := "res://assets/characters/%s/special.png"
 const TALL := Vector2i(32, 48)
 const LOW := Vector2i(32, 32)
 
@@ -36,18 +37,23 @@ static func battle(id: String) -> Texture2D:
 	return load("res://assets/characters/%s/battle_%s.png" % [id, look_of(id)])
 
 
-## The size of a frame in battle, and of the special animations.
+## The size of a frame in battle.
 static func battle_frame(id: String) -> Vector2i:
 	return LOW if ["champ", "sophie"].has(id) else TALL
 
 
 static func special(id: String) -> Texture2D:
-	return load("res://assets/characters/%s/special.png" % id)
+	return load(SPECIAL % id)
+
+
+## The size of a frame of the special animations, which are played on the map.
+static func special_frame(id: String) -> Vector2i:
+	return SheetInfo.of(SPECIAL % id, battle_frame(id))["frame"]
 
 
 ## How many frames of a row of special animations are drawn: the filled ones.
 static func special_frames(id: String, row: int) -> int:
-	var frame := battle_frame(id)
+	var frame := special_frame(id)
 	var image := special(id).get_image()
 	var columns := special(id).get_width() / frame.x
 	for i: int in range(columns - 1, 0, -1):

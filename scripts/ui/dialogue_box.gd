@@ -5,14 +5,13 @@ extends Control
 signal _advanced
 
 const LETTERS_A_SECOND: float = 55.0
-const ROWS: int = 3
 
 ## The scripted player sets this: text appears at once.
 var instant: bool = false
 
 @onready var _panel: PanelContainer = $Safe/Panel
 @onready var _bust: TextureRect = $Safe/Panel/Row/Bust
-@onready var _text: Label = $Safe/Panel/Row/Text
+@onready var _text: RichTextLabel = $Safe/Panel/Row/Text
 @onready var _tab: PanelContainer = $Safe/Tab
 @onready var _name: Label = $Safe/Tab/Name
 @onready var _more: Label = $Safe/Panel/More
@@ -41,15 +40,20 @@ func _process(delta: float) -> void:
 
 ## Shows one line and waits until the player has read it. No `who` means nobody speaks.
 func say(who: String, mood: String, text: String) -> void:
-	_open(who, mood, text)
-	await _advanced
+	for page: String in _pages(who, mood, text):
+		_open(who, mood, page)
+		await _advanced
 	hide()
 
 
 ## Shows a question with answers below it, and returns the number of the chosen one. The back
 ## button chooses the last, which is always the way out.
 func ask(who: String, mood: String, text: String, answers: PackedStringArray) -> int:
-	_open(who, mood, text)
+	var pages := _pages(who, mood, text)
+	for i: int in pages.size() - 1:
+		_open(who, mood, pages[i])
+		await _advanced
+	_open(who, mood, pages[-1])
 	_finish_text()
 	_more.hide()
 	var chosen: Array[int] = []
@@ -69,6 +73,11 @@ func ask(who: String, mood: String, text: String, answers: PackedStringArray) ->
 	_choices.hide()
 	hide()
 	return chosen[0]
+
+
+## The words on the screen, without their colors.
+func shown_text() -> String:
+	return _text.get_parsed_text()
 
 
 func is_asking() -> bool:
@@ -108,7 +117,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _open(who: String, mood: String, text: String) -> void:
-	_text.text = text
+	_text.text = DialogueText.to_bbcode(text)
 	_text.visible_characters = 0
 	_shown = 0.0
 	_ticks = 0
@@ -124,8 +133,13 @@ func _open(who: String, mood: String, text: String) -> void:
 		_finish_text()
 
 
+func _pages(who: String, mood: String, text: String) -> PackedStringArray:
+	var has_face := who != "" and CastArt.bust(who, mood) != null
+	return DialogueText.pages(text, DialogueText.WIDTH_WITH_FACE if has_face else DialogueText.WIDTH)
+
+
 func _is_complete() -> bool:
-	return _text.visible_characters < 0 or _text.visible_characters >= _text.text.length()
+	return _text.visible_characters < 0 or _text.visible_characters >= _text.get_total_character_count()
 
 
 func _finish_text() -> void:

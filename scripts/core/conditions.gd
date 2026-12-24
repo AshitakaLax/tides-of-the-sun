@@ -6,6 +6,7 @@ extends RefCounted
 ##     used:mouth_log                      something on a map was used
 ##     quest:sq_runaway_shell_bots=2       exactly two steps are done; `>=` means at least
 ##     party:champ   item:it_mango         somebody is with us, something is in the bag
+##     marks:10   map:map_old_mill         at least that much money, standing on that map
 ##     by_scene                            never: a scene brings it into play itself
 
 
@@ -31,6 +32,10 @@ static func problems(list: String) -> PackedStringArray:
 				known = name != ""
 			"quest":
 				known = Content.has("quests", name.replace(">=", "=").get_slice("=", 0)) and name.contains("=")
+			"marks":
+				known = name.is_valid_int()
+			"map":
+				known = Content.has("maps", name)
 			"party":
 				known = Content.has("characters", name)
 			"item":
@@ -54,6 +59,10 @@ static func _is_true(word: String) -> bool:
 			var steps: int = GameSession.quest_steps.get(quest, -1)
 			var wanted := name.get_slice("=", 1).to_int()
 			return steps >= wanted if name.contains(">=") else steps == wanted
+		"marks":
+			return GameSession.bag.marks >= name.to_int()
+		"map":
+			return GameSession.map == name
 		"party":
 			return GameSession.party.member(name) != null
 		"item":
