@@ -11,7 +11,7 @@ const COLORS: PackedStringArray = ["coral", "cream", "mint"]
 const CRITTERS: PackedStringArray = ["kitten", "bear", "star"]
 ## Where Tessa stays on the screen, as a share of its width.
 const LOOK_AHEAD: float = 0.27
-const READY_SECONDS: float = 1.6
+const READY_SECONDS: float = 2.4
 const GIVEN_UP: float = 999.0
 ## Quillon stays just ahead until his bag tears. After that he runs at the pace that has to be beaten.
 const LEAD: float = 118.0
@@ -20,7 +20,7 @@ const LEAD: float = 118.0
 @onready var _course: Node2D = $Course
 @onready var _actors: Node2D = $Course/Actors
 @onready var _clock: Label = $Safe/Clock
-@onready var _hint: Label = $Safe/Hint
+@onready var _hint: Label = $Safe/Top/Panel/Hint
 @onready var _leave: Button = $Safe/Leave
 @onready var _bar: Control = $Safe/Bar
 
@@ -54,7 +54,7 @@ func _ready() -> void:
 	_bar.draw.connect(_draw_bar)
 	resized.connect(_lay_out)
 	_lay_out()
-	_hint.text = tr("race.how")
+	_say("race.how")
 	_follow()
 
 
@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	if _time > READY_SECONDS and not run.finished:
 		if _hint.text == tr("race.how"):
-			_hint.text = ""
+			_say("")
 		run.run(minf(delta, 0.05), _held)
 		_run_quillon(delta)
 	_show_tessa(delta)
@@ -95,9 +95,15 @@ func _end(gave_up: bool) -> void:
 	_ended = true
 	set_process_input(false)
 	if not gave_up and not hurry:
-		_hint.text = tr("race.time").format({"time": "%.1f" % run.seconds})
+		_say("race.time")
+		_hint.text = _hint.text.format({"time": "%.1f" % run.seconds})
 		await get_tree().create_timer(1.6).timeout
 	over.emit(GIVEN_UP if gave_up else run.seconds, run.caught)
+
+
+func _say(id: String) -> void:
+	_hint.text = tr(id) if id != "" else ""
+	(_hint.get_parent() as Control).visible = id != ""
 
 
 # --- Actors --------------------------------------------------------------------------------
@@ -117,14 +123,14 @@ func _on_happened(what: String, at: Vector2) -> void:
 			Sound.play("water_splash" if at.y > 230.0 else "hit_light")
 		"parcels":
 			_torn = true
-			_hint.text = tr("race.catch")
+			_say("race.catch")
 			Sound.play("parcel")
 		"caught":
 			_send_critter()
 		"lost":
 			Sound.play("water_splash")
 		"bag_empty":
-			_hint.text = ""
+			_say("")
 		"goal":
 			Sound.play("cheer")
 
@@ -149,9 +155,10 @@ func _show_tessa(delta: float) -> void:
 
 func _run_quillon(delta: float) -> void:
 	var goal := run.place.x + LEAD
-	if _torn:
+	if _torn and not run.is_catching():
+		# He looks into the empty bag, and then for whoever saved his parcels.
 		_resting += delta
-		if run.is_catching():
+		if _resting < 1.2:
 			_quillon.stride(Vector2.ZERO)
 			_quillon.look("left")
 			return

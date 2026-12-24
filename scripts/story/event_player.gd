@@ -187,6 +187,10 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"join":
 			GameSession.party.join(step[1])
 			Sound.play("level_up")
+		"front":
+			for who: String in step[1].split(","):
+				GameSession.party.call_up(who, step[1].split(","))
+			world.gather(world.ellie().position, world.ellie().facing)
 		"turn":
 			await world.turn(step[1], step[2].to_int())
 		"give":

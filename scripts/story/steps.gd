@@ -42,6 +42,8 @@ const KNOWN: Dictionary[String, Array] = {
 	"sound": ["sound"], "music": ["music"],
 	# The game
 	"flag": ["flag"], "beat": ["beat"], "use": ["name"], "join": ["who"],
+	# Brings people from the bench among the four who fight: `front caelen,corin`.
+	"front": ["who"],
 	"turn": ["dial", "value"],
 	"give": ["item", "count?"], "take": ["item", "count?"], "earn": ["marks"],
 	"pay": ["marks"], "open": ["chest"],

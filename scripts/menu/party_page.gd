@@ -32,7 +32,7 @@ func go_back() -> bool:
 
 func _row(i: int) -> ListButton:
 	var member := GameSession.party.members[i]
-	var row := ListButton.make(CastArt.name_of(member.id), str(member.level), face(member.id), true)
+	var row := ListButton.make(CastArt.name_of(member.id), tr("menu.level").format({"level": member.level}), face(member.id), true)
 	if i == _chosen:
 		row.modulate = GOLD
 	row.name = member.id

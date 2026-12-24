@@ -148,7 +148,7 @@ func _show_about(id: String) -> void:
 
 ## Charms fit everybody, so their list is written side by side.
 func _two_rows(wearers: Array[String]) -> PackedStringArray:
-	if wearers.size() <= 2:
+	if wearers.size() <= 3:
 		return PackedStringArray(wearers)
 	var half := ceili(wearers.size() / 2.0)
 	return PackedStringArray(["  ".join(PackedStringArray(wearers.slice(0, half))),

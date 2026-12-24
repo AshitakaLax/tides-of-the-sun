@@ -83,6 +83,15 @@ func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String)
 			check(Content.has("beats", word), at + "beat " + word)
 		"join":
 			check(Content.has("characters", word), at + word)
+		"front":
+			for who: String in word.split(","):
+				check(Content.has("characters", who), at + who)
+		"chart":
+			check(labels.has(word), at + "label " + word)
+		"notes":
+			check(labels.has(step[2]), at + "label " + step[2])
+			for note: String in word:
+				check(note in ["1", "2", "3"], at + "there is no note " + note)
 		"give", "take":
 			check(Content.has("items", word) or Content.has("key_items", word) or Content.has("gear", word), at + word)
 		"open":
