@@ -270,7 +270,6 @@ def signpost() -> np.ndarray:
 
 def log_bridge() -> np.ndarray:
     """A giant that fell across the water long ago. Its top is worn flat by feet."""
-    f = Rig(96, 32)
     r = BARK
     img = pixel.new(96, 32)
     yy, xx = np.mgrid[0:32, 0:96]
@@ -289,7 +288,6 @@ def log_bridge() -> np.ndarray:
     hang(img, [(20, 20, 9), (47, 24, 7), (70, 22, 8)])
     for x, y in ((62, 2), (30, 3)):
         pixel.grid(img, x, y, ".aaa.\nabbba\n.c.c.", {"a": "#e9c48a", "b": "#c98a56", "c": "#6b4238"})
-    del f
     return img
 
 
@@ -322,7 +320,7 @@ def lantern_shine(frame: int) -> np.ndarray:
 
 
 def rowboat(frame: int) -> np.ndarray:
-    """The ship's boat, pulled half onto the sand, with a line to a stake."""
+    """A rowing boat in the shallows, with a line to a stake."""
     f = Rig(64, 32)
     bob = (0, 0, 1, 1)[frame]
     r = RAMP["paint_teal"]

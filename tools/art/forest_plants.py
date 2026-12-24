@@ -11,8 +11,7 @@ import numpy as np
 import palette
 import pixel
 import steady
-from forest_trees import frond, liana, moss_on, shine
-from ground import stamp
+from forest_trees import frond, moss_on, shine
 from rig import Rig
 from shipwright import chance, crown, ground_shadow
 

@@ -12,7 +12,7 @@ import numpy as np
 import palette
 import pixel
 import steady
-from forest_trees import moss_on, root
+from forest_trees import moss_on
 from rig import Rig
 from shipwright import chance, ground_shadow
 

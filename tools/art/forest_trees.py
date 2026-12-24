@@ -72,7 +72,7 @@ def root(f: Rig, top: Point, foot: Point, high: float, thick: float, ramp: str, 
     crest = []
     for i in range(9):
         t = i / 8
-        crest.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * (1 - (1 - t) ** high)))
+        crest.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * (1 - float(steady.power(1 - t, high)))))
     points = crest + [(x1 + side * 1.5, y1), (x1, y1 + 1.5), (x1 - side * thick, y1 + 1), (x0, y1 - 1)]
     mask = pixel.poly(f.w, f.h, points)
     r = RAMP[ramp]
