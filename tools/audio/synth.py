@@ -1,4 +1,4 @@
-"""The synthesizer: some twenty voices, a drum kit, an echo and the mixer that renders a Song.
+"""The synthesizer: some thirty voices, a drum kit, an echo and the mixer that renders a Song.
 
 Every channel plays one note at a time, like a channel of a 16-bit console, and a new note cuts
 the old one. A song has at most eight channels, so no more than eight notes ever sound at once.
@@ -231,6 +231,123 @@ def hand_bell(f: float, n: int, vel: float) -> np.ndarray:
     return metal * rise(n, 0.0012) + 0.05 * noise(n, dsp.band(5200, 1.2), seed="tongue") * np.exp(-times(n) / 0.002)
 
 
+# Mistwood Isle: a hollow log, frogs, people who sing, a stone that hums, and Kate's band.
+
+def log_drum(f: float, n: int, vel: float) -> np.ndarray:
+    """A hollow log with a tongue cut into it: a dark, short tone and the knock of a soft stick."""
+    fall = 0.27 * (150 / f) ** 0.5
+    low = min(1.0, (150 / f) ** 0.7)  # a big log speaks with its overtones, or a phone could not play it
+    tongue = decaying(f, n, [(1, 1, fall), (2.0, 0.25 + 0.4 * low, fall * 0.6),
+                             (2.99, (0.25 + 0.4 * low) * vel, fall * 0.45),
+                             (5.2, (0.1 + 0.4 * low) * vel, fall * 0.2), (8.1, 0.2 * low * vel, fall * 0.1)])
+    stick = noise(n, dsp.band(640, 1.1), seed="log stick") * np.exp(-times(n) / 0.009)
+    return tongue * rise(n, 0.002) + 0.22 * stick
+
+
+def frog(f: float, n: int, vel: float) -> np.ndarray:
+    """Low notes are a fat frog, whose throat rattles. High notes are the peep of a tree frog.
+
+    A frog keeps to its own length, however long the note is written.
+    """
+    t = times(n)
+    if f < 600:
+        rattle = (0.5 + 0.5 * np.cos(2 * np.pi * np.cumsum(58 + 90 * t) / RATE)) ** 2.5
+        turn = 2 * np.pi * np.cumsum(f * (1 - 0.14 * np.exp(-t / 0.025))) / RATE
+        throat = np.sin(turn) + 0.55 * np.sin(2 * turn) + 0.4 * np.sin(3 * turn) + 0.16 * np.sin(5 * turn)
+        return throat * rattle * rise(n, 0.012) / (1 + np.exp((t - 0.17) / 0.014))
+    turn = 2 * np.pi * np.cumsum(f * (1 - 0.13 * np.exp(-t / 0.014))) / RATE
+    return (np.sin(turn) + 0.1 * np.sin(2 * turn)) * rise(n, 0.012) / (1 + np.exp((t - 0.1) / 0.012))
+
+
+Mouth = tuple[tuple[float, float, float], ...]  # the hollows of a mouth: frequency, narrowness, strength
+
+
+def _sung(f: float, n: int, vel: float, who: str, mouth: Mouth, air: float, attack: float,
+          vibrato: float) -> np.ndarray:
+    """A voice: a buzz with the pitch of the note, shaped by the mouth, and never quite steady."""
+    drift = dsp.shaped(seeded(who, round(f)).standard_normal(n + RATE), dsp.low(3.0))[RATE // 2:][:n]
+    line = bend(f, n, vibrato, 5.1, 0.3, 45, 0.045) + 2 * np.pi * np.cumsum(f * 0.1 * drift) / RATE
+    buzz = np.zeros(n)
+    for k in range(1, 40):
+        if f * k < 7000:
+            buzz += np.sin(k * line + 0.7 * k * k) / k ** (1.45 - 0.2 * vel)
+    breath = noise(n, dsp.band(2600, 0.6), seed=(who, "breath")) * (1 + 3 * np.exp(-times(n) / 0.05))
+    shaped = sum(g * dsp.shaped(buzz + air * breath, dsp.band(at, q)) for at, q, g in mouth)
+    swell = 0.86 + 0.14 * np.clip(times(n) / 0.3, 0, 1)
+    return shaped * swell * rise(n, attack)
+
+
+def hum(f: float, n: int, vel: float) -> np.ndarray:
+    """Somebody hums with closed lips, so most of the sound comes through the nose."""
+    return _sung(f, n, vel, "hum", ((270, 1.0, 1.0), (560, 1.6, 0.5), (1050, 3.0, 0.3), (2300, 3.0, 0.24)),
+                 0.03, 0.055, 13)
+
+
+def child_voice(f: float, n: int, vel: float) -> np.ndarray:
+    return _sung(f, n, vel, "child", ((560, 1.5, 1.0), (1080, 2.6, 0.55), (3150, 4.0, 0.3), (4200, 4.0, 0.14)),
+                 0.05, 0.06, 9)
+
+
+def woman_voice(f: float, n: int, vel: float) -> np.ndarray:
+    return _sung(f, n, vel, "woman", ((470, 1.5, 1.0), (900, 2.6, 0.6), (2750, 4.0, 0.26), (3600, 4.0, 0.12)),
+                 0.035, 0.07, 17)
+
+
+def man_voice(f: float, n: int, vel: float) -> np.ndarray:
+    return _sung(f, n, vel, "man", ((410, 1.6, 1.0), (790, 2.8, 0.7), (2400, 4.0, 0.3), (3000, 4.0, 0.16)),
+                 0.03, 0.07, 14)
+
+
+def stone_hum(f: float, n: int, vel: float) -> np.ndarray:
+    """Old cables in old stone still carry sunlight. A tone that comes and goes without an edge."""
+    t, out = times(n), np.zeros(n)
+    for cents, level in ((-3.5, 0.35), (1.0, 1.0)):
+        base = f * 2 ** (cents / 1200)
+        for k, strength in enumerate((1, 0.5, 0.3, 0.12, 0.1, 0.03, 0.04), 1):
+            if f * k < 5000:
+                slow = 1 + 0.35 * np.sin(2 * np.pi * (0.13 + 0.05 * k) * t + k + cents)
+                out += level * strength * slow * np.sin(2 * np.pi * base * k * t + k * k)
+    return out * rise(n, 1.5)
+
+
+def tuba(f: float, n: int, vel: float) -> np.ndarray:
+    angle = bend(f, n, 4.0, 4.4, 0.5, 50, 0.025)
+    push = rise(n, 0.03) * (0.72 + 0.28 * np.exp(-times(n) / 0.14))
+    out = np.zeros(n)
+    for k in range(1, 18):
+        if f * k < 4000:
+            strength = 1 / k ** 0.55 / (1 + (f * k / (420 + 420 * vel)) ** 2)
+            out += strength * push ** (1 + 0.25 * (k - 1)) * np.sin(k * angle)
+    puff = noise(n, dsp.band(480, 0.8), seed="tuba") * np.exp(-times(n) / 0.016)
+    return out + 0.14 * puff
+
+
+def trombone(f: float, n: int, vel: float) -> np.ndarray:
+    """The slide always arrives a little late."""
+    angle = bend(f, n, 8.0, 5.0, 0.3, 130, 0.035)
+    push = rise(n, 0.03) * (0.8 + 0.2 * np.exp(-times(n) / 0.18))
+    out = np.zeros(n)
+    for k in range(1, 25):
+        if f * k < 8000:
+            strength = 1 / k ** 0.55 / (1 + (f * k / (950 + 1150 * vel)) ** 2.2)
+            out += strength * push ** (1 + 0.3 * (k - 1)) * np.sin(k * angle)
+    return dsp.shaped(out, dsp.peak(620, 1.0, 3.0))
+
+
+def kazoo(f: float, n: int, vel: float) -> np.ndarray:
+    """A child sings into a tin pipe, and a bit of paper rattles along."""
+    t = times(n)
+    angle = bend(f, n, 24.0, 6.1, 0.16, 210, 0.03)
+    voice = np.zeros(n)
+    for k in range(1, 30):
+        if f * k < 9500:
+            voice += np.sin(k * angle + 0.4 * k * k) / k ** 0.35
+    paper = np.tanh(0.55 * voice) * (0.82 + 0.18 * np.sin(2 * np.pi * 87 * t))
+    paper += 0.16 * noise(n, dsp.band(3800, 0.8), seed="paper")
+    tin = dsp.shaped(paper, dsp.high(480), dsp.peak(980, 1.6, 7.0), dsp.peak(2500, 1.8, 9.0), dsp.low(5200))
+    return tin * rise(n, 0.018)
+
+
 @dataclass(frozen=True)
 class Voice:
     make: Callable[[float, int, float], np.ndarray]
@@ -246,6 +363,10 @@ VOICES = {
     "trumpet": Voice(trumpet, 0.05), "muted_trumpet": Voice(muted_trumpet, 0.05), "tres": Voice(tres, 0.11),
     "accordion": Voice(accordion, 0.045), "solo_fiddle": Voice(solo_fiddle, 0.06),
     "clarinet": Voice(clarinet, 0.06), "hand_bell": Voice(hand_bell, 0.4),
+    "log_drum": Voice(log_drum, 0.12), "frog": Voice(frog, 0.05), "hum": Voice(hum, 0.09),
+    "child_voice": Voice(child_voice, 0.1), "woman_voice": Voice(woman_voice, 0.11),
+    "man_voice": Voice(man_voice, 0.11), "stone_hum": Voice(stone_hum, 0.9), "tuba": Voice(tuba, 0.06),
+    "trombone": Voice(trombone, 0.05), "kazoo": Voice(kazoo, 0.03),
 }
 
 
@@ -353,6 +474,11 @@ def _steam(n: int) -> np.ndarray:
     return _rattle(n, 4300, 0.05, 0.16) + 0.4 * _rattle(n, 2000, 0.03, 0.1)
 
 
+def _tom(n: int, f: float, fall: float) -> np.ndarray:
+    """A big tom, hit by somebody small who means it. The upper head keeps it audible on a phone."""
+    return _skin(n, f, fall, 0.35, 0.9, f * 5) + 0.5 * _skin(n, f * 2, fall * 0.4, 0.2, 0, 400)
+
+
 def _gull(n: int) -> np.ndarray:
     """Three cries of a gull. Songs keep it far away."""
     out = np.zeros(n)
@@ -387,6 +513,8 @@ DRUMS: dict[str, Callable[[int], np.ndarray]] = {
     "clave": _clave, "cowbell": lambda n: _cowbell(n, 0.09), "cowbell_short": lambda n: 0.7 * _cowbell(n, 0.03),
     "foot": _foot, "claps": _claps, "ratchet": _ratchet, "steam": _steam, "gull": _gull, "wash": _wash,
     "cog": lambda n: _cog(n, 104, 0.16), "cog_small": lambda n: 0.8 * _cog(n, 236, 0.07),
+    "tom_big": lambda n: _tom(n, 87, 0.3), "tom": lambda n: _tom(n, 117, 0.24),
+    "tom_small": lambda n: _tom(n, 175, 0.18),
 }
 
 

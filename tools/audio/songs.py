@@ -11,6 +11,7 @@ from fractions import Fraction
 
 from motifs import (DOG_CHORDS_A, DOG_CHORDS_B, DOG_TUNE_A, DOG_TUNE_B, HOME, HOME_RETURN, SHIELD,
                     VERBENA_CHORDS, VERBENA_TUNE)
+import songs_mistwood
 import songs_port_brass
 from score import Channel, Part, Song, bass, chords, drums, hold, pick, rest, tune
 
@@ -561,4 +562,4 @@ def mus_defeat() -> Song:
 
 SONGS = (mus_title, mus_verbena_cay, mus_verbena_quiet, mus_sea_cave, mus_theme_ellie, mus_theme_caelen,
          mus_theme_dogs, mus_theme_dogs_slow, mus_battle, mus_boss, mus_victory, mus_defeat,
-         *songs_port_brass.SONGS)
+         *songs_port_brass.SONGS, *songs_mistwood.SONGS)
