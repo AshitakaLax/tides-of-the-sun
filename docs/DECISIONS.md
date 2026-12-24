@@ -19,12 +19,13 @@ each milestone, because they also go into its report.
   strike, and the dash goes before a blow that is already on its way.
 - **"Once per round"** (Guardian's Cover) means once between two of Caelen's own turns.
 - **Whoever falls gets up with 1 HP after a won battle**, and everyone gets the full XP.
-- **Old Clamps was too easy in the simulator** (never lost in 100 battles), so three open points were
-  settled: his claw has power 120 like his cousins' pinch, his slam hits the whole party, which is
-  why Power Slam should end the tuck early, and bosses' bars fill 1.4 times as fast as their speed
-  says. A party that skipped both quests arrives at level 3 and wins about 86% of the time with a
-  simple strategy. With the quests it is level 4 and wins every time, with 41% of its HP left. No
-  number of the documents was changed.
+- **Old Clamps was too easy, then unfair, in the simulator.** Four open points are settled. Raising
+  the claw takes him a turn of its own, so there is time to defend, and the claw has power 240. His
+  slam hits the whole party, which is why Power Slam should end the tuck early. Bosses' bars fill 1.4
+  times as fast as their speed says. The first version (power 120, a claw every turn) looked fine
+  with three mangoes in the bag, but the scripted player without quests arrives with one or none and
+  lost seven of eight, and defending as the hint says made it worse. Now a party of level 3 with one
+  mango wins about 90 of 100 battles, 78 if it always defends, and a party of level 4 wins nearly all.
 - **`docs/ASSET_LAYOUT.md` fixes frame order, tile files and loop points**, so that art, audio and
   code can be made apart.
 

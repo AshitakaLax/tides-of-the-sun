@@ -8,12 +8,15 @@ const MOST_SECONDS: float = 900.0
 
 
 ## Plays to the end and returns the seconds it took. The result is in `battle.result`.
-static func play(battle: Battle) -> float:
+## With `heeds`, whoever a boss points at defends.
+static func play(battle: Battle, heeds: bool = false) -> float:
 	var seconds := 0.0
 	while battle.result == "" and seconds < MOST_SECONDS:
 		var who := battle.chooser()
 		if who != null:
 			var command := choose(battle, who)
+			if heeds and battle.boss_aim() == who and command.id != "tide_mend":
+				command = BattleCommand.make("defend", who)
 			assert(battle.problem_with(command) == "", "%s: %s" % [who.id, battle.problem_with(command)])
 			battle.give(command)
 		battle.tick(STEP)

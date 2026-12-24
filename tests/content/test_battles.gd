@@ -9,6 +9,9 @@ const NORMAL_WINS: int = 97
 ## For a party that did only what the story asks. One that did the quests too should be safe.
 const BOSS_WINS: Vector2i = Vector2i(70, 95)
 const BOSS_WINS_PREPARED: int = 97
+## Mangoes in the bag. The scripted player who never shops reaches the boss with one, or none.
+const CARRIED: int = 1
+const CARRIED_PREPARED: int = 3
 const THREE: PackedStringArray = ["ellie", "champ", "sophie"]
 const FOUR: PackedStringArray = ["ellie", "champ", "sophie", "caelen"]
 
@@ -53,7 +56,9 @@ func test_bosses_are_usually_but_not_always_won() -> void:
 		var wins := _wins([group], fight[1], fight[2], fight[0])
 		check(wins >= BOSS_WINS.x and wins <= BOSS_WINS.y,
 				"%s at level %d: won %d of %d" % [fight[0], fight[2], wins, RUNS])
-		wins = _wins([group], fight[1], fight[3], fight[0])
+		wins = _wins([group], fight[1], fight[2], fight[0] + " (defends)", CARRIED, true)
+		check(wins >= BOSS_WINS.x, "%s at level %d, defending when the hint says so: won %d of %d" % [fight[0], fight[2], wins, RUNS])
+		wins = _wins([group], fight[1], fight[3], fight[0], CARRIED_PREPARED)
 		check(wins >= BOSS_WINS_PREPARED, "%s at level %d: won %d of %d" % [fight[0], fight[3], wins, RUNS])
 
 
@@ -83,7 +88,8 @@ func _fight(party: Party, id: String) -> void:
 			party.gain_xp(Content.enemy(group.enemy).xp * group.count)
 
 
-func _wins(groups: Array[EnemyGroup], who: PackedStringArray, level: int, title: String) -> int:
+func _wins(groups: Array[EnemyGroup], who: PackedStringArray, level: int, title: String, mangoes: int = CARRIED,
+		heeds: bool = false) -> int:
 	var wins := 0
 	var seconds := 0.0
 	var hp := 0.0
@@ -92,9 +98,9 @@ func _wins(groups: Array[EnemyGroup], who: PackedStringArray, level: int, title:
 		for id: String in who:
 			members.append(PartyMember.create(id, level))
 		var bag := Bag.new()
-		bag.add("it_mango", 3)
+		bag.add("it_mango", mangoes)
 		var battle := Battle.create(members, groups, bag, func(_f: String) -> bool: return false, run + 1)
-		seconds += SimpleStrategy.play(battle)
+		seconds += SimpleStrategy.play(battle, heeds)
 		if battle.result == "won":
 			wins += 1
 			for one: Fighter in battle.party:

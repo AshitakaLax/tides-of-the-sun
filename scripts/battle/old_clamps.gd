@@ -9,7 +9,7 @@ const TUCK_TURNS: int = 2
 const SLAM_POWER: int = 160
 ## The document gives no power for the claw. Raising it takes him a turn of its own, so there is time
 ## to defend, and what comes down is worth defending against.
-const CLAW_POWER: int = 220
+const CLAW_POWER: int = 240
 ## Claws between two tucks, so that the player has time to hit back.
 const OPEN_TURNS: int = 1
 

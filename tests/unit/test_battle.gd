@@ -197,6 +197,8 @@ func test_old_clamps_shows_his_target_and_hides() -> void:
 		if hit != null:
 			equal(hit.target, aim, "and that is who gets hit")
 		seen.append(aim.id)
+		check(battle.boss_aim() == null, "the claw is down again")
+		check(_first(_enemy_turn(battle), "damage") == null, "raising it takes a turn, so there is time to defend")
 	for i: int in 3:
 		check(seen[i] != seen[i + 1], "he alternates")
 	var events: Array[BattleEvent] = []
