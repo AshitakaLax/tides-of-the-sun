@@ -14,8 +14,8 @@ from make_status import FLOOR, H, W, limb
 from portrait import Easel, Mood, Part
 
 R = palette.RAMPS
-AMBER, BRASS, TEAL, STONE = R["amber_glow"], R["brass"], R["raptor"], R["cargo"]
-LEAF = {"y": AMBER[1], "z": AMBER[2], "Z": AMBER[3], "!": AMBER[4]}
+AMBER, BRASS, TEAL = R["amber_glow"], R["brass"], R["raptor"]
+GEM = {"y": AMBER[1], "z": AMBER[2], "Z": AMBER[3], "!": AMBER[4]}
 COPPER = {"y": R["copper"][1], "z": R["copper"][2], "Z": R["copper"][3], "!": R["copper"][4], "s": BRASS[1], "g": BRASS[2], "G": BRASS[3]}
 
 BISCUIT = """
@@ -48,15 +48,14 @@ nnNN........NonnuuuuuuuMM...
 """
 # Her far hand from the front around the crystal, and the near one wide open.
 FIST = """
-..SSSS...
-.SAAaaS..
-SAaSaaaS.
-SaaaSaaaS
-SAaSaaafS
-.SaaaSafS
-.SSafffS.
-..777776.
-.7888876.
+...AAaa..
+..AaSaaa.
+.AaaSaaaa
+.AaSaaaaf
+..aaaSaf.
+...afff..
+..77777..
+.7988876.
 .7988876.
 """
 FOCUS = """
@@ -74,20 +73,19 @@ FOCUS = """
 ..zy....
 """
 PALM = """
-........SS.....
-...SS..SAaS....
-..SAaS.SAaS.SS.
-..SAaS.SAaSSAaS
-...SAaSSAaSSAaS
-SS.SAaSSaaSaaS.
-SAaSSaaaaaaaaS.
-.SAaSaaaaaaafS.
-..SaaaaaaaafS..
-...S9988888f6..
-...6998888876..
-....698888776..
-.....69888776..
-......7777776..
+......Aa......
+..Aa..Aa..Aa..
+..Aaa.Aaa.Aaa.
+...Aa.Aaa.Aa..
+...AaaSaaSaa..
+Aa.AaaSaaSaa..
+AaaSaaaaaaaf..
+.Aaaaaaaaaaf..
+..aaaaaaaff...
+...aaaaaff....
+...9988886....
+...9888876....
+...7777776....
 """
 CRYSTAL = """
 ...7...
@@ -141,20 +139,19 @@ HhhhhhhhhH
 .HHHHHHHH.
 """
 KNEE = """
-.vXXXv.
-vXxxxxv
-XxxxxxV
-Xxxxxxv
-vxxxxVv
-.vvvvv.
+.%$$$%.
+%$&&&&%
+$&&&&&@
+$&&&&&%
+%&&&&@%
+.%%%%%.
 """
 TOGGLE = "GGg\n.ss"
-LIP = "GGGGGG\ngggggs"
 
 
 def hair(e: Easel) -> np.ndarray:
     """Her hair behind her: down to the belt, and never in one direction."""
-    p = e.part("hair_gold", (30, 4), (19, 6), (10, 13), (7, 22), (4, 29), (6, 35), (3, 41), (5, 47), (1.6, 52), (4, 57), (0, 63, 0), (7, 62), (6, 69, 0), (13, 66), (16, 72, 0), (30, 60), (44, 72, 0), (49, 65), (55, 70, 0), (55, 62), (60, 62, 0), (56, 55), (59, 48),
+    p = e.part("hair_gold", (30, 4), (19, 6), (10, 13), (7, 22), (4, 29), (6, 35), (3, 41), (5, 47), (1.6, 52), (4, 56), (-1, 61, 0), (5, 61), (2, 68, 0), (9, 65), (9, 73, 0), (16, 66), (30, 60), (44, 72, 0), (49, 65), (55, 70, 0), (55, 62), (60, 62, 0), (56, 55), (59, 48),
                (55, 42), (58, 35), (55, 27), (55, 19), (50, 11), (42, 5))
     p.blob(1, (14, 40), (12, 50), (15, 60), (18, 74), (44, 74), (47, 60), (46, 44), (30, 34))
     for width, *path in ((2.2, (6, 31), (8, 37), (5, 44), (7, 51), (4, 58)), (2.2, (55, 30), (53, 38), (56, 46), (53, 55), (55, 64)), (1.8, (9, 50), (8, 58), (11, 64))):
@@ -169,11 +166,10 @@ def pack(e: Easel) -> list[np.ndarray]:
     body = e.part("backpack", (56, 74), (64, 71), (77, 71), (82, 76), (83, 88), (82, 102), (77, 107), (62, 107), (56, 102)).rim(3, -1, 0).rim(1, 1, 0).rim(1, 2, 0).rim(1, 0, 1)
     flap = e.part("backpack", (56, 73), (64, 69.4), (78, 69.6), (84, 75), (84, 83, 0), (70, 86), (56, 84, 0)).rim(3, 0, -1).rim(1, 0, 1).rim(1, 1, 0)
     flap.pen(R["tan_cuff"][2], (57, 83), (70, 85), (83.6, 82))
-    tube = e.part("sweater", (62, 62, 0), (80, 57.6, 0), (84, 60), (85, 65), (82.4, 68), (64, 72, 0)).rim(1, 0, 1).rim(3, 0, -1)
-    tube.pen(kate.INK["o"], (70, 63), (73, 66), (76, 62))
-    layers = [tube.layer(), e.stamp(kate.ROLL, 76, 56.6), body.layer(), flap.layer(), e.stamp(kate.BUCKLE, 74, 82, True)]
+    tube = e.part("sweater", (66, 72, 0), (84, 66, 0), (88, 68), (89, 74), (86.4, 77), (68, 80, 0)).rim(1, 0, 1).rim(3, 0, -1)
+    layers = [tube.layer(), e.stamp(kate.ROLL, 82, 65), body.layer(), flap.layer(), e.stamp(kate.BUCKLE, 74, 82, True)]
     layers += [e.stamp(SPYGLASS, 82, 86, True, COPPER | {"U": "#5fb0d8"}), e.stamp(FLASK, 74, 88, True, COPPER)]
-    return layers + [e.stamp(CRYSTAL, 75, 101, True, LEAF), e.stamp(CRYSTAL, 83, 97, True, LEAF)]
+    return layers + [e.stamp(CRYSTAL, 75, 101, True, GEM), e.stamp(CRYSTAL, 83, 97, True, GEM)]
 
 
 def boot(e: Easel, x: float, top: float, tip: float = 9) -> list[np.ndarray]:
@@ -249,20 +245,18 @@ def coat(e: Easel) -> list[np.ndarray]:
 def arms(e: Easel) -> list[np.ndarray]:
     """Up! The far fist holds the crystal, the near hand waves at everybody."""
     layers = []
-    for shoulder, elbow, turn, wrist, ramp in (((40, 74), (25, 68), (22.4, 63), (17, 51), 0), ((65, 73), (79, 66), (81.6, 60.6), (85.4, 49), 1)):
-        forearm = limb(e, "skin", [elbow, turn, wrist], [7, 6.6, 5.6])
-        sleeve = limb(e, "coat", [shoulder, elbow], [11, 10])
-        cuff = limb(e, "tan_cuff", [(elbow[0] * 0.8 + turn[0] * 0.2, elbow[1] * 0.8 + turn[1] * 0.2), (elbow[0] * -0.1 + turn[0] * 1.1, elbow[1] * -0.1 + turn[1] * 1.1)], [10.6, 10.4])
-        cuff.pen(1, (elbow[0] - 5, elbow[1] - 1), (elbow[0], elbow[1] + 1), (elbow[0] + 5, elbow[1] - 1))
-        layers += [forearm.layer(), sleeve.layer(), cuff.layer(), e.stamp("45\n34", cuff_button(elbow, ramp)[0], elbow[1] - 2)]
+    for shoulder, elbow, wrist, button in (((41, 74), (23, 63), (15, 44), -3), ((64, 73), (82, 61), (87, 42), 2)):
+        def way(t: float) -> tuple[float, float]:
+            return elbow[0] + (wrist[0] - elbow[0]) * t, elbow[1] + (wrist[1] - elbow[1]) * t
+
+        layers += [limb(e, "skin", [elbow, way(0.6), wrist], [7.4, 6.6, 5.4]).layer(), limb(e, "coat", [shoulder, elbow], [11.4, 9.6]).layer()]
+        cuff = limb(e, "tan_cuff", [way(-0.06), way(0.32)], [9.6, 9.4])
+        cuff.fill(cuff.mask & pixel.shift(~cuff.mask, 0, 3), 3)
+        layers += [cuff.layer(), e.stamp("45\n34", elbow[0] + button, elbow[1] - 3)]
     loop = pixel.new(e.w, e.h)
-    pixel.paint(loop, e.pen((13, 50), (7, 55), (5, 63), (8, 67), (10.6, 62), (12, 54), (15, 50)), R["leather"][2])
-    layers += [e.stamp(FOCUS, 11, 33, True, LEAF), e.layer(loop), e.stamp(FIST, 11, 43), e.stamp(PALM, 79, 36)]
+    pixel.paint(loop, e.pen((11, 44), (5, 49), (3.6, 57), (6.6, 61), (9.4, 56), (10.4, 48), (13, 44)), R["leather"][2])
+    layers += [e.stamp(FOCUS, 9, 25, True, GEM), e.layer(loop), e.stamp(FIST, 9, 36, True), e.stamp(PALM, 80, 29, True)]
     return layers
-
-
-def cuff_button(elbow: tuple[float, float], near: int) -> tuple[float, float]:
-    return elbow[0] + (2 if near else -4), elbow[1]
 
 
 def swirl(e: Easel, *points: tuple) -> np.ndarray:
@@ -274,14 +268,14 @@ def swirl(e: Easel, *points: tuple) -> np.ndarray:
 
 
 def draw_kate() -> np.ndarray:
-    e = Easel(W, H, kate.INK | {"v": R["tan_cuff"][1], "x": R["umber"][3], "X": R["canvas"][2], "V": R["umber"][2]})
+    e = Easel(W, H, kate.INK | {"%": R["tan_cuff"][1], "&": R["umber"][3], "$": R["canvas"][2], "@": R["umber"][2]})
     mood = Mood("joy", "high", "laugh", bow=-7, extras=())
 
     def turn(share: float = 1) -> None:
-        e.pose(-mood.bow * share, 20, 20, (33, 50))
+        e.pose(-mood.bow * share, 20, 22, (33, 50))
 
-    behind = swirl(e, (15, 40), (4, 46), (2.6, 62), (12, 78), (30, 86), (50, 84))
-    pixel.over(behind, swirl(e, (50, 84), (76, 84), (92, 78), (94, 66)))
+    behind = swirl(e, (12, 32), (4.6, 39), (4, 56), (10, 76), (30, 88), (50, 86))
+    pixel.over(behind, swirl(e, (50, 86), (78, 86), (92, 80), (92.6, 62)))
     layers = pack(e)
     turn(0.6)
     layers.append(hair(e))
@@ -297,7 +291,7 @@ def draw_kate() -> np.ndarray:
     out = behind
     pixel.over(out, pixel.stack(layers, palette.LINE_OF))
     pixel.over(out, swirl(e, (91, 104), (86, 112), (70, 117), (50, 116), (34, 121), (30, 127)))
-    for x, y in ((8, 28), (27, 34), (74, 22), (92, 30), (5, 84), (90, 116), (24, 92)):
+    for x, y in ((5, 22), (24, 27), (72, 20), (92, 21), (6, 86), (90, 118), (22, 95)):
         pixel.over(out, e.dots([(x + dx, y + dy, AMBER[3]) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))] + [(x, y, "#ffffff")]))
     return out
 
