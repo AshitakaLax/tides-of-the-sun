@@ -6,8 +6,10 @@ a sun, so that a player sees at once what in one half of the temple belongs to w
 
 from __future__ import annotations
 
+import make_tiles_verbena as cay
 import temple_ground as land
 import temple_puzzle as puzzle
+import temple_statues as statues
 from tiles import Page
 
 KINDS = ("wave", "leaf", "sun")
@@ -121,10 +123,26 @@ def puzzles(page: Page) -> None:
             page.info["objects"][name]["glow"] = True
 
 
+def people_of_stone(page: Page) -> None:
+    for name in ("yawner", "laugher", "twins", "listener"):
+        page.thing(f"statue_{name}", getattr(statues, name)())
+    page.new_row()
+    page.thing("statue_polite", [[statues.polite(False)], [statues.polite(True)]], ["up", "down"])
+    page.thing("statue_nose", [[statues.nose(False)], [statues.nose(True)]], ["plain", "smiling"])
+    page.thing("statue_nose_light", four(statues.nose_light))
+    page.thing("statue_hollow", statues.hollow())
+    page.new_row()
+    page.thing("statue_bather", four(statues.bather))
+    page.info["objects"]["statue_nose_light"]["glow"] = True
+    page.thing("chest", [[cay.chest(cay.CHEST_CLOSED)], [cay.chest(cay.CHEST_OPEN)]], ["closed", "open"])
+    page.new_row()
+
+
 def build() -> Page:
     page = Page()
     grounds(page)
     puzzles(page)
+    people_of_stone(page)
     return page
 
 

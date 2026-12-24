@@ -61,6 +61,14 @@ spawn from_mural 17 3 down
 exit to_hall 16 39 3 1 map_temple_hall from_left
 exit to_mural 16 2 3 1 map_temple_mural from_left if=dial:wheel_3=1,dial:mirror_1=1,dial:mirror_2=1,dial:mirror_4=2
 
+// Where the bridges will hang.
+flat vine_end_1a 28 26 3 1 vine_stub:far
+flat vine_end_1b 28 29 3 1 vine_stub:near
+flat vine_end_2a 4 15 3 1 vine_stub:far
+flat vine_end_2b 4 18 3 1 vine_stub:near
+flat vine_end_3a 16 6 3 1 vine_stub:far
+flat vine_end_3b 16 9 3 1 vine_stub:near
+
 lever wheel_1 10 30 3 1 wheel_wave wheel_1 1 up
 flat pad_1a 21 34 2 2 lily_pad:low if=dial:wheel_1=0
 flat pad_1b 23 34 2 2 lily_pad:low if=dial:wheel_1=0
@@ -107,3 +115,20 @@ look heavy_wheel 30 10 2 1 if=!used:wheel_lifted
 fight enc_mw_04 18 31
 fight enc_mw_04 9 11
 fight enc_mw_04 30 12
+
+// Signs beside each wheel, and at each bridge the sign of the light it waits for.
+prop bridge_stone_1 27 30 1 1 stone_wave:dark
+stand bridge_stone_1_light 27 30 1 1 stone_wave_light if=dial:wheel_1=1,dial:mirror_1=2,dial:wheel_2=0
+stand bridge_stone_1_light 27 30 1 1 stone_wave_light if=dial:wheel_2=1
+prop bridge_stone_2 7 20 1 1 stone_leaf:dark
+stand bridge_stone_2_light 7 20 1 1 stone_leaf_light if=dial:wheel_2=1,dial:mirror_2=2,dial:mirror_3=2,dial:wheel_3=0
+stand bridge_stone_2_light 7 20 1 1 stone_leaf_light if=dial:wheel_3=1
+prop bridge_stone_3 15 11 1 1 stone_sun:dark
+stand bridge_stone_3_light 15 11 1 1 stone_sun_light if=dial:wheel_3=1,dial:mirror_1=1,dial:mirror_2=1,dial:mirror_4=2
+
+// To look at.
+stand bather 4 36 2 1 statue_bather
+look bather 6 35 1 2
+look clear_water 21 32 1 1
+look old_pads 21 24 1 1
+look last_gap 13 12 3 1

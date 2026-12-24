@@ -100,6 +100,16 @@
   "beam_v_4": {"at": [8, 158], "size": [1, 4], "frames": 4, "glow": true},
   "beam_from_left": {"at": [0, 162], "size": [1, 1], "frames": 4, "states": ["right", "up", "down"], "glow": true},
   "beam_from_below": {"at": [4, 162], "size": [1, 1], "frames": 4, "states": ["right", "up", "left"], "glow": true},
-  "beam_end": {"at": [8, 162], "size": [1, 1], "frames": 4, "states": ["right", "up", "left", "down"], "glow": true}
+  "beam_end": {"at": [8, 162], "size": [1, 1], "frames": 4, "states": ["right", "up", "left", "down"], "glow": true},
+  "statue_yawner": {"at": [0, 166], "size": [2, 3]},
+  "statue_laugher": {"at": [2, 166], "size": [2, 3]},
+  "statue_twins": {"at": [4, 166], "size": [2, 3]},
+  "statue_listener": {"at": [6, 166], "size": [2, 3]},
+  "statue_polite": {"at": [0, 169], "size": [2, 3], "states": ["up", "down"]},
+  "statue_nose": {"at": [2, 169], "size": [2, 3], "states": ["plain", "smiling"]},
+  "statue_nose_light": {"at": [4, 169], "size": [2, 3], "frames": 4, "glow": true},
+  "statue_hollow": {"at": [12, 169], "size": [3, 3]},
+  "statue_bather": {"at": [0, 175], "size": [2, 3], "frames": 4},
+  "chest": {"at": [8, 175], "size": [1, 1], "states": ["closed", "open"]}
  }
 }
