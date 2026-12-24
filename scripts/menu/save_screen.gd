@@ -63,7 +63,7 @@ func _make_row(slot: String, data: Dictionary) -> Button:
 	row.theme_type_variation = "SaveSlot"
 	row.custom_minimum_size = Vector2(290, 40)
 	var line := HBoxContainer.new()
-	line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
+	line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 10)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(line)
 	var name := Label.new()

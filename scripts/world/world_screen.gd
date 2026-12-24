@@ -118,6 +118,9 @@ func set_map(map_id: String, spawn: String) -> void:
 	_book = load("res://events/%s.tres" % Content.map(map_id).island) as EventBook
 	view.add_child(map)
 	view.move_child(map, 0)
+	var dark := $Dark as ColorRect
+	dark.color = map.surround
+	dark.material = map.material
 	_stand_people()
 	GameSession.map = map_id
 	GameSession.spawn = spawn

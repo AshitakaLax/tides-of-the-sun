@@ -14,6 +14,10 @@ const AROUND: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, -1), Vector2i(1, 0
 		Vector2i(0, 1), Vector2i(-1, 1), Vector2i(-1, 0), Vector2i(-1, -1)]
 ## Grounds seen from the side: their lowest rows are a face, the rest is the top of a wall.
 const WALLS: PackedStringArray = ["wall", "cave_wall", "cliff"]
+## What the tops of a family's walls look like, so a small room goes on in the dark around it.
+const SURROUND: Dictionary[String, Color] = {
+	"verbena_cay_interior": Color("#2A2139"), "verbena_sea_cave": Color("#273C56"),
+}
 const FOOTING: Dictionary[String, String] = {
 	"sand": "s", "grass": "g", "road": "g", "cliff_top": "g", "pier": "w", "floor": "w", "rug": "w",
 	"ladder": "w", "stairs": "t", "cave_floor": "t", "shallow": "~",
@@ -52,6 +56,7 @@ func _build(id: String) -> void:
 	map.name = id.trim_prefix("map_").to_pascal_case()
 	map.id = id
 	map.music = text.music
+	map.surround = SURROUND.get(text.families[0], map.surround)
 	map.cells = text.size()
 	map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var material := ShaderMaterial.new()

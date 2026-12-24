@@ -21,6 +21,7 @@ music = "mus_verbena_cay"
 cells = Vector2i(16, 12)
 open_ground = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAAABAQEBAQEBAQEBAQEBAQAAAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAAABAQEBAQEBAQEBAQEBAQAAAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAAABAQEBAQEBAQEBAQEBAQAAAAAAAAAAAQAAAAAAAAAA")
 footing = "                                                 wwwwwwwwwwwwww  wwwwwwwwwwwwww  wwwwwwwwwwwwww  wwwwwwwwwwwwww  wwwwwwwwwwwwww  wwwwwwwwwwwwww  wwwwwwwwwwwwww  wwwwwwwwwwwwww        w        "
+surround = Color(0.16470589, 0.12941177, 0.22352941, 1)
 
 [node name="Ground" type="TileMapLayer" parent="."]
 use_parent_material = true

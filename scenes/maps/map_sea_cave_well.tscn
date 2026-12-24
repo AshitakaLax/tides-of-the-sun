@@ -21,6 +21,7 @@ music = "mus_sea_cave"
 cells = Vector2i(24, 20)
 open_ground = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQEBAQEBAQAAAAAAAAAAAAAAAAAAAQABAQEBAQEBAQABAAAAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAQABAQEBAQEBAQEBAQEBAQABAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAQABAQEBAQEBAQEBAQEBAAABAAAAAAAAAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAAAAAEAAQEBAQEBAQEBAQEBAAEAAAAAAAAAAAABAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAAAAAAAAAAAAAAAAAAABAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAABAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQAAAAAAAAAAAAAA")
 footing = "                                                                                                        tttttttt              tttttttttttt           tttttttttttttt         tttttttttttttttt       tttttttttttttttttt      tttttttttttttttttt      tttttttttttttttttt      t ttttttttttttt  t      tttttttttttttttttt       tttttttttttttttt         tttttttttttttt           tttttttttttt              tttttttt                   tt                      tt                      tt           "
+surround = Color(0.15294118, 0.23529412, 0.3372549, 1)
 
 [node name="Ground" type="TileMapLayer" parent="."]
 use_parent_material = true

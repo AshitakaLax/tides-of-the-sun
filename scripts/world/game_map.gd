@@ -12,6 +12,8 @@ const SOLID: PackedStringArray = ["person", "chest", "prop", "save"]
 @export var open_ground: PackedByteArray
 ## One letter for each cell, for the sound of steps: sand, grass, wood, stone or water.
 @export var footing: String = ""
+## What lies around a room that is smaller than the screen.
+@export var surround := Color("#0F1B33")
 
 @onready var stands: Node2D = $Stands
 
