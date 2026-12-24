@@ -1975,6 +1975,129 @@ msgstr "Not quite yet"
 msgid "skiff_choice.8"
 msgstr "Port Brass is in sight! The story goes on there in the next version of the game. Your saves are kept. Until then, the cay is yours."
 
+msgid "cove_proud.1"
+msgstr "*Somebody has seen the masts from the lighthouse. By the time that the skiff touches the pier, everybody in Lantern Cove is standing on it. It creaks.*"
+
+msgid "cove_proud.2"
+msgstr "You've sand on your feet."
+
+msgid "cove_proud.3"
+msgstr "We came by *ship*, Gran! There isn't any sand!"
+
+msgid "cove_proud.4"
+msgstr "Then you've brought it on purpose. Come here."
+
+msgid "cove_proud.5"
+msgstr "And this one never stands still."
+
+msgid "cove_proud.6"
+msgstr "Tessa! Courier! You're the *voice!* You're smaller than you sound!"
+
+msgid "cove_proud.7"
+msgstr "I get that a good deal. And who's that, at the back, working out how long he has to stay?"
+
+msgid "cove_proud.8"
+msgstr "Just passing through, ma'am."
+
+msgid "cove_proud.9"
+msgstr "Hm. You'll be passing through the kitchen, then. You're thin."
+
+msgid "cove_proud.10"
+msgstr "*There is supper, and there are eleven questions each. When it is dark, Gran Odile goes down to the water with a box of matches.*"
+
+msgid "cove_proud.11"
+msgstr "*There is one blue lantern for each of them. There are two small ones, low down, where a dog can see them.*"
+
+msgid "cove_proud.12"
+msgstr "Your lantern's lit by somebody else, never by yourself. That's how it knows who to wait for."
+
+msgid "cove_proud.13"
+msgstr "You really didn't need to. ...Thank you. Nobody's ever..."
+
+msgid "cove_proud.14"
+msgstr "Hush. It's a lantern, not a medal."
+
+msgid "cove_proud.15"
+msgstr "I don't live here."
+
+msgid "cove_proud.16"
+msgstr "Neither does the sea, and I leave a light on for that."
+
+msgid "cove_proud.17"
+msgstr "*Corin looks at the last lantern in the row for a long time. It burns as brightly as the others.*"
+
+msgid "odile_proud.1"
+msgstr "That boy with the hooks had three helpings, and washed up, and then told me that he hadn't been hungry. I've put a pie in the skiff."
+
+msgid "odile_proud.2"
+msgstr "Feet. Teeth. Then save the sea."
+
+msgid "siro_proud.1"
+msgstr "A brigantine, in *our* bay! My knee said nothing about it. We're not on speaking terms."
+
+msgid "wren_proud.1"
+msgstr "I've got my own ship now too! It's a bath! Do *you* have a bath?"
+
+msgid "wren_proud.2"
+msgstr "We've got a bucket."
+
+msgid "wren_proud.3"
+msgstr "A *bucket* ship!"
+
+msgid "ines_proud.1"
+msgstr "We've settled it! It's the *Morning Haddock!* / It's awful. / We love it. / We *do* love it."
+
+msgid "philippa_proud.1"
+msgstr "A customer from the city asked if I had anything *fashionable*. I sold him a bucket. Nineteen. I had twenty."
+
+msgid "philippa_proud.2"
+msgstr "Do write down what you took, dear."
+
+msgid "benno_proud.1"
+msgstr "Sixth bowl's on the house. So were the first five. I'm not a good businessman."
+
+msgid "benno_proud.2"
+msgstr "Hammocks are still ten marks. Oh, all right. Eight. No, ten. I'm *trying* to be a good businessman."
+
+msgid "benno_proud.3"
+msgstr "Ten marks. Good night!"
+
+msgid "benno_proud.4"
+msgstr "Not now, thank you"
+
+msgid "benno_proud.5"
+msgstr "No marks? With a ship like that? ...That'll be the reason."
+
+msgid "benno_proud.6"
+msgstr "Slept well? There's stew for breakfast. There's stew for ever."
+
+msgid "benno_proud.7"
+msgstr "Mind how you go. Take a bowl."
+
+msgid "bastian_proud.1"
+msgstr "...Good ship. ...Old engine. Very old. I'd like to look at it some time. ...I'd bring biscuits."
+
+msgid "bastian_proud.2"
+msgstr "I'll write to you about it, sir. I've made drawings."
+
+msgid "bastian_proud.3"
+msgstr "Hm. ...Eating?"
+
+msgid "bastian_proud.4"
+msgstr "Yes, sir."
+
+msgid "bastian_proud.5"
+msgstr "...*Hm*."
+
+msgid "cove_villager_proud.1"
+msgstr "My sister's girl over in Port Brass says that you're *famous*. I said you once fell off my roof."
+
+msgid "cove_villager_b_proud.1"
+msgstr "We take turns with the lanterns. Mine is the tall boy's. I've never let it go out, not even in Tuesday's rain."
+
+msgid "crew_lanterns.1"
+msgstr "*Six blue lanterns, for six at sea. Somebody has polished all of them. Under the last one lies a slice of pie, wrapped in a cloth.*"
+
 msgid "bots_marrow_first.1"
 msgstr "Isosceles! They have made my prize-winners *isosceles!*"
 
@@ -2949,3 +3072,297 @@ msgstr "One cup a visit. ...Any more and you'd see through walls."
 
 msgid "bastian_field.1"
 msgstr "Oil and mint. ...The little one will find them. He has the look."
+
+msgid "camp.1"
+msgstr "*The brazier is full of driftwood, and there is room around it for everyone.*"
+
+msgid "camp.2"
+msgstr "Make camp for the night"
+
+msgid "camp.3"
+msgstr "Not yet"
+
+msgid "camp_talk.1"
+msgstr "*Nobody says very much tonight. It is the good kind of not very much.*"
+
+msgid "camp_talk.2"
+msgstr "*Sophie is asleep on Caelen's foot. Caelen has not moved for an hour, out of politeness.*"
+
+msgid "camp_talk.3"
+msgstr "I caught that fish, you know. With my *hands*."
+
+msgid "camp_talk.4"
+msgstr "You bought it from a man called Gus. I was *there*."
+
+msgid "camp_talk.5"
+msgstr "I've drawn up the bunks! I'm on top, Ellie's by the porthole, Caelen's by the door in case of emergencies, and Corin's at the end, because he snores."
+
+msgid "camp_talk.6"
+msgstr "I do not snore."
+
+msgid "camp_talk.7"
+msgstr "It's on the list. I've stamped it."
+
+msgid "camp_talk.8"
+msgstr "Where do the dogs sleep?"
+
+msgid "camp_talk.9"
+msgstr "Anywhere they like. *Not* on my bunk."
+
+msgid "camp_talk.10"
+msgstr "*Champ looks at Corin, with great love.*"
+
+msgid "camp_talk.11"
+msgstr "I mean it. No dogs. It's a ship, not a kennel."
+
+msgid "camp_talk.12"
+msgstr "*In the morning there are two dogs on Corin's bunk. Corin is on the floor beside it, under half of a blanket. He says that he fell out.*"
+
+msgid "camp_talk.13"
+msgstr "Ellie? The voices, in the compass. Is it like... can you *talk* to them?"
+
+msgid "camp_talk.14"
+msgstr "No. It's only the once. But it's warm where they are. You can feel it with your thumb."
+
+msgid "camp_talk.15"
+msgstr "Papa's ten days late."
+
+msgid "camp_talk.16"
+msgstr "Mine are three months."
+
+msgid "camp_talk.17"
+msgstr "...That's *really* late."
+
+msgid "camp_talk.18"
+msgstr "Mama's always late. She stops to draw things. Papa's late because he waits for her, and then he forgets what they were waiting for."
+
+msgid "camp_talk.19"
+msgstr "Mine stops to *help* people! With ropes! He'll have met somebody with a rope!"
+
+msgid "camp_talk.20"
+msgstr "*Caelen puts another piece of wood on the fire. He gives Tessa his blanket and says that he is too warm, which is not true.*"
+
+msgid "camp_talk.21"
+msgstr "*Corin flips a coin, catches it, and puts it away. After a while he does it again.*"
+
+msgid "camp_talk.22"
+msgstr "You never look."
+
+msgid "camp_talk.23"
+msgstr "Hm?"
+
+msgid "camp_talk.24"
+msgstr "At which side it is. You throw it, and then you never look."
+
+msgid "camp_talk.25"
+msgstr "If I looked, I'd have to do what it says."
+
+msgid "camp_talk.26"
+msgstr "Then why throw it?"
+
+msgid "camp_talk.27"
+msgstr "Because for as long as it's up there, I haven't decided anything yet. It's the best part of the day."
+
+msgid "camp_talk.28"
+msgstr "What if you dropped it?"
+
+msgid "camp_talk.29"
+msgstr "Then I suppose somebody'd have to go in after it. Go to *sleep*, the pair of you."
+
+msgid "camp_talk.30"
+msgstr "Hold still. Everybody hold *still*. Mama dyed them, there's one each, and there's a wish in every one!"
+
+msgid "camp_talk.31"
+msgstr "Green for Ellie. Blue for Caelen, sorry about the pots. Gold for Champ, he's earned it. Sophie gets two, there's more of her."
+
+msgid "camp_talk.32"
+msgstr "*Sophie has never had two of anything that she was allowed to keep.*"
+
+msgid "camp_talk.33"
+msgstr "And red for Corin."
+
+msgid "camp_talk.34"
+msgstr "I've already got a sash."
+
+msgid "camp_talk.35"
+msgstr "It isn't for *wearing*. It's so that if you wander off, they know where to send you back to."
+
+msgid "camp_talk.36"
+msgstr "*Corin winds it round his hand, twice. He does not have a joke ready.*"
+
+msgid "camp_talk.37"
+msgstr "*Caelen cannot sleep. He is carving something small. It might be a bird. It might be a boot.*"
+
+msgid "camp_talk.38"
+msgstr "Back there, under the tower. You didn't even stop to think."
+
+msgid "camp_talk.39"
+msgstr "I did. I thought, \"oh no.\""
+
+msgid "camp_talk.40"
+msgstr "That's *it?* That's the whole of it? Everybody says you're so brave."
+
+msgid "camp_talk.41"
+msgstr "I'm scared most of the time. I just try to be scared in a useful direction."
+
+msgid "camp_talk.42"
+msgstr "And if one day it costs you?"
+
+msgid "camp_talk.43"
+msgstr "Then I hope that it's for something good."
+
+msgid "camp_talk.44"
+msgstr "...Go to bed, Caelen."
+
+msgid "camp_talk.45"
+msgstr "*Corin stays by the fire for a long time after that. He looks at the compass on his coat. It only does north.*"
+
+msgid "camp_talk.46"
+msgstr "*Tonight the people fall asleep first. The dogs have the watch.*"
+
+msgid "camp_talk.47"
+msgstr "*Champ hears a fish jump. He hears a rope creak. He hears six friends breathing, and he counts them. Then he counts them again, because it is the best number that he knows.*"
+
+msgid "camp_talk.48"
+msgstr "*Sophie moves over until she is touching as many of them as possible.*"
+
+msgid "helm.1"
+msgstr "Port Brass. Mags'll be on the dock already, counting planks."
+
+msgid "helm.2"
+msgstr "There's the reef! There's the *lighthouse!* She's too big for the pier, so we'll have to row in."
+
+msgid "ashore.1"
+msgstr "*The gangway is down. Gullrest creaks in the wind.*"
+
+msgid "ashore.2"
+msgstr "Go ashore"
+
+msgid "ashore.3"
+msgstr "Stay aboard"
+
+msgid "ashore.4"
+msgstr "*She lies at anchor in the bay. The skiff bumps against her side.*"
+
+msgid "ashore.5"
+msgstr "Row in to Lantern Cove"
+
+msgid "ashore.6"
+msgstr "Stay aboard"
+
+msgid "mast.1"
+msgstr "*Somebody has cut little lines into the mast, with dates beside them. There are two rows, one marked D and one marked C. The D marks go up past Ellie's head.*"
+
+msgid "mast.2"
+msgstr "*The C marks come after them, getting closer. They stop two years ago.*"
+
+msgid "mast.3"
+msgstr "*Ellie looks for a moment longer. Then she goes on, and does not say that she has seen it.*"
+
+msgid "engine.1"
+msgstr "*The Bellmetal Core turns slowly in its brass cup, humming to itself. The whole deck hums along, a little out of tune.*"
+
+msgid "engine.2"
+msgstr "Still in one piece. I check it at breakfast, lunch, tea and supper. And at second supper."
+
+msgid "binnacle.1"
+msgstr "*The ship's compass. It points north, and nowhere else.*"
+
+msgid "binnacle.2"
+msgstr "Yours and mine should have a talk."
+
+msgid "deck_bell.1"
+msgstr "*The bell has a very clear voice. It says that here is a good place to stop for a moment.*"
+
+msgid "deck_boat.1"
+msgstr "The skiff! She fits exactly. As if somebody'd been keeping the place free."
+
+msgid "deck_barrels.1"
+msgstr "*Water, biscuits, and a barrel marked NOT BISCUITS.*"
+
+msgid "deck_locker_1.1"
+msgstr "*Spare rope, spare pins, a spare hat.*"
+
+msgid "deck_locker_1.2"
+msgstr "*Caelen closes the lid again very carefully. It comes off in his hand.*"
+
+msgid "deck_locker_2.1"
+msgstr "*Signal flags, all neatly rolled. Tessa has been here. Every one of them has been tied with a bow.*"
+
+msgid "deck_windlass.1"
+msgstr "*Sophie can raise the anchor by herself. She does it by lying down on the other side of the rope.*"
+
+msgid "deck_bucket.1"
+msgstr "*It is a bucket. PRINCE is written on it, in old paint. Nobody aboard knows why.*"
+
+msgid "talk_corin.1"
+msgstr "She pulls to the left. You can't fix it. You just have to know it about her."
+
+msgid "talk_corin_again.1"
+msgstr "If you need me for anything, I'm busy. I'm leaning."
+
+msgid "talk_tessa.1"
+msgstr "I can see *eleven* boats, two whales, and a cloud that looks like Mama's feet!"
+
+msgid "talk_tessa_again.1"
+msgstr "Need something fetched? Carried? Dropped on somebody?"
+
+msgid "talk_caelen.1"
+msgstr "I've coiled this rope four times. It's coiled *me* twice."
+
+msgid "talk_caelen_again.1"
+msgstr "I'm quite all right here, thank you. Shout if you need a shield. Or a sandwich."
+
+msgid "talk_sophie.1"
+msgstr "*Sophie has found the warmest plank on the ship. It is hers now. It has always been hers.*"
+
+msgid "talk_champ.1"
+msgstr "*Champ is on lookout. He has seen a gull. He will be reporting this.*"
+
+msgid "cabin_first.1"
+msgstr "*Bunks!* Bags the top one! Bags *all* the top ones!"
+
+msgid "cabin_first.2"
+msgstr "It has a stove. It has *curtains*."
+
+msgid "cabin_first.3"
+msgstr "It's exactly how he... It's how it was. Mags even washed the cups."
+
+msgid "bunk_ellie.1"
+msgstr "Mine. There's a porthole, so I can say good night to the sea."
+
+msgid "bunk_caelen.1"
+msgstr "I hit my head on the shelf every morning. We're getting to know each other."
+
+msgid "bunk_tessa.1"
+msgstr "Eleven ribbons, two pillows, one emergency bun. Don't touch the bun."
+
+msgid "bunk_corin.1"
+msgstr "*It is really two bunks, with the board between them taken out. There are two pillows. Only one of them has been slept on.*"
+
+msgid "dog_corner.1"
+msgstr "*The dogs have a blanket of their own. They use it to keep Corin's bunk free of cold feet.*"
+
+msgid "cabin_chart.1"
+msgstr "*An old chart of the whole archipelago. A dotted line runs all the way around it in red ink, island to island, back to Port Brass. \"Just to the next one,\" somebody has written beside it.*"
+
+msgid "cabin_chart_table.1"
+msgstr "Dividers, a pencil, half a biscuit. Mama has a table just like this."
+
+msgid "cabin_table.1"
+msgstr "*Six cups on six hooks. The table has room for eight, if everyone is fond of each other.*"
+
+msgid "cabin_stove.1"
+msgstr "I'm making porridge. It's a bit... It's become quite *independent*."
+
+msgid "cabin_hammock.1"
+msgstr "*Sophie got into it once. It took four people to discuss how to get her out.*"
+
+msgid "cabin_sacks.1"
+msgstr "*Flour, beans, onions, and a sack of oranges with a note: \"For the boy. You did not see me. H.\"*"
+
+msgid "cabin_chest.1"
+msgstr "*It is locked. \"D. and C.\" is burned into the lid, in crooked letters.*"
+
+msgid "cabin_chest.2"
+msgstr "It isn't ours to open."

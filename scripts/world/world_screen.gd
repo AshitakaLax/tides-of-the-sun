@@ -441,7 +441,11 @@ func _carry(wheel: GearWheel, angle: float) -> void:
 		if wheel.area.has_point(GameMap.cell_of(_ride_from[i])):
 			party[i].position = wheel.middle() + (_ride_from[i] - wheel.middle()).rotated(angle)
 	if not wheel.is_turning():
-		# Whoever was still on the ledge joins Ellie.
+		# What was the end of an arm may now be its side, so Ellie steps in from the edge.
+		for step: int in GameMap.TILE * 2:
+			if not _fits(ellie().position):
+				ellie().position = ellie().position.move_toward(wheel.middle(), 1.0)
+		# Whoever was still on the ledge joins her.
 		_trail.fill(ellie().position)
 		_place_followers(false)
 
@@ -480,6 +484,8 @@ func turn(dial: String, value: int) -> void:
 		await get_tree().create_timer(0.7).timeout
 		shake = 0.0
 	refresh()
+	if dial == map.level_dial and party.any(func(walker: Walker) -> bool: return not _fits(walker.position)):
+		gather(ellie().position, ellie().facing)
 
 
 ## Tessa jumps to the other side. The party follows on her ribbon, or she looks around there alone

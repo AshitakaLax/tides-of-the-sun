@@ -272,71 +272,148 @@ steps = Array[PackedStringArray]([PackedStringArray("ask", "ellie", "neutral", "
 
 [sub_resource type="Resource" id="43"]
 script = ExtResource("2")
+id = "cove_proud"
+on = "enter map_lantern_cove"
+condition = "windrunner_gained"
+once = true
+steps = Array[PackedStringArray]([PackedStringArray("music", "mus_verbena_cay"), PackedStringArray("camera", "20", "18", "1.2"), PackedStringArray("say", "-", "-", "cove_proud.1"), PackedStringArray("place", "gran_odile", "18", "18", "left"), PackedStringArray("walk", "gran_odile", "16", "18", "90"), PackedStringArray("look", "gran_odile", "ellie"), PackedStringArray("say", "gran_odile", "-", "cove_proud.2"), PackedStringArray("say", "ellie", "joyful_tears", "cove_proud.3"), PackedStringArray("say", "gran_odile", "-", "cove_proud.4"), PackedStringArray("place", "tessa", "13", "18", "right"), PackedStringArray("place", "corin", "11", "19", "right"), PackedStringArray("look", "gran_odile", "tessa"), PackedStringArray("say", "gran_odile", "-", "cove_proud.5"), PackedStringArray("say", "tessa", "huge_grin", "cove_proud.6"), PackedStringArray("say", "gran_odile", "-", "cove_proud.7"), PackedStringArray("look", "corin", "gran_odile"), PackedStringArray("say", "corin", "crooked_grin", "cove_proud.8"), PackedStringArray("say", "gran_odile", "-", "cove_proud.9"), PackedStringArray("fade", "out", "0.6"), PackedStringArray("say", "-", "-", "cove_proud.10"), PackedStringArray("night", "1", "0"), PackedStringArray("place", "gran_odile", "16", "30", "right"), PackedStringArray("place", "ellie", "18", "31", "up"), PackedStringArray("place", "tessa", "19", "32", "up"), PackedStringArray("place", "caelen", "20", "31", "up"), PackedStringArray("place", "corin", "22", "31", "left"), PackedStringArray("place", "champ", "17", "32", "up"), PackedStringArray("place", "sophie", "21", "33", "up"), PackedStringArray("camera", "19", "29", "0.1"), PackedStringArray("use", "lanterns_proud"), PackedStringArray("fade", "in", "0.8"), PackedStringArray("say", "-", "-", "cove_proud.11"), PackedStringArray("say", "gran_odile", "-", "cove_proud.12"), PackedStringArray("say", "caelen", "embarrassed", "cove_proud.13"), PackedStringArray("say", "gran_odile", "-", "cove_proud.14"), PackedStringArray("say", "corin", "neutral", "cove_proud.15"), PackedStringArray("say", "gran_odile", "-", "cove_proud.16"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "corin", "guarded", "cove_proud.17"), PackedStringArray("fade", "out", "0.8"), PackedStringArray("night", "0", "0"), PackedStringArray("gather"), PackedStringArray("fade", "in", "0.6")])
+
+[sub_resource type="Resource" id="44"]
+script = ExtResource("2")
+id = "odile_proud"
+on = "talk gran_odile"
+condition = "windrunner_gained"
+steps = Array[PackedStringArray]([PackedStringArray("say", "gran_odile", "-", "odile_proud.1"), PackedStringArray("say", "gran_odile", "-", "odile_proud.2")])
+
+[sub_resource type="Resource" id="45"]
+script = ExtResource("2")
+id = "siro_proud"
+on = "talk npc_old_siro"
+condition = "windrunner_gained"
+steps = Array[PackedStringArray]([PackedStringArray("say", "npc_old_siro", "-", "siro_proud.1")])
+
+[sub_resource type="Resource" id="46"]
+script = ExtResource("2")
+id = "wren_proud"
+on = "talk npc_wren"
+condition = "windrunner_gained"
+steps = Array[PackedStringArray]([PackedStringArray("say", "npc_wren", "-", "wren_proud.1"), PackedStringArray("say", "ellie", "bright_smile", "wren_proud.2"), PackedStringArray("say", "npc_wren", "-", "wren_proud.3")])
+
+[sub_resource type="Resource" id="47"]
+script = ExtResource("2")
+id = "ines_proud"
+on = "talk npc_ines_and_cal"
+condition = "windrunner_gained"
+steps = Array[PackedStringArray]([PackedStringArray("say", "npc_ines_and_cal", "-", "ines_proud.1")])
+
+[sub_resource type="Resource" id="48"]
+script = ExtResource("2")
+id = "philippa_proud"
+on = "talk npc_philippa"
+condition = "windrunner_gained"
+steps = Array[PackedStringArray]([PackedStringArray("say", "npc_philippa", "-", "philippa_proud.1"), PackedStringArray("shop", "shop_lantern_cove_net_and_needle"), PackedStringArray("say", "npc_philippa", "-", "philippa_proud.2")])
+
+[sub_resource type="Resource" id="49"]
+script = ExtResource("2")
+id = "benno_proud"
+on = "talk npc_benno"
+condition = "windrunner_gained"
+steps = Array[PackedStringArray]([PackedStringArray("say", "npc_benno", "-", "benno_proud.1"), PackedStringArray("ask", "npc_benno", "-", "benno_proud.2"), PackedStringArray("option", "rest", "benno_proud.3"), PackedStringArray("option", "stay", "benno_proud.4"), PackedStringArray("label", "rest"), PackedStringArray("if", "marks:10", "paid"), PackedStringArray("say", "npc_benno", "-", "benno_proud.5"), PackedStringArray("end"), PackedStringArray("label", "paid"), PackedStringArray("pay", "10"), PackedStringArray("inn", "lantern_cove"), PackedStringArray("say", "npc_benno", "-", "benno_proud.6"), PackedStringArray("end"), PackedStringArray("label", "stay"), PackedStringArray("say", "npc_benno", "-", "benno_proud.7")])
+
+[sub_resource type="Resource" id="50"]
+script = ExtResource("2")
+id = "bastian_proud"
+on = "talk bastian"
+condition = "windrunner_gained"
+steps = Array[PackedStringArray]([PackedStringArray("say", "bastian", "-", "bastian_proud.1"), PackedStringArray("say", "caelen", "gentle_smile", "bastian_proud.2"), PackedStringArray("say", "bastian", "-", "bastian_proud.3"), PackedStringArray("say", "caelen", "neutral", "bastian_proud.4"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "bastian", "-", "bastian_proud.5")])
+
+[sub_resource type="Resource" id="51"]
+script = ExtResource("2")
+id = "cove_villager_proud"
+on = "talk villager_a"
+condition = "windrunner_gained,map:map_lantern_cove"
+steps = Array[PackedStringArray]([PackedStringArray("say", "villager_a", "-", "cove_villager_proud.1")])
+
+[sub_resource type="Resource" id="52"]
+script = ExtResource("2")
+id = "cove_villager_b_proud"
+on = "talk villager_b"
+condition = "windrunner_gained,map:map_lantern_cove"
+steps = Array[PackedStringArray]([PackedStringArray("say", "villager_b", "-", "cove_villager_b_proud.1")])
+
+[sub_resource type="Resource" id="53"]
+script = ExtResource("2")
+id = "crew_lanterns"
+on = "look map_lantern_cove crew_lanterns"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "crew_lanterns.1")])
+
+[sub_resource type="Resource" id="54"]
+script = ExtResource("2")
 id = "bots_marrow_first"
 on = "talk npc_marrow"
 condition = "caelen_joined,!quest:sq_runaway_shell_bots>=0"
 steps = Array[PackedStringArray]([PackedStringArray("emote", "npc_marrow", "anger"), PackedStringArray("say", "npc_marrow", "-", "bots_marrow_first.1"), PackedStringArray("say", "ellie", "bright_smile", "bots_marrow_first.2"), PackedStringArray("say", "npc_marrow", "-", "bots_marrow_first.3"), PackedStringArray("say", "npc_marrow", "-", "bots_marrow_first.4"), PackedStringArray("quest", "sq_runaway_shell_bots", "0"), PackedStringArray("use", "marrow_told"), PackedStringArray("say", "npc_marrow", "-", "bots_marrow_first.5")])
 
-[sub_resource type="Resource" id="44"]
+[sub_resource type="Resource" id="55"]
 script = ExtResource("2")
 id = "bots_bastian_first"
 on = "talk bastian"
 condition = "caelen_joined,!quest:sq_runaway_shell_bots>=0,map:map_bastian_shed"
 steps = Array[PackedStringArray]([PackedStringArray("look", "bastian", "caelen"), PackedStringArray("say", "bastian", "-", "bots_bastian_first.1"), PackedStringArray("say", "caelen", "embarrassed", "bots_bastian_first.2"), PackedStringArray("say", "bastian", "-", "bots_bastian_first.3"), PackedStringArray("say", "caelen", "neutral", "bots_bastian_first.4"), PackedStringArray("say", "bastian", "-", "bots_bastian_first.5"), PackedStringArray("say", "caelen", "gentle_smile", "bots_bastian_first.6"), PackedStringArray("say", "bastian", "-", "bots_bastian_first.7"), PackedStringArray("say", "bastian", "-", "bots_bastian_first.8"), PackedStringArray("quest", "sq_runaway_shell_bots", "0"), PackedStringArray("use", "bastian_told"), PackedStringArray("fade", "out", "0.5"), PackedStringArray("sound", "door"), PackedStringArray("say", "-", "-", "bots_bastian_first.9"), PackedStringArray("use", "bastian_went")])
 
-[sub_resource type="Resource" id="45"]
+[sub_resource type="Resource" id="56"]
 script = ExtResource("2")
 id = "bots_marrow_second"
 on = "talk npc_marrow"
 condition = "quest:sq_runaway_shell_bots=0,!used:marrow_told"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_marrow", "-", "bots_marrow_second.1"), PackedStringArray("say", "champ", "head_tilt", "bots_marrow_second.2"), PackedStringArray("say", "npc_marrow", "-", "bots_marrow_second.3"), PackedStringArray("use", "marrow_told"), PackedStringArray("call", "bots_go")])
 
-[sub_resource type="Resource" id="46"]
+[sub_resource type="Resource" id="57"]
 script = ExtResource("2")
 id = "bots_bastian_second"
 on = "talk bastian"
 condition = "quest:sq_runaway_shell_bots=0,!used:bastian_told"
 steps = Array[PackedStringArray]([PackedStringArray("say", "bastian", "-", "bots_bastian_second.1"), PackedStringArray("say", "caelen", "neutral", "bots_bastian_second.2"), PackedStringArray("say", "bastian", "-", "bots_bastian_second.3"), PackedStringArray("use", "bastian_told"), PackedStringArray("call", "bots_go")])
 
-[sub_resource type="Resource" id="47"]
+[sub_resource type="Resource" id="58"]
 script = ExtResource("2")
 id = "bots_go"
 on = "call"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:marrow_told", "next"), PackedStringArray("say", "bastian", "-", "bots_go.1"), PackedStringArray("end"), PackedStringArray("label", "next"), PackedStringArray("if", "used:bastian_told", "both"), PackedStringArray("say", "npc_marrow", "-", "bots_go.2"), PackedStringArray("end"), PackedStringArray("label", "both"), PackedStringArray("say", "bastian", "-", "bots_go.3"), PackedStringArray("say", "champ", "proud", "bots_go.4"), PackedStringArray("quest", "sq_runaway_shell_bots", "1"), PackedStringArray("tell", "bots_go.5")])
 
-[sub_resource type="Resource" id="48"]
+[sub_resource type="Resource" id="59"]
 script = ExtResource("2")
 id = "bots_wait_bastian"
 on = "talk bastian"
 condition = "quest:sq_runaway_shell_bots=0"
 steps = Array[PackedStringArray]([PackedStringArray("say", "bastian", "-", "bots_wait_bastian.1")])
 
-[sub_resource type="Resource" id="49"]
+[sub_resource type="Resource" id="60"]
 script = ExtResource("2")
 id = "bots_wait_marrow"
 on = "talk npc_marrow"
 condition = "quest:sq_runaway_shell_bots=0"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_marrow", "-", "bots_wait_marrow.1")])
 
-[sub_resource type="Resource" id="50"]
+[sub_resource type="Resource" id="61"]
 script = ExtResource("2")
 id = "bots_one"
 on = "look map_windmill_rise bot_1"
 steps = Array[PackedStringArray]([PackedStringArray("act", "champ", "point_with_paw", "1.0"), PackedStringArray("say", "-", "-", "bots_one.1"), PackedStringArray("say", "ellie", "bright_smile", "bots_one.2"), PackedStringArray("use", "bot_1"), PackedStringArray("sound", "item_get"), PackedStringArray("say", "-", "-", "bots_one.3"), PackedStringArray("say", "champ", "alert_ears", "bots_one.4")])
 
-[sub_resource type="Resource" id="51"]
+[sub_resource type="Resource" id="62"]
 script = ExtResource("2")
 id = "bots_two"
 on = "look map_windmill_rise bot_2"
 steps = Array[PackedStringArray]([PackedStringArray("act", "champ", "point_with_paw", "1.0"), PackedStringArray("say", "-", "-", "bots_two.1"), PackedStringArray("say", "caelen", "gentle_smile", "bots_two.2"), PackedStringArray("use", "bot_2"), PackedStringArray("sound", "item_get"), PackedStringArray("say", "-", "-", "bots_two.3")])
 
-[sub_resource type="Resource" id="52"]
+[sub_resource type="Resource" id="63"]
 script = ExtResource("2")
 id = "bots_three"
 on = "look map_windmill_rise bot_3"
 steps = Array[PackedStringArray]([PackedStringArray("act", "champ", "point_with_paw", "1.0"), PackedStringArray("say", "-", "-", "bots_three.1"), PackedStringArray("walk", "sophie", "6", "19", "90"), PackedStringArray("act", "sophie", "haul_log", "0.8"), PackedStringArray("say", "sophie", "big_grin", "bots_three.2"), PackedStringArray("use", "bot_3"), PackedStringArray("sound", "item_get"), PackedStringArray("say", "-", "-", "bots_three.3"), PackedStringArray("gather")])
 
-[sub_resource type="Resource" id="53"]
+[sub_resource type="Resource" id="64"]
 script = ExtResource("2")
 id = "bots_turtle_meet"
 on = "enter map_spring_cave"
@@ -344,88 +421,88 @@ condition = "quest:sq_runaway_shell_bots=1,used:bot_3"
 once = true
 steps = Array[PackedStringArray]([PackedStringArray("quest", "sq_runaway_shell_bots", "2"), PackedStringArray("camera", "11", "9", "1.2"), PackedStringArray("say", "ellie", "bright_smile", "bots_turtle_meet.1"), PackedStringArray("say", "-", "-", "bots_turtle_meet.2"), PackedStringArray("say", "caelen", "gentle_smile", "bots_turtle_meet.3"), PackedStringArray("say", "champ", "alert_ears", "bots_turtle_meet.4"), PackedStringArray("say", "ellie", "worried", "bots_turtle_meet.5"), PackedStringArray("camera_home", "0.6")])
 
-[sub_resource type="Resource" id="54"]
+[sub_resource type="Resource" id="65"]
 script = ExtResource("2")
 id = "bots_turtle_calm"
 on = "step map_spring_cave turtle_near"
 condition = "quest:sq_runaway_shell_bots=2"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "bots_turtle_calm.1"), PackedStringArray("say", "ellie", "neutral", "bots_turtle_calm.2"), PackedStringArray("act", "ellie", "kneel_to_animal", "0.8"), PackedStringArray("tell", "bots_turtle_calm.3"), PackedStringArray("label", "again"), PackedStringArray("still", "5", "moved"), PackedStringArray("jump", "calm"), PackedStringArray("label", "moved"), PackedStringArray("sound", "water_splash"), PackedStringArray("say", "-", "-", "bots_turtle_calm.4"), PackedStringArray("say", "ellie", "worried", "bots_turtle_calm.5"), PackedStringArray("jump", "again"), PackedStringArray("label", "calm"), PackedStringArray("say", "-", "-", "bots_turtle_calm.6"), PackedStringArray("say", "-", "-", "bots_turtle_calm.7"), PackedStringArray("say", "ellie", "bright_smile", "bots_turtle_calm.8"), PackedStringArray("fade", "out", "0.5"), PackedStringArray("sound", "water_splash"), PackedStringArray("quest", "sq_runaway_shell_bots", "3"), PackedStringArray("fade", "in", "0.5"), PackedStringArray("say", "-", "-", "bots_turtle_calm.9"), PackedStringArray("say", "champ", "alert_ears", "bots_turtle_calm.10")])
 
-[sub_resource type="Resource" id="55"]
+[sub_resource type="Resource" id="66"]
 script = ExtResource("2")
 id = "bots_turtle_wait"
 on = "look map_spring_cave turtle"
 condition = "!quest:sq_runaway_shell_bots>=2"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "bots_turtle_wait.1")])
 
-[sub_resource type="Resource" id="56"]
+[sub_resource type="Resource" id="67"]
 script = ExtResource("2")
 id = "bots_turtle_early"
 on = "look map_spring_cave turtle"
 condition = "quest:sq_runaway_shell_bots=2"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "bots_turtle_early.1")])
 
-[sub_resource type="Resource" id="57"]
+[sub_resource type="Resource" id="68"]
 script = ExtResource("2")
 id = "bots_in_cave"
 on = "look map_spring_cave bots_1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "bots_in_cave.1")])
 
-[sub_resource type="Resource" id="58"]
+[sub_resource type="Resource" id="69"]
 script = ExtResource("2")
 id = "bots_in_cave_2"
 on = "look map_spring_cave bots_2"
 steps = Array[PackedStringArray]([PackedStringArray("say", "caelen", "neutral", "bots_in_cave_2.1")])
 
-[sub_resource type="Resource" id="59"]
+[sub_resource type="Resource" id="70"]
 script = ExtResource("2")
 id = "bots_in_cave_3"
 on = "look map_spring_cave bots_3"
 steps = Array[PackedStringArray]([PackedStringArray("say", "sophie", "side_eye", "bots_in_cave_3.1")])
 
-[sub_resource type="Resource" id="60"]
+[sub_resource type="Resource" id="71"]
 script = ExtResource("2")
 id = "bots_beacon"
 on = "look map_spring_cave beacon"
 condition = "quest:sq_runaway_shell_bots=3"
 steps = Array[PackedStringArray]([PackedStringArray("act", "champ", "sniff_trail", "1.0"), PackedStringArray("say", "champ", "alert_ears", "bots_beacon.1"), PackedStringArray("sound", "chest_open"), PackedStringArray("say", "-", "-", "bots_beacon.2"), PackedStringArray("say", "caelen", "neutral", "bots_beacon.3"), PackedStringArray("if", "siphon_seen", "known"), PackedStringArray("say", "ellie", "worried", "bots_beacon.4"), PackedStringArray("jump", "fight"), PackedStringArray("label", "known"), PackedStringArray("say", "ellie", "worried", "bots_beacon.5"), PackedStringArray("label", "fight"), PackedStringArray("sound", "static_hum"), PackedStringArray("shake", "0.8"), PackedStringArray("say", "-", "-", "bots_beacon.6"), PackedStringArray("battle", "quest:sq_runaway_shell_bots=4"), PackedStringArray("say", "sophie", "stern", "bots_beacon.7"), PackedStringArray("quest", "sq_runaway_shell_bots", "4"), PackedStringArray("say", "-", "-", "bots_beacon.8"), PackedStringArray("say", "ellie", "determined", "bots_beacon.9")])
 
-[sub_resource type="Resource" id="61"]
+[sub_resource type="Resource" id="72"]
 script = ExtResource("2")
 id = "bots_return_bastian"
 on = "talk bastian"
 condition = "quest:sq_runaway_shell_bots=4,!used:beacon_shown"
 steps = Array[PackedStringArray]([PackedStringArray("say", "caelen", "neutral", "bots_return_bastian.1"), PackedStringArray("say", "-", "-", "bots_return_bastian.2"), PackedStringArray("say", "bastian", "-", "bots_return_bastian.3"), PackedStringArray("say", "bastian", "-", "bots_return_bastian.4"), PackedStringArray("say", "caelen", "pained", "bots_return_bastian.5"), PackedStringArray("say", "bastian", "-", "bots_return_bastian.6"), PackedStringArray("use", "beacon_shown")])
 
-[sub_resource type="Resource" id="62"]
+[sub_resource type="Resource" id="73"]
 script = ExtResource("2")
 id = "bots_return_bastian_again"
 on = "talk bastian"
 condition = "quest:sq_runaway_shell_bots=4"
 steps = Array[PackedStringArray]([PackedStringArray("say", "bastian", "-", "bots_return_bastian_again.1")])
 
-[sub_resource type="Resource" id="63"]
+[sub_resource type="Resource" id="74"]
 script = ExtResource("2")
 id = "bots_done"
 on = "talk npc_marrow"
 condition = "quest:sq_runaway_shell_bots=4"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_marrow", "-", "bots_done.1"), PackedStringArray("say", "ellie", "bright_smile", "bots_done.2"), PackedStringArray("say", "npc_marrow", "-", "bots_done.3"), PackedStringArray("say", "npc_marrow", "-", "bots_done.4"), PackedStringArray("say", "caelen", "gentle_smile", "bots_done.5"), PackedStringArray("fade", "out", "0.6"), PackedStringArray("wait", "0.4"), PackedStringArray("quest", "sq_runaway_shell_bots", "5"), PackedStringArray("fade", "in", "0.6"), PackedStringArray("say", "npc_marrow", "-", "bots_done.6"), PackedStringArray("say", "npc_marrow", "-", "bots_done.7")])
 
-[sub_resource type="Resource" id="64"]
+[sub_resource type="Resource" id="75"]
 script = ExtResource("2")
 id = "bone_tilde"
 on = "talk npc_tilde"
 condition = "caelen_joined,!quest:sq_missing_bone_cracker>=0"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_tilde", "-", "bone_tilde.1"), PackedStringArray("say", "caelen", "startled", "bone_tilde.2"), PackedStringArray("say", "ellie", "neutral", "bone_tilde.3"), PackedStringArray("say", "caelen", "neutral", "bone_tilde.4"), PackedStringArray("act", "caelen", "bow", "0.8"), PackedStringArray("emote", "npc_tilde", "heart"), PackedStringArray("say", "npc_tilde", "-", "bone_tilde.5"), PackedStringArray("say", "sophie", "soft_eyes", "bone_tilde.6"), PackedStringArray("say", "ellie", "worried", "bone_tilde.7"), PackedStringArray("say", "npc_tilde", "-", "bone_tilde.8"), PackedStringArray("quest", "sq_missing_bone_cracker", "0"), PackedStringArray("quest", "sq_missing_bone_cracker", "1")])
 
-[sub_resource type="Resource" id="65"]
+[sub_resource type="Resource" id="76"]
 script = ExtResource("2")
 id = "bone_tilde_wait"
 on = "talk npc_tilde"
 condition = "quest:sq_missing_bone_cracker>=1,!quest:sq_missing_bone_cracker>=4"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_tilde", "-", "bone_tilde_wait.1")])
 
-[sub_resource type="Resource" id="66"]
+[sub_resource type="Resource" id="77"]
 script = ExtResource("2")
 id = "bone_arches"
 on = "enter map_verbena_hill_road"
@@ -433,468 +510,468 @@ condition = "quest:sq_missing_bone_cracker=1"
 once = true
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "bone_arches.1"), PackedStringArray("say", "sophie", "stern", "bone_arches.2")])
 
-[sub_resource type="Resource" id="67"]
+[sub_resource type="Resource" id="78"]
 script = ExtResource("2")
 id = "bone_log_early_west"
 on = "look map_verbena_hill_road log_west"
 condition = "!quest:sq_missing_bone_cracker>=1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "bone_log_early_west.1")])
 
-[sub_resource type="Resource" id="68"]
+[sub_resource type="Resource" id="79"]
 script = ExtResource("2")
 id = "bone_log_early_middle"
 on = "look map_verbena_hill_road log_middle"
 condition = "!quest:sq_missing_bone_cracker>=1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "bone_log_early_middle.1")])
 
-[sub_resource type="Resource" id="69"]
+[sub_resource type="Resource" id="80"]
 script = ExtResource("2")
 id = "bone_log_early_east"
 on = "look map_verbena_hill_road log_east"
 condition = "!quest:sq_missing_bone_cracker>=1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "champ", "tongue_out", "bone_log_early_east.1")])
 
-[sub_resource type="Resource" id="70"]
+[sub_resource type="Resource" id="81"]
 script = ExtResource("2")
 id = "bone_log_west"
 on = "look map_verbena_hill_road log_west"
 condition = "quest:sq_missing_bone_cracker=1"
 steps = Array[PackedStringArray]([PackedStringArray("act", "sophie", "haul_log", "1.0"), PackedStringArray("sound", "hit_heavy"), PackedStringArray("shake", "0.4"), PackedStringArray("use", "log_west"), PackedStringArray("say", "sophie", "calm", "bone_log_west.1"), PackedStringArray("gather"), PackedStringArray("call", "bone_logs_check")])
 
-[sub_resource type="Resource" id="71"]
+[sub_resource type="Resource" id="82"]
 script = ExtResource("2")
 id = "bone_log_east"
 on = "look map_verbena_hill_road log_east"
 condition = "quest:sq_missing_bone_cracker=1"
 steps = Array[PackedStringArray]([PackedStringArray("act", "sophie", "haul_log", "1.0"), PackedStringArray("sound", "hit_heavy"), PackedStringArray("shake", "0.4"), PackedStringArray("use", "log_east"), PackedStringArray("say", "sophie", "big_grin", "bone_log_east.1"), PackedStringArray("gather"), PackedStringArray("call", "bone_logs_check")])
 
-[sub_resource type="Resource" id="72"]
+[sub_resource type="Resource" id="83"]
 script = ExtResource("2")
 id = "bone_log_middle_stuck"
 on = "look map_verbena_hill_road log_middle"
 condition = "quest:sq_missing_bone_cracker=1,!used:log_west"
 steps = Array[PackedStringArray]([PackedStringArray("act", "sophie", "haul_log", "1.0"), PackedStringArray("sound", "hit_heavy"), PackedStringArray("say", "-", "-", "bone_log_middle_stuck.1"), PackedStringArray("say", "sophie", "side_eye", "bone_log_middle_stuck.2"), PackedStringArray("say", "ellie", "neutral", "bone_log_middle_stuck.3")])
 
-[sub_resource type="Resource" id="73"]
+[sub_resource type="Resource" id="84"]
 script = ExtResource("2")
 id = "bone_log_middle_stuck_east"
 on = "look map_verbena_hill_road log_middle"
 condition = "quest:sq_missing_bone_cracker=1,!used:log_east"
 steps = Array[PackedStringArray]([PackedStringArray("act", "sophie", "haul_log", "1.0"), PackedStringArray("sound", "hit_heavy"), PackedStringArray("say", "-", "-", "bone_log_middle_stuck_east.1"), PackedStringArray("say", "caelen", "neutral", "bone_log_middle_stuck_east.2")])
 
-[sub_resource type="Resource" id="74"]
+[sub_resource type="Resource" id="85"]
 script = ExtResource("2")
 id = "bone_log_middle"
 on = "look map_verbena_hill_road log_middle"
 condition = "quest:sq_missing_bone_cracker=1"
 steps = Array[PackedStringArray]([PackedStringArray("act", "sophie", "haul_log", "1.0"), PackedStringArray("sound", "hit_heavy"), PackedStringArray("shake", "0.6"), PackedStringArray("use", "log_middle"), PackedStringArray("say", "sophie", "stern", "bone_log_middle.1"), PackedStringArray("gather"), PackedStringArray("call", "bone_logs_check")])
 
-[sub_resource type="Resource" id="75"]
+[sub_resource type="Resource" id="86"]
 script = ExtResource("2")
 id = "bone_logs_check"
 on = "call"
 steps = Array[PackedStringArray]([PackedStringArray("if", "!used:log_west", "more"), PackedStringArray("if", "!used:log_middle", "more"), PackedStringArray("if", "!used:log_east", "more"), PackedStringArray("quest", "sq_missing_bone_cracker", "2"), PackedStringArray("say", "ellie", "bright_smile", "bone_logs_check.1"), PackedStringArray("label", "more")])
 
-[sub_resource type="Resource" id="76"]
+[sub_resource type="Resource" id="87"]
 script = ExtResource("2")
 id = "bone_jam_early"
 on = "look map_verbena_hill_road log_jam"
 condition = "!quest:sq_missing_bone_cracker>=2"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "bone_jam_early.1")])
 
-[sub_resource type="Resource" id="77"]
+[sub_resource type="Resource" id="88"]
 script = ExtResource("2")
 id = "bone_jam"
 on = "look map_verbena_hill_road log_jam"
 condition = "quest:sq_missing_bone_cracker>=2"
 steps = Array[PackedStringArray]([PackedStringArray("if", "quest:sq_missing_bone_cracker>=3", "nest"), PackedStringArray("say", "caelen", "resolute", "bone_jam.1"), PackedStringArray("act", "caelen", "raise_shield", "0.8"), PackedStringArray("say", "-", "-", "bone_jam.2"), PackedStringArray("sound", "hit_heavy"), PackedStringArray("act", "caelen", "trip_and_recover", "1.2"), PackedStringArray("say", "-", "-", "bone_jam.3"), PackedStringArray("say", "caelen", "embarrassed", "bone_jam.4"), PackedStringArray("walk", "sophie", "18", "28", "90"), PackedStringArray("say", "caelen", "gentle_smile", "bone_jam.5"), PackedStringArray("say", "sophie", "soft_eyes", "bone_jam.6"), PackedStringArray("quest", "sq_missing_bone_cracker", "3"), PackedStringArray("label", "nest"), PackedStringArray("act", "sophie", "haul_log", "1.0"), PackedStringArray("sound", "hit_heavy"), PackedStringArray("shake", "1.0"), PackedStringArray("say", "-", "-", "bone_jam.7"), PackedStringArray("battle", "quest:sq_missing_bone_cracker=4"), PackedStringArray("say", "ellie", "bright_smile", "bone_jam.8"), PackedStringArray("say", "-", "-", "bone_jam.9"), PackedStringArray("say", "sophie", "big_grin", "bone_jam.10"), PackedStringArray("sound", "water_splash"), PackedStringArray("shake", "1.4"), PackedStringArray("quest", "sq_missing_bone_cracker", "4"), PackedStringArray("say", "-", "-", "bone_jam.11"), PackedStringArray("act", "caelen", "trip_and_recover", "1.0"), PackedStringArray("say", "caelen", "startled", "bone_jam.12"), PackedStringArray("walk", "sophie", "17", "29", "90"), PackedStringArray("act", "sophie", "lean_on_ally", "1.0"), PackedStringArray("say", "sophie", "soft_eyes", "bone_jam.13"), PackedStringArray("say", "ellie", "bright_smile", "bone_jam.14"), PackedStringArray("say", "caelen", "gentle_smile", "bone_jam.15"), PackedStringArray("gather"), PackedStringArray("say", "ellie", "neutral", "bone_jam.16")])
 
-[sub_resource type="Resource" id="78"]
+[sub_resource type="Resource" id="89"]
 script = ExtResource("2")
 id = "bone_done"
 on = "talk npc_tilde"
 condition = "quest:sq_missing_bone_cracker=4"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_tilde", "-", "bone_done.1"), PackedStringArray("say", "npc_tilde", "-", "bone_done.2"), PackedStringArray("say", "caelen", "embarrassed", "bone_done.3"), PackedStringArray("say", "npc_tilde", "-", "bone_done.4"), PackedStringArray("say", "-", "-", "bone_done.5"), PackedStringArray("fade", "out", "0.6"), PackedStringArray("sound", "hit_light"), PackedStringArray("wait", "0.4"), PackedStringArray("sound", "hit_light"), PackedStringArray("wait", "0.4"), PackedStringArray("fade", "in", "0.6"), PackedStringArray("say", "npc_tilde", "-", "bone_done.6"), PackedStringArray("quest", "sq_missing_bone_cracker", "5"), PackedStringArray("say", "sophie", "big_grin", "bone_done.7"), PackedStringArray("say", "npc_tilde", "-", "bone_done.8")])
 
-[sub_resource type="Resource" id="79"]
+[sub_resource type="Resource" id="90"]
 script = ExtResource("2")
 id = "shed_smell"
 on = "step map_lantern_cove shed_smell"
 once = true
 steps = Array[PackedStringArray]([PackedStringArray("act", "champ", "sniff_trail", "1.0"), PackedStringArray("say", "champ", "alert_ears", "shed_smell.1"), PackedStringArray("use", "shed_scent")])
 
-[sub_resource type="Resource" id="80"]
+[sub_resource type="Resource" id="91"]
 script = ExtResource("2")
 id = "shed_dig"
 on = "look map_lantern_cove buried_spot"
 steps = Array[PackedStringArray]([PackedStringArray("act", "champ", "sniff_trail", "0.8"), PackedStringArray("say", "champ", "tongue_out", "shed_dig.1"), PackedStringArray("open", "ch_lc_03"), PackedStringArray("say", "ellie", "neutral", "shed_dig.2"), PackedStringArray("say", "champ", "head_tilt", "shed_dig.3")])
 
-[sub_resource type="Resource" id="81"]
+[sub_resource type="Resource" id="92"]
 script = ExtResource("2")
 id = "home_lanterns_two"
 on = "look map_lantern_cove home_lanterns"
 condition = "!core_verbena_lent"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "home_lanterns_two.1"), PackedStringArray("say", "ellie", "worried", "home_lanterns_two.2")])
 
-[sub_resource type="Resource" id="82"]
+[sub_resource type="Resource" id="93"]
 script = ExtResource("2")
 id = "home_lanterns_three"
 on = "look map_lantern_cove home_lanterns"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "bright_smile", "home_lanterns_three.1")])
 
-[sub_resource type="Resource" id="83"]
+[sub_resource type="Resource" id="94"]
 script = ExtResource("2")
 id = "long_table_bare"
 on = "look map_lantern_cove long_table"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "long_table_bare.1")])
 
-[sub_resource type="Resource" id="84"]
+[sub_resource type="Resource" id="95"]
 script = ExtResource("2")
 id = "long_table_supper"
 on = "look map_lantern_cove long_table_set"
 steps = Array[PackedStringArray]([PackedStringArray("say", "sophie", "big_grin", "long_table_supper.1")])
 
-[sub_resource type="Resource" id="85"]
+[sub_resource type="Resource" id="96"]
 script = ExtResource("2")
 id = "net_rack"
 on = "look map_lantern_cove net_rack"
 condition = "!sq_runaway_shell_bots_done"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "net_rack.1")])
 
-[sub_resource type="Resource" id="86"]
+[sub_resource type="Resource" id="97"]
 script = ExtResource("2")
 id = "net_rack_mended"
 on = "look map_lantern_cove net_rack"
 steps = Array[PackedStringArray]([PackedStringArray("say", "caelen", "startled", "net_rack_mended.1")])
 
-[sub_resource type="Resource" id="87"]
+[sub_resource type="Resource" id="98"]
 script = ExtResource("2")
 id = "boat_one"
 on = "look map_lantern_cove boat_1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "boat_one.1")])
 
-[sub_resource type="Resource" id="88"]
+[sub_resource type="Resource" id="99"]
 script = ExtResource("2")
 id = "boat_two"
 on = "look map_lantern_cove boat_2"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "boat_two.1")])
 
-[sub_resource type="Resource" id="89"]
+[sub_resource type="Resource" id="100"]
 script = ExtResource("2")
 id = "odile_window"
 on = "look map_odile_cottage window"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "odile_window.1")])
 
-[sub_resource type="Resource" id="90"]
+[sub_resource type="Resource" id="101"]
 script = ExtResource("2")
 id = "odile_chart_table"
 on = "look map_odile_cottage chart_table"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "odile_chart_table.1"), PackedStringArray("say", "ellie", "worried", "odile_chart_table.2")])
 
-[sub_resource type="Resource" id="91"]
+[sub_resource type="Resource" id="102"]
 script = ExtResource("2")
 id = "odile_stove_quiet"
 on = "look map_odile_cottage stove"
 condition = "static_seen,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "worried", "odile_stove_quiet.1")])
 
-[sub_resource type="Resource" id="92"]
+[sub_resource type="Resource" id="103"]
 script = ExtResource("2")
 id = "odile_stove"
 on = "look map_odile_cottage stove"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "bright_smile", "odile_stove.1")])
 
-[sub_resource type="Resource" id="93"]
+[sub_resource type="Resource" id="104"]
 script = ExtResource("2")
 id = "odile_shelf"
 on = "look map_odile_cottage shelf"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "odile_shelf.1")])
 
-[sub_resource type="Resource" id="94"]
+[sub_resource type="Resource" id="105"]
 script = ExtResource("2")
 id = "odile_bed"
 on = "look map_odile_cottage ellies_bed"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "odile_bed.1")])
 
-[sub_resource type="Resource" id="95"]
+[sub_resource type="Resource" id="106"]
 script = ExtResource("2")
 id = "odile_dog_beds"
 on = "look map_odile_cottage dog_beds"
 steps = Array[PackedStringArray]([PackedStringArray("say", "sophie", "side_eye", "odile_dog_beds.1")])
 
-[sub_resource type="Resource" id="96"]
+[sub_resource type="Resource" id="107"]
 script = ExtResource("2")
 id = "odile_piggy"
 on = "look map_odile_cottage ch_lc_02"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "worried", "odile_piggy.1")])
 
-[sub_resource type="Resource" id="97"]
+[sub_resource type="Resource" id="108"]
 script = ExtResource("2")
 id = "shop_shelf"
 on = "look map_net_and_needle shelf_1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "shop_shelf.1")])
 
-[sub_resource type="Resource" id="98"]
+[sub_resource type="Resource" id="109"]
 script = ExtResource("2")
 id = "shop_shelf_two"
 on = "look map_net_and_needle shelf_2"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "shop_shelf_two.1")])
 
-[sub_resource type="Resource" id="99"]
+[sub_resource type="Resource" id="110"]
 script = ExtResource("2")
 id = "inn_guitar"
 on = "look map_hammock_house guitar"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "bright_smile", "inn_guitar.1")])
 
-[sub_resource type="Resource" id="100"]
+[sub_resource type="Resource" id="111"]
 script = ExtResource("2")
 id = "inn_pot"
 on = "look map_hammock_house stew_pot"
 steps = Array[PackedStringArray]([PackedStringArray("say", "sophie", "calm", "inn_pot.1")])
 
-[sub_resource type="Resource" id="101"]
+[sub_resource type="Resource" id="112"]
 script = ExtResource("2")
 id = "light_hook"
 on = "look map_cove_lighthouse shield_hook"
 condition = "!caelen_joined"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "light_hook.1")])
 
-[sub_resource type="Resource" id="102"]
+[sub_resource type="Resource" id="113"]
 script = ExtResource("2")
 id = "light_hook_caelen"
 on = "look map_cove_lighthouse shield_hook"
 steps = Array[PackedStringArray]([PackedStringArray("say", "caelen", "gentle_smile", "light_hook_caelen.1")])
 
-[sub_resource type="Resource" id="103"]
+[sub_resource type="Resource" id="114"]
 script = ExtResource("2")
 id = "light_lamp"
 on = "look map_cove_lighthouse lamp"
 condition = "static_seen,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "worried", "light_lamp.1")])
 
-[sub_resource type="Resource" id="104"]
+[sub_resource type="Resource" id="115"]
 script = ExtResource("2")
 id = "light_lamp_lit"
 on = "look map_cove_lighthouse lamp"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "light_lamp_lit.1")])
 
-[sub_resource type="Resource" id="105"]
+[sub_resource type="Resource" id="116"]
 script = ExtResource("2")
 id = "light_window"
 on = "look map_cove_lighthouse lamp_window"
 condition = "core_verbena_lent"
 steps = Array[PackedStringArray]([PackedStringArray("say", "caelen", "neutral", "light_window.1")])
 
-[sub_resource type="Resource" id="106"]
+[sub_resource type="Resource" id="117"]
 script = ExtResource("2")
 id = "light_window_before"
 on = "look map_cove_lighthouse lamp_window"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "light_window_before.1")])
 
-[sub_resource type="Resource" id="107"]
+[sub_resource type="Resource" id="118"]
 script = ExtResource("2")
 id = "light_shelf"
 on = "look map_cove_lighthouse shelf"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "light_shelf.1")])
 
-[sub_resource type="Resource" id="108"]
+[sub_resource type="Resource" id="119"]
 script = ExtResource("2")
 id = "shed_bench"
 on = "look map_bastian_shed workbench"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "shed_bench.1")])
 
-[sub_resource type="Resource" id="109"]
+[sub_resource type="Resource" id="120"]
 script = ExtResource("2")
 id = "shed_parts"
 on = "look map_bastian_shed robot_parts"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "shed_parts.1")])
 
-[sub_resource type="Resource" id="110"]
+[sub_resource type="Resource" id="121"]
 script = ExtResource("2")
 id = "mill_stone_still"
 on = "look map_old_mill grindstone"
 condition = "static_seen,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "worried", "mill_stone_still.1")])
 
-[sub_resource type="Resource" id="111"]
+[sub_resource type="Resource" id="122"]
 script = ExtResource("2")
 id = "mill_stone"
 on = "look map_old_mill grindstone"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "mill_stone.1")])
 
-[sub_resource type="Resource" id="112"]
+[sub_resource type="Resource" id="123"]
 script = ExtResource("2")
 id = "mill_window"
 on = "look map_old_mill mill_window"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "mill_window.1")])
 
-[sub_resource type="Resource" id="113"]
+[sub_resource type="Resource" id="124"]
 script = ExtResource("2")
 id = "road_dry"
 on = "look map_verbena_hill_road dry_channel"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "road_dry.1")])
 
-[sub_resource type="Resource" id="114"]
+[sub_resource type="Resource" id="125"]
 script = ExtResource("2")
 id = "road_running"
 on = "look map_verbena_hill_road running_channel"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "bright_smile", "road_running.1")])
 
-[sub_resource type="Resource" id="115"]
+[sub_resource type="Resource" id="126"]
 script = ExtResource("2")
 id = "road_log_west_moved"
 on = "look map_verbena_hill_road log_west_moved"
 steps = Array[PackedStringArray]([PackedStringArray("say", "sophie", "calm", "road_log_west_moved.1")])
 
-[sub_resource type="Resource" id="116"]
+[sub_resource type="Resource" id="127"]
 script = ExtResource("2")
 id = "path_cliff"
 on = "look map_verbena_north_path cliff_edge"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "path_cliff.1")])
 
-[sub_resource type="Resource" id="117"]
+[sub_resource type="Resource" id="128"]
 script = ExtResource("2")
 id = "path_grapes"
 on = "look map_verbena_north_path grape_gap"
 steps = Array[PackedStringArray]([PackedStringArray("act", "champ", "sniff_trail", "1.0"), PackedStringArray("say", "champ", "alert_ears", "path_grapes.1"), PackedStringArray("use", "grape_gap"), PackedStringArray("say", "ellie", "bright_smile", "path_grapes.2")])
 
-[sub_resource type="Resource" id="118"]
+[sub_resource type="Resource" id="129"]
 script = ExtResource("2")
 id = "landing_beam"
 on = "look map_cave_landing beam_west"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "worried", "landing_beam.1")])
 
-[sub_resource type="Resource" id="119"]
+[sub_resource type="Resource" id="130"]
 script = ExtResource("2")
 id = "landing_beam_east"
 on = "look map_cave_landing beam_east"
 steps = Array[PackedStringArray]([PackedStringArray("say", "caelen", "embarrassed", "landing_beam_east.1")])
 
-[sub_resource type="Resource" id="120"]
+[sub_resource type="Resource" id="131"]
 script = ExtResource("2")
 id = "landing_baskets"
 on = "look map_cave_landing baskets"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "landing_baskets.1")])
 
-[sub_resource type="Resource" id="121"]
+[sub_resource type="Resource" id="132"]
 script = ExtResource("2")
 id = "rise_view"
 on = "look map_windmill_rise view"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "rise_view.1")])
 
-[sub_resource type="Resource" id="122"]
+[sub_resource type="Resource" id="133"]
 script = ExtResource("2")
 id = "rise_spiral"
 on = "look map_windmill_rise spiral"
 steps = Array[PackedStringArray]([PackedStringArray("say", "caelen", "gentle_smile", "rise_spiral.1")])
 
-[sub_resource type="Resource" id="123"]
+[sub_resource type="Resource" id="134"]
 script = ExtResource("2")
 id = "rise_triangle"
 on = "look map_windmill_rise triangle_2"
 condition = "sq_runaway_shell_bots_done"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "bright_smile", "rise_triangle.1")])
 
-[sub_resource type="Resource" id="124"]
+[sub_resource type="Resource" id="135"]
 script = ExtResource("2")
 id = "rise_triangle_one"
 on = "look map_windmill_rise triangle_1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "bright_smile", "rise_triangle_one.1")])
 
-[sub_resource type="Resource" id="125"]
+[sub_resource type="Resource" id="136"]
 script = ExtResource("2")
 id = "rise_bot_home"
 on = "look map_windmill_rise bots_home_1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "rise_bot_home.1")])
 
-[sub_resource type="Resource" id="126"]
+[sub_resource type="Resource" id="137"]
 script = ExtResource("2")
 id = "spring_pool"
 on = "look map_spring_cave spring"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "spring_pool.1")])
 
-[sub_resource type="Resource" id="127"]
+[sub_resource type="Resource" id="138"]
 script = ExtResource("2")
 id = "voyage_out"
 on = "call"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "voyage_out.1"), PackedStringArray("say", "ellie", "determined", "voyage_out.2"), PackedStringArray("say", "sophie", "calm", "voyage_out.3"), PackedStringArray("tell", "voyage_out.4")])
 
-[sub_resource type="Resource" id="128"]
+[sub_resource type="Resource" id="139"]
 script = ExtResource("2")
 id = "voyage_fog"
 on = "call"
 steps = Array[PackedStringArray]([PackedStringArray("say", "caelen", "neutral", "voyage_fog.1"), PackedStringArray("say", "ellie", "worried", "voyage_fog.2"), PackedStringArray("say", "-", "-", "voyage_fog.3"), PackedStringArray("say", "caelen", "gentle_smile", "voyage_fog.4"), PackedStringArray("say", "champ", "alert_ears", "voyage_fog.5")])
 
-[sub_resource type="Resource" id="129"]
+[sub_resource type="Resource" id="140"]
 script = ExtResource("2")
 id = "voyage_arrival"
 on = "call"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "joyful_tears", "voyage_arrival.1"), PackedStringArray("say", "caelen", "startled", "voyage_arrival.2"), PackedStringArray("say", "sophie", "big_grin", "voyage_arrival.3"), PackedStringArray("say", "ellie", "determined", "voyage_arrival.4")])
 
-[sub_resource type="Resource" id="130"]
+[sub_resource type="Resource" id="141"]
 script = ExtResource("2")
 id = "odile_before"
 on = "talk gran_odile"
 condition = "!static_seen"
 steps = Array[PackedStringArray]([PackedStringArray("say", "gran_odile", "-", "odile_before.1"), PackedStringArray("say", "ellie", "bright_smile", "odile_before.2"), PackedStringArray("say", "gran_odile", "-", "odile_before.3")])
 
-[sub_resource type="Resource" id="131"]
+[sub_resource type="Resource" id="142"]
 script = ExtResource("2")
 id = "siro_before"
 on = "talk npc_old_siro"
 condition = "!static_seen"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_old_siro", "-", "siro_before.1"), PackedStringArray("say", "ellie", "neutral", "siro_before.2"), PackedStringArray("say", "npc_old_siro", "-", "siro_before.3")])
 
-[sub_resource type="Resource" id="132"]
+[sub_resource type="Resource" id="143"]
 script = ExtResource("2")
 id = "wren_before"
 on = "talk npc_wren"
 condition = "!static_seen"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_wren", "-", "wren_before.1"), PackedStringArray("say", "ellie", "bright_smile", "wren_before.2"), PackedStringArray("say", "npc_wren", "-", "wren_before.3"), PackedStringArray("say", "npc_wren", "-", "wren_before.4")])
 
-[sub_resource type="Resource" id="133"]
+[sub_resource type="Resource" id="144"]
 script = ExtResource("2")
 id = "ines_before"
 on = "talk npc_ines_and_cal"
 condition = "!static_seen"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_ines_and_cal", "-", "ines_before.1"), PackedStringArray("say", "npc_ines_and_cal", "-", "ines_before.2")])
 
-[sub_resource type="Resource" id="134"]
+[sub_resource type="Resource" id="145"]
 script = ExtResource("2")
 id = "cove_villager_before"
 on = "talk villager_a"
 condition = "!static_seen,map:map_lantern_cove"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_a", "-", "cove_villager_before.1")])
 
-[sub_resource type="Resource" id="135"]
+[sub_resource type="Resource" id="146"]
 script = ExtResource("2")
 id = "philippa_before"
 on = "talk npc_philippa"
 condition = "!static_seen"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_philippa", "-", "philippa_before.1"), PackedStringArray("say", "npc_philippa", "-", "philippa_before.2")])
 
-[sub_resource type="Resource" id="136"]
+[sub_resource type="Resource" id="147"]
 script = ExtResource("2")
 id = "benno_before"
 on = "talk npc_benno"
 condition = "!static_seen"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_benno", "-", "benno_before.1"), PackedStringArray("ask", "npc_benno", "-", "benno_before.2"), PackedStringArray("option", "rest", "benno_before.3"), PackedStringArray("option", "stay", "benno_before.4"), PackedStringArray("label", "rest"), PackedStringArray("if", "marks:10", "paid"), PackedStringArray("say", "npc_benno", "-", "benno_before.5"), PackedStringArray("end"), PackedStringArray("label", "paid"), PackedStringArray("pay", "10"), PackedStringArray("inn", "lantern_cove"), PackedStringArray("say", "npc_benno", "-", "benno_before.6"), PackedStringArray("end"), PackedStringArray("label", "stay"), PackedStringArray("say", "npc_benno", "-", "benno_before.7")])
 
-[sub_resource type="Resource" id="137"]
+[sub_resource type="Resource" id="148"]
 script = ExtResource("2")
 id = "bastian_before"
 on = "talk bastian"
 condition = "!static_seen"
 steps = Array[PackedStringArray]([PackedStringArray("say", "bastian", "-", "bastian_before.1"), PackedStringArray("say", "ellie", "neutral", "bastian_before.2"), PackedStringArray("say", "bastian", "-", "bastian_before.3"), PackedStringArray("say", "bastian", "-", "bastian_before.4")])
 
-[sub_resource type="Resource" id="138"]
+[sub_resource type="Resource" id="149"]
 script = ExtResource("2")
 id = "odile_quiet"
 on = "talk gran_odile"
 condition = "static_seen,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "gran_odile", "-", "odile_quiet.1"), PackedStringArray("say", "ellie", "worried", "odile_quiet.2")])
 
-[sub_resource type="Resource" id="139"]
+[sub_resource type="Resource" id="150"]
 script = ExtResource("2")
 id = "siro_quiet_first"
 on = "talk npc_old_siro"
@@ -902,70 +979,70 @@ condition = "static_seen,!core_verbena_awake"
 once = true
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "siro_quiet_first.1"), PackedStringArray("say", "ellie", "worried", "siro_quiet_first.2"), PackedStringArray("say", "npc_old_siro", "-", "siro_quiet_first.3"), PackedStringArray("say", "ellie", "worried", "siro_quiet_first.4")])
 
-[sub_resource type="Resource" id="140"]
+[sub_resource type="Resource" id="151"]
 script = ExtResource("2")
 id = "siro_quiet"
 on = "talk npc_old_siro"
 condition = "static_seen,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_old_siro", "-", "siro_quiet.1")])
 
-[sub_resource type="Resource" id="141"]
+[sub_resource type="Resource" id="152"]
 script = ExtResource("2")
 id = "ines_quiet"
 on = "talk npc_ines_and_cal"
 condition = "static_seen,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_ines_and_cal", "-", "ines_quiet.1"), PackedStringArray("say", "ellie", "worried", "ines_quiet.2")])
 
-[sub_resource type="Resource" id="142"]
+[sub_resource type="Resource" id="153"]
 script = ExtResource("2")
 id = "cove_villager_quiet"
 on = "talk villager_a"
 condition = "static_seen,!core_verbena_awake,map:map_lantern_cove"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_a", "-", "cove_villager_quiet.1"), PackedStringArray("say", "champ", "worried", "cove_villager_quiet.2")])
 
-[sub_resource type="Resource" id="143"]
+[sub_resource type="Resource" id="154"]
 script = ExtResource("2")
 id = "cove_villager_b_quiet"
 on = "talk villager_b"
 condition = "static_seen,!core_verbena_awake,map:map_lantern_cove"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_b", "-", "cove_villager_b_quiet.1")])
 
-[sub_resource type="Resource" id="144"]
+[sub_resource type="Resource" id="155"]
 script = ExtResource("2")
 id = "philippa_quiet"
 on = "talk npc_philippa"
 condition = "static_seen,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_philippa", "-", "philippa_quiet.1"), PackedStringArray("say", "ellie", "worried", "philippa_quiet.2"), PackedStringArray("say", "npc_philippa", "-", "philippa_quiet.3")])
 
-[sub_resource type="Resource" id="145"]
+[sub_resource type="Resource" id="156"]
 script = ExtResource("2")
 id = "wren_shop"
 on = "talk npc_wren"
 condition = "static_seen,!core_verbena_awake,used:wren_met"
 steps = Array[PackedStringArray]([PackedStringArray("ask", "npc_wren", "-", "wren_shop.1"), PackedStringArray("option", "buy", "wren_shop.2"), PackedStringArray("option", "leave", "wren_shop.3"), PackedStringArray("label", "buy"), PackedStringArray("shop", "shop_lantern_cove_net_and_needle"), PackedStringArray("label", "leave"), PackedStringArray("say", "npc_wren", "-", "wren_shop.4")])
 
-[sub_resource type="Resource" id="146"]
+[sub_resource type="Resource" id="157"]
 script = ExtResource("2")
 id = "wren_shop_first"
 on = "talk npc_wren"
 condition = "static_seen,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_wren", "-", "wren_shop_first.1"), PackedStringArray("say", "ellie", "worried", "wren_shop_first.2"), PackedStringArray("say", "npc_wren", "-", "wren_shop_first.3"), PackedStringArray("say", "sophie", "soft_eyes", "wren_shop_first.4"), PackedStringArray("use", "wren_met"), PackedStringArray("shop", "shop_lantern_cove_net_and_needle"), PackedStringArray("say", "ellie", "determined", "wren_shop_first.5")])
 
-[sub_resource type="Resource" id="147"]
+[sub_resource type="Resource" id="158"]
 script = ExtResource("2")
 id = "benno_quiet"
 on = "talk npc_benno"
 condition = "static_seen,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_benno", "-", "benno_quiet.1"), PackedStringArray("ask", "ellie", "worried", "benno_quiet.2"), PackedStringArray("option", "rest", "benno_quiet.3"), PackedStringArray("option", "stay", "benno_quiet.4"), PackedStringArray("label", "rest"), PackedStringArray("if", "marks:10", "paid"), PackedStringArray("say", "ellie", "neutral", "benno_quiet.5"), PackedStringArray("end"), PackedStringArray("label", "paid"), PackedStringArray("pay", "10"), PackedStringArray("inn", "lantern_cove"), PackedStringArray("say", "ellie", "neutral", "benno_quiet.6"), PackedStringArray("end"), PackedStringArray("label", "stay")])
 
-[sub_resource type="Resource" id="148"]
+[sub_resource type="Resource" id="159"]
 script = ExtResource("2")
 id = "odile_after"
 on = "talk gran_odile"
 condition = "core_verbena_lent"
 steps = Array[PackedStringArray]([PackedStringArray("say", "gran_odile", "-", "odile_after.1"), PackedStringArray("rest"), PackedStringArray("say", "gran_odile", "-", "odile_after.2"), PackedStringArray("say", "gran_odile", "-", "odile_after.3")])
 
-[sub_resource type="Resource" id="149"]
+[sub_resource type="Resource" id="160"]
 script = ExtResource("2")
 id = "siro_after_first"
 on = "talk npc_old_siro"
@@ -973,218 +1050,218 @@ condition = "core_verbena_lent"
 once = true
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_old_siro", "-", "siro_after_first.1"), PackedStringArray("ask", "ellie", "neutral", "siro_after_first.2"), PackedStringArray("option", "listen", "siro_after_first.3"), PackedStringArray("option", "later", "siro_after_first.4"), PackedStringArray("label", "listen"), PackedStringArray("say", "npc_old_siro", "-", "siro_after_first.5"), PackedStringArray("say", "npc_old_siro", "-", "siro_after_first.6"), PackedStringArray("say", "ellie", "bright_smile", "siro_after_first.7"), PackedStringArray("say", "npc_old_siro", "-", "siro_after_first.8"), PackedStringArray("end"), PackedStringArray("label", "later"), PackedStringArray("say", "npc_old_siro", "-", "siro_after_first.9")])
 
-[sub_resource type="Resource" id="150"]
+[sub_resource type="Resource" id="161"]
 script = ExtResource("2")
 id = "siro_after"
 on = "talk npc_old_siro"
 condition = "core_verbena_lent"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_old_siro", "-", "siro_after.1")])
 
-[sub_resource type="Resource" id="151"]
+[sub_resource type="Resource" id="162"]
 script = ExtResource("2")
 id = "wren_after"
 on = "talk npc_wren"
 condition = "core_verbena_lent"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_wren", "-", "wren_after.1"), PackedStringArray("say", "npc_wren", "-", "wren_after.2"), PackedStringArray("say", "ellie", "bright_smile", "wren_after.3"), PackedStringArray("say", "npc_wren", "-", "wren_after.4")])
 
-[sub_resource type="Resource" id="152"]
+[sub_resource type="Resource" id="163"]
 script = ExtResource("2")
 id = "ines_after"
 on = "talk npc_ines_and_cal"
 condition = "core_verbena_lent"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_ines_and_cal", "-", "ines_after.1")])
 
-[sub_resource type="Resource" id="153"]
+[sub_resource type="Resource" id="164"]
 script = ExtResource("2")
 id = "cove_villager_after"
 on = "talk villager_a"
 condition = "core_verbena_lent,map:map_lantern_cove"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_a", "-", "cove_villager_after.1")])
 
-[sub_resource type="Resource" id="154"]
+[sub_resource type="Resource" id="165"]
 script = ExtResource("2")
 id = "cove_villager_b_after"
 on = "talk villager_b"
 condition = "core_verbena_lent,map:map_lantern_cove"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_b", "-", "cove_villager_b_after.1"), PackedStringArray("say", "caelen", "embarrassed", "cove_villager_b_after.2")])
 
-[sub_resource type="Resource" id="155"]
+[sub_resource type="Resource" id="166"]
 script = ExtResource("2")
 id = "philippa_after"
 on = "talk npc_philippa"
 condition = "core_verbena_lent"
 steps = Array[PackedStringArray]([PackedStringArray("ask", "npc_philippa", "-", "philippa_after.1"), PackedStringArray("option", "buy", "philippa_after.2"), PackedStringArray("option", "leave", "philippa_after.3"), PackedStringArray("label", "buy"), PackedStringArray("shop", "shop_lantern_cove_net_and_needle"), PackedStringArray("say", "npc_philippa", "-", "philippa_after.4"), PackedStringArray("label", "leave")])
 
-[sub_resource type="Resource" id="156"]
+[sub_resource type="Resource" id="167"]
 script = ExtResource("2")
 id = "benno_after_free"
 on = "talk npc_benno"
 condition = "core_verbena_lent,sq_missing_bone_cracker_done"
 steps = Array[PackedStringArray]([PackedStringArray("ask", "npc_benno", "-", "benno_after_free.1"), PackedStringArray("option", "rest", "benno_after_free.2"), PackedStringArray("option", "stay", "benno_after_free.3"), PackedStringArray("label", "rest"), PackedStringArray("inn", "lantern_cove"), PackedStringArray("say", "npc_benno", "-", "benno_after_free.4"), PackedStringArray("end"), PackedStringArray("label", "stay"), PackedStringArray("say", "npc_benno", "-", "benno_after_free.5")])
 
-[sub_resource type="Resource" id="157"]
+[sub_resource type="Resource" id="168"]
 script = ExtResource("2")
 id = "benno_after"
 on = "talk npc_benno"
 condition = "core_verbena_lent"
 steps = Array[PackedStringArray]([PackedStringArray("ask", "npc_benno", "-", "benno_after.1"), PackedStringArray("option", "rest", "benno_after.2"), PackedStringArray("option", "stay", "benno_after.3"), PackedStringArray("label", "rest"), PackedStringArray("if", "marks:10", "paid"), PackedStringArray("say", "npc_benno", "-", "benno_after.4"), PackedStringArray("end"), PackedStringArray("label", "paid"), PackedStringArray("pay", "10"), PackedStringArray("inn", "lantern_cove"), PackedStringArray("say", "npc_benno", "-", "benno_after.5"), PackedStringArray("end"), PackedStringArray("label", "stay"), PackedStringArray("say", "npc_benno", "-", "benno_after.6")])
 
-[sub_resource type="Resource" id="158"]
+[sub_resource type="Resource" id="169"]
 script = ExtResource("2")
 id = "bastian_light"
 on = "talk bastian"
 condition = "core_verbena_lent,map:map_cove_lighthouse"
 steps = Array[PackedStringArray]([PackedStringArray("say", "bastian", "-", "bastian_light.1"), PackedStringArray("say", "caelen", "neutral", "bastian_light.2"), PackedStringArray("say", "bastian", "-", "bastian_light.3"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "bastian", "-", "bastian_light.4"), PackedStringArray("say", "bastian", "-", "bastian_light.5")])
 
-[sub_resource type="Resource" id="159"]
+[sub_resource type="Resource" id="170"]
 script = ExtResource("2")
 id = "marrow_before"
 on = "talk npc_marrow"
 condition = "!static_seen"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_marrow", "-", "marrow_before.1")])
 
-[sub_resource type="Resource" id="160"]
+[sub_resource type="Resource" id="171"]
 script = ExtResource("2")
 id = "marrow_worried"
 on = "talk npc_marrow"
 condition = "static_seen,!caelen_joined"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_marrow", "-", "marrow_worried.1"), PackedStringArray("say", "npc_marrow", "-", "marrow_worried.2")])
 
-[sub_resource type="Resource" id="161"]
+[sub_resource type="Resource" id="172"]
 script = ExtResource("2")
 id = "marrow_shop"
 on = "talk npc_marrow"
 condition = "sq_runaway_shell_bots_done"
 steps = Array[PackedStringArray]([PackedStringArray("ask", "npc_marrow", "-", "marrow_shop.1"), PackedStringArray("option", "buy", "marrow_shop.2"), PackedStringArray("option", "leave", "marrow_shop.3"), PackedStringArray("label", "buy"), PackedStringArray("shop", "shop_windmill_rise_marrow"), PackedStringArray("end"), PackedStringArray("label", "leave"), PackedStringArray("say", "npc_marrow", "-", "marrow_shop.4")])
 
-[sub_resource type="Resource" id="162"]
+[sub_resource type="Resource" id="173"]
 script = ExtResource("2")
 id = "marrow_quest_wait"
 on = "talk npc_marrow"
 condition = "quest:sq_runaway_shell_bots>=1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_marrow", "-", "marrow_quest_wait.1")])
 
-[sub_resource type="Resource" id="163"]
+[sub_resource type="Resource" id="174"]
 script = ExtResource("2")
 id = "marrow_plain"
 on = "talk npc_marrow"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_marrow", "-", "marrow_plain.1")])
 
-[sub_resource type="Resource" id="164"]
+[sub_resource type="Resource" id="175"]
 script = ExtResource("2")
 id = "tilde_before"
 on = "talk npc_tilde"
 condition = "!static_seen"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_tilde", "-", "tilde_before.1")])
 
-[sub_resource type="Resource" id="165"]
+[sub_resource type="Resource" id="176"]
 script = ExtResource("2")
 id = "tilde_worried"
 on = "talk npc_tilde"
 condition = "static_seen,!caelen_joined"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_tilde", "-", "tilde_worried.1"), PackedStringArray("say", "ellie", "worried", "tilde_worried.2")])
 
-[sub_resource type="Resource" id="166"]
+[sub_resource type="Resource" id="177"]
 script = ExtResource("2")
 id = "tilde_done"
 on = "talk npc_tilde"
 condition = "sq_missing_bone_cracker_done,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_tilde", "-", "tilde_done.1")])
 
-[sub_resource type="Resource" id="167"]
+[sub_resource type="Resource" id="178"]
 script = ExtResource("2")
 id = "tilde_after"
 on = "talk npc_tilde"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_tilde", "-", "tilde_after.1")])
 
-[sub_resource type="Resource" id="168"]
+[sub_resource type="Resource" id="179"]
 script = ExtResource("2")
 id = "twins_before"
 on = "talk npc_pip_and_dot"
 condition = "!static_seen"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_pip_and_dot", "-", "twins_before.1")])
 
-[sub_resource type="Resource" id="169"]
+[sub_resource type="Resource" id="180"]
 script = ExtResource("2")
 id = "twins_worried"
 on = "talk npc_pip_and_dot"
 condition = "static_seen,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_pip_and_dot", "-", "twins_worried.1")])
 
-[sub_resource type="Resource" id="170"]
+[sub_resource type="Resource" id="181"]
 script = ExtResource("2")
 id = "twins_after"
 on = "talk npc_pip_and_dot"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_pip_and_dot", "-", "twins_after.1"), PackedStringArray("say", "champ", "tongue_out", "twins_after.2"), PackedStringArray("say", "sophie", "side_eye", "twins_after.3")])
 
-[sub_resource type="Resource" id="171"]
+[sub_resource type="Resource" id="182"]
 script = ExtResource("2")
 id = "duchess_tidy"
 on = "talk npc_duchess"
 condition = "sq_runaway_shell_bots_done"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_duchess", "-", "duchess_tidy.1")])
 
-[sub_resource type="Resource" id="172"]
+[sub_resource type="Resource" id="183"]
 script = ExtResource("2")
 id = "duchess_first"
 on = "talk npc_duchess"
 condition = "!used:duchess_met"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_duchess", "-", "duchess_first.1"), PackedStringArray("say", "sophie", "calm", "duchess_first.2"), PackedStringArray("use", "duchess_met")])
 
-[sub_resource type="Resource" id="173"]
+[sub_resource type="Resource" id="184"]
 script = ExtResource("2")
 id = "duchess"
 on = "talk npc_duchess"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_duchess", "-", "duchess.1")])
 
-[sub_resource type="Resource" id="174"]
+[sub_resource type="Resource" id="185"]
 script = ExtResource("2")
 id = "rise_villager_before"
 on = "talk villager_a"
 condition = "!static_seen"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_a", "-", "rise_villager_before.1")])
 
-[sub_resource type="Resource" id="175"]
+[sub_resource type="Resource" id="186"]
 script = ExtResource("2")
 id = "rise_villager_quiet"
 on = "talk villager_a"
 condition = "static_seen,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_a", "-", "rise_villager_quiet.1"), PackedStringArray("say", "ellie", "worried", "rise_villager_quiet.2")])
 
-[sub_resource type="Resource" id="176"]
+[sub_resource type="Resource" id="187"]
 script = ExtResource("2")
 id = "rise_villager_after"
 on = "talk villager_a"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_a", "-", "rise_villager_after.1")])
 
-[sub_resource type="Resource" id="177"]
+[sub_resource type="Resource" id="188"]
 script = ExtResource("2")
 id = "rise_villager_b_quiet"
 on = "talk villager_b"
 condition = "static_seen,!core_verbena_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_b", "-", "rise_villager_b_quiet.1")])
 
-[sub_resource type="Resource" id="178"]
+[sub_resource type="Resource" id="189"]
 script = ExtResource("2")
 id = "rise_villager_b_after"
 on = "talk villager_b"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_b", "-", "rise_villager_b_after.1")])
 
-[sub_resource type="Resource" id="179"]
+[sub_resource type="Resource" id="190"]
 script = ExtResource("2")
 id = "bastian_tea"
 on = "talk bastian"
 condition = "static_seen,map:map_bastian_shed,!used:visit_tea"
 steps = Array[PackedStringArray]([PackedStringArray("if", "caelen_joined", "known"), PackedStringArray("say", "bastian", "-", "bastian_tea.1"), PackedStringArray("jump", "tea"), PackedStringArray("label", "known"), PackedStringArray("say", "bastian", "-", "bastian_tea.2"), PackedStringArray("label", "tea"), PackedStringArray("use", "visit_tea"), PackedStringArray("sound", "water_drip"), PackedStringArray("tea", "30"), PackedStringArray("say", "-", "-", "bastian_tea.3")])
 
-[sub_resource type="Resource" id="180"]
+[sub_resource type="Resource" id="191"]
 script = ExtResource("2")
 id = "bastian_tea_again"
 on = "talk bastian"
 condition = "map:map_bastian_shed"
 steps = Array[PackedStringArray]([PackedStringArray("say", "bastian", "-", "bastian_tea_again.1")])
 
-[sub_resource type="Resource" id="181"]
+[sub_resource type="Resource" id="192"]
 script = ExtResource("2")
 id = "bastian_field"
 on = "talk bastian"
@@ -1193,4 +1270,4 @@ steps = Array[PackedStringArray]([PackedStringArray("say", "bastian", "-", "bast
 
 [resource]
 script = ExtResource("1")
-events = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9"), SubResource("10"), SubResource("11"), SubResource("12"), SubResource("13"), SubResource("14"), SubResource("15"), SubResource("16"), SubResource("17"), SubResource("18"), SubResource("19"), SubResource("20"), SubResource("21"), SubResource("22"), SubResource("23"), SubResource("24"), SubResource("25"), SubResource("26"), SubResource("27"), SubResource("28"), SubResource("29"), SubResource("30"), SubResource("31"), SubResource("32"), SubResource("33"), SubResource("34"), SubResource("35"), SubResource("36"), SubResource("37"), SubResource("38"), SubResource("39"), SubResource("40"), SubResource("41"), SubResource("42"), SubResource("43"), SubResource("44"), SubResource("45"), SubResource("46"), SubResource("47"), SubResource("48"), SubResource("49"), SubResource("50"), SubResource("51"), SubResource("52"), SubResource("53"), SubResource("54"), SubResource("55"), SubResource("56"), SubResource("57"), SubResource("58"), SubResource("59"), SubResource("60"), SubResource("61"), SubResource("62"), SubResource("63"), SubResource("64"), SubResource("65"), SubResource("66"), SubResource("67"), SubResource("68"), SubResource("69"), SubResource("70"), SubResource("71"), SubResource("72"), SubResource("73"), SubResource("74"), SubResource("75"), SubResource("76"), SubResource("77"), SubResource("78"), SubResource("79"), SubResource("80"), SubResource("81"), SubResource("82"), SubResource("83"), SubResource("84"), SubResource("85"), SubResource("86"), SubResource("87"), SubResource("88"), SubResource("89"), SubResource("90"), SubResource("91"), SubResource("92"), SubResource("93"), SubResource("94"), SubResource("95"), SubResource("96"), SubResource("97"), SubResource("98"), SubResource("99"), SubResource("100"), SubResource("101"), SubResource("102"), SubResource("103"), SubResource("104"), SubResource("105"), SubResource("106"), SubResource("107"), SubResource("108"), SubResource("109"), SubResource("110"), SubResource("111"), SubResource("112"), SubResource("113"), SubResource("114"), SubResource("115"), SubResource("116"), SubResource("117"), SubResource("118"), SubResource("119"), SubResource("120"), SubResource("121"), SubResource("122"), SubResource("123"), SubResource("124"), SubResource("125"), SubResource("126"), SubResource("127"), SubResource("128"), SubResource("129"), SubResource("130"), SubResource("131"), SubResource("132"), SubResource("133"), SubResource("134"), SubResource("135"), SubResource("136"), SubResource("137"), SubResource("138"), SubResource("139"), SubResource("140"), SubResource("141"), SubResource("142"), SubResource("143"), SubResource("144"), SubResource("145"), SubResource("146"), SubResource("147"), SubResource("148"), SubResource("149"), SubResource("150"), SubResource("151"), SubResource("152"), SubResource("153"), SubResource("154"), SubResource("155"), SubResource("156"), SubResource("157"), SubResource("158"), SubResource("159"), SubResource("160"), SubResource("161"), SubResource("162"), SubResource("163"), SubResource("164"), SubResource("165"), SubResource("166"), SubResource("167"), SubResource("168"), SubResource("169"), SubResource("170"), SubResource("171"), SubResource("172"), SubResource("173"), SubResource("174"), SubResource("175"), SubResource("176"), SubResource("177"), SubResource("178"), SubResource("179"), SubResource("180"), SubResource("181")])
+events = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9"), SubResource("10"), SubResource("11"), SubResource("12"), SubResource("13"), SubResource("14"), SubResource("15"), SubResource("16"), SubResource("17"), SubResource("18"), SubResource("19"), SubResource("20"), SubResource("21"), SubResource("22"), SubResource("23"), SubResource("24"), SubResource("25"), SubResource("26"), SubResource("27"), SubResource("28"), SubResource("29"), SubResource("30"), SubResource("31"), SubResource("32"), SubResource("33"), SubResource("34"), SubResource("35"), SubResource("36"), SubResource("37"), SubResource("38"), SubResource("39"), SubResource("40"), SubResource("41"), SubResource("42"), SubResource("43"), SubResource("44"), SubResource("45"), SubResource("46"), SubResource("47"), SubResource("48"), SubResource("49"), SubResource("50"), SubResource("51"), SubResource("52"), SubResource("53"), SubResource("54"), SubResource("55"), SubResource("56"), SubResource("57"), SubResource("58"), SubResource("59"), SubResource("60"), SubResource("61"), SubResource("62"), SubResource("63"), SubResource("64"), SubResource("65"), SubResource("66"), SubResource("67"), SubResource("68"), SubResource("69"), SubResource("70"), SubResource("71"), SubResource("72"), SubResource("73"), SubResource("74"), SubResource("75"), SubResource("76"), SubResource("77"), SubResource("78"), SubResource("79"), SubResource("80"), SubResource("81"), SubResource("82"), SubResource("83"), SubResource("84"), SubResource("85"), SubResource("86"), SubResource("87"), SubResource("88"), SubResource("89"), SubResource("90"), SubResource("91"), SubResource("92"), SubResource("93"), SubResource("94"), SubResource("95"), SubResource("96"), SubResource("97"), SubResource("98"), SubResource("99"), SubResource("100"), SubResource("101"), SubResource("102"), SubResource("103"), SubResource("104"), SubResource("105"), SubResource("106"), SubResource("107"), SubResource("108"), SubResource("109"), SubResource("110"), SubResource("111"), SubResource("112"), SubResource("113"), SubResource("114"), SubResource("115"), SubResource("116"), SubResource("117"), SubResource("118"), SubResource("119"), SubResource("120"), SubResource("121"), SubResource("122"), SubResource("123"), SubResource("124"), SubResource("125"), SubResource("126"), SubResource("127"), SubResource("128"), SubResource("129"), SubResource("130"), SubResource("131"), SubResource("132"), SubResource("133"), SubResource("134"), SubResource("135"), SubResource("136"), SubResource("137"), SubResource("138"), SubResource("139"), SubResource("140"), SubResource("141"), SubResource("142"), SubResource("143"), SubResource("144"), SubResource("145"), SubResource("146"), SubResource("147"), SubResource("148"), SubResource("149"), SubResource("150"), SubResource("151"), SubResource("152"), SubResource("153"), SubResource("154"), SubResource("155"), SubResource("156"), SubResource("157"), SubResource("158"), SubResource("159"), SubResource("160"), SubResource("161"), SubResource("162"), SubResource("163"), SubResource("164"), SubResource("165"), SubResource("166"), SubResource("167"), SubResource("168"), SubResource("169"), SubResource("170"), SubResource("171"), SubResource("172"), SubResource("173"), SubResource("174"), SubResource("175"), SubResource("176"), SubResource("177"), SubResource("178"), SubResource("179"), SubResource("180"), SubResource("181"), SubResource("182"), SubResource("183"), SubResource("184"), SubResource("185"), SubResource("186"), SubResource("187"), SubResource("188"), SubResource("189"), SubResource("190"), SubResource("191"), SubResource("192")])

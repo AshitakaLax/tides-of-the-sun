@@ -87,6 +87,8 @@ flat lanterns_1 12 14 5 1 lantern_line
 flat lanterns_2 12 23 5 1 lantern_line
 flat lanterns_3 10 10 5 1 lantern_line
 prop home_lanterns 21 29 1 1 home_lanterns
+// One for each of the crew, lit when the Windrunner first comes home (b08, `proud`).
+prop crew_lanterns 16 31 4 1 crew_lanterns if=used:lanterns_proud
 flat skiff 8 21 2 1 skiff
 person npc_old_siro 11 18 left
 person npc_wren 25 25 left if=!static_seen

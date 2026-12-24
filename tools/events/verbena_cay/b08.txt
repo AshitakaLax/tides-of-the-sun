@@ -26,14 +26,14 @@ once
   fade out 0.6
   say - - *There is supper, and there are eleven questions each. When it is dark, Gran Odile goes down to the water with a box of matches.*
   night 1 0
-  place gran_odile 20 30 right
-  place ellie 23 30 left
-  place tessa 24 31 left
-  place caelen 25 30 left
-  place corin 27 31 left
-  place champ 22 31 up
-  place sophie 23 32 up
-  camera 22 28 0.1
+  place gran_odile 15 32 right
+  place ellie 17 33 up
+  place tessa 18 34 up
+  place caelen 19 33 up
+  place corin 21 32 left
+  place champ 16 34 up
+  place sophie 20 34 up
+  camera 18 31 0.1
   use lanterns_proud
   fade in 0.8
   say - - *There is one blue lantern for each of them. There are two small ones, low down, where a dog can see them.*
@@ -117,3 +117,7 @@ event cove_villager_b_proud
 on talk villager_b
 if windrunner_gained,map:map_lantern_cove
   say villager_b - We take turns with the lanterns. Mine is the tall boy's. I've never let it go out, not even in Tuesday's rain.
+
+event crew_lanterns
+on look map_lantern_cove crew_lanterns
+  say - - *Six blue lanterns, for six at sea. Somebody has polished all of them. Under the last one lies a slice of pie, wrapped in a cloth.*
