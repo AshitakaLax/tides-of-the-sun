@@ -980,6 +980,209 @@ def rain() -> np.ndarray:
     return 0.085 * wash + 0.075 * warm + 1.1 * patter + 0.5 * ring(n, *drops)
 
 
+def crickets() -> np.ndarray:
+    """An evening in the ferns: two crickets who do not agree on the time, and a third far away. A 3 s loop."""
+    def chirp(f: float, pulses: int, gap: float, level: float) -> np.ndarray:
+        m = size(0.017)
+        wing = np.sin(2 * np.pi * f * times(m)) * hump(m, 0.35)
+        return level * mix(*[(gap * i, (0.6 + 0.4 * i / pulses) * wing) for i in range(pulses)])
+
+    near = [(0.05 + 0.6 * i, chirp(4350, 3, 0.027, 1.0)) for i in range(5)]
+    other = [(0.33 + 0.75 * i, chirp(3820, 4, 0.031, 0.6)) for i in range(4)]
+    far = [(0.2 + 0.5 * i, chirp(4900, 2, 0.022, 0.22)) for i in range(6)]
+    leaves = ring_noise(size(3), dsp.band(5300, 7), seed="many crickets") * (0.6 + 0.4 * wave(size(3), 2, 0.3))
+    return ring(size(3), *near, *other, *far) + 0.035 * leaves
+
+
+# --- Mistwood Isle: animals and people ----------------------------------------------------
+
+def frogs() -> np.ndarray:
+    """One phrase of the frog choir. It is over before the game begins it again, 1.1 s later."""
+    fat = [(at, level * strike("frog", note, 0.24)) for at, note, level in
+           ((0.0, "D4", 1.0), (0.27, "A4", 0.55), (0.54, "D4", 0.8), (0.72, "F#4", 0.6))]
+    small = [(at, level * strike("frog", note, 0.16)) for at, note, level in
+             ((0.13, "A6", 0.3), (0.26, "D7", 0.42), (0.45, "B6", 0.18), (0.67, "A6", 0.22), (0.8, "D7", 0.34))]
+    return mix(*fat, *small)
+
+
+def kids_cheer() -> np.ndarray:
+    """Eleven children, all at once: "yaaay!" Somebody at the back is a bit late and does not mind."""
+    rng, parts = seeded("kids"), []
+    closed = ((430, 2.5, 1), (2700, 4, 0.8), (3500, 5, 0.4))   # y
+    wide = ((900, 2.2, 1), (1650, 3, 0.8), (3300, 5, 0.4))     # aa
+    for i in range(11):
+        base = (330, 392, 440, 494, 294, 523, 415, 466, 349, 554, 370)[i] * rng.uniform(0.96, 1.05)
+        n = size(rng.uniform(0.8, 1.25))
+        top, end = rng.uniform(1.15, 1.5), rng.uniform(0.75, 1.1)
+        line = curve(n, base * 0.8, base * top, base * top * 1.03, base * (top + end) / 2, base * end)
+        line = line * (1 + 0.015 * np.sin(2 * np.pi * rng.uniform(5, 6.5) * times(n) + i))
+        mouth = curve(n, 0, 1, 1, 1, 0.5)
+        voice = _throat(line, 0.12, closed, 0.12, f"kid {i}") * (1 - mouth) \
+            + _throat(line, 0.16, wide, 0.12, f"kid {i}") * mouth
+        parts.append((0.26 if i == 5 else rng.uniform(0, 0.12), rng.uniform(0.6, 1.0)
+                      * voice * curve(n, 0, 1, 1, 1, 0.9, 0.75, 0.55, 0.3, 0)))
+    for i in range(16):
+        at = 0.3 + 1.0 * rng.random()
+        parts.append((at, rng.uniform(0.25, 0.5) * burst(0.045, rng.uniform(1500, 2500), 1.0, 0.007, f"small hand {i}")))
+    return mix(*parts)
+
+
+def dino_roar() -> np.ndarray:
+    """As big as a house and very glad to see you. The end goes up, as when a dog yawns."""
+    n = size(1.5)
+    line = curve(n, 82, 128, 142, 134, 118, 112, 150, 176)
+    chest = _throat(line, 0.95, ((260, 1.8, 0.8), (560, 2.2, 1), (1100, 2.6, 0.85), (2400, 3, 0.35)), 0.4, "roar")
+    head = _throat(line * 2.01, 0.5, ((620, 2.2, 1), (1400, 3, 0.7), (2700, 3, 0.3)), 0.25, "roar head")
+    flutter = 0.72 + 0.28 * np.sin(angle(curve(n, 30, 24, 21, 26)))
+    body = chest * flutter * curve(n, 0, 1, 1, 0.9, 0.7, 0.55, 0.5, 0)
+    n2 = size(0.45)
+    return mix((0, body), (0.05, 0.8 * (head * curve(n, 0, 0.7, 1, 0.8, 0.5, 0.6, 0.8, 0))[:n]),
+               (0, 0.3 * thump(0.6, 95, 58, 0.2, 0.3)),
+               (1.42, 0.22 * noise(n2, dsp.band(700, 0.7), seed="warm breath") * hump(n2, 0.25)))
+
+
+def raptor() -> np.ndarray:
+    """Biscuit wants to know something: a purr in the throat, and then up."""
+    n, m = size(0.1), size(0.24)
+    purr = _throat(curve(n, 520, 640, 700), 0.6, ((900, 2, 1), (1900, 3, 0.6)), 0.15, "biscuit") \
+        * (0.5 + 0.5 * np.sin(2 * np.pi * 42 * times(n))) * hump(n, 0.6)
+    up = curve(m, 1050, 1180, 1500, 2080, 2320)
+    ask = (np.sin(angle(up)) + 0.35 * np.sin(2 * angle(up)) + 0.12 * np.sin(3 * angle(up))) * curve(m, 0, 0.8, 1, 0.9, 0)
+    return mix((0, 0.7 * purr), (0.085, 0.75 * ask), (0.085, 0.1 * noise(m, dsp.band(3200, 1.2), seed="biscuit air") * hump(m)))
+
+
+def munch() -> np.ndarray:
+    """Three bites and a swallow."""
+    def bite(level: float, seed: str) -> np.ndarray:
+        n = size(0.13)
+        crisp = grains(n, 34, 900, 3600, 0.0035, seed) * curve(n, 1, 0.7, 0.25, 0)
+        return level * mix((0, 0.7 * crisp), (0, 0.5 * burst(0.09, 760, 1.2, 0.02, seed + " jaw")),
+                           (0, 0.4 * thump(0.08, 210, 130, 0.02)))
+
+    n = size(0.16)
+    swallow = glide(n, 330, 190, 210, 390) * hump(n, 0.45)
+    return mix((0, bite(1.0, "bite 1")), (0.17, bite(0.8, "bite 2")), (0.33, bite(0.65, "bite 3")), (0.52, 0.5 * swallow))
+
+
+def kazoo() -> np.ndarray:
+    # "Hi! I'm Kate!": the first three notes of KATE_HOOK, at the speed of her theme
+    beat = 60 / 144
+    return mix((0, 0.9 * strike("kazoo", "F#5", 0.52 * beat)), (0.5 * beat, 0.9 * strike("kazoo", "A5", 0.52 * beat)),
+               (beat, strike("kazoo", "E6", 1.5 * beat)))
+
+
+# --- Mistwood Isle: vines, stone and light ------------------------------------------------
+
+def vines() -> np.ndarray:
+    """Green wood stretches, leaves unfold, and a last shoot jumps into its place."""
+    n = size(1.15)
+    wood = creak(n, 13, 27, "vines") * curve(n, 0.3, 0.8, 1, 0.9, 0.3) \
+        + 0.6 * creak(n, 21, 48, "thin vines") * curve(n, 0, 0.3, 0.8, 1, 0.2)
+    leaves = grains(n, 260, 1800, 6500, 0.0035, "vine leaves") * curve(n, 0.1, 0.4, 0.8, 1, 0.3)
+    pull = sweep(n, 260, 420, 700, 1150, width=1.6, seed="vines pull") * curve(n, 0.2, 0.7, 1, 0.8, 0)
+    return mix((0, 0.6 * wood), (0, 0.3 * leaves), (0, 0.45 * pull), (1.08, 0.5 * strike("marimba", "D5", 0.22)),
+               (1.08, 0.5 * thump(0.14, 200, 300, 0.03)), (1.17, 0.35 * strike("marimba", "A5", 0.25)))
+
+
+def dust_puff() -> np.ndarray:
+    """A small stone nose blows dust at whoever comes too close. It is as rude as it sounds."""
+    n, m = size(0.3), size(0.4)
+    lips = np.abs(np.sin(angle(curve(n, 74, 66, 52, 38)) / 2)) ** 5
+    air = seeded("dust", n).standard_normal(n)
+    raspberry = sum(g * dsp.shaped(air * lips, dsp.band(f, q)) for f, q, g in ((360, 1.4, 0.8), (950, 1.6, 1), (2200, 1.5, 0.6)))
+    buzz = np.tanh(2 * glide(n, 148, 132, 104, 76)) * lips
+    cloud = noise(m, dsp.band(2600, 0.6), dsp.low(5200), seed="dust cloud") * hump(m, 0.2)
+    return mix((0, raspberry / np.abs(raspberry).max() * curve(n, 0.8, 1, 0.8, 0)), (0, 0.4 * buzz * curve(n, 0.7, 1, 0.6, 0)),
+               (0.03, 0.4 * cloud), (0.12, 0.12 * grains(m, 40, 2400, 6500, 0.002, "dust grains") * hump(m, 0.3)))
+
+
+def water_wheel() -> np.ndarray:
+    """A wooden wheel turns by a quarter. Three buckets tip over, one after another."""
+    n = size(1.45)
+    axle = creak(n, 11, 23, "wheel axle") * curve(n, 0.5, 1, 0.9, 0.7, 0.3)
+    stream = sweep(n, 700, 1300, 1600, 1100, 600, width=0.8, seed="wheel stream") * curve(n, 0, 0.5, 1, 0.8, 0.3, 0)
+    rng, parts = seeded("buckets"), []
+    for i, at in enumerate((0.01, 0.45, 0.89)):
+        m = size(0.4)
+        parts += [(at, 0.55 * mix((0, thump(0.2, 150, 92, 0.045, 0.7)), (0, 0.7 * step_wood()))),
+                  (at + 0.06, 0.5 * sweep(m, 1500, 1000, 520, width=0.8, seed=f"bucket {i}") * hump(m, 0.25))]
+        for k in range(5):
+            f, w = rng.uniform(300, 680), size(0.07)
+            parts.append((at + 0.1 + 0.055 * k + rng.uniform(0, 0.02), 0.4 * glide(w, f, f * 1.6) * hump(w, 0.25)))
+    return mix((0, 0.5 * axle), (0, 0.4 * stream), *parts, (1.4, 0.7 * thump(0.25, 130, 78, 0.06, 0.8)), (1.4, 0.4 * step_wood()))
+
+
+def mirror_turn() -> np.ndarray:
+    """A stone table with a bronze mirror on it grinds round and drops into its notch."""
+    n = size(0.95)
+    rough = np.abs(dsp.shaped(seeded("grind", n).standard_normal(n), dsp.low(55)))
+    grind = sum(g * noise(n, dsp.band(f, q), seed=f"grind {f}") for f, q, g in ((240, 0.9, 1), (610, 1.2, 0.8), (1500, 1.0, 0.35)))
+    grind = grind * (0.25 + 0.75 * rough / rough.max()) * curve(n, 0.2, 0.9, 1, 0.9, 0.7)
+    rumble = np.tanh(2 * (glide(n, 58, 74, 70) + 0.7 * glide(n, 117, 149, 141))) * curve(n, 0, 0.8, 1, 0.8)
+    glint = decaying(hz("A6"), size(0.6), [(1, 1, 0.16), (1.51, 0.5, 0.1), (2.76, 0.25, 0.05)]) * rise(size(0.6), 0.002)
+    return mix((0, 0.8 * grind / np.abs(grind).max()), (0, 0.18 * dsp.shaped(rumble, dsp.low(900))),
+               (0.95, thump(0.4, 140, 66, 0.09, 0.9)), (0.95, 0.6 * burst(0.2, 620, 0.8, 0.03, "stone notch")),
+               (0.97, 0.13 * glint * closing(size(0.6))))
+
+
+def light_beam() -> np.ndarray:
+    """Light arrives and stays. One clear chord opens upward and shimmers."""
+    n = size(1.7)
+    t, beam = times(n), np.zeros(n)
+    for i, (note, level) in enumerate((("D5", 0.8), ("A5", 0.8), ("D6", 1.0), ("E6", 0.35), ("A6", 0.55), ("F#7", 0.16))):
+        opens = np.clip((t - 0.045 * i) / 0.16, 0, 1) ** 1.5
+        shimmer = 1 + 0.32 * np.sin(2 * np.pi * (5.3 + 1.1 * i) * t + 1.7 * i)
+        beam += level * opens * shimmer * np.sin(2 * np.pi * hz(note) * t * (1 + 0.0008 * (i % 2)) + i)
+    up = sweep(size(0.28), 1500, 3200, 6400, width=2.5, seed="light comes") * hump(size(0.28), 0.8)
+    stars = [(0.2 + 0.13 * i, 0.3 * strike("music_box", note, 0.7)) for i, note in enumerate(("A6", "D7", "E7", "A7"))]
+    return mix((0, 0.2 * beam * curve(n, 1, 1, 0.75, 0.45, 0.2, 0) * rise(n, 0.01)), (0, 0.25 * up), *stars)
+
+
+def pod_open() -> np.ndarray:
+    """A pod goes pop. Then a bridge rolls out of it, plank by plank."""
+    n = size(0.09)
+    pop = glide(n, 300, 720, 1150) * hump(n, 0.35)
+    m = size(1.0)
+    runner = creak(m, 34, 64, "bridge") * curve(m, 0.4, 0.9, 1, 0.3) \
+        + 0.4 * grains(m, 110, 2000, 6000, 0.003, "bridge leaves") * hump(m, 0.5)
+    planks = []
+    for i, note in enumerate(("D4", "E4", "F#4", "A4", "B4", "D5", "F#5")):
+        planks += [(0.24 + 0.125 * i, (0.5 + 0.05 * i) * strike("marimba", note, 0.3)), (0.24 + 0.125 * i, 0.4 * step_wood())]
+    return mix((0, 1.1 * pop), (0, 0.5 * burst(0.12, 1500, 0.8, 0.018, "husk")), (0.16, 0.4 * runner), *planks,
+               (1.16, 0.55 * strike("marimba", "A5", 0.45)), (1.16, 0.5 * thump(0.2, 190, 110, 0.05)))
+
+
+def basket_lift() -> np.ndarray:
+    """The brake lets go, the wheel sings, the rope complains, and then there is only wind."""
+    n = size(1.95)
+    wheel = (np.sin(angle(curve(n, 240, 330, 372, 366, 380))) + 0.5 * np.sin(angle(curve(n, 487, 668, 752, 741, 768)))) \
+        * curve(n, 0, 0.7, 1, 0.7, 0.35, 0) * (0.7 + 0.3 * np.sin(angle(curve(n, 5, 8, 9))))
+    rope = creak(n, 16, 34, "lift rope") * curve(n, 0.8, 1, 0.6, 0.35, 0)
+    air = sweep(n, 320, 520, 900, 1250, 900, width=0.9, seed="lift wind") * curve(n, 0, 0.3, 0.8, 1, 0)
+    turns = [(0.16 + at, level * _tooth(210, 1.0)) for at, level in
+             ((0.0, 0.5), (0.3, 0.45), (0.55, 0.4), (0.77, 0.32), (0.97, 0.24), (1.15, 0.16))]
+    return mix((0, 0.7 * thump(0.2, 230, 110, 0.05, 0.8)), (0, 0.6 * burst(0.1, 1200, 0.9, 0.014, "brake")), (0.05, 0.13 * wheel),
+               (0.05, 0.4 * rope), (0.05, 0.75 * air), *turns)
+
+
+def throw() -> np.ndarray:
+    # A stick turns over and over, further and further away
+    n = size(0.55)
+    turns = (0.5 + 0.5 * np.sin(angle(curve(n, 11, 15, 17)) - 1.2)) ** 2
+    whirl = sweep(n, 750, 1500, 1900, 1500, width=1.5, seed="stick") * (0.12 + 0.88 * turns) * curve(n, 0.8, 1, 0.6, 0.3, 0)
+    return mix((0, whirl), (0, 0.35 * thump(0.09, 210, 330, 0.02)))
+
+
+def idol_palm() -> np.ndarray:
+    """A stone hand goes up: wait. Not a threat, more like somebody who holds a door."""
+    n = size(1.9)
+    bowl = decaying(hz("D3"), n, [(1, 1, 0.8), (1.003, 0.4, 0.8), (2.0, 0.7, 0.7), (3.0, 0.5, 0.55), (4.02, 0.28, 0.4),
+                                  (6.03, 0.12, 0.25)])
+    fifth = decaying(hz("A3"), n, [(1, 0.55, 0.7), (2.0, 0.3, 0.5), (3.01, 0.12, 0.35)])
+    return mix((0, (bowl + fifth) * rise(n, 0.035) * closing(n)), (0, 0.35 * thump(0.3, 120, 74, 0.08)),
+               (0, 0.12 * burst(0.16, 520, 0.9, 0.035, "stone palm")))
+
+
 # --- list ---------------------------------------------------------------------------------
 
 SOUNDS: tuple[Callable[[], np.ndarray], ...] = (
@@ -993,9 +1196,10 @@ SOUNDS: tuple[Callable[[], np.ndarray], ...] = (
     step_metal, gears, winch, neon_buzz, coin, sea_sync, sails, bells, tram, ship_horn, lever, valve, water_level,
     kitten, parrot, note_1, note_2, note_3, awning_bounce, awning_tear, parcel, stamp, crane_hook, cargo, cheer,
     race_tick, fountain, vault,
-    rain)
+    rain, crickets, frogs, kids_cheer, dino_roar, raptor, munch, kazoo, vines, dust_puff, water_wheel, mirror_turn,
+    light_beam, pod_open, basket_lift, throw, idol_palm)
 
-LOOPS = {"dogs_snore", "water_drip", "surf", "wind", "windmill", "static_hum", "rain"}
+LOOPS = {"dogs_snore", "water_drip", "surf", "wind", "windmill", "static_hum", "rain", "crickets"}
 
 # Most effects are made at the -14 LUFS of docs/ASSET_LAYOUT.md. These are quieter on purpose,
 # because they repeat many times a minute or lie under the music.
@@ -1009,7 +1213,9 @@ QUIETER = {"text_tick": -26.0, "menu_move": -20.0, "menu_cancel": -17.0, "menu_c
            "water_level": -17.0, "tram": -18.0, "sails": -17.0, "ship_horn": -16.0, "kitten": -17.0,
            "parrot": -16.0, "stamp": -16.0, "parcel": -16.0, "vault": -17.0, "awning_bounce": -16.0,
            "cheer": -16.0,
-           "rain": -26.0}
+           "rain": -26.0, "crickets": -29.0, "frogs": -19.0, "kids_cheer": -16.0, "raptor": -18.0, "munch": -18.0,
+           "kazoo": -16.0, "vines": -17.0, "dust_puff": -16.0, "water_wheel": -17.0, "mirror_turn": -16.0,
+           "light_beam": -17.0, "pod_open": -16.0, "basket_lift": -17.0, "throw": -18.0, "idol_palm": -16.0}
 
 
 def target(name: str) -> float:

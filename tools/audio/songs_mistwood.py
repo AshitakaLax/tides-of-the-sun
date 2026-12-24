@@ -184,11 +184,11 @@ def turned(part: Part, beats: int) -> Part:
 # to whoever comes in, so every voice begins while the one before is still singing.
 ROUND_CHORDS = "C | Em | F | C | Am | Dm7 | F | G"
 ROUND_BARS = 8  # how much later the next voice begins
-ROUND = """C5:1 E5:1.5 D5:.5 | G5:2.5 -:.5 | F5:1.5 E5:.5 C5:1 | E5:2 -:1 | C5:1 E5:1 A5:1 | F5:2 D5:1 | C5:2 A4:1 | B4:2 -:1 |
+ROUND = """C5:1 E5:1.5 D5:.5 | G5:2.5 -:.5 | F5:1.5 E5:.5 C5:1 | E5:2 -:1 | C5:1 E5:1 A5:1 | F5:2 D5:1 | C5:2 A4:1 | B4:3 |
     G4:2 A4:1 | B4:3 | A4:2 C5:1 | C5:2 G4:1 | E4:3 | D4:3 | F4:1 A4:1 C5:1 | G4:2 -:1 |
     E5:3 | E5:1.5 D5:.5 E5:1 | C5:1 D5:1 E5:1 | G5:3 | A5:6 | F5:2 E5:1 | D5:2 -:1 |
     C5:.5 D5:.5 E5:1 C5:1 | G5:.5 A5:.5 G5:2 | A5:1 F5:1 G5:1 | E5:1 D5:.5 C5:.5 E5:1 | C5:1.5 D5:.5 C5:1 |
-    F5:1.5 E5:.5 D5:1 | A4:1 C5:2 | B4:2 -:1"""
+    F5:1.5 E5:.5 D5:1 | A4:1 C5:2 | B4:3"""
 
 
 def mus_high_ceiba() -> Song:
@@ -342,12 +342,14 @@ def mus_theme_kate() -> Song:
 
     # A foot. Another foot. Everybody else runs up the trumpet
     b = "Am | Am | F | F | Am | Am | D7 | G7"
-    walk = tune("""A2:1! C3:1! E3:1! C3:1! | A2:1! -:1 E3:.5! E3:.5! A2:1! | F2:1! A2:1! C3:1! A2:1! | F2:1! -:1 C3:.5! C3:.5! F2:1! |
-        A2:1! C3:1! E3:1! C3:1! | A2:1! -:1 E3:.5! E3:.5! A2:1! | D3:1! F#3:1! A3:1! F#3:1! | G3:1! D3:1! B2:1! G2:1!""")
-    s.add(b, tuba=walk, trombone=walk.up(12), toms=drums("B...B...B...B... B.......S.S.B...", STOMPS, 8, fill="B...B...B.TTSSSS").vel(1.15),
+    walk = tune("""A2:1! C3:1! E3:1! C3:1! | A2:1! -:1 E3:.5! E3:.5! A2:1! | F2:1! A2:1! C3:1! A2:1! | F2:1! -:1 C3:.5! C3:.5!
+        F2:1! |        A2:1! C3:1! E3:1! C3:1! | A2:1! -:1 E3:.5! E3:.5! A2:1! | D3:1! F#3:1! A3:1! F#3:1! | G3:1! D3:1! B2:1! G2:1!""")
+    s.add(b, tuba=walk, trombone=walk.up(12),
+          toms=drums("B...B...B...B... B.......S.S.B...", STOMPS, 8, fill="B...B...B.TTSSSS").vel(1.15),
           kit=drums("C............... ................", PARADE, 8, fill="....S...S.S.SSSS"),
           horn=hold(chords(b), 2, "E4").vel(0.7), horn_low=hold(chords(b), 1, "E4"),
-          trumpet=tune("""-:4 | -:2 A5:.5! G5:.5 E5:.5 C5:.5 | -:4 | -:2 C6:.5! A5:.5 F5:.5 A5:.5 | -:4 | -:2 E6:.5! D6:.5 C6:.5 A5:.5 |
+          trumpet=tune("""-:4 | -:2 A5:.5! G5:.5 E5:.5 C5:.5 | -:4 | -:2 C6:.5! A5:.5 F5:.5 A5:.5 | -:4 |
+          -:2 E6:.5! D6:.5 C6:.5 A5:.5 |
           -:1 A5:1 C6:1 D6:1 | B5:.5! D6:.5! B5:.5! G5:.5! F5:1! D5:1!""").vel(0.85),
           kazoo=tune("""-:4 | -:2.5 E6:.5! E6:.5! -:.5 | -:4 | -:2.5 C6:.5! C6:.5! -:.5 | -:4 | -:2.5 E6:.5! E6:.5! -:.5 | -:4 |
           -:2 D6:.5! B5:.5! G5:1!"""))
@@ -357,7 +359,8 @@ def mus_theme_kate() -> Song:
     s.add(c, toms=drums("B.tTS.tTB.TTS.S. B.tTS.tTB.B.S.S.", STOMPS, 4, fill="BBTTSSTTBBTTSSSS").vel(1.1),
           kit=drums("C.......S......." + "....S.......S..." * 2, PARADE, 3) + drums("....S...S.S.S.S.", PARADE, 1),
           tuba=tune("C3:.5! -:3.5 | F2:.5! -:3.5 | C3:.5! -:3.5 | G2:1! -:3"),
-          kazoo=tune("""E5:.5! G5:.5! D6:1! C6:1 -:1 | A5:.5! C6:.5! G6:1! F6:1 -:1 | -:2 E6:.5! C6:.5 G5:.5 E5:.5 | D5:1.5! -:2.5"""),
+          kazoo=tune("""E5:.5! G5:.5! D6:1! C6:1 -:1 | A5:.5! C6:.5! G6:1! F6:1 -:1 |
+          -:2 E6:.5! C6:.5 G5:.5 E5:.5 | D5:1.5! -:2.5"""),
           trumpet=tune("""E5:.5! -:3.5 | A5:.5! -:3.5 | G5:.5! -:3.5 | B5:.5! -:3.5"""),
           trombone=tune("""C4:.5! -:2.5 G3:.5 B3:.5 | C4:.5! -:2.5 A3:.5 B3:.5 | C4:.5! -:3.5 | F4:1.5! -:2.5"""))
 
@@ -367,7 +370,8 @@ def mus_theme_kate() -> Song:
     s.add(d, horn=tune("""E4:1 G4:1 D5:2 | C5:2 G4:2 | A4:1 C5:1 F5:1.5 E5:.5 | C5:3 Ab4:1 | G4:1 C5:1 E5:2 | C5:1.5 B4:.5 A4:2 |
           F4:1 A4:1 D5:1 C5:1 | C5:2 B4:2"""), horn_low=hold(h, 0, "E3").vel(1.1),
           trombone=hold(h, 1, "G3").vel(0.45), tuba=bass(h, "R . . . 5 . . .", "C2").vel(0.5),
-          kazoo=tune("""-:4 | -:3 E5:.5 G5:.5 | -:4 | -:2.5 F5:.5 Ab5:1 | -:4 | -:4 | -:2.5 F5:.5 A5:.5 C6:.5 | G5:1 -:3""").vel(0.5),
+          kazoo=tune("""-:4 | -:3 E5:.5 G5:.5 | -:4 | -:2.5 F5:.5 Ab5:1 | -:4 | -:4 |
+          -:2.5 F5:.5 A5:.5 C6:.5 | G5:1 -:3""").vel(0.5),
           toms=drums("b...............", STOMPS, 6).vel(0.6) + drums("b.......b...b...b.b.t.t.TTTTSSSS", STOMPS, 2).grow(0.5, 1.2),
           kit=rest(7) + drums("........s.s.SSSS", PARADE, 1))
 
