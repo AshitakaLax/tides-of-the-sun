@@ -37,10 +37,11 @@ func test_everything_of_a_closed_milestone_is_in_the_game() -> void:
 					var goal := "goal.%s.%d" % [id, step]
 					check(tr(goal) != goal, "the journal has no words for %s" % goal)
 	check(looked > 0 or not states.values().has("done"), "ids were looked at")
-	check(not _is_in_the_game("mus_theme_kate"), "something of a later milestone is not found")
-	check(not _is_in_the_game("b09"), "nor is its beat")
-	check(not _is_in_the_game("dino_stampede"), "nor a Sea-Sync with somebody who is not here")
-	check(not _is_in_the_game("ship_reef_keel"), "nor the next part of the ship")
+	check(not _is_in_the_game("mus_theme_jen"), "something of a later milestone is not found")
+	check(not _is_in_the_game("b11"), "nor is its beat")
+	check(not _is_in_the_game("deep_time"), "nor a Sea-Sync with somebody who is not here")
+	check(not _is_in_the_game("ship_storm_prow"), "nor the next part of the ship")
+	check(not _is_in_the_game("core_relay"), "nor a key item that nobody has given")
 
 
 func _is_in_the_game(id: String) -> bool:
@@ -178,6 +179,9 @@ func _find_things() -> void:
 		if _is_in_the_game(id):
 			for item: String in Content.character(id).starting_gear + Content.character(id).quest_gear:
 				_found[item] = true
+	for id: String in Content.ids("key_items"):
+		if _done.has("give " + id):
+			_found[id] = true
 	for id: String in Content.ids("encounters"):
 		if _placed.has("fight " + id):
 			for group: EnemyGroup in Content.encounter(id).groups:

@@ -9,9 +9,9 @@
 	"bag": {
 		"gear": {},
 		"items": {
-			"it_aloe_salve": 10,
-			"it_coconut_water": 4,
-			"it_reef_tonic": 2,
+			"it_aloe_salve": 6,
+			"it_coconut_water": 3,
+			"it_reef_tonic": 1,
 			"it_smoke_shell": 2,
 			"it_storm_broth": 1,
 			"it_wake_up_bell": 1
@@ -21,9 +21,10 @@
 			"core_verbena",
 			"tide_compass",
 			"compass_chain",
-			"core_port_brass"
+			"core_port_brass",
+			"amber_focus"
 		],
-		"marks": 3302
+		"marks": 3462
 	},
 	"dials": {
 		"camp": 0,
@@ -79,18 +80,18 @@
 			"id": "caelen",
 			"level": 13,
 			"mp": 17,
-			"xp": 43
+			"xp": 147
 		},
 		{
 			"gear": {
 				"armor": "bell_and_star_vest",
 				"weapon": "courier_ribbon"
 			},
-			"hp": 115,
+			"hp": 124,
 			"id": "tessa",
-			"level": 12,
-			"mp": 44,
-			"xp": 936
+			"level": 13,
+			"mp": 47,
+			"xp": 8
 		},
 		{
 			"gear": {
@@ -112,7 +113,7 @@
 			"id": "ellie",
 			"level": 13,
 			"mp": 53,
-			"xp": 27
+			"xp": 131
 		},
 		{
 			"gear": {
@@ -123,18 +124,18 @@
 			"id": "champ",
 			"level": 13,
 			"mp": 10,
-			"xp": 27
+			"xp": 131
 		},
 		{
 			"gear": {
 				"armor": "harbor_coat",
 				"weapon": "dockside_hooks"
 			},
-			"hp": 174,
+			"hp": 186,
 			"id": "corin",
-			"level": 12,
-			"mp": 6,
-			"xp": 936
+			"level": 13,
+			"mp": 8,
+			"xp": 8
 		},
 		{
 			"gear": {
@@ -145,12 +146,12 @@
 			"id": "sophie",
 			"level": 13,
 			"mp": 17,
-			"xp": 27
+			"xp": 131
 		}
 	],
-	"playtime": 49.9672766666668,
+	"playtime": 46.9815213333335,
 	"quest_steps": {},
-	"saved_at": "2026-12-25 04:29:17",
+	"saved_at": "2026-12-25 04:38:45",
 	"spawn": "from_hall",
 	"split": {
 		"before": [
@@ -230,9 +231,9 @@
 		"b09_fernhollow",
 		"sorrel_met",
 		"oriel_met",
-		"cable_mended",
 		"beat:en_vine_golem",
 		"beat:en_dart_frog",
+		"cable_mended",
 		"enc_mw_02@13,6",
 		"enc_mw_01@27,7",
 		"b09_steps",

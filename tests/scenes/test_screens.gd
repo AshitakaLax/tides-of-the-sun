@@ -131,14 +131,31 @@ func test_chart_by_keys() -> void:
 	check(" ".join(_texts(chart)).contains(Content.island("port_brass").display_name), "it starts where the ship lies")
 	await _press("confirm")
 	equal(picked[0], "", "the ship does not sail to where it is")
+	for id: String in ["crownhaven_atoll", "starlight_shoals", "mount_ignis"]:
+		check((chart.find_child(id, true, false) as Button).disabled, id + " is still in the clouds")
 	(chart.find_child("mistwood_isle", true, false) as Button).grab_focus()
 	await _press("confirm")
-	equal(picked[0], "", "nor to an island that is not built yet")
+	equal(picked[0], "mistwood_isle", "but to Mistwood Isle")
+
+
+## An island that the story knows and that is not built yet can be looked at, and the ship stays.
+func test_chart_ends_where_the_game_ends() -> void:
+	_story()
+	_ship()
+	GameSession.set_flag("core_mistwood_lent")
+	var chart := WorldScreen.CHART.instantiate() as ChartScreen
+	show(chart)
+	var picked := [""]
+	var pick := func() -> void: picked[0] = await chart.pick("mistwood_isle")
+	pick.call()
+	await tree.process_frame
+	check(not ChartScreen.has_landing("crownhaven_atoll"), "Crownhaven is not built yet")
+	(chart.find_child("crownhaven_atoll", true, false) as Button).grab_focus()
+	await _press("confirm")
+	equal(picked[0], "", "the ship does not sail to an island that is not built yet")
 	(chart.find_child("verbena_cay", true, false) as Button).grab_focus()
 	await _press("confirm")
 	equal(picked[0], "verbena_cay", "but to Verbena Cay")
-	for id: String in ["crownhaven_atoll", "starlight_shoals", "mount_ignis"]:
-		check((chart.find_child(id, true, false) as Button).disabled, id + " is still in the clouds")
 
 
 func test_bells_by_keys() -> void:

@@ -19,9 +19,10 @@
 			"it_aloe_salve": 5,
 			"it_coconut_water": 6,
 			"it_cove_stew": 1,
+			"it_golden_mango": 2,
 			"it_pearl_dew": 1,
 			"it_reef_tonic": 2,
-			"it_smoke_shell": 4,
+			"it_smoke_shell": 5,
 			"it_storm_broth": 6,
 			"it_sun_pepper": 3,
 			"it_wake_up_bell": 6
@@ -33,6 +34,7 @@
 			"compass_chain",
 			"core_port_brass",
 			"harmonic_tuner",
+			"amber_focus",
 			"core_mistwood"
 		],
 		"marks": 5183
@@ -179,7 +181,7 @@
 			"xp": 1201
 		}
 	],
-	"playtime": 95.2624132222229,
+	"playtime": 101.809715041653,
 	"quest_steps": {
 		"sq_clockwork_parrot_chorus": 5,
 		"sq_dino_sitting_duty": 5,
@@ -187,7 +189,7 @@
 		"sq_missing_bone_cracker": 5,
 		"sq_runaway_shell_bots": 5
 	},
-	"saved_at": "2026-12-25 04:30:15",
+	"saved_at": "2026-12-25 04:39:51",
 	"spawn": "from_berth",
 	"split": {},
 	"spot": {},

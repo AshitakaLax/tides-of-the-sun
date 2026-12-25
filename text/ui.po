@@ -640,6 +640,21 @@ msgstr "The third note went into the Guild Hall, and it is learning new words."
 msgid "goal.sq_clockwork_parrot_chorus.4"
 msgstr "Bring the three notes to the top of the Bell Tower."
 
+msgid "goal.sq_dino_sitting_duty.0"
+msgstr "Three small raptors are eating Fernhollow's cables. Talk to Bram, who has a net."
+
+msgid "goal.sq_dino_sitting_duty.1"
+msgstr "Throw the stick so that each raptor lands away from a cable."
+
+msgid "goal.sq_dino_sitting_duty.2"
+msgstr "Find out which mango each raptor likes. Their tails will tell you."
+
+msgid "goal.sq_dino_sitting_duty.3"
+msgstr "Walk the raptors home to the Mossy Valley. Do not run, or they wander off."
+
+msgid "goal.sq_dino_sitting_duty.4"
+msgstr "Somebody large is standing behind you in the Mossy Valley. Say hello."
+
 msgid "chart.here"
 msgstr "The ship lies here."
 

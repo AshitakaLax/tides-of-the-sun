@@ -188,6 +188,7 @@ on call
   say kate roaring *YES!* I mean. Thank you, Papa Joss.
   beat b09
   tell *Kate* has joined the party. She calls dinosaurs made of old golden light, and she has never met a stranger in her life.
+  give amber_focus
   say papa_joss - The Amber Core's in the middle of the temple, behind the two doors. My grandmother used to say that it only opens to people who don't mind waiting for each other.
   say kate neutral There's a door for a Left Hand and a door for a Right Hand. So we need two *teams!* I'm a team leader!
   say ellie bright_smile Then I suppose that I'm the other one.

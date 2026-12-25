@@ -3,10 +3,10 @@
 	"bag": {
 		"gear": {},
 		"items": {
-			"it_aloe_salve": 10,
-			"it_coconut_water": 4,
+			"it_aloe_salve": 6,
+			"it_coconut_water": 3,
 			"it_pearl_dew": 1,
-			"it_reef_tonic": 2,
+			"it_reef_tonic": 1,
 			"it_smoke_shell": 2,
 			"it_storm_broth": 1,
 			"it_wake_up_bell": 1
@@ -17,9 +17,10 @@
 			"tide_compass",
 			"compass_chain",
 			"core_port_brass",
+			"amber_focus",
 			"core_mistwood"
 		],
-		"marks": 4759
+		"marks": 4919
 	},
 	"dials": {
 		"camp": 0,
@@ -86,7 +87,7 @@
 			"id": "ellie",
 			"level": 15,
 			"mp": 72,
-			"xp": 288
+			"xp": 439
 		},
 		{
 			"gear": {
@@ -97,7 +98,7 @@
 			"id": "champ",
 			"level": 15,
 			"mp": 24,
-			"xp": 288
+			"xp": 439
 		},
 		{
 			"gear": {
@@ -108,7 +109,7 @@
 			"id": "corin",
 			"level": 15,
 			"mp": 32,
-			"xp": 165
+			"xp": 269
 		},
 		{
 			"gear": {
@@ -119,7 +120,7 @@
 			"id": "caelen",
 			"level": 15,
 			"mp": 37,
-			"xp": 304
+			"xp": 455
 		},
 		{
 			"gear": {
@@ -130,7 +131,7 @@
 			"id": "tessa",
 			"level": 15,
 			"mp": 52,
-			"xp": 165
+			"xp": 269
 		},
 		{
 			"gear": {
@@ -141,7 +142,7 @@
 			"id": "sophie",
 			"level": 15,
 			"mp": 23,
-			"xp": 288
+			"xp": 439
 		},
 		{
 			"gear": {
@@ -155,9 +156,9 @@
 			"xp": 1323
 		}
 	],
-	"playtime": 53.8887726666669,
+	"playtime": 50.7372196190477,
 	"quest_steps": {},
-	"saved_at": "2026-12-25 04:29:22",
+	"saved_at": "2026-12-25 04:38:49",
 	"spawn": "from_berth",
 	"split": {},
 	"spot": {},
@@ -222,9 +223,9 @@
 		"b09_fernhollow",
 		"sorrel_met",
 		"oriel_met",
-		"cable_mended",
 		"beat:en_vine_golem",
 		"beat:en_dart_frog",
+		"cable_mended",
 		"enc_mw_02@13,6",
 		"enc_mw_01@27,7",
 		"b09_steps",
