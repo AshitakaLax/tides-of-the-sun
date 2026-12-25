@@ -148,7 +148,7 @@ func test_everything_can_be_reached_on_foot() -> void:
 				check(map.can_walk(spawn["area"].position, _there), where + ": a free place to stand")
 				var reached := _explore(map, spawn["area"].position)
 				for thing: Dictionary in map.objects:
-					if _there(thing) and not ["flat", "stand", "spawn"].has(thing["kind"]) and thing.get("art", "") != "-":
+					if _there(thing) and not ["flat", "stand", "glide", "spawn"].has(thing["kind"]) and thing.get("art", "") != "-":
 						equal(_touches(reached, thing["area"]), _is_open(thing["name"]), "%s: %s" % [where, thing["name"]])
 	GameSession.new_game()
 
@@ -175,7 +175,7 @@ func test_the_two_hands_open_each_other() -> void:
 	check(not at_the_door.is_empty(), "both teams can stand at the door of the Mural Room")
 	for side: int in 2:
 		for thing: Dictionary in maps[side].objects:
-			if not ["flat", "stand", "spawn"].has(thing["kind"]) and thing.get("art", "") != "-":
+			if not ["flat", "stand", "glide", "spawn"].has(thing["kind"]) and thing.get("art", "") != "-":
 				check(_touches(seen[side], thing["area"]), "%s: %s" % [HANDS[side], thing["name"]])
 	# Whatever somebody turned, there is a way on.
 	var good: Dictionary[String, bool] = {}

@@ -107,7 +107,8 @@ One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
 
 ## Things that move or have parts
 
-Each has a `.json` with `frame` and, where it has more than one row, `states`.
+Each has a `.json` with `frame` and, where it has more than one row, `states`. On a map every column of a row
+is shown in turn, so a row with fewer pictures than the sheet has columns repeats them.
 
 | file | frame | rows |
 |---|---|---|

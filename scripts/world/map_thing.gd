@@ -15,7 +15,7 @@ const FRAME_SECONDS: float = 0.25
 @export var facing: String = ""
 ## A lever's dial and way, a vault's `who`, a sound to hear.
 @export var words: Dictionary[String, String] = {}
-## A lever's highest value, a vault's goal, how far a sound reaches.
+## A lever's highest value, a vault's goal, how far a sound reaches, how long a glide takes and pauses.
 @export var numbers: Dictionary[String, int] = {}
 ## Neither night nor the Static dims it: lamps and neon.
 @export var glows: bool = false
@@ -30,15 +30,23 @@ var present: bool = true
 var walker: Walker
 
 var _time: float = 0.0
+## Where a glide begins.
+var _home: Vector2
 
 
 func _ready() -> void:
-	set_process(frames > 1)
+	_home = position
+	set_process(frames > 1 or kind == "glide")
 
 
 func _process(delta: float) -> void:
 	_time += delta
 	region_rect.position.x = corner.x + region_rect.size.x * (int(_time / FRAME_SECONDS) % frames)
+	if kind == "glide":
+		var way := Vector2(Vector2i(numbers["to_col"], numbers["to_row"]) - area.position) * GameMap.TILE
+		var share := fmod(_time, float(numbers["seconds"] + numbers["pause"])) / maxf(1.0, numbers["seconds"])
+		visible = present and share <= 1.0
+		position = (_home + way * minf(share, 1.0)).round()
 
 
 func set_present(value: bool) -> void:

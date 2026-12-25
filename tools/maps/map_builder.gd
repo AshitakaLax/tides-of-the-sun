@@ -39,6 +39,8 @@ const FOOTING: Dictionary[String, String] = {
 const WHEEL := "res://assets/props/gear_wheel.png"
 ## Art that no family has may be a sheet of its own with a .json beside it, such as the Windrunner.
 const PROP := "res://assets/props/%s.png"
+## An enemy may stand on a map as a thing to look at, by its id.
+const ENEMY := "res://assets/enemies/field_%s.png"
 
 var _sheets: Dictionary[String, Dictionary] = {}
 var _tile_sets: Dictionary[String, TileSet] = {}
@@ -289,6 +291,9 @@ func _make_thing(text: RefCounted, from: Dictionary) -> MapThing:
 		thing.words[word] = from.get(word, "")
 	for word: String in ["top", "to_col", "to_row", "reach"]:
 		thing.numbers[word] = int(from.get(word, 0))
+	if from["kind"] == "glide":
+		for word: String in ["seconds", "pause"]:
+			thing.numbers[word] = int(from[word])
 	_set_foot(thing)
 	var art: String = "chest:closed" if from["kind"] == "chest" else from.get("art", "-")
 	if art != "-":
@@ -353,14 +358,14 @@ func _set_art(text: RefCounted, thing: MapThing, art: String) -> void:
 				_fail("%s: %s has no state like '%s'" % [text.id, name, art])
 			thing.set_state(art.get_slice(":", 1))
 		return
-	if ResourceLoader.exists(PROP % name):
-		_set_prop(text, thing, art)
-		return
+	for path: String in [PROP % name, ENEMY % name]:
+		if ResourceLoader.exists(path):
+			_set_prop(text, thing, art, path)
+			return
 	_fail("%s needs the object '%s'" % [text.id, name])
 
 
-func _set_prop(text: RefCounted, thing: MapThing, art: String) -> void:
-	var path := PROP % art.get_slice(":", 0)
+func _set_prop(text: RefCounted, thing: MapThing, art: String, path: String) -> void:
 	var about := SheetInfo.of(path, Vector2i(24, 24))
 	var size := Vector2(about["frame"])
 	thing.texture = load(path)

@@ -71,6 +71,9 @@ const KINDS: Dictionary[String, Array] = {
 	"stand": ["w", "h", "art"],
 	## The same, but flat: people walk over it.
 	"flat": ["w", "h", "art"],
+	## Travels from its place to another one in so many seconds, stays away for `pause` seconds, and comes
+	## again. Nobody bumps into it: a tram on its line, a boat, a fish behind glass.
+	"glide": ["w", "h", "art", "to_col", "to_row", "seconds", "pause"],
 	## Makes ground walkable that is not.
 	"bridge": ["w", "h", "art"],
 	## Not drawn: a place to look at, such as a window in a wall.
