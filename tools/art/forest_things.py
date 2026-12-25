@@ -14,6 +14,7 @@ import steady
 from forest_ground import MIST, POOL
 from forest_stone import GLOW, block, hang
 from forest_trees import liana, moss_on
+from houses import blend
 from rig import Rig
 from shipwright import chance, ground_shadow
 
@@ -309,13 +310,17 @@ def lantern_light() -> np.ndarray:
     return img
 
 
-def lantern_shine(frame: int) -> np.ndarray:
-    """A pool of loose warm light on the ground."""
-    yy, xx = np.mgrid[0:32, 0:48]
+def lantern_shine() -> np.ndarray:
+    """A small pool of warm light: only the tips of grass and stone catch it, fewer toward the rim."""
     img = pixel.new(48, 32)
-    d = ((xx + 0.5 - 24) / 23) ** 2 + ((yy + 0.5 - 16) / 14) ** 2
-    pixel.paint(img, (d < 1) & (chance(xx, yy, 5 + frame // 2) < 255 * (1 - d) * 0.42), AMBER[2])
-    pixel.paint(img, (d < 0.4) & (chance(xx, yy, 15 + frame // 2) < 40), AMBER[3])
+    for row in range(10):
+        for col in range(9):
+            x, y = 1 + col * 6 + (0, 3, 1, 4)[row % 4], 1 + row * 3
+            d = ((x + 1 - 24) / 23) ** 2 + ((y + 0.5 - 16) / 14) ** 2
+            if d > 0.55 and (row * 5 + col * 3) % 4 != 0 or d > 1:
+                continue
+            tone = blend(AMBER[2], "#6f9a4a", 0.7 if d > 0.55 else 0.5 if d > 0.2 else 0.3)
+            pixel.rect(img, x, y, 2 if d > 0.3 else 3, 1, tone)
     return img
 
 

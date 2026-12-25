@@ -161,7 +161,7 @@ def add_made_things(page: Page) -> None:
     page.thing("berry_table", things.berry_table())
     page.thing("driftwood", things.driftwood(0))
     page.thing("driftwood_b", things.driftwood(1))
-    glowing(page, "lantern_shine", things.lantern_shine(0))
+    glowing(page, "lantern_shine", things.lantern_shine())
     page.thing("rowboat", things.rowboat(0))
 
 
