@@ -420,7 +420,7 @@ def memorial() -> np.ndarray:
     b, v, gold = RAMP["dredge"], RAMP["verdigris"], RAMP["coral_gold"]
     cx, cy = 24, 27
     dx, dy = f.xx + 0.5 - cx, f.yy + 0.5 - cy
-    far, angle = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) % 45
+    far, angle = steady.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) % 45
     wheel = f.blank()
     spokes = (far < 22) & (np.minimum(angle, 45 - angle) * np.maximum(far, 1) * 0.01745 < 1.3)
     knobs = (far > 17) & (far < 23) & (np.minimum(angle, 45 - angle) * far * 0.01745 < 2)

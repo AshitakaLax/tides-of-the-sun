@@ -173,14 +173,14 @@ def relief(kind: str) -> np.ndarray:
         pixel.grid(img, 20, 8, "...k...\n.k.k.k.\n..kkk..\nkkkkkkk\n..kkk..\n.k.k.k.\n...k...", {"k": AMBER[1]})
     elif kind == "wheel":
         yy, xx = coords(img)
-        far, a = np.hypot(xx + 0.5 - 24, yy + 0.5 - 16), np.degrees(steady.arctan2(yy + 0.5 - 16, xx + 0.5 - 24))
+        far, a = steady.hypot(xx + 0.5 - 24, yy + 0.5 - 16), np.degrees(steady.arctan2(yy + 0.5 - 16, xx + 0.5 - 24))
         ring = (far < 9.6) & (far > 7) | (far < 7.4) & (np.abs(a % 45 - 22.5) > 18) | (far < 2.6)
         carve(img, ring, STONE[2], dark, light)
         for x in (5, 34):
             pixel.grid(img, x, 20, ".kk...kk.\nk..k.k..k\n....k....", {"k": light})
     else:
         yy, xx = coords(img)
-        sun = (np.hypot(xx + 0.5 - 24, yy + 0.5 - 18) < 7) & (yy < 18)
+        sun = (steady.hypot(xx + 0.5 - 24, yy + 0.5 - 18) < 7) & (yy < 18)
         carve(img, sun, AMBER[1], dark, AMBER[3])
         for a in range(0, 181, 30):
             for k in (9, 10, 11):
@@ -531,7 +531,7 @@ def chalk_circle() -> np.ndarray:
     """A ring of chalk with a sun, a wave and a very good dinosaur."""
     img = tiles(3, 3)
     yy, xx = coords(img)
-    far = np.hypot(xx + 0.5 - 24, yy + 0.5 - 24)
+    far = steady.hypot(xx + 0.5 - 24, yy + 0.5 - 24)
     chalk = "#f0ece0"
     pixel.paint(img, (np.abs(far - 21.5) < 1.1) & ((xx * 3 + yy * 7) % 9 > 1), chalk)
     pixel.paint(img, (np.abs(far - 18) < 0.6) & ((xx + yy) % 5 > 1), CYAN[3])
@@ -844,7 +844,7 @@ def mural(lit: bool) -> np.ndarray:
     pixel.paint(img, (yy == 29) & (xx % 2 == 0) & (xx > 3) & (xx < 124), dawn)
     # Rays from the middle, two shades of gold in the dark.
     a = np.degrees(steady.arctan2(yy + 0.5 - 28, xx + 0.5 - 64))
-    far = np.hypot(xx + 0.5 - 64, yy + 0.5 - 28)
+    far = steady.hypot(xx + 0.5 - 64, yy + 0.5 - 28)
     inside = (xx > 3) & (xx < 124) & (yy > 3) & (yy < 60)
     pixel.paint(img, inside & (far < 60) & (np.abs(a % 22.5 - 11.25) < 3.4), AMBER[0])
     for x, y in ((14, 9), (28, 14), (40, 7), (88, 8), (101, 15), (114, 9), (20, 22), (108, 23)):
@@ -853,13 +853,13 @@ def mural(lit: bool) -> np.ndarray:
     gold = [AMBER[0], AMBER[1], AMBER[2], AMBER[3], AMBER[4]]
     for side in (-1, 1):
         cx = 64 + side * 4
-        disc = (np.hypot(xx + 0.5 - cx, yy + 0.5 - 26) < 17) & ((xx + 0.5 - cx) * side > 0)
-        spikes = (np.hypot(xx + 0.5 - cx, yy + 0.5 - 26) < 22) & ((xx + 0.5 - cx) * side > 1) & (np.abs(np.degrees(steady.arctan2(yy + 0.5 - 26, xx + 0.5 - cx)) % 30 - 15) < 6)
+        disc = (steady.hypot(xx + 0.5 - cx, yy + 0.5 - 26) < 17) & ((xx + 0.5 - cx) * side > 0)
+        spikes = (steady.hypot(xx + 0.5 - cx, yy + 0.5 - 26) < 22) & ((xx + 0.5 - cx) * side > 1) & (np.abs(np.degrees(steady.arctan2(yy + 0.5 - 26, xx + 0.5 - cx)) % 30 - 15) < 6)
         pixel.paint(img, pixel.grow(disc | spikes), gold[0])
         pixel.paint(img, spikes, gold[1])
         pixel.paint(img, disc, gold[2])
-        pixel.paint(img, disc & (np.hypot(xx + 0.5 - cx, yy + 0.5 - 26) > 14.6), gold[1])
-        pixel.paint(img, disc & (np.hypot(xx + 0.5 - cx, yy + 0.5 - 26) < 12), gold[3])
+        pixel.paint(img, disc & (steady.hypot(xx + 0.5 - cx, yy + 0.5 - 26) > 14.6), gold[1])
+        pixel.paint(img, disc & (steady.hypot(xx + 0.5 - cx, yy + 0.5 - 26) < 12), gold[3])
     # The Needle, long and thin, red at its point.
     pixel.paint(img, pixel.poly(w, h, [(53, 13), (55.6, 26), (53, 39), (50.4, 26)]), gold[0])
     pixel.paint(img, pixel.poly(w, h, [(53, 14), (54.6, 26), (51.4, 26)]), RED[2])

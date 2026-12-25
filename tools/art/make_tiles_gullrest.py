@@ -380,7 +380,7 @@ def lettie_stall() -> Yard:
     spoons = f.dots([(x, y, s[3]) for x in (31, 33) for y in range(49, 55)] + [(31, 48, s[4]), (33, 48, s[4])])
     glass = f.grid(".c.\ncCc\ncCc\nccc", {"c": RAMP["cyan"][1], "C": RAMP["cyan"][3]}, 47, 46)
     wheel = pixel.new(f.w, f.h)
-    far = np.hypot(f.xx + 0.5 - 62, f.yy + 0.5 - 42)
+    far = steady.hypot(f.xx + 0.5 - 62, f.yy + 0.5 - 42)
     pixel.paint(wheel, (far < 8) & (far > 5.4), RAMP["wood"][2])
     pixel.paint(wheel, (far < 8) & (far > 5.4) & (f.xx + f.yy < 100), RAMP["wood"][3])
     for k in range(8):
@@ -635,7 +635,7 @@ def ferry_back() -> np.ndarray:
     house = [deckhouse, f.slope([(64, 8), (110, 8), (113, 16), (61, 16)], RAMP["dusk"], ridge=False), f.window(72, 21, 9, 10, frame="wood"), f.window(88, 21, 9, 10, frame="wood"), f.patch(100, 22, 8, 14, "driftwood")]
     funnel = [f.limb([(136, 44), (136, 12)], [15, 14], "rusty", lit=2, dark=4), f.limb([(128, 12), (143.6, 12)], [4, 4], "tar"), f.limb([(129, 24), (143, 24)], [4, 4], "cream")]
     wheel = pixel.new(f.w, f.h)
-    far = np.hypot(f.xx + 0.5 - 30, f.yy + 0.5 - 58)
+    far = steady.hypot(f.xx + 0.5 - 30, f.yy + 0.5 - 58)
     pixel.paint(wheel, (far < 25) & (far > 22), RUST[2])
     pixel.paint(wheel, (far < 25) & (far > 23.6) & (f.xx + f.yy < 88), RUST[3])
     pixel.paint(wheel, (far < 13) & (far > 11), RUST[1])

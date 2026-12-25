@@ -391,7 +391,7 @@ def water_wheel(img: np.ndarray, cx: float, cy: float, r: float, turn: float, wo
                 rng: np.random.Generator | None = None) -> np.ndarray:
     """A water wheel from the side: buckets on a double rim, spokes, a hub. Returns its shape."""
     dx, dy = XX + 0.5 - cx, YY + 0.5 - cy
-    far, angle = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) - turn
+    far, angle = steady.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) - turn
 
     def bars(count: int, half: float, r0: float, r1: float, shove: float = 0.0) -> np.ndarray:
         off = (angle + shove) % (360 / count) - 180 / count
@@ -440,7 +440,7 @@ def arch_stones(img: np.ndarray, cx: float, half: float, spring: float, foot: fl
 
 def lamp(img: np.ndarray, x: int, y: int, cord: int, reach: float = 15) -> None:
     """A lantern of glass and brass on a cord, with the light it gives in loose pixels."""
-    glow = np.hypot(XX - x, YY - (y + 5))
+    glow = steady.hypot(XX - x, YY - (y + 5))
     pixel.paint(img, (glow < reach) & ((XX + YY * 2) % 4 == 0), mix(AMBER[1], AMBER[2], 0.4))
     pixel.paint(img, (glow < reach * 0.62) & ((XX + YY) % 2 == 0), AMBER[2])
     pixel.rect(img, x, y - cord, 1, cord, BARK[1])

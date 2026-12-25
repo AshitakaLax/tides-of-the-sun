@@ -87,7 +87,7 @@ def knot_window() -> np.ndarray:
 def spill(f: Room, points: list[tuple[float, float]], heart: tuple[float, float]) -> np.ndarray:
     """Light on a floor: loose pixels, never a paler floor. They lie closer together near its `heart`."""
     patch = f.shape(points)
-    far = np.hypot(f.xx + 0.5 - heart[0], f.yy + 0.5 - heart[1])
+    far = steady.hypot(f.xx + 0.5 - heart[0], f.yy + 0.5 - heart[1])
     number = (f.xx * 5 + f.yy * 9) % 17
     img = pixel.new(f.w, f.h)
     pixel.paint(img, patch & (number == 0), LIGHT[3])
@@ -515,7 +515,7 @@ def story_chair() -> np.ndarray:
     fan = f.oval(24, 22, 18.6, 20.6) & (f.yy < 34) | f.box(9, 28, 30, 10)
     inner = f.oval(24, 23, 14.6, 16.6) & (f.yy < 38) | f.box(12, 28, 24, 10)
     a = np.degrees(steady.arctan2(f.yy + 0.5 - 38, f.xx + 0.5 - 24))
-    far = np.hypot(f.xx + 0.5 - 24, f.yy + 0.5 - 38)
+    far = steady.hypot(f.xx + 0.5 - 24, f.yy + 0.5 - 38)
     r = REED
     img = pixel.new(f.w, f.h)
     pixel.paint(img, fan, r[3])
@@ -851,7 +851,7 @@ def tree_rings() -> np.ndarray:
     r = RINGS
     cx, cy = 61.0, 65.0
     a = steady.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx)
-    d = np.hypot(f.xx + 0.5 - cx, (f.yy + 0.5 - cy) * 1.12) + steady.sin(a * 3 + 0.6) * 1.8 + steady.sin(a * 5) * 0.9
+    d = steady.hypot(f.xx + 0.5 - cx, (f.yy + 0.5 - cy) * 1.12) + steady.sin(a * 3 + 0.6) * 1.8 + steady.sin(a * 5) * 0.9
     img = pixel.new(f.w, f.h)
     soft, clear = blend(r[2], r[1], 0.45), blend(r[2], r[1], 0.85)
     at = 3.0
@@ -1162,7 +1162,7 @@ def mending_bench() -> np.ndarray:
     wheel = []
     for k, (cx, cy, a0) in enumerate(((31, 12, -90), (36, 14, -20), (34, 17, 50), (27, 17, 130), (26, 13, 200))):
         a = np.degrees(steady.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx))
-        d = np.hypot(f.xx + 0.5 - cx, (f.yy + 0.5 - cy) * 1.25)
+        d = steady.hypot(f.xx + 0.5 - cx, (f.yy + 0.5 - cy) * 1.25)
         piece = (d < 6.4) & (d > 1) & (np.mod(a - a0 + 36 + 720, 360) < 72)
         wheel.append(f.fill((piece, s[3]), (piece & (d > 4.6), s[4]), (piece & (d < 2.4), AMBER[2])))
     pot_ = f.merge([f.paint((44, 12, 6, 6, EARTH[2]), (44, 12, 6, 1, EARTH[4]), (45, 13, 4, 1, BRASS[3])), f.limb([(47, 13), (50, 7)], [1.6, 1.4], "wood")])
@@ -1255,7 +1255,7 @@ def core_light(frame: int) -> np.ndarray:
     """The light of the Amber Core over its stand: slow, warm, like something that breathes in its sleep."""
     f = Room(4, 3)
     cx, cy = 32, 27
-    d = np.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
+    d = steady.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
     img = pixel.new(f.w, f.h)
     wide = (0, 1, 2, 1)[frame]
     pixel.paint(img, (d > 13) & (d < 17 + wide) & ((f.xx * 5 + f.yy * 9) % 11 == 0), AMBER[4])

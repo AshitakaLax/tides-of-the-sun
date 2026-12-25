@@ -196,7 +196,7 @@ def paddle_box(near: bool, turning: bool, frame: int) -> np.ndarray:
     f = Room(4, 4)
     low = 50 if near else 60
     cx, cy, r = 32, 38 if near else 40, 29
-    d = np.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
+    d = steady.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
     a = np.degrees(steady.arctan2(cy - f.yy - 0.5, f.xx + 0.5 - cx))
     house = (d < r) & (f.yy < low - 6)
     img = pixel.new(f.w, f.h)
@@ -253,7 +253,7 @@ def camp_mat() -> np.ndarray:
     rope = f.oval(cx, cy, 54, 45)
     cloth = f.oval(cx, cy, 51, 42)
     a = np.degrees(steady.arctan2(f.yy + 0.5 - cy, (f.xx + 0.5 - cx) * 0.84))
-    d = np.hypot((f.xx + 0.5 - cx) * 0.84, f.yy + 0.5 - cy)
+    d = steady.hypot((f.xx + 0.5 - cx) * 0.84, f.yy + 0.5 - cy)
     img = pixel.new(f.w, f.h)
     base, faded, dim = SAIL[1], blend(SAIL[1], RAMP["coral_gold"][2], 0.42), blend(SAIL[1], WOOD[2], 0.28)
     pixel.paint(img, pixel.shift(rope, 1, 2), DECK[1])

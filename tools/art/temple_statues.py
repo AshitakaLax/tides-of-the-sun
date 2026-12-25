@@ -10,6 +10,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from rig import Rig
 from temple_puzzle import AMBER, CYAN, FERN, LINE, MOSS, ORCHID, block, ellipse, shaded, shadow, sign
 from tiles import facing
@@ -267,7 +268,7 @@ def nose_light(frame: int) -> np.ndarray:
     img = pixel.new(32, 48)
     yy, xx = np.mgrid[0:48, 0:32]
     face = ellipse(img, 16, 15, 10, 10)
-    far = np.hypot(xx + 0.5 - 6, yy + 0.5 - 17)
+    far = steady.hypot(xx + 0.5 - 6, yy + 0.5 - 17)
     pixel.paint(img, face & (far < 9 + frame % 2) & ((xx + yy + frame) % 2 == 0) & (xx < 14), AMBER[3])
     pixel.paint(img, facing(face, -1, 0) & (yy > 9) & (yy < 23), AMBER[4])
     pixel.paint(img, ~face & (far < 7) & (xx < 7) & ((xx + yy + frame) % 2 == 0), AMBER[2])

@@ -80,7 +80,7 @@ def wheel(img: np.ndarray, x: float, y: float, foot: str, turn: float, kind: str
     ink = FEET_INK if foot is PAW_FOOT else BOOT_INK
     part = pixel.new(44, 44)
     yy, xx = np.mgrid[0:44, 0:44]
-    far = np.hypot(xx + 0.5 - 22, yy + 0.5 - 22)
+    far = steady.hypot(xx + 0.5 - 22, yy + 0.5 - 22)
     angle = (steady.arctan2(yy + 0.5 - 22, xx + 0.5 - 22) / (2 * np.pi) * 4 - turn / 90) % 1
     for near, wide, shade in ((r - 5, r + 4.5, 1), (r - 4, r + 3.5, 2), (r - 1.5, r + 1.5, 3)):
         pixel.paint(part, (far < wide) & (far > near) & (angle < 0.72 - 0.1 * shade), FX[kind][shade])

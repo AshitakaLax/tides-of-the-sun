@@ -113,14 +113,14 @@ def aqueduct(img: np.ndarray, x0: int, x1: int, top: int, foot: np.ndarray, bay:
     at = (XX - road_at + bay // 2) % bay
     radius = bay / 2 - 5
     spring = top + 11 + radius
-    hole = (abs(at + 0.5 - bay / 2) < radius) & ((YY > spring) | (np.hypot(at + 0.5 - bay / 2, YY + 0.5 - spring) < radius))
+    hole = (abs(at + 0.5 - bay / 2) < radius) & ((YY > spring) | (steady.hypot(at + 0.5 - bay / 2, YY + 0.5 - spring) < radius))
     wall = body & ~hole
     pixel.paint(img, wall, r[2])
     pixel.paint(img, wall & (at < 2), r[3])
     pixel.paint(img, wall & (at >= bay - 5) & (at < bay - 3), mix(r[1], r[2], 0.3))
     pixel.paint(img, wall & (at >= 3) & (at < 5) & (YY > spring - 2), r[1])
     pixel.paint(img, wall & ((YY - top) % 5 == 4) & ((at * 3 + YY * 7) % 11 < 6), mix(r[1], r[2], 0.45))
-    ring = wall & (np.hypot(at + 0.5 - bay / 2, YY + 0.5 - spring) < radius + 2.4) & (YY <= spring)
+    ring = wall & (steady.hypot(at + 0.5 - bay / 2, YY + 0.5 - spring) < radius + 2.4) & (YY <= spring)
     pixel.paint(img, ring, r[3])
     pixel.paint(img, ring & (at > bay / 2 + 4), r[1])
     # The shaded inside of every arch, on its left where the light does not reach.
@@ -367,7 +367,7 @@ def clumps(img: np.ndarray, area: np.ndarray, rng: np.random.Generator, ramp: li
     for i in sorted(picks, key=lambda k: rows[k]):
         x, y, r = int(cols[i]), int(rows[i]), rng.uniform(*size)
         box = (slice(max(y - 12, 0), min(y + 13, H)), slice(max(x - 12, 0), min(x + 13, W)))
-        d = np.hypot((XX[box] + 0.5 - x) * 0.9, YY[box] + 0.5 - y)
+        d = steady.hypot((XX[box] + 0.5 - x) * 0.9, YY[box] + 0.5 - y)
         wobble = r * (1 + 0.16 * steady.sin(steady.arctan2(YY[box] - y, XX[box] - x) * 5 + x))
         part = img[box]
         lit = (XX[box] - x) * 0.5 + (YY[box] - y)
@@ -445,7 +445,7 @@ def spike(img: np.ndarray, x: float, y: float, long: float, thick: float, ramp: 
 def basin(img: np.ndarray, x: float, y: float, rx: float, ry: float, rng: np.random.Generator, water: list[str], stone: list[str]) -> np.ndarray:
     """A pool in the floor: a lit ledge, the dark drop behind it, water in two tones with short glints."""
     a = steady.arctan2((YY + 0.5 - y) / ry, (XX + 0.5 - x) / rx)
-    d = np.hypot((XX + 0.5 - x) / rx, (YY + 0.5 - y) / ry) + 0.05 * steady.sin(a * 5 + x) + 0.035 * steady.sin(a * 11 + y)
+    d = steady.hypot((XX + 0.5 - x) / rx, (YY + 0.5 - y) / ry) + 0.05 * steady.sin(a * 5 + x) + 0.035 * steady.sin(a * 11 + y)
     rim, hole = d < 1 + 2.6 / ry, d < 1
     pixel.paint(img, rim, stone[3])
     pixel.paint(img, rim & ~pixel.shift(rim, 0, 1), stone[4])
@@ -530,7 +530,7 @@ def sea_cave_mouth() -> np.ndarray:
     # The rock around the opening, lighter the nearer it is to the day.
     a = steady.arctan2(YY - 106.0, (XX - 332.0) * 0.8)
     rough = 6 * steady.sin(a * 7 + 1) + 4 * steady.sin(a * 13) + 7 * noise(rng, XX / 15.0, YY / 12.0)
-    reach = np.hypot((XX - 332) / 1.28, np.minimum(YY - 104, 0) * 1.0) + rough * 0.55
+    reach = steady.hypot((XX - 332) / 1.28, np.minimum(YY - 104, 0) * 1.0) + rough * 0.55
     rock = (reach > 90) & (YY < 134)
     dark = [TOP[0], mix(TOP[0], TOP[1], 0.5), TOP[2], TOP[3]]
     dim = [TOP[0], TOP[2], mix(CAVE[1], TOP[2], 0.55), mix(CAVE[1], CAVE[2], 0.3)]
@@ -631,7 +631,7 @@ def great_mural(img: np.ndarray, cx: int, cy: int, wide: int, tall: int, rng: np
     cuff = hand & (XX < hx - 47) & (XX > hx - 53)
     pixel.paint(img, cuff, mix(amber[2], ground, 0.25))
     lx, ly = hx + 22, hy - 25
-    d, angle = np.hypot(XX + 0.5 - lx, YY + 0.5 - ly), np.degrees(steady.arctan2(YY + 0.5 - ly, XX + 0.5 - lx))
+    d, angle = steady.hypot(XX + 0.5 - lx, YY + 0.5 - ly), np.degrees(steady.arctan2(YY + 0.5 - ly, XX + 0.5 - lx))
     pixel.paint(img, panel & (d > 13) & (d < 22 + 3 * (np.round(angle / 22.5) % 2)) & (np.abs((angle + 11.25) % 22.5 - 11.25) < 3.4 - (d - 13) * 0.12), mix(amber[2], ground, 0.15))
     for rr, color in ((10.6, amber[1]), (9.6, amber[2]), (7.6, amber[3]), (4.4, amber[4])):
         pixel.paint(img, d < rr, color)
@@ -717,7 +717,7 @@ def stepping_snail(img: np.ndarray, x: int, y: int, way: int) -> None:
         pixel.rect(img, x + dx, y - 9, 1, 6, body[2])
         pixel.rect(img, x + dx, y - 11, 2, 2, "#ffffff")
         pixel.put(img, x + dx + (way > 0), y - 10, RAMP["eye"][0])
-    d = np.hypot(XX + 0.5 - x + 1, (YY + 0.5 - y + 7) * 1.1)
+    d = steady.hypot(XX + 0.5 - x + 1, (YY + 0.5 - y + 7) * 1.1)
     a = steady.arctan2(YY + 0.5 - y + 7, XX + 0.5 - x + 1) / (2 * np.pi)
     disc = d < 9
     pixel.paint(img, d < 10, shell[0])
@@ -778,7 +778,7 @@ def sea_cave_well() -> np.ndarray:
             pixel.paint(img, line, built[0])
             pixel.paint(img, here & (np.abs(XX - cx) % 18 == 9) & (np.abs(band - top - 7) < 1.5), gold[3])
     # A great sun is cut into the wall behind the well.
-    d, a = np.hypot(XX + 0.5 - cx, (YY + 0.5 - 76)), np.degrees(steady.arctan2(YY + 0.5 - 76, XX + 0.5 - cx))
+    d, a = steady.hypot(XX + 0.5 - cx, (YY + 0.5 - 76)), np.degrees(steady.arctan2(YY + 0.5 - 76, XX + 0.5 - cx))
     up = YY < 116
     disc = (d < 62) & up
     pixel.paint(img, (d < 64) & up, dark[0])
@@ -807,14 +807,14 @@ def sea_cave_well() -> np.ndarray:
     # Floor, with rings and rays of inlay so worn that they are only a shade darker.
     ground = YY >= np.round(foot)
     near, u, v = depth()
-    light = 1.0 - np.clip(np.hypot((XX - 326) / 330.0, (YY - 178) / 74.0) - 0.42, 0, 2) * 0.95
+    light = 1.0 - np.clip(steady.hypot((XX - 326) / 330.0, (YY - 178) / 74.0) - 0.42, 0, 2) * 0.95
     tones = ["#3f3d69", "#605f8c", "#8585a9", "#a3a2bf", "#bfbdd0"]
     cave_floor(img, rng, ground, tones, light, 170)
-    e = np.hypot((XX + 0.5 - 330) / 250.0, (YY + 0.5 - 184) / 47.0)
+    e = steady.hypot((XX + 0.5 - 330) / 250.0, (YY + 0.5 - 184) / 47.0)
     ang = np.degrees(steady.arctan2((YY + 0.5 - 184) / 47.0, (XX + 0.5 - 330) / 250.0))
     thin = np.where(np.abs(steady.sin(np.radians(ang))) > 0.35, 0.014, 0.007)
     ring = (np.abs(e - 1.0) < thin) | (np.abs(e - 0.93) < thin) | (np.abs(e - 0.4) < thin * 1.6)
-    round_ = e * np.hypot(250 * steady.sin(np.radians(ang)), 47 * steady.cos(np.radians(ang))) * np.pi / 180
+    round_ = e * steady.hypot(250 * steady.sin(np.radians(ang)), 47 * steady.cos(np.radians(ang))) * np.pi / 180
     spoke = (e > 0.46) & (e < 0.86) & (np.abs((ang + 11.25) % 22.5 - 11.25) * round_ < (0.88 - e) * 13)
     worn = noise(rng, u * 2.1 + 13, v * 5 + 40) < 0.3
     pixel.paint(img, ground & spoke, "#9694b4")
@@ -860,7 +860,7 @@ def spring_cave() -> np.ndarray:
             pixel.paint(img, here, mix("#%02x%02x%02x" % tuple(int(v) for v in tone), bright[4], part))
     # The hole in the roof, with sky and leaves.
     a = steady.arctan2(YY + 0.0, (XX - 306.0) / 2.2)
-    sky_hole = np.hypot((XX - 306) / 2.4, YY + 4) + 2.4 * steady.sin(a * 9) + 1.6 * steady.sin(a * 17 + 1) < 26
+    sky_hole = steady.hypot((XX - 306) / 2.4, YY + 4) + 2.4 * steady.sin(a * 9) + 1.6 * steady.sin(a * 17 + 1) < 26
     pixel.paint(img, pixel.grow(pixel.grow(sky_hole)), shade[0])
     pixel.paint(img, sky_hole, SKY[2])
     pixel.paint(img, sky_hole & (YY > 9 + steady.sin(XX / 5.0)), SKY[4])
@@ -876,8 +876,8 @@ def spring_cave() -> np.ndarray:
     # The first arch of the aqueduct: the water leaves the cave through it, on the right.
     for rx, ry, color in ((29, 35, warm[0]), (28, 34, bright[2]), (20, 26, warm[0]), (19, 25, "#2f5f6a"), (14, 19, "#7fc4bf"), (9, 12, SKY[5])):
         pixel.paint(img, ((((XX + 0.5 - 470) / rx) ** 2 + ((YY + 0.5 - 92) / ry) ** 2 <= 1) & (YY < 92)) | ((np.abs(XX + 0.5 - 470) < rx) & (YY >= 92) & (YY < 124)), color)
-    d, turn = np.hypot((XX + 0.5 - 470) / 28, (YY + 0.5 - 92) / 34), np.degrees(steady.arctan2(92.5 - YY, XX + 0.5 - 470))
-    ring = (d <= 1) & (np.hypot((XX + 0.5 - 470) / 20, (YY + 0.5 - 92) / 26) > 1) & (YY < 92)
+    d, turn = steady.hypot((XX + 0.5 - 470) / 28, (YY + 0.5 - 92) / 34), np.degrees(steady.arctan2(92.5 - YY, XX + 0.5 - 470))
+    ring = (d <= 1) & (steady.hypot((XX + 0.5 - 470) / 20, (YY + 0.5 - 92) / 26) > 1) & (YY < 92)
     pixel.paint(img, ring & (turn % 22.5 < 3), warm[1])
     pixel.paint(img, ring & (d > 0.95) & (XX < 480), bright[4])
     pixel.rect(img, 490, 92, 8, 40, bright[2])
@@ -902,8 +902,8 @@ def spring_cave() -> np.ndarray:
     pixel.paint(img, shell, bright[3])
     pixel.paint(img, shell & (fan % 20 < 5), warm[1])
     pixel.paint(img, shell & ((XX > cx + 12) | (YY > 55)), bright[2])
-    pixel.paint(img, shell & (np.hypot(XX + 0.5 - cx, YY + 0.5 - 59) < 8), RAMP["amber"][3])
-    pixel.paint(img, shell & (np.hypot(XX + 0.5 - cx, YY + 0.5 - 59) < 5), RAMP["amber"][4])
+    pixel.paint(img, shell & (steady.hypot(XX + 0.5 - cx, YY + 0.5 - 59) < 8), RAMP["amber"][3])
+    pixel.paint(img, shell & (steady.hypot(XX + 0.5 - cx, YY + 0.5 - 59) < 5), RAMP["amber"][4])
     pixel.rect(img, cx - 16, 58, 32, 3, bright[4])
     pixel.rect(img, cx - 16, 61, 32, 1, warm[0])
     pixel.paint(img, sheet & (YY < 64) & (YY > 58), water[4])
@@ -928,9 +928,9 @@ def spring_cave() -> np.ndarray:
     pixel.paint(img, curb & ~pixel.shift(curb, 0, -1), warm[0])
     pixel.paint(img, pool, water[2])
     pixel.paint(img, pool & ~pixel.shift(pool, 0, 2) & ~pixel.shift(inside, 0, 2), water[0])
-    pixel.paint(img, pool & (np.hypot((XX - cx) / 74.0, (YY - 124) / 8.0) < 1), water[3])
-    pixel.paint(img, pool & (np.abs(np.hypot((XX - cx) / 2.6, YY - 123) - 12) < 0.8), water[4])
-    pixel.paint(img, pool & (np.abs(np.hypot((XX - cx) / 2.6, YY - 123) - 7) < 0.8), "#ffffff")
+    pixel.paint(img, pool & (steady.hypot((XX - cx) / 74.0, (YY - 124) / 8.0) < 1), water[3])
+    pixel.paint(img, pool & (np.abs(steady.hypot((XX - cx) / 2.6, YY - 123) - 12) < 0.8), water[4])
+    pixel.paint(img, pool & (np.abs(steady.hypot((XX - cx) / 2.6, YY - 123) - 7) < 0.8), "#ffffff")
     for _ in range(46):
         x, y, n = int(rng.integers(200, 490)), int(rng.integers(121, 136)), int(rng.integers(3, 10))
         pixel.paint(img, pool & (YY == y) & (XX >= x) & (XX < x + n), water[4] if rng.random() < 0.5 else water[3])
@@ -950,7 +950,7 @@ def spring_cave() -> np.ndarray:
         for i, t in enumerate((0, 1, 0.14, 0.86, 0.3, 0.7, 0.5)):
             frond(img, x, y, -166 + 152 * t, reach * (0.8 + 0.3 * steady.sin(t * math.pi)), reach * 0.42, max(reach * 0.15, 3), LEAF[:4] if i < 3 else [LEAF[0], LEAF[1], mix(LEAF[2], LEAF[3], 0.45), LEAF[4]])
     turf = ground & ~pool & (np.abs(XX - 322) > 262 - np.clip(YY - 200, 0, 40) * 0.5 + 9 * steady.sin(YY / 7.0) + 12 * noise(rng, u * 2, v * 3)) & (YY > 136)
-    turf &= ~((np.hypot((XX - 600) / 80.0, (YY - 214) / 20.0) < 1.08) | (np.hypot((XX - 138) / 66.0, (YY - 148) / 14.0) < 1.08))
+    turf &= ~((steady.hypot((XX - 600) / 80.0, (YY - 214) / 20.0) < 1.08) | (steady.hypot((XX - 138) / 66.0, (YY - 148) / 14.0) < 1.08))
     patches(img, turf, noise(rng, u * 2 + 5, v * 3 + 30), [GRASS[1], GRASS[2], GRASS[3]], [-0.3, 0.35])
     tufts(img, pixel.grow(turf), rng, GRASS, 420, (3, 9))
     flowers(img, rng, [(232, 139, 6, 5), (494, 138, 7, 6), (60, 226, 20, 14), (590, 238, 16, 8)], ["white", "coral_gold", "coral_pink"])

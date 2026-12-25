@@ -51,7 +51,7 @@ def broken_sun(img: np.ndarray, x: float, y: float, r: float, gap: float, gold: 
     for side in (-1, 1):
         cx = x + side * gap / 2
         dx, dy = XX + 0.5 - cx, YY + 0.5 - y
-        far, a = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx))
+        far, a = steady.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx))
         half = dx * side > 0
         rays = (far >= r) & (far < r * 1.62) & (np.abs((a + 15) % 30 - 15) < 9 - 12 * (far / r - 1))
         solid(img, half & ((far < r) | rays), gold)
@@ -113,7 +113,7 @@ def temple_steps() -> np.ndarray:
     pixel.rect(img, 262, 58, 116, 1, hands[1])
     mossy(img, (YY > 46) & (YY < 52) & (XX > 261) & (XX < 378) & (np.abs(XX - 320) > 18) & (noise(rng, XX / 6.0, YY / 3.0) > 0.05), rng)
     gold = [AMBER[0], AMBER[1], mix(AMBER[2], STONE[3], 0.25), AMBER[3]]
-    solid(img, np.hypot((XX + 0.5 - 320) / 1.1, YY + 0.5 - 56) < 19, [stone[0], stone[0], stone[1], stone[3]], 2)
+    solid(img, steady.hypot((XX + 0.5 - 320) / 1.1, YY + 0.5 - 56) < 19, [stone[0], stone[0], stone[1], stone[3]], 2)
     broken_sun(img, 320, 56, 9, 5, gold)
     # The stair, three broad steps.
     for k, (y, half) in enumerate(((112, 62), (117, 76), (122, 90))):
@@ -141,11 +141,11 @@ def temple_steps() -> np.ndarray:
     foliage(img, crown, rng, JUNGLE, 90, (6, 10))
     foliage(img, sides & (YY > 98) & (YY < 124), rng, JUNGLE, 90, (5, 9))
     # The court: pale stones, and light that has come through the leaves.
-    light = 1.1 - np.hypot((XX - 318) / 320.0, (YY - 168) / 84.0)
+    light = 1.1 - steady.hypot((XX - 318) / 320.0, (YY - 168) / 84.0)
     ground = YY >= GROUND_Y + 4
     paving(img, ground, rng, SUNNY, light, GROUND_Y, 0.5, 0.3)
     for x, y, rx, ry in ((214, 140, 30, 4), (300, 184, 60, 9), (404, 150, 34, 5), (470, 206, 52, 9), (160, 212, 48, 9)):
-        spot = ground & (np.hypot((XX - x - (YY - y) * 0.6) / rx, (YY - y) / ry) < 1 + 0.25 * noise(rng, XX / 9.0, YY / 4.0))
+        spot = ground & (steady.hypot((XX - x - (YY - y) * 0.6) / rx, (YY - y) / ry) < 1 + 0.25 * noise(rng, XX / 9.0, YY / 4.0))
         wash(img, spot, SUN, 0.26)
     # The stones that have come down from the front, and the two gardeners.
     for x, y, w, h in ((146, 116, 22, 15), (166, 122, 17, 10), (128, 122, 19, 11), (500, 119, 24, 13), (522, 123, 15, 9)):
@@ -188,7 +188,7 @@ def niche(img: np.ndarray, x: int, foot: int, w: int, h: int, ramp: list[str], d
     """A recess with a round top and a sill."""
     for grow, color in ((3, ramp[0]), (2, ramp[3]), (0, ramp[0]), (-1, dark)):
         half = w / 2 + grow
-        pixel.paint(img, ((np.abs(XX + 0.5 - x) < half) & (YY >= foot - h + half) & (YY < foot)) | (np.hypot(XX + 0.5 - x, YY + 0.5 - (foot - h + half)) < half) & (YY < foot), color)
+        pixel.paint(img, ((np.abs(XX + 0.5 - x) < half) & (YY >= foot - h + half) & (YY < foot)) | (steady.hypot(XX + 0.5 - x, YY + 0.5 - (foot - h + half)) < half) & (YY < foot), color)
     slab(img, x - w // 2 - 4, foot, w + 8, 4, ramp, 1)
 
 
@@ -201,14 +201,14 @@ def lily(img: np.ndarray, x: float, y: float, rx: float, rng: np.random.Generato
         pixel.paint(img, PAPER.limb_mask([(x + 1, y + 1), (x + 3, y + stem)], [4, 3.4]), JUNGLE[1])
         pixel.paint(img, PAPER.limb_mask([(x, y + 1), (x + 2, y + stem)], [1.4, 1.4]), FERN[2])
     a = np.degrees(steady.arctan2((YY + 0.5 - y) / ry, (XX + 0.5 - x) / rx))
-    pad = (np.hypot((XX + 0.5 - x) / rx, (YY + 0.5 - y) / ry) < 1) & ~(np.abs(a - 52) < 13)
+    pad = (steady.hypot((XX + 0.5 - x) / rx, (YY + 0.5 - y) / ry) < 1) & ~(np.abs(a - 52) < 13)
     wash(img, pixel.shift(pad, 1, 3 if not stem else stem // 2 + 4) & (YY > 90), "#0c2a30", 0.4)
     pixel.paint(img, pixel.shift(pad, 0, 2) | pixel.shift(pad, 0, 1), JUNGLE[1])
     pixel.paint(img, pixel.grow(pad) & ~pixel.shift(pad, 0, 1) & ~pad, FERN[0])
     pixel.paint(img, pad, FERN[2])
-    pixel.paint(img, pad & (np.abs((a + 11) % 24 - 12) < 2.6) & (np.hypot((XX - x) / rx, (YY - y) / ry) < 0.86), FERN[1])
+    pixel.paint(img, pad & (np.abs((a + 11) % 24 - 12) < 2.6) & (steady.hypot((XX - x) / rx, (YY - y) / ry) < 0.86), FERN[1])
     pixel.paint(img, pad & ~pixel.shift(pad, 1, 1), FERN[4])
-    pixel.paint(img, pad & (np.hypot((XX - x + rx * 0.25) / rx, (YY - y + ry * 0.3) / ry) < 0.42), FERN[3])
+    pixel.paint(img, pad & (steady.hypot((XX - x + rx * 0.25) / rx, (YY - y + ry * 0.3) / ry) < 0.42), FERN[3])
     if flower:
         pixel.grid(img, round(x - rx * 0.3) - 6, round(y) - 10, ".....b.....\n..b.bcb.b..\n..cbbcbbc..\n.bccbcbccb.\nabcccdcccba\n.abccdccba.\n..abbdbba..\n....aaa....",
                    {"a": ORCHID[1], "b": ORCHID[2], "c": ORCHID[3], "d": AMBER[3]})
@@ -243,8 +243,8 @@ def temple_left_hand() -> np.ndarray:
     standing(img, lambda layer: open_hand(layer, hx, hy, 82, 3, -1, pale, pale[1], 60), deep, 0.6, 6, 4, 100)
     foam = ["#2f7f86", "#5aaeb0", "#93d3cc", "#cdeee4", "#ffffff"]
     fall(img, hx + 1, hy + 2, 104, 12, foam, rng, 0.35)
-    pixel.paint(img, np.hypot((XX + 0.5 - hx - 1) / 7, (YY + 0.5 - hy - 2) / 3) < 1, "#1b4d55")
-    pixel.paint(img, (np.hypot((XX + 0.5 - hx - 1) / 7, (YY + 0.5 - hy - 2) / 3) < 1) & (YY >= hy + 2), foam[3])
+    pixel.paint(img, steady.hypot((XX + 0.5 - hx - 1) / 7, (YY + 0.5 - hy - 2) / 3) < 1, "#1b4d55")
+    pixel.paint(img, (steady.hypot((XX + 0.5 - hx - 1) / 7, (YY + 0.5 - hy - 2) / 3) < 1) & (YY >= hy + 2), foam[3])
     # The channel.
     top = 98
     water = (YY >= top) & (YY < 122)
@@ -258,9 +258,9 @@ def temple_left_hand() -> np.ndarray:
         pixel.paint(img, water & (YY == y) & (XX >= x) & (XX < x + n), shades[3] if rng.random() < 0.7 else shades[4] if y > top + 9 else shades[1])
     # The wheel, with its spout, and the splash below it.
     cx, cy, r = 262, 62, 46
-    pixel.paint(img, np.hypot(XX - cx, YY - cy) < r + 7, wall[0])
-    pixel.paint(img, (np.hypot(XX - cx, YY - cy) < r + 6) & (YY < top), "#143038")
-    pixel.paint(img, (np.hypot(XX - cx, YY - cy) < r + 7) & (np.hypot(XX - cx - 1, YY - cy - 1) >= r + 6) & (YY < top) & (XX > cx), wall[3])
+    pixel.paint(img, steady.hypot(XX - cx, YY - cy) < r + 7, wall[0])
+    pixel.paint(img, (steady.hypot(XX - cx, YY - cy) < r + 6) & (YY < top), "#143038")
+    pixel.paint(img, (steady.hypot(XX - cx, YY - cy) < r + 7) & (steady.hypot(XX - cx - 1, YY - cy - 1) >= r + 6) & (YY < top) & (XX > cx), wall[3])
     slab(img, 176, 6, 36, 9, near)
     slab(img, 206, 4, 7, 14, near)
     wood = [mix(c, "#2c4a44", 0.18) for c in RAMP["timber"]]
@@ -268,7 +268,7 @@ def temple_left_hand() -> np.ndarray:
     fall(img, cx - r + 2, 8, top + 9, 9, foam, rng, 0.3)
     pixel.rect(img, cx - r - 4, 7, 10, 2, foam[4])
     for x, rx in ((cx - r + 6, 20), (hx + 1, 24)):
-        ring = np.hypot((XX - x) / rx, (YY - 109) / 5.4)
+        ring = steady.hypot((XX - x) / rx, (YY - 109) / 5.4)
         pixel.paint(img, water & (ring < 1) & ((XX * 3 + YY * 5) % 7 < 4), foam[3])
         pixel.paint(img, water & (ring < 0.62), foam[4])
         pixel.paint(img, water & (np.abs(ring - 1.35) < 0.12) & (XX % 9 < 6), foam[2])
@@ -291,10 +291,10 @@ def temple_left_hand() -> np.ndarray:
     foliage(img, (YY < 5) & (noise(rng, XX / 19.0, YY / 9.0) > -0.35), rng, [mix(c, deep, 0.15) for c in JUNGLE], 110, (5, 9))
     # The rim and the wet floor.
     floor = ["#456058", "#668378", "#7b9a8b", "#8eac9a", "#aeccb6"]
-    light = 1.05 - np.hypot((XX - 318) / 310.0, (YY - 168) / 80.0)
+    light = 1.05 - steady.hypot((XX - 318) / 310.0, (YY - 168) / 80.0)
     paving(img, YY >= 126, rng, floor, light, GROUND_Y, 0.52, 0.2)
     for x, y, rx, ry in ((120, 148, 44, 4), (532, 158, 50, 5), (330, 206, 70, 7), (208, 228, 46, 6)):
-        pool = np.hypot((XX - x) / rx, (YY - y) / ry) + 0.3 * noise(rng, XX / 16.0, YY / 4.0) < 1
+        pool = steady.hypot((XX - x) / rx, (YY - y) / ry) + 0.3 * noise(rng, XX / 16.0, YY / 4.0) < 1
         pixel.paint(img, pool, "#6fa9a0")
         pixel.paint(img, pool & ~pixel.shift(pool, 0, 1), floor[0])
         pixel.paint(img, pool & (noise(rng, XX / 14.0, YY / 1.6) > 0.35), "#a6d6c6")
@@ -347,7 +347,7 @@ def mirror(img: np.ndarray, x: int, y: int, foot: int, way: int, stone: list[str
     solid(img, PAPER.limb_mask([(x, foot - 12), (x, y + 16)], [5, 5]), brass)
     solid(img, PAPER.limb_mask([(x - 13, y), (x - 11, y + 11), (x, y + 17), (x + 11, y + 11), (x + 13, y)], [3, 3, 3.6, 3, 3]), brass)
     slant = (XX + 0.5 - x) * 0.72 + way * (YY + 0.5 - y) * 0.72, -way * (XX + 0.5 - x) * 0.72 + (YY + 0.5 - y) * 0.72
-    rim, glass = np.hypot(slant[0] / 5.4, slant[1] / 14) < 1, np.hypot(slant[0] / 3.4, slant[1] / 11.6) < 1
+    rim, glass = steady.hypot(slant[0] / 5.4, slant[1] / 14) < 1, steady.hypot(slant[0] / 3.4, slant[1] / 11.6) < 1
     solid(img, rim, brass)
     pixel.paint(img, glass, AMBER[3])
     pixel.paint(img, glass & (np.abs(slant[1]) < 6), AMBER[4])
@@ -391,7 +391,7 @@ def temple_right_hand() -> np.ndarray:
     # What the crystal lights: the wall around it, in two steps.
     row = (YY - 5) // 13 + 3
     shove = (XX - 3 + (row % 2) * 13) % 26, (YY - 5) % 13
-    far = np.hypot((XX - shove[0] + 13 - 320) / 1.4, YY - shove[1] + 6 - 64)
+    far = steady.hypot((XX - shove[0] + 13 - 320) / 1.4, YY - shove[1] + 6 - 64)
     for reach, part in ((112, 0.05), (88, 0.06), (66, 0.09)):  # stone by stone
         wash(img, (far < reach) & (YY < 111), AMBER[2], part)
     # A frieze of suns and hands, high up, and a dado at the foot.
@@ -412,7 +412,7 @@ def temple_right_hand() -> np.ndarray:
     for x, ramp in ((120, CYAN), (72, AMBER), (520, AMBER), (570, CYAN)):
         niche(img, x, 92, 24, 42, near, wall[0])
         cluster(img, x, 91, 24, ramp)
-        pixel.paint(img, (np.hypot(XX - x, YY - 76) < 21) & (np.hypot(XX - x, YY - 76) > 14) & ((XX + YY * 2) % 4 == 0), ramp[2])
+        pixel.paint(img, (steady.hypot(XX - x, YY - 76) < 21) & (steady.hypot(XX - x, YY - 76) > 14) & ((XX + YY * 2) % 4 == 0), ramp[2])
     # The way of the light.
     for x in (212, 430):  # it comes in through one eye in the vault, and leaves by the other for the Left Hand
         slab(img, x - 17, -4, 34, 9, near)
@@ -438,10 +438,10 @@ def temple_right_hand() -> np.ndarray:
         pillar(img, x, 26, 126, near, names, rng, False, 0.0)
     # The floor: pale and dry, with threads of brass, and light under the beam.
     floor = ["#6b6660", "#938c80", "#a8a192", "#bab39f", "#d4cdb4"]
-    light = 1.1 - np.hypot((XX - 320) / 300.0, (YY - 164) / 80.0)
+    light = 1.1 - steady.hypot((XX - 320) / 300.0, (YY - 164) / 80.0)
     ground = YY >= 122
     paving(img, ground, rng, floor, light, GROUND_Y, 0.74)
-    e = np.hypot((XX + 0.5 - 320) / 238.0, (YY + 0.5 - 178) / 43.0)
+    e = steady.hypot((XX + 0.5 - 320) / 238.0, (YY + 0.5 - 178) / 43.0)
     ang = np.degrees(steady.arctan2((YY + 0.5 - 178) / 43.0, (XX + 0.5 - 320) / 238.0))
     worn = noise(rng, XX / 15.0, YY / 7.0) < 0.42
     gold = mix(floor[1], RAMP["dark_brass"][2], 0.35)
@@ -449,7 +449,7 @@ def temple_right_hand() -> np.ndarray:
     pixel.paint(img, ground & worn & ((np.abs(e - 1) < thin) | (np.abs(e - 0.9) < thin * 0.7)), gold)
     pixel.paint(img, ground & (e > 1.04) & (e < 1.2) & (np.abs((ang + 7.5) % 15 - 7.5) < (1.2 - e) * 22), gold)
     for x in (320,):
-        glow = np.hypot((XX - x) / 64.0, (YY - 133) / 9.0)
+        glow = steady.hypot((XX - x) / 64.0, (YY - 133) / 9.0)
         pixel.paint(img, ground & (glow < 1) & ((XX + YY) % 2 == 0), mix(floor[3], AMBER[3], 0.5))
         pixel.paint(img, ground & (glow < 0.62), mix(floor[3], AMBER[3], 0.4))
     for x in (212, 430):
@@ -481,7 +481,7 @@ def temple_well() -> np.ndarray:
     lift = foot - 116
     row_y = YY - lift
     # The wall, stone by stone. It is lit around the well, and dark behind the Idol.
-    glow = 1.5 - np.hypot((XX - cx) / 150.0, (YY - 70) / 74.0)
+    glow = 1.5 - steady.hypot((XX - cx) / 150.0, (YY - 70) / 74.0)
     h, w = 13, 25
     row = row_y // h + 6
     col = (XX + (row % 2) * 12) // w
@@ -511,7 +511,7 @@ def temple_well() -> np.ndarray:
         sign(img, x + 2, y, name, dark[0], mix(dark[3], built[3], 0.6 if on else 0.2))
     # Behind the well two great halves of a sun are cut into the wall.
     sun = [dark[0], mix(dark[1], AMBER[0], 0.35), mix(built[1], AMBER[0], 0.45), mix(built[2], AMBER[1], 0.3)]
-    solid(img, np.hypot(XX + 0.5 - cx, YY + 0.5 - 62) < 57, [dark[0], dark[1], mix(dark[1], built[1], 0.6), built[2]], 2)
+    solid(img, steady.hypot(XX + 0.5 - cx, YY + 0.5 - 62) < 57, [dark[0], dark[1], mix(dark[1], built[1], 0.6), built[2]], 2)
     broken_sun(img, cx, 62, 33, 10, sun)
     # A shaft from the oculus falls on the well.
     beam_ = shaft(330, 46, 0.55, 0.25, 0, 118)
@@ -520,9 +520,9 @@ def temple_well() -> np.ndarray:
     # The floor, darker on the Idol's side.
     ground = YY >= foot
     tones = ["#443e48", "#645c62", "#7a7073", "#8f8482", "#aea294"]
-    light = 1.0 - np.hypot((XX - 384) / 270.0, (YY - 164) / 84.0) - 0.22 * (XX < 300)
+    light = 1.0 - steady.hypot((XX - 384) / 270.0, (YY - 164) / 84.0) - 0.22 * (XX < 300)
     paving(img, ground, rng, tones, light, GROUND_Y - 4, 0.72)
-    e = np.hypot((XX + 0.5 - 330) / 262.0, (YY + 0.5 - 180) / 48.0)
+    e = steady.hypot((XX + 0.5 - 330) / 262.0, (YY + 0.5 - 180) / 48.0)
     ang = np.degrees(steady.arctan2((YY + 0.5 - 180) / 48.0, (XX + 0.5 - 330) / 262.0))
     worn = noise(rng, XX / 15.0, YY / 7.0) < 0.42
     thin = np.where(np.abs(steady.sin(np.radians(ang))) > 0.35, 0.016, 0.008)
@@ -532,7 +532,7 @@ def temple_well() -> np.ndarray:
     pixel.paint(img, ground & (YY >= foot + 3) & (YY < foot + 7) & ((XX + YY) % 2 == 0), dark[0])
     # The pool: thick golden water that has gone dull, still warm at the rim of the well.
     def pool(rx: float, ry: float) -> np.ndarray:
-        return np.hypot((XX + 0.5 - cx) / rx, (YY + 0.5 - 124) / ry) < 1
+        return steady.hypot((XX + 0.5 - cx) / rx, (YY + 0.5 - 124) / ry) < 1
 
     amber = [mix(c, dusk, part) for c, part in zip(AMBER, (0.35, 0.3, 0.26, 0.2, 0.1))]
     pixel.paint(img, pool(101, 15), dark[0])
@@ -549,7 +549,7 @@ def temple_well() -> np.ndarray:
     for layer in (core_on_the_map.cradle("asleep"), core_on_the_map.siphon("running", 0)):
         layer[..., :3] = np.round(layer[..., :3] * 0.88 + np.array(pixel.rgb(dusk)) * 0.12)
         pixel.over(img, layer, cx - 48, 39)
-    foam = np.hypot((XX + 0.5 - cx) / 37.0, (YY + 0.5 - 121) / 9.0)
+    foam = steady.hypot((XX + 0.5 - cx) / 37.0, (YY + 0.5 - 121) / 9.0)
     here = (foam < 1) & (YY > 121) & (foam > 0.86) & ((XX + YY * 2) % 5 < 3)
     pixel.paint(img, here, amber[4])
     for x, y, n in ((398, 131, 8), (432, 132, 10), (452, 130, 6)):
@@ -574,7 +574,7 @@ def temple_well() -> np.ndarray:
         fern_bush(img, x, y, size, [mix(c, dusk, 0.3) for c in FERN], rng, 7, size > 12)
     for x, y, size, part in ((30, 236, 30, 0.3), (66, 240, 19, 0.3), (612, 236, 34, 0.0), (574, 240, 21, 0.0)):
         cluster(img, x, y, size, [mix(c, dusk, part) for c in AMBER])
-    d = np.hypot((XX - 330) / 350.0, (YY - 150) / 104.0)
+    d = steady.hypot((XX - 330) / 350.0, (YY - 150) / 104.0)
     wash(img, (YY > 150) & ((d > 1.0) | (d > 0.93) & ((XX + YY) % 2 == 0)), dusk, 0.3)
     return fit(img)
 

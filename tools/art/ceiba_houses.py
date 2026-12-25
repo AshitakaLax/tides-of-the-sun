@@ -409,7 +409,7 @@ def great_wheel(frame: int, turning: bool) -> np.ndarray:
     img = f.blank()
     cx = cy = 40.0
     dx, dy = f.xx + 0.5 - cx, f.yy + 0.5 - cy
-    far = np.hypot(dx, dy)
+    far = steady.hypot(dx, dy)
     turn = frame * 15.0 if turning else 7.0
     angle = np.degrees(steady.arctan2(dy, dx)) - turn
     step = (angle % 45) - 22.5

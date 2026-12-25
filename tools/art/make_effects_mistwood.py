@@ -531,7 +531,7 @@ def flags(r0: float, r1: float, count: int, turn: float, keep: float = 0.82) -> 
     """A round of paving stones that lie flat on the ground, seen at a slant."""
     yy, xx = np.mgrid[0:S, 0:S]
     x, y = xx + 0.5 - C, (yy + 0.5 - FEET) / 0.29
-    far = np.hypot(x, y)
+    far = steady.hypot(x, y)
     return (far <= r1) & (far >= r0) & ((steady.arctan2(y, x) / (2 * np.pi) * count + turn) % 1 < keep)
 
 

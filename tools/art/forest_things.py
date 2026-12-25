@@ -439,7 +439,7 @@ def lift_station(turning: int) -> np.ndarray:
     wheel = pixel.new(96, 112)
     yy, xx = np.mgrid[0:112, 0:96]
     cx, cy = 80, 34
-    far = np.hypot(xx + 0.5 - cx, yy + 0.5 - cy)
+    far = steady.hypot(xx + 0.5 - cx, yy + 0.5 - cy)
     b = RAMP["brass"]
     pixel.paint(wheel, far <= 13.4, BARK[0])
     pixel.paint(wheel, far <= 12.4, b[2])
@@ -515,7 +515,7 @@ def waterfall(columns: int, rows: int, frame: int, foam: bool = True) -> np.ndar
         for i in range(columns * 2 + 1):
             cx = 5 + i * (w - 10) / (columns * 2)
             r = (4.4, 6.2, 3.6, 5.4)[(i * 3 + columns) % 4] + (0, 0.5, 0.9, 0.4)[(frame + i) % 4]
-            puff |= np.hypot(xx + 0.5 - cx, (yy + 0.5 - h + 2.6) * 1.1) <= r
+            puff |= steady.hypot(xx + 0.5 - cx, (yy + 0.5 - h + 2.6) * 1.1) <= r
         pixel.paint(img, puff, c[3])
         pixel.paint(img, puff & pixel.shift(puff, 1, 1) & pixel.shift(puff, 0, 2) & (chance(xx, yy, frame) < 150), c[4])
         pixel.paint(img, puff & ~pixel.shift(puff, 0, -1) & (yy < h - 1), c[2])
@@ -527,7 +527,7 @@ def ripples(columns: int, frame: int) -> np.ndarray:
     w, h = columns * 16, 16
     img = pixel.new(w, h)
     yy, xx = np.mgrid[0:h, 0:w]
-    far = np.hypot((xx + 0.5 - w / 2) / (w / 2), (yy + 0.5) / 14)
+    far = steady.hypot((xx + 0.5 - w / 2) / (w / 2), (yy + 0.5) / 14)
     ring = (far * 4 - frame * 0.25) % 1
     pixel.paint(img, (far < 1) & (ring < 0.2) & (chance(xx // 3, yy, 2) < 170), POOL[3])
     pixel.paint(img, (far < 0.7) & (ring < 0.12) & (chance(xx // 3, yy, 3) < 170), POOL[4])
@@ -582,7 +582,7 @@ def far_trees(variant: int) -> np.ndarray:
     rounds = (((20, 16, 11), (42, 14, 10), (11, 28, 8), (32, 27, 12), (52, 28, 9), (24, 38, 7), (43, 38, 7)), ((14, 13, 9), (32, 12, 9), (24, 21, 9), (39, 21, 6)))[variant]
     leaf = chance(xx // 2, yy // 2, 5) / 255 - 0.5
     for cx, cy, r in rounds:
-        far = np.hypot(xx + 0.5 - cx, yy + 0.5 - cy) + leaf * 2.4
+        far = steady.hypot(xx + 0.5 - cx, yy + 0.5 - cy) + leaf * 2.4
         lit = -((xx + 0.5 - cx) * 0.55 + (yy + 0.5 - cy) * 0.95) / r + leaf * 0.6
         pixel.paint(img, far <= r, tones[1])
         pixel.paint(img, (far <= r) & (lit < -0.2), tones[0])

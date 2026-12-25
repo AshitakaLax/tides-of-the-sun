@@ -8,6 +8,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 from rig import Rig
 from shipwright import chance, ground_shadow
 
@@ -209,7 +210,7 @@ def puddle(variant: int, frame: int) -> np.ndarray:
     pixel.paint(img, (far <= 0.55) & ((xx + yy * 3 + w) % 17 < 6) & (yy % 5 == 1), RAMP["mist"][2])
     cx, cy = ((15, 8), (20, 15), (15, 13))[variant]
     r = (0, 2.4, 4.4, 6.4)[frame]
-    ring = np.hypot((xx + 0.5 - cx), (yy + 0.5 - cy) * 1.8)
+    ring = steady.hypot((xx + 0.5 - cx), (yy + 0.5 - cy) * 1.8)
     if frame:
         pixel.paint(img, (far <= 0.85) & (abs(ring - r) < 0.7), RAMP["mist"][2 if frame < 3 else 1])
     else:

@@ -13,6 +13,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 import tiles
 from ground import JAGGED, flat, marked, stamp, water
 from tiles import PAD, T, Bank, facing, wide
@@ -225,12 +226,12 @@ def cloud(variant: int, frame: int) -> np.ndarray:
             pixel.rect(img, x0 + 1, y0 + 1, w - 3, 1, mix(CLOUD_TOP, CLOUD[2], 0.6))
     dx = (0, 0, 1, 1)[(frame + variant) % 4]
     for i, (cx, cy, rx, ry) in enumerate(HEAPS[variant]):
-        far = np.hypot((x - cx - dx * (0.6 if i else 1)) / rx, (y - cy) / ry)
+        far = steady.hypot((x - cx - dx * (0.6 if i else 1)) / rx, (y - cy) / ry)
         up = y < cy + 0.5
-        pixel.paint(img, (np.hypot((x - cx - dx) / (rx + 1.6), (y - cy) / (ry + 1.8)) < 1) & up & (y < cy - 1), CLOUD[2])
+        pixel.paint(img, (steady.hypot((x - cx - dx) / (rx + 1.6), (y - cy) / (ry + 1.8)) < 1) & up & (y < cy - 1), CLOUD[2])
         pixel.paint(img, (far < 1) & up, CLOUD[3])
         pixel.paint(img, (far < 1) & up & (x > cx + rx * 0.45), mix(CLOUD[2], CLOUD[3], 0.75))
-        pixel.paint(img, (far < 1) & up & (np.hypot((x - cx - dx + 0.4) / rx, (y - cy - 1.4) / ry) >= 1) & (x < cx + rx * 0.7), mix(CLOUD[4], DAWN[3], 0.6))
+        pixel.paint(img, (far < 1) & up & (steady.hypot((x - cx - dx + 0.4) / rx, (y - cy - 1.4) / ry) >= 1) & (x < cx + rx * 0.7), mix(CLOUD[4], DAWN[3], 0.6))
         pixel.paint(img, (far < 1) & up & (y > cy - 1) & ((x + y) % 2 < 1), CLOUD_TOP)
     return img
 

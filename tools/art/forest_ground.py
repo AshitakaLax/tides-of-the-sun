@@ -13,6 +13,7 @@ import numpy as np
 
 import palette
 import pixel
+import steady
 import tiles
 from ground import marked, stamp
 from shipwright import chance
@@ -122,7 +123,7 @@ def drop(mask: int, frame: int, number: int) -> np.ndarray:
     for corner, a, b, dx, dy in ((tiles.NW, tiles.N, tiles.WEST, XX, YY), (tiles.NE, tiles.N, tiles.E, 15 - XX, YY),
                                  (tiles.SE, tiles.S, tiles.E, 15 - XX, 15 - YY), (tiles.SW, tiles.S, tiles.WEST, XX, 15 - YY)):
         if mask & a and mask & b and not mask & corner:
-            away = np.minimum(away, np.hypot(dx, dy) * 1.9)
+            away = np.minimum(away, steady.hypot(dx, dy) * 1.9)
     grain = (XX + YY) % 2
     pixel.paint(img, away < 15, MIST[1])
     pixel.paint(img, (away >= 11) & (away < 15) & (grain == 0), MIST[2])
@@ -274,7 +275,7 @@ def treetops(variant: int) -> np.ndarray:
     for cx, cy, r, tone in sorted(rounds, key=lambda one: one[1]):
         dx = (xx + 0.5 - cx + T / 2) % T - T / 2
         dy = yy + 0.5 - cy
-        far = np.hypot(dx, dy * 1.05) + leaf * 1.8
+        far = steady.hypot(dx, dy * 1.05) + leaf * 1.8
         mask = far <= r
         lit = -(dx * 0.55 + dy * 0.95) / r + leaf * 0.7
         pixel.paint(img, mask, t[1])

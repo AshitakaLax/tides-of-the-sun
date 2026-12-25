@@ -81,6 +81,9 @@ None of these change the plot.
 - **Sefa ends the meeting.** The document says that a council is over when the youngest understands. She is asked
   before Amaro lends the core.
 - **The mother of the raptors gives Kate the whistle.** The document names the reward and not the giver.
+- **Distances come from `steady.py` as well.** CI's processor put 80 pixels of Fernhollow's grass on the other side of an
+  edge, because `np.hypot` may miss even a round result by its last digit. All 205 calls are replaced, which moved
+  three pixels of water. With every sine, power and distance pushed off by its last digits, no picture changes.
 - **The mother comes when all three are there**, anywhere in the nest, also while everybody stands still. Kate asks the
   player to wait for a missing one, so waiting has to be enough.
 - **The little ones go home first and come to supper later.** The document has them under the tables of Fernhollow after

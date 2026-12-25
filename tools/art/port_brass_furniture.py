@@ -1106,7 +1106,7 @@ def bell_ropes() -> np.ndarray:
 def cog(f: Room, cx: float, cy: float, r: float, teeth: int, turn: float, ramp: list[str]) -> np.ndarray:
     """A gear wheel, turned by a part of one tooth."""
     angle = steady.arctan2(f.yy + 0.5 - cy, f.xx + 0.5 - cx) + turn * 2 * math.pi / teeth
-    d = np.hypot(f.yy + 0.5 - cy, f.xx + 0.5 - cx)
+    d = steady.hypot(f.yy + 0.5 - cy, f.xx + 0.5 - cx)
     body = d <= r + 1.8 * (steady.cos(angle * teeth) > 0)
     spokes = (d > r * 0.34) & (d < r * 0.74) & (np.abs(np.mod(angle, math.pi / 2) - math.pi / 4) < 0.45)
     lit = f.xx + f.yy < cx + cy - r * 0.4
@@ -1223,14 +1223,14 @@ def tribute() -> np.ndarray:
     foot = f.paint((8, 38, 32, 9, r[2]), (8, 38, 32, 2, r[3]), (5, 44, 38, 3, r[2]), (5, 44, 38, 1, r[3]), (36, 40, 4, 4, r[1]), (17, 40, 14, 4, BRASS[2]), (17, 40, 14, 1, BRASS[4]))
     big = "\n".join("".join(c * 2 for c in row) for row in PARROT.strip("\n").split("\n") for _ in range(2))
     smooth = f.grid(big, {"c": BRASS[4], "b": BRASS[3], "i": BRASS[1], "y": RAMP["roof"][2], "w": BRASS[2], "g": BRASS[4], "e": WOOD[0], "t": BRASS[1], "f": BRASS[1]}, 13, 13)
-    d = np.hypot(f.xx + 0.5 - 24, (f.yy + 0.5 - 24))
+    d = steady.hypot(f.xx + 0.5 - 24, (f.yy + 0.5 - 24))
     arch = (d < 20) & (d > 17) & (f.yy < 30) | ((np.abs(np.abs(f.xx + 0.5 - 24) - 18.4) < 1.5) & (f.yy >= 30) & (f.yy < 39))
     return f.end([foot, f.fill((arch, STEEL[2]), (arch & (f.xx < 24), STEEL[3])), smooth], (26, 46, 20, 1.6))
 
 
 def tribute_light(frame: int) -> np.ndarray:
     f = Room(3, 3)
-    d, a = np.hypot(f.xx + 0.5 - 24, (f.yy + 0.5 - 24)), np.degrees(steady.arctan2(f.yy + 0.5 - 24, f.xx + 0.5 - 24))
+    d, a = steady.hypot(f.xx + 0.5 - 24, (f.yy + 0.5 - 24)), np.degrees(steady.arctan2(f.yy + 0.5 - 24, f.xx + 0.5 - 24))
     arch = (d < 19.4) & (d > 17.6) & (f.yy < 30) | ((np.abs(np.abs(f.xx + 0.5 - 24) - 18.4) < 0.9) & (f.yy >= 30) & (f.yy < 38))
     lane = np.floor((a + 180) / 24).astype(int)
     img = pixel.new(f.w, f.h)

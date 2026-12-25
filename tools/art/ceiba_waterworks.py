@@ -30,7 +30,7 @@ for _shade in CABLE:
 
 def _wheel(f: Home, cx: float, cy: float) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     dx, dy = f.xx + 0.5 - cx, f.yy + 0.5 - cy
-    return dx, dy, np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx))
+    return dx, dy, steady.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx))
 
 
 def wood_wheel(frame: int, turning: bool) -> np.ndarray:
@@ -122,8 +122,8 @@ def boulder() -> np.ndarray:
     """Smooth, round and in the way."""
     f = Home(3, 2)
     img = f.blank()
-    mask = np.hypot((f.xx + 0.5 - 23) / 19.0, (f.yy + 0.5 - 17) / 13.6) < 1
-    mask |= np.hypot((f.xx + 0.5 - 30) / 13.0, (f.yy + 0.5 - 20) / 10.6) < 1
+    mask = steady.hypot((f.xx + 0.5 - 23) / 19.0, (f.yy + 0.5 - 17) / 13.6) < 1
+    mask |= steady.hypot((f.xx + 0.5 - 30) / 13.0, (f.yy + 0.5 - 20) / 10.6) < 1
     light = -((f.xx - 24) + 1.7 * (f.yy - 16)) / 40.0
     pixel.paint(img, mask, STONE[2])
     pixel.paint(img, mask & (light > 0.12), blend(STONE[2], STONE[3], 0.6))
@@ -218,7 +218,7 @@ def conduit(shape: str, lit: bool, only: bool = False, frame: int = 0) -> np.nda
         off, along = np.abs(x - 8), yy
     else:
         cx, cy = (16 if "right" in shape else 0), (16 if "down" in shape else 0)
-        off, along = np.abs(np.hypot(x - cx, y - cy) - 8), xx + yy
+        off, along = np.abs(steady.hypot(x - cx, y - cy) - 8), xx + yy
     side = (off < 4.6)
     dark, mid, bright = _glow(lit)
     if not only:
@@ -304,7 +304,7 @@ def _arch(f: Home, x0: int, x1: int, spring: int, foot: int, thick: int = 6) -> 
     """The opening of a round arch and the ring of stones around it."""
     cx, rad = (x0 + x1) / 2, (x1 - x0) / 2
     dx = np.abs(f.xx + 0.5 - cx)
-    far = np.hypot(dx, f.yy + 0.5 - spring)
+    far = steady.hypot(dx, f.yy + 0.5 - spring)
     hole = ((dx < rad) & (f.yy >= spring) & (f.yy < foot)) | ((far < rad) & (f.yy < spring))
     ring = (((dx < rad + thick) & (f.yy >= spring) & (f.yy < foot)) | ((far < rad + thick) & (f.yy < spring))) & ~hole
     return hole, ring
@@ -384,7 +384,7 @@ def inflow(running: bool) -> np.ndarray:
     pixel.rect(img, 4, 18, 72, 1, STONE[1])
     for x in (12, 32, 52):
         cx = x + 8
-        far = np.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - 27)
+        far = steady.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - 27)
         pixel.paint(img, far < 9, STONE[3])
         pixel.paint(img, (far < 9) & (f.xx + f.yy > cx + 31), STONE[2])
         pixel.paint(img, (far < 9) & (far > 7.8), STONE[1])

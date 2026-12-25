@@ -12,6 +12,7 @@ import numpy as np
 import make_menu_icons as menu
 import palette
 import pixel
+import steady
 from make_menu_icons import on
 
 BEFORE = set(menu.ICONS)
@@ -260,7 +261,7 @@ def throw_mark(rx: float, ry: float) -> np.ndarray:
     img = pixel.new(24, 16)
     yy, xx = np.mgrid[0:16, 0:24]
     x, y = xx + 0.5 - 12, yy + 0.5 - 7.5
-    ring = (np.hypot(x / rx, y / ry) <= 1) & (np.hypot(x / (rx - 2), y / (ry - 1.4)) > 1) & (abs(x) > 2.4) & (abs(y) > 1.4)
+    ring = (steady.hypot(x / rx, y / ry) <= 1) & (steady.hypot(x / (rx - 2), y / (ry - 1.4)) > 1) & (abs(x) > 2.4) & (abs(y) > 1.4)
     pixel.paint(img, ring, palette.RAMPS["signal"][4])
     pixel.paint(img, ring & (y > 0), palette.RAMPS["signal"][3])
     pixel.grid(img, 8, 5, "rr...rr\n.rr.rr.\n..rrr..\n.qq.qq.\nqq...qq\n", palette.keys(_qr_="coral_pink"))

@@ -138,7 +138,7 @@ def paddle(f: Yard) -> list[np.ndarray]:
     """The wheel on her side: two rims, spokes and red floats, under a box with a painted sun."""
     cx, cy = WHEEL
     r, red = RAMP["rusty"], RAMP["red"]
-    far = np.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
+    far = steady.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
     dark = pixel.new(W, H)
     pixel.paint(dark, (far < 26) & (f.yy >= cy - 1), "#231f38")
     wheel = pixel.new(W, H)
@@ -329,11 +329,11 @@ def canvas(f: Yard) -> list[np.ndarray]:
     # the cloth is stretched, so that one can guess what is there.
     fan = np.where(f.xx < 94, (f.xx - FORE) / (0.45 + down), (f.xx - MAIN) / (0.45 + down))
     value = 0.30 + steady.sin(fan * 0.30 + 0.8) * (0.30 + 0.45 * down) - down * 0.55 - np.clip(f.xx - 150, 0, 40) * 0.008
-    far = np.hypot(f.xx - WHEEL[0], f.yy - WHEEL[1] - 1)
+    far = steady.hypot(f.xx - WHEEL[0], f.yy - WHEEL[1] - 1)
     lean = (WHEEL[0] - f.xx + WHEEL[1] - f.yy) / np.maximum(far, 1)
     value = np.where(far < 30, 0.10 + lean * 0.42 - np.clip(far - 27, 0, 3) * 0.10, value)
     value = np.where((far >= 30) & (far < 33) & (f.xx > 88), -0.40, value)
-    knob = np.hypot((f.xx - 107) * 1.0, (f.yy - 84) * 1.0)
+    knob = steady.hypot((f.xx - 107) * 1.0, (f.yy - 84) * 1.0)
     value = np.where((knob < 12) & (far >= 33), 0.45 - (f.xx - 101) * 0.07, value)
     img = pixel.new(W, H)
     pixel.paint(img, mask, r[2])

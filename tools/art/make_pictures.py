@@ -112,7 +112,7 @@ def bell_tower(img: np.ndarray) -> None:
 
 def gear(img: np.ndarray, cx: float, cy: float, r: float) -> None:
     angle = steady.arctan2(YY + 0.5 - cy, XX + 0.5 - cx)
-    dist = np.hypot(YY + 0.5 - cy, XX + 0.5 - cx)
+    dist = steady.hypot(YY + 0.5 - cy, XX + 0.5 - cx)
     body = dist <= r + 1.6 * (steady.cos(angle * 8) > 0.1)
     pixel.paint(img, pixel.grow(body), LINE)
     pixel.paint(img, body, BRASS[2])

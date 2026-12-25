@@ -238,7 +238,7 @@ def stool() -> np.ndarray:
     brass posts on both sides, so that nobody larger sits down by mistake."""
     f = Home(3, 3)
     rug = f.blank()
-    far = np.hypot((f.xx + 0.5 - 24) / 21, (f.yy + 0.5 - 39) / 8)
+    far = steady.hypot((f.xx + 0.5 - 24) / 21, (f.yy + 0.5 - 39) / 8)
     for limit, color in ((1.0, SLAB[4]), (0.93, ORCHID[1]), (0.74, SLAB[3]), (0.66, blend(ORCHID[2], ORCHID[1], 0.6)), (0.4, ORCHID[1])):
         pixel.paint(rug, far < limit, color)
     seat = f.grid("""
@@ -430,7 +430,7 @@ def carving_wheel() -> np.ndarray:
     img = f.blank()
     for cx, side in ((22.5, -1), (26.5, 1)):
         dx, dy = f.xx + 0.5 - cx, f.yy + 0.5 - 23
-        far = np.hypot(dx, dy)
+        far = steady.hypot(dx, dy)
         half = (far < 19.5) & ((dx < 0.5) if side < 0 else (dx > -0.5))
         pixel.paint(img, half, STONE[3])
         pixel.paint(img, half & (far > 17.5) & (dx + dy < 2), STONE[4])
@@ -568,10 +568,10 @@ def _billow(img: np.ndarray, puffs: list[tuple[float, float, float]]) -> None:
     h, w = img.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w]
     for cx, cy, r in puffs:
-        far = np.hypot(xx + 0.5 - cx, (yy + 0.5 - cy) * 1.35)
+        far = steady.hypot(xx + 0.5 - cx, (yy + 0.5 - cy) * 1.35)
         body = far < r
         pixel.paint(img, body, CLOUD[3])
-        up = np.hypot(xx + 0.5 - cx + r * 0.1, (yy + 0.5 - cy + r * 0.2) * 1.35)
+        up = steady.hypot(xx + 0.5 - cx + r * 0.1, (yy + 0.5 - cy + r * 0.2) * 1.35)
         pixel.paint(img, body & (up > r * 0.86), palette.mix(CLOUD[2], CLOUD[3], 0.45))
         pixel.paint(img, body & (yy + 0.5 > cy + r * 0.42), CLOUD[2])
         crest = body & ~pixel.shift(body, 0, 2) & (xx < cx + r * 0.6)

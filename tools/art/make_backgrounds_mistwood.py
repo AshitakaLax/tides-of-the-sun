@@ -308,7 +308,7 @@ def cloud_stair() -> np.ndarray:
         vine(img, x, y, long, FERN, rng)
     cable(img, (262, 80), (486, 24), 22, 0, 32, FERN)
     # The landing of old slabs, its rim, and what grows there.
-    light = 1.05 - np.hypot((XX - 318) / 300.0, (YY - 168) / 80.0)
+    light = 1.05 - steady.hypot((XX - 318) / 300.0, (YY - 168) / 80.0)
     paving(img, YY >= GROUND_Y, rng, SLABS, light, GROUND_Y, 0.5, 0.32)
     for x in range(0, W, 27):
         if x not in (297, 378) and not 108 <= x < 230:  # it is open at the stair, and two stones have fallen
@@ -364,7 +364,7 @@ def junction(img: np.ndarray, x: int, y: int, lit: bool, rng: np.random.Generato
         for k in range(4):
             a = hang((x - 12 + k * 3, y - 11 + k), (x + 4 + k * 4, y + 11 - k * 2), -4 + k * 3, 8)
             rope(img, a, (FERN[2], JUNGLE[1]))
-        foliage(img, np.hypot((XX - x) / 11.0, (YY - y + 7) / 5.0) < 1, rng, JUNGLE, 5, (3, 5))
+        foliage(img, steady.hypot((XX - x) / 11.0, (YY - y + 7) / 5.0) < 1, rng, JUNGLE, 5, (3, 5))
 
 
 def ceiba_aqueduct() -> np.ndarray:
@@ -409,7 +409,7 @@ def ceiba_aqueduct() -> np.ndarray:
         pixel.paint(img, gate & (YY == y), WET[3])
         pixel.paint(img, gate & (YY == y + 4), WET[0])
         pixel.paint(img, gate & (YY == y + 2) & (XX % 10 == 4), WET[4])
-    boulder = np.hypot((XX - 516) / 25.0, (YY - 101) / 17.0) + 0.05 * steady.sin(XX / 4.0) + 0.05 * steady.sin(YY / 3.0) < 1
+    boulder = steady.hypot((XX - 516) / 25.0, (YY - 101) / 17.0) + 0.05 * steady.sin(XX / 4.0) + 0.05 * steady.sin(YY / 3.0) < 1
     solid(img, boulder & (YY < 122), WET, 4)
     lit = noise(rng, XX / 8.0, YY / 7.0)
     pixel.paint(img, boulder & (lit > 0.25) & (XX + YY < 610), WET[3])
@@ -434,7 +434,7 @@ def ceiba_aqueduct() -> np.ndarray:
     cracks = bed & (np.abs(noise(rng, XX / 5.0, YY / 3.0)) < 0.06)
     pixel.paint(img, cracks, RAMP["jungle_earth"][0])
     for cx, rx in ((286, 25), (76, 18), (452, 14)):
-        pool = (np.hypot((XX - cx) / rx, (YY - 118) / 2.6) < 1)
+        pool = (steady.hypot((XX - cx) / rx, (YY - 118) / 2.6) < 1)
         pixel.paint(img, pool, "#7fa7a6")
         pixel.paint(img, pool & (YY < 118), "#5c8584")
         pixel.paint(img, pool & (YY == 119) & ((XX // 5) % 3 == 0), "#d9ebe2")
@@ -450,7 +450,7 @@ def ceiba_aqueduct() -> np.ndarray:
         rope(img, hang(a, b, sag, 14), (FERN[2], JUNGLE[2], JUNGLE[0]))
         for i, (x, y) in enumerate(hang(a, b, sag, 14)):
             if i % 2:
-                foliage(img, np.hypot(XX - x, YY - y) < 2, rng, JUNGLE, 1, (2.6, 4.4))
+                foliage(img, steady.hypot(XX - x, YY - y) < 2, rng, JUNGLE, 1, (2.6, 4.4))
     root(img, [(196, -4), (186, 22), (196, 54), (184, 92), (170, 122)], [20, 15, 12, 10, 13], rng)
     root(img, [(186, 20), (166, 34), (158, 26)], [8, 6, 3], rng)
     root(img, [(450, -4), (462, 26), (452, 60), (466, 98), (462, 124)], [22, 17, 12, 10, 13], rng)
@@ -462,7 +462,7 @@ def ceiba_aqueduct() -> np.ndarray:
     for x, y, long in ((172, 6, 30), (252, 8, 16), (392, 8, 20), (478, 8, 40), (560, 8, 26), (96, 8, 22), (54, 8, 30)):
         vine(img, x, y, long, FERN, rng)
     # The rim of the channel, and the swept floor.
-    light = 1.0 - np.hypot((XX - 318) / 310.0, (YY - 166) / 80.0)
+    light = 1.0 - steady.hypot((XX - 318) / 310.0, (YY - 166) / 80.0)
     paving(img, YY >= 124, rng, TERRACE, light, GROUND_Y, 0.55, 0.2)
     for x in range(-9, W, 31):
         if abs(x - 284) > 14:

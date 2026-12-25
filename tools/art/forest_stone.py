@@ -308,7 +308,7 @@ def aqueduct_arch() -> np.ndarray:
     img = pixel.new(w, h)
     yy, xx = np.mgrid[0:h, 0:w]
     cx, spring, radius = 56, 54, 33
-    dist = np.hypot(xx + 0.5 - cx, yy + 0.5 - spring)
+    dist = steady.hypot(xx + 0.5 - cx, yy + 0.5 - spring)
     opening = ((dist < radius) & (yy < spring)) | ((yy >= spring) & (abs(xx + 0.5 - cx) < radius))
     wall = (yy >= 13) & ~opening & (xx >= 5) & (xx < w - 5)
     row = yy // 8

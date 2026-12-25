@@ -36,7 +36,7 @@ def glow(lamps: list[tuple[float, float, float]]) -> np.ndarray:
     """How much light falls on each pixel: 0 is the dark, 3 is right beside a lamp."""
     light = np.full((H, W), 0.55)
     for x, y, reach in lamps:
-        light = np.maximum(light, 3.2 - 2.7 * np.hypot(XX - x, (YY - y) * 1.15) / reach)
+        light = np.maximum(light, 3.2 - 2.7 * steady.hypot(XX - x, (YY - y) * 1.15) / reach)
     return light
 
 
@@ -60,7 +60,7 @@ def iron_floor(img: np.ndarray, rng: np.random.Generator, area: np.ndarray, brig
     """Plates in perspective: joints that run together at the horizon, few rivets, one soft patch of light."""
     near, u, v = depth(FLOOR_Y)
     pixel.paint(img, area, PALE[1])
-    shine = 1 - np.hypot((XX - bright[0]) / 250.0, (YY - 176) / 56.0) + 0.16 * noise(rng, u * 0.8, v * 1.4)
+    shine = 1 - steady.hypot((XX - bright[0]) / 250.0, (YY - 176) / 56.0) + 0.16 * noise(rng, u * 0.8, v * 1.4)
     patches(img, area, shine, [PALE[1], PALE[2], PALE[3]], [0.0, 0.52])
     plate_u, plate_v = np.floor(u * 0.62 + 40), np.floor(v * 1.35)
     side = plate_u != np.roll(plate_u, 1, axis=1)
@@ -75,7 +75,7 @@ def iron_floor(img: np.ndarray, rng: np.random.Generator, area: np.ndarray, brig
 
 def corners(img: np.ndarray) -> None:
     """The corners at the bottom lie in the dark, in steps."""
-    d = np.hypot((XX - 320) / 360.0, (YY - 150) / 118.0)
+    d = steady.hypot((XX - 320) / 360.0, (YY - 150) / 118.0)
     low = (YY > 170) | (np.abs(XX - 320) > 250) & (YY > FLOOR_Y)
     pixel.paint(img, low & (d > 0.93) & ((XX + YY) % 2 == 0), IRON[1])
     pixel.paint(img, low & (d > 1.03), IRON[1])
@@ -222,7 +222,7 @@ def undertow_gears() -> np.ndarray:
     great = pixel.new(W, H)
     gold = tinted(BRASS, NIGHT, 0.16)
     cog(great, 322, 74, 70, 24, 8, gold, 5, 8, tinted(COPPER, NIGHT, 0.1), 9)
-    d = np.hypot(XX + 0.5 - 322, YY + 0.5 - 74)
+    d = steady.hypot(XX + 0.5 - 322, YY + 0.5 - 74)
     solid = great[..., 3] > 0
     pixel.paint(great, solid & (np.abs(d - 27) < 3.4), gold[2])  # a ring that ties the spokes together
     pixel.paint(great, solid & (np.abs(d - 30.4) < 0.6), gold[1])
@@ -282,7 +282,7 @@ def undertow_canal() -> np.ndarray:
     pixel.paint(img, (YY >= slime) & (YY < shore), mix(RAMP["verdigris"][0], stone[0], 0.3))
     # The tunnel: a ring of stones, and rings of dark that lead the eye down it.
     for r, color in ((58, None), (46, PIT[2]), (36, PIT[1]), (24, PIT[0])):
-        ring = (np.hypot((XX + 0.5 - 320) / 1.12, YY + 0.5 - 72) < r) & (YY < shore)
+        ring = (steady.hypot((XX + 0.5 - 320) / 1.12, YY + 0.5 - 72) < r) & (YY < shore)
         ring |= (np.abs(XX + 0.5 - 320) < r * 1.12) & (YY >= 72) & (YY < shore)
         if color:
             pixel.paint(img, ring, color)
@@ -368,7 +368,7 @@ def undertow_well() -> np.ndarray:
         pillar(img, x, w, 0.35)
     # The hole in the vault and the light of the harbor in it.
     a = steady.arctan2(YY - 6, XX - 212)
-    d = np.hypot((XX + 0.5 - 212) / 62, (YY + 0.5) / 34) + 0.07 * steady.sin(a * 11 + 1) + 0.05 * steady.sin(a * 23)
+    d = steady.hypot((XX + 0.5 - 212) / 62, (YY + 0.5) / 34) + 0.07 * steady.sin(a * 11 + 1) + 0.05 * steady.sin(a * 23)
     pixel.paint(img, d < 1.0, BRICK[1])
     pixel.paint(img, (d < 1.0) & (YY % 6 == 5), BRICK[0])
     pixel.paint(img, (d < 1.0) & (YY % 6 == 0) & (YY > 12), BRICK[3])
@@ -379,12 +379,12 @@ def undertow_well() -> np.ndarray:
     pixel.paint(img, sky & (YY == 8) & (XX % 2 == 0), "#b0cfca")
     beam = (YY < 150) & (np.abs(XX - 212 + YY * 0.06) < 40 + YY * 0.12) & (d >= 1.0) & (YY < FLOOR_Y)
     pixel.paint(img, beam & ((XX + YY) % 4 == 0) & (YY % 2 == 0), mix(BRICK[2], "#93b9bb", 0.45))
-    spot = np.hypot((XX - 206) / 66.0, (YY - 128) / 7.0) < 1
+    spot = steady.hypot((XX - 206) / 66.0, (YY - 128) / 7.0) < 1
     pixel.paint(img, spot & ground & ((XX + YY) % 2 == 0), PALE[4])
     for x, y in ((150, 126), (246, 130)):
         put(img, well.rubble(), x, y)
     # The basin and the cradle in it.
-    pool = np.hypot((XX + 0.5 - 408) / 84.0, (YY + 0.5 - 122) / 11.0)
+    pool = steady.hypot((XX + 0.5 - 408) / 84.0, (YY + 0.5 - 122) / 11.0)
     pixel.paint(img, pool < 1.12, IRON[0])
     pixel.paint(img, pool < 1.08, BRASS[2])
     pixel.paint(img, (pool < 1.08) & (YY > 122), BRASS[3])
@@ -406,7 +406,7 @@ def undertow_well() -> np.ndarray:
     put(img, things.wall_gear(3, 0, tinted(COPPER, NIGHT, 0.25), 15, 5), 20, 86)
     # The sign in the floor, worn nearly flat.
     near, u, v = depth(FLOOR_Y)
-    ring = np.hypot((XX - 310) / 150.0, (YY - 186) / 40.0)
+    ring = steady.hypot((XX - 310) / 150.0, (YY - 186) / 40.0)
     pixel.paint(img, (np.abs(ring - 1) < 0.028) & ground, PALE[1])
     pixel.paint(img, (np.abs(ring - 0.86) < 0.014) & ground, PALE[1])
     angle = np.degrees(steady.arctan2((YY - 186) / 40.0, (XX - 310) / 150.0))

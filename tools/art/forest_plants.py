@@ -278,7 +278,7 @@ def _cap(f: Rig, cx: float, cy: float, rx: float, ry: float, foot: float, ramp: 
     pixel.paint(img, dome & (lit < -0.32), ramp[1])
     pixel.paint(img, dome & (lit > 0.42), ramp[3])
     for dx, dy, r in ((-0.35, -0.5, 1.9), (0.25, -0.62, 1.5), (0.55, -0.25, 1.7), (-0.7, -0.16, 1.4), (0.02, -0.24, 1.8)):
-        spot = np.hypot(xx + 0.5 - cx - dx * rx, (yy + 0.5 - cy - dy * ry) * 1.25) < r * rx / 11
+        spot = steady.hypot(xx + 0.5 - cx - dx * rx, (yy + 0.5 - cy - dy * ry) * 1.25) < r * rx / 11
         pixel.paint(img, spot & dome, ramp[4])
     return [stem, pixel.inner_line(img, LINE | {pixel.rgb(c): ramp[0] for c in ramp} | {pixel.rgb("#cdb08c"): ramp[0], pixel.rgb("#8f6f62"): ramp[0]})]
 

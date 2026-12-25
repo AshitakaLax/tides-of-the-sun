@@ -44,7 +44,7 @@ def turned(cx: float, cy: float, degrees: float) -> tuple[np.ndarray, np.ndarray
 def half_sun(img: np.ndarray, cx: float, cy: float, r: float, side: int, plate: list[str]) -> np.ndarray:
     """One half of the golden sun: rays, a rim, and a plate inside it. The break is not straight. Returns its shape."""
     dx, dy = XX + 0.5 - cx, YY + 0.5 - cy
-    far, a = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx * side))
+    far, a = steady.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx * side))
     jag = np.array([0, 1, 2, 3, 4, 4, 3, 2, 1, 1, 0, -1, -2, -2, -1, 0, 0, 1])[(YY + 2) % 18]
     here = dx * side > jag - 2
     number = np.round(a / 22.5)
@@ -79,7 +79,7 @@ def needle(img: np.ndarray, cx: float, cy: float) -> None:
         point = (along > 0) & (along < reach) & (np.abs(across) < (5.4 if k % 2 == 0 else 4.2) * (1 - along / reach)) & (XX < cx + 1)
         pixel.paint(img, point, DIAL[1])
         pixel.paint(img, point & (across < 0), GOLD[1])
-    far = np.hypot(XX + 0.5 - cx, YY + 0.5 - cy)
+    far = steady.hypot(XX + 0.5 - cx, YY + 0.5 - cy)
     ticks = (far > 31) & (far < 35) & (XX < cx - 1)
     a = np.degrees(steady.arctan2(YY + 0.5 - cy, XX + 0.5 - cx))
     pixel.paint(img, ticks & (np.abs((a + 5.6) % 11.25 - 5.6) < 1.5), DIAL[0])
@@ -108,7 +108,7 @@ def sun_face(img: np.ndarray, cx: float, cy: float) -> None:
         pixel.paint(layer, point, GOLD[2])
         pixel.paint(layer, point & (across > 0), GOLD[1])
         pixel.paint(layer, point & (across < -wide * 0.3), GOLD[3])
-    far = np.hypot((XX + 0.5 - cx) / 0.94, YY + 0.5 - cy)
+    far = steady.hypot((XX + 0.5 - cx) / 0.94, YY + 0.5 - cy)
     solid(layer, far < 21.5, GOLD, 2)
     pixel.paint(layer, far < 18, GOLD[0])
     amber = ["#7a3b17", "#cf7a1f", "#f2a23a", "#ffcf72", "#fff2c4"]
@@ -199,7 +199,7 @@ def signs(img: np.ndarray, x0: int, x1: int, y0: int, y1: int, rng: np.random.Ge
                 hand |= PAPER.limb_mask([(hx + ax, y + 1), (hx + bx, y + by)], [3.2, 3])
             hand |= PAPER.limb_mask([(hx + 6, y + 6), (hx + 12, y)], [3.4, 3])
             carve(hand)
-            far, a = np.hypot(XX + 0.5 - sx, YY + 0.5 - y), np.degrees(steady.arctan2(YY + 0.5 - y, XX + 0.5 - sx))
+            far, a = steady.hypot(XX + 0.5 - sx, YY + 0.5 - y), np.degrees(steady.arctan2(YY + 0.5 - y, XX + 0.5 - sx))
             carve((np.abs(far - 6.5) < 1.1) | (far > 9) & (far < 13) & (np.abs((a + 22.5) % 45 - 22.5) < 6.4))
             pixel.paint(img, far < 5.4, AMBER[2])
             pixel.paint(img, (far < 5.4) & (XX + YY < sx + y - 1), AMBER[3])
@@ -209,7 +209,7 @@ def signs(img: np.ndarray, x0: int, x1: int, y0: int, y1: int, rng: np.random.Ge
             for x in (-5, -1, 3):
                 pixel.rect(img, hx + x, y - 5, 1, 7, light)
             pixel.rect(img, hx - 8, y + 3, 12, 1, light)
-            far = np.hypot(XX + 0.5 - sx, YY + 0.5 - y)
+            far = steady.hypot(XX + 0.5 - sx, YY + 0.5 - y)
             carve(np.abs(far - 8.5) < 1.2)
             pixel.paint(img, far < 7.2, s[1])
             pixel.grid(img, sx - 5, y - 1, "a...a.a...a\n.aaa...aaa.", {"a": cut})
@@ -247,7 +247,7 @@ def sun_key_mural() -> np.ndarray:
     tone = noise(rng, XX / 46.0, YY / 30.0) + 0.4 * noise(rng, XX / 13.0, YY / 9.0)
     patches(img, field, tone, [FIELD[1], FIELD[2], mix(FIELD[2], FIELD[3], 0.5)], [-0.5, 0.35])
     for k in range(9):  # rings that leave from the space between the hands, as from a stone in water
-        far = np.hypot((XX + 0.5 - 320) / 1.25, YY + 0.5 - 74) + 2.0 * steady.sin((XX - 320) / 11.0 + k)
+        far = steady.hypot((XX + 0.5 - 320) / 1.25, YY + 0.5 - 74) + 2.0 * steady.sin((XX - 320) / 11.0 + k)
         ring = field & (np.abs(far - 92 - k * 17) < 0.8) & (noise(rng, XX / 21.0 + k * 3, YY / 15.0) > -0.45)
         pixel.paint(img, pixel.shift(ring, 0, 1) & field, FIELD[3])
         pixel.paint(img, ring, FIELD[0])
@@ -258,10 +258,10 @@ def sun_key_mural() -> np.ndarray:
         body = field & ((YY >= base + 1) | (YY >= base + 1 - climb) & (phase < 21))
         pixel.paint(img, body, color)
         pixel.paint(img, body & (YY < base + 3 - climb) & (phase < 21), crest)
-        far = np.hypot(phase - 20.5, (YY - base + 6.5))
+        far = steady.hypot(phase - 20.5, (YY - base + 6.5))
         pixel.paint(img, field & (far < 7) & (phase >= 14), color)
         pixel.paint(img, field & (np.abs(far - 5.8) < 1.1) & (phase >= 16) & ((YY < base - 5) | (phase > 20)), crest)
-        pixel.paint(img, field & (np.abs(np.hypot(phase - 21.5, YY - base + 5) - 2.2) < 0.8) & (YY > base - 7), crest)
+        pixel.paint(img, field & (np.abs(steady.hypot(phase - 21.5, YY - base + 5) - 2.2) < 0.8) & (YY > base - 7), crest)
         pixel.paint(img, field & (YY == base + 1) & (phase >= 21), crest)
     # A border of cut stones and paint around the field.
     for top, tall in ((y0 - 11, 11), (y1, 11)):
@@ -278,7 +278,7 @@ def sun_key_mural() -> np.ndarray:
     # What is painted at the sides: a wheel and ferns on the left, a tower of light and leaves on the right.
     ghost = [mix(c, FIELD[2], 0.42) for c in STONE]
     for cx, cy, r in ((104, 52, 25), (536, 52, 25)):
-        far, a = np.hypot(XX + 0.5 - cx, YY + 0.5 - cy), np.degrees(steady.arctan2(YY + 0.5 - cy, XX + 0.5 - cx))
+        far, a = steady.hypot(XX + 0.5 - cx, YY + 0.5 - cy), np.degrees(steady.arctan2(YY + 0.5 - cy, XX + 0.5 - cx))
         rim = (np.abs(far - r + 3) < 2.6) | (np.abs(far - r * 0.42) < 1.6)
         spokes = (far < r - 3) & (far > r * 0.42) & (np.abs(((a + 22.5) % 45 - 22.5) * far / 57.3) < 1.4)
         teeth = (far >= r - 1) & (far < r + 3) & (np.abs((a + 11.25) % 22.5 - 11.25) < 5)
@@ -314,7 +314,7 @@ def sun_key_mural() -> np.ndarray:
     signs(img, 288, 352, 24, 128, rng)
     # Years: paint that has come off, and here and there the stone below it. Faces, needle and signs were mended.
     chip = noise(rng, XX / 10.0, YY / 7.0) + 0.55 * noise(rng, XX / 3.6, YY / 2.8)
-    keep = (np.hypot(XX - 405, YY - 65) < 27) | (np.hypot(XX - 235, YY - 65) < 30) | (np.abs(XX - 320) < 38) & (YY < 134)
+    keep = (steady.hypot(XX - 405, YY - 65) < 27) | (steady.hypot(XX - 235, YY - 65) < 30) | (np.abs(XX - 320) < 38) & (YY < 134)
     limit = np.where(shapes, 0.98, 0.72) + np.where(keep, 9, 0) - np.where(YY > 176, 0.12, 0)
     gone = field & (chip > limit)
     img[gone] = wall[gone]
@@ -334,9 +334,9 @@ def sun_key_mural() -> np.ndarray:
         for points in ([(edge, 36), (edge + side * 8, 36), (edge + side * 12, 32), (edge + side * 26, 32)], [(edge, 96), (edge + side * 10, 96), (edge + side * 14, 100), (edge + side * 24, 100)]):
             inlay(img, points, CYAN, FIELD[0])
     for x, y in ((150, 26), (182, 40), (168, 100), (204, 20), (490, 26), (458, 40), (472, 100), (436, 20), (128, 92), (512, 92), (276, 20), (364, 20), (276, 116), (364, 116)):
-        pixel.paint(img, np.hypot(XX - x, YY - y) < 3.6, FIELD[0])
+        pixel.paint(img, steady.hypot(XX - x, YY - y) < 3.6, FIELD[0])
         pixel.grid(img, x - 2, y - 2, ".ccc.\ncwwcc\ncwccc\nccccd\n.ccd.", {"c": CYAN[2], "w": CYAN[4], "d": CYAN[1]})
-        pixel.paint(img, (np.hypot(XX - x, YY - y) < 7) & (np.hypot(XX - x, YY - y) > 4) & ((XX + YY) % 2 == 0) & field, mix(FIELD[2], CYAN[2], 0.45))
+        pixel.paint(img, (steady.hypot(XX - x, YY - y) < 7) & (steady.hypot(XX - x, YY - y) > 4) & ((XX + YY) % 2 == 0) & field, mix(FIELD[2], CYAN[2], 0.45))
     # Light from the upper left, moss and roots that have come in, and the edge of the floor.
     for x, wide in ((60, 70), (190, 26)):
         wash(img, shaft_(x, wide), "#fff0b8", 0.13)

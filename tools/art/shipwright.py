@@ -177,7 +177,7 @@ class Yard(House):
         b, g = RAMP["bleached"], RAMP["olive"]
         solid = img[..., 3] == 255
         for i, (cx, cy, reach) in enumerate(spots):
-            near = np.hypot(self.xx - cx, (self.yy - cy) * 1.7)
+            near = steady.hypot(self.xx - cx, (self.yy - cy) * 1.7)
             weed = solid & (near < reach + 1) & (chance(self.xx, self.yy // 3, seed + i + 40) < 34)
             pixel.paint(img, weed, blend(b[1], g[1], 0.6))
             shell = solid & (near < reach) & (chance(self.xx // 2, self.yy // 2, seed + i) < 70) & (self.xx % 2 + self.yy % 2 < 2)
@@ -273,7 +273,7 @@ def crown(w: int, h: int, rounds: list[tuple[float, float, float]], ramp: str, s
     leaf = chance(xx // 2, yy // 2, seed) / 255 - 0.5
     fine = chance(xx, yy, seed + 1)
     for i, (cx, cy, rad) in enumerate(rounds):
-        far = np.hypot(xx + 0.5 - cx, (yy + 0.5 - cy) * 1.08) + leaf * 2.6
+        far = steady.hypot(xx + 0.5 - cx, (yy + 0.5 - cy) * 1.08) + leaf * 2.6
         mask = far <= rad
         lit = -((xx + 0.5 - cx) * 0.55 + (yy + 0.5 - cy) * 0.95) / rad + leaf * 0.75
         rim = (far <= rad + 1.2) & ~mask & (img[..., 3] > 0)

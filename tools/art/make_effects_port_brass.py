@@ -979,7 +979,7 @@ def cog(r: float, deep: float, count: int, turn: float) -> np.ndarray:
     yy, xx = np.mgrid[0:S, 0:S]
     x, y = xx + 0.5 - C, yy + 0.5 - C
     tooth = steady.cos((steady.arctan2(y, x) - math.radians(turn)) * count) > 0.05
-    return np.hypot(x, y) <= np.where(tooth, r, r - deep)
+    return steady.hypot(x, y) <= np.where(tooth, r, r - deep)
 
 
 def toll(img: np.ndarray, r: float, wide: float, kind: str, gaps: int = 0, keep: float = 1.0, phase: float = 0, heart_: int = 1, rim: bool = True) -> None:

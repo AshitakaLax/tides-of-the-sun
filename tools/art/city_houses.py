@@ -421,7 +421,7 @@ def ferry_office(night: bool) -> np.ndarray:
         pixel.rect(list_, 60, 59 + k * 3, 6, 1, RAMP["cream"][3])
         pixel.rect(list_, 68, 59 + k * 3, 3, 1, RAMP["coral_pink"][2] if k in (1, 4) else RAMP["cream"][2])
     ring = f.blank()
-    far = np.hypot(f.xx + 0.5 - 47, f.yy + 0.5 - 48)
+    far = steady.hypot(f.xx + 0.5 - 47, f.yy + 0.5 - 48)
     pixel.paint(ring, (far < 5.6) & (far > 2.6), w[3])
     pixel.paint(ring, (far < 5.6) & (far > 2.6) & (np.abs(f.xx - 46.5) < 1.6), RAMP["red"][2])
     pixel.paint(ring, (far < 5.6) & (far > 2.6) & (np.abs(f.yy - 47.5) < 1.6), RAMP["red"][2])
@@ -514,7 +514,7 @@ def bell_tower(night: bool) -> np.ndarray:
     pixel.rect(belfry, 26, 40, 44, 30, w[3])
     pixel.rect(belfry, 58, 40, 12, 30, w[2])
     for cx in (37, 59):
-        arch = ((np.abs(f.xx + 0.5 - cx) < 7) & (f.yy >= 51) & (f.yy < 68)) | (np.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - 51) < 7) & (f.yy < 51)
+        arch = ((np.abs(f.xx + 0.5 - cx) < 7) & (f.yy >= 51) & (f.yy < 68)) | (steady.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - 51) < 7) & (f.yy < 51)
         pixel.paint(belfry, arch, RAMP["dusk"][0] if not night else RAMP["amber"][1])
         pixel.paint(belfry, arch & (f.xx < cx - 5), RAMP["hair_black"][0])
     bells = [f.grid("...33...\n..3322..\n.332221.\n.332221.\n.332221.\n33222211\n22222111\n...11...", palette.keys(**{"0123": "brass"}), x, 50) for x in (33, 55)]

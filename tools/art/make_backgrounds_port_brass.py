@@ -160,7 +160,7 @@ def port_brass_spit() -> np.ndarray:
     place(img, port.palm(0), 516, 128, 0.08)
     place(img, port.palm(2), 604, 132, 0.03)
     place(img, port.driftwood(1), 560, 133, 0.05)
-    corner = beach & ((np.hypot(XX / 1.7, YY - 252) < 62) | (np.hypot((XX - W) / 1.7, YY - 252) < 62))
+    corner = beach & ((steady.hypot(XX / 1.7, YY - 252) < 62) | (steady.hypot((XX - W) / 1.7, YY - 252) < 62))
     edge = beach & (YY < 137) & ((abs(XX - 180) < 14) | (abs(XX - 396) < 18) | (abs(XX - 488) < 12) | (abs(XX - 626) < 14))
     grass = [RAMP["straw"][0], RAMP["straw"][1], RAMP["dry_grass"][2], RAMP["straw"][3], RAMP["straw"][4]]
     tufts(img, corner, rng, grass, 330, (4, 15))
@@ -285,7 +285,7 @@ def port_brass_hills() -> np.ndarray:
     place(img, port.boulder(), 96, 132, 0.05)
     place(img, port.broom(), 134, 130, 0.08)
     grass = [RAMP["straw"][0], RAMP["macchia"][2], g[2], RAMP["straw"][3], RAMP["straw"][4]]
-    corner = turf & ((np.hypot(XX / 1.7, YY - 252) < 64) | (np.hypot((XX - W) / 1.7, YY - 252) < 64))
+    corner = turf & ((steady.hypot(XX / 1.7, YY - 252) < 64) | (steady.hypot((XX - W) / 1.7, YY - 252) < 64))
     tufts(img, corner, rng, grass, 320, (4, 14))
     tufts(img, turf & ~path & (YY < 142), rng, grass, 150, (3, 7))
     for cx, cy, spread, count in ((58, 214, 26, 9), (590, 216, 28, 10), (226, 136, 10, 4), (468, 138, 12, 5), (92, 228, 20, 5)):

@@ -121,7 +121,7 @@ def water_light(frame: int) -> np.ndarray:
     """The light of the core on the pool around it."""
     img = pixel.new(128, 48)
     yy, xx = np.mgrid[0:48, 0:128]
-    far = np.hypot((xx + 0.5 - 64) / 62, (yy + 0.5 - 24) / 23)
+    far = steady.hypot((xx + 0.5 - 64) / 62, (yy + 0.5 - 24) / 23)
     ring = (far * 12 + frame * 0.75) % 3 < 1
     pixel.paint(img, (far < 1) & (far > 0.42) & ring & ((xx + yy * 3 + frame) % 5 < 2), AMBER[3])
     pixel.paint(img, (far < 0.8) & (far > 0.42) & ring & ((xx * 3 + yy * 5 + frame) % 17 < 2), AMBER[4])

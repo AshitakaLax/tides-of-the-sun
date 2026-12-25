@@ -141,7 +141,7 @@ def stone_light(kind: str, frame: int) -> np.ndarray:
     img = tiles(1, 2)
     ramp = SIGNS[kind][1]
     yy, xx = np.mgrid[0:32, 0:T]
-    far = np.hypot(xx + 0.5 - 8, yy + 0.5 - 14)
+    far = steady.hypot(xx + 0.5 - 8, yy + 0.5 - 14)
     pixel.paint(img, (far < 7.4 + frame % 2) & (far > 5.4) & ((xx + yy + frame) % 2 == 0), ramp[1])
     rows = SIGNS[kind][0].strip("\n").split("\n")
     pixel.grid(img, 8 - len(rows[0]) // 2, 14 - len(rows) // 2, SIGNS[kind][0], {"k": ramp[4] if frame in (1, 2) else ramp[3]})
@@ -157,7 +157,7 @@ def wheel(kind: str, turning: bool, frame: int) -> np.ndarray:
     yy, xx = np.mgrid[0:h, 0:w]
     dx, dy = xx + 0.5 - 25, yy + 0.5 - 25
     turn = frame * 11.25 if turning else 0
-    far, angle = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) - turn
+    far, angle = steady.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) - turn
     layers = []
     # The mouth in the wall, and the chute.
     spout = pixel.new(w, h)
@@ -245,7 +245,7 @@ def lily_pad(high: bool, frame: int) -> np.ndarray:
     ring = leaf & ~ellipse(img, 16, 16, 13.4, 12.2)
     pixel.paint(img, ring, FERN[3])
     pixel.paint(img, leaf & ellipse(img, 16.6, 16.8, 13.4, 12.2) & ~ellipse(img, 16, 16, 12.4, 11.2), FERN[1])
-    vein = leaf & ~ring & (np.abs((a + 5) % 45 - 22.5) < 90 / (np.hypot(xx - 15.5, yy - 15.5) + 6)) & (np.hypot(xx - 15.5, yy - 15.5) > 3)
+    vein = leaf & ~ring & (np.abs((a + 5) % 45 - 22.5) < 90 / (steady.hypot(xx - 15.5, yy - 15.5) + 6)) & (steady.hypot(xx - 15.5, yy - 15.5) > 3)
     pixel.paint(img, vein, FERN[1])
     pixel.paint(img, pixel.shift(vein, 0, 1) & leaf & ~ring & ~vein, mix(FERN[2], FERN[3], 0.5))
     pixel.paint(img, facing(leaf, -1, 0) | facing(leaf, 0, -1), FERN[4])
@@ -262,7 +262,7 @@ def pad_wheel(state: str) -> np.ndarray:
     block(img, 5, 16, 6, 13, STONE)
     block(img, 2, 27, 12, 4, STONE)
     yy, xx = np.mgrid[0:32, 0:T]
-    far = np.hypot(xx + 0.5 - 8, yy + 0.5 - 9)
+    far = steady.hypot(xx + 0.5 - 8, yy + 0.5 - 9)
     a = np.degrees(steady.arctan2(yy + 0.5 - 9, xx + 0.5 - 8)) + (0 if state == "0" else 30)
     shaded(img, (far < 7) & (far > 4.6) | (far < 5) & (np.abs(a % 60 - 30) < 11), BRASS)
     pixel.paint(img, far < 2, BRASS[0])
@@ -281,7 +281,7 @@ def fallen_wheel(lifted: bool) -> np.ndarray:
     img = pixel.new(w, h)
     yy, xx = np.mgrid[0:h, 0:w]
     if lifted:
-        far = np.hypot((xx + 0.5 - 8) / 0.62, yy + 0.5 - 16)
+        far = steady.hypot((xx + 0.5 - 8) / 0.62, yy + 0.5 - 16)
         body = far < 12.6
         shaded(img, body, STONE)
         pixel.paint(img, body & (far > 7.4) & (far < 8.6), STONE[1])
@@ -336,7 +336,7 @@ def crystal_light(frame: int) -> np.ndarray:
     img = tiles(1, 2)
     prism(img, AMBER)
     yy, xx = np.mgrid[0:32, 0:T]
-    far = np.hypot(xx + 0.5 - 8, yy + 0.5 - 10)
+    far = steady.hypot(xx + 0.5 - 8, yy + 0.5 - 10)
     pixel.paint(img, (img[..., 3] == 0) & (far < 9.4 + frame % 2) & ((xx + yy + frame) % 2 == 0) & (yy < 18), AMBER[2])
     x, y = ((8, 5), (6, 9), (9, 12), (7, 7))[frame]
     pixel.grid(img, x - 1, y - 1, ".w.\nwww\n.w.", {"w": "#ffffff"})
@@ -454,7 +454,7 @@ def beam_end(way: str, frame: int) -> np.ndarray:
     out = half({"right": "left", "left": "right", "up": "down", "down": "up"}[way], frame)
     cx, cy = {"right": (13, 8), "left": (3, 8), "up": (8, 3), "down": (8, 13)}[way]
     yy, xx = np.mgrid[0:T, 0:T]
-    far = np.hypot(xx + 0.5 - cx, yy + 0.5 - cy)
+    far = steady.hypot(xx + 0.5 - cx, yy + 0.5 - cy)
     pixel.paint(out, (far < 7.6) & ((xx + yy + frame) % 2 == 0) & (out[..., 3] == 0), AMBER[2])
     pixel.paint(out, far < 4.6 + 0.6 * (frame % 2), AMBER[3])
     pixel.paint(out, far < 3.2, CORE)
@@ -599,7 +599,7 @@ def bud_light(frame: int) -> np.ndarray:
     """One bud of the last pod has its light."""
     img = tiles(1, 1)
     yy, xx = np.mgrid[0:T, 0:T]
-    far = np.hypot(xx + 0.5 - 8, yy + 0.5 - 8)
+    far = steady.hypot(xx + 0.5 - 8, yy + 0.5 - 8)
     pixel.paint(img, (far < 7.6) & ((xx + yy + frame) % 2 == 0), AMBER[2])
     pixel.paint(img, far < 5.4, AMBER[3])
     pixel.paint(img, far < 3.6 + 0.6 * (frame % 2), CORE)

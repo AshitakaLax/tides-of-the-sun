@@ -77,7 +77,7 @@ def wing(root: Point, angle: float, spread: float, long: float, far: bool) -> li
         if not far:
             dark = blade(SIZE, root, a, n, 9.5, "magpie_ink", tip=0.3)
             yy, xx = np.mgrid[0:H, 0:W]
-            outer = np.hypot(xx - root[0], yy - root[1]) > n * 0.74
+            outer = steady.hypot(xx - root[0], yy - root[1]) > n * 0.74
             white[outer] = dark[outer]
         layers.append(white)
     short = max(count // 2, 2)
@@ -377,7 +377,7 @@ def small(i: int, flee: bool) -> np.ndarray:
             white = blade(F, shoulder, a, n, 5.4, "enamel")
             tip = blade(F, shoulder, a, n, 5.4, "magpie_ink")
             yy, xx = np.mgrid[0:48, 0:48]
-            outer = np.hypot(xx - shoulder[0], yy - shoulder[1]) > n * 0.7
+            outer = steady.hypot(xx - shoulder[0], yy - shoulder[1]) > n * 0.7
             white[outer] = tip[outer]
             layers.append(white)
         layers.append(blade(F, shoulder, up - 22, 11, 7, "magpie_sheen"))

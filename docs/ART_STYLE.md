@@ -353,7 +353,7 @@ The `_wet` ramps are the same cloth and hair a step darker. Colors fixed by the 
 - Do not put two materials of the same color side by side. The crab-bot's claws are terracotta because brass
   claws vanished in front of its brass shell.
 - Do not write white on a sky. Numbers and names that lie on a picture get a plate or an outline.
-- Do not use sines, angles or powers of numpy or `math` directly. `steady.py` has them without the last
+- Do not use sines, angles, powers or `hypot` of numpy or `math` directly. `steady.py` has them without the last
   digit, which differs between processors. CI draws every picture again and must get the same one.
 - Do not name a helper `make_*.py`. CI runs every file with that name.
 

@@ -46,7 +46,7 @@ def foliage(img: np.ndarray, clouds: list[tuple[float, float, float]], seed: int
             for j in range(-rows, rows + 1):
                 x, y = (j + (i % 2) * 0.5) * step * 1.25, i * step * 0.9
                 x, y = x + float(rng.integers(-2, 3)), y + float(rng.integers(-1, 2))
-                if np.hypot(x, y * 1.2) < r - 3:
+                if steady.hypot(x, y * 1.2) < r - 3:
                     tufts.append((y, x, int(rng.integers(0, 8))))
         for y, x, odd in sorted(tufts):
             light = (-0.42 * x - 0.95 * y) / r + (odd - 3.5) * 0.045
@@ -59,9 +59,9 @@ def foliage(img: np.ndarray, clouds: list[tuple[float, float, float]], seed: int
             part = img[y0:y1, x0:x1]
             px, py = xx[y0 - top:y1 - top, x0 - left:x1 - left], yy[y0 - top:y1 - top, x0 - left:x1 - left]
             leafy = np.where((px * 2 + py * 3 + odd) % 5 < 2, 1.0, 0.0)
-            far = np.hypot(px, py * 1.25)
+            far = steady.hypot(px, py * 1.25)
             pixel.paint(part, far < size + 1 - leafy, look[0])
-            upper = np.hypot(px + 0.6, py * 1.25 + 1.4)
+            upper = steady.hypot(px + 0.6, py * 1.25 + 1.4)
             pixel.paint(part, upper < size - 0.6 - leafy * 0.8, look[1])
             pixel.paint(part, (upper < size - 1.4) & (py < 0) & ((px + py * 2 + odd) % 4 < 2), look[2])
 
