@@ -157,7 +157,7 @@ prop laundry_full 17 35 6 1 laundry_full if=sq_tangled_aqueduct_done
 stand great_wheel 32 31 5 1 great_wheel:still if=!core_mistwood_lent
 stand great_wheel_turning 32 31 5 1 great_wheel:turning if=core_mistwood_lent
 prop lift_house 28 32 11 2 lift_house
-prop loom 33 36 3 1 loom
+prop loom 32 36 3 1 loom
 look lift_wheel 33 33 3 1
 prop jars_lift 26 31 1 1 jar_one
 // The landing, the way below, and the aqueduct that leaves.
@@ -184,7 +184,7 @@ flat bank_4 0 42 4 1 cloud_foot
 // People.
 person npc_yara 33 23 up if=varek_named
 person npc_ilan 12 34 right
-person npc_old_tomasa 34 37 up
+person npc_old_tomasa 33 37 up
 person villager_l 14 11 up
 person villager_m 20 36 up
 person villager_l-2 7 35 left

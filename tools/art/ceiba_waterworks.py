@@ -403,7 +403,7 @@ def inflow(running: bool) -> np.ndarray:
 def wall_pipes() -> np.ndarray:
     """Clay pipes on iron hooks. They climb over each other as if whoever laid them had been in a hurry, once."""
     f = Home(6, 2)
-    c = [CLAY[0], CLAY[1], blend(CLAY[1], CLAY[2], 0.55), CLAY[2], CLAY[3]]
+    c = [blend(shade, STONE[2], 0.42) for shade in (CLAY[0], CLAY[1], blend(CLAY[1], CLAY[2], 0.55), CLAY[2], CLAY[3])]
     img = f.blank()
     for y in (7, 19):
         for i, tone in enumerate((3, 4, 3, 2, 2, 1)):
@@ -422,17 +422,16 @@ def wall_pipes() -> np.ndarray:
 
 
 def moss_wall(kind: int) -> np.ndarray:
-    """A green beard for a wall face, two tiles wide."""
+    """Moss that hangs over a wall in uneven strands, two tiles wide."""
     img = pixel.new(2 * T, 2 * T)
-    lengths = ((4, 7, 10, 14, 18, 21, 19, 15, 11, 9, 13, 17, 14, 9, 6, 3), (3, 6, 8, 7, 11, 16, 20, 23, 22, 18, 13, 9, 7, 10, 7, 4))[kind]
+    lengths = ((3, 8, 5, 4, 13, 19, 11, 6, 9, 5, 15, 22, 17, 7, 5, 2), (2, 5, 14, 9, 4, 6, 11, 5, 3, 9, 20, 25, 13, 8, 4, 6))[kind]
     for i, long_ in enumerate(lengths):
         for k in range(long_):
             for j in (0, 1):
-                tone = MOSS[2] if k < 3 or (i * 3 + k + j) % 7 == 0 else MOSS[1]
-                if k > long_ - 4:
-                    tone = FERN[1]
-                if k > long_ - 3 and j:
+                if k > long_ - 3 - i % 2 and j == i % 2:
                     continue
+                lit = k < 2 or (i * 5 + k * 3 + j) % 11 == 0
+                tone = MOSS[2] if lit else FERN[1] if k > long_ * 0.7 else MOSS[1] if (i + k // 3) % 3 else blend(MOSS[1], MOSS[0], 0.5)
                 pixel.put(img, i * 2 + j, k, tone)
     return img
 
