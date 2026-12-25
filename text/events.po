@@ -1687,6 +1687,18 @@ msgstr "*Pipes of stone, as wide as a person. Children's names have been scratch
 msgid "works_steps.1"
 msgstr "*Three small steps lead out of the water. They have been built for somebody with quite short legs, or for a duck.*"
 
+msgid "works_wood_wheel.1"
+msgstr "*The wooden wheel turns. It creaks at one particular place, and it does so with great pleasure.*"
+
+msgid "works_wood_wheel_still.1"
+msgstr "*A water wheel of wood, as still as a picture of one. A spider has moved in, and has hung up a curtain.*"
+
+msgid "works_stone_wheel.1"
+msgstr "*The stone wheel turns so slowly that one has to look away and back again to be sure.*"
+
+msgid "works_stone_wheel_still.1"
+msgstr "*A wheel of stone. A wave has been carved into every blade, so that it would feel at home.*"
+
 msgid "joss_before.1"
 msgstr "Sit, sit. Mind the volcanoes, they're still wet. You'll have come about the voice."
 

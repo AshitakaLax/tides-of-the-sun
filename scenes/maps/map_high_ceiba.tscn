@@ -2879,7 +2879,7 @@ corner = Vector2(80, 2896)
 
 [node name="loom" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(552, 592)
+position = Vector2(536, 592)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -48)
@@ -2888,7 +2888,7 @@ region_rect = Rect2(0, 3744, 48, 48)
 script = ExtResource("4")
 id = "loom"
 kind = "prop"
-area = Rect2i(33, 36, 3, 1)
+area = Rect2i(32, 36, 3, 1)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -3122,11 +3122,11 @@ states = PackedStringArray()
 
 [node name="npc_old_tomasa" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(552, 608)
+position = Vector2(536, 608)
 script = ExtResource("4")
 id = "npc_old_tomasa"
 kind = "person"
-area = Rect2i(34, 37, 1, 1)
+area = Rect2i(33, 37, 1, 1)
 facing = "up"
 words = Dictionary[String, String]({
 "dial": "",

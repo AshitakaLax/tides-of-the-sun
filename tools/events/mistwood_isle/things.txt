@@ -903,3 +903,21 @@ on look map_ceiba_aqueduct old_pipes
 event works_steps
 on look map_ceiba_aqueduct way_out_of_the_water
   say - - *Three small steps lead out of the water. They have been built for somebody with quite short legs, or for a duck.*
+
+event works_wood_wheel
+on look map_ceiba_aqueduct wood_wheel
+if quest:sq_tangled_aqueduct>=4
+  say - - *The wooden wheel turns. It creaks at one particular place, and it does so with great pleasure.*
+
+event works_wood_wheel_still
+on look map_ceiba_aqueduct wood_wheel
+  say - - *A water wheel of wood, as still as a picture of one. A spider has moved in, and has hung up a curtain.*
+
+event works_stone_wheel
+on look map_ceiba_aqueduct stone_wheel
+if quest:sq_tangled_aqueduct>=4
+  say - - *The stone wheel turns so slowly that one has to look away and back again to be sure.*
+
+event works_stone_wheel_still
+on look map_ceiba_aqueduct stone_wheel
+  say - - *A wheel of stone. A wave has been carved into every blade, so that it would feel at home.*
