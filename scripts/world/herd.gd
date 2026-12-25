@@ -31,12 +31,12 @@ func arrive(world: WorldScreen) -> void:
 	_last = world.leader().position
 
 
-## Asks the story whether they are here, and lets them walk.
-func follow(world: WorldScreen, delta: float) -> void:
+## Asks the story whether they are here, and lets them walk. True when the last one has just caught up.
+func follow(world: WorldScreen, delta: float) -> bool:
 	var wanted: bool = MAPS.has(world.map.id) and GameSession.quest_steps.get(QUEST, -1) == FED
 	if not wanted:
 		_send_away()
-		return
+		return false
 	if raptors.is_empty():
 		_call(world)
 	var moved := world.leader().position - _last
@@ -58,7 +58,9 @@ func follow(world: WorldScreen, delta: float) -> void:
 			raptor.stride(Vector2.ZERO)
 		if raptor.position.distance_to(_last) <= NEAR:
 			near += 1
+	var before: int = GameSession.dials.get(DIAL, 0)
 	GameSession.dials[DIAL] = near
+	return near == raptors.size() and before < near
 
 
 func _call(world: WorldScreen) -> void:

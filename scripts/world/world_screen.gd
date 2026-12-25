@@ -128,7 +128,9 @@ func _process(delta: float) -> void:
 		_run_gears(delta)
 		if _ride == null:
 			_walk(delta)
-		_herd.follow(self, delta)
+		# Whoever stands still and waits for the last raptor need not take another step.
+		if _herd.follow(self, delta) and not is_busy():
+			_touch_trigger(leader().cell())
 	_hums.listen(self)
 	_place_camera()
 	_weather.blow(self, delta)
@@ -451,15 +453,22 @@ func _arrive(cell: Vector2i) -> void:
 		_on_exit = true
 		_leave(exit)
 		return
-	var trigger := map.thing_at(cell, ["trigger"])
-	if trigger != null and has_event("step %s %s" % [map.id, trigger.id]):
-		play_event("step %s %s" % [map.id, trigger.id])
+	if _touch_trigger(cell):
 		return
 	for thing: MapThing in map.things:
 		if thing.kind == "fight" and thing.present and thing.area.grow(1).has_point(cell):
 			if not GameMap.is_friend(thing):
 				_meet(thing)
 				return
+
+
+## Plays the scene that waits on this cell, if there is one.
+func _touch_trigger(cell: Vector2i) -> bool:
+	var trigger := map.thing_at(cell, ["trigger"])
+	if trigger == null or not has_event("step %s %s" % [map.id, trigger.id]):
+		return false
+	play_event("step %s %s" % [map.id, trigger.id])
+	return true
 
 
 ## A tile sinks, a puff of dust, and everybody stands at the door again, sneezing.
@@ -486,8 +495,8 @@ func _leave(exit: MapThing) -> void:
 		var here := map
 		lock()
 		await play_event("leave %s %s" % [map.id, exit.id])
-		unlock()
 		if map != here or not is_inside_tree():
+			unlock()
 			return
 		# One step back, so that Ellie does not stand in the doorway.
 		var back := -Vector2(Walker.DIRECTIONS[leader().facing]) * GameMap.TILE
@@ -495,6 +504,7 @@ func _leave(exit: MapThing) -> void:
 			await leader().walk_to(leader().position + back)
 			gather(leader().position, leader().facing)
 			_on_exit = false
+		unlock()
 		return
 	if Content.map(exit.to_map).kind == "interior" or Content.map(map.id).kind == "interior":
 		Sound.play("door")

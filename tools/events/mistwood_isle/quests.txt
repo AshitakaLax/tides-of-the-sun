@@ -221,16 +221,16 @@ on leave map_mossy_valley to_fernhollow
 if quest:sq_dino_sitting_duty=3
   say kate neutral We're nearly there! It would be rude to turn round on the doorstep.
 
+// The scene begins when all three are there, also while everybody stands still.
+event dino_somebody_missing
+on step map_mossy_valley mother_scene
+if quest:sq_dino_sitting_duty=3,!dial:herd>=3
+once
+  say kate thoughtful Somebody's missing. Let's stand here for a moment. They can't bear not knowing what we're doing.
+
 event dino_mother
 on step map_mossy_valley mother_scene
-if quest:sq_dino_sitting_duty=3
-  if dial:herd>=3 all
-  if used:herd_hint quiet
-  use herd_hint
-  say kate thoughtful Somebody's missing. Let's stand here for a moment. They can't bear not knowing what we're doing.
-  label quiet
-  end
-  label all
+if quest:sq_dino_sitting_duty=3,dial:herd>=3
   quest sq_dino_sitting_duty 4
   music -
   place raptor_family-1 18 13 down
@@ -290,10 +290,6 @@ if quest:sq_dino_sitting_duty=3
   gather
   camera_home 0.1
   fade in 0.5
-
-event dino_mother_again
-on step map_mossy_valley mother_scene
-  end
 
 // ----- Supper guests -----
 

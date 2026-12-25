@@ -111,6 +111,61 @@ func test_the_team_screen_fits() -> void:
 			clean_up_nodes()
 
 
+## She says that somebody is missing, everybody stands still, and the scene begins when the last one is there.
+func test_the_mother_waits_for_all_three() -> void:
+	var world := await _with_seven()
+	world.player.hurry = true
+	world.dialogue.instant = true
+	GameSession.used["dino_valley"] = true
+	world.set_map("map_mossy_valley", "from_fernhollow")
+	GameSession.quest_steps["sq_dino_sitting_duty"] = 3
+	world._herd.follow(world, 0.02)
+	equal(GameSession.dials.get("herd"), 3, "they start together")
+	var nest := world.map.thing("mother_scene").area
+	world.gather(GameMap.point_of(nest.end - Vector2i.ONE), "up")
+	world._herd._last = world.leader().position
+	world._herd.follow(world, 0.02)
+	check(GameSession.dials["herd"] < 3, "the raptors are still far behind")
+	world.move(Vector2(0, -1))
+	await _until(func() -> bool: return world.dialogue.visible)
+	equal(world.player.played[-1], "dino_somebody_missing", "Kate asks everybody to wait")
+	await _until(func() -> bool:
+			if world.dialogue.visible:
+				world.dialogue.advance()
+			return not world.is_busy())
+	var cell := world.leader().cell()
+	Engine.time_scale = 8.0
+	await _until(func() -> bool: return world.player.played[-1] == "dino_mother")
+	Engine.time_scale = 1.0
+	check(nest.has_point(cell), "nobody took another step")
+	await _until(func() -> bool:
+			if world.dialogue.visible:
+				world.dialogue.advance()
+			return not world.is_busy())
+	check(GameSession.has_flag("sq_dino_sitting_duty_done"), "and it plays to its end")
+
+
+## The step back from a way that is closed belongs to the scene.
+func test_nobody_walks_during_the_step_back() -> void:
+	var world := await _with_seven()
+	world.player.hurry = true
+	world.dialogue.instant = true
+	GameSession.used["dino_valley"] = true
+	world.set_map("map_mossy_valley", "from_fernhollow")
+	GameSession.quest_steps["sq_dino_sitting_duty"] = 3
+	var exit := world.map.thing("to_fernhollow")
+	world.leader().look("down")
+	world.leader().position = GameMap.point_of(exit.area.position + Vector2i(1, 0))
+	world._leave(exit)
+	await _until(func() -> bool: return world.dialogue.visible)
+	world.dialogue.advance()
+	await _until(func() -> bool: return not world.dialogue.visible)
+	await tree.process_frame
+	check(world.is_busy(), "still busy while Ellie steps back")
+	await _until(func() -> bool: return not world.is_busy())
+	check(not exit.area.has_point(world.leader().cell()), "and she stands beside the way")
+
+
 func test_showers_come_and_go() -> void:
 	var world := await _with_seven()
 	world.map.weather = {"mist": "", "showers": "core_mistwood_awake"}

@@ -54,7 +54,7 @@ exit to_fernhollow 19 39 3 1 map_fernhollow from_valley
 exit to_grove 3 0 5 1 map_berry_grove from_valley if=sq_dino_sitting_duty_done
 prop fern_curtain 3 5 5 1 fern_curtain if=!sq_dino_sitting_duty_done
 stand curtain_open 3 5 5 1 fern_curtain:parted if=sq_dino_sitting_duty_done
-trigger mother_scene 26 8 1 8
+trigger mother_scene 20 8 7 8
 // What makes small raptors curious, in the order of the walk.
 stand butterflies_1 16 30 2 1 butterflies
 look butterfly_corner 16 30 2 1

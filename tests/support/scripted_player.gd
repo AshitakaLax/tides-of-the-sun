@@ -8,6 +8,7 @@ extends Node
 const STEP: float = 8.0
 const STEPS: int = 12
 const PATIENCE: int = 3000
+const HERD_SECONDS: float = 300.0
 
 var world: WorldScreen
 ## Part of a question to the number of the answer. Other questions get the first answer.
@@ -118,6 +119,9 @@ func go(cell: Vector2i) -> void:
 			world.move((goal - world.leader().position).limit_length(STEP))
 			if world.leader().position.distance_to(goal) < 0.5:
 				way.pop_front()
+		if world.is_busy() and world._on_exit and way.size() <= 1:
+			# Either the way leads on, or the story said no and sends everybody a step back. Once is enough.
+			break
 		await get_tree().process_frame
 	if not stuck:
 		await idle()
@@ -184,17 +188,25 @@ func herd_to(id: String) -> void:
 	var here := world.map
 	var goal := here.thing(id).area
 	Engine.time_scale = 8.0
-	for i: int in PATIENCE:
-		if stuck or world.map != here or goal.has_point(world.leader().cell()) and not world.is_busy():
+	# They walk by the clock, so a fast machine needs more frames for it than a slow one.
+	var patience := HERD_SECONDS
+	while true:
+		if stuck or world.map != here:
+			break
+		if goal.has_point(world.leader().cell()) and not world.is_busy() and GameSession.dials.get("herd", 3) == 3:
+			break
+		patience -= get_process_delta_time()
+		if patience < 0.0:
+			problems.append("%s: the raptors never came to %s" % [here.id, id])
 			break
 		if world.is_busy():
 			await idle()
 			continue
-		var way := here.path(world.leader().cell(), goal.position)
-		if way.is_empty():
-			problems.append("%s: no way with the raptors to %s" % [here.id, id])
-			return
 		if GameSession.dials.get("herd", 3) == 3:
+			var way := here.path(world.leader().cell(), goal.position)
+			if way.is_empty():
+				problems.append("%s: no way with the raptors to %s" % [here.id, id])
+				break
 			var next := GameMap.point_of(way[0])
 			world.move((next - world.leader().position).limit_length(Walker.WALK_SPEED * get_process_delta_time()))
 		await get_tree().process_frame

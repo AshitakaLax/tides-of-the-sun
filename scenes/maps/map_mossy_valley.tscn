@@ -546,11 +546,11 @@ corner = Vector2(64, 2400)
 
 [node name="mother_scene" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(424, 256)
+position = Vector2(376, 256)
 script = ExtResource("6")
 id = "mother_scene"
 kind = "trigger"
-area = Rect2i(26, 8, 1, 8)
+area = Rect2i(20, 8, 7, 8)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

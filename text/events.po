@@ -940,67 +940,67 @@ msgstr "Yes! Isn't it good?"
 msgid "dino_valley_back.1"
 msgstr "We're nearly there! It would be rude to turn round on the doorstep."
 
-msgid "dino_mother.1"
+msgid "dino_somebody_missing.1"
 msgstr "Somebody's missing. Let's stand here for a moment. They can't bear not knowing what we're doing."
 
-msgid "dino_mother.2"
+msgid "dino_mother.1"
 msgstr "And *that's* how you do it! Nobody ran, nobody fell in, and nobody got eaten!"
 
-msgid "dino_mother.3"
+msgid "dino_mother.2"
 msgstr "Was that... ever a possibility?"
 
-msgid "dino_mother.4"
+msgid "dino_mother.3"
 msgstr "*There is a very soft sound behind them. It is the sound of something enormous being careful.*"
 
-msgid "dino_mother.5"
+msgid "dino_mother.4"
 msgstr "*Champ sits down. All of his fur has gone up.*"
 
-msgid "dino_mother.6"
+msgid "dino_mother.5"
 msgstr "There's something behind us, isn't there?"
 
-msgid "dino_mother.7"
+msgid "dino_mother.6"
 msgstr "...It's got *feathers*. It's got so *many* feathers."
 
-msgid "dino_mother.8"
+msgid "dino_mother.7"
 msgstr "Everybody get behind... No. She's behind... Everybody stay where they are."
 
-msgid "dino_mother.9"
+msgid "dino_mother.8"
 msgstr "*Sophie does not growl. She lies down and puts her chin on the moss, the way one does in somebody else's house.*"
 
-msgid "dino_mother.10"
+msgid "dino_mother.9"
 msgstr "Hello. I'm Kate. These are yours. Biscuit's had a ripe one, Crumb's had a green one, and Toast's had one that got sat on. They were *very* good. There was a bit of cable."
 
-msgid "dino_mother.11"
+msgid "dino_mother.10"
 msgstr "*The great head comes down. It breathes in, slowly, all the way around Kate, until her hair stands up. Then it breathes out.*"
 
-msgid "dino_mother.12"
+msgid "dino_mother.11"
 msgstr "Oh... She's *bowing*."
 
-msgid "dino_mother.13"
+msgid "dino_mother.12"
 msgstr "*Kate bows, too. The backpack comes over the top of her head, and she stays down there for a while.*"
 
-msgid "dino_mother.14"
+msgid "dino_mother.13"
 msgstr "*The mother scratches in the moss and pushes something over to her: a bone whistle, very old, with a hand carved on it.*"
 
-msgid "dino_mother.15"
+msgid "dino_mother.14"
 msgstr "They're *real*. I thought... The ones you call up, in the battles. The golden ones."
 
-msgid "dino_mother.16"
+msgid "dino_mother.15"
 msgstr "Those are what the amber remembers. They were a long, long time ago. They come because I say hello, and then they've got to go back."
 
-msgid "dino_mother.17"
+msgid "dino_mother.16"
 msgstr "But *these* are now. And nobody's supposed to know, because somebody'd want one. So you've got to promise."
 
-msgid "dino_mother.18"
+msgid "dino_mother.17"
 msgstr "Who'd we tell?"
 
-msgid "dino_mother.19"
+msgid "dino_mother.18"
 msgstr "*Promise*, Corin."
 
-msgid "dino_mother.20"
+msgid "dino_mother.19"
 msgstr "...I promise."
 
-msgid "dino_mother.21"
+msgid "dino_mother.20"
 msgstr "The ferns at the end of the valley have been pushed aside. The *Berry Grove* is open."
 
 msgid "raptors_supper.1"

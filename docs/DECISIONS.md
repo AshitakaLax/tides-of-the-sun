@@ -81,6 +81,8 @@ None of these change the plot.
 - **Sefa ends the meeting.** The document says that a council is over when the youngest understands. She is asked
   before Amaro lends the core.
 - **The mother of the raptors gives Kate the whistle.** The document names the reward and not the giver.
+- **The mother comes when all three are there**, anywhere in the nest, also while everybody stands still. Kate asks the
+  player to wait for a missing one, so waiting has to be enough.
 - **The little ones go home first and come to supper later.** The document has them under the tables of Fernhollow after
   the quest. They are in the valley until the party has been back in the village.
 - **The party spends the night on Papa Joss's floor** at the end of b09. The canon goes from the meeting to the temple and
