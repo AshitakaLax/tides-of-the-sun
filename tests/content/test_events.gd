@@ -129,6 +129,12 @@ func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String)
 		"split":
 			check(labels.has(step[3]), at + "label " + step[3])
 			check(_thing_names(word).has(step[2]), at + "spawn " + step[2])
+		"alone", "hold":
+			for who: String in word.split(","):
+				check(Content.has("characters", who), at + who)
+			check(_thing_names(step[2]).has(step[3]), at + "spawn " + step[3])
+		"keypad":
+			check(labels.has(word), at + "label " + word)
 		"fetch":
 			check(labels.has(step[6]), at + "label " + step[6])
 		"picture":

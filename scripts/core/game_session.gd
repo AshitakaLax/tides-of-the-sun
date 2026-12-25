@@ -14,7 +14,8 @@ var used: Dictionary[String, bool] = {}
 ## Levers, valves and other things that can be set one way and back again: name to value. A dial
 ## that nobody has touched is at 0.
 var dials: Dictionary[String, int] = {}
-## Where the other team waits while the party is split: map, spawn, col, row and facing. Empty otherwise.
+## Where the other team waits while the party is split: map, spawn, col, row and facing, and `locked` when the story
+## does not let the player lead it. Empty otherwise.
 var away: Dictionary = {}
 ## Where the leader stands while the party is split: col, row and facing. A door between the two teams may
 ## have closed since, so a spawn would not do.
@@ -128,6 +129,7 @@ func load_save(slot: String) -> bool:
 		away = _place_from(waits)
 		away["map"] = str(waits["map"])
 		away["spawn"] = str(waits.get("spawn", ""))
+		away["locked"] = bool(waits.get("locked", false))
 		spot = _place_from(data.get("spot"))
 	flags.clear()
 	for flag: Variant in data["flags"]:

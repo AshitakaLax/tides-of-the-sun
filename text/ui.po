@@ -783,3 +783,30 @@ msgstr "Quillon's bag tore! Press to send a critter after each parcel."
 
 msgid "race.time"
 msgstr "{time} seconds!"
+
+msgid "keypad.hint"
+msgstr "Each key shows half a picture. Press the two halves!"
+
+msgid "keypad.right"
+msgstr "They light up, and stay lit."
+
+msgid "keypad.wrong"
+msgstr "The keypad sighs, disappointed."
+
+msgid "relay.leads"
+msgstr "{core} leads"
+
+msgid "relay.change"
+msgstr "Next core"
+
+msgid "relay.core_verbena"
+msgstr "Seedlight: everybody heals a little after each battle that you win."
+
+msgid "relay.core_port_brass"
+msgstr "Bellmetal: battles bring 15% more marks."
+
+msgid "relay.core_mistwood"
+msgstr "Amber: enemies leave something behind more often."
+
+msgid "relay.core_crownhaven"
+msgstr "Tideglass: everybody is ready sooner when a battle begins."

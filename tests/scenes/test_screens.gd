@@ -143,14 +143,15 @@ func test_chart_ends_where_the_game_ends() -> void:
 	_story()
 	_ship()
 	GameSession.set_flag("core_mistwood_lent")
+	GameSession.set_flag("core_crownhaven_lent")
 	var chart := WorldScreen.CHART.instantiate() as ChartScreen
 	show(chart)
 	var picked := [""]
 	var pick := func() -> void: picked[0] = await chart.pick("mistwood_isle")
 	pick.call()
 	await tree.process_frame
-	check(not ChartScreen.has_landing("crownhaven_atoll"), "Crownhaven is not built yet")
-	(chart.find_child("crownhaven_atoll", true, false) as Button).grab_focus()
+	check(not ChartScreen.has_landing("starlight_shoals"), "Starlight Shoals is not built yet")
+	(chart.find_child("starlight_shoals", true, false) as Button).grab_focus()
 	await _press("confirm")
 	equal(picked[0], "", "the ship does not sail to an island that is not built yet")
 	(chart.find_child("verbena_cay", true, false) as Button).grab_focus()

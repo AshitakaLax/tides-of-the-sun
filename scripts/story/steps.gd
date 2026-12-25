@@ -37,6 +37,8 @@ const KNOWN: Dictionary[String, Array] = {
 	"drain": ["amount", "seconds"],
 	# 1 is night and 0 is day, until the scene ends.
 	"night": ["amount", "seconds"],
+	# The same for the last light of the evening.
+	"dusk": ["amount", "seconds"],
 	"heal_land": ["col", "row", "seconds"],
 	"effect": ["effect", "col", "row"],
 	"title": ["beat"],
@@ -63,6 +65,11 @@ const KNOWN: Dictionary[String, Array] = {
 	# Two teams. The player says who goes with Ellie; the others wait at a spawn of another map until the
 	# menu button leads them. The label is for "not yet".
 	"split": ["map", "spawn", "label"],
+	# Only these go on, and the menu does not lead the others: `alone corin map_beaker_inn bed`. Until `unite`.
+	"alone": ["who", "map", "spawn"],
+	# Somebody stays behind and holds something. Three others go on, those who fight now first; everybody else
+	# keeps them company at a spawn of another map. Until `unite`.
+	"hold": ["who", "map", "spawn"],
 	"unite": [],
 	# Kate has made friends with the enemies of a `greet` event: they stay, and everybody learns as much
 	# as from a fight.
@@ -72,11 +79,13 @@ const KNOWN: Dictionary[String, Array] = {
 	"fetch": ["who", "raptor", "col", "row", "reach", "label"],
 	# A bird sings notes 1 to 3, as in `notes 213`, and the player plays them back, or gives up.
 	"notes": ["tune", "label"],
+	# The lock of the test vault. The label is for a player who gives up.
+	"keypad": ["label"],
 	"rest": [], "tea": ["hp"], "respawn": [],
 	"shop": ["shop"], "inn": ["settlement"], "save": [],
 	"call": ["event"],
 }
 ## Steps that may run beside the next one, when `with` is written before them.
 const BESIDE: PackedStringArray = ["walk", "act", "vault", "emote", "camera", "camera_home", "fade", "shake",
-		"drain", "night", "heal_land", "effect"]
+		"drain", "night", "dusk", "heal_land", "effect"]
 const EMOTES: PackedStringArray = ["surprise", "question", "dots", "heart", "sweat", "note", "anger", "sleep"]

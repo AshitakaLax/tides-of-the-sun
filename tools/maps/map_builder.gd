@@ -94,6 +94,7 @@ func _build(id: String) -> void:
 	material.set_shader_parameter("heart", Vector2.ZERO)
 	material.set_shader_parameter("healthy_radius", 0.0)
 	material.set_shader_parameter("night", 0.0)
+	material.set_shader_parameter("dusk", 0.0)
 	map.material = material
 	for y: int in text.size().y:
 		for x: int in text.size().x:

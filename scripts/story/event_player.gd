@@ -3,6 +3,8 @@ extends Node
 ## Plays the steps of story events on the world screen. `Steps` lists every step.
 
 const PLACE_CARD := preload("res://scenes/ui/place_card.tscn")
+## How many go on while somebody holds a door.
+const HOLD_TEAM: int = 3
 const RESTS: Dictionary[String, float] = {"emote": 0.9, "act": 1.0, "fade": 0.5}
 
 var world: WorldScreen
@@ -59,6 +61,9 @@ func play(event: StoryEvent) -> void:
 			"notes":
 				if not await world.play_bells(step[1]):
 					at = _label(event, step[2])
+			"keypad":
+				if not await world.open_keypad():
+					at = _label(event, step[1])
 			"split":
 				var first := await world.choose_teams()
 				if first.is_empty():
@@ -98,6 +103,7 @@ func _end_scene() -> void:
 	world.scene_drain = null
 	world.show_picture("")
 	GameSession.scene_night = null
+	world.set_dusk(0.0)
 	world.refresh()
 	if not world.walks_as_it_should():
 		world.gather(world.leader().position, world.leader().facing)
@@ -182,6 +188,9 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 			world.show_moods()
 		"night":
 			await _night(step[1].to_float(), step[2].to_float())
+		"dusk":
+			var before := world.dusk_shown
+			await _animate(func(share: float) -> void: world.set_dusk(lerpf(before, step[1].to_float(), share)), step[2].to_float())
 		"vault":
 			for walker: Walker in _on_stage(step[1]):
 				await walker.vault_to(GameMap.point_of(Vector2i(step[2].to_int(), step[3].to_int())), hurry)
@@ -233,10 +242,16 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 			_clear_guests()
 			world.scene_drain = null
 			GameSession.scene_night = null
+			world.set_dusk(0.0)
 			world.box_at_top = false
 			await world.enter(step[1], step[2], step.size() > 3 and step[3] == "dark")
 			_moved = true
 			_changed = true
+		"alone":
+			_go_on(step[1].split(","), step[2], step[3])
+		"hold":
+			var others := GameSession.party.members.filter(func(one: PartyMember) -> bool: return one.id != step[1])
+			_go_on(PackedStringArray(others.slice(0, HOLD_TEAM).map(func(one: PartyMember) -> String: return one.id)), step[2], step[3])
 		"unite":
 			GameSession.party.unite()
 			GameSession.away.clear()
@@ -269,6 +284,13 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 			await play(world.event(step[1]))
 		_:
 			push_error("%s: no step '%s'" % [event.id, step[0]])
+
+
+## The story parts the party. The others cannot be led until it brings them together again.
+func _go_on(first: PackedStringArray, map: String, spawn: String) -> void:
+	GameSession.party.split(first)
+	GameSession.away = {"map": map, "spawn": spawn, "locked": true}
+	_changed = true
 
 
 func _speaker(who: String) -> String:

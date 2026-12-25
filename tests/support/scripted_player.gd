@@ -80,6 +80,10 @@ func _process(_delta: float) -> void:
 			RacePlayer.new((screen as RaceScreen).run).finish()
 		elif screen is BellPad and not screen.is_queued_for_deletion():
 			(screen as BellPad).over.emit(true)
+		elif screen is Keypad and not screen.is_queued_for_deletion():
+			for i: int in Keypad.KEYS:
+				(screen as Keypad).press(i)
+				(screen as Keypad).press((screen as Keypad).partner_of(i))
 		elif screen is TeamScreen and not screen.is_queued_for_deletion():
 			(screen as TeamScreen).chosen.emit((screen as TeamScreen).suggestion())
 

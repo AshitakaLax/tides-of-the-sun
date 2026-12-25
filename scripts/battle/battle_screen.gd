@@ -76,6 +76,7 @@ func start(groups: Array[EnemyGroup], how: Dictionary) -> void:
 	_how = how
 	_tries += 1
 	battle = Battle.create(GameSession.party.active(), groups, GameSession.bag, GameSession.has_flag, randi())
+	battle.led_by(Relay.leading())
 	battle.wait = Settings.wait_mode
 	battle.safe = how.get("safe", false)
 	_picture.texture = load("res://assets/backgrounds/%s.png" % how["background"]) as Texture2D

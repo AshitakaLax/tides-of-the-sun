@@ -14,6 +14,7 @@ const CHART := preload("res://scenes/ship/chart_screen.tscn")
 const SAILING := preload("res://scenes/ship/sailing_screen.tscn")
 const RACE := preload("res://scenes/race/race_screen.tscn")
 const BELLS := preload("res://scenes/ui/bell_pad.tscn")
+const KEYPAD := preload("res://scenes/ui/keypad.tscn")
 const PICTURES := "res://assets/story/%s.png"
 const RUN_SPEED: float = 120.0
 ## Half of the box around the feet that has to fit between solid cells.
@@ -21,7 +22,7 @@ const FOOT := Vector2(5, 3)
 const FOLLOW_STEPS: int = 9
 const SMELL_CELLS: int = 9
 ## What a lever sounds like, by the first word of its dial.
-const TURNS: Dictionary[String, String] = {"wheel": "water_wheel", "mirror": "mirror_turn"}
+const TURNS: Dictionary[String, String] = {"wheel": "water_wheel", "mirror": "mirror_turn", "ring": "vault_door"}
 const TALKABLE: PackedStringArray = ["person", "chest", "prop", "look", "save", "lever", "vault"]
 const TALK_THROUGH: PackedStringArray = ["counter"]
 ## How much color the Static has taken, by map or by island: a condition and a share. The first that
@@ -54,6 +55,7 @@ const INDOORS: PackedStringArray = ["interior", "dungeon", "boss room"]
 const BOX_HEIGHT: float = 124.0
 ## What people look like at night. The map is darkened by its shader.
 const NIGHT_TINT := Color(0.5, 0.55, 0.84)
+const DUSK_TINT := Color(1.0, 0.82, 0.7)
 
 @onready var view: Node2D = $View
 @onready var dialogue: DialogueBox = $Dialogue
@@ -79,6 +81,8 @@ var scene_drain: Variant = null
 var box_at_top: bool = false
 ## How much of the color is missing on the screen right now.
 var drain_shown: float = 0.0
+## How much of the light of an evening is on the screen right now.
+var dusk_shown: float = 0.0
 ## The tint that the party has now.
 var _night := Color.WHITE
 ## The scripted player's way of fighting. The game leaves it empty and asks the player.
@@ -307,11 +311,22 @@ func set_night(amount: float) -> void:
 	# A little lighter for the party, so that one finds it at once.
 	_night = Color.WHITE.lerp(NIGHT_TINT, amount * 0.6)
 	(map.material as ShaderMaterial).set_shader_parameter("night", amount)
+	_tint_people(_night, Color.WHITE.lerp(NIGHT_TINT, amount))
+
+
+func set_dusk(amount: float) -> void:
+	dusk_shown = amount
+	(map.material as ShaderMaterial).set_shader_parameter("dusk", amount)
+	_night = Color.WHITE.lerp(DUSK_TINT, amount)
+	_tint_people(_night, _night)
+
+
+func _tint_people(ours: Color, others: Color) -> void:
 	for walker: Walker in party + player.guests():
-		walker.modulate = _night
+		walker.modulate = ours
 	for thing: MapThing in map.things:
 		if thing.walker != null:
-			thing.walker.modulate = Color.WHITE.lerp(NIGHT_TINT, amount)
+			thing.walker.modulate = others
 
 
 # --- Walking -------------------------------------------------------------------------------
@@ -930,6 +945,15 @@ func play_bells(tune: String) -> bool:
 	for note: String in tune:
 		notes.append(note.to_int())
 	var right: bool = await pad.play(notes)
+	pad.queue_free()
+	return right
+
+
+## True when the player put all four pictures together.
+func open_keypad() -> bool:
+	var pad := KEYPAD.instantiate() as Keypad
+	overlay.add_child(pad)
+	var right: bool = await pad.solve()
 	pad.queue_free()
 	return right
 

@@ -23,6 +23,9 @@ var last_move: String = ""
 ## Sea-Syncs that are open in this battle whatever the partners' level.
 var offered: PackedStringArray = []
 
+## The core that leads in Jen's relay, or nothing.
+var lead_core: String = ""
+
 var _bag: Bag
 var _boss: BossScript
 var _has_flag: Callable
@@ -57,6 +60,13 @@ static func create(members: Array[PartyMember], groups: Array[EnemyGroup], bag: 
 	for one: Fighter in battle.everyone():
 		one.atb = battle.rng.randf_range(0.0, 40.0)
 	return battle
+
+
+## Jen's relay: the core that leads helps the party.
+func led_by(core: String) -> void:
+	lead_core = core
+	for one: Fighter in party:
+		one.atb = minf(one.atb + Relay.HURRIES.get(core, 0), Balance.ATB_FULL - 1.0)
 
 
 ## Kate's Hi There!: now and then a normal enemy is too surprised to begin.
@@ -291,7 +301,8 @@ func finish(whole_party: Party, once_done: Callable = func(_id: String) -> bool:
 	assert(result == "won" or result == "escaped", "A lost battle changes nothing")
 	for one: Fighter in party:
 		# Whoever fell gets up again when the danger is over.
-		one.member.hp = maxi(1, one.hp)
+		var gift: int = one.stats["max_hp"] * Relay.HEALS.get(lead_core, 0) / 100 if result == "won" else 0
+		one.member.hp = clampi(one.hp + gift, 1, one.stats["max_hp"])
 		one.member.mp = one.mp
 	for id: String in _bag.items.keys():
 		var gone: int = _bag.count_of(id) - items.get(id, 0)
@@ -306,9 +317,10 @@ func finish(whole_party: Party, once_done: Callable = func(_id: String) -> bool:
 			continue
 		out["xp"] += one.enemy.xp
 		out["marks"] += one.enemy.marks
-		var gets := rng.randi_range(1, 100) <= one.enemy.drop_percent
+		var gets := rng.randi_range(1, 100) <= one.enemy.drop_percent + (Relay.FINDS.get(lead_core, 0) as int)
 		if one.enemy.drop_item != "" and gets and not (one.enemy.drop_once and once_done.call(one.id)):
 			out["drops"][one.enemy.drop_item] = out["drops"].get(one.enemy.drop_item, 0) + maxi(1, one.enemy.drop_count)
+	out["marks"] += out["marks"] * Relay.EARNS.get(lead_core, 0) / 100
 	_bag.earn(out["marks"])
 	for id: String in out["drops"]:
 		_bag.add(id, out["drops"][id])
