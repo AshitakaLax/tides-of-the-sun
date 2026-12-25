@@ -59,6 +59,7 @@ each milestone, because they also go into its report.
   mural are invented and mean nothing in any real writing. No sign of a real people is used.
 - **The Amber Core is a drop of resin with a young leaf in it, held by two stone hands.** No document describes it.
   The Tide-Well, the battle in front of it, the icon and the scene in the Keepers' Hall show the same one.
+- **Kate's amber crystal comes with Kate**, as a key item at the end of b09. The canon lists it and no beat hands it out.
 - **What the enemies wear is invented**: a snail rides on the golem, the frog sits in a flower with a collar of leaves,
   the snake is a cable with a plug for a head, and the attendant has a cap and a bow tie. The Idol's sunhat of
   leaves is the document's, its apron is ours.
