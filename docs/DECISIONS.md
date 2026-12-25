@@ -21,7 +21,11 @@ each milestone, because they also go into its report.
 ### How it is built
 
 - **Weather is three pictures laid over the map** with an even transparency: mist before Kate joins,
-  showers and shafts of sun after that, wisps of cloud at the ankles on the Cloud Stair.
+  showers and shafts of sun after that, wisps of cloud at the ankles on the Cloud Stair. None of it falls on the
+  dark around a room.
+- **Tall enemies stand in the back row of a battle**, whatever their place in the group, so that nobody is hidden.
+- **Something mute no longer hides something that answers.** Where two things stand on one cell, the first that has
+  something to say is the one that Ellie looks at. A test finds things that nobody could ever reach.
 - **The baby raptors follow the player's walk, not a script.** They stop when Kate stops and scatter when
   she runs. A dial counts how many are close by, and the exits ask it.
 - **An ability that strikes here and there shows its effect with each blow.** That is new for Tessa's
@@ -32,8 +36,17 @@ each milestone, because they also go into its report.
 - **Encounters of the two hands are two levels lower** than their table says, because each is met by three
   or four people instead of four chosen ones.
 - **The Rootbound Idol was made with the simulator**, for the level at which the scripted player really
-  arrives. When it bows, the vines that heal it fall off as well. Without that a party that had used
-  up its MP could not win any more.
+  arrives. That is 13 without the quest and 14 with it. The first numbers were made for 14, and at 13 the four who
+  start the game won 35% of the battles. With arms of 155 HP (190 before), slam 68, roots 51 and fist 122 the
+  weaker parties win 81 to 96% at level 13, and all of them at least 98% at 14. The document's own numbers
+  (its HP and strength, 5% healing, counter 150) are as they were. When it bows, the vines that heal it
+  fall off as well. Without that a party that had used up its MP could not win any more.
+- **Four beetles are the hardest of the ordinary fights**, because each of them discharges into everybody when a
+  blow by hand squashes it. That is the document's lesson, so the numbers stay. Bram says so, and a leaf on one of
+  the holes of the trail shows what helps.
+- **The scripted player goes to bed.** Without quests it fights each group of the trail once and sleeps in
+  Fernhollow when somebody is badly hurt, as a person would. Its luck has a seed (`--seed=3` tries another), and
+  the playthroughs passed with eight different ones.
 - **The Idol's raised palm means "please wait".** Kate says so before the fight. Whoever strikes it then gets
   pushed to the end of the line.
 - **Six neighbors are Quieted in Fernhollow**, as the document says, and nobody else. The island hums on,
@@ -44,6 +57,13 @@ each milestone, because they also go into its report.
 - **Kate's eyes are green.** They are shut or in shadow on her portrait, and no document names a color.
 - **The Tidewrights have signs of their own**: hand, wave, sun, wheel and leaf. They and the script on the
   mural are invented and mean nothing in any real writing. No sign of a real people is used.
+- **The Amber Core is a drop of resin with a young leaf in it, held by two stone hands.** No document describes it.
+  The Tide-Well, the battle in front of it, the icon and the scene in the Keepers' Hall show the same one.
+- **What the enemies wear is invented**: a snail rides on the golem, the frog sits in a flower with a collar of leaves,
+  the snake is a cable with a plug for a head, and the attendant has a cap and a bow tie. The Idol's sunhat of
+  leaves is the document's, its apron is ours.
+- **The forest has landmarks of its own**: a stone hand, a stone frog, waystones, a log over the stream, an
+  arch of berries, mushrooms as tall as Kate. Players find their way by them, and nobody needs to know them.
 - **The golden dinosaurs are light, the babies are animals**: only the ones Kate calls from her amber are
   amber-colored. The quest rests on that difference.
 
@@ -60,6 +80,15 @@ None of these change the plot.
 - **Sefa ends the meeting.** The document says that a council is over when the youngest understands. She is asked
   before Amaro lends the core.
 - **The mother of the raptors gives Kate the whistle.** The document names the reward and not the giver.
+- **The little ones go home first and come to supper later.** The document has them under the tables of Fernhollow after
+  the quest. They are in the valley until the party has been back in the village.
+- **The party spends the night on Papa Joss's floor** at the end of b09. The canon goes from the meeting to the temple and
+  does not say where they sleep.
+- **Kate has a camp in the Hall of Traps**: a blanket, a stool, a tree, drawings of Mount Ignis, and a statue that
+  listens. The documents only say that she is found there. The wider prints between the plates are a young raptor's,
+  and he is light enough to walk where nobody else can.
+- **Six statues stand in the forecourt.** The document has two with open palms and speaks of "statues Kate has
+  named". The one that guards a chest wants somebody to shake its hand.
 
 ## Milestone 2: Port Brass
 

@@ -7,7 +7,7 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 0 | Foundation | done | `milestone-0-foundation` | none |
 | 1 | Verbena Cay | partial | `milestone-1-verbena-cay` | v0.1.0 |
 | 2 | Port Brass | partial | `milestone-2-port-brass` | v0.2.0 |
-| 3 | Mistwood Isle | in progress | `milestone-3-mistwood-isle` | v0.3.0 |
+| 3 | Mistwood Isle | partial | `milestone-3-mistwood-isle` | v0.3.0 |
 | 4 | Crownhaven Atoll | not started |  | v0.4.0 |
 | 5 | Starlight Shoals | not started |  | v0.5.0 |
 | 6 | Last sail and the Channel | not started |  | v0.6.0 |
@@ -15,8 +15,8 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 8 | Finale | not started |  | v0.9.0 |
 | 9 | Finish | not started |  | v1.0.0 |
 
-What comes next: milestone 3 is being made, see its plan below. Milestones 1 and
-2 are `partial` for one reason only: nobody has listened to their music and sounds yet.
+What comes next: milestone 4, once the pull request of milestone 3 is merged. Milestones 1, 2 and 3 are
+`partial` for one reason only: nobody has listened to their music and sounds yet.
 
 Status is `not started`, `in progress`, `partial` or `done`. Marking a milestone `done` switches on
 the strict asset checks for it, so do that last.
@@ -271,70 +271,87 @@ Art, maps and audio run beside the code, one lane each, and meet it through `doc
 5. **Play it**: scripted playthroughs with and without the quest, saves of milestone 2, balance at the
    levels people really arrive with, screenshots of every place and scene, documents, pull request.
 
+### What is left
+
+Everything below is in the game and tested. The status is `partial` because the 5 tracks and 17 sounds are
+`draft`: nobody has heard them. Please listen, best on a phone's speaker and with headphones:
+
+| track | where it plays |
+|---|---|
+| `mus_mistwood` | the landing, the Fern Trail, the forecourt, the valley, the grove and the Cloud Stair |
+| `mus_fernhollow` | Fernhollow and its houses |
+| `mus_temple` | the temple from the Hall of Traps on, and the Old Waterworks |
+| `mus_high_ceiba` | High Ceiba and the Keepers' Hall |
+| `mus_theme_kate` | her voice in the temple and the meeting in b09, and the three raptors in Fernhollow |
+
+The sounds to check first: the rain, the raptors, the Idol's open palm and the crickets at night. When they are
+right, set the rows to `final` in `docs/ASSETS.csv` and this milestone to `done`. The chest `ch_hc_02` in the drained
+channel opens with The Tangled Aqueduct, a quest of milestone 4.
+
 ### Story beats
 
-- [ ] `b09` The Loudest Girl in the Jungle
-- [ ] `b10` The Temple of Two Hands
+- [x] `b09` The Loudest Girl in the Jungle
+- [x] `b10` The Temple of Two Hands
 
 ### Side quests
 
-- [ ] `sq_dino_sitting_duty` Dino-Sitting Duty
+- [x] `sq_dino_sitting_duty` Dino-Sitting Duty
 
 ### Maps, with their people, chests and encounters
 
-- [ ] `map_mistwood_landing` Black Sand Landing
-- [ ] `map_mistwood_trail` Fern Trail: chests `ch_mw_01`; encounters `enc_mw_01`, `enc_mw_02`
-- [ ] `map_mossy_valley` The Mossy Valley
-- [ ] `map_berry_grove` Berry Grove: chests `ch_mw_05`
-- [ ] `map_cloud_stair` The Cloud Stair: encounters `enc_mw_06`
-- [ ] `map_temple_steps` Temple: Forecourt: chests `ch_mw_02`, `ch_mw_06`; encounters `enc_mw_03`
-- [ ] `map_temple_hall` Temple: Hall of Traps
-- [ ] `map_temple_left_hand` Temple: Left Hand: chests `ch_mw_03`; encounters `enc_mw_04`
-- [ ] `map_temple_right_hand` Temple: Right Hand: chests `ch_mw_04`; encounters `enc_mw_05`
-- [ ] `map_temple_mural` Temple: Mural Room
-- [ ] `map_temple_well` Temple: The Tide-Well
-- [ ] `map_fernhollow` Fernhollow: people `npc_bram`, `npc_mattie_plum`, `npc_twig_and_bean`; chests `ch_fh_02`
-- [ ] `map_joss_house` Papa Joss's House: people `papa_joss`; chests `ch_fh_01`
-- [ ] `map_seedhouse` The Seedhouse: people `npc_sorrel`
-- [ ] `map_canopy_inn` The Low Branch: people `npc_oriel`
-- [ ] `map_high_ceiba` High Ceiba: people `npc_yara`, `npc_ilan`, `npc_old_tomasa`; chests `ch_hc_01`
-- [ ] `map_keepers_hall` The Keepers' Hall: people `keeper_amaro`, `npc_little_sefa`
-- [ ] `map_ceiba_aqueduct` The Old Waterworks
+- [x] `map_mistwood_landing` Black Sand Landing
+- [x] `map_mistwood_trail` Fern Trail: chests `ch_mw_01`; encounters `enc_mw_01`, `enc_mw_02`
+- [x] `map_mossy_valley` The Mossy Valley
+- [x] `map_berry_grove` Berry Grove: chests `ch_mw_05`
+- [x] `map_cloud_stair` The Cloud Stair: encounters `enc_mw_06`
+- [x] `map_temple_steps` Temple: Forecourt: chests `ch_mw_02`, `ch_mw_06`; encounters `enc_mw_03`
+- [x] `map_temple_hall` Temple: Hall of Traps
+- [x] `map_temple_left_hand` Temple: Left Hand: chests `ch_mw_03`; encounters `enc_mw_04`
+- [x] `map_temple_right_hand` Temple: Right Hand: chests `ch_mw_04`; encounters `enc_mw_05`
+- [x] `map_temple_mural` Temple: Mural Room
+- [x] `map_temple_well` Temple: The Tide-Well
+- [x] `map_fernhollow` Fernhollow: people `npc_bram`, `npc_mattie_plum`, `npc_twig_and_bean`; chests `ch_fh_02`
+- [x] `map_joss_house` Papa Joss's House: people `papa_joss`; chests `ch_fh_01`
+- [x] `map_seedhouse` The Seedhouse: people `npc_sorrel`
+- [x] `map_canopy_inn` The Low Branch: people `npc_oriel`
+- [x] `map_high_ceiba` High Ceiba: people `npc_yara`, `npc_ilan`, `npc_old_tomasa`; chests `ch_hc_01`
+- [x] `map_keepers_hall` The Keepers' Hall: people `keeper_amaro`, `npc_little_sefa`
+- [x] `map_ceiba_aqueduct` The Old Waterworks
 
 ### Places and how they change
 
-- [ ] Island: `mistwood_isle`
-- [ ] Settlements: `fernhollow`, `high_ceiba`
-- [ ] Shops: `shop_fernhollow_seedhouse`, `shop_high_ceiba_tomasas_loom`
-- [ ] Story states: `fernhollow/sparking`, `fernhollow/cured`, `fernhollow/charmed`, `high_ceiba/shut_in`, `high_ceiba/cured`
+- [x] Island: `mistwood_isle`
+- [x] Settlements: `fernhollow`, `high_ceiba`
+- [x] Shops: `shop_fernhollow_seedhouse`, `shop_high_ceiba_tomasas_loom`
+- [x] Story states: `fernhollow/sparking`, `fernhollow/cured`, `fernhollow/charmed`, `high_ceiba/shut_in`, `high_ceiba/cured`
 
 ### Cast, battle and items
 
-- [ ] Characters: `kate`
-- [ ] Looks: `kate_default`
-- [ ] Abilities: `wild_call_monkeys`, `living_current`, `double_dash`, `ground_shaker`, `steady_ground`, `ribbon_call_star_sprite`, `keep_up`, `hi_there`, `amber_spark`, `dino_call_raptor`, `dino_call_triceratops`, `friend_to_everyone`
-- [ ] Sea-Syncs: `zoomies`, `dino_stampede`
-- [ ] Enemies: `en_vine_golem`, `en_static_beetle`, `en_dart_frog`, `en_cable_snake`, `en_stone_attendant`
-- [ ] Bosses: `boss_rootbound_idol`
-- [ ] Items: `it_pearl_dew`
-- [ ] Gear: `fernheart_staff`, `ruin_crushers`, `lucky_amber`, `explorers_coat`, `gullrest_cutters`, `fernweave_robe`, `ceiba_plate`, `barkhide_harness`, `raptor_whistle`
-- [ ] Key items: `amber_focus`, `core_mistwood`
-- [ ] Ship upgrades: `ship_reef_keel`
+- [x] Characters: `kate`
+- [x] Looks: `kate_default`
+- [x] Abilities: `wild_call_monkeys`, `living_current`, `double_dash`, `ground_shaker`, `steady_ground`, `ribbon_call_star_sprite`, `keep_up`, `hi_there`, `amber_spark`, `dino_call_raptor`, `dino_call_triceratops`, `friend_to_everyone`
+- [x] Sea-Syncs: `zoomies`, `dino_stampede`
+- [x] Enemies: `en_vine_golem`, `en_static_beetle`, `en_dart_frog`, `en_cable_snake`, `en_stone_attendant`
+- [x] Bosses: `boss_rootbound_idol`
+- [x] Items: `it_pearl_dew`
+- [x] Gear: `fernheart_staff`, `ruin_crushers`, `lucky_amber`, `explorers_coat`, `gullrest_cutters`, `fernweave_robe`, `ceiba_plate`, `barkhide_harness`, `raptor_whistle`
+- [x] Key items: `amber_focus`, `core_mistwood`
+- [x] Ship upgrades: `ship_reef_keel`
 
 ### Music
 
-- [ ] `mus_mistwood`, `mus_temple`, `mus_fernhollow`, `mus_high_ceiba`, `mus_theme_kate`
+- [x] `mus_mistwood`, `mus_temple`, `mus_fernhollow`, `mus_high_ceiba`, `mus_theme_kate`
 
 ### Systems and work
 
-- [ ] Two-team dungeon: splitting the party in the temple
-- [ ] Befriending: Kate's way to end some battles
-- [ ] Rain and mist
-- [ ] Text for every beat, person, story state, shop and sign
-- [ ] Hall of Traps: dust tiles and Kate's footprints
-- [ ] Water wheels and mirrors that open the way for the other team
-- [ ] The basket lift from b10
-- [ ] Raptors: fetch, the right mango for each, and walking them home
+- [x] Two-team dungeon: splitting the party in the temple
+- [x] Befriending: Kate's way to end some battles
+- [x] Rain and mist
+- [x] Text for every beat, person, story state, shop and sign
+- [x] Hall of Traps: dust tiles and Kate's footprints
+- [x] Water wheels and mirrors that open the way for the other team
+- [x] The basket lift from b10
+- [x] Raptors: fetch, the right mango for each, and walking them home
 
 ## Milestone 4: Crownhaven Atoll
 

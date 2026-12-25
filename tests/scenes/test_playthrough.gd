@@ -118,9 +118,43 @@ func test_saves_from_milestone_2_go_on() -> void:
 		equal(player.world.map.id, old["map"], slot + " goes on where it was")
 		if slot == "slot_1":
 			await _through_the_undertow(player, false)
+		elif slot == "slot_2":
+			player.sail_to = "mistwood_isle"
+			await player.use("helm")
+			equal(player.world.map.id, "map_mistwood_landing", "the story goes on")
 		else:
-			await player.enter("hatch" if slot == "slot_2" else "to_berth")
-			equal(player.world.map.id, "map_windrunner_cabin" if slot == "slot_2" else "map_windrunner_berth", slot + " walks on")
+			await player.enter("to_berth")
+			equal(player.world.map.id, "map_windrunner_berth", slot + " walks on")
+		equal(player.problems, PackedStringArray(), slot)
+		player.queue_free()
+		await tree.process_frame
+
+
+## Saves that milestone 3 wrote: with two teams in the middle of the temple, and at the end without and
+## with every quest.
+func test_saves_from_milestone_3_go_on() -> void:
+	for slot: String in ["slot_1", "slot_2", "slot_3"]:
+		var old := SaveFile.read("res://tests/saves/milestone_3", slot)
+		var was := GameSession.save_dir
+		GameSession.save_dir = "res://tests/saves/milestone_3"
+		check(GameSession.load_save(slot), slot + " loads")
+		GameSession.save_dir = was
+		equal(GameSession.map, old["map"], slot + " is where it was")
+		equal(GameSession.bag.marks, int(old["bag"]["marks"]), slot + " has its marks")
+		equal(GameSession.flags.size(), (old["flags"] as Array).size(), slot + " has its flags")
+		equal(GameSession.party.members.size(), 7, slot + " has everybody")
+		for i: int in 7:
+			equal(GameSession.party.members[i].level, int(old["party"][i]["level"]), slot + " has their levels")
+		equal(GameSession.party.is_split(), slot == "slot_1", slot + " has its teams")
+		var player := show(ScriptedPlayer.new()) as ScriptedPlayer
+		await player.begin()
+		equal(player.world.map.id, old["map"], slot + " goes on where it was")
+		if slot == "slot_1":
+			await _to_the_mural(player, false)
+			await _to_the_reef_keel(player, false)
+		else:
+			await player.enter("hatch")
+			equal(player.world.map.id, "map_windrunner_cabin", slot + " walks on")
 		equal(player.problems, PackedStringArray(), slot)
 		player.queue_free()
 		await tree.process_frame
@@ -551,6 +585,11 @@ func _two_teams(player: ScriptedPlayer, everything: bool) -> void:
 	await player.use("pads_left")
 	await player.use("wheel_2")
 	await player.change_team()
+	await _to_the_mural(player, everything)
+
+
+## The second half of the temple, from Kate's team in the Right Hand on.
+func _to_the_mural(player: ScriptedPlayer, everything: bool) -> void:
 	await _turn(player, "mirror_2", 2)
 	if everything:
 		await player.use("ch_mw_04")

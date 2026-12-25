@@ -109,7 +109,6 @@ Each has a `.json` with `frame` and, where it has more than one row, `states`.
 | `enemies/miniboss_magpie_awning` | 64x40 | whole, marked, torn |
 | `enemies/boss_crane_colossus_hook` | 32x96 | idle, reach, hold, hurt, broken |
 | `enemies/boss_crane_colossus_cargo` | 32x32 | crate, barrel, anchor, broken |
-
 | `props/raptor_family` | 24x24 | for each of `biscuit`, `crumb`, `toast`: `_chew`, `_sit`, `_happy`, `_tail_up`, `_tail_twitch`, `_tail_curl`, `_eat`; facing left |
 | `props/raptor_mother` | 64x64 | idle, bow, nuzzle; facing left |
 | `props/stick` | 16x16 | fly, lie |
@@ -117,6 +116,7 @@ Each has a `.json` with `frame` and, where it has more than one row, `states`.
 | `ui/throw_mark` | 24x16 | one row, 2 frames |
 | `enemies/boss_rootbound_idol` | 128x112 | five looks of four rows (idle, attack, hurt, defeat): with its arms, wrapped in vines, without them, open palm raised, bowed with its guard down |
 | `enemies/boss_rootbound_idol_left_arm`, `_right_arm` | 64x96 | idle, attack, fallen, growing |
+| `enemies/field_boss_rootbound_idol` | 48x48 | idle, freed: before the fight, and in flower after it |
 
 `people/raptor_*` and `people/dino_professor` are laid out like villagers, in 24x24: they walk.
 
