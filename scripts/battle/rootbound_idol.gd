@@ -8,7 +8,7 @@ extends BossScript
 ## struck back; when everybody waits, it bows, lowers its guard and lets the vines go. So a party without
 ## fire, wind or magic power can win too.
 
-const ARM_HP: int = 190
+const ARM_HP: int = 155
 const ARM_ARMOR: int = 16
 const ARM_PACE: float = 0.65
 const ARMS: Dictionary[String, Vector2] = {"left_arm": Vector2(146, 164), "right_arm": Vector2(38, 140)}
@@ -19,9 +19,9 @@ const GROWS_BACK_IN: int = 3
 ## Turns of the body for which it lies open.
 const OPEN_FOR: int = 3
 const PACE: float = 0.5
-const SLAM_POWER: int = 72
-const ROOTS_POWER: int = 54
-const FIST_POWER: int = 130
+const SLAM_POWER: int = 68
+const ROOTS_POWER: int = 51
+const FIST_POWER: int = 122
 const HEAL_PERCENT: int = 5
 const VINES_AGAIN_AFTER: int = 3
 const PALM_EVERY: int = 4

@@ -317,6 +317,7 @@ if core_mistwood_awake
 event trail_beetles_before
 on look map_mistwood_trail beetle_hole
   say - - *Holes in the ground, as big as a fist. They hum, all on one note, and the note is a little too high. The hair on Ellie's arm stands up.*
+  say - - *Somebody has laid a green leaf over one of them. That one is quiet.*
 
 event trail_hollow_tree_after
 on look map_mistwood_trail hollow_tree

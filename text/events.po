@@ -1258,6 +1258,9 @@ msgstr "*Holes in the ground, as big as a fist. From inside comes a low hum, lik
 msgid "trail_beetles_before.1"
 msgstr "*Holes in the ground, as big as a fist. They hum, all on one note, and the note is a little too high. The hair on Ellie's arm stands up.*"
 
+msgid "trail_beetles_before.2"
+msgstr "*Somebody has laid a green leaf over one of them. That one is quiet.*"
+
 msgid "trail_hollow_tree_after.1"
 msgstr "*A hollow in an old tree, about as deep as an arm. A few very small scraps of paper are caught in the moss. There is not a whole word on any of them.*"
 
@@ -1748,24 +1751,27 @@ msgid "bram_before.3"
 msgstr "It's the beetles. They chew, they charge up, they sit there and hum. There's a break by the temple stair and I've been *meaning* to... Hold this end."
 
 msgid "bram_before.4"
-msgstr "Ow. There. That's the stair cable mended. You can get up to the temple now, if that's the sort of thing you want."
+msgstr "Ow. See? Squash one by hand and *everybody* gets a bit. They don't mind a leaf, though. Odd little things."
 
 msgid "bram_before.5"
-msgstr "You've got something on your eyebrow."
+msgstr "There. That's the stair cable mended. You can get up to the temple now, if that's the sort of thing you want."
 
 msgid "bram_before.6"
-msgstr "What?"
+msgstr "You've got something on your eyebrow."
 
 msgid "bram_before.7"
-msgstr "A bit less eyebrow."
+msgstr "What?"
 
 msgid "bram_before.8"
-msgstr "It's sparks or it's Kate. On Tuesdays it's both."
+msgstr "A bit less eyebrow."
 
 msgid "bram_before.9"
-msgstr "Who's Kate?"
+msgstr "It's sparks or it's Kate. On Tuesdays it's both."
 
 msgid "bram_before.10"
+msgstr "Who's Kate?"
+
+msgid "bram_before.11"
 msgstr "Oh, you'll hear her before you see her."
 
 msgid "bram_sparking.1"

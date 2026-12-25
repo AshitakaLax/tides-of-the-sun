@@ -49,7 +49,8 @@ if !used:cable_mended
   say npc_bram - It's the beetles. They chew, they charge up, they sit there and hum. There's a break by the temple stair and I've been *meaning* to... Hold this end.
   sound element_static
   effect en_static_beetle 16 25
-  say npc_bram - Ow. There. That's the stair cable mended. You can get up to the temple now, if that's the sort of thing you want.
+  say npc_bram - Ow. See? Squash one by hand and *everybody* gets a bit. They don't mind a leaf, though. Odd little things.
+  say npc_bram - There. That's the stair cable mended. You can get up to the temple now, if that's the sort of thing you want.
   say corin crooked_grin You've got something on your eyebrow.
   say npc_bram - What?
   say corin crooked_grin A bit less eyebrow.

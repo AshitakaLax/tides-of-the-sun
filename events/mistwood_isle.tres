@@ -798,7 +798,7 @@ steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "trail_beet
 script = ExtResource("2")
 id = "trail_beetles_before"
 on = "look map_mistwood_trail beetle_hole"
-steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "trail_beetles_before.1")])
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "trail_beetles_before.1"), PackedStringArray("say", "-", "-", "trail_beetles_before.2")])
 
 [sub_resource type="Resource" id="125"]
 script = ExtResource("2")
@@ -1547,7 +1547,7 @@ script = ExtResource("2")
 id = "bram_before"
 on = "talk npc_bram"
 condition = "!used:cable_mended"
-steps = Array[PackedStringArray]([PackedStringArray("use", "cable_mended"), PackedStringArray("say", "npc_bram", "-", "bram_before.1"), PackedStringArray("say", "ellie", "worried", "bram_before.2"), PackedStringArray("say", "npc_bram", "-", "bram_before.3"), PackedStringArray("sound", "element_static"), PackedStringArray("effect", "en_static_beetle", "16", "25"), PackedStringArray("say", "npc_bram", "-", "bram_before.4"), PackedStringArray("say", "corin", "crooked_grin", "bram_before.5"), PackedStringArray("say", "npc_bram", "-", "bram_before.6"), PackedStringArray("say", "corin", "crooked_grin", "bram_before.7"), PackedStringArray("say", "npc_bram", "-", "bram_before.8"), PackedStringArray("say", "tessa", "neutral", "bram_before.9"), PackedStringArray("say", "npc_bram", "-", "bram_before.10")])
+steps = Array[PackedStringArray]([PackedStringArray("use", "cable_mended"), PackedStringArray("say", "npc_bram", "-", "bram_before.1"), PackedStringArray("say", "ellie", "worried", "bram_before.2"), PackedStringArray("say", "npc_bram", "-", "bram_before.3"), PackedStringArray("sound", "element_static"), PackedStringArray("effect", "en_static_beetle", "16", "25"), PackedStringArray("say", "npc_bram", "-", "bram_before.4"), PackedStringArray("say", "npc_bram", "-", "bram_before.5"), PackedStringArray("say", "corin", "crooked_grin", "bram_before.6"), PackedStringArray("say", "npc_bram", "-", "bram_before.7"), PackedStringArray("say", "corin", "crooked_grin", "bram_before.8"), PackedStringArray("say", "npc_bram", "-", "bram_before.9"), PackedStringArray("say", "tessa", "neutral", "bram_before.10"), PackedStringArray("say", "npc_bram", "-", "bram_before.11")])
 
 [sub_resource type="Resource" id="245"]
 script = ExtResource("2")
