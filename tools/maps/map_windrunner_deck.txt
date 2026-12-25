@@ -134,3 +134,4 @@ person tessa 31 10 right if=bench:tessa
 person caelen 19 5 down if=bench:caelen
 person sophie 14 11 right if=bench:sophie
 person champ 33 6 right if=bench:champ
+person kate 30 9 left if=bench:kate

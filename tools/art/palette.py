@@ -304,15 +304,66 @@ _add(MISTWOOD)
 
 
 # Colors that belong to one group of Mistwood's pictures only.
-KATE: dict[str, list[str]] = {}
+KATE: dict[str, list[str]] = {
+    "hair_gold": ["#6a4024", "#b3823c", "#dcb565", "#f5dc8e", "#fef4c8"],  # anchor: base
+    "coat": ["#4a1a22", "#8f3527", "#c4512c", "#e98549"],  # anchor: base
+    "tan_cuff": ["#523629", "#956c45", "#c79a62", "#e8c891"],  # anchor: base
+    "sweater": ["#6b5a56", "#c3b195", "#efe6d2", "#fffbee"],  # anchor: base
+    "cargo": ["#2a2f25", "#484b2f", "#66683c", "#8f915a"],  # anchor: base
+    "hiking_boot": ["#22171d", "#46322a", "#654a3b", "#916f55"],  # anchor: shade
+    "backpack": ["#2c1a20", "#4f3227", "#764a30", "#a9754a"],
+    "raptor": ["#153f42", "#297167", "#3f9f8a", "#7fd0ae", "#d2f4d8"],  # anchor: base
+}
 _add(KATE)
-MISTWOOD_PEOPLE: dict[str, list[str]] = {}
+MISTWOOD_PEOPLE: dict[str, list[str]] = {
+    "hair_dark": ["#1f1620", "#36272f", "#4f3b41", "#785c5c"],
+    "hair_silver": ["#3c3a4c", "#74758b", "#a3a5b5", "#d2d4da"],
+    # The dinosaurs of the Mossy Valley.
+    "raptor_teal": ["#123a42", "#1f7a76", "#36ab98", "#82dfb8"],
+    "raptor_crest": ["#1a2c5a", "#22609a", "#3f8fd0", "#8fc8ea"],
+    "raptor_sand": ["#5f4028", "#b98a4e", "#e3bf78", "#f9e6ac"],
+    "raptor_toast": ["#3f1d1e", "#8a3f2e", "#c06942", "#e8a26c"],
+    "raptor_dam": ["#1e2d33", "#3d5c5a", "#628c7c", "#a0c4a6"],
+    "raptor_dam_far": ["#1e2d33", "#2f4749", "#476a64", "#5b8276"],
+    "raptor_belly": ["#6a5a56", "#cbbf9c", "#f3ebce", "#fffbea"],
+    "trike_blue": ["#26324f", "#4f6a94", "#7b9ac0", "#b6cde2"],
+    "trike_frill": ["#33345a", "#6a6fa3", "#94a3cc", "#c3cfe8"],
+}
 _add(MISTWOOD_PEOPLE)
-MISTWOOD_ENEMIES: dict[str, list[str]] = {}
+MISTWOOD_ENEMIES: dict[str, list[str]] = {
+    "root_bark": ["#2c1c26", "#5a3a36", "#875d44", "#b5895e", "#dcbb88"],
+    "root_ill": ["#2d2442", "#5b5180", "#9086b4", "#c3bbdc", "#f0ecfa"],  # the Static in the tips of roots
+    "root_grey": ["#2c1c26", "#58504e", "#827a72", "#aaa296", "#cfc8ba"],
+    "root_far": ["#251a28", "#49323a", "#6c4b42", "#8f6c52", "#b08f6c"],
+    "root_ill_far": ["#2a2240", "#4c446c", "#756b98", "#a097bc", "#cdc6e0"],
+    "vine_thick": ["#143a30", "#2a7a3e", "#4aa84a", "#8ad65c", "#d6f59a"],
+    "sunhat": ["#2b4a2c", "#5d8a35", "#93b83f", "#c9da62", "#f1f3a6"],
+    "beetle": ["#1a1846", "#2c3c94", "#4668d6", "#7fb4f4", "#e4f6ff"],
+    "beetle_sheen": ["#3a184f", "#7d3096", "#b956bf", "#ea9bdc", "#ffe6fb"],
+    "frog_gold": ["#5e2a14", "#c56a1c", "#f7a82c", "#ffd75c", "#fff6c0"],
+    "frog_blue": ["#17255c", "#2a4bb0", "#4179e0", "#83b8f8", "#e0f2ff"],
+    "sheath": ["#1b2034", "#38425c", "#586884", "#8a9cb4", "#cfdbe4"],
+}
 _add(MISTWOOD_ENEMIES)
-MISTWOOD_EFFECTS: dict[str, list[str]] = {}
+MISTWOOD_EFFECTS: dict[str, list[str]] = {
+    "monkey": ["#3a2222", "#714630", "#a06b42", "#cb975c"],
+}
 _add(MISTWOOD_EFFECTS)
-FOREST: dict[str, list[str]] = {}
+FOREST: dict[str, list[str]] = {
+    "jungle_floor": ["#1d4234", "#3d7640", "#528c46", "#6ea64f", "#a3c765"],
+    "moss_top": ["#2c4f31", "#5f8c42", "#7ca74a", "#98c052", "#c4dc72"],
+    "treetops": ["#0f2a24", "#173f2d", "#1f5b3a", "#337a45", "#62a553"],
+    "basalt": ["#20272d", "#38434a", "#535e60", "#7a867f", "#b4c4b8"],
+    "mist_sea": ["#12475a", "#1a5a70", "#216c80", "#3f93a0", "#b8e6e0"],
+    "mist_shallow": ["#1d6a72", "#2b8a8a", "#3fa79e", "#7accba", "#e0f8ea"],
+    "mist_deep": ["#44676a", "#638a87", "#83a8a1", "#a9c6bf", "#d8e8e2"],
+    "ceiba_leaf": ["#17392c", "#2a6a3f", "#42904a", "#72b556", "#b4dc72"],
+    "fig_leaf": ["#112f2a", "#1c5138", "#2d7143", "#529a51", "#93c866"],
+    "fern_leaf": ["#17402f", "#2f7340", "#4b9a49", "#7fc45c", "#cdea8c"],
+    "cloud_leaf": ["#1c3b3a", "#2f6355", "#4d8a69", "#86b88a", "#cbe4b8"],
+    "vine": ["#173a2c", "#2d6a3a", "#4c9440", "#82bb55", "#c4dc72"],
+    "ceiba_bark": ["#363a3a", "#696b5f", "#92927c", "#bab99a", "#dedcbd"],
+}
 _add(FOREST)
 FERNHOLLOW: dict[str, list[str]] = {}
 _add(FERNHOLLOW)
@@ -327,9 +378,25 @@ HIGH_CEIBA: dict[str, list[str]] = {
     "dry_bed": ["#4a4440", "#8b7f68", "#b0a382", "#c9bd9a", "#e5dcbc"],
 }
 _add(HIGH_CEIBA)
-TEMPLE: dict[str, list[str]] = {}
+TEMPLE: dict[str, list[str]] = {
+    "slab": ["#514a41", "#867c67", "#afa68b", "#c9c1a1", "#ebe4c8"],
+    "carved": ["#35363a", "#5f6057", "#85826f", "#a9a48a", "#d3ceb0"],
+    "temple_top": ["#0e1916", "#16241f", "#1f3329", "#2d4a38", "#4c7048"],
+    "temple_pit": ["#0a1718", "#112425", "#193332", "#254a43", "#3c6b5c"],
+    "clear_water": ["#12484f", "#1f6d70", "#2d8a86", "#55b0a1", "#c9f0df"],
+    "clear_shallow": ["#1f6d70", "#3b9c93", "#62bfac", "#96dcc6", "#e6fbee"],
+    "well_amber": ["#6e3418", "#a45a1c", "#c67a26", "#eda136", "#ffcb69"],
+}
 _add(TEMPLE)
-MISTWOOD_ROOMS: dict[str, list[str]] = {}
+MISTWOOD_ROOMS: dict[str, list[str]] = {
+    "room_shade": ["#0f1a18", "#1b2a24", "#2c4035", "#47604d"],  # the tops of the walls, darker than any room
+    "bamboo": ["#47492a", "#8c8f47", "#bdb95f", "#e0d98c", "#f8f4c8"],
+    "split_bamboo": ["#6a5535", "#b19763", "#cfb87d", "#dfcd97", "#f0e4b8"],
+    "worn_stone": ["#4a514b", "#878c79", "#a5a992", "#bcbfa7", "#d9dbc6"],
+    "tree_wall": ["#4a2923", "#874f36", "#b3734a", "#d4975f", "#efc48c"],
+    "tree_floor": ["#6d4630", "#ba8d5e", "#d6b07c", "#e5c797", "#f4dfb8"],
+    "canopy_light": ["#2a6650", "#63b06f", "#a5da88", "#d9f2b0", "#f8fddb"],
+}
 _add(MISTWOOD_ROOMS)
 MISTWOOD_SCENERY: dict[str, list[str]] = {}
 _add(MISTWOOD_SCENERY)

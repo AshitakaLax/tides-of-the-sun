@@ -4,6 +4,7 @@ extends TestCase
 
 const MapText := preload("res://tools/maps/map_text.gd")
 const HOME: Array = ["b01", "b02", "b03", "b04", "b05"]
+const SAILING: Array = ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08"]
 ## The states of the story as finished beats, quest steps and used things.
 const MOMENTS: Array[Dictionary] = [
 	{"name": "before the Static", "beats": []},
@@ -35,6 +36,14 @@ const MOMENTS: Array[Dictionary] = [
 	{"name": "after b08, all quests", "beats": HOME + ["b06", "b07", "b08"], "used": ["lanterns_proud"],
 			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5, "sq_great_canopy_race": 4,
 			"sq_clockwork_parrot_chorus": 5}},
+	{"name": "after b09", "beats": SAILING + ["b09"], "used": ["cable_mended"], "dials": {"ship_at": 3}},
+	{"name": "before the farewell supper", "beats": SAILING + ["b09", "b10"], "dials": {"ship_at": 3}},
+	{"name": "after b10", "beats": SAILING + ["b09", "b10"], "used": ["supper"], "dials": {"ship_at": 3}},
+	{"name": "walking the raptors home", "beats": SAILING + ["b09", "b10"], "used": ["supper"],
+			"quests": {"sq_dino_sitting_duty": 3}},
+	{"name": "after b10, all quests", "beats": SAILING + ["b09", "b10"], "used": ["supper"],
+			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5, "sq_great_canopy_race": 4,
+			"sq_clockwork_parrot_chorus": 5, "sq_dino_sitting_duty": 5}},
 ]
 
 var _known: Dictionary[String, Array] = {}
@@ -68,8 +77,13 @@ func _check_start(event: StoryEvent, at: String) -> void:
 					fights.append("%s@%d,%d" % [thing["name"], thing["area"].position.x, thing["area"].position.y])
 			check(fights.has(words[2]), at + "no fight is there: " + event.on)
 		"talk":
-			check(Content.has("npcs", words[1]) or CastArt.is_cast(words[1]) or words[1].begins_with("villager_"),
+			check(Content.has("npcs", words[1]) or CastArt.is_cast(words[1]) or CastArt.name_of(words[1]) != "speaker." + words[1],
 					at + event.on)
+		"greet":
+			check(Content.has("enemies", words[1]), at + event.on)
+			check(event.steps.any(func(step: PackedStringArray) -> bool: return step[0] == "befriend"), at + "nobody makes friends")
+		"trap":
+			check(Content.has("maps", words[1]), at + event.on)
 
 
 func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String) -> void:
@@ -112,6 +126,13 @@ func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String)
 				check(Content.has("characters", who), at + who)
 		"chart":
 			check(labels.has(word), at + "label " + word)
+		"split":
+			check(labels.has(step[3]), at + "label " + step[3])
+			check(_thing_names(word).has(step[2]), at + "spawn " + step[2])
+		"fetch":
+			check(labels.has(step[6]), at + "label " + step[6])
+		"picture":
+			check(word == "-" or ResourceLoader.exists("res://assets/story/%s.png" % word), at + "picture " + word)
 		"notes":
 			check(labels.has(step[2]), at + "label " + step[2])
 			for note: String in word:

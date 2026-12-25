@@ -1,0 +1,363 @@
+// What the people of Mistwood Isle say, for each state of the story up to the end of b10.
+// The first event that fits is played, so special cases stand above general ones. The lines of the
+// quest are in quests.txt and those of the story in b09.txt and b10.txt, which are read before this file.
+//
+//   sparking  before Kate joins (b09)
+//   with her  from there until the core is lent (b10)
+//   cured     after that; charmed once the baby raptors are home
+
+// ===== Fernhollow ==========================================================================
+
+// ----- Papa Joss -----
+
+event joss_before
+on talk papa_joss
+if !kate_joined
+  say papa_joss - Sit, sit. Mind the volcanoes, they're still wet. You'll have come about the voice.
+  say ellie worried We heard somebody in the temple. Is she in trouble?
+  say papa_joss - Oh, always. It's never been *serious* trouble. She was born asking what the ceiling was for.
+  say papa_joss - She's in the Hall, I should think, up past the Fern Trail. Follow the noise. When it stops to breathe, follow the mango skins.
+
+event joss_with_her
+on talk papa_joss
+if !core_mistwood_lent
+  say papa_joss - Two conditions, little storm. Say them back to me.
+  say kate neutral A letter from every port. I sleep next to Sophie. And I don't pat anything with more teeth than me, unless it says yes.
+  say papa_joss - That's three.
+  say kate eyes_shut_laugh The last one's mine!
+
+event joss_reef
+on talk papa_joss
+if ship_reef_keel
+  say papa_joss - Four hundred drawings on that wall, and I'll be looking at every one of them. When you see the real one, notice what I got wrong.
+  say kate neutral You didn't draw them, Papa Joss. *I* did.
+  say papa_joss - And who held the lamp?
+
+event joss_cured
+on talk papa_joss
+  say papa_joss - She'll talk the whole way there and the whole way back. I would like you to know that you are allowed to say "in a minute, Kate." It works for very nearly a minute.
+  say papa_joss - But listen now and then. She's right more often than is comfortable.
+
+// ----- Bram -----
+
+event bram_before
+on talk npc_bram
+if !used:cable_mended
+  use cable_mended
+  say npc_bram - Don't touch that. Or that. That one *looks* dead, and it's waiting.
+  say ellie worried The cables... they feel wrong. Like a tooth.
+  say npc_bram - It's the beetles. They chew, they charge up, they sit there and hum. There's a break by the temple stair and I've been *meaning* to... Hold this end.
+  sound element_static
+  effect en_static_beetle 16 25
+  say npc_bram - Ow. There. That's the stair cable mended. You can get up to the temple now, if that's the sort of thing you want.
+  say corin crooked_grin You've got something on your eyebrow.
+  say npc_bram - What?
+  say corin crooked_grin A bit less eyebrow.
+  say npc_bram - It's sparks or it's Kate. On Tuesdays it's both.
+  say tessa neutral Who's Kate?
+  say npc_bram - Oh, you'll hear her before you see her.
+
+event bram_sparking
+on talk npc_bram
+if !kate_joined
+  say npc_bram - It's sparks or it's Kate. On Tuesdays it's both.
+  say ellie neutral What day is it today?
+  say npc_bram - *Look* at me.
+
+event bram_with_her
+on talk npc_bram
+if !core_mistwood_lent
+  say npc_bram - You found her, then. And you're... taking her *along*.
+  say npc_bram - I want one quiet week. I've wanted it for nine years. Now I'm going to get it, and I shall hate it, won't I?
+  say kate eyes_shut_laugh I'll come back, Bram! I'll bring you a *bigger* spark!
+
+event bram_charmed
+on talk npc_bram
+if sq_dino_sitting_duty_done
+  say npc_bram - They come to supper now. All three. They sit under my chair, because I'm the warm one.
+  say npc_bram - Haven't chewed a cable since. I left one out for them. An old one. It's not a *present*. It's a decoy.
+
+event bram_cured
+on talk npc_bram
+  say npc_bram - Steady as you like. Every lamp. I walked round twice last night with nothing to mend.
+  say npc_bram - Didn't know what to do with my hands. Learned a card trick. It's not a good one.
+
+// ----- Mattie Plum -----
+
+event mattie_before
+on talk npc_mattie_plum
+if !kate_joined
+  say npc_mattie_plum - Handsome crew. Sit. No, *you* sit by *me*, big fellow.
+  say caelen embarrassed *Caelen looks behind him. There is nobody behind him.*
+  say npc_mattie_plum - Pot's half cold and half the green won't come down off their porches. They just say "it's fine, Mattie." It's *stew*. It has never once been "fine".
+  say tessa neutral We heard someone talking. Up in the trees.
+  say npc_mattie_plum - Kate! Oh, you'll hear her before you see her, sugar.
+
+event mattie_with_her
+on talk npc_mattie_plum
+if !core_mistwood_lent
+  say npc_mattie_plum - A story pays for a bowl here, and a good one pays for two. That child has had credit since she was four.
+  say kate eyes_shut_laugh I'm on bowl *nine hundred!*
+
+event mattie_bottle
+on talk npc_mattie_plum
+if ship_reef_keel,!used:mattie_said
+  use mattie_said
+  say npc_mattie_plum - Port Brass, was it? I knew a sailor from down that way. Fifty years back. He was going to ask me something.
+  say npc_mattie_plum - He went red, and then he went to sea. If you ever meet him, handsome, tell him the answer hasn't changed.
+  say ellie neutral What *was* the question?
+  say npc_mattie_plum - If I knew that, sugar, I'd have shouted it down the beach after him.
+
+event mattie_cured
+on talk npc_mattie_plum
+  say npc_mattie_plum - Handsome crew. Sit. No, *you* sit by *me*, big fellow.
+  say corin crooked_grin *Corin takes the seat. She has already filled the bowl.* I've a story about a man called Gus and a fish.
+  say npc_mattie_plum - Is it true?
+  say corin crooked_grin The fish is.
+
+// ----- Twig and Bean -----
+
+event twins_before
+on talk npc_twig_and_bean
+if !kate_joined
+  say npc_twig_and_bean - She said she'd be back in five minutes.
+  say npc_twig_and_bean - That was *yesterday*.
+  say npc_twig_and_bean - We're not worried. We're *resting*.
+  say ellie neutral Where did she go?
+  say npc_twig_and_bean - Oh, you'll hear her before you see her.
+
+event twins_with_her
+on talk npc_twig_and_bean
+if !core_mistwood_lent
+  say npc_twig_and_bean - You're really going? On a ship? For *ages?*
+  say kate neutral I'll tell you all of it! Every single bit! In order!
+  say npc_twig_and_bean - ...How long is ages, exactly?
+  say npc_twig_and_bean - We could have a turn at talking.
+  say npc_twig_and_bean - What do we *say?*
+
+event twins_reef
+on talk npc_twig_and_bean
+if ship_reef_keel
+  say npc_twig_and_bean - It's so quiet.
+  say npc_twig_and_bean - Give it back.
+  say kate amazed But I'm right *here!*
+  say npc_twig_and_bean - ...It's so loud.
+  say npc_twig_and_bean - You can keep it a bit longer.
+
+event twins_cured
+on talk npc_twig_and_bean
+  say npc_twig_and_bean - We saw the light come on in the temple. All of it. All at once.
+  say npc_twig_and_bean - Was that Kate?
+  say ellie bright_smile She hugged it.
+  say npc_twig_and_bean - Yes. She does that.
+
+// ----- Sorrel -----
+
+event sorrel_first
+on talk npc_sorrel
+if !used:sorrel_met
+  use sorrel_met
+  say npc_sorrel - Ssh. The lower shelf is asleep. *There, there, small ones. It's only customers.*
+  if sq_great_canopy_race_done pollen
+  if core_mistwood_lent shop
+  say npc_sorrel - The clinic has six people in it who say they feel fine. I'd rather they said *ow*. One can do something about an ow.
+  jump shop
+  label pollen
+  say npc_sorrel - You're from the race! The brass-pollen came on the ferry with a note. "Upright, unbroken, early."
+  say npc_sorrel - It went to the small ones on the green, for the coughing, and one spoon of it to old Hanno. They all breathed right through the night. I thought that you should know who it was for.
+  say tessa teary It was just a *parcel*. I only thought about the running.
+  say npc_sorrel - Then think about Hanno. He snores. It's wonderful.
+  label shop
+  shop shop_fernhollow_seedhouse
+  say npc_sorrel - Water it on Thursdays. Whatever it is.
+
+event sorrel_before
+on talk npc_sorrel
+if !core_mistwood_lent
+  say npc_sorrel - Quietly, please. The bean on the left is having a difficult morning.
+  shop shop_fernhollow_seedhouse
+  say npc_sorrel - Mind the ferns on your way out. They mind *you*.
+
+event sorrel_cured
+on talk npc_sorrel
+  say npc_sorrel - Everything has grown four fingers since Tuesday. I have had to raise the ceiling.
+  shop shop_fernhollow_seedhouse
+  say npc_sorrel - Water it on Thursdays. Whatever it is.
+
+// ----- Oriel -----
+
+event oriel_first
+on talk npc_oriel
+if !used:oriel_met
+  use oriel_met
+  say npc_oriel - *The innkeeper is standing very straight behind the desk, with both eyes shut.*
+  say npc_oriel - ...no thank you, I've already got a badger...
+  say champ alert_ears *Champ puts his nose into the innkeeper's hand.*
+  say npc_oriel - Oh! Hello. Was I here all the time? Good. Last week I was on the *roof*.
+  call inn_offer
+
+event oriel
+on talk npc_oriel
+if !core_mistwood_lent
+  say npc_oriel - Welcome to the Low Branch. If you wake up and I'm walking past the window, please don't shout. We're in a tree.
+  call inn_offer
+
+event oriel_cured
+on talk npc_oriel
+  say npc_oriel - They're putting up a railing! Bram had a quiet evening and a lot of spare cable. I've already leaned on it. Twice. *Awake*.
+  call inn_offer
+
+event inn_offer
+on call
+  ask npc_oriel - A bed's eighty marks. It sways a little, so the first night's always about boats.
+  option stay Stay the night (80 marks)
+  option leave Not tonight
+  label leave
+  say npc_oriel - Sleep well, wherever you do it. I do.
+  end
+  label stay
+  if !marks:80 poor
+  pay 80
+  inn fernhollow
+  say npc_oriel - Good morning! Did I come through in the night? There's a candlestick in the corridor, and I don't own a candlestick.
+  end
+  label poor
+  say npc_oriel - Oh, you're short. Then there's the deck of your ship, and the stars are the same ones.
+
+// ===== High Ceiba ==========================================================================
+
+// ----- Amaro -----
+
+event amaro_busy
+on talk keeper_amaro
+if !core_mistwood_lent
+  say keeper_amaro - People want it to be a prophecy. It's a maintenance record.
+
+event amaro_lent
+on talk keeper_amaro
+if ship_reef_keel
+  say keeper_amaro - Lent things come back with stories on them. That's most of the reason for lending.
+  say keeper_amaro - Off you go. My knees and I will be here.
+
+event amaro
+on talk keeper_amaro
+  say keeper_amaro - People want it to be a prophecy. It's a maintenance record. "Broken by us, on purpose, on a Wednesday. Please do not repair."
+  say ellie neutral It doesn't really say Wednesday.
+  say keeper_amaro - It says "the day after the drains". We've always done the drains on a Tuesday.
+
+// ----- Sefa -----
+
+event sefa_first
+on talk npc_little_sefa
+if !used:sefa_said
+  use sefa_said
+  say npc_little_sefa - I'm the youngest. So the meeting stops when *I* understand. It's a lot of work.
+  say caelen gentle_smile And do you? Understand?
+  say npc_little_sefa - I understand. No. Wait. ...Now I understand.
+  say kate amazed I want to be the youngest at a meeting!
+  say npc_little_sefa - You'd have to stop *talking*.
+  say kate thoughtful ...I'll think about it.
+
+event sefa
+on talk npc_little_sefa
+  say npc_little_sefa - You have to ask first. Even if nobody answers. *Especially* if nobody answers, because then you have to think about it yourself.
+
+// ----- Yara -----
+
+event yara_first
+on talk npc_yara
+if !used:yara_said
+  use yara_said
+  say npc_yara - You were *in there* when it woke. So? Did it hum before the light, or after? How many turns in the spiral?
+  say ellie neutral It was warm. And Kate was hugging it.
+  say npc_yara - "Warm." Four hundred years of keepers, and everybody writes down "warm".
+  say tessa proud It hummed *first*. One low, two high. The spiral turned left. I counted eleven.
+  say npc_yara - ...Would you like a job?
+
+event yara
+on talk npc_yara
+  say npc_yara - Everyone here can tell you *why* they broke it. Nobody can tell me *how*. You don't just drop a thing like that on the floor.
+  say npc_yara - I've mended every carving in the temple, and there isn't one crack that got there by accident.
+
+// ----- Ilan -----
+
+event ilan
+on talk npc_ilan
+  say npc_ilan - How long have you been walking? No, don't tell me in *hours*. Three showers? Four?
+  say corin crooked_grin About a drizzle and a half.
+  say npc_ilan - That's not far at all, then. Good rain this week. The old waterworks are grumbling, but the beans don't listen.
+
+// ----- Tomasa -----
+
+event tomasa_first
+on talk npc_old_tomasa
+if !used:tomasa_said
+  use tomasa_said
+  say npc_old_tomasa - Shoulders. *Shoulders*, young man. You're carrying that shield as if it were bad news.
+  say caelen startled *Caelen stands up straight. He is suddenly two fingers taller.*
+  say npc_old_tomasa - There. Now you may look at the cloth. It's lent if you're good, and sold if you're in a hurry.
+  shop shop_high_ceiba_tomasas_loom
+  say npc_old_tomasa - And if you go down by the lift: knees bent, back straight, and say thank you to the basket.
+
+event tomasa
+on talk npc_old_tomasa
+  say npc_old_tomasa - Knees bent, back straight, and say thank you to the basket. It has been going up and down since before your grandmother, and nobody ever *thanks* it.
+  shop shop_high_ceiba_tomasas_loom
+  say npc_old_tomasa - Chin up. No, *up*. Better.
+
+// ===== Whoever has no name =================================================================
+// i  a labeler with ferns on the hat     j  a child under a leaf      k  a climber with a lamp
+// l  a bald keeper with a broom          m  a gardener with a basket. These two live in High Ceiba.
+
+event quiet_i
+on talk villager_i
+if map:map_fernhollow,!core_mistwood_awake
+  say villager_i - It's fine. There's no need to label it.
+  say - - *A stack of empty labels lies beside the chair. The top one says "fern". It has been crossed out.*
+
+event quiet_j
+on talk villager_j
+if map:map_fernhollow,!core_mistwood_awake
+  say villager_j - I don't mind.
+  say ellie worried *A child who does not want to know anything. Ellie looks back at the cables. They flicker, and flicker.*
+
+event quiet_k
+on talk villager_k
+if map:map_fernhollow,!core_mistwood_awake
+  say villager_k - I was going up. Or down. It's the same tree.
+
+event hollow_i
+on talk villager_i
+if map:map_fernhollow
+  say villager_i - *Polypodium, Asplenium, Gerald.* That one is Gerald. He didn't fit any of the others.
+
+event hollow_j
+on talk villager_j
+if map:map_fernhollow
+  say villager_j - Why is it a *green*? Why isn't it a *round?* Why do you have two dogs? Is one of them spare?
+  say sophie side_eye *Sophie and Champ look at each other, to find out which.*
+
+event hollow_k
+on talk villager_k
+if map:map_fernhollow
+  say villager_k - I've been up every tree on this side. The best view's from Papa Joss's roof. Don't tell Papa Joss.
+
+event ceiba_i
+on talk villager_i
+  say villager_i - Fernhollow puts labels on everything. We tie *knots*. Theirs come off in the rain. Ours tell you who's had the ladder since spring.
+
+event ceiba_j
+on talk villager_j
+  say villager_j - If you walk slowly, it's a cloud. If you walk fast, it's *soup*.
+
+event ceiba_k
+on talk villager_k
+  say villager_k - I grease the lift. Tomasa thanks the basket. Between us, it's never fallen down.
+
+event ceiba_l
+on talk villager_l
+  say villager_l - Mondays the steps, Tuesdays the drains, Wednesdays the statues. People come up here to ask us about *mysteries*. I ask them whether they've wiped their feet.
+
+event ceiba_m
+on talk villager_m
+  say villager_m - You're the ones who woke it. My pumpkins turned round to look.

@@ -5,6 +5,8 @@ extends RefCounted
 
 const STEP: float = 0.1
 const MOST_SECONDS: float = 900.0
+## MP that whoever can strip the Idol's vines keeps for them.
+const VINES_AND_A_CURE: int = 24
 
 
 ## Plays to the end and returns the seconds it took. The result is in `battle.result`.
@@ -15,6 +17,8 @@ static func play(battle: Battle, heeds: bool = false) -> float:
 		var who := battle.chooser()
 		if who != null:
 			var command := choose(battle, who)
+			if heeds and battle.boss_look() == RootboundIdol.PALM and command.targets.any(func(one: Fighter) -> bool: return one.id == "boss_rootbound_idol"):
+				command = BattleCommand.make("defend", who)
 			if heeds and battle.boss_aim() == who and command.id != "tide_mend":
 				command = BattleCommand.make("defend", who)
 			var marked := battle.standing(battle.enemies).filter(func(one: Fighter) -> bool: return one.look == "marked")
@@ -43,13 +47,30 @@ static func choose(battle: Battle, who: Fighter) -> BattleCommand:
 			for item: String in ["it_mango", "it_pumpkin_loaf", "it_golden_mango"]:
 				if battle.items.get(item, 0) > 0:
 					return BattleCommand.make("item", who, [weakest], item)
+	var arms := everything.filter(func(one: Fighter) -> bool: return one.id.ends_with("_arm"))
+	if not arms.is_empty():
+		# The stronger one first, so that both fall together.
+		foes = [arms.reduce(func(a: Fighter, b: Fighter) -> Fighter: return b if b.hp > a.hp else a)]
 	if friends.any(func(one: Fighter) -> bool: return one.held_by != null):
 		foes = [friends.filter(func(one: Fighter) -> bool: return one.held_by != null)[0].held_by]
 	var target := _lowest(foes)
+	if target.id == "boss_rootbound_idol" and battle.boss_look() == RootboundIdol.VINES:
+		for strips: String in ["amber_spark", "wild_call_seabird"]:
+			if _can(battle, who, strips):
+				return BattleCommand.make("ability", who, [target], strips)
 	var sync := _best_sync(battle, who, target)
 	if sync != "":
 		return BattleCommand.make("sync", who, [target], sync)
+	if target.id == "boss_rootbound_idol" and ["kate", "ellie"].has(who.id) and who.mp < VINES_AND_A_CURE:
+		return BattleCommand.make("attack", who, [target])
 	match who.id:
+		"kate":
+			if _can(battle, who, "dino_call_triceratops") and friends.all(func(one: Fighter) -> bool: return one.shield == 0):
+				return BattleCommand.make("ability", who, friends, "dino_call_triceratops")
+			if _can(battle, who, "amber_spark") and (target.weak_to.has("fire") or not _can(battle, who, "dino_call_raptor")):
+				return BattleCommand.make("ability", who, [target], "amber_spark")
+			if _can(battle, who, "dino_call_raptor"):
+				return BattleCommand.make("ability", who, [target], "dino_call_raptor")
 		"ellie":
 			if _can(battle, who, "trade_wind") and foes.size() >= 3:
 				return BattleCommand.make("ability", who, foes, "trade_wind")

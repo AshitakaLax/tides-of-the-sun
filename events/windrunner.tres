@@ -7,25 +7,25 @@
 script = ExtResource("2")
 id = "camp"
 on = "look map_windrunner_deck brazier"
-steps = Array[PackedStringArray]([PackedStringArray("ask", "-", "-", "camp.1"), PackedStringArray("option", "camp", "camp.2"), PackedStringArray("option", "stay", "camp.3"), PackedStringArray("label", "stay"), PackedStringArray("end"), PackedStringArray("label", "camp"), PackedStringArray("fade", "out", "0.8"), PackedStringArray("turn", "camp", "1"), PackedStringArray("night", "1", "0"), PackedStringArray("place", "ellie", "15", "9", "right"), PackedStringArray("place", "champ", "15", "11", "right"), PackedStringArray("place", "sophie", "19", "11", "left"), PackedStringArray("place", "caelen", "19", "8", "left"), PackedStringArray("place", "tessa", "17", "7", "down"), PackedStringArray("place", "corin", "14", "7", "right"), PackedStringArray("camera", "17", "9", "0.1"), PackedStringArray("music", "mus_gullrest"), PackedStringArray("fade", "in", "0.8"), PackedStringArray("call", "camp_talk"), PackedStringArray("fade", "out", "1.0"), PackedStringArray("sound", "dogs_snore"), PackedStringArray("wait", "1.4"), PackedStringArray("rest"), PackedStringArray("respawn"), PackedStringArray("turn", "camp", "0"), PackedStringArray("turn", "night", "0"), PackedStringArray("night", "0", "0"), PackedStringArray("gather"), PackedStringArray("camera_home", "0.1"), PackedStringArray("fade", "in", "0.8")])
+steps = Array[PackedStringArray]([PackedStringArray("ask", "-", "-", "camp.1"), PackedStringArray("option", "camp", "camp.2"), PackedStringArray("option", "stay", "camp.3"), PackedStringArray("label", "stay"), PackedStringArray("end"), PackedStringArray("label", "camp"), PackedStringArray("fade", "out", "0.8"), PackedStringArray("turn", "camp", "1"), PackedStringArray("night", "1", "0"), PackedStringArray("place", "ellie", "15", "9", "right"), PackedStringArray("place", "champ", "15", "11", "right"), PackedStringArray("place", "sophie", "19", "11", "left"), PackedStringArray("place", "caelen", "19", "8", "left"), PackedStringArray("place", "tessa", "17", "7", "down"), PackedStringArray("place", "corin", "14", "7", "right"), PackedStringArray("if", "!kate_joined", "seated"), PackedStringArray("place", "kate", "20", "10", "left"), PackedStringArray("label", "seated"), PackedStringArray("camera", "17", "9", "0.1"), PackedStringArray("music", "mus_gullrest"), PackedStringArray("fade", "in", "0.8"), PackedStringArray("call", "camp_talk"), PackedStringArray("fade", "out", "1.0"), PackedStringArray("sound", "dogs_snore"), PackedStringArray("wait", "1.4"), PackedStringArray("rest"), PackedStringArray("respawn"), PackedStringArray("turn", "camp", "0"), PackedStringArray("turn", "night", "0"), PackedStringArray("night", "0", "0"), PackedStringArray("gather"), PackedStringArray("camera_home", "0.1"), PackedStringArray("fade", "in", "0.8")])
 
 [sub_resource type="Resource" id="4"]
 script = ExtResource("2")
 id = "camp_talk"
 on = "call"
-steps = Array[PackedStringArray]([PackedStringArray("if", "!used:camp_bunks", "bunks"), PackedStringArray("if", "!used:camp_late", "late"), PackedStringArray("if", "!used:camp_coin", "coin"), PackedStringArray("if", "!used:camp_ribbons", "ribbons"), PackedStringArray("if", "!used:camp_scared", "scared"), PackedStringArray("if", "!used:camp_dogs", "dogs"), PackedStringArray("say", "-", "-", "camp_talk.1"), PackedStringArray("if", "used:camp_quiet_last", "fish"), PackedStringArray("use", "camp_quiet_last"), PackedStringArray("say", "sophie", "asleep", "camp_talk.2"), PackedStringArray("end"), PackedStringArray("label", "fish"), PackedStringArray("say", "corin", "crooked_grin", "camp_talk.3"), PackedStringArray("say", "tessa", "pouting", "camp_talk.4"), PackedStringArray("end"), PackedStringArray("label", "bunks"), PackedStringArray("use", "camp_bunks"), PackedStringArray("say", "tessa", "huge_grin", "camp_talk.5"), PackedStringArray("say", "corin", "guarded", "camp_talk.6"), PackedStringArray("say", "tessa", "proud", "camp_talk.7"), PackedStringArray("say", "caelen", "neutral", "camp_talk.8"), PackedStringArray("say", "corin", "neutral", "camp_talk.9"), PackedStringArray("say", "champ", "tongue_out", "camp_talk.10"), PackedStringArray("say", "corin", "guarded", "camp_talk.11"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "-", "-", "camp_talk.12"), PackedStringArray("end"), PackedStringArray("label", "late"), PackedStringArray("use", "camp_late"), PackedStringArray("say", "tessa", "neutral", "camp_talk.13"), PackedStringArray("say", "ellie", "neutral", "camp_talk.14"), PackedStringArray("say", "tessa", "neutral", "camp_talk.15"), PackedStringArray("say", "ellie", "neutral", "camp_talk.16"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "tessa", "neutral", "camp_talk.17"), PackedStringArray("say", "ellie", "bright_smile", "camp_talk.18"), PackedStringArray("say", "tessa", "huge_grin", "camp_talk.19"), PackedStringArray("say", "caelen", "gentle_smile", "camp_talk.20"), PackedStringArray("end"), PackedStringArray("label", "coin"), PackedStringArray("use", "camp_coin"), PackedStringArray("sound", "coin"), PackedStringArray("say", "-", "-", "camp_talk.21"), PackedStringArray("say", "ellie", "neutral", "camp_talk.22"), PackedStringArray("say", "corin", "neutral", "camp_talk.23"), PackedStringArray("say", "ellie", "neutral", "camp_talk.24"), PackedStringArray("say", "corin", "crooked_grin", "camp_talk.25"), PackedStringArray("say", "ellie", "bright_smile", "camp_talk.26"), PackedStringArray("say", "corin", "neutral", "camp_talk.27"), PackedStringArray("say", "caelen", "neutral", "camp_talk.28"), PackedStringArray("say", "corin", "small_true_smile", "camp_talk.29"), PackedStringArray("end"), PackedStringArray("label", "ribbons"), PackedStringArray("use", "camp_ribbons"), PackedStringArray("say", "tessa", "huge_grin", "camp_talk.30"), PackedStringArray("act", "tessa", "ribbon_twirl", "1.0"), PackedStringArray("say", "tessa", "proud", "camp_talk.31"), PackedStringArray("say", "sophie", "big_grin", "camp_talk.32"), PackedStringArray("say", "tessa", "wink", "camp_talk.33"), PackedStringArray("say", "corin", "crooked_grin", "camp_talk.34"), PackedStringArray("say", "tessa", "determined", "camp_talk.35"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "corin", "guarded", "camp_talk.36"), PackedStringArray("end"), PackedStringArray("label", "scared"), PackedStringArray("use", "camp_scared"), PackedStringArray("sound", "hit_light"), PackedStringArray("say", "-", "-", "camp_talk.37"), PackedStringArray("say", "corin", "neutral", "camp_talk.38"), PackedStringArray("say", "caelen", "neutral", "camp_talk.39"), PackedStringArray("say", "corin", "crooked_grin", "camp_talk.40"), PackedStringArray("say", "caelen", "neutral", "camp_talk.41"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "corin", "guarded", "camp_talk.42"), PackedStringArray("say", "caelen", "gentle_smile", "camp_talk.43"), PackedStringArray("say", "corin", "guarded", "camp_talk.44"), PackedStringArray("say", "-", "-", "camp_talk.45"), PackedStringArray("end"), PackedStringArray("label", "dogs"), PackedStringArray("use", "camp_dogs"), PackedStringArray("say", "-", "-", "camp_talk.46"), PackedStringArray("say", "champ", "alert_ears", "camp_talk.47"), PackedStringArray("say", "sophie", "soft_eyes", "camp_talk.48")])
+steps = Array[PackedStringArray]([PackedStringArray("if", "!kate_joined", "six"), PackedStringArray("if", "!used:camp_names", "names"), PackedStringArray("if", "sun_key_legend,!used:camp_key", "key"), PackedStringArray("label", "six"), PackedStringArray("if", "!used:camp_bunks", "bunks"), PackedStringArray("if", "!used:camp_late", "late"), PackedStringArray("if", "!used:camp_coin", "coin"), PackedStringArray("if", "!used:camp_ribbons", "ribbons"), PackedStringArray("if", "!used:camp_scared", "scared"), PackedStringArray("if", "!used:camp_dogs", "dogs"), PackedStringArray("say", "-", "-", "camp_talk.1"), PackedStringArray("if", "used:camp_quiet_last", "fish"), PackedStringArray("use", "camp_quiet_last"), PackedStringArray("say", "sophie", "asleep", "camp_talk.2"), PackedStringArray("end"), PackedStringArray("label", "fish"), PackedStringArray("say", "corin", "crooked_grin", "camp_talk.3"), PackedStringArray("say", "tessa", "pouting", "camp_talk.4"), PackedStringArray("end"), PackedStringArray("label", "names"), PackedStringArray("use", "camp_names"), PackedStringArray("say", "kate", "neutral", "camp_talk.5"), PackedStringArray("say", "caelen", "neutral", "camp_talk.6"), PackedStringArray("say", "kate", "neutral", "camp_talk.7"), PackedStringArray("say", "caelen", "gentle_smile", "camp_talk.8"), PackedStringArray("say", "kate", "eyes_shut_laugh", "camp_talk.9"), PackedStringArray("say", "corin", "crooked_grin", "camp_talk.10"), PackedStringArray("say", "kate", "thoughtful", "camp_talk.11"), PackedStringArray("say", "caelen", "embarrassed", "camp_talk.12"), PackedStringArray("say", "-", "-", "camp_talk.13"), PackedStringArray("end"), PackedStringArray("label", "key"), PackedStringArray("use", "camp_key"), PackedStringArray("say", "tessa", "neutral", "camp_talk.14"), PackedStringArray("say", "kate", "neutral", "camp_talk.15"), PackedStringArray("say", "corin", "guarded", "camp_talk.16"), PackedStringArray("say", "kate", "neutral", "camp_talk.17"), PackedStringArray("say", "corin", "neutral", "camp_talk.18"), PackedStringArray("say", "kate", "thoughtful", "camp_talk.19"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "-", "-", "camp_talk.20"), PackedStringArray("say", "corin", "neutral", "camp_talk.21"), PackedStringArray("say", "sophie", "calm", "camp_talk.22"), PackedStringArray("end"), PackedStringArray("label", "bunks"), PackedStringArray("use", "camp_bunks"), PackedStringArray("say", "tessa", "huge_grin", "camp_talk.23"), PackedStringArray("say", "corin", "guarded", "camp_talk.24"), PackedStringArray("say", "tessa", "proud", "camp_talk.25"), PackedStringArray("say", "caelen", "neutral", "camp_talk.26"), PackedStringArray("say", "corin", "neutral", "camp_talk.27"), PackedStringArray("say", "champ", "tongue_out", "camp_talk.28"), PackedStringArray("say", "corin", "guarded", "camp_talk.29"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "-", "-", "camp_talk.30"), PackedStringArray("end"), PackedStringArray("label", "late"), PackedStringArray("use", "camp_late"), PackedStringArray("say", "tessa", "neutral", "camp_talk.31"), PackedStringArray("say", "ellie", "neutral", "camp_talk.32"), PackedStringArray("say", "tessa", "neutral", "camp_talk.33"), PackedStringArray("say", "ellie", "neutral", "camp_talk.34"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "tessa", "neutral", "camp_talk.35"), PackedStringArray("say", "ellie", "bright_smile", "camp_talk.36"), PackedStringArray("say", "tessa", "huge_grin", "camp_talk.37"), PackedStringArray("say", "caelen", "gentle_smile", "camp_talk.38"), PackedStringArray("end"), PackedStringArray("label", "coin"), PackedStringArray("use", "camp_coin"), PackedStringArray("sound", "coin"), PackedStringArray("say", "-", "-", "camp_talk.39"), PackedStringArray("say", "ellie", "neutral", "camp_talk.40"), PackedStringArray("say", "corin", "neutral", "camp_talk.41"), PackedStringArray("say", "ellie", "neutral", "camp_talk.42"), PackedStringArray("say", "corin", "crooked_grin", "camp_talk.43"), PackedStringArray("say", "ellie", "bright_smile", "camp_talk.44"), PackedStringArray("say", "corin", "neutral", "camp_talk.45"), PackedStringArray("say", "caelen", "neutral", "camp_talk.46"), PackedStringArray("say", "corin", "small_true_smile", "camp_talk.47"), PackedStringArray("end"), PackedStringArray("label", "ribbons"), PackedStringArray("use", "camp_ribbons"), PackedStringArray("say", "tessa", "huge_grin", "camp_talk.48"), PackedStringArray("act", "tessa", "ribbon_twirl", "1.0"), PackedStringArray("say", "tessa", "proud", "camp_talk.49"), PackedStringArray("say", "sophie", "big_grin", "camp_talk.50"), PackedStringArray("say", "tessa", "wink", "camp_talk.51"), PackedStringArray("say", "corin", "crooked_grin", "camp_talk.52"), PackedStringArray("say", "tessa", "determined", "camp_talk.53"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "corin", "guarded", "camp_talk.54"), PackedStringArray("end"), PackedStringArray("label", "scared"), PackedStringArray("use", "camp_scared"), PackedStringArray("sound", "hit_light"), PackedStringArray("say", "-", "-", "camp_talk.55"), PackedStringArray("say", "corin", "neutral", "camp_talk.56"), PackedStringArray("say", "caelen", "neutral", "camp_talk.57"), PackedStringArray("say", "corin", "crooked_grin", "camp_talk.58"), PackedStringArray("say", "caelen", "neutral", "camp_talk.59"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "corin", "guarded", "camp_talk.60"), PackedStringArray("say", "caelen", "gentle_smile", "camp_talk.61"), PackedStringArray("say", "corin", "guarded", "camp_talk.62"), PackedStringArray("say", "-", "-", "camp_talk.63"), PackedStringArray("end"), PackedStringArray("label", "dogs"), PackedStringArray("use", "camp_dogs"), PackedStringArray("say", "-", "-", "camp_talk.64"), PackedStringArray("say", "champ", "alert_ears", "camp_talk.65"), PackedStringArray("say", "sophie", "soft_eyes", "camp_talk.66")])
 
 [sub_resource type="Resource" id="5"]
 script = ExtResource("2")
 id = "helm"
 on = "look map_windrunner_deck helm"
-steps = Array[PackedStringArray]([PackedStringArray("chart", "stay"), PackedStringArray("if", "dial:ship_at=1", "verbena"), PackedStringArray("say", "corin", "neutral", "helm.1"), PackedStringArray("call", "ashore"), PackedStringArray("end"), PackedStringArray("label", "verbena"), PackedStringArray("say", "ellie", "bright_smile", "helm.2"), PackedStringArray("call", "ashore"), PackedStringArray("label", "stay")])
+steps = Array[PackedStringArray]([PackedStringArray("chart", "stay"), PackedStringArray("if", "dial:ship_at=1", "verbena"), PackedStringArray("if", "dial:ship_at=3", "mistwood"), PackedStringArray("say", "corin", "neutral", "helm.1"), PackedStringArray("call", "ashore"), PackedStringArray("end"), PackedStringArray("label", "verbena"), PackedStringArray("say", "ellie", "bright_smile", "helm.2"), PackedStringArray("call", "ashore"), PackedStringArray("end"), PackedStringArray("label", "mistwood"), PackedStringArray("if", "mistwood_reached", "again"), PackedStringArray("say", "tessa", "huge_grin", "helm.3"), PackedStringArray("say", "corin", "neutral", "helm.4"), PackedStringArray("call", "ashore"), PackedStringArray("end"), PackedStringArray("label", "again"), PackedStringArray("say", "ellie", "neutral", "helm.5"), PackedStringArray("call", "ashore"), PackedStringArray("label", "stay")])
 
 [sub_resource type="Resource" id="6"]
 script = ExtResource("2")
 id = "ashore"
 on = "look map_windrunner_deck ashore"
-steps = Array[PackedStringArray]([PackedStringArray("if", "dial:ship_at=1", "verbena"), PackedStringArray("ask", "-", "-", "ashore.1"), PackedStringArray("option", "go", "ashore.2"), PackedStringArray("option", "stay", "ashore.3"), PackedStringArray("label", "go"), PackedStringArray("goto", "map_windrunner_berth", "from_ship"), PackedStringArray("end"), PackedStringArray("label", "verbena"), PackedStringArray("ask", "-", "-", "ashore.4"), PackedStringArray("option", "row", "ashore.5"), PackedStringArray("option", "stay", "ashore.6"), PackedStringArray("label", "row"), PackedStringArray("sound", "step_water"), PackedStringArray("goto", "map_lantern_cove", "bell"), PackedStringArray("end"), PackedStringArray("label", "stay")])
+steps = Array[PackedStringArray]([PackedStringArray("if", "dial:ship_at=1", "verbena"), PackedStringArray("if", "dial:ship_at=3", "mistwood"), PackedStringArray("ask", "-", "-", "ashore.1"), PackedStringArray("option", "go", "ashore.2"), PackedStringArray("option", "stay", "ashore.3"), PackedStringArray("label", "go"), PackedStringArray("goto", "map_windrunner_berth", "from_ship"), PackedStringArray("end"), PackedStringArray("label", "verbena"), PackedStringArray("ask", "-", "-", "ashore.4"), PackedStringArray("option", "row", "ashore.5"), PackedStringArray("option", "stay", "ashore.6"), PackedStringArray("label", "row"), PackedStringArray("sound", "step_water"), PackedStringArray("goto", "map_lantern_cove", "bell"), PackedStringArray("end"), PackedStringArray("label", "mistwood"), PackedStringArray("ask", "-", "-", "ashore.7"), PackedStringArray("option", "land", "ashore.8"), PackedStringArray("option", "stay", "ashore.9"), PackedStringArray("label", "land"), PackedStringArray("sound", "step_water"), PackedStringArray("goto", "map_mistwood_landing", "from_ship"), PackedStringArray("end"), PackedStringArray("label", "stay")])
 
 [sub_resource type="Resource" id="7"]
 script = ExtResource("2")
@@ -134,84 +134,104 @@ steps = Array[PackedStringArray]([PackedStringArray("say", "sophie", "calm", "ta
 
 [sub_resource type="Resource" id="24"]
 script = ExtResource("2")
+id = "talk_kate"
+on = "talk kate"
+condition = "!used:kate_said"
+steps = Array[PackedStringArray]([PackedStringArray("use", "kate_said"), PackedStringArray("say", "kate", "eyes_shut_laugh", "talk_kate.1")])
+
+[sub_resource type="Resource" id="25"]
+script = ExtResource("2")
+id = "talk_kate_again"
+on = "talk kate"
+steps = Array[PackedStringArray]([PackedStringArray("say", "kate", "neutral", "talk_kate_again.1")])
+
+[sub_resource type="Resource" id="26"]
+script = ExtResource("2")
 id = "talk_champ"
 on = "talk champ"
 steps = Array[PackedStringArray]([PackedStringArray("say", "champ", "alert_ears", "talk_champ.1")])
 
-[sub_resource type="Resource" id="25"]
+[sub_resource type="Resource" id="27"]
 script = ExtResource("2")
 id = "cabin_first"
 on = "enter map_windrunner_cabin"
 once = true
 steps = Array[PackedStringArray]([PackedStringArray("say", "tessa", "huge_grin", "cabin_first.1"), PackedStringArray("say", "caelen", "startled", "cabin_first.2"), PackedStringArray("say", "corin", "neutral", "cabin_first.3")])
 
-[sub_resource type="Resource" id="26"]
+[sub_resource type="Resource" id="28"]
 script = ExtResource("2")
 id = "bunk_ellie"
 on = "look map_windrunner_cabin bunk_ellie"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "bunk_ellie.1")])
 
-[sub_resource type="Resource" id="27"]
+[sub_resource type="Resource" id="29"]
 script = ExtResource("2")
 id = "bunk_caelen"
 on = "look map_windrunner_cabin bunk_caelen"
 steps = Array[PackedStringArray]([PackedStringArray("say", "caelen", "gentle_smile", "bunk_caelen.1")])
 
-[sub_resource type="Resource" id="28"]
+[sub_resource type="Resource" id="30"]
 script = ExtResource("2")
 id = "bunk_tessa"
 on = "look map_windrunner_cabin bunk_tessa"
 steps = Array[PackedStringArray]([PackedStringArray("say", "tessa", "wink", "bunk_tessa.1")])
 
-[sub_resource type="Resource" id="29"]
+[sub_resource type="Resource" id="31"]
 script = ExtResource("2")
 id = "bunk_corin"
 on = "look map_windrunner_cabin bunk_corin"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "bunk_corin.1")])
 
-[sub_resource type="Resource" id="30"]
+[sub_resource type="Resource" id="32"]
+script = ExtResource("2")
+id = "dog_corner_kate"
+on = "look map_windrunner_cabin dog_corner"
+condition = "kate_joined"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "dog_corner_kate.1")])
+
+[sub_resource type="Resource" id="33"]
 script = ExtResource("2")
 id = "dog_corner"
 on = "look map_windrunner_cabin dog_corner"
 steps = Array[PackedStringArray]([PackedStringArray("say", "champ", "asleep", "dog_corner.1")])
 
-[sub_resource type="Resource" id="31"]
+[sub_resource type="Resource" id="34"]
 script = ExtResource("2")
 id = "cabin_chart"
 on = "look map_windrunner_cabin chart"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "cabin_chart.1")])
 
-[sub_resource type="Resource" id="32"]
+[sub_resource type="Resource" id="35"]
 script = ExtResource("2")
 id = "cabin_chart_table"
 on = "look map_windrunner_cabin chart_table"
 steps = Array[PackedStringArray]([PackedStringArray("say", "ellie", "neutral", "cabin_chart_table.1")])
 
-[sub_resource type="Resource" id="33"]
+[sub_resource type="Resource" id="36"]
 script = ExtResource("2")
 id = "cabin_table"
 on = "look map_windrunner_cabin galley_table"
-steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "cabin_table.1")])
+steps = Array[PackedStringArray]([PackedStringArray("if", "kate_joined", "seven"), PackedStringArray("say", "-", "-", "cabin_table.1"), PackedStringArray("end"), PackedStringArray("label", "seven"), PackedStringArray("say", "-", "-", "cabin_table.2")])
 
-[sub_resource type="Resource" id="34"]
+[sub_resource type="Resource" id="37"]
 script = ExtResource("2")
 id = "cabin_stove"
 on = "look map_windrunner_cabin stove"
 steps = Array[PackedStringArray]([PackedStringArray("say", "caelen", "neutral", "cabin_stove.1")])
 
-[sub_resource type="Resource" id="35"]
+[sub_resource type="Resource" id="38"]
 script = ExtResource("2")
 id = "cabin_hammock"
 on = "look map_windrunner_cabin hammock"
 steps = Array[PackedStringArray]([PackedStringArray("say", "sophie", "side_eye", "cabin_hammock.1")])
 
-[sub_resource type="Resource" id="36"]
+[sub_resource type="Resource" id="39"]
 script = ExtResource("2")
 id = "cabin_sacks"
 on = "look map_windrunner_cabin sacks"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "cabin_sacks.1")])
 
-[sub_resource type="Resource" id="37"]
+[sub_resource type="Resource" id="40"]
 script = ExtResource("2")
 id = "cabin_chest"
 on = "look map_windrunner_cabin sea_chest"
@@ -219,4 +239,4 @@ steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "cabin_ches
 
 [resource]
 script = ExtResource("1")
-events = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9"), SubResource("10"), SubResource("11"), SubResource("12"), SubResource("13"), SubResource("14"), SubResource("15"), SubResource("16"), SubResource("17"), SubResource("18"), SubResource("19"), SubResource("20"), SubResource("21"), SubResource("22"), SubResource("23"), SubResource("24"), SubResource("25"), SubResource("26"), SubResource("27"), SubResource("28"), SubResource("29"), SubResource("30"), SubResource("31"), SubResource("32"), SubResource("33"), SubResource("34"), SubResource("35"), SubResource("36"), SubResource("37")])
+events = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9"), SubResource("10"), SubResource("11"), SubResource("12"), SubResource("13"), SubResource("14"), SubResource("15"), SubResource("16"), SubResource("17"), SubResource("18"), SubResource("19"), SubResource("20"), SubResource("21"), SubResource("22"), SubResource("23"), SubResource("24"), SubResource("25"), SubResource("26"), SubResource("27"), SubResource("28"), SubResource("29"), SubResource("30"), SubResource("31"), SubResource("32"), SubResource("33"), SubResource("34"), SubResource("35"), SubResource("36"), SubResource("37"), SubResource("38"), SubResource("39"), SubResource("40")])

@@ -61,6 +61,36 @@ msgstr "Salvager"
 msgid "speaker.villager_h"
 msgstr "Lady with a parasol"
 
+msgid "speaker.villager_i"
+msgstr "Labeler"
+
+msgid "speaker.villager_j"
+msgstr "Child under a leaf"
+
+msgid "speaker.villager_k"
+msgstr "Climber"
+
+msgid "speaker.villager_l"
+msgstr "Keeper with a broom"
+
+msgid "speaker.villager_m"
+msgstr "Gardener"
+
+msgid "speaker.raptor_mother"
+msgstr "Mother"
+
+msgid "speaker.raptor_biscuit"
+msgstr "Biscuit"
+
+msgid "speaker.raptor_crumb"
+msgstr "Crumb"
+
+msgid "speaker.raptor_toast"
+msgstr "Toast"
+
+msgid "speaker.dino_professor"
+msgstr "Professor"
+
 msgid "speaker.lantern_man"
 msgstr "Man with a lantern"
 
@@ -232,6 +262,57 @@ msgstr "Its plates fall off. It swings faster!"
 msgid "battle.boss_crane_colossus.rivals"
 msgstr "Caelen and Corin look at each other. Harbor Rivals!"
 
+msgid "battle.boss_rootbound_idol.left_arm"
+msgstr "Left root arm"
+
+msgid "battle.boss_rootbound_idol.right_arm"
+msgstr "Right root arm"
+
+msgid "battle.boss_rootbound_idol.fist"
+msgstr "Stone Hand"
+
+msgid "battle.boss_rootbound_idol.roots"
+msgstr "Roots"
+
+msgid "battle.boss_rootbound_idol.slam"
+msgstr "Root Slam"
+
+msgid "battle.boss_rootbound_idol.arm_down"
+msgstr "One arm falls. The other one starts to grow it back!"
+
+msgid "battle.boss_rootbound_idol.arm_back"
+msgstr "The arm has grown back."
+
+msgid "battle.boss_rootbound_idol.open"
+msgstr "Both arms are down. Now nothing covers the Idol!"
+
+msgid "battle.boss_rootbound_idol.arms_back"
+msgstr "Both arms have grown back."
+
+msgid "battle.boss_rootbound_idol.phase_2"
+msgstr "It wraps itself in vines. They are mending it!"
+
+msgid "battle.boss_rootbound_idol.wraps"
+msgstr "New vines creep around the Idol."
+
+msgid "battle.boss_rootbound_idol.stripped"
+msgstr "The vines let go!"
+
+msgid "battle.boss_rootbound_idol.palm_up"
+msgstr "It holds up an open hand, and waits."
+
+msgid "battle.boss_rootbound_idol.answers"
+msgstr "It was only asking!"
+
+msgid "battle.boss_rootbound_idol.bows"
+msgstr "Nobody struck it. The Idol bows, and its vines let go."
+
+msgid "battle.shove"
+msgstr "After you!"
+
+msgid "battle.burst"
+msgstr "{name}!"
+
 msgid "level.learned"
 msgstr "{name} learned {ability}!"
 
@@ -240,6 +321,36 @@ msgstr "Back"
 
 msgid "menu.go_on"
 msgstr "Go on"
+
+msgid "menu.teams"
+msgstr "Switch"
+
+msgid "teams.switch"
+msgstr "{name}'s team waits here: {place}. Press Switch to lead them."
+
+msgid "teams.hint"
+msgstr "Press a name to send them through the other door."
+
+msgid "teams.leader"
+msgstr "Ellie and Kate each lead a team."
+
+msgid "teams.full"
+msgstr "Four at most in one team."
+
+msgid "teams.few"
+msgstr "That team is too small. Three at least!"
+
+msgid "teams.left"
+msgstr "The Left Hand"
+
+msgid "teams.right"
+msgstr "The Right Hand"
+
+msgid "teams.go"
+msgstr "Go!"
+
+msgid "befriend.done"
+msgstr "They are {name}'s friends now. Everybody learned something: {xp} XP."
 
 msgid "status.stun"
 msgstr "Stunned"
@@ -264,6 +375,9 @@ msgstr "Blinded"
 
 msgid "status.sleep"
 msgstr "Asleep"
+
+msgid "status.greeted"
+msgstr "Oh! Hello."
 
 msgid "status.bound"
 msgstr "Bound"

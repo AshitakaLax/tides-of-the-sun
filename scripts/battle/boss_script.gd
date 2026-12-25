@@ -15,6 +15,8 @@ static func of(boss: Fighter) -> BossScript:
 			return Magpie.new()
 		"boss_crane_colossus":
 			return CraneColossus.new()
+		"boss_rootbound_idol":
+			return RootboundIdol.new()
 	return null
 
 
@@ -68,6 +70,11 @@ func damage_taken(_who: Fighter) -> float:
 ## What the screen says to a blow that the boss takes lightly.
 func shrug() -> String:
 	return ""
+
+
+## Somebody has just hit the boss or a part of it, which still stands.
+func after_blow(_battle: Battle, _by: Fighter, _who: Fighter, _element: String, _events: Array[BattleEvent]) -> void:
+	pass
 
 
 func after_hit(_battle: Battle, _who: Fighter, _events: Array[BattleEvent]) -> void:

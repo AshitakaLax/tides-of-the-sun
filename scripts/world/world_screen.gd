@@ -14,11 +14,14 @@ const CHART := preload("res://scenes/ship/chart_screen.tscn")
 const SAILING := preload("res://scenes/ship/sailing_screen.tscn")
 const RACE := preload("res://scenes/race/race_screen.tscn")
 const BELLS := preload("res://scenes/ui/bell_pad.tscn")
+const PICTURES := "res://assets/story/%s.png"
 const RUN_SPEED: float = 120.0
 ## Half of the box around the feet that has to fit between solid cells.
 const FOOT := Vector2(5, 3)
 const FOLLOW_STEPS: int = 9
 const SMELL_CELLS: int = 9
+## What a lever sounds like, by the first word of its dial.
+const TURNS: Dictionary[String, String] = {"wheel": "water_wheel", "mirror": "mirror_turn"}
 const TALKABLE: PackedStringArray = ["person", "chest", "prop", "look", "save", "lever", "vault"]
 const TALK_THROUGH: PackedStringArray = ["counter"]
 ## How much color the Static has taken, by map or by island: a condition and a share. The first that
@@ -30,6 +33,10 @@ const STATIC: Dictionary[String, Array] = {
 	"map_odalys_shop": [["!core_port_brass_awake", 0.55]],
 	"map_port_brass_spit": [["!core_port_brass_awake", 0.3]],
 	"map_port_brass_hills": [["!core_port_brass_awake", 0.3]],
+	# Mistwood hums on by itself. Only where the cables end, on the porches, has the color gone.
+	"mistwood_isle": [["!core_mistwood_awake", 0.12]],
+	"fernhollow": [["!core_mistwood_awake", 0.4]],
+	"map_joss_house": [["!core_mistwood_awake", 0.1]],
 }
 const STATIC_DRAIN: float = 0.6
 ## From here on people are Quieted and the music is the slow one.
@@ -58,9 +65,11 @@ const NIGHT_TINT := Color(0.5, 0.55, 0.84)
 
 var map: GameMap
 var player := EventPlayer.new()
-## Everyone who walks with Ellie, Ellie first.
+## Everyone on the map, the leader first: Ellie, or Kate while she leads a team of her own.
 var party: Array[Walker] = []
-## Where the camera looks, in map pixels, while a scene has it. Otherwise it follows Ellie.
+## The enemies the party has just met, while a scene plays first.
+var meeting: MapThing
+## Where the camera looks, in map pixels, while a scene has it. Otherwise it follows the leader.
 var camera: Variant = null
 var shake: float = 0.0
 ## Music and drained color a scene asked for. Until it ends they win over what the map would have.
@@ -82,6 +91,9 @@ var _on_exit: bool = false
 var _step: float = 0.0
 var _scent := ScentTrail.new()
 var _hums := Hums.new()
+var _weather := Weather.new()
+var _herd := Herd.new()
+var _picture := TextureRect.new()
 ## The wheel that is carrying Ellie, and where everybody stood when it began to turn.
 var _ride: GearWheel
 var _ride_from: PackedVector2Array = []
@@ -94,6 +106,15 @@ func _ready() -> void:
 	add_child(player)
 	view.add_child(_scent)
 	add_child(_hums)
+	add_child(_weather)
+	move_child(_weather, view.get_index() + 1)
+	add_child(_herd)
+	_picture.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_picture.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_picture.visible = false
+	add_child(_picture)
+	move_child(_picture, overlay.get_index())
 	_prompt.z_index = 5
 	_scent.z_index = 4
 	_touch.visible = DisplayServer.is_touchscreen_available()
@@ -107,8 +128,10 @@ func _process(delta: float) -> void:
 		_run_gears(delta)
 		if _ride == null:
 			_walk(delta)
+		_herd.follow(self, delta)
 	_hums.listen(self)
 	_place_camera()
+	_weather.blow(self, delta)
 	_show_prompt()
 
 
@@ -129,15 +152,16 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Starts where the current run stands: after New Game, or after loading.
 func begin() -> void:
 	_curtain.color.a = 1.0
-	await enter(GameSession.map, GameSession.spawn)
+	await enter(GameSession.map, GameSession.spawn, false, GameSession.spot.duplicate())
 
 
 ## Changes the map behind a dark curtain, and plays what happens on arrival. A scene may leave the
-## curtain closed and open it itself.
-func enter(map_id: String, spawn: String, dark: bool = false) -> void:
+## curtain closed and open it itself. With a `spot` the party stands there and not at the spawn.
+func enter(map_id: String, spawn: String, dark: bool = false, spot: Dictionary = {}) -> void:
 	lock()
 	await curtain(1.0, 0.25)
 	set_map(map_id, spawn)
+	_stand_at(spot)
 	if not dark:
 		await curtain(0.0, 0.25)
 		_show_banner()
@@ -168,8 +192,10 @@ func set_map(map_id: String, spawn: String) -> void:
 		_forget_visit()
 	var start := map.spawn_point(spawn)
 	gather(GameMap.point_of(start.area.position), start.facing)
+	_herd.arrive(self)
+	_weather.look_up(self)
 	camera = null
-	_on_exit = map.thing_at(ellie().cell(), ["exit"]) != null
+	_on_exit = map.thing_at(leader().cell(), ["exit"]) != null
 	refresh()
 	_place_camera()
 
@@ -241,6 +267,30 @@ func is_quieted(id: String) -> bool:
 	return is_drained() and QuietPeople.has(map.id, id)
 
 
+## Two teams, two maps. The other team is led now, from where it stood.
+func switch_team() -> void:
+	var here := {"map": map.id, "spawn": GameSession.spawn, "col": leader().cell().x, "row": leader().cell().y,
+			"facing": leader().facing}
+	var there := GameSession.away
+	GameSession.away = here
+	GameSession.party.change_team()
+	await enter(there["map"] as String, there["spawn"] as String, false, there)
+
+
+func _stand_at(spot: Dictionary) -> void:
+	var cell := Vector2i(spot.get("col", -1) as int, spot.get("row", -1) as int)
+	if map.is_free(cell):
+		gather(GameMap.point_of(cell), spot["facing"] as String)
+		_on_exit = map.thing_at(cell, ["exit"]) != null
+		_remember_spot()
+		_place_camera()
+
+
+func _remember_spot() -> void:
+	if GameSession.party.is_split():
+		GameSession.spot = {"col": leader().cell().x, "row": leader().cell().y, "facing": leader().facing}
+
+
 func set_drain(amount: float, heart: Vector2 = Vector2.ZERO, radius: float = 0.0) -> void:
 	drain_shown = amount
 	var material := map.material as ShaderMaterial
@@ -263,7 +313,7 @@ func set_night(amount: float) -> void:
 # --- Walking -------------------------------------------------------------------------------
 
 
-func ellie() -> Walker:
+func leader() -> Walker:
 	return party[0]
 
 
@@ -333,7 +383,7 @@ func _walk(delta: float) -> void:
 
 ## Moves Ellie as far as solid things let her, and everybody else after her.
 func move(by: Vector2) -> void:
-	var walker := ellie()
+	var walker := leader()
 	var before := walker.position
 	# Never more than a few pixels at once, so a slow frame cannot jump over a wall.
 	while by != Vector2.ZERO:
@@ -388,8 +438,12 @@ func _place_followers(walking: bool) -> void:
 		party[i].stride(moved if walking else Vector2.ZERO)
 
 
-## What happens on the cell Ellie just stepped on.
+## What happens on the cell the leader just stepped on.
 func _arrive(cell: Vector2i) -> void:
+	_remember_spot()
+	if map.is_trap(cell):
+		_send_back(cell)
+		return
 	var exit := map.thing_at(cell, ["exit"])
 	if exit == null:
 		_on_exit = false
@@ -403,8 +457,27 @@ func _arrive(cell: Vector2i) -> void:
 		return
 	for thing: MapThing in map.things:
 		if thing.kind == "fight" and thing.present and thing.area.grow(1).has_point(cell):
-			_meet(thing)
-			return
+			if not GameMap.is_friend(thing):
+				_meet(thing)
+				return
+
+
+## A tile sinks, a puff of dust, and everybody stands at the door again, sneezing.
+func _send_back(cell: Vector2i) -> void:
+	lock()
+	Sound.play("dust_puff")
+	var goal := map.spawn_point(map.traps_to)
+	if not player.hurry:
+		var puff := EffectSprite.new()
+		puff.position = GameMap.point_of(cell)
+		map.add_child(puff)
+		await puff.play("dust_puff")
+		await curtain(1.0, 0.15)
+	gather(GameMap.point_of(goal.area.position), goal.facing)
+	_place_camera()
+	await curtain(0.0, 0.2)
+	unlock()
+	await play_event("trap " + map.id)
 
 
 ## The way out, unless the story has something to say first. Such an event ends the trip.
@@ -417,10 +490,10 @@ func _leave(exit: MapThing) -> void:
 		if map != here or not is_inside_tree():
 			return
 		# One step back, so that Ellie does not stand in the doorway.
-		var back := -Vector2(Walker.DIRECTIONS[ellie().facing]) * GameMap.TILE
-		if _fits(ellie().position + back):
-			await ellie().walk_to(ellie().position + back)
-			gather(ellie().position, ellie().facing)
+		var back := -Vector2(Walker.DIRECTIONS[leader().facing]) * GameMap.TILE
+		if _fits(leader().position + back):
+			await leader().walk_to(leader().position + back)
+			gather(leader().position, leader().facing)
 			_on_exit = false
 		return
 	if Content.map(exit.to_map).kind == "interior" or Content.map(map.id).kind == "interior":
@@ -436,7 +509,7 @@ func _run_gears(delta: float) -> void:
 	for wheel: GearWheel in map.gears:
 		var was_turning := wheel.is_turning()
 		var changed := wheel.run(delta)
-		if changed and not was_turning and wheel.area.has_point(ellie().cell()):
+		if changed and not was_turning and wheel.area.has_point(leader().cell()):
 			_ride = wheel
 			_ride_from.clear()
 			for walker: Walker in party:
@@ -447,7 +520,7 @@ func _run_gears(delta: float) -> void:
 			if not wheel.is_turning():
 				_ride = null
 		if changed and not was_turning:
-			var away := wheel.middle().distance_to(ellie().position) / GameMap.TILE
+			var away := wheel.middle().distance_to(leader().position) / GameMap.TILE
 			if away < 14.0:
 				Sound.play("gears")
 
@@ -463,10 +536,10 @@ func _carry(wheel: GearWheel, angle: float) -> void:
 	if not wheel.is_turning():
 		# What was the end of an arm may now be its side, so Ellie steps in from the edge.
 		for step: int in GameMap.TILE * 2:
-			if not _fits(ellie().position):
-				ellie().position = ellie().position.move_toward(wheel.middle(), 1.0)
+			if not _fits(leader().position):
+				leader().position = leader().position.move_toward(wheel.middle(), 1.0)
 		# Whoever was still on the ledge joins her.
-		_trail.fill(ellie().position)
+		_trail.fill(leader().position)
 		_place_followers(false)
 
 
@@ -490,13 +563,20 @@ func _use_lever(thing: MapThing) -> void:
 	unlock()
 
 
+## How many seed pods the light has woken here.
+func _open_pods() -> int:
+	return map.things.filter(func(thing: MapThing) -> bool:
+		return thing.present and thing.id.begins_with("pod_") and thing.is_in_state("open")).size()
+
+
 ## Sets a dial, and lets the map answer: wheels swing the other way, water rises or falls.
 func turn(dial: String, value: int) -> void:
 	var before: int = GameSession.dials.get(dial, 0)
 	if dial == map.level_dial:
 		Sound.play("valve")
 	elif map.things.any(func(thing: MapThing) -> bool: return thing.kind == "lever" and thing.words["dial"] == dial):
-		Sound.play("lever")
+		Sound.play(TURNS.get(dial.get_slice("_", 0), "lever") as String)
+	var open := _open_pods()
 	GameSession.dials[dial] = value
 	if dial == map.level_dial and value != before and not player.hurry:
 		Sound.play("water_level")
@@ -504,8 +584,10 @@ func turn(dial: String, value: int) -> void:
 		await get_tree().create_timer(0.7).timeout
 		shake = 0.0
 	refresh()
+	if _open_pods() > open:
+		Sound.play("pod_open")
 	if dial == map.level_dial and party.any(func(walker: Walker) -> bool: return not _fits(walker.position)):
-		gather(ellie().position, ellie().facing)
+		gather(leader().position, leader().facing)
 
 
 ## Tessa jumps to the other side. The party follows on her ribbon, or she looks around there alone
@@ -519,8 +601,8 @@ func _vault(thing: MapThing) -> void:
 	if on_bench:
 		tessa = Walker.new("tessa")
 		tessa.set_sheet(CastArt.field("tessa"))
-		tessa.position = ellie().position
-		tessa.modulate = ellie().modulate
+		tessa.position = leader().position
+		tessa.modulate = leader().modulate
 		map.stands.add_child(tessa)
 	var start := tessa.position
 	await tessa.vault_to(goal, player.hurry)
@@ -528,7 +610,7 @@ func _vault(thing: MapThing) -> void:
 		for walker: Walker in party:
 			if walker != tessa:
 				await walker.vault_to(goal, player.hurry)
-		gather(goal, ellie().facing)
+		gather(goal, leader().facing)
 	else:
 		await _tessa_alone(GameMap.cell_of(goal))
 		await tessa.vault_to(start, player.hurry)
@@ -562,7 +644,7 @@ func interact() -> void:
 	elif thing.kind == "person":
 		var before := thing.walker.facing
 		if not is_quieted(thing.id):
-			thing.walker.look_at_point(ellie().position)
+			thing.walker.look_at_point(leader().position)
 		await play_event("talk " + CastArt.kind_of(thing.id))
 		if is_instance_valid(thing) and thing.walker != null and thing.present:
 			thing.walker.look(before)
@@ -578,16 +660,16 @@ func interact() -> void:
 
 ## What the confirm key would use now, or null.
 func in_front() -> MapThing:
-	var way := Vector2(Walker.DIRECTIONS[ellie().facing])
-	var cell := GameMap.cell_of(ellie().position + way * 13.0)
+	var way := Vector2(Walker.DIRECTIONS[leader().facing])
+	var cell := GameMap.cell_of(leader().position + way * 13.0)
 	for step: int in 2:
 		var thing := map.thing_at(cell, TALKABLE)
 		if thing != null and _does_something(thing):
 			return thing
 		if thing == null or not TALK_THROUGH.has(thing.id):
 			break
-		cell += Walker.DIRECTIONS[ellie().facing]
-	var under := map.thing_at(ellie().cell(), ["look", "vault"])
+		cell += Walker.DIRECTIONS[leader().facing]
+	var under := map.thing_at(leader().cell(), ["look", "vault"])
 	return under if under != null and _does_something(under) else null
 
 
@@ -631,12 +713,16 @@ func open_chest(id: String) -> void:
 
 
 ## An enemy group on the map. Beaten ones stay away until the party rests at an inn. A scene may play
-## first, and may send the group away.
+## first, and may send the group away. Kate may make friends with them instead.
 func _meet(thing: MapThing) -> void:
 	lock()
 	var encounter := Content.encounter(thing.id)
+	meeting = thing
 	await play_event("meet %s %s" % [map.id, GameMap.fight_name(thing)])
-	if not is_instance_valid(thing) or not thing.present:
+	if is_instance_valid(thing) and thing.present and not GameMap.is_friend(thing):
+		await play_event("greet " + encounter.groups[0].enemy)
+	meeting = null
+	if not is_instance_valid(thing) or not thing.present or GameMap.is_friend(thing):
 		unlock()
 		return
 	if await fight(encounter.groups, {}) == "won":
@@ -672,6 +758,22 @@ func battle_background() -> String:
 	return name if ResourceLoader.exists("res://assets/backgrounds/%s.png" % name) else "verbena_hill_road"
 
 
+## Lets the player send everybody to one of the two doors. Empty when nobody goes yet.
+func choose_teams() -> PackedStringArray:
+	var screen := TeamScreen.new()
+	overlay.add_child(screen)
+	var first: PackedStringArray = await screen.chosen
+	screen.queue_free()
+	return first
+
+
+## A picture over the map, below the dialogue box, until a scene takes it away or ends.
+func show_picture(name: String) -> void:
+	_picture.visible = name != ""
+	if name != "":
+		_picture.texture = load(PICTURES % name) as Texture2D
+
+
 func open_menu() -> void:
 	lock()
 	var menu := MENU.instantiate() as MenuScreen
@@ -680,13 +782,21 @@ func open_menu() -> void:
 	menu.title_chosen.connect(func() -> void:
 		leaving[0] = true
 		menu.closed.emit())
+	var switching := [false]
+	menu.switch_chosen.connect(func() -> void:
+		switching[0] = true
+		menu.closed.emit())
 	await menu.closed
 	menu.queue_free()
+	if switching[0]:
+		unlock()
+		await switch_team()
+		return
 	if leaving[0]:
 		left_for_title.emit()
 		return
 	if not walks_as_it_should():
-		gather(ellie().position, ellie().facing)
+		gather(leader().position, leader().facing)
 	unlock()
 
 
@@ -711,7 +821,7 @@ func _spawn_near_save() -> String:
 	var closest := INF
 	for thing: MapThing in map.things:
 		if thing.kind == "spawn":
-			var away := GameMap.point_of(thing.area.position).distance_to(ellie().position)
+			var away := GameMap.point_of(thing.area.position).distance_to(leader().position)
 			if away < closest:
 				closest = away
 				best = thing.id
@@ -825,7 +935,7 @@ func _place_camera() -> void:
 		return
 	var shown := size
 	var whole := Vector2(map.cells * GameMap.TILE)
-	var center: Vector2 = camera if camera != null else ellie().position - Vector2(0, 8)
+	var center: Vector2 = camera if camera != null else leader().position - Vector2(0, 8)
 	var corner := Vector2.ZERO
 	for axis: int in 2:
 		var least := minf(0.0, (whole[axis] - shown[axis]) / 2.0)
@@ -843,7 +953,7 @@ func _place_camera() -> void:
 func _place_dialogue() -> void:
 	if dialogue.visible and map != null and not party.is_empty():
 		var follows := camera == null and overlay.get_child_count() == 0
-		dialogue.stand_at_top(box_at_top or follows and ellie().position.y + view.position.y > size.y - 72.0)
+		dialogue.stand_at_top(box_at_top or follows and leader().position.y + view.position.y > size.y - 72.0)
 
 
 func _show_prompt() -> void:
@@ -851,7 +961,7 @@ func _show_prompt() -> void:
 	_prompt.visible = thing != null
 	if thing != null:
 		var bob := 1 if fmod(GameSession.playtime, 0.8) < 0.4 else 0
-		_prompt.position = (ellie().position - Vector2(0, 32 + bob)).round()
+		_prompt.position = (leader().position - Vector2(0, 32 + bob)).round()
 	_scent.follow(self, SMELL_CELLS)
 
 

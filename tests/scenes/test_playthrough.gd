@@ -3,7 +3,10 @@ extends TestCase
 ## optional quest, once with every one of them.
 
 ## The level everybody has at least reached by the end of a beat.
-const FIRST_LEVELS: Dictionary[String, int] = {"b05": 3, "b08": 6}
+const FIRST_LEVELS: Dictionary[String, int] = {"b05": 3, "b08": 6, "b10": 11}
+## What makes friends of each enemy of Mistwood Isle, by a part of Kate's question.
+const GREETINGS: Dictionary[String, int] = {"They're only grumpy": 0, "Hello, big garden": 1, "keep time for the whole": 0,
+	"still a cable": 1, "hold the door for people": 0}
 
 
 func test_the_story_without_quests() -> void:
@@ -18,6 +21,11 @@ func test_the_story_without_quests() -> void:
 	await _through_the_undertow(player, false)
 	await _to_the_ship(player)
 	_check_end(player, "b08", 20)
+	player = await _check_save(player)
+	await _to_the_hall(player, false)
+	await _two_teams(player, false)
+	await _to_the_reef_keel(player, false)
+	_check_end(player, "b10", 30)
 	await _check_save(player)
 
 
@@ -49,6 +57,14 @@ func test_the_story_with_every_quest() -> void:
 	await _aboard(player)
 	_check_end(player, "b08", 35)
 	_check_everything_seen(player, "port_brass", [])
+	await player.enter("to_berth")
+	await player.use("gangway")
+	await _to_the_hall(player, true)
+	await _two_teams(player, true)
+	await _to_the_reef_keel(player, true)
+	_check_end(player, "b10", 48)
+	# The drained channel of the Old Waterworks belongs to a quest of milestone 4.
+	_check_everything_seen(player, "mistwood_isle", ["ch_hc_02"])
 
 
 ## Saves that milestone 1 wrote, in the middle of Verbena Cay and after its end, with and without
@@ -436,6 +452,161 @@ func _aboard(player: ScriptedPlayer) -> void:
 	await player.enter("to_yard")
 	await player.use("mags_bellamy")
 	equal(GameSession.dials.get("sails", 0), 1, "the Windrunner has orange sails")
+
+
+## b09: over the sea chart to the black beach, up the Fern Trail, to Fernhollow and into the Hall of Traps.
+func _to_the_hall(player: ScriptedPlayer, everything: bool) -> void:
+	for greeting: String in GREETINGS:
+		player.answers[greeting] = GREETINGS[greeting] if everything else 2
+	player.sail_to = "mistwood_isle"
+	await player.use("helm")
+	equal(player.world.map.id, "map_mistwood_landing", "the ship lies at the Black Sand Landing")
+	if everything:
+		await player.use("tide_pool")
+	await player.enter("to_trail")
+	await player.fight_all()
+	if everything:
+		await player.use("ledge_jump")
+	await player.enter("to_fernhollow")
+	if everything:
+		player.shopping.append_array(["fernheart_staff", "ruin_crushers", "lucky_amber"])
+		await player.enter("to_joss")
+		await player.use("papa_joss")
+		await player.enter("out")
+		await player.enter("to_seedhouse")
+		await player.use("npc_sorrel")
+		await player.enter("out")
+		await player.enter("to_inn")
+		await player.use("npc_oriel")
+		await player.enter("out")
+		await player.use("tree_gap")
+		await player.use("ch_fh_02")
+		await player.use("tree_gap_back")
+	await player.use("npc_mattie_plum")
+	await player.use("npc_twig_and_bean")
+	await player.use("npc_bram")
+	check(GameSession.used.has("cable_mended"), "Bram has mended the cable")
+	await player.use("story_stump")
+	await player.enter("to_trail")
+	await player.enter("to_temple")
+	await player.fight_all()
+	await player.enter("to_hall")
+	await player.enter("meet_kate")
+	_check_beat("b09")
+	equal(player.world.map.id, "map_joss_house", "Kate has asked Papa Joss")
+	if everything:
+		await player.use("drawing_212")
+		await player.use("ch_fh_01")
+	await player.enter("out")
+
+
+## b10: what one team turns opens the way for the other.
+func _two_teams(player: ScriptedPlayer, everything: bool) -> void:
+	await player.use("story_stump")
+	await player.enter("to_trail")
+	await player.enter("to_temple")
+	await player.enter("to_hall")
+	await player.enter("to_left")
+	check(GameSession.party.is_split(), "there are two teams")
+	equal(player.world.map.id, "map_temple_left_hand", "Ellie's team is in the Left Hand")
+	await player.fight_all()
+	await player.use("wheel_1")
+	await player.change_team()
+	equal(player.world.map.id, "map_temple_right_hand", "Kate's team is in the Right Hand")
+	await player.fight_all()
+	await _turn(player, "mirror_1", 2)
+	await player.change_team()
+	await player.use("pads_right")
+	await player.use("pads_left")
+	await player.use("wheel_2")
+	await player.change_team()
+	await _turn(player, "mirror_2", 2)
+	if everything:
+		await player.use("ch_mw_04")
+	await _turn(player, "mirror_3", 2)
+	await player.fight_all()
+	await player.change_team()
+	await player.fight_all()
+	await player.use("wheel_3")
+	if everything:
+		await player.use("heavy_wheel")
+		await player.use("ch_mw_03")
+	await player.change_team()
+	await _turn(player, "mirror_1", 1)
+	await _turn(player, "mirror_2", 1)
+	await _turn(player, "mirror_4", 2)
+	await player.fight_all()
+	await player.enter("to_mural")
+	check(GameSession.party.is_split(), "the door waits for the other team")
+	await player.change_team()
+	await player.enter("to_mural")
+	check(not GameSession.party.is_split(), "everybody is together again")
+	equal(player.world.map.id, "map_temple_mural", "both teams stand before the mural")
+
+
+## Turns a mirror until it points the right way.
+func _turn(player: ScriptedPlayer, mirror: String, way: int) -> void:
+	for i: int in 3:
+		if GameSession.dials.get(mirror, 0) != way:
+			await player.use(mirror)
+	equal(GameSession.dials.get(mirror, 0), way, mirror + " points the right way")
+
+
+## The Idol, the council of the keepers, the basket down, supper, and the keel.
+func _to_the_reef_keel(player: ScriptedPlayer, everything: bool) -> void:
+	await player.use("mural_font")
+	for member: PartyMember in GameSession.party.members:
+		equal(member.hp, member.stat("max_hp"), "everybody is rested before the Idol")
+	await player.enter("to_well")
+	await player.enter("boss_line")
+	equal(player.world.map.id, "map_keepers_hall", "the keepers have lent the core")
+	check(GameSession.has_flag("core_mistwood_lent"), "the core is lent")
+	await player.enter("out")
+	if everything:
+		await _around_high_ceiba(player)
+	await player.enter("to_cloud_stair")
+	if everything:
+		await player.fight_all()
+	await player.enter("lift")
+	check(GameSession.used.has("supper"), "there was a farewell supper")
+	if everything:
+		await _dino_sitting(player)
+	await player.enter("to_trail")
+	await player.enter("hollow_tree_scene")
+	check(GameSession.used.has("hollow_empty"), "Corin has torn up his note")
+	await player.enter("to_landing")
+	await player.use("gangway")
+	_check_beat("b10")
+	equal(player.world.map.id, "map_windrunner_deck", "the ship has her reef keel")
+
+
+func _around_high_ceiba(player: ScriptedPlayer) -> void:
+	for who: String in ["npc_ilan", "npc_old_tomasa"]:
+		await player.use(who)
+	await player.use("ceiba_root")
+	await player.use("ch_hc_01")
+	await player.enter("to_waterworks")
+	await player.enter("to_high_ceiba")
+	await player.enter("to_hall")
+	await player.use("npc_little_sefa")
+	await player.enter("out")
+
+
+## Three throws, three mangoes, and a walk home.
+func _dino_sitting(player: ScriptedPlayer) -> void:
+	player.answers["Biscuit first"] = 1
+	player.answers["Now Crumb"] = 0
+	player.answers["And Toast"] = 2
+	await player.use("npc_bram")
+	equal(GameSession.quest_steps.get("sq_dino_sitting_duty", -1), 3, "three throws and three mangoes")
+	await player.herd_to("to_valley")
+	await player.herd_to("mother_scene")
+	check(GameSession.has_flag("sq_dino_sitting_duty_done"), "the little ones are home")
+	check(GameSession.bag.count_of("raptor_whistle") == 1, "Kate has the whistle")
+	await player.enter("to_grove")
+	await player.use("ch_mw_05")
+	await player.enter("to_valley")
+	await player.enter("to_fernhollow")
 
 
 func _check_beat(id: String) -> void:

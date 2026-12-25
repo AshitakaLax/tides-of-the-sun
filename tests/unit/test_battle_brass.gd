@@ -1,7 +1,5 @@
-extends TestCase
+extends BattleCase
 ## The rules that came with Port Brass: several blows, boosts, thieves, parrots, parts and Sea-Syncs.
-
-var _bag := Bag.new()
 
 
 func test_monkeys_throw_four_times_at_random() -> void:
@@ -53,7 +51,7 @@ func test_sophie_takes_what_was_meant_for_her_friend() -> void:
 
 
 func test_a_thief_runs_with_the_marks() -> void:
-	_bag.marks = 100
+	bag.marks = 100
 	var got_away := 0
 	for run: int in 40:
 		var battle := _battle({"sophie": 6}, {"en_dock_bandit": 1}, run)
@@ -74,7 +72,7 @@ func test_a_thief_runs_with_the_marks() -> void:
 			var party := Party.new()
 			party.join("sophie")
 			equal(battle.finish(party)["xp"], 0, "nothing is learned from a thief who got away")
-			_bag.marks = 100
+			bag.marks = 100
 	equal(got_away, 40, "nobody stopped it")
 
 
@@ -179,47 +177,3 @@ func test_cargo_counts_down_and_the_rivals_get_their_chance() -> void:
 	equal(battle.boss_look(), 2, "phase 3")
 	equal(crane.stats["defense"], armor / 2, "half of its defense")
 	check(battle.syncs_of(battle.party[2]).has("harbor_rivals"), "Caelen and Corin")
-
-
-func _battle(who: Dictionary, foes: Dictionary, rng_seed: int = 5) -> Battle:
-	var members: Array[PartyMember] = []
-	for id: String in who:
-		members.append(PartyMember.create(id, who[id]))
-	var groups: Array[EnemyGroup] = []
-	for id: String in foes:
-		var group := EnemyGroup.new()
-		group.enemy = id
-		group.count = foes[id]
-		groups.append(group)
-	return Battle.create(members, groups, _bag, func(flag: String) -> bool: return flag == SeaSyncs.TAUGHT, rng_seed)
-
-
-## Makes it somebody's turn at once.
-func _ready_for(battle: Battle, id: String) -> void:
-	for i: int in 200:
-		for one: Fighter in battle.everyone():
-			if one.id == id:
-				one.atb = 99.9
-			elif one.atb > 60.0:
-				one.atb = 0.0
-		battle.tick(0.02)
-		if battle.chooser() != null and battle.chooser().id == id:
-			return
-		if battle.chooser() != null:
-			battle.give(BattleCommand.make("defend", battle.chooser()))
-
-
-func _use(battle: Battle, id: String, kind: String, what: String = "", on: Array[Fighter] = []) -> Array[BattleEvent]:
-	_ready_for(battle, id)
-	var command := BattleCommand.make(kind, battle.chooser(), on, what)
-	equal(battle.problem_with(command), "", "%s can use %s" % [id, what if what != "" else kind])
-	battle.give(command)
-	for i: int in 200:
-		var events := battle.tick(0.02)
-		if events.any(func(one: BattleEvent) -> bool: return one.kind == "act" and one.who == command.who):
-			return events
-	return []
-
-
-func _of(events: Array[BattleEvent], kind: String) -> Array[BattleEvent]:
-	return events.filter(func(one: BattleEvent) -> bool: return one.kind == kind)

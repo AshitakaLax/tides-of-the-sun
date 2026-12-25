@@ -40,6 +40,8 @@ const KNOWN: Dictionary[String, Array] = {
 	"heal_land": ["col", "row", "seconds"],
 	"effect": ["effect", "col", "row"],
 	"title": ["beat"],
+	# A picture over the map, from assets/story. `-` takes it away, and so does the end of the scene.
+	"picture": ["picture"],
 	# Sound
 	"sound": ["sound"], "music": ["music"],
 	# The game
@@ -58,6 +60,16 @@ const KNOWN: Dictionary[String, Array] = {
 	"chart": ["label"],
 	# The Great Canopy Race. Leaves its result in the dials `race_seconds` and `race_parcels`.
 	"race": [],
+	# Two teams. The player says who goes with Ellie; the others wait at a spawn of another map until the
+	# menu button leads them. The label is for "not yet".
+	"split": ["map", "spawn", "label"],
+	"unite": [],
+	# Kate has made friends with the enemies of a `greet` event: they stay, and everybody learns as much
+	# as from a fight.
+	"befriend": [],
+	# A stick for a raptor: who throws, who runs, and where the mark swings, so many cells to each side. The
+	# label is for a stick that lands at a cable.
+	"fetch": ["who", "raptor", "col", "row", "reach", "label"],
 	# A bird sings notes 1 to 3, as in `notes 213`, and the player plays them back, or gives up.
 	"notes": ["tune", "label"],
 	"rest": [], "tea": ["hp"], "respawn": [],

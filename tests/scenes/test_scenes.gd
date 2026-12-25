@@ -5,7 +5,6 @@ const Assets := preload("res://tests/content/test_assets.gd")
 const MAIN := preload("res://scenes/main/main.tscn")
 const TITLE := preload("res://scenes/title/title_screen.tscn")
 const CARD := preload("res://scenes/ui/place_card.tscn")
-const THEME := preload("res://assets/ui/game_theme.tres")
 
 
 ## The runner reports any error Godot logs here, such as a missing resource.
@@ -204,12 +203,12 @@ func test_new_game_from_the_entry_scene() -> void:
 		_press("confirm")
 		return seen[0] and not world.is_busy())
 	check(seen[0], "somebody spoke")
-	var before := world.ellie().position
+	var before := world.leader().position
 	for key: InputEvent in InputMap.action_get_events("move_right"):
 		if key is InputEventKey:
 			await _hold(key as InputEventKey, 0.5)
 			break
-	check(world.ellie().position.x > before.x + 8.0, "Ellie walks: %s to %s" % [before, world.ellie().position])
+	check(world.leader().position.x > before.x + 8.0, "Ellie walks: %s to %s" % [before, world.leader().position])
 
 
 func _title(size: Vector2i) -> TitleScreen:

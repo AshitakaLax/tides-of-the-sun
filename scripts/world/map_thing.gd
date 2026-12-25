@@ -51,3 +51,6 @@ func set_present(value: bool) -> void:
 func set_state(state: String) -> void:
 	region_rect.position.y = corner.y + region_rect.size.y * states.find(state)
 
+
+func is_in_state(state: String) -> bool:
+	return states.has(state) and region_rect.position.y == corner.y + region_rect.size.y * states.find(state)

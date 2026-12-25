@@ -1,0 +1,167 @@
+// The Mossy Valley. story/islands/03_mistwood_isle.md section 7, villages/fernhollow.md section 9.
+family mistwood_isle
+music mus_mistwood
+weather sun
+weather showers
+
+ground
+TTT,,,,,TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTT,,,,,TT##############################
+TTT,,,,,TT##############################
+TTT,,,,,TT##############################
+TTT,,,,,TT,,,,,,,,,,,,,,,,TTT--------TTT
+TTT,,,,,,,,,,,,,,,,,,,,,,,,TT--------TTT
+TTT,,,,,,,,,,,,,,,,,,,,,,,,TT--------TTT
+TTT,,,,,,,,,,,,,,,,,,,,,,,,TT--------TTT
+TT--,,,,,,,,,,,,,,,,,,,,,,,T,,-------TTT
+TT----,,f,,,,,,,,,,,,,,,,,,,y,-------TTT
+TT----,,,,,,,,,,,,,,,,,,,,,,;,,,,,,,,,TT
+TT----,y,,,,,,,,,,,,,,,,,,,,,,,,y;TTiyTT
+TT,,--TT,,,,,,,,,,,,,,,,,,:::::,TTTTTTTT
+TTTTTTTTT,,,,,,,,,,,,,,,,,:::::,TTTTTTTT
+TTTTTTTTT,,,,,,,,,,,,,,,,,,,,::,TTTTTTTT
+TTTTTTTTTyyyy,,yTT;y,yy,TTy,,::,TTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTy,,::,bTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTy,,::,yTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTb,,::,,TTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTT,,,::,,,----TT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTy,::,,-----TT
+TTTTTTTTTT,yyiTTTTTTTTTTyyyy,::,,-----TT
+TTTTT,,,,,,,,,,,,,,,,,,,,,,,,::,,-----TT
+TTTTTy,::::::::::::::::::::::::,,-----TT
+TTTTTT,::::::::::::::::::::::::,,-----TT
+TTTTTT,::,,,,,,,,,,,,,,,,,,,,,,,,TTTTTTT
+TTTTTT,::,;,TTTTTTTTTT,,i,,,yy,y,,TTTTTT
+TTTTTT,::,yTTTTTTTTTTTTTTyTTfyTTyTTTTTTT
+TTTTTT,::,iTTT-------TTTTTTTTTTTTTTTTTTT
+TTTTTT,::,,,TT-------TTTTTTTTTTTTTTTTTTT
+T-----,::,,yi,,,,,,,,,yyTTTTTTTTTTTTTTTT
+T-----,::,,,,,,,,,,,,,,,TTTTTTTTTTTTTTTT
+T----,,:::::::::::::::,bTTTTTTTTTTTTTTTT
+T----,,:::::::::::::::,yTTTTTTTTTTTTTTTT
+T----T,,,,,,,,,,,,,:::,TTTTTTTTTTTTTTTTT
+T----T,,TTi,,y;,Ty,:::,TTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTT,:::,TTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTT,:::,TTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTy,:::,TTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTT,,:::,TTTTTTTTTTTTTTTTT
+
+objects
+// Ways in and out. The curtain of ferns opens when the little ones are home.
+spawn from_fernhollow 20 37 up
+spawn from_grove 5 2 down
+exit to_fernhollow 19 39 3 1 map_fernhollow from_valley
+exit to_grove 3 0 5 1 map_berry_grove from_valley if=sq_dino_sitting_duty_done
+prop fern_curtain 3 5 5 1 fern_curtain if=!sq_dino_sitting_duty_done
+stand curtain_open 3 5 5 1 fern_curtain:parted if=sq_dino_sitting_duty_done
+trigger mother_scene 26 8 1 8
+// What makes small raptors curious, in the order of the walk.
+stand butterflies_1 16 30 2 1 butterflies
+look butterfly_corner 16 30 2 1
+flat valley_puddle 11 35 2 1 puddle
+look valley_puddle_look 11 35 2 1
+prop valley_frog 5 28 1 1 frog
+stand valley_mango 12 26 2 1 rolling_mango
+look runaway_mango 12 26 2 1
+prop valley_snail 18 22 1 1 snail
+flat valley_beetles 22 26 2 1 beetle_hole
+look valley_beetle_hole 22 26 2 1
+stand butterflies_2 27 19 2 1 butterflies_b
+stand butterflies_3 32 15 2 1 butterflies_c
+stand valley_dragonfly 35 21 2 1 dragonfly
+flat valley_puddle_2 31 13 2 2 puddle_c
+// Who lives here: footprints, nests, warm water.
+flat footprints_1 19 35 3 2 tracks
+flat footprints_2 14 32 3 2 tracks
+flat footprints_big 22 12 3 3 tracks_big
+look big_footprint 22 13 3 2
+flat footprints_4 15 23 3 2 tracks
+prop nest_1 10 5 3 1 nest
+prop nest_2 14 5 3 1 nest_b
+prop nest_guard 18 4 2 1 waystone_b
+stand nest_guard_light 18 4 2 1 waystone_b_lights
+look warm_spring 33 20 1 3
+stand steam_1 35 20 2 1 steam
+stand steam_2 35 24 2 1 steam
+stand steam_3 31 6 2 1 steam
+stand steam_4 34 9 2 1 steam
+stand steam_5 2 33 2 1 steam
+stand steam_6 16 29 2 1 steam
+stand steam_7 3 11 2 1 steam
+stand valley_fall 33 4 2 1 waterfall
+stand valley_fall_2 34 4 2 1 waterfall
+flat valley_ripples 33 5 3 1 ripples
+flat lilies_1 35 8 3 2 lily_pads
+flat lilies_2 1 34 3 2 lily_pads
+prop spring_frog 30 10 1 1 frog_b
+prop spring_frog_2 13 30 1 1 frog_c
+flat clearing_moss 13 12 4 2 moss_patch
+flat clearing_moss_2 20 8 3 2 moss_patch_b
+flat clearing_moss_4 10 9 4 2 moss_patch
+stand wall_cable 20 3 1 1 cable_down
+stand wall_cable_light 20 3 1 1 cable_down_lights
+stand wall_cable_2 38 3 1 1 cable_down
+stand wall_cable_2_light 38 3 1 1 cable_down_lights
+prop sleeping_stone 21 4 4 1 temple_block
+prop giant_fern_1 23 31 1 1 giant_fern_b
+prop giant_fern_2 25 22 3 1 giant_fern
+prop giant_fern_3 6 21 3 1 giant_fern
+prop giant_fern_4 10 29 2 1 giant_fern_b
+prop orchid_mushrooms 32 26 2 1 mushrooms
+prop blue_mushrooms 9 21 2 1 mushrooms_c
+stand blue_mushrooms_lights 9 21 2 1 mushrooms_c_lights
+prop gold_mushrooms 7 35 2 1 mushrooms_b
+// After the quest the family is at home.
+prop mother_home 16 9 3 1 raptor_mother:idle if=sq_dino_sitting_duty_done
+prop biscuit_home 14 10 1 1 raptor_family:biscuit_sit if=sq_dino_sitting_duty_done
+prop crumb_home 20 10 1 1 raptor_family:crumb_tail_curl if=sq_dino_sitting_duty_done
+prop toast_home 18 11 1 1 raptor_family:toast_chew if=sq_dino_sitting_duty_done
+// All the frogs, after the core has woken.
+hum frogs_1 30 10 frogs 7 if=core_mistwood_awake
+hum frogs_2 5 28 frogs 7 if=core_mistwood_awake
+// Trees and the roof of leaves.
+stand fig_1 21 21 1 1 fig
+stand ceiba_1 36 18 1 1 ceiba
+stand rain_tree_1 15 21 1 1 rain_tree
+stand fig_2 3 29 1 1 fig
+stand ceiba_2 8 21 1 1 ceiba
+stand canopy_b_1 26 38 2 1 canopy_b
+stand canopy_1 13 38 2 1 canopy
+stand palm_top_1 6 39 1 1 palm_top
+stand palm_top_2 39 33 1 1 palm_top
+stand canopy_d_1 29 32 1 1 canopy_d
+stand canopy_d_2 39 38 1 1 canopy_d
+stand canopy_2 30 36 2 1 canopy
+stand palm_top_3 2 38 1 1 palm_top
+stand canopy_3 26 30 2 1 canopy
+stand canopy_4 32 39 2 1 canopy
+stand canopy_d_3 35 27 1 1 canopy_d
+stand canopy_5 3 21 2 1 canopy
+stand canopy_d_4 36 35 1 1 canopy_d
+stand canopy_d_5 0 18 1 1 canopy_d
+stand canopy_b_2 9 39 2 1 canopy_b
+stand canopy_d_6 33 31 1 1 canopy_d
+stand canopy_d_7 39 26 1 1 canopy_d
+stand canopy_d_8 0 13 1 1 canopy_d
+stand canopy_d_9 39 20 1 1 canopy_d
+stand canopy_d_10 4 15 1 1 canopy_d
+stand canopy_d_11 17 27 1 1 canopy_d
+stand palm_top_4 0 21 1 1 palm_top
+stand palm_top_5 36 38 1 1 palm_top
+stand canopy_d_12 35 29 1 1 canopy_d
+stand canopy_b_3 38 30 2 1 canopy_b
+stand canopy_d_13 38 6 1 1 canopy_d
+stand canopy_d_14 28 0 1 1 canopy_d
+stand palm_top_6 3 18 1 1 palm_top
+stand canopy_d_15 26 34 1 1 canopy_d
+stand canopy_d_16 22 29 1 1 canopy_d
+stand canopy_d_17 0 23 1 1 canopy_d
+stand canopy_d_18 11 0 1 1 canopy_d
+stand canopy_d_19 18 0 1 1 canopy_d
+stand canopy_d_20 12 28 1 1 canopy_d
+stand canopy_d_21 39 24 1 1 canopy_d
+stand canopy_d_22 39 35 1 1 canopy_d
+stand canopy_d_23 39 12 1 1 canopy_d
+stand canopy_d_24 32 33 1 1 canopy_d
+stand canopy_d_25 26 32 1 1 canopy_d
+stand canopy_d_26 31 29 1 1 canopy_d

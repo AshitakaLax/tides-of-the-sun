@@ -15,6 +15,11 @@ extends RefCounted
 ##     by_scene                            never: a scene brings it into play itself
 
 
+## The islands where a neon evening of Brass Quay is an evening as well. The Windrunner belongs to none.
+## Everywhere else it is day, unless a scene says otherwise.
+const NIGHTS: PackedStringArray = ["port_brass", ""]
+
+
 static func met(list: String) -> bool:
 	for word: String in list.split(",", false):
 		var wanted := not word.begins_with("!")
@@ -60,7 +65,7 @@ static func _is_true(word: String) -> bool:
 	if word == "night":
 		if GameSession.scene_night != null:
 			return GameSession.scene_night > 0.5
-		return GameSession.dials.get("night", 0) == 1
+		return GameSession.dials.get("night", 0) == 1 and NIGHTS.has(Content.map(GameSession.map).island)
 	if not word.contains(":"):
 		return GameSession.has_flag(word)
 	var name := word.get_slice(":", 1)

@@ -1,21 +1,33 @@
 // The Windrunner: her wheel, the way ashore, and what is on deck and below.
-// The dial `ship_at` says where she lies: 1 is Verbena Cay, 0 and 2 are Port Brass.
+// The dial `ship_at` says where she lies: 1 is Verbena Cay, 0 and 2 are Port Brass, 3 is Mistwood Isle.
 
 event helm
 on look map_windrunner_deck helm
   chart stay
   if dial:ship_at=1 verbena
+  if dial:ship_at=3 mistwood
   say corin neutral Port Brass. Mags'll be on the dock already, counting planks.
   call ashore
   end
   label verbena
   say ellie bright_smile There's the reef! There's the *lighthouse!* She's too big for the pier, so we'll have to row in.
   call ashore
+  end
+  label mistwood
+  if mistwood_reached again
+  say tessa huge_grin No harbor. No lights. Just *trees*, all the way up into the clouds!
+  say corin neutral Nobody pilots in here. You go by the color of the water, and by being lucky.
+  call ashore
+  end
+  label again
+  say ellie neutral Black sand. We can put the gangway straight down on it.
+  call ashore
   label stay
 
 event ashore
 on look map_windrunner_deck ashore
   if dial:ship_at=1 verbena
+  if dial:ship_at=3 mistwood
   ask - - *The gangway is down. Gullrest creaks in the wind.*
   option go Go ashore
   option stay Stay aboard
@@ -29,6 +41,14 @@ on look map_windrunner_deck ashore
   label row
   sound step_water
   goto map_lantern_cove bell
+  end
+  label mistwood
+  ask - - *She lies close to a beach of black sand. Frogs are calling from the trees, in time.*
+  option land Go ashore
+  option stay Stay aboard
+  label land
+  sound step_water
+  goto map_mistwood_landing from_ship
   end
   label stay
 
@@ -115,6 +135,16 @@ event talk_sophie
 on talk sophie
   say sophie calm *Sophie has found the warmest plank on the ship. It is hers now. It has always been hers.*
 
+event talk_kate
+on talk kate
+if !used:kate_said
+  use kate_said
+  say kate eyes_shut_laugh I've drawn a volcano on the inside of the lifeboat! For *morale!*
+
+event talk_kate_again
+on talk kate
+  say kate neutral I'm on volcano watch. There isn't one yet. That's why somebody has to watch.
+
 event talk_champ
 on talk champ
   say champ alert_ears *Champ is on lookout. He has seen a gull. He will be reporting this.*
@@ -144,6 +174,11 @@ event bunk_corin
 on look map_windrunner_cabin bunk_corin
   say - - *It is really two bunks, with the board between them taken out. There are two pillows. Only one of them has been slept on.*
 
+event dog_corner_kate
+on look map_windrunner_cabin dog_corner
+if kate_joined
+  say - - *There are two dog blankets here now, and one with volcanoes on it. A letter lies on top, half finished. "Dear Papa Joss, Sophie snores in B flat."*
+
 event dog_corner
 on look map_windrunner_cabin dog_corner
   say champ asleep *The dogs have a blanket of their own. They use it to keep Corin's bunk free of cold feet.*
@@ -158,7 +193,11 @@ on look map_windrunner_cabin chart_table
 
 event cabin_table
 on look map_windrunner_cabin galley_table
+  if kate_joined seven
   say - - *Six cups on six hooks. The table has room for eight, if everyone is fond of each other.*
+  end
+  label seven
+  say - - *Six cups on six hooks, and a seventh with a footprint painted on it. It has not stopped being knocked over.*
 
 event cabin_stove
 on look map_windrunner_cabin stove

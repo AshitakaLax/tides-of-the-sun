@@ -1,0 +1,74 @@
+// Temple of Two Hands: the mural room. story/islands/03_mistwood_isle.md section 9, room 5.
+//
+// The two teams come in through the two ways below. `read_mural` lies across the whole room, so nobody gets to the
+// Tide-Well without it. Before the mural, rows 5 to 9, there is room for everybody.
+family temple_of_two_hands
+music mus_temple
+weather sun
+
+ground
+WWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWW
+WWKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKK~~~~~~KKKKKKKWW
+WWKKKKKKK~~~~~~KKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKWW
+WWWWKKKWWWWWWWWWWKKKWWWW
+WWWWKKKWWWWWWWWWWKKKWWWW
+WWWWKKKWWWWWWWWWWKKKWWWW
+
+objects
+spawn from_left 5 15 up
+spawn from_right 18 15 up
+spawn from_well 19 6 down
+exit to_left 4 17 3 1 map_temple_left_hand from_mural
+exit to_right 17 17 3 1 map_temple_right_hand from_mural
+exit to_well 18 4 3 1 map_temple_well from_mural
+
+stand mural 8 4 8 1 mural:dark if=!sun_key_legend
+stand mural 8 4 8 1 mural:lit if=sun_key_legend
+look mural 8 4 8 1
+save mural_font 3 6 2 1 save_font
+stand arch 18 4 3 1 arch
+stand relief_wheel 3 4 3 1 relief_wheel
+stand light_7_4 7 4 1 1 wall_light
+stand light_7_4_on 7 4 1 1 wall_light_on
+stand light_16_4 16 4 1 1 wall_light
+stand light_16_4_on 16 4 1 1 wall_light_on
+stand light_21_4 21 4 1 1 wall_light
+stand light_21_4_on 21 4 1 1 wall_light_on
+prop column_a 6 13 1 1 column
+prop column_b 17 13 1 1 column
+prop column_c 2 9 1 1 column
+prop column_d 21 9 1 1 column_broken
+flat still_pads_a 9 11 2 2 lily_pad:high
+flat still_pads_b 13 11 2 2 lily_pad:low
+look still_water 10 12 4 1
+prop amber_beetle 21 6 1 1 amber_beetle
+look painter_mark 15 5 1 1
+flat inlay_a 8 7 1 1 inlay_wave
+flat inlay_b 10 7 1 1 inlay_leaf
+flat inlay_c 13 7 1 1 inlay_leaf
+flat inlay_d 15 7 1 1 inlay_wave
+flat inlay_e 11 8 1 1 inlay_sun
+flat inlay_f 12 8 1 1 inlay_sun
+flat sun_patch_a 4 8 4 3 sun_patch
+flat sun_patch_b 16 7 4 3 sun_patch_b
+flat cable_c 10 14 3 1 cable_floor
+flat plant_a 2 5 1 1 orchid
+flat plant_b 2 14 1 1 fern
+flat plant_c 21 14 1 1 orchid_b
+flat plant_d 8 13 1 1 fern
+flat plant_e 15 13 1 1 flowers
+flat plant_f 21 5 1 1 fern
+flat plant_g 6 16 1 1 tall_grass
+flat plant_h 17 15 1 1 tall_grass

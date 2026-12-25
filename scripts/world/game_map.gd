@@ -50,7 +50,7 @@ func _ready() -> void:
 ## Asks the story again who and what is here. Call it after a flag or anything `used` changed.
 func refresh() -> void:
 	for thing: MapThing in things:
-		var gone: bool = thing.kind == "fight" and GameSession.used.has(fight_name(thing))
+		var gone: bool = thing.kind == "fight" and GameSession.used.has(fight_name(thing)) and not is_friend(thing)
 		thing.set_present(Conditions.met(thing.condition) and not gone)
 		if thing.kind == "chest" and not thing.states.is_empty():
 			thing.set_state("open" if GameSession.used.has(thing.id) else "closed")
@@ -61,7 +61,8 @@ func refresh() -> void:
 			(get_node("Level%d" % i) as CanvasItem).visible = GameSession.dials.get(level_dial, 0) == i
 	for y: int in cells.y:
 		for x: int in cells.x:
-			_way.set_point_solid(Vector2i(x, y), not is_free(Vector2i(x, y), true))
+			var cell := Vector2i(x, y)
+			_way.set_point_solid(cell, not is_free(cell, true) or is_trap(cell))
 
 
 ## The track of this place at this point of the story, or an empty text when it has its usual one.
@@ -140,7 +141,7 @@ func spawn_point(spawn: String) -> MapThing:
 	return things.filter(func(one: MapThing) -> bool: return one.kind == "spawn")[0]
 
 
-## The cells from one place to another, without the first. Empty when there is no way.
+## The cells from one place to another, without the first and around the traps. Empty when there is no way.
 func path(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 	if not inside(from) or not inside(to):
 		return []
@@ -167,3 +168,8 @@ static func point_of(cell: Vector2i) -> Vector2:
 ## Three fights of the same kind on one map are three different ones.
 static func fight_name(thing: MapThing) -> String:
 	return "%s@%d,%d" % [thing.id, thing.area.position.x, thing.area.position.y]
+
+
+## Kate made friends with this group. They stay, and nobody has to fight them again.
+static func is_friend(thing: MapThing) -> bool:
+	return thing.kind == "fight" and GameSession.used.has("friend_" + fight_name(thing))

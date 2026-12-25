@@ -1,0 +1,95 @@
+// Temple of Two Hands: the Tide-Well. story/islands/03_mistwood_isle.md section 9, room 6.
+//
+// Whoever comes in has to pass the neck of the room, and so `boss_line`. The grass on the left of the well (columns 3 to 7,
+// rows 7 to 10) is free for the Idol, the pavement below for seven people and two dogs. Its garden tools stand on the right.
+// The vines strain away from the light while the siphon drinks, and lean into it when the core is awake.
+family temple_of_two_hands
+music mus_temple
+weather sun core_mistwood_awake
+
+ground
+WWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWKKppppppppKKWWWWWWW
+WWWWW,KKppppppppppKK,WWWWW
+WWWW,,KppppppppppppK,,WWWW
+WWW,,,KppppppppppppK,,,WWW
+WWW,,,KKppppppppppKK,,,WWW
+WWW,,,,KKppppppppKK,,,,WWW
+WWW,,,,KKKKKKKKKKKK,,,,WWW
+WWW,,,KKKKKKKKKKKKKK,,,WWW
+WWW,,,KKKKKKKKKKKKKK,,,WWW
+WWWW,,,KKKKKKKKKKKK,,,WWWW
+WWWWW,,,KKKKKKKKKK,,,WWWWW
+WWWWWWW,,,KKKKKK,,,WWWWWWW
+WWWWWWWWWWKKKKKKWWWWWWWWWW
+WWWWWWWWWWKKKKKKWWWWWWWWWW
+WWWWWWWWWWKKKKKKWWWWWWWWWW
+WWWWWWWWWWWWKKWWWWWWWWWWWW
+WWWWWWWWWWWWKKWWWWWWWWWWWW
+WWWWWWWWWWWWKKWWWWWWWWWWWW
+
+objects
+spawn from_mural 12 19 up
+exit to_mural 12 21 2 1 map_temple_mural from_well
+trigger boss_line 10 16 6 1 if=sun_key_legend,!core_mistwood_awake
+
+flat water_light 9 6 8 3 water_light if=core_mistwood_awake,!core_mistwood_lent
+stand cradle_asleep 12 8 2 1 cradle:asleep if=!core_mistwood_awake
+stand cradle_awake 12 8 2 1 cradle:awake if=core_mistwood_awake,!core_mistwood_lent
+stand cradle_light 12 8 2 1 cradle_light if=core_mistwood_awake,!core_mistwood_lent
+stand cradle_empty 12 8 2 1 cradle:empty if=core_mistwood_lent
+stand siphon_running 12 8 2 1 siphon:running if=!used:siphon_mistwood
+stand siphon_broken 12 8 2 1 siphon:broken if=used:siphon_mistwood
+look siphon_mark 12 9 2 1
+look amber_pool 15 9 2 1
+stand vines_0 5 4 2 1 vines_left:against if=!core_mistwood_awake
+stand vines_0 5 4 2 1 vines_left:toward if=core_mistwood_awake
+stand vines_1 8 3 2 1 vines_left:against if=!core_mistwood_awake
+stand vines_1 8 3 2 1 vines_left:toward if=core_mistwood_awake
+stand vines_2 3 6 2 1 vines_left:against if=!core_mistwood_awake
+stand vines_2 3 6 2 1 vines_left:toward if=core_mistwood_awake
+stand vines_3 19 4 2 1 vines:against if=!core_mistwood_awake
+stand vines_3 19 4 2 1 vines:toward if=core_mistwood_awake
+stand vines_4 16 3 2 1 vines:against if=!core_mistwood_awake
+stand vines_4 16 3 2 1 vines:toward if=core_mistwood_awake
+stand vines_5 21 6 2 1 vines:against if=!core_mistwood_awake
+stand vines_5 21 6 2 1 vines:toward if=core_mistwood_awake
+look thirsty_vines 21 6 1 1
+
+prop watering_can 19 10 3 1 watering_can
+prop rake 22 8 1 1 rake
+prop leaf_hat 19 13 2 1 leaf_hat
+prop amber_frog 4 13 2 1 amber_frog
+stand light_10_3 10 3 1 1 wall_light
+stand light_10_3_on 10 3 1 1 wall_light_on
+stand light_15_3 15 3 1 1 wall_light
+stand light_15_3_on 15 3 1 1 wall_light_on
+prop column_a 9 15 1 1 column
+prop column_b 16 15 1 1 column_broken
+flat inlay_a 12 13 1 1 inlay_sun
+flat inlay_b 13 13 1 1 inlay_sun
+flat inlay_c 10 12 1 1 inlay_wave
+flat inlay_d 15 12 1 1 inlay_leaf
+flat roots_a 7 11 2 1 roots_floor
+flat roots_b 16 14 2 1 roots_floor
+flat plant_a 5 5 1 1 fern
+flat plant_b 20 5 1 1 orchid
+flat plant_c 3 12 1 1 orchid_b
+flat plant_d 22 11 1 1 fern
+flat plant_e 21 8 1 1 flowers
+flat plant_f 21 12 1 1 tall_grass
+flat plant_g 5 14 1 1 flowers
+flat plant_h 8 15 1 1 fern
+flat plant_i 18 15 1 1 orchid
+flat plant_j 5 10 1 1 tall_grass
+flat plant_k 4 6 1 1 orchid
+flat plant_l 10 18 1 1 fern
+flat plant_m 15 17 1 1 flowers
+flat flower_a 5 9 1 1 flowers if=core_mistwood_awake
+flat flower_b 6 12 1 1 orchid if=core_mistwood_awake
+flat flower_c 20 8 1 1 flowers if=core_mistwood_awake
+flat flower_d 19 11 1 1 orchid_b if=core_mistwood_awake
+flat flower_e 8 13 1 1 flowers if=core_mistwood_awake
