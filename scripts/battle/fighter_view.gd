@@ -6,6 +6,8 @@ const FRAME_SECONDS: float = 0.14
 const HERO_ROWS: PackedStringArray = ["idle", "ready", "attack", "cast", "hurt", "defend", "low", "fallen", "victory"]
 const ENEMY_ROWS: PackedStringArray = ["idle", "attack", "hurt", "defeat"]
 const SHADOWS := preload("res://assets/ui/battle_shadow.png")
+## Seconds for each frame of the row in which a boss changes from one look to the other.
+const TURN_SECONDS: float = 0.09
 const STATUS_ICONS := "res://assets/icons/statuses/%s.png"
 # Fighters are no Controls, so the theme of the screen does not reach what they say.
 const THEME: Theme = preload("res://assets/ui/game_theme.tres")
@@ -25,6 +27,8 @@ var _pose: String = ""
 var _time: float = 0.0
 var _held: bool = false
 var _special: Sprite2D
+## The frame of the last row that is shown while a boss changes its look, or -1.
+var _turning: int = -1
 ## What it says at the moment: labels, some of them gone.
 var _words: Array = []
 static var _counts: Dictionary[String, int] = {}
@@ -65,6 +69,9 @@ func _process(delta: float) -> void:
 	_time += delta
 	if _special != null:
 		return
+	if _turning >= 0:
+		_sprite.region_rect = Rect2(Vector2(_turning, 2 * ENEMY_ROWS.size()) * Vector2(_frame), _frame)
+		return
 	var row := maxi(0, _rows.find(_pose)) + phase * ENEMY_ROWS.size()
 	var count := _frames_in(row)
 	var column := int(_time / FRAME_SECONDS)
@@ -74,6 +81,23 @@ func _process(delta: float) -> void:
 
 func has_pose(name: String) -> bool:
 	return _rows.has(name)
+
+
+## Whether its picture has a row between its two looks.
+func can_turn() -> bool:
+	return fighter.is_boss and _sprite.texture.get_height() / _frame.y == 2 * ENEMY_ROWS.size() + 1
+
+
+func turn_to(look: int) -> void:
+	if not can_turn() or look == phase:
+		return
+	var count := 1 if hurry else _frames_in(2 * ENEMY_ROWS.size())
+	for i: int in count:
+		_turning = i if look > phase else count - 1 - i
+		if not hurry:
+			await get_tree().create_timer(TURN_SECONDS).timeout
+	_turning = -1
+	phase = look
 
 
 func frame_size() -> Vector2i:

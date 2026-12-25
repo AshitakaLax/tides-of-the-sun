@@ -87,6 +87,8 @@ static func choose(battle: Battle, who: Fighter) -> BattleCommand:
 			if _can(battle, who, "power_slam") and not toughest.has_status("guard_break"):
 				return BattleCommand.make("ability", who, [toughest], "power_slam")
 		"caelen":
+			if battle.boss_aim() != null and target.id == "boss_warden_prime" and _can(battle, who, "over_here") and not who.draws():
+				return BattleCommand.make("ability", who, [], "over_here")
 			if _can(battle, who, "sun_blade"):
 				return BattleCommand.make("ability", who, [target], "sun_blade")
 			if _can(battle, who, "ward_of_light") and weakest.hp_percent() < 60.0 and weakest.shield == 0:
@@ -101,6 +103,14 @@ static func choose(battle: Battle, who: Fighter) -> BattleCommand:
 		"corin":
 			if _can(battle, who, "twin_hook_flurry"):
 				return BattleCommand.make("ability", who, [target], "twin_hook_flurry")
+		"levi":
+			if _can(battle, who, "gauntlet_rush"):
+				return BattleCommand.make("ability", who, [target], "gauntlet_rush")
+		"jen":
+			if _can(battle, who, "slow_hour") and foes.filter(func(one: Fighter) -> bool: return not one.has_status("slow")).size() >= 3:
+				return BattleCommand.make("ability", who, foes, "slow_hour")
+			if _can(battle, who, "light_lance") and not target.resists.has("light"):
+				return BattleCommand.make("ability", who, [target], "light_lance")
 	return BattleCommand.make("attack", who, [target])
 
 
@@ -115,7 +125,7 @@ static func _best_sync(battle: Battle, who: Fighter, target: Fighter) -> String:
 
 
 static func _can(battle: Battle, who: Fighter, ability: String) -> bool:
-	return (who.abilities.has(ability) and who.mp >= Content.ability(ability).mp and not who.has_status("bound")
+	return (who.abilities.has(ability) and who.mp >= who.cost(Content.ability(ability)) and not who.has_status("bound")
 			and battle.result == "")
 
 

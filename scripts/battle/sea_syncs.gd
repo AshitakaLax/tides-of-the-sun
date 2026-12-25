@@ -17,6 +17,7 @@ const TABLE: Dictionary[String, Dictionary] = {
 	# The partners take turns, one hit each, on somebody at random.
 	"zoomies": {"hits": 6},
 	"dino_stampede": {},
+	"royal_anchor": {"elements": {"jen": "time"}},
 }
 
 

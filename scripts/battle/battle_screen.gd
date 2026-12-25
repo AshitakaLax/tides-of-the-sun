@@ -32,7 +32,8 @@ const SPARED := Color("#A9B4C8")
 const NOTES: Dictionary[String, String] = {"weak": "battle.weak", "resisted": "battle.resisted", "shielded": "battle.shielded",
 		"high_up": "battle.high_up"}
 ## What one hears when a boss changes.
-const CHANGES: Dictionary[String, String] = {"palm_up": "idol_palm", "wraps": "vines", "arm_back": "vines", "arms_back": "vines"}
+const CHANGES: Dictionary[String, String] = {"palm_up": "idol_palm", "wraps": "vines", "arm_back": "vines", "arms_back": "vines",
+		"turns_red": "shutter", "turns_blue": "shutter", "calls": "alarm"}
 
 @onready var _field: Node2D = $Field
 @onready var _picture: Sprite2D = $Field/Picture
@@ -243,7 +244,8 @@ func _show_act(event: BattleEvent, actors: Array[FighterView]) -> void:
 		else:
 			await _show_effect(event.id, event.target, Content.ability(event.id).target, Content.ability(event.id).element)
 	elif event.target != null and ["move", "repeat", "boss"].has(event.note):
-		await _show_effect(event.who.id, event.target, "one_enemy", event.who.attack_element)
+		var everybody: bool = (EnemyMoves.TABLE.get(event.id, {}) as Dictionary).get("all", false) or event.id == "sweep"
+		await _show_effect(event.who.id, event.target, "all_enemies" if everybody else "one_enemy", event.who.attack_element)
 
 
 ## All partners move at once, and then one big effect.
@@ -351,8 +353,8 @@ func _show_event(event: BattleEvent, at_once: bool = false) -> void:
 		"cover":
 			# Caelen steps in front of whoever would have been hit.
 			var guard := _views[event.who]
-			guard.pose("defend")
-			await guard.step_to(view.home + Vector2(-16, 1), 0.1)
+			guard.pose("idle" if event.who.is_enemy else "defend")
+			await guard.step_to(view.home + Vector2(20 if event.who.is_enemy else -16, 1), 0.1)
 			guard.show_text(tr("battle.cover"), WEAK)
 		"steal":
 			view.show_text(tr("battle.steal").format({"count": event.amount}), SPARED)
@@ -378,6 +380,31 @@ func _show_event(event: BattleEvent, at_once: bool = false) -> void:
 			Sound.play("cargo")
 			await view.step_to(view.home, 0.3)
 			view.show_rest()
+		"counter":
+			_views[event.who].pose("attack", true)
+			_views[event.who].show_text(tr("battle.counter"), WEAK)
+			await _pause(0.3)
+		"scan":
+			Sound.play("status_blind")
+			view.show_text(tr("battle.scanned"), WEAK)
+			await _pause(0.4)
+		"guard":
+			view.show_text(tr("battle.guarded"), SPARED)
+			await _pause(0.4)
+		"drain":
+			Sound.play("status_slow")
+			view.show_text(tr("battle.drain").format({"count": event.amount}), WEAK)
+			await _pause(0.4)
+		"read":
+			_say_known(event.target)
+			await _pause(1.6)
+		"join" when event.who.is_enemy:
+			_add_view(event.who, battle.boss_spot(event.who))
+			var helper := _views[event.who]
+			helper.position = helper.home + Vector2(-120, 0)
+			Sound.play("vault")
+			await helper.step_to(helper.home, 0.35)
+			helper.show_rest()
 		"join":
 			_add_view(event.who, PARTY_SPOTS[mini(battle.party.size(), PARTY_SPOTS.size()) - 1])
 			_rows.add_child(PartyRow.new(event.who))
@@ -409,7 +436,8 @@ func _show_event(event: BattleEvent, at_once: bool = false) -> void:
 		"phase":
 			if CHANGES.has(event.id):
 				Sound.play(CHANGES[event.id])
-			_say("battle.%s.%s" % [event.who.id, event.id])
+			_say("battle.%s.%s" % [event.who.id, event.id], {"name": event.target.display_name if event.target != null else ""})
+			await _views[event.who].turn_to(battle.boss_look())
 			await _pause(1.0)
 		"fall":
 			if event.target.is_enemy:
@@ -428,7 +456,8 @@ func _show_event(event: BattleEvent, at_once: bool = false) -> void:
 			await _pause(0.4)
 	for one: Fighter in battle.enemies:
 		if one.is_boss and not one.is_down():
-			_views[one].phase = battle.boss_look()
+			if not _views[one].can_turn():
+				_views[one].phase = battle.boss_look()
 			_count.text = str(battle.boss_count())
 			_count.visible = battle.boss_count() > 0
 			_count.position = _views[one].home + Vector2(-_count.size.x / 2.0, _views[one].top() - 4)
@@ -437,6 +466,21 @@ func _show_event(event: BattleEvent, at_once: bool = false) -> void:
 func _say(key: String, words: Dictionary = {}) -> void:
 	_banner_text.text = tr(key).format(words)
 	_banner.visible = not hurry
+
+
+## While the player aims at somebody whom Jen has read, HP and weakness are shown.
+func point_out(who: Fighter) -> void:
+	_banner.visible = who != null and who.known
+	if _banner.visible:
+		_say_known(who)
+
+
+func _say_known(who: Fighter) -> void:
+	var weak := PackedStringArray()
+	for element: String in who.weak_to:
+		weak.append(tr("element." + element))
+	_say("battle.known" if not weak.is_empty() else "battle.known_no_weakness",
+			{"name": who.display_name, "hp": who.hp, "weak": ", ".join(weak)})
 
 
 ## The Magpie changes its perch, or falls from it.
@@ -474,7 +518,7 @@ func _title_of(event: BattleEvent) -> String:
 		"item":
 			return Content.item(event.id).display_name
 		"move":
-			return Content.enemy(event.who.id).ability_name
+			return Content.enemy(event.id).ability_name if Content.has("enemies", event.id) else tr("battle.move." + event.id)
 		"sync":
 			return Content.sea_sync(event.id).display_name
 		"repeat":

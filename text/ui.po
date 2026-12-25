@@ -313,6 +313,102 @@ msgstr "After you!"
 msgid "battle.burst"
 msgstr "{name}!"
 
+msgid "battle.boost.brindle_blur"
+msgstr "A brindle blur!"
+
+msgid "battle.boost.iron_hide"
+msgstr "Defense up!"
+
+msgid "battle.boost.over_here"
+msgstr "Over here!"
+
+msgid "battle.boost.show_off"
+msgstr "Look at me!"
+
+msgid "battle.boost.read_weakness"
+msgstr "Found it!"
+
+msgid "battle.counter"
+msgstr "Too slow!"
+
+msgid "battle.scanned"
+msgstr "Scanned!"
+
+msgid "battle.guarded"
+msgstr "Guarded"
+
+msgid "battle.drain"
+msgstr "-{count} MP"
+
+msgid "battle.known"
+msgstr "{name}: {hp} HP. Weak to {weak}."
+
+msgid "battle.known_no_weakness"
+msgstr "{name}: {hp} HP. No weakness."
+
+msgid "battle.move.shield_bot"
+msgstr "Shield Up"
+
+msgid "battle.boss_warden_prime.lamp"
+msgstr "Searchlight"
+
+msgid "battle.boss_warden_prime.sweep"
+msgstr "Clear the Area"
+
+msgid "battle.boss_warden_prime.mark"
+msgstr "Identify"
+
+msgid "battle.boss_warden_prime.beam"
+msgstr "Remove Intruder"
+
+msgid "battle.boss_warden_prime.call"
+msgstr "Request Assistance"
+
+msgid "battle.boss_warden_prime.marks"
+msgstr "INTRUDER: {name}. For your safety, hold still."
+
+msgid "battle.boss_warden_prime.loses_sight"
+msgstr "The lamp loses sight of {name}."
+
+msgid "battle.boss_warden_prime.phase_2"
+msgstr "The shutters flare red. Light gets in now, and blows slide off."
+
+msgid "battle.boss_warden_prime.phase_3"
+msgstr "The shutters clap shut and open. They will keep changing!"
+
+msgid "battle.boss_warden_prime.turns_red"
+msgstr "Red shutters: light gets in!"
+
+msgid "battle.boss_warden_prime.turns_blue"
+msgstr "Blue shutters: hit it hard!"
+
+msgid "battle.boss_warden_prime.calls"
+msgstr "ASSISTANCE REQUIRED. PLEASE REMAIN CALM."
+
+msgid "element.physical"
+msgstr "blows"
+
+msgid "element.water"
+msgstr "water"
+
+msgid "element.nature"
+msgstr "nature"
+
+msgid "element.wind"
+msgstr "wind"
+
+msgid "element.light"
+msgstr "light"
+
+msgid "element.static"
+msgstr "static"
+
+msgid "element.time"
+msgstr "time"
+
+msgid "element.fire"
+msgstr "fire"
+
 msgid "level.learned"
 msgstr "{name} learned {ability}!"
 
