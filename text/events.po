@@ -235,6 +235,9 @@ msgstr "There's a door for a Left Hand and a door for a Right Hand. So we need t
 msgid "b09_joss.17"
 msgstr "Then I suppose that I'm the other one."
 
+msgid "b09_joss.18"
+msgstr "*Seven guests slept on Papa Joss's floor, between the drawings. Kate slept on Sophie. There is porridge with mango in it.*"
+
 msgid "b10_shut_in.1"
 msgstr "*The stair ends in vines. They are as thick as a leg, and they hold one another by the hand. They are growing away from the light.*"
 

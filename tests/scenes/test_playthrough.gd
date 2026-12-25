@@ -458,6 +458,8 @@ func _aboard(player: ScriptedPlayer) -> void:
 func _to_the_hall(player: ScriptedPlayer, everything: bool) -> void:
 	for greeting: String in GREETINGS:
 		player.answers[greeting] = GREETINGS[greeting] if everything else 2
+	# Nobody sets out for a new island without a night's sleep.
+	await player.use("brazier")
 	player.sail_to = "mistwood_isle"
 	await player.use("helm")
 	equal(player.world.map.id, "map_mistwood_landing", "the ship lies at the Black Sand Landing")
@@ -490,6 +492,7 @@ func _to_the_hall(player: ScriptedPlayer, everything: bool) -> void:
 	await player.enter("to_trail")
 	await player.enter("to_temple")
 	await player.fight_all()
+	await player.use("fallen_stone")
 	await player.enter("to_hall")
 	await player.enter("meet_kate")
 	_check_beat("b09")

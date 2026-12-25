@@ -4,7 +4,6 @@
 // Tide-Well without it. Before the mural, rows 5 to 9, there is room for everybody.
 family temple_of_two_hands
 music mus_temple
-weather sun
 
 ground
 WWWWWWWWWWWWWWWWWWWWWWWW

@@ -8,7 +8,7 @@ on step map_cloud_stair amaro_gate
 if !core_mistwood_awake
   if used:amaro_met again
   use amaro_met
-  camera 14 12 0.8
+  camera 14 10 0.8
   say - - *The stair ends in vines. They are as thick as a leg, and they hold one another by the hand. They are growing away from the light.*
   place keeper_amaro 14 5 down
   say keeper_amaro - That's far enough. It isn't me who says so, it's the vines. I'm on the other side of them, sweeping.
@@ -41,7 +41,7 @@ on call
   if used:doors_seen again
   use doors_seen
   title b10
-  camera 17 9 1.2
+  camera 17 7 1.2
   say - - *Two doors stand side by side. On the left one a hand is carved, with water running through its fingers. On the right one there is a hand with a sun in it.*
   say tessa neutral No handle. No keyhole. Not even a *bell*.
   say kate neutral You have to stand in front of both! At the same time! I tried it with Biscuit once, but he saw a moth.
@@ -83,7 +83,7 @@ event b10_left_first
 on enter map_temple_left_hand
 if split
 once
-  camera 17 25 2.0
+  camera 20 29 2.0
   say - - *Water everywhere. It falls from the walls and runs along the floor, and on it, too low to step on, float lily pads as large as tables.*
   say ellie neutral There's a wheel down there, with a wave carved on it. And there's the same wave on that stone by the vines...
   camera_home 1.2
@@ -181,14 +181,14 @@ on call
   unite
   goto map_temple_mural from_left dark
   music mus_temple
-  place ellie 9 8 up
-  place kate 12 8 up
-  place caelen 7 8 up
-  place tessa 14 8 up
-  place corin 16 9 up
-  place champ 8 9 up
-  place sophie 13 9 up
-  camera 11 11 0.1
+  place ellie 9 7 up
+  place kate 12 7 up
+  place caelen 7 7 up
+  place tessa 14 7 up
+  place corin 16 8 up
+  place champ 8 8 up
+  place sophie 13 8 up
+  camera 11 8 0.1
   fade in 1.0
   say kate roaring *We did it!* We did it at the *same time!*
   say ellie neutral Oh. Look. Look at the *wall*.
@@ -208,7 +208,7 @@ on call
   sound light_beam
   say - - *Something is humming. It is the compass, in Ellie's basket. It has never made that note before.*
   flag sun_key_legend
-  effect moss_glow 7 8
+  effect moss_glow 7 7
   emote caelen surprise
   say caelen startled My shield's... Is it meant to do that?
   say - - *Along the rim of the old shield runs a thin line of gold, as if there were a lamp behind it.*
@@ -222,7 +222,7 @@ event b10_well
 on enter map_temple_well
 if !core_mistwood_awake
 once
-  camera 13 13 1.8
+  camera 13 10 1.8
   say - - *A round room, and in the middle of it a well. Over the well hangs a lump of amber as big as a boat. An iron clamp has bitten into it, and there is a hose, and the hose goes down into the dark.*
   say ellie determined A siphon. That's *three*.
   say tessa pouting There's that mark on it, too. The ship's wheel, with its eye struck out. It's got the same *screws*. Somebody buys these by the box.
@@ -236,18 +236,18 @@ if !core_mistwood_awake
   use idol_seen
   music -
   fade out 0.3
-  place ellie 10 12 up
-  place kate 13 12 up
-  place caelen 11 11 up
-  place tessa 15 12 up
-  place corin 17 13 up
-  place champ 9 11 up
-  place sophie 8 12 up
-  camera 13 13 0.1
+  place ellie 10 11 up
+  place kate 13 11 up
+  place caelen 11 10 up
+  place tessa 15 11 up
+  place corin 17 11 up
+  place champ 9 10 up
+  place sophie 8 11 up
+  camera 13 10 0.1
   fade in 0.4
   sound vines
   shake 0.8
-  place boss_rootbound_idol 17 10 left
+  place boss_rootbound_idol 18 9 left
   say - - *What looked like a heap of roots beside the well stands up. It is a statue, twice as tall as a house door, and it still wears a sunhat made of leaves.*
   say kate amazed That's the *gardener!* He's on all the drawings! He looks after the...
   say kate thoughtful He doesn't know us. The roots are doing it. He's all tied up in his own garden.
@@ -259,16 +259,16 @@ if !core_mistwood_awake
   battle boss_rootbound_idol
   use idol_beaten
   fade out 0.4
-  place boss_rootbound_idol 17 10 left
+  place boss_rootbound_idol 18 9 left
   act boss_rootbound_idol freed 0.1
-  place ellie 10 12 up
-  place kate 13 12 up
+  place ellie 10 11 up
+  place kate 13 11 up
   place caelen 11 10 up
-  place tessa 15 12 up
-  place corin 17 12 up
-  place champ 9 11 up
+  place tessa 15 11 up
+  place corin 17 11 up
+  place champ 9 10 up
   place sophie 14 10 up
-  camera 13 13 0.1
+  camera 13 10 0.1
   fade in 0.6
   say - - *The roots let go. The gardener stands there with his hands at his sides, and then, slowly, he takes hold of his hat, and sets it straight.*
   say tessa determined Now that *thing*. One, two...
@@ -331,20 +331,20 @@ on call
 
 event b10_lent
 on call
-  place keeper_amaro 10 7 down
-  place npc_little_sefa 14 7 down
-  place ellie 10 10 up
-  place kate 12 10 up
-  place caelen 8 10 up
-  place tessa 14 10 up
-  place corin 16 11 up
-  place champ 9 11 up
-  place sophie 13 11 up
-  box top
+  place keeper_amaro 10 9 down
+  place npc_little_sefa 14 9 down
+  place ellie 10 12 up
+  place kate 12 12 up
+  place caelen 8 12 up
+  place tessa 14 12 up
+  place corin 16 13 up
+  place champ 9 13 up
+  place sophie 13 13 up
   camera 11 9 0.1
   music mus_high_ceiba
   fade in 0.8
   say - - *High Ceiba, above the clouds. There is a long table, there are a great many people, and a list says whose turn it is to do the gutters. Four of the keepers have carried the core up in a blanket.*
+  box top
   say keeper_amaro - They broke their own key. You saw the wall. People want it to be a prophecy. It's a maintenance record. "Do not mend this. We meant it."
   say tessa neutral And the *core?* Is that a part of it?
   say keeper_amaro - The core's what keeps the hill warm. Your ship needs something that holds, I'm told, and ours has done nothing but hold since before there were chairs.
@@ -358,12 +358,12 @@ on call
   say - - *At his own name Corin looks up, as if someone had put a hand on his shoulder.*
   sound light_beam
   say ellie neutral *The compass is warm. Ellie opens the lid and holds it out.* Would you say something to it? It keeps voices. Only the once.
-  walk keeper_amaro 10 9 40
+  walk keeper_amaro 10 10 40
   music -
   say keeper_amaro - The young ones asked before they touched. Remember that they asked.
   flag voice_mistwood
   flag core_mistwood_lent
-  effect moss_glow 10 10
+  effect moss_glow 10 12
   music mus_high_ceiba
   say - - *The needle goes round once, slowly, and comes to rest. There are three voices in it now.*
   give core_mistwood
@@ -441,7 +441,7 @@ once
   hide tessa
   hide kate
   place corin 15 21 right
-  camera 20 24 0.1
+  camera 20 21 0.1
   music -
   fade in 0.6
   say - - *The others are a bend ahead. One can hear Kate, naming the trees.*
@@ -474,12 +474,12 @@ if core_mistwood_lent,used:supper,!ship_reef_keel
   walk ellie 8 12 80
   fade out 0.6
   goto map_windrunner_deck from_berth dark
-  place ellie 24 12 up
-  place tessa 27 12 up
+  place ellie 23 12 up
+  place tessa 21 12 up
   place kate 25 12 up
-  place caelen 22 12 up
+  place caelen 19 12 up
   place champ 28 11 left
-  place sophie 29 12 left
+  place sophie 17 12 right
   place corin 21 10 right
   camera 24 13 0.1
   music mus_gullrest

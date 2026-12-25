@@ -7,7 +7,7 @@ if !mistwood_reached
 once
   title b09
   flag mistwood_reached
-  camera 18 9 1.8
+  camera 17 14 1.8
   say - - *Black sand, and then green, all the way up. Three mountains stand in a row with their heads in the clouds. There is no harbor here. There is not one light.*
   say tessa neutral Nobody's *built* anything.
   say corin neutral Somebody did. Look at the trees. The cables.
@@ -39,7 +39,7 @@ event b09_fernhollow
 on enter map_fernhollow
 if !kate_joined
 once
-  camera 25 22 1.6
+  camera 25 19 1.6
   say - - *Round houses, some of them on the ground and some of them up in the branches, stand in a ring about a green. Everything that grows here has a label on it. So has somebody's hat.*
   say - - *On the porches people sit with their hands in their laps. The lamps flicker over them, and they do not look up.*
   say ellie worried Quieted. Six of them. It's the same thing again.
@@ -105,33 +105,33 @@ on step map_temple_hall meet_kate
 if !kate_joined
 once
   music mus_theme_kate
-  place kate 14 11 left
+  place kate 13 12 up
   place raptor_family 10 13 left
   act raptor_family biscuit_eat 0.1
   place ellie 16 14 up
   place champ 15 15 up
-  place sophie 18 15 up
+  place sophie 19 15 up
   place caelen 14 15 up
-  place tessa 18 14 up
-  place corin 20 13 left
-  camera 15 17 1.4
+  place tessa 17 15 up
+  place corin 21 13 left
+  camera 15 16 1.4
   say - - *In the middle of the hall, on the one tile that nobody should sit on, sits a very small girl with a very large backpack. She is sharing a mango with something that has feathers and far too many teeth.*
   act kate talk_to_statue 1.2
   say kate neutral ...and when it's finished being hot it's a whole *island!* That's where islands come from! You've been standing on one all this time! You should be *proud!*
   say - - *She is saying this to a statue. The statue, somehow, does look a little proud.*
   say ellie neutral Hello?
   emote kate surprise
-  look kate left
+  look kate right
   say kate amazed *PEOPLE!*
   act kate arms_up_cheer 1.0
   say kate neutral Hi! I'm Kate, this is Biscuit, he's a velociraptor, he's a baby,
   say kate neutral don't step on that tile, what's your dog's name, can I pet *both* of them?
   say ellie bright_smile That's Champ, and she's Sophie, and I'm...
-  walk kate 17 13 90
+  walk kate 18 13 90
   say kate eyes_shut_laugh Ellie, it's on your basket! And you've got a *shield*, and you've got *ribbons*, are they for anything? What's your name? What's *your* name?
   say tessa huge_grin Tessa! They're for *everything!*
   say caelen gentle_smile Caelen. I'm honored to meet you. And Mister Biscuit.
-  walk kate 19 13 80
+  walk kate 20 13 80
   look kate right
   look corin kate
   say kate thoughtful And why are *you* sad?
@@ -141,7 +141,7 @@ once
   say - - *He opens his mouth. For the space of one breath it looks as if there might be an answer in it.*
   say corin crooked_grin I'm covered in *dust*, that's why.
   say kate neutral Everybody's covered in dust! It's the door's way of saying wipe your feet!
-  walk kate 14 11 80
+  walk kate 14 12 80
   look kate down
   say ellie worried Kate, isn't it dangerous in here? There are things outside, all full of sparks.
   say kate neutral They're only *grumpy*. It's because of the hum. The big amber in the middle's asleep. It's having a bad dream, and that goes all down the cables. I'd have gone and hugged it, but there are two doors, and there's one of *me*.
@@ -191,3 +191,11 @@ on call
   say papa_joss - The Amber Core's in the middle of the temple, behind the two doors. My grandmother used to say that it only opens to people who don't mind waiting for each other.
   say kate neutral There's a door for a Left Hand and a door for a Right Hand. So we need two *teams!* I'm a team leader!
   say ellie bright_smile Then I suppose that I'm the other one.
+  fade out 1.0
+  sound dogs_snore
+  wait 1.0
+  rest
+  gather
+  camera_home 0.1
+  fade in 1.0
+  say - - *Seven guests slept on Papa Joss's floor, between the drawings. Kate slept on Sophie. There is porridge with mango in it.*
