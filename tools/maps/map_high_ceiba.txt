@@ -1,0 +1,191 @@
+// High Ceiba. story/islands/villages/high_ceiba.md section 2.
+// Four terraces climb around the tree: the landing on the cloud, the gardens and the lift, the square between
+// the roots, and the Keepers' Hall. The gallery around the trunk joins both sides of the highest one.
+family high_ceiba mistwood_isle
+music mus_high_ceiba
+weather cloud
+weather sun
+
+ground
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBTT
+TTBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBTT
+vvBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBvv
+vvkkkkkkkkkkkkkkTTTTTTTTkkkkkkkkkkkkkkvv
+vvkkkkkkkkkkkkkkTTTTTTTTkkkkkkkkkkkkkkvv
+vvkKKKKKKKKKKKKkTTTTTTTTk,f,,,kkkkkkkkvv
+vvkKKKKKKKKKKKKkTTTTTTTTk,,f,,kkkk,,i,vv
+vvkKKKKKKKKKKKKkTTTTTTTTk,,,;,kkkk,,,,vv
+vvkbkkkkkkkkkkikTTTTTTTTkkkkkkkkkk,ff,vv
+vvBBBBBBHHHHBBBBTTTTTTTTBBBBBBHHHHBBBBvv
+vvBBBBBBHHHHBBBBTTTTTTTTBBBBBBHHHHBBBBvv
+vvBBBBBBHHHHBBBBTTTTTTTTBBBBBBHHHHBBBBvv
+vvkkkkkkkkkkkkkkTTTTTTTTkkkkkkkkkkkkkkvv
+vvkkkkkkkkkkkkkkTTTTTTTTkkkkfkkkkkkkkkvv
+vv,,kkkkkkk,,,,,TTTTTTTT,,,,,ykkkk,,,,vv
+vv,KKKKKKKk,f,,,TTTTTTTT,,,fKKKKKKKKKKvv
+vvkKKKKKKKk,,,f,,,,,,,,,i,,,KKKKKKKKKKvv
+vvkKKKKKKKk,f,,,,f,,,,f,,,,,KKKKKKKKKKvv
+vvkKKKKKKKkkkkkkkkkkkkkkkkkkkkkBBBBBBBvv
+vvkKKKKKKKkkkkkkkkkkkkkkkkkkkkkBBBBBBBvv
+vvkkkkkkkkkkkkkkkkkkkkkkkkkkkkkBBBBBBBvv
+vvk,,,,,,,k,,,,,,,,,,,,,kkkkkkkvvvvvvvvv
+vvBBBBBBBBBBBBBBBBBBBBBBHHHHBBBvvvvvvvvv
+vvBBBBBBBBBBBBBBBBBBBBBBHHHHBBBvvvvvvvvv
+vvBBBBBBBBBBBBBBBBBBBBBBHHHHBBBvvvvvvvvv
+vvkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkvvv
+vvkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkvvv
+vv,,f,,:,,f,:,,,kkkkkkkkkkkkkkkkkkkkkvvv
+vv,,,,,:,,,,f,,bkkkkkkkkkkKKKKKKKKKKKvvv
+vv,,,,,:,,,,:,,,kkkkkkkkkkKKKKKKKKKKKvvv
+vv,,,,,:,,,,:,,,kkkkkkkkkkKKKKKKKKKKKvvv
+vv,,,,,:,,,,:;,ikkkkkkkkkkKKKKKKKKKKKvvv
+vv,,,,,:,,,,:,,,kkkkkkkfbkKKKKKKKKKKKvvv
+vvBBBBBBBBBBBBBBBBHHHHBBBBBBBBBBBBBBBvvv
+vvBBBBBBBBBBBBBBBBHHHHBBBBBBBBBBBBBBBvvv
+vvBBBBBBBBBBBBBBBBHHHHBBBBBBBBBBBBBBBvvv
+vvvvvvvvvvvvKKKKKkkkkkkKKKKvvvvvvvvvvvvv
+vvvvvvvvvvvvKKKKKkkkkkkKKRKvvvvvvvvvvvvv
+vvvvvvvvvvvvKRKKKkkkkkkKKKKvvvvvvvvvvvvv
+vvvvvvvvvvvvKKKKKkkkkkkKKKKvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvHHHHvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvHHHHvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvHHHHvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvHHHHvvvvvvvvvvvvvvvvvv
+
+objects
+spawn from_cloud_stair 19 47 up
+spawn from_hall 8 12 down
+spawn from_waterworks 14 43 down
+exit to_cloud_stair 18 49 4 1 map_cloud_stair from_high_ceiba
+exit to_hall 7 10 2 1 map_keepers_hall door
+exit to_waterworks 14 41 2 1 map_ceiba_aqueduct from_high_ceiba
+// The tree. Its trunk is ground nobody can walk on, and the picture lies flat over it.
+flat crown_left 0 7 12 1 crown_left
+flat crown_right 28 7 12 1 crown_right
+flat ceiba 12 21 16 1 ceiba
+prop root_left 12 18 4 3 -
+prop root_right 24 18 4 3 -
+prop roots 15 21 10 1 -
+bridge gallery 15 11 10 3 gallery
+stand gallery_front 15 15 10 1 gallery_front
+look tree_rope 15 21 10 1
+look gallery_rail 17 13 6 1
+save ceiba_root 18 23 3 1 low_root
+stand ceiba_root_light 18 23 3 1 low_root_light
+flat root_lamp_1 14 21 1 1 root_lamp
+flat root_lamp_1_light 14 21 1 1 root_lamp_light
+flat root_lamp_2 25 21 1 1 root_lamp
+flat root_lamp_2_light 25 21 1 1 root_lamp_light
+flat leaf_fall_1 11 24 2 1 leaf_fall
+flat leaf_fall_2 23 26 2 1 leaf_fall
+prop floss_heap 3 20 2 1 floss_heap
+// The high branch. Only somebody who can swing gets there.
+bridge high_branch 29 6 3 1 -
+chest ch_hc_01 31 6
+vault to_high_branch 30 10 1 1 30 6 tessa
+stand ladder_up 32 8 1 1 ladder_up
+// The upper terrace.
+prop keepers_hall 3 9 11 2 keepers_hall
+stand hall_leaves_1 2 11 5 1 tuft_a
+stand hall_leaves_2 10 11 5 1 tuft_b
+prop lending_post 13 10 2 1 lending_post
+prop hall_broom 2 11 1 1 broom_and_bucket
+prop tool_row 25 10 5 1 tool_row
+prop house_tall 34 9 4 2 house_tall
+stand house_tall_leaves 35 11 5 1 tuft_a
+prop telescope 35 13 2 1 telescope
+stand bell 28 18 2 1 bell
+prop bell_post 28 14 1 1 -
+prop bench_view 26 14 2 1 bench
+look hall_rota 9 10 1 1
+look bell_rope 29 18 1 1
+// The square under the tree.
+prop house_orchid 2 18 5 2 house_orchid
+prop house_round 34 18 4 2 house_round
+prop wall_green_1 4 27 1 1 bush
+flat wall_green_2 5 27 1 1 flowers
+flat wall_green_3 8 27 1 1 orchid
+flat wall_green_4 12 27 1 1 flowers
+prop wall_green_5 13 27 1 1 bush
+flat wall_green_6 17 27 1 1 fern_a
+flat wall_green_7 20 27 1 1 orchid
+flat wall_green_8 21 27 1 1 flowers
+prop wall_green_9 23 27 1 1 bush
+prop hammock_1 12 23 4 1 hammock_orchid
+prop hammock_2 23 23 4 1 hammock_moss
+look hammock 12 23 4 1
+prop stool 4 23 3 1 stool
+prop bench_1 3 25 2 1 bench
+prop bench_2 6 25 2 1 bench
+prop carving_hands 32 22 3 1 carving_hands
+prop carving_wheel 35 22 3 1 carving_wheel
+prop carving_waves 28 23 3 1 carving_waves
+prop stone_ladder 27 18 1 1 ladder_lean
+prop jars_square 7 19 1 1 jar_one
+// The lowest terrace: gardens in the west, the lift in the east.
+prop house_garden 2 31 6 2 house_garden
+prop beans_1 9 32 3 1 bean_poles:dry if=!sq_tangled_aqueduct_done
+prop beans_2 13 32 3 1 bean_poles:dry if=!sq_tangled_aqueduct_done
+prop bed_1 3 34 4 2 garden_bed:dry if=!sq_tangled_aqueduct_done
+prop bed_2 8 34 4 2 garden_bed:dry if=!sq_tangled_aqueduct_done
+prop bed_3 3 37 4 2 garden_bed:dry if=!sq_tangled_aqueduct_done
+prop bed_4 8 37 4 2 garden_bed:dry if=!sq_tangled_aqueduct_done
+flat runnel_1 3 36 4 1 runnel:dry if=!sq_tangled_aqueduct_done
+flat runnel_2 7 36 4 1 runnel:dry if=!sq_tangled_aqueduct_done
+flat runnel_3 11 36 4 1 runnel:dry if=!sq_tangled_aqueduct_done
+prop beans_1_green 9 32 3 1 bean_poles:green if=sq_tangled_aqueduct_done
+prop beans_2_green 13 32 3 1 bean_poles:green if=sq_tangled_aqueduct_done
+prop bed_1_green 3 34 4 2 garden_bed:green if=sq_tangled_aqueduct_done
+prop bed_2_green 8 34 4 2 garden_bed:green if=sq_tangled_aqueduct_done
+prop bed_3_green 3 37 4 2 garden_bed:green if=sq_tangled_aqueduct_done
+prop bed_4_green 8 37 4 2 garden_bed:green if=sq_tangled_aqueduct_done
+flat runnel_1_green 3 36 4 1 runnel:green if=sq_tangled_aqueduct_done
+flat runnel_2_green 7 36 4 1 runnel:green if=sq_tangled_aqueduct_done
+flat runnel_3_green 11 36 4 1 runnel:green if=sq_tangled_aqueduct_done
+look dry_beds 8 35 4 1 if=!sq_tangled_aqueduct_done
+prop rain_gauge 13 34 1 1 rain_gauge
+prop seed_trays 14 38 2 1 seed_trays
+prop house_moss 17 31 6 2 house_moss
+prop laundry 17 35 6 1 laundry if=!sq_tangled_aqueduct_done
+prop laundry_full 17 35 6 1 laundry_full if=sq_tangled_aqueduct_done
+stand great_wheel 32 31 5 1 great_wheel:still if=!core_mistwood_lent
+stand great_wheel_turning 32 31 5 1 great_wheel:turning if=core_mistwood_lent
+prop lift_house 28 32 11 2 lift_house
+prop loom 32 36 3 1 loom
+look lift_wheel 33 33 3 1
+prop jars_lift 26 31 1 1 jar_one
+// The landing, the way below, and the aqueduct that leaves.
+flat culvert 6 41 5 1 culvert
+flat aqueduct 0 49 7 1 aqueduct
+stand works_door 13 41 4 1 works_door
+prop landing_jars 24 42 2 1 jars
+prop landing_bench 23 44 2 1 bench
+look aqueduct_view 12 43 1 2
+look cloud_sea 26 44 1 2
+// Cloud below the walls and far away.
+flat far_peak 31 47 8 1 far_peak
+flat foot_1 27 42 4 1 cloud_foot
+flat foot_2 31 42 4 1 cloud_foot
+flat foot_3 35 42 4 1 cloud_foot
+flat foot_4 12 46 4 1 cloud_foot
+flat foot_5 23 46 4 1 cloud_foot
+flat foot_6 31 27 4 1 cloud_foot
+flat foot_7 35 27 4 1 cloud_foot
+flat bank_1 30 30 8 1 cloud_bank_a
+flat bank_2 22 49 8 1 cloud_bank_b
+flat bank_3 32 49 8 1 cloud_bank_a
+flat bank_4 0 42 4 1 cloud_foot
+// People.
+person npc_yara 33 23 up if=varek_named
+person npc_ilan 12 34 right
+person npc_old_tomasa 33 37 up
+person villager_l 14 11 up
+person villager_m 20 36 up
+person villager_l-2 7 35 left
+person villager_m-2 31 20 right

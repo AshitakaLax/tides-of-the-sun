@@ -1,0 +1,499 @@
+// b10. The Temple of Two Hands. story_canon.md Part 3, 03_mistwood_isle.md section 9, villages/high_ceiba.md
+// and villages/fernhollow.md section 8.
+
+// ----- The way up that is shut -------------------------------------------------------------
+
+event b10_shut_in
+on step map_cloud_stair amaro_gate
+if !core_mistwood_awake
+  if used:amaro_met again
+  use amaro_met
+  camera 14 10 0.8
+  say - - *The stair ends in vines. They are as thick as a leg, and they hold one another by the hand. They are growing away from the light.*
+  place keeper_amaro 14 5 down
+  say keeper_amaro - That's far enough. It isn't me who says so, it's the vines. I'm on the other side of them, sweeping.
+  say ellie neutral Are you all right in there?
+  say keeper_amaro - We have beans, and a great deal of time. It's the temple that isn't all right. Every plant on this hill has turned its back on it.
+  say tessa determined Then we'll go down there and fix it!
+  say keeper_amaro - Nobody has *fixed* anything in that temple for four hundred years. One *asks*. Mind the third step on your way down, I've just done it.
+  if !kate_joined done
+  say kate eyes_shut_laugh Hello, Keeper Amaro! We're going to see the *core!*
+  say keeper_amaro - Ah. Then it will at least be a short silence.
+  label done
+  camera_home 0.6
+  end
+  label again
+  say - - *The vines are still holding hands. Behind them somebody is sweeping.*
+
+// ----- Two doors ---------------------------------------------------------------------------
+
+event b10_doors
+on step map_temple_hall two_doors
+if kate_joined,!sun_key_legend,!used:doors_seen
+  call b10_choose
+
+event b10_doors_only
+on step map_temple_hall two_doors
+  end
+
+event b10_choose
+on call
+  if used:doors_seen again
+  use doors_seen
+  title b10
+  camera 17 7 1.2
+  say - - *Two doors stand side by side. On the left one a hand is carved, with water running through its fingers. On the right one there is a hand with a sun in it.*
+  say tessa neutral No handle. No keyhole. Not even a *bell*.
+  say kate neutral You have to stand in front of both! At the same time! I tried it with Biscuit once, but he saw a moth.
+  camera_home 0.8
+  say caelen neutral Ellie on one side and Kate on the other, then. And the rest of us divided up.
+  say corin neutral Fours and threes. Nobody goes in with fewer than three. That's not a temple rule, that's one of mine.
+  label again
+  ask kate neutral Two teams! Who goes where?
+  option split Make two teams
+  option wait Not yet
+  label wait
+  end
+  label split
+  split map_temple_right_hand from_hall wait
+  sound mirror_turn
+  shake 0.6
+  tell The doors only open together. Lead one team at a time: the *menu button* takes you to the other one, wherever it is.
+  goto map_temple_left_hand from_hall
+
+event b10_door_left
+on leave map_temple_hall to_left
+if !sun_key_legend
+  call b10_choose
+
+event b10_door_right
+on leave map_temple_hall to_right
+if !sun_key_legend
+  call b10_choose
+
+event b10_door_left_shut
+on look map_temple_hall left_door
+  say - - *A hand is carved on the door, with water running through its fingers. It does not move. It seems to be waiting for something on its other side.*
+
+event b10_door_right_shut
+on look map_temple_hall right_door
+  say - - *A hand is carved on the door, with a sun in its palm. It does not move. It seems to be waiting for something on its other side.*
+
+event b10_left_first
+on enter map_temple_left_hand
+if split
+once
+  camera 20 29 2.0
+  say - - *Water everywhere. It falls from the walls and runs along the floor, and on it, too low to step on, float lily pads as large as tables.*
+  say ellie neutral There's a wheel down there, with a wave carved on it. And there's the same wave on that stone by the vines...
+  camera_home 1.2
+  say ellie bright_smile *Kate?* Can you *hear* us?
+  say - - *"I can hear you!" says the wall. "It's all* mirrors *in here!"*
+
+event b10_right_first
+on enter map_temple_right_hand
+if split
+once
+  camera 17 27 2.0
+  say - - *Light comes in through a hole in the roof, no wider than a coin. It has been going round this room from mirror to mirror for four hundred years, and it has got stuck.*
+  camera_home 1.2
+  say kate neutral The mirrors turn! And there's a gate with a *wave* on it, and we haven't got any waves. So that's Ellie's.
+  say kate eyes_shut_laugh This is the best thing that's ever happened to me *since lunch!*
+
+event b10_wheel_1
+on look map_temple_left_hand wheel_1
+if dial:wheel_1=0
+once
+  say - - *The wheel is stiff. It takes everybody. Then the water catches it, and it goes on by itself.*
+  turn wheel_1 1
+  say ellie bright_smile The pads are coming *up!* And listen. Something opened on Kate's side.
+
+event b10_mirror_1
+on look map_temple_right_hand mirror_1
+if dial:wheel_1=1
+once
+  say kate neutral Watch where the light goes! It wants to get to that seed, over there. It's *hungry*.
+
+event b10_regroup_left
+on leave map_temple_left_hand to_hall
+if split
+  ask - - *The way back to the hall is open.*
+  option stay Go on here
+  option back Call the others back, too
+  label stay
+  end
+  label back
+  unite
+  goto map_temple_hall from_left
+  say kate neutral Did we forget something? Was it *lunch?*
+
+event b10_regroup_right
+on leave map_temple_right_hand to_hall
+if split
+  ask - - *The way back to the hall is open.*
+  option stay Go on here
+  option back Call the others back, too
+  label stay
+  end
+  label back
+  unite
+  goto map_temple_hall from_right
+  say ellie neutral Everybody all right? Then let's look at that again from the start.
+
+event b10_left_ready
+on leave map_temple_left_hand to_mural
+if split
+  if used:right_ready together
+  if used:left_ready waiting
+  use left_ready
+  say - - *Behind the door somebody has begun to knock. It is a cheerful knock. It has a tune.*
+  say ellie bright_smile Kate! We're here! It won't open until you're here as well!
+  tell One team is at the door. Lead the other one to it, with the *menu button*.
+  end
+  label waiting
+  say - - *The door waits. It is very good at waiting.*
+  end
+  label together
+  call b10_together
+
+event b10_right_ready
+on leave map_temple_right_hand to_mural
+if split
+  if used:left_ready together
+  if used:right_ready waiting
+  use right_ready
+  say - - *The door has a hand on it, and beside the hand there is room for another one.*
+  say kate amazed Ellie! *Ellie!* We're at the end! Hurry up! I mean, take your time!
+  tell One team is at the door. Lead the other one to it, with the *menu button*.
+  end
+  label waiting
+  say - - *The door waits. Kate does not. She has begun to tell it about volcanoes.*
+  end
+  label together
+  call b10_together
+
+// ----- The mural ---------------------------------------------------------------------------
+
+event b10_together
+on call
+  sound light_beam
+  say - - *Two hands of stone move apart. Behind the left one stands Ellie, and behind the right one stands Kate, and between them is one room.*
+  unite
+  goto map_temple_mural from_left dark
+  music mus_temple
+  place ellie 9 7 up
+  place kate 12 7 up
+  place caelen 7 7 up
+  place tessa 14 7 up
+  place corin 16 8 up
+  place champ 8 8 up
+  place sophie 13 8 up
+  camera 11 8 0.1
+  fade in 1.0
+  say kate roaring *We did it!* We did it at the *same time!*
+  say ellie neutral Oh. Look. Look at the *wall*.
+  picture sun_key_mural
+  box bottom
+  say - - *Two hands hold the two halves of a golden sun. One of them is a Needle. The other one is a Face.*
+  say kate neutral I know this one! It's my bedtime story! Shall I do it? I'll do it.
+  say kate neutral "Once there were people who built with the tide, and they were called the Tidewrights." "And they made a key for the whole sea."
+  say kate neutral "It had a Needle that finds, and a Face that shelters. Whoever held it could tell the sea where to go, and the sea *went*."
+  say kate thoughtful "And they looked at it for a long time. And they said, nobody should ever be able to do that all alone."
+  say kate neutral "So they broke it. On purpose. And they gave one half to one friend, and one half to another."
+  say kate neutral And then there's the writing in the middle, and Papa Joss always does the voice. *"Given, it opens. Taken, it sleeps."* And then you go to sleep. The End.
+  wait 0.8
+  say corin neutral They had a key to the whole sea. And they *broke* it.
+  say kate neutral That's the good bit!
+  picture -
+  sound light_beam
+  say - - *Something is humming. It is the compass, in Ellie's basket. It has never made that note before.*
+  flag sun_key_legend
+  effect moss_glow 7 7
+  emote caelen surprise
+  say caelen startled My shield's... Is it meant to do that?
+  say - - *Along the rim of the old shield runs a thin line of gold, as if there were a lamp behind it.*
+  flag shield_glow_2
+  say tessa determined It'll be the core. It's only next door. *Everything* hums when there's a core next door, my teeth are humming. Come on!
+  say - - *She is already at the door. It does make sense, and nobody thinks about it any more.*
+
+// ----- The Tide-Well -----------------------------------------------------------------------
+
+event b10_well
+on enter map_temple_well
+if !core_mistwood_awake
+once
+  camera 13 10 1.8
+  say - - *A round room, and in the middle of it a well. Over the well hangs a lump of amber as big as a boat. An iron clamp has bitten into it, and there is a hose, and the hose goes down into the dark.*
+  say ellie determined A siphon. That's *three*.
+  say tessa pouting There's that mark on it, too. The ship's wheel, with its eye struck out. It's got the same *screws*. Somebody buys these by the box.
+  say - - *Corin looks at the mark. He looks away again.*
+  camera_home 1.0
+
+event b10_boss
+on step map_temple_well boss_line
+if !core_mistwood_awake
+  if used:idol_seen again
+  use idol_seen
+  music -
+  fade out 0.3
+  place ellie 10 11 up
+  place kate 13 11 up
+  place caelen 11 10 up
+  place tessa 15 11 up
+  place corin 17 11 up
+  place champ 9 10 up
+  place sophie 8 11 up
+  camera 13 10 0.1
+  fade in 0.4
+  sound vines
+  shake 0.8
+  place boss_rootbound_idol 18 9 left
+  say - - *What looked like a heap of roots beside the well stands up. It is a statue, twice as tall as a house door, and it still wears a sunhat made of leaves.*
+  say kate amazed That's the *gardener!* He's on all the drawings! He looks after the...
+  say kate thoughtful He doesn't know us. The roots are doing it. He's all tied up in his own garden.
+  say - - *One arm comes down on the floor. The whole room jumps.*
+  say caelen resolute Then we untie him. *Gently*.
+  say corin neutral His two arms look after each other. Bring down the one, and the other one grows it back.
+  say kate neutral And if he puts his hand up, like *this*? That's "please wait". It's the first thing that you learn. So *wait!*
+  label again
+  battle boss_rootbound_idol
+  use idol_beaten
+  fade out 0.4
+  place boss_rootbound_idol 18 9 left
+  act boss_rootbound_idol freed 0.1
+  place ellie 10 11 up
+  place kate 13 11 up
+  place caelen 11 10 up
+  place tessa 15 11 up
+  place corin 17 11 up
+  place champ 9 10 up
+  place sophie 14 10 up
+  camera 13 10 0.1
+  fade in 0.6
+  say - - *The roots let go. The gardener stands there with his hands at his sides, and then, slowly, he takes hold of his hat, and sets it straight.*
+  say tessa determined Now that *thing*. One, two...
+  sound hit_heavy
+  shake 0.5
+  use siphon_mistwood
+  say sophie big_grin *Sophie has it in her teeth. It does not look like very much, once it is on the floor.*
+  say ellie worried It's still so dark. Grandfather's words... I don't know these ones. We ought to say something, or ask...
+  say caelen neutral *Caelen has taken his glove off. He holds his hand near the amber, without touching it.* Excuse me. May we?
+  wait 0.8
+  say - - *Nothing answers. But it is the kind of nothing that has heard you.*
+  walk kate 12 9 90
+  say kate eyes_shut_laugh *HELLO!* You've been asleep for *ages!*
+  say - - *And she puts both of her arms around the Amber Core, as far as they will go, and her cheek against it.*
+  music mus_mistwood
+  sound core_wake
+  with shake 1.2
+  effect core_mistwood 12 7
+  flag core_mistwood_awake
+  flag kindled_mistwood
+  drain 0 1.0
+  act kate raise_amber 1.6
+  say - - *Deep inside the amber something opens an eye the color of honey. Light runs up the walls, along the cables, out through the roof and down the whole mountain.*
+  say kate teary ...It's *warm*. It says... it doesn't say anything. It's just really pleased.
+  say ellie joyful_tears Outside. Listen. *Listen*.
+  say - - *All over the island, all at once, frogs.*
+  gather
+  tell Kate is *Kindled*. The Static has gone from Mistwood Isle.
+  say corin neutral There's daylight at the end of that passage. And there's somebody standing in it.
+  goto map_temple_steps from_hall dark
+  call b10_amaro
+
+event b10_amaro
+on call
+  place ellie 12 10 down
+  place kate 13 10 down
+  place caelen 11 9 down
+  place tessa 14 9 down
+  place corin 15 9 down
+  place champ 10 10 down
+  place sophie 14 11 down
+  place keeper_amaro 12 12 up
+  camera 12 14 0.1
+  fade in 1.0
+  say - - *Sun. Real sun, falling through the leaves in long bars. On the top step stands somebody tall, with a broom.*
+  say keeper_amaro - Four hundred years of dusting that room, and I have never once had to shade my eyes.
+  say keeper_amaro - Which of you touched it?
+  wait 0.6
+  say - - *It is very quiet. Corin has already worked out where the nearest way down is.*
+  say kate neutral *Everybody* did! I did it the most. But Caelen asked first.
+  look keeper_amaro caelen
+  say keeper_amaro - ...Asked.
+  say caelen embarrassed I only said excuse me. It seemed rude not to.
+  wait 1.0
+  say - - *Keeper Amaro does not say anything for such a long time that Tessa begins to count under her breath.*
+  say keeper_amaro - You had better come up and sit down. I want the others to hear this, and there are a hundred and ninety steps, and I should like to do it only once.
+  fade out 0.8
+  goto map_keepers_hall door dark
+  call b10_lent
+
+event b10_lent
+on call
+  place keeper_amaro 10 10 down
+  place npc_little_sefa 14 10 down
+  place ellie 10 12 up
+  place kate 12 12 up
+  place caelen 8 12 up
+  place tessa 14 12 up
+  place corin 16 13 up
+  place champ 9 13 up
+  place sophie 13 13 up
+  camera 11 9 0.1
+  music mus_high_ceiba
+  fade in 0.8
+  say - - *High Ceiba, above the clouds. There is a long table, there are a great many people, and a list says whose turn it is to do the gutters. Four of the keepers have carried the core up in a blanket.*
+  box top
+  say keeper_amaro - They broke their own key. You saw the wall. People want it to be a prophecy. It's a maintenance record. "Do not mend this. We meant it."
+  say tessa neutral And the *core?* Is that a part of it?
+  say keeper_amaro - The core's what keeps the hill warm. Your ship needs something that holds, I'm told, and ours has done nothing but hold since before there were chairs.
+  say npc_little_sefa - *When do we get it back?*
+  say ellie neutral When it's over. I don't know when that is. I can only promise that we'll bring it.
+  say keeper_amaro - Sefa's the youngest. We're finished when she understands.
+  wait 0.8
+  say npc_little_sefa - I understand. No. Wait. ...Now I understand.
+  say keeper_amaro - Then I say it out loud, so that nobody can be unsure of it afterward. I, Amaro, for High Ceiba, *lend* the Amber Core. To Ellie. To Champ and to Sophie. To Tessa, to Corin, to Kate. And to Caelen, who said excuse me.
+  look corin left
+  say - - *At his own name Corin looks up, as if someone had put a hand on his shoulder.*
+  sound light_beam
+  say ellie neutral *The compass is warm. Ellie opens the lid and holds it out.* Would you say something to it? It keeps voices. Only the once.
+  walk keeper_amaro 10 11 40
+  music -
+  say keeper_amaro - The young ones asked before they touched. Remember that they asked.
+  flag voice_mistwood
+  flag core_mistwood_lent
+  effect moss_glow 10 12
+  music mus_high_ceiba
+  say - - *The needle goes round once, slowly, and comes to rest. There are three voices in it now.*
+  give core_mistwood
+  tell *Third First Voice.* The Hope Gauge has risen.
+  say keeper_amaro - Tomasa has got the basket running again. Go down to Fernhollow in that. My knees and I will wave.
+  say kate amazed There's a *BASKET?*
+
+// ----- Going down --------------------------------------------------------------------------
+
+event b10_no_supper
+on leave map_mistwood_trail to_landing
+if core_mistwood_lent,!used:supper
+  say kate amazed We can't go *yet!* There's a farewell supper! There's *always* a farewell supper! You can smell it from here!
+  say champ tongue_out *Champ can smell it from here.*
+
+event b10_supper
+on enter map_fernhollow
+if core_mistwood_lent,!used:supper
+  use supper
+  fade out 0.1
+  night 0.6 0
+  music mus_fernhollow
+  place ellie 24 22 up
+  place kate 22 22 right
+  place caelen 26 22 left
+  place tessa 28 21 down
+  place corin 29 22 left
+  place champ 23 23 up
+  place sophie 21 23 right
+  place npc_mattie_plum 27 20 left
+  place papa_joss 23 19 right
+  place npc_twig_and_bean 19 22 right
+  place npc_bram 31 22 left
+  camera 25 24 0.1
+  fade in 1.0
+  sound crickets
+  say - - *All the lamps of Fernhollow are burning, and they hold still. The whole village has come down from its porches, and everybody is talking, and the pot goes round.*
+  say npc_mattie_plum - A story pays for a bowl. A *true* one. Who's paying? You, handsome. You've got the face of somebody who's fallen into things.
+  say caelen startled Me? I don't... Well. There was a tide pool.
+  say ellie bright_smile Oh, tell *that* one!
+  look caelen ellie
+  say caelen embarrassed I'd practiced for nine days. I was going to say, "A Warden stands with the Wellkeeper," and bow. I'd done it in front of a mirror. I'd done it in front of a *goat*.
+  say caelen neutral And there she was, in the middle of the beach. Eleven people were shouting, and half of the pier was coming down. And I bowed.
+  say caelen gentle_smile And I went over backward into a tide pool, with the shield on top. There was a crab in it. I said "I'm so sorry, is this yours?"
+  sound cheer
+  say npc_mattie_plum - And what did *she* say?
+  say ellie blushing I said yes.
+  say caelen embarrassed To the first part. About the Warden. Not about the... It was the *crab's* pool.
+  wait 0.8
+  say - - *They laugh until the lamps shake. Corin laughs, too. He looks around the circle, from one face to the next, like somebody counting the exits. Or like somebody counting.*
+  say npc_mattie_plum - That's two bowls, sugar. That's *three*.
+  say papa_joss - Come here, little storm. ...No, don't say anything. I know. It's a very bad moment for it, but for once, don't say anything.
+  act kate sit_quietly 1.2
+  wait 1.0
+  say - - *She does not say anything for eleven whole seconds. Twig and Bean count them.*
+  fade out 1.0
+  rest
+  wait 0.6
+  night 0 0
+  say - - *In the morning there are seven packed lunches on the edge of the green, and one with teeth marks.*
+  gather
+  camera_home 0.1
+  fade in 0.8
+  tell The *Windrunner* is waiting at the Black Sand Landing.
+
+event b10_hollow_tree
+on step map_mistwood_trail hollow_tree_scene
+if core_mistwood_lent,used:supper
+once
+  fade out 0.3
+  hide ellie
+  hide champ
+  hide sophie
+  hide caelen
+  hide tessa
+  hide kate
+  place corin 15 21 right
+  camera 20 21 0.1
+  music -
+  fade in 0.6
+  say - - *The others are a bend ahead. One can hear Kate, naming the trees.*
+  walk corin 21 19 50
+  look corin up
+  say - - *There is a hollow in the old tree, about as deep as an arm. Corin looks up the path, and down the path. He takes a folded piece of paper out of his coat.*
+  use hollow_note
+  wait 0.8
+  sound coin
+  say - - *He puts it in. He goes.*
+  walk corin 33 21 60
+  wait 1.6
+  say - - *"...and that one's Harold, and that one's* also *Harold..."*
+  wait 1.2
+  walk corin 21 19 95
+  look corin up
+  use hollow_empty
+  say - - *He takes it out again. He does not unfold it. He tears it in half, and in half again, and goes on until there is nothing left big enough to tear.*
+  wait 1.0
+  say corin neutral ...Harold.
+  walk corin 33 21 80
+  fade out 0.6
+  gather
+  camera_home 0.1
+  fade in 0.6
+
+event b10_keel
+on look map_mistwood_landing gangway
+if core_mistwood_lent,used:supper,!ship_reef_keel
+  walk ellie 8 12 80
+  fade out 0.6
+  goto map_windrunner_deck from_berth dark
+  place ellie 23 12 up
+  place tessa 21 12 up
+  place kate 25 12 up
+  place caelen 19 12 up
+  place champ 28 11 left
+  place sophie 18 11 right
+  place corin 21 10 right
+  camera 24 13 0.1
+  music mus_gullrest
+  fade in 0.8
+  say tessa determined Next to the bell one. *Gently*. It's lent.
+  sound core_wake
+  shake 1.0
+  effect core_mistwood 24 10
+  say - - *Amber light runs down through the planks. From below comes a sound like a very large knuckle being cracked.*
+  say corin neutral That's the keel. That's... she's gone *hard*. All the way along. You could run her over a reef, and it'd be the reef that apologized.
+  say caelen gentle_smile I know how it feels.
+  say kate roaring *Mount Ignis! Here we COME!*
+  say ellie bright_smile North, first. The needle says north.
+  say kate neutral Then we're going *past* it. Past is nearly to!
+  beat b10
+  tell The *reef keel* carries the Windrunner over the coral around Crownhaven, the royal island in the north.
+  say corin crooked_grin Crownhaven. Best coats buttoned, everyone. They look at your *shoes* up there.

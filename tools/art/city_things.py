@@ -382,7 +382,7 @@ def wall_fountain(frame: int) -> np.ndarray:
     f = Town(2, 2)
     m = RAMP["shallow"]
     img = f.blank()
-    niche = (np.hypot(f.xx + 0.5 - 16, f.yy + 0.5 - 12) < 11) | (f.box(5, 12, 22, 14))
+    niche = (steady.hypot(f.xx + 0.5 - 16, f.yy + 0.5 - 12) < 11) | (f.box(5, 12, 22, 14))
     pixel.paint(img, niche, WALL[1])
     pixel.paint(img, niche & (f.xx < 8), WALL[0])
     lion = f.grid(".3233323.\n332222233\n32k222k22\n322212221\n332111223\n.32kkk23.\n.13kkk31.\n..13331..", {"1": WALL[1], "2": WALL[2], "3": WALL[3], "k": WALL[0]}, 11, 5)
@@ -403,8 +403,8 @@ def cellar_door() -> np.ndarray:
     """A store in the wall below the street above."""
     f = Town(2, 2)
     r, img = RAMP["wall_mint"], f.blank()
-    arch = (np.hypot(f.xx + 0.5 - 16, f.yy + 0.5 - 14) < 13) & (f.yy < 14) | f.box(3, 14, 26, 18)
-    leaf = (np.hypot(f.xx + 0.5 - 16, f.yy + 0.5 - 14) < 10.4) & (f.yy < 14) | f.box(6, 14, 20, 18)
+    arch = (steady.hypot(f.xx + 0.5 - 16, f.yy + 0.5 - 14) < 13) & (f.yy < 14) | f.box(3, 14, 26, 18)
+    leaf = (steady.hypot(f.xx + 0.5 - 16, f.yy + 0.5 - 14) < 10.4) & (f.yy < 14) | f.box(6, 14, 20, 18)
     pixel.paint(img, arch, WALL[3])
     pixel.paint(img, arch & (f.xx > 16), WALL[2])
     pixel.paint(img, leaf, r[1])
@@ -547,7 +547,7 @@ def tram_stop() -> np.ndarray:
     """A round plate on a pole: here it stops, if it feels like it."""
     f = Town(1, 3)
     plate = f.blank()
-    far = np.hypot(f.xx + 0.5 - 8, f.yy + 0.5 - 9)
+    far = steady.hypot(f.xx + 0.5 - 8, f.yy + 0.5 - 9)
     pixel.paint(plate, far < 7, RAMP["wall_mint"][2])
     pixel.paint(plate, (far < 7) & (f.xx + f.yy < 13), RAMP["wall_mint"][3])
     pixel.paint(plate, far < 5.4, RAMP["wall_cream"][3])

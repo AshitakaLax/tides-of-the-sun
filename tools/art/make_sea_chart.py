@@ -45,7 +45,7 @@ def noise(seed: int, scale: int) -> np.ndarray:
 
 def rose(f: Room, img: np.ndarray, cx: int, cy: int, r: int) -> None:
     """A compass rose with the sun of the Sun-Key in its middle."""
-    d = np.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
+    d = steady.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
     pixel.paint(img, d < r + 1.5, INK)
     pixel.paint(img, d < r + 0.5, PAPER[4])
     pixel.paint(img, (d < r - 2) & (d > r - 3.2), PAPER[1])
@@ -151,11 +151,11 @@ def sheet() -> np.ndarray:
             pixel.paint(img, mask & inside, blend(PAPER[3], FAINT, 0.55))
     # Shoals: dotted lines around the places where the land is.
     for k, (x, y) in enumerate(PLACES.values()):
-        d = np.hypot((f.xx - x) / 1.25, (f.yy - y - 2) * 1.12) + (noise(20 + k, 12) - 0.5) * 9
+        d = steady.hypot((f.xx - x) / 1.25, (f.yy - y - 2) * 1.12) + (noise(20 + k, 12) - 0.5) * 9
         pixel.paint(img, (d < 25), blend(PAPER[3], WASH, 0.85))
         pixel.paint(img, (d >= 28) & (d < 29.2) & ((f.xx + f.yy) % 3 < 2), blend(FAINT, INK, 0.35))
     rng = np.random.default_rng(5)
-    busy = lambda x, y, pad: any(abs(x - px) < 34 + pad and abs(y - py) < 25 + pad for px, py in PLACES.values()) or np.hypot(x - 206, y - 58) < 40
+    busy = lambda x, y, pad: any(abs(x - px) < 34 + pad and abs(y - py) < 25 + pad for px, py in PLACES.values()) or steady.hypot(x - 206, y - 58) < 40
     taken: list[tuple[int, int]] = [(258, 166), (383, 44), (462, 176), (108, 60), (560, 64), (118, 186), (520, 130), (52, 130), (600, 200)]
     def free(x: int, y: int, far: int) -> bool:
         return not busy(x, y, 6) and all(abs(x - a) > far or abs(y - b) > 14 for a, b in taken)
@@ -200,7 +200,7 @@ def sheet() -> np.ndarray:
             pixel.rect(img, x0 + 1, y, 3, 20, blend(INK, RED[1], 0.35))
     for cx in (9, W - 10):
         for cy in (9, H - 10):
-            d = np.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
+            d = steady.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
             pixel.paint(img, d < 8, INK)
             pixel.paint(img, d < 7, BRASS[2])
             pixel.paint(img, d < 4, AMBER[3])
@@ -267,7 +267,7 @@ def crownhaven(f: Room) -> list[np.ndarray]:
     """A ring of coral, a city with red roofs, a city of glass, and one white bridge between them."""
     ring = f.oval(32, 27, 28, 15) & ~f.oval(32, 27, 21, 9.6)
     lagoon = f.fill((f.oval(32, 27, 22, 10.4), SEA[2]), (f.oval(29, 25, 13, 4.4), SEA[3]), line=False)
-    reef = f.fill((ring, RAMP["coral_pink"][2]), (ring & (f.yy < 27) & (np.hypot((f.xx - 32) / 28, (f.yy - 27) / 15) > 0.92), RAMP["coral_pink"][3]), (ring & ((f.xx * 3 + f.yy * 7) % 11 < 3), SAND[3]))
+    reef = f.fill((ring, RAMP["coral_pink"][2]), (ring & (f.yy < 27) & (steady.hypot((f.xx - 32) / 28, (f.yy - 27) / 15) > 0.92), RAMP["coral_pink"][3]), (ring & ((f.xx * 3 + f.yy * 7) % 11 < 3), SAND[3]))
     bridge = [f.paint((14, 25, 36, 3, "#ffffff"), (14, 27, 36, 1, CREAM[1])), f.fill(*[(f.box(x, 28, 2, 5), "#ffffff") for x in range(17, 48, 6)]), ]
     west = [f.fill((f.oval(12, 29, 9, 4.4), LEAF[2])), house(f, 5, 24, "#fff8ea"), house(f, 15, 24, "#fff8ea"), f.paint((9, 13, 6, 14, "#fff8ea"), (13, 13, 2, 14, CREAM[1]), (11, 20, 2, 3, INK)), f.fill((f.shape([(8, 13), (16, 13), (12, 5)]), RED[2]), (f.shape([(8, 13), (12, 13), (12, 5)]), RED[3])), f.paint((12, 2, 4, 2, BRASS[3]))]
     dome = lambda x, y, r: f.fill((f.oval(x, y, r, r) & (f.yy < y + 1), RAMP["cyan"][2]), (f.oval(x - r * 0.3, y - r * 0.3, r * 0.5, r * 0.5) & (f.yy < y + 1), "#ffffff"), (f.box(int(x - r), int(y + 1), int(r * 2), 3), "#e6eef0"))
@@ -329,7 +329,7 @@ def clouds(f: Room, seed: int) -> np.ndarray:
     # A line inside each puff, on its lower right side, and a curl in three of them.
     ink = "#b89f7c"
     for k, (x, y, r) in enumerate(puffs[:5]):
-        d, a = np.hypot(f.xx + 0.5 - x, f.yy + 0.5 - y), np.degrees(steady.arctan2(f.yy + 0.5 - y, f.xx + 0.5 - x))
+        d, a = steady.hypot(f.xx + 0.5 - x, f.yy + 0.5 - y), np.degrees(steady.arctan2(f.yy + 0.5 - y, f.xx + 0.5 - x))
         layers.append(f.fill((whole & (np.abs(d - r + 2) < 0.6) & (a > -40) & (a < 60), ink), line=False))
         if k in (0, 2, 3):
             c = [(x - 3, y + 3), (x - 4, y), (x - 2, y - 3), (x + 1, y - 3), (x + 2, y - 1), (x + 1, y + 1), (x - 1, y + 1)]

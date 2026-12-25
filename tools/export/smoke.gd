@@ -88,12 +88,12 @@ func _play(session: Node) -> void:
 			_confirm()
 			return not world.call("is_busy"), "the end of the first scene"):
 		return
-	var before: Vector2 = world.call("ellie").position
+	var before: Vector2 = world.call("leader").position
 	Input.action_press("move_right")
 	await create_timer(0.6).timeout
 	Input.action_release("move_right")
 	await create_timer(0.3).timeout
-	_check(world.call("ellie").position.x > before.x, "Ellie walks")
+	_check(world.call("leader").position.x > before.x, "Ellie walks")
 	_check(session.call("save", "slot_1") == OK, "the game saves")
 	session.call("new_game")
 	_check(session.call("load_save", "slot_1"), "and loads")
@@ -104,13 +104,13 @@ func _play(session: Node) -> void:
 	for page: String in ["gear", "status", "journal", "options"]:
 		overlay.get_child(0).call("show_page", page)
 		await process_frame
-	var battle := (load("res://scenes/battle/battle_screen.tscn") as PackedScene).instantiate()
-	root.add_child(battle)
-	var fight := load("res://data/encounters/enc_vc_01.tres")
-	battle.call("start", fight.get("groups"), {"background": "verbena_shallows"})
-	await create_timer(2.0).timeout
-	_check((battle.get("battle").get("enemies") as Array).size() > 0, "a battle has enemies")
-	battle.free()
+	for place: PackedStringArray in [["enc_vc_01", "verbena_shallows"], ["enc_mw_02", "mistwood_trail"]] as Array[PackedStringArray]:
+		var battle := (load("res://scenes/battle/battle_screen.tscn") as PackedScene).instantiate()
+		root.add_child(battle)
+		battle.call("start", load("res://data/encounters/%s.tres" % place[0]).get("groups"), {"background": place[1]})
+		await create_timer(2.0).timeout
+		_check((battle.get("battle").get("enemies") as Array).size() > 0, "a battle has enemies")
+		battle.free()
 	overlay.get_child(0).free()
 	await _tour(session, world)
 	main.free()
@@ -130,7 +130,7 @@ func _tour(session: Node, world: Node) -> void:
 		await process_frame
 		_check(session.get("map") == file.get_basename(), file + " opens")
 		count += 1
-	_check(count > 30, "only %d maps are in the export" % count)
+	_check(count > 50, "only %d maps are in the export" % count)
 	print("maps: %d opened" % count)
 	for scene: String in ["race/race_screen", "ship/chart_screen", "ship/sailing_screen", "ui/bell_pad"]:
 		var screen := (load("res://scenes/%s.tscn" % scene) as PackedScene).instantiate()

@@ -4,11 +4,16 @@ extends Control
 
 signal closed
 signal title_chosen
+## Only while the party is in two teams: the player wants to lead the other one.
+signal switch_chosen
 
 ## Six of them fill the screen.
 const TALLEST_TAB: int = 36
 const WIDEST: float = 400.0
 const PAGES: PackedStringArray = ["items", "gear", "party", "status", "journal", "options"]
+## In the temple the menu button is the way to the other team, so that comes first. Nobody can change
+## places with somebody on another map.
+const PAGES_APART: PackedStringArray = ["teams", "items", "gear", "status", "journal", "options"]
 
 @onready var _tabs: VBoxContainer = $Safe/Columns/Tabs
 @onready var _page: PanelContainer = $Safe/Columns/Page
@@ -19,13 +24,14 @@ var _open: MenuPage
 func _ready() -> void:
 	resized.connect(_lay_out)
 	_lay_out()
-	for i: int in PAGES.size():
+	var pages := PAGES_APART if GameSession.party.is_split() else PAGES
+	for i: int in pages.size():
 		var tab := Button.new()
-		tab.name = PAGES[i]
-		tab.text = tr("menu." + PAGES[i])
+		tab.name = pages[i]
+		tab.text = tr("menu." + pages[i])
 		tab.custom_minimum_size = Vector2(76, mini(ScreenFit.current_touch_row(), TALLEST_TAB))
-		tab.focus_entered.connect(show_page.bind(PAGES[i]))
-		tab.pressed.connect(_enter_page)
+		tab.focus_entered.connect(show_page.bind(pages[i]))
+		tab.pressed.connect(switch_chosen.emit if pages[i] == "teams" else _enter_page)
 		_tabs.add_child(tab)
 		_tabs.move_child(tab, i)
 	Sound.play("menu_confirm")
@@ -51,6 +57,7 @@ func show_page(name: String) -> void:
 		"items": _open = ItemsPage.new()
 		"gear": _open = GearPage.new()
 		"party": _open = PartyPage.new()
+		"teams": _open = TeamsPage.new()
 		"status": _open = StatusPage.new()
 		"journal": _open = JournalPage.new()
 		"options": _open = OptionsPage.new()

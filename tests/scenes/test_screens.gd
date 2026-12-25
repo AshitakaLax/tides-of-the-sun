@@ -2,15 +2,10 @@ extends ScreenTest
 ## Uses the menu, the shop, the save slots and a battle with keys, the way a player does, and checks
 ## that everything fits the screen and a thumb.
 
-const THEME := preload("res://assets/ui/game_theme.tres")
 const MENU := preload("res://scenes/menu/menu_screen.tscn")
 const SHOP := preload("res://scenes/menu/shop_screen.tscn")
 const SAVES := preload("res://scenes/menu/save_screen.tscn")
 const BATTLE := preload("res://scenes/battle/battle_screen.tscn")
-const CREW: PackedStringArray = ["ellie", "champ", "sophie", "caelen", "tessa", "corin"]
-## 48dp in game pixels on common phones: 1080x2400 at 420 dpi, at 480 dpi, and 720x1600 at 320 dpi.
-const ROWS: PackedInt32Array = [32, 36]
-const WIDTHS: PackedInt32Array = [320, 426, 533]
 
 
 func test_menu_by_keys() -> void:
@@ -121,7 +116,7 @@ func test_party_by_keys() -> void:
 	await _press("cancel")
 	await tree.process_frame
 	await tree.process_frame
-	equal(world.ellie().id, "ellie", "Ellie still walks in front")
+	equal(world.leader().id, "ellie", "Ellie still walks in front")
 
 
 func test_chart_by_keys() -> void:
@@ -136,14 +131,31 @@ func test_chart_by_keys() -> void:
 	check(" ".join(_texts(chart)).contains(Content.island("port_brass").display_name), "it starts where the ship lies")
 	await _press("confirm")
 	equal(picked[0], "", "the ship does not sail to where it is")
+	for id: String in ["crownhaven_atoll", "starlight_shoals", "mount_ignis"]:
+		check((chart.find_child(id, true, false) as Button).disabled, id + " is still in the clouds")
 	(chart.find_child("mistwood_isle", true, false) as Button).grab_focus()
 	await _press("confirm")
-	equal(picked[0], "", "nor to an island that is not built yet")
+	equal(picked[0], "mistwood_isle", "but to Mistwood Isle")
+
+
+## An island that the story knows and that is not built yet can be looked at, and the ship stays.
+func test_chart_ends_where_the_game_ends() -> void:
+	_story()
+	_ship()
+	GameSession.set_flag("core_mistwood_lent")
+	var chart := WorldScreen.CHART.instantiate() as ChartScreen
+	show(chart)
+	var picked := [""]
+	var pick := func() -> void: picked[0] = await chart.pick("mistwood_isle")
+	pick.call()
+	await tree.process_frame
+	check(not ChartScreen.has_landing("crownhaven_atoll"), "Crownhaven is not built yet")
+	(chart.find_child("crownhaven_atoll", true, false) as Button).grab_focus()
+	await _press("confirm")
+	equal(picked[0], "", "the ship does not sail to an island that is not built yet")
 	(chart.find_child("verbena_cay", true, false) as Button).grab_focus()
 	await _press("confirm")
 	equal(picked[0], "verbena_cay", "but to Verbena Cay")
-	for id: String in ["crownhaven_atoll", "starlight_shoals", "mount_ignis"]:
-		check((chart.find_child(id, true, false) as Button).disabled, id + " is still in the clouds")
 
 
 func test_bells_by_keys() -> void:
@@ -389,7 +401,7 @@ func test_dialogue_does_not_cover_ellie() -> void:
 		world.dialogue.ask("ellie", "neutral", "Shall we?", PackedStringArray(["Yes", "No", "Later"]))
 		await tree.process_frame
 		await tree.process_frame
-		var feet := world.ellie().get_global_transform_with_canvas().origin
+		var feet := world.leader().get_global_transform_with_canvas().origin
 		var box := (world.dialogue.get_node("Safe/Panel") as Control).get_global_rect()
 		check(not box.grow(-4).intersects(Rect2(feet - Vector2(8, 24), Vector2(16, 24))), "Ellie at %s, box %s" % [feet, box])
 		for part: String in ["Safe/Panel", "Safe/Tab", "Safe/Choices"]:
@@ -437,30 +449,8 @@ func test_effects_read_like_sentences() -> void:
 # --- Helpers -------------------------------------------------------------------------------
 
 
-func _story() -> void:
-	GameSession.new_game()
-	GameSession.party.join("caelen")
-	for flag: String in ["static_seen", "caelen_joined", "core_verbena_awake", "gran_cured"]:
-		GameSession.set_flag(flag)
 
 
-func _crew() -> void:
-	for id: String in CREW:
-		if not GameSession.party.has(id):
-			GameSession.party.join(id)
-
-
-func _ship() -> void:
-	for beat: String in ["b05", "b06", "b07", "b08"]:
-		for flag: String in Content.beat(beat).sets:
-			GameSession.set_flag(flag)
-
-
-func _ids(members: Array) -> PackedStringArray:
-	var out := PackedStringArray()
-	for member: PartyMember in members:
-		out.append(member.id)
-	return out
 
 
 func _hold_action(down: bool) -> void:
@@ -469,14 +459,6 @@ func _hold_action(down: bool) -> void:
 	event.pressed = down
 	Input.parse_input_event(event)
 
-
-func _world() -> WorldScreen:
-	_story()
-	var world := Main.WORLD.instantiate() as WorldScreen
-	_with_theme(world)
-	world.set_map("map_odile_cottage", "door")
-	await _until(func() -> bool: return not world.is_busy())
-	return world
 
 
 func _battle(encounter: String, width: int) -> BattleScreen:
@@ -495,47 +477,3 @@ func _only_ready(battle: BattleScreen, count: int) -> void:
 		one.atb = 0.0
 	for i: int in count:
 		battle.battle.party[i].atb = Balance.ATB_FULL
-
-
-func _with_theme(screen: Control) -> void:
-	screen.theme = THEME
-	show(screen)
-	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-
-func _check_fit(screen: Control, where: String, row: int, width: int) -> void:
-	var view := Rect2(0, 0, width, 240)
-	var found := 0
-	for button: Button in screen.find_children("*", "Button", true, false):
-		if not button.is_visible_in_tree():
-			continue
-		found += 1
-		var area := button.get_global_rect()
-		check(area.size.x >= row and area.size.y >= row, "%s: '%s' is %s" % [where, button.text, area.size])
-		var scroll := _scroll_above(button)
-		var frame := scroll.get_global_rect() if scroll != null else area
-		check(view.encloses(frame), "%s: '%s' lies outside: %s" % [where, button.text, frame])
-		check(scroll == null or frame.size.y >= row, "%s: the list shows a whole row: %s" % [where, frame])
-	check(found > 0 or where.begins_with("journal"), where + " has something to press")
-	for text: Label in screen.find_children("*", "Label", true, false):
-		if text.is_visible_in_tree() and _scroll_above(text) == null and text.text != "":
-			check(view.grow(1).encloses(text.get_global_rect()), "%s: the text '%s' lies outside: %s" % [where, text.text, text.get_global_rect()])
-
-
-func _scroll_above(node: Node) -> ScrollContainer:
-	var up := node.get_parent()
-	while up != null:
-		if up is ScrollContainer:
-			return up as ScrollContainer
-		up = up.get_parent()
-	return null
-
-
-func _texts(under: Node) -> PackedStringArray:
-	var out := PackedStringArray()
-	for node: Node in under.find_children("*", "Control", true, false):
-		if node is Label:
-			out.append((node as Label).text)
-		elif node is Button:
-			out.append((node as Button).text)
-	return out

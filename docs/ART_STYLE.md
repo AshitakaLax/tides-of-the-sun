@@ -179,6 +179,95 @@ Port Brass brought its own. A name may stand only once: `palette._add` stops whe
 | old_copper | `#43202a` `#85422f` `#bd683d` `#e69b61` `#ffd8a8` |  |
 | bellmetal | `#5c3312` `#b87620` `#f0b23c` `#ffe07a` `#fffbe0` |  |
 
+Added for Mistwood Isle:
+
+| ramp | shades | used for |
+|---|---|---|
+| jungle | `#12302b` `#1a4633` `#1f5b3a` `#34804a` `#63a857` | the forest of Mistwood, its stone and its mist; all outdoor maps share these |
+| fern | `#1d4a37` `#3a7d43` `#5fae4e` `#8fcf63` `#cdea8c` |  |
+| mossy | `#33502e` `#6b8a3c` `#9bbf4a` `#c4dc72` `#ecf4b0` |  |
+| wet_stone | `#32393c` `#5a625f` `#7a7f73` `#a0a591` `#d3d8c4` |  |
+| temple_stone | `#3a3a40` `#6b6a63` `#928f7e` `#b9b49b` `#e2dcc0` |  |
+| mist | `#8fa8a8` `#b5cac7` `#d8e8e2` `#ecf5f0` `#ffffff` |  |
+| amber_glow | `#7a3b17` `#cf7a1f` `#ffb03b` `#ffd57c` `#fff4d0` |  |
+| cable_cyan | `#13505c` `#259fab` `#56e0e0` `#a8f6ee` `#f1ffff` |  |
+| orchid | `#4d2057` `#8f3f94` `#c86bc9` `#e8a5e2` `#fbe2f7` |  |
+| hearth | `#5f2720` `#aa4a2a` `#e8783a` `#f8ab66` `#ffe0ac` |  |
+| dawn_pink | `#6b3a48` `#c67f79` `#f4b6a6` `#fcd8c8` `#fff3ea` |  |
+| black_sand | `#23232e` `#383844` `#4e4d57` `#6a6a70` `#a6abac` |  |
+| jungle_earth | `#3a2828` `#64483a` `#86654a` `#a98862` `#d2b98a` |  |
+| jungle_bark | `#2b2226` `#4a3a34` `#6e5846` `#93795d` `#bfa680` |  |
+| jungle_water | `#10424a` `#1c6a6e` `#2f918c` `#63bcae` `#cdf0de` |  |
+| woven | `#59402f` `#957046` `#c39c62` `#dfc188` `#f6e6b8` |  |
+| thatch | `#3f3a2a` `#6f6a3c` `#9a9450` `#c0ba70` `#e6e0a2` |  |
+| hair_gold | `#6a4024` `#b3823c` `#dcb565` `#f5dc8e` `#fef4c8` | Kate: hair, coat, pack and her amber |
+| coat | `#4a1a22` `#8f3527` `#c4512c` `#e98549` |  |
+| tan_cuff | `#523629` `#956c45` `#c79a62` `#e8c891` |  |
+| sweater | `#6b5a56` `#c3b195` `#efe6d2` `#fffbee` |  |
+| cargo | `#2a2f25` `#484b2f` `#66683c` `#8f915a` |  |
+| hiking_boot | `#22171d` `#46322a` `#654a3b` `#916f55` |  |
+| backpack | `#2c1a20` `#4f3227` `#764a30` `#a9754a` |  |
+| raptor | `#153f42` `#297167` `#3f9f8a` `#7fd0ae` `#d2f4d8` |  |
+| hair_dark | `#1f1620` `#36272f` `#4f3b41` `#785c5c` | the people of Fernhollow and High Ceiba |
+| hair_silver | `#3c3a4c` `#74758b` `#a3a5b5` `#d2d4da` |  |
+| raptor_teal | `#123a42` `#1f7a76` `#36ab98` `#82dfb8` |  |
+| raptor_crest | `#1a2c5a` `#22609a` `#3f8fd0` `#8fc8ea` |  |
+| raptor_sand | `#5f4028` `#b98a4e` `#e3bf78` `#f9e6ac` |  |
+| raptor_toast | `#3f1d1e` `#8a3f2e` `#c06942` `#e8a26c` |  |
+| raptor_dam | `#1e2d33` `#3d5c5a` `#628c7c` `#a0c4a6` |  |
+| raptor_dam_far | `#1e2d33` `#2f4749` `#476a64` `#5b8276` |  |
+| raptor_belly | `#6a5a56` `#cbbf9c` `#f3ebce` `#fffbea` |  |
+| trike_blue | `#26324f` `#4f6a94` `#7b9ac0` `#b6cde2` |  |
+| trike_frill | `#33345a` `#6a6fa3` `#94a3cc` `#c3cfe8` |  |
+| root_bark | `#2c1c26` `#5a3a36` `#875d44` `#b5895e` `#dcbb88` | the five enemies, the Idol and the raptors |
+| root_ill | `#2d2442` `#5b5180` `#9086b4` `#c3bbdc` `#f0ecfa` |  |
+| root_grey | `#2c1c26` `#58504e` `#827a72` `#aaa296` `#cfc8ba` |  |
+| root_far | `#251a28` `#49323a` `#6c4b42` `#8f6c52` `#b08f6c` |  |
+| root_ill_far | `#2a2240` `#4c446c` `#756b98` `#a097bc` `#cdc6e0` |  |
+| vine_thick | `#143a30` `#2a7a3e` `#4aa84a` `#8ad65c` `#d6f59a` |  |
+| sunhat | `#2b4a2c` `#5d8a35` `#93b83f` `#c9da62` `#f1f3a6` |  |
+| beetle | `#1a1846` `#2c3c94` `#4668d6` `#7fb4f4` `#e4f6ff` |  |
+| beetle_sheen | `#3a184f` `#7d3096` `#b956bf` `#ea9bdc` `#ffe6fb` |  |
+| frog_gold | `#5e2a14` `#c56a1c` `#f7a82c` `#ffd75c` `#fff6c0` |  |
+| frog_blue | `#17255c` `#2a4bb0` `#4179e0` `#83b8f8` `#e0f2ff` |  |
+| sheath | `#1b2034` `#38425c` `#586884` `#8a9cb4` `#cfdbe4` |  |
+| monkey | `#3a2222` `#714630` `#a06b42` `#cb975c` | amber light and the golden dinosaurs |
+| jungle_floor | `#1d4234` `#3d7640` `#528c46` `#6ea64f` `#a3c765` | landing, trail, valley, grove and Cloud Stair |
+| moss_top | `#2c4f31` `#5f8c42` `#7ca74a` `#98c052` `#c4dc72` |  |
+| treetops | `#0f2a24` `#173f2d` `#1f5b3a` `#337a45` `#62a553` |  |
+| basalt | `#20272d` `#38434a` `#535e60` `#7a867f` `#b4c4b8` |  |
+| mist_sea | `#12475a` `#1a5a70` `#216c80` `#3f93a0` `#b8e6e0` |  |
+| mist_shallow | `#1d6a72` `#2b8a8a` `#3fa79e` `#7accba` `#e0f8ea` |  |
+| mist_deep | `#44676a` `#638a87` `#83a8a1` `#a9c6bf` `#d8e8e2` |  |
+| ceiba_leaf | `#17392c` `#2a6a3f` `#42904a` `#72b556` `#b4dc72` |  |
+| fig_leaf | `#112f2a` `#1c5138` `#2d7143` `#529a51` `#93c866` |  |
+| fern_leaf | `#17402f` `#2f7340` `#4b9a49` `#7fc45c` `#cdea8c` |  |
+| cloud_leaf | `#1c3b3a` `#2f6355` `#4d8a69` `#86b88a` `#cbe4b8` |  |
+| vine | `#173a2c` `#2d6a3a` `#4c9440` `#82bb55` `#c4dc72` |  |
+| ceiba_bark | `#363a3a` `#696b5f` `#92927c` `#bab99a` `#dedcbd` |  |
+| great_bark | `#4a3440` `#84695f` `#b29a82` `#d3bf9f` `#efe2c2` | High Ceiba and the Old Waterworks |
+| great_leaf | `#17382f` `#266140` `#418d49` `#78b852` `#c3e07a` |  |
+| village_cobble | `#474d49` `#858c79` `#aaae95` `#c3c5aa` `#e0e1c8` |  |
+| village_slab | `#55504a` `#9b947c` `#c4bda1` `#dad3b7` `#f1ebcf` |  |
+| village_wood | `#3c2530` `#76503d` `#a67850` `#cc9f6c` `#e9ca94` |  |
+| village_shingle | `#3f313c` `#705f63` `#97847d` `#b9a799` `#dccdb9` |  |
+| cloud_sea | `#7f9bb0` `#a3bcc8` `#c2d5da` `#e2ecea` `#fff6ee` |  |
+| dry_bed | `#4a4440` `#8b7f68` `#b0a382` `#c9bd9a` `#e5dcbc` |  |
+| slab | `#514a41` `#867c67` `#afa68b` `#c9c1a1` `#ebe4c8` | the Temple of Two Hands |
+| carved | `#35363a` `#5f6057` `#85826f` `#a9a48a` `#d3ceb0` |  |
+| temple_top | `#0e1916` `#16241f` `#1f3329` `#2d4a38` `#4c7048` |  |
+| temple_pit | `#0a1718` `#112425` `#193332` `#254a43` `#3c6b5c` |  |
+| clear_water | `#12484f` `#1f6d70` `#2d8a86` `#55b0a1` `#c9f0df` |  |
+| clear_shallow | `#1f6d70` `#3b9c93` `#62bfac` `#96dcc6` `#e6fbee` |  |
+| well_amber | `#6e3418` `#a45a1c` `#c67a26` `#eda136` `#ffcb69` |  |
+| room_shade | `#0f1a18` `#1b2a24` `#2c4035` `#47604d` | rooms of Fernhollow and High Ceiba |
+| bamboo | `#47492a` `#8c8f47` `#bdb95f` `#e0d98c` `#f8f4c8` |  |
+| split_bamboo | `#6a5535` `#b19763` `#cfb87d` `#dfcd97` `#f0e4b8` |  |
+| worn_stone | `#4a514b` `#878c79` `#a5a992` `#bcbfa7` `#d9dbc6` |  |
+| tree_wall | `#4a2923` `#874f36` `#b3734a` `#d4975f` `#efc48c` |  |
+| tree_floor | `#6d4630` `#ba8d5e` `#d6b07c` `#e5c797` `#f4dfb8` |  |
+| canopy_light | `#2a6650` `#63b06f` `#a5da88` `#d9f2b0` `#f8fddb` |  |
+
 The `_wet` ramps are the same cloth and hair a step darker. Colors fixed by the island documents are marked `# anchor` in `palette.py`.
 
 ## Bodies
@@ -210,6 +299,7 @@ The `_wet` ramps are the same cloth and hair a step darker. Colors fixed by the 
 | Tessa | small; two high pigtails with bows and bells, a curl on top; a ribbon that never hangs still | raspberry vest, pink and lilac, caramel hair |
 | Corin | tallest child, spiky black hair, long open coat, a hook in each hand held low | near-black teal coat, red sash, half a compass on a chain; no crimson before b16 |
 | Sophie | broad block, wide round head, short legs, tail low at the rump | solid red-brown, red bandana, brass guards, amber lights |
+| Kate | shortest and widest; a backpack as big as her body with a rolled map on top; long wavy hair to the waist; one fist up with a pointed crystal | rust-orange coat, pale gold hair, goggles with rainbow lenses, two amber crystals that dangle |
 
 - `caelen_pier` is soaked: use the `_wet` ramps and a few drops. He has no charm yet.
 - `*_unlit` dogs: medallion, cuffs, sun stone and runes use the `iron` ramp. Lit ones use the glow ramp
@@ -231,9 +321,13 @@ The `_wet` ramps are the same cloth and hair a step darker. Colors fixed by the 
 - **Shadows** are a checkerboard of `#2f4a4c`, low and to the right of the foot, inside the
   picture. Characters have none in their files.
 - **Light at night** is a picture of its own (`"glow": true`) laid over the dark lamp, window or sign. A
-  pool of light on the ground is loose pixels in the lamp's color, never a paler ground.
+  pool of light on the ground is short dashes on the tips of grass and stone, mixed toward the ground's own
+  color and fewer toward the rim. Bright loose dots look like something that was spilled.
 - **Water** moves by short dashes that grow, drift and shrink over four frames. Nothing in it is an outline.
 - Something the player can use is brighter or more saturated than the ground. Something that only decorates is not.
+
+- **Weather** is the only thing that may be seen through, and only as a whole: a layer in hard shades, laid over the
+  map at one even strength. It never falls on the dark around a room.
 
 ## Battle backgrounds
 
@@ -242,6 +336,8 @@ The `_wet` ramps are the same cloth and hair a step darker. Colors fixed by the 
 - Keep the ground pale and calm from y = 140 to 225. Put detail at the far edge and in the bottom corners.
 - Far things lose contrast: mix every shade 20 to 45 percent toward the sky's color at the horizon.
 - The enemies' side may show the trouble and the party's side what is worth saving.
+- A thing that stands on the map and behind the fight is one drawing: the core in the Tide-Well is stamped from
+  the map's own picture.
 
 ## Do
 
@@ -257,7 +353,7 @@ The `_wet` ramps are the same cloth and hair a step darker. Colors fixed by the 
 - Do not put two materials of the same color side by side. The crab-bot's claws are terracotta because brass
   claws vanished in front of its brass shell.
 - Do not write white on a sky. Numbers and names that lie on a picture get a plate or an outline.
-- Do not use sines, angles or powers of numpy or `math` directly. `steady.py` has them without the last
+- Do not use sines, angles, powers or `hypot` of numpy or `math` directly. `steady.py` has them without the last
   digit, which differs between processors. CI draws every picture again and must get the same one.
 - Do not name a helper `make_*.py`. CI runs every file with that name.
 

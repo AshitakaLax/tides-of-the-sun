@@ -45,7 +45,7 @@ def fountain(frame: int) -> np.ndarray:
     pixel.paint(img, pool, SEA[2])
     pixel.paint(img, pool & ~pixel.shift(pool, 0, 3), SEA[1])
     for cx, cy, start in ((40, 70, 0), (66, 69, 2)):  # rings that run outward
-        far = np.hypot((f.xx + 0.5 - cx), (f.yy + 0.5 - cy) * 2.6)
+        far = steady.hypot((f.xx + 0.5 - cx), (f.yy + 0.5 - cy) * 2.6)
         pixel.paint(img, pool & ((far - frame * 3 - start) % 9 < 1.2) & (far > 6) & ((f.xx + f.yy * 3) % 7 < 5), SEA[3])
     for x, y in ((22, 74), (30, 76), (52, 77), (57, 73), (45, 78)):  # wishes
         pixel.rect(img, x, y, 2, 1, BRASS[3] if (x + frame) % 3 else BRASS[4])
@@ -58,7 +58,7 @@ def fountain(frame: int) -> np.ndarray:
         pixel.rect(foot, 38 - w, y, 3, 1, WALL[4])
         pixel.rect(foot, 38 + w - 5, y, 5, 1, WALL[1])
     layers.append(f.layer(foot))
-    far = np.hypot((f.xx + 0.5 - 17) / 1.0, (f.yy + 0.5 - 31) / 1.15)
+    far = steady.hypot((f.xx + 0.5 - 17) / 1.0, (f.yy + 0.5 - 31) / 1.15)
     grip = f.blank()
     ring = (far < 11) & (far > 7) & (f.xx < 22)
     pixel.paint(grip, ring, BRASS[2])
@@ -105,7 +105,7 @@ def mosaic() -> np.ndarray:
     f = Town(11, 9)
     img = f.blank()
     dx, dy = f.xx + 0.5 - 88, (f.yy + 0.5 - 72) * 1.22
-    far, angle = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) % 360
+    far, angle = steady.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) % 360
     ring = (far < 86) & (far > 78)
     pixel.paint(img, ring, PAVE[4])
     pixel.paint(img, ring & (np.floor(angle / 7.5) % 2 == 0), RAMP["wall_mint"][2])
@@ -455,7 +455,7 @@ def rails(kind: str) -> np.ndarray:
         return img
     # A quarter of a circle around the corner in the north-east. The two rails are ten pixels apart.
     cx = 48 if kind == "bend" else 0
-    far = np.hypot(xx + 0.5 - cx, yy + 0.5)
+    far = steady.hypot(xx + 0.5 - cx, yy + 0.5)
     for r in (35, 45):
         pixel.paint(img, (far >= r - 0.5) & (far < r + 0.5), lit)
         pixel.paint(img, (far >= r - 1.5) & (far < r - 0.5), mid)
@@ -468,7 +468,7 @@ def tram_tunnel(night: bool) -> np.ndarray:
     f = Town(4, 4, night)
     b, img = RAMP["roof"], f.blank()
     side = np.abs(f.xx + 0.5 - 32)
-    dome = lambda rad, foot: ((side < rad) & (f.yy >= 34) & (f.yy < foot)) | ((np.hypot(side, f.yy + 0.5 - 34) < rad) & (f.yy < 34))
+    dome = lambda rad, foot: ((side < rad) & (f.yy >= 34) & (f.yy < foot)) | ((steady.hypot(side, f.yy + 0.5 - 34) < rad) & (f.yy < 34))
     ring = dome(27, 64)
     angle = np.degrees(steady.arctan2(34 - f.yy, f.xx + 0.5 - 32))
     pixel.paint(img, ring, blend(b[2], b[1], 0.3))
@@ -585,7 +585,7 @@ def light_pool(ramp: str) -> np.ndarray:
     warm = ramp == "amber"
     if warm:
         r = [r[0], blend(r[1], r[2], 0.4), blend(r[2], r[3], 0.5), r[4]]
-    far = np.hypot((f.xx + 0.5 - 40) / 40, (f.yy + 0.5 - 24) / 24)
+    far = steady.hypot((f.xx + 0.5 - 40) / 40, (f.yy + 0.5 - 24) / 24)
     for row in range(12):
         starts = ((0, 5, 11), (3, 8, 13), (1, 6, 12), (4, 10, 14))[row % 4]
         for col in range(5):

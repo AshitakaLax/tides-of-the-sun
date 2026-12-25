@@ -26,7 +26,7 @@ STATES = ["down", "left", "up", "right"]
 
 YY, XX = np.mgrid[0:SIZE, 0:SIZE]
 DX, DY = XX + 0.5 - MID, YY + 0.5 - MID
-FAR = np.hypot(DX, DY)
+FAR = steady.hypot(DX, DY)
 PLATE = [IRON[1], IRON[2], mix(IRON[2], IRON[3], 0.62), mix(IRON[3], IRON[4], 0.3)]
 WHEEL = [PIT[0], mix(PIT[2], IRON[1], 0.35), mix(PIT[3], IRON[1], 0.75), mix(IRON[1], IRON[2], 0.7)]
 

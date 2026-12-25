@@ -93,7 +93,7 @@ def cog(img: np.ndarray, cx: float, cy: float, r: float, teeth: int, spokes: int
     """A toothed wheel drawn into the picture, turned by an angle in degrees. Returns its shape."""
     yy, xx = np.mgrid[0:img.shape[0], 0:img.shape[1]]
     dx, dy = xx + 0.5 - cx, yy + 0.5 - cy
-    far, angle = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) - turn
+    far, angle = steady.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) - turn
     tooth = np.abs((angle * teeth / 360.0) % 1 - 0.5) < 0.27
     mask = (far < r - deep) | (far < r) & tooth
     if spokes:
@@ -685,7 +685,7 @@ def puddle(small: bool, frame: int) -> np.ndarray:
         spots = ((7, 7.5, 5.6, 3.6), (9.5, 9.5, 5, 3.2))
     else:
         spots = ((12, 7.5, 10.5, 4), (20, 9.5, 10, 3.6), (26, 7, 4, 2.4))
-    d = np.min([np.hypot((xx + 0.5 - cx) / rx, (yy + 0.5 - cy) / ry) for cx, cy, rx, ry in spots], axis=0)
+    d = np.min([steady.hypot((xx + 0.5 - cx) / rx, (yy + 0.5 - cy) / ry) for cx, cy, rx, ry in spots], axis=0)
     pixel.paint(img, d < 1, IRON[1])
     pixel.paint(img, d < 0.86, CANAL[1])
     pixel.paint(img, d < 0.68, CANAL[2])
@@ -697,7 +697,7 @@ def puddle(small: bool, frame: int) -> np.ndarray:
 def moss_patch(variant: int) -> np.ndarray:
     img = tiles(2, 1)
     yy, xx = np.mgrid[0:16, 0:32]
-    d = np.hypot((xx - 15.5) / 14, (yy - 8) / 6) + 0.18 * steady.sin(xx * 1.1 + variant * 2) + 0.12 * steady.sin(yy * 1.9 + xx * 0.7)
+    d = steady.hypot((xx - 15.5) / 14, (yy - 8) / 6) + 0.18 * steady.sin(xx * 1.1 + variant * 2) + 0.12 * steady.sin(yy * 1.9 + xx * 0.7)
     pixel.paint(img, d < 0.98, mix(VERDE[1], IRON[1], 0.4))
     pixel.paint(img, d < 0.8, VERDE[1])
     for x, y in ((6, 7), (11, 5), (13, 9), (18, 6), (20, 10), (24, 7)):
@@ -820,7 +820,7 @@ def broken_wall() -> np.ndarray:
     """A hole in the brick: the ends of the courses, the dark behind them, and what fell out."""
     img = tiles(3, 2)
     yy, xx = np.mgrid[0:32, 0:48]
-    d = np.hypot((xx - 23.5) / 18, (yy - 13) / 14)
+    d = steady.hypot((xx - 23.5) / 18, (yy - 13) / 14)
     jag = np.where((yy // 4 % 2) == 0, (xx // 4) % 2, ((xx + 2) // 4) % 2) * 0.16
     hole = (d + jag < 1) & (yy > 2)
     pixel.paint(img, pixel.grow(hole, True) & (yy > 2), BRICK[1])
@@ -1098,7 +1098,7 @@ def plaque() -> np.ndarray:
     pixel.paint(img, inside, CANAL[1])
     pixel.paint(img, inside & (yy > 16 + np.round(1.4 * steady.sin(xx * 0.9))), CANAL[3])
     pixel.paint(img, inside & (yy > 19 + np.round(1.2 * steady.sin(xx * 0.9 + 2))), CANAL[2])
-    d, a = np.hypot(xx + 0.5 - 24, yy + 0.5 - 13), np.degrees(steady.arctan2(yy + 0.5 - 13, xx + 0.5 - 24)) % 45
+    d, a = steady.hypot(xx + 0.5 - 24, yy + 0.5 - 13), np.degrees(steady.arctan2(yy + 0.5 - 13, xx + 0.5 - 24)) % 45
     up = yy < 16
     pixel.paint(img, inside & up & (d > 4) & (d < 7) & ((a < 10) | (a > 35)), BRASS[2])
     pixel.paint(img, up & (d < 3.4), BRASS[3])

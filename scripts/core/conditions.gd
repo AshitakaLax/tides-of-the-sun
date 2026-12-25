@@ -5,12 +5,19 @@ extends RefCounted
 ##     static_seen,!core_verbena_lent      a flag is set, another is not
 ##     used:mouth_log                      something on a map was used
 ##     quest:sq_runaway_shell_bots=2       exactly two steps are done; `>=` means at least
-##     party:champ   item:it_mango         somebody is with us, something is in the bag
+##     party:champ   item:it_mango         somebody is with us, something is in the bag. While there are
+##                                         two teams, only the one the player leads counts
+##     split                               the party is in two teams
 ##     bench:tessa                         somebody is with us, but does not walk with Ellie
 ##     marks:10   map:map_old_mill         at least that much money, standing on that map
 ##     dial:canal_water=1                  a lever or valve stands there; `>=` means at least
 ##     night                               a neon night in Brass Quay, or a scene that plays at night
 ##     by_scene                            never: a scene brings it into play itself
+
+
+## The islands where a neon evening of Brass Quay is an evening as well. The Windrunner belongs to none.
+## Everywhere else it is day, unless a scene says otherwise.
+const NIGHTS: PackedStringArray = ["port_brass", ""]
 
 
 static func met(list: String) -> bool:
@@ -30,7 +37,7 @@ static func problems(list: String) -> PackedStringArray:
 		var known := false
 		match word.get_slice(":", 0) if word.contains(":") else "":
 			"":
-				known = word == "by_scene" or word == "night" or Content.index().flags.has(word)
+				known = ["by_scene", "night", "split"].has(word) or Content.index().flags.has(word)
 			"dial":
 				known = name.contains("=") and name.get_slice("=", 1).is_valid_int()
 			"used":
@@ -53,10 +60,12 @@ static func problems(list: String) -> PackedStringArray:
 static func _is_true(word: String) -> bool:
 	if word == "by_scene":
 		return false
+	if word == "split":
+		return GameSession.party.is_split()
 	if word == "night":
 		if GameSession.scene_night != null:
 			return GameSession.scene_night > 0.5
-		return GameSession.dials.get("night", 0) == 1
+		return GameSession.dials.get("night", 0) == 1 and NIGHTS.has(Content.map(GameSession.map).island)
 	if not word.contains(":"):
 		return GameSession.has_flag(word)
 	var name := word.get_slice(":", 1)
@@ -73,9 +82,9 @@ static func _is_true(word: String) -> bool:
 		"map":
 			return GameSession.map == name
 		"party":
-			return GameSession.party.has(name)
+			return GameSession.party.is_here(name)
 		"bench":
-			return GameSession.party.has(name) and not GameSession.party.walkers().has(GameSession.party.member(name))
+			return GameSession.party.is_here(name) and not GameSession.party.walkers().has(GameSession.party.member(name))
 		"item":
 			return GameSession.bag.count_of(name) > 0
 	push_error("Unknown condition " + word)

@@ -1,0 +1,202 @@
+// b09. The Loudest Girl in the Jungle. story_canon.md Part 3, 03_mistwood_isle.md sections 7 to 9 and
+// villages/fernhollow.md section 8.
+
+event b09_landing
+on enter map_mistwood_landing
+if !mistwood_reached
+once
+  title b09
+  flag mistwood_reached
+  camera 17 14 1.8
+  say - - *Black sand, and then green, all the way up. Three mountains stand in a row with their heads in the clouds. There is no harbor here. There is not one light.*
+  say tessa neutral Nobody's *built* anything.
+  say corin neutral Somebody did. Look at the trees. The cables.
+  say - - *What looks like a vine has small cyan lamps in it. They flicker, all together, and go out, and come on again.*
+  camera_home 1.2
+  say ellie worried The needle's pointing straight up the path. And it's shaking, the way it does.
+  say champ alert_ears *Champ's ears go forward. Somebody up there is talking.*
+
+event b09_voice
+on step map_mistwood_trail distant_voice
+if !kate_joined
+once
+  music mus_theme_kate
+  say - - *From somewhere high in the trees comes a voice. "...and then it goes* boom*, but slowly, because it's a* shield *volcano, they're the friendly ones, and..."*
+  say - - *Nobody answers it. It does not seem to need anybody to.*
+  say corin crooked_grin How long has that been going on?
+  say caelen neutral I haven't heard it breathe yet.
+  say ellie worried There's a child up there. In *there*. Come on.
+
+event b09_cable
+on look map_mistwood_trail torn_cable
+  sound element_static
+  say - - *A cable as thick as an arm has come down across the path. White sparks jump from one end to the other, and the ferns around it have curled up.*
+  say caelen neutral I could hold it out of the way.
+  say tessa determined You could *not*. You've met you.
+  say ellie neutral Somebody looks after these. There was a sign, "Fernhollow", back at the fork.
+
+event b09_fernhollow
+on enter map_fernhollow
+if !kate_joined
+once
+  camera 25 19 1.6
+  say - - *Round houses, some of them on the ground and some of them up in the branches, stand in a ring about a green. Everything that grows here has a label on it. So has somebody's hat.*
+  say - - *On the porches people sit with their hands in their laps. The lamps flicker over them, and they do not look up.*
+  say ellie worried Quieted. Six of them. It's the same thing again.
+  say sophie soft_eyes *Sophie goes to the nearest one and leans on their knees, very carefully. After a while a hand comes down on her head.*
+  camera_home 1.0
+
+event b09_steps
+on enter map_temple_steps
+if !kate_joined
+once
+  camera 13 13 2.0
+  say - - *The forest stops, as if it had been asked to. Broad mossy steps go up to a door with a hand carved on either side of it, both of them open.*
+  say ellie neutral *Hello*, she thinks at it. She could not say why. It seemed polite.
+  say - - *Out of the door comes the voice. "...no, you can't have* my *half, you've had* your *half..."*
+  camera_home 1.4
+
+event b09_top_step
+on step map_temple_steps top_step
+if !used:smudge_seen
+  use smudge_seen
+  box bottom
+  picture ignis_smudge
+  say - - *From up here one can see over the trees, right down to the sea. At the very edge of it, no bigger than a thumbprint, there is a smudge with a thread of smoke.*
+  say tessa neutral What's *that?*
+  say corin guarded Mount Ignis. It's a mountain. It's hot, and a long way off, and nobody goes there.
+  if !kate_joined quiet
+  say kate amazed That's *it!* That's really IT! I drew the smoke too fat!
+  jump over
+  label quiet
+  say - - *From the hall behind you comes the voice. "...the coolest volcano in the whole* world*..."*
+  label over
+  picture -
+
+event b09_hall
+on enter map_temple_hall
+if !kate_joined
+once
+  camera 17 25 1.8
+  say - - *The hall is full of old light. Between the pillars the floor is laid with square tiles, and some of them are not quite level with the others.*
+  camera_home 1.4
+  place corin 16 32 right
+  say corin crooked_grin I know a loose board when I see one. Let me go first and...
+  walk corin 17 30 60
+  sound dust_puff
+  effect dust_puff 17 30
+  place corin 18 33 up
+  emote corin surprise
+  say - - *There is a long, rude noise. When the dust has settled Corin is a different color.*
+  say corin guarded ...Harmless.
+  say tessa huge_grin *Tessa has to sit down.*
+  say champ alert_ears *Champ has found something better. Small boots have been here, muddy ones, and they knew exactly where they were going.*
+
+event b09_dust
+on trap map_temple_hall
+if !used:sneezed
+  use sneezed
+  say caelen dazed *Atchoo.* Sorry. Sorry, tile.
+  say ellie neutral It only sends us back to the door. Whoever built this wasn't cross with anybody. They just wanted us to look where we're going.
+  say tessa neutral The little footprints! They go *around!*
+
+event b09_meet_kate
+on step map_temple_hall meet_kate
+if !kate_joined
+once
+  music mus_theme_kate
+  place kate 13 12 up
+  place raptor_family 10 13 left
+  act raptor_family biscuit_eat 0.1
+  place ellie 16 14 up
+  place champ 15 15 up
+  place sophie 19 15 up
+  place caelen 14 15 up
+  place tessa 17 15 up
+  place corin 21 13 left
+  camera 15 16 1.4
+  say - - *In the middle of the hall, on the one tile that nobody should sit on, sits a very small girl with a very large backpack. She is sharing a mango with something that has feathers and far too many teeth.*
+  act kate talk_to_statue 1.2
+  say kate neutral ...and when it's finished being hot it's a whole *island!* That's where islands come from! You've been standing on one all this time! You should be *proud!*
+  say - - *She is saying this to a statue. The statue, somehow, does look a little proud.*
+  say ellie neutral Hello?
+  emote kate surprise
+  look kate right
+  say kate amazed *PEOPLE!*
+  act kate arms_up_cheer 1.0
+  say kate neutral Hi! I'm Kate, this is Biscuit, he's a velociraptor, he's a baby,
+  say kate neutral don't step on that tile, what's your dog's name, can I pet *both* of them?
+  say ellie bright_smile That's Champ, and she's Sophie, and I'm...
+  walk kate 18 13 90
+  say kate eyes_shut_laugh Ellie, it's on your basket! And you've got a *shield*, and you've got *ribbons*, are they for anything? What's your name? What's *your* name?
+  say tessa huge_grin Tessa! They're for *everything!*
+  say caelen gentle_smile Caelen. I'm honored to meet you. And Mister Biscuit.
+  walk kate 20 13 80
+  look kate right
+  look corin kate
+  say kate thoughtful And why are *you* sad?
+  wait 0.8
+  say corin guarded I'm... what?
+  wait 0.8
+  say - - *He opens his mouth. For the space of one breath it looks as if there might be an answer in it.*
+  say corin crooked_grin I'm covered in *dust*, that's why.
+  say kate neutral Everybody's covered in dust! It's the door's way of saying wipe your feet!
+  walk kate 14 12 80
+  look kate down
+  say ellie worried Kate, isn't it dangerous in here? There are things outside, all full of sparks.
+  say kate neutral They're only *grumpy*. It's because of the hum. The big amber in the middle's asleep. It's having a bad dream, and that goes all down the cables. I'd have gone and hugged it, but there are two doors, and there's one of *me*.
+  say tessa determined There's *seven* of us now.
+  say kate amazed Can I come? Can I *come?* Have you got a ship? Does it go past Mount Ignis? It's the biggest, coolest volcano ever and I've drawn it four hundred times!
+  say ellie bright_smile It might. We go where the needle goes. But somebody has to say that you may.
+  say kate thoughtful ...I'll do the talking.
+  say raptor_biscuit - *Biscuit finishes the mango. He finishes the skin. He looks at the ribbon on Tessa's wrist.*
+  fade out 0.8
+  goto map_joss_house door dark
+  call b09_joss
+
+event b09_joss
+on call
+  place kate 8 7 up
+  place papa_joss 8 5 down
+  place ellie 6 7 up
+  place champ 5 8 up
+  place sophie 10 7 up
+  place caelen 7 9 up
+  place tessa 9 9 up
+  place corin 12 8 up
+  camera 8 8 0.1
+  music mus_fernhollow
+  fade in 0.8
+  say - - *Kate does the talking. It takes until the lamps are lit. There are four hundred drawings of one mountain on the walls, and all of them seem to be listening.*
+  say papa_joss - ...and a ship.
+  say kate eyes_shut_laugh With a *stove!*
+  say papa_joss - She was born asking what the ceiling was for. I told her, "it's to keep the sky from falling on your soup." I should have said "nothing", and gone to bed.
+  say papa_joss - Come here, you people. Let an old man look at you.
+  walk papa_joss 9 6 40
+  say - - *He looks at each of them for a while. He looks at Corin for a while longer, kindly, and he does not say anything about it.*
+  say papa_joss - Two conditions. One. I want a letter from every port. A long one, with the boring parts left in.
+  say kate neutral I don't *have* boring parts.
+  say papa_joss - Two. She sleeps next to the big dog.
+  walk kate 9 7 60
+  look kate sophie
+  say kate thoughtful Sophie? It's nights, mostly. I kick. And I talk. Would you mind?
+  wait 0.8
+  act sophie lean_on_ally 1.2
+  say sophie soft_eyes *Sophie leans on her until she sits down, and then lies on her feet.*
+  say papa_joss - I'd call that signed.
+  join kate
+  say kate roaring *YES!* I mean. Thank you, Papa Joss.
+  beat b09
+  tell *Kate* has joined the party. She calls dinosaurs made of old golden light, and she has never met a stranger in her life.
+  give amber_focus
+  say papa_joss - The Amber Core's in the middle of the temple, behind the two doors. My grandmother used to say that it only opens to people who don't mind waiting for each other.
+  say kate neutral There's a door for a Left Hand and a door for a Right Hand. So we need two *teams!* I'm a team leader!
+  say ellie bright_smile Then I suppose that I'm the other one.
+  fade out 1.0
+  sound dogs_snore
+  wait 1.0
+  rest
+  gather
+  camera_home 0.1
+  fade in 1.0
+  say - - *Seven guests slept on Papa Joss's floor, between the drawings. Kate slept on Sophie. There is porridge with mango in it.*

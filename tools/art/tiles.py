@@ -13,6 +13,7 @@ from typing import Callable
 import numpy as np
 
 import pixel
+import steady
 
 T = 16
 PAD = 4  # edges are painted with a margin, so that lines and shadows run on into the next tile
@@ -116,11 +117,11 @@ class Bank:
         for corner, a, b in CORNERS:
             da, db = side[a], side[b]
             if not mask & a and not mask & b:
-                rounded = np.where((da < r) & (db < r), r - np.hypot(np.maximum(r - da, 0), np.maximum(r - db, 0)), np.minimum(da, db))
+                rounded = np.where((da < r) & (db < r), r - steady.hypot(np.maximum(r - da, 0), np.maximum(r - db, 0)), np.minimum(da, db))
                 out = np.minimum(out, rounded)
             elif mask & a and mask & b and not mask & corner:
                 ea, eb = -da, -db
-                hole = np.where((ea < r) & (eb < r), r - np.hypot(np.maximum(r - ea, 0), np.maximum(r - eb, 0)), np.minimum(ea, eb))
+                hole = np.where((ea < r) & (eb < r), r - steady.hypot(np.maximum(r - ea, 0), np.maximum(r - eb, 0)), np.minimum(ea, eb))
                 out = np.minimum(out, -hole)
         self.cache[mask] = out
         return out

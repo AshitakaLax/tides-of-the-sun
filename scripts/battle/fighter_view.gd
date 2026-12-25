@@ -72,6 +72,10 @@ func _process(delta: float) -> void:
 	_sprite.region_rect = Rect2(Vector2(column, row) * Vector2(_frame), _frame)
 
 
+func has_pose(name: String) -> bool:
+	return _rows.has(name)
+
+
 func frame_size() -> Vector2i:
 	return _frame
 

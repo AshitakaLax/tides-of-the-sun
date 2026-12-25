@@ -34,7 +34,8 @@ TALL = {"varek": ("24x32", "48x64"), "levi": ("20x28", "40x52")}
 DOGS = {"champ", "sophie"}
 # Two people who are always together share a picture, and a goat is wider than a miller.
 WIDE_PEOPLE = {"npc_ines_and_cal": "32x24", "npc_pip_and_dot": "32x24", "npc_duchess": "24x24",
-               "npc_salt_and_lime": "32x24"}
+               "npc_salt_and_lime": "32x24", "npc_twig_and_bean": "32x24",
+               "raptor_biscuit": "24x24", "raptor_crumb": "24x24", "raptor_toast": "24x24", "dino_professor": "24x24"}
 
 ELEMENTS = "physical nature water wind fire light time static".split()
 STATUSES = "stun slow haste regen shielded guard_break blind sleep bound".split()
@@ -46,6 +47,14 @@ SCENE_PEOPLE = {"dario": (5, "Corin's brother, in the telling of b14"), "remy": 
                 "villager_c": (2, "Hawker with a tray"), "villager_d": (2, "Dock hand with a coil of rope"),
                 "villager_e": (2, "Dyer with yarn on a pole"), "villager_f": (2, "Runner of nine with a huge parcel"),
                 "villager_g": (2, "Salvager of Gullrest in oilskins"), "villager_h": (2, "Old lady with a parasol"),
+                "villager_i": (3, "Botanist of Fernhollow with a label on the hat"),
+                "villager_j": (3, "Child of Fernhollow under a leaf, waiting for a story"),
+                "villager_k": (3, "Cable climber of Fernhollow with a coil"),
+                "villager_l": (3, "Keeper of High Ceiba with a broom"),
+                "villager_m": (3, "Gardener of High Ceiba with a basket"),
+                "raptor_biscuit": (3, "Kate's baby raptor, teal"), "raptor_crumb": (3, "Baby raptor, sandy"),
+                "raptor_toast": (3, "Baby raptor, reddish brown"),
+                "dino_professor": (3, "Kate's baby triceratops, blue-grey"),
                 "stilled_ferryman": (7, "Ferrymen at the citadel docks, Stilled, with cargo"),
                 "kates_parents": (8, "Home for harvest in b30")}
 # Ilse and Mara have no row: supporting_cast.md says they are never shown.
@@ -62,7 +71,10 @@ PROPS = [("stranded_seabird", 1, "The bird of b01, caught in the grey water, the
          ("pub_crab", 2, "The grumpy crab in a bandit's hat, with note one on his back"),
          ("critters", 2, "Tessa's kitten, teacup bear and star, for scenes and the race"),
          ("tram", 2, "The trams of Brass Quay and Crownhaven, moving and stuck"),
-         ("raptor_family", 3, "Three baby raptors and their mother"),
+         ("raptor_family", 3, "The three baby raptors at mischief: chewing, sitting, three moods of tail, eating"),
+         ("raptor_mother", 3, "The mother of the baby raptors, large and real"),
+         ("stick", 3, "The stick of the game of fetch, flying and lying"),
+         ("basket_lift", 3, "The basket between Fernhollow and the Cloud Stair"),
          ("levis_rowboat", 4, "Levi's rowboat, b11"),
          ("hover_cart", 4, "Pim's hover-cart"),
          ("diving_bell", 5, "Brass diving bell and its winch"),
@@ -89,11 +101,15 @@ TITLE_ART = {"back": ("640x240", "Dawn over Verbena Cay"), "glints": ("640x424",
 # Parts of a boss that act or are aimed at by themselves.
 BOSS_PARTS = [("miniboss_magpie_awning", 2, "An awning the Magpie lands on: whole, about to be landed on, torn"),
               ("boss_crane_colossus_hook", 2, "The crane's hook: hanging, reaching, holding somebody, hurt"),
+              ("boss_rootbound_idol_left_arm", 3, "The Idol's root arm nearer to the player: ready, striking, fallen, growing"),
+              ("boss_rootbound_idol_right_arm", 3, "The Idol's root arm farther away, the same states"),
               ("boss_crane_colossus_cargo", 2, "What the winch drops: crate, barrel and anchor, falling and broken")]
 
 PICTURES = [("port_brass_in_sight", 1, "Port Brass from the sea, where the fog opens at the end of b05"),
             ("ship_deck", 2, "The Windrunner's deck, for camp scenes and voyages"),
             ("canopy_race", 2, "Roofs, harbor and sky behind the Great Canopy Race, repeats sideways"),
+            ("sun_key_mural", 3, "The mural of the two hands and the two halves of the sun, from close by"),
+            ("ignis_smudge", 3, "Mount Ignis as a smudge on the horizon, from the top step of the temple"),
             ("lantern_night", 5, "Driftlight on Lantern Night, before and after the red light"),
             ("pillar_of_light", 6, "Caelen holds the Tide-Lock open"),
             ("caldera", 8, "The Heart of the Caldera and the Tide-Engine"),
@@ -117,12 +133,18 @@ INTERFACE = [("logo", 0, "260x63", "Title lettering with the sun emblem", "asset
              ("emotes", 1, "144x16", "Speech bubbles for surprise, love and seven other moods", ""),
              ("save_slot", 1, "48x24", "Save slot, plain and chosen, two nine-patches", ""),
              ("hope_gauge", 1, "128x24", "Hope Gauge", ""),
+             ("throw_mark", 3, "24x16", "Where the stick will land", ""),
              ("air_gauge", 5, "", "Air left outside the diving bell", ""),
              ("sync_gauge", 2, "", "Sea-Sync prompt and gauge", ""),
              ("sea_chart", 2, "640x240", "Sea chart of the seven islands, revealed island by island", ""),
              ("sea_chart_islands", 2, "64x48", "Islands of the sea chart: hidden, known and chosen", ""),
              ("held_button", 6, "", "The held button of b20", ""),
              ("set_meter", 8, "", "Set meter of the final battle", "")]
+
+WEATHER = {"weather_mist": "Banks of mist, repeating both ways", "weather_rain": "Rain, repeating both ways",
+           "weather_splash": "A drop on the ground", "weather_sun": "Shafts of sun through leaves",
+           "weather_cloud": "Wisps of cloud at ankle height, three of them",
+           "dust_puff": "A rude puff of dust from a floor plate"}
 
 SOUNDS = [(1, "menu_move menu_confirm menu_cancel menu_error text_tick save_bell door chest_open item_get "
               "level_up step_sand step_grass step_stone step_wood step_water hit_light hit_heavy hit_critical "
@@ -132,7 +154,8 @@ SOUNDS = [(1, "menu_move menu_confirm menu_cancel menu_error text_tick save_bell
           (2, "step_metal gears winch neon_buzz coin sea_sync sails bells tram ship_horn lever valve water_level "
               "kitten parrot note_1 note_2 note_3 awning_bounce awning_tear parcel stamp crane_hook cargo cheer "
               "race_tick fountain vault"),
-          (3, "rain frogs kids_cheer dino_roar vines"),
+          (3, "rain frogs kids_cheer dino_roar vines dust_puff water_wheel mirror_turn light_beam pod_open "
+              "basket_lift raptor munch throw idol_palm kazoo crickets"),
           (4, "glass_hum shutter vault_door beacon_hum"),
           (5, "diving_bell lantern_rise varek_null relay"),
           (6, "thunder lock_groan catwalk hold_breath"),
@@ -220,7 +243,7 @@ def rows() -> list[dict[str, object]]:
         add(f"npc_sprite_{person['id'].removeprefix('npc_')}", "villager", f"assets/people/{person['id']}.png",
             WIDE_PEOPLE.get(person["id"], "16x24"), when[person["id"]], f"{person['display_name']}, {person['spots'][0]['role']}: {VILLAGER}")
     for name, (milestone, what) in SCENE_PEOPLE.items():
-        add(f"npc_sprite_{name}", "villager", f"assets/people/{name}.png", "16x24", milestone, what)
+        add(f"npc_sprite_{name}", "villager", f"assets/people/{name}.png", WIDE_PEOPLE.get(name, "16x24"), milestone, what)
 
     for name, milestone, what in PROPS:
         add(f"prop_{name}", "field_sprite", f"assets/props/{name}.png", "", milestone, what)
@@ -290,6 +313,8 @@ def rows() -> list[dict[str, object]]:
             f"Sea-Sync: {sync['display_name']}")
     for name in STATUSES:
         add(f"fx_status_{name}", "effect", f"assets/effects/status_{name}.png", "", 1, f"Status shown on a fighter: {name}")
+    for name, what in WEATHER.items():
+        add(f"fx_{name}", "effect", f"assets/effects/{name}.png", "", 3, what)
     add("fx_static_tide", "effect", "assets/effects/static_tide.png", "", 1, "The Static Tide creeping over land and sea")
     for core in data["cores"]:
         add(f"fx_{core['id']}", "effect", f"assets/effects/{core['id']}.png", "", when[core["id"]],

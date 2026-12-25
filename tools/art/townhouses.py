@@ -248,8 +248,8 @@ class Town(House):
         for b in range(bays):
             cx, rad = x + b * bay + bay / 2, bay / 2 - 3
             side = np.abs(self.xx + 0.5 - cx)
-            hole = ((side < rad) & (self.yy >= y + rad) & (self.yy < y + h)) | (np.hypot(side, self.yy + 0.5 - y - rad) < rad) & (self.yy < y + rad)
-            ring = ((side < rad + 2) & (self.yy >= y + rad) & (self.yy < y + h)) | (np.hypot(side, self.yy + 0.5 - y - rad) < rad + 2) & (self.yy < y + rad)
+            hole = ((side < rad) & (self.yy >= y + rad) & (self.yy < y + h)) | (steady.hypot(side, self.yy + 0.5 - y - rad) < rad) & (self.yy < y + rad)
+            ring = ((side < rad + 2) & (self.yy >= y + rad) & (self.yy < y + h)) | (steady.hypot(side, self.yy + 0.5 - y - rad) < rad + 2) & (self.yy < y + rad)
             pixel.paint(img, ring, RAMP["wall_white"][3])
             pixel.paint(img, ring & (self.xx > cx), RAMP["wall_white"][2])
             pixel.paint(img, hole, blend(r[0], r[1], 0.18))
@@ -376,7 +376,7 @@ class Town(House):
         """A toothed wheel with spokes."""
         b, img = RAMP[ramp], self.blank()
         dx, dy = self.xx + 0.5 - cx, self.yy + 0.5 - cy
-        far, angle = np.hypot(dx, dy), (np.degrees(steady.arctan2(dy, dx)) + turn) % (360 / teeth) / (360 / teeth)
+        far, angle = steady.hypot(dx, dy), (np.degrees(steady.arctan2(dy, dx)) + turn) % (360 / teeth) / (360 / teeth)
         body = far < r - 1.6
         body |= (far < r) & (angle > 0.22) & (angle < 0.78)
         if hole and r > 7:

@@ -253,7 +253,7 @@ def spiral(img: np.ndarray, cx: float, cy: float, rx: float, ry: float, shell: l
     h, w = img.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w]
     dx, dy = (xx + 0.5 - cx) / rx, (yy + 0.5 - cy) / ry
-    r, a = np.hypot(dx, dy), steady.arctan2(dy, dx * flip) / (2 * np.pi)
+    r, a = steady.hypot(dx, dy), steady.arctan2(dy, dx * flip) / (2 * np.pi)
     body = r <= 1
     pixel.paint(img, body, shell[2])
     pixel.paint(img, body & (dx + dy < -0.55), shell[3])
@@ -390,7 +390,7 @@ def big_sun(img: np.ndarray, cx: float, cy: float, r: float, squash: float, dark
     """A carved sun: a ring, eight rays and a small inlaid heart."""
     yy, xx = np.mgrid[0:img.shape[0], 0:img.shape[1]]
     dx, dy = xx + 0.5 - cx, (yy + 0.5 - cy) / squash
-    d, a = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) % 45
+    d, a = steady.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx)) % 45
     ray = (d > r * 0.72) & (d < r) & ((a < 11) | (a > 34))
     pixel.paint(img, pixel.shift(ray, 1, 1), lit)
     pixel.paint(img, ray, dark)
@@ -430,7 +430,7 @@ def carved_arch() -> np.ndarray:
     pixel.paint(img, ring, r[2])
     a = np.degrees(steady.arctan2(46 - yy - 0.5, xx + 0.5 - 48))
     block = np.where(yy < 46, np.floor((a - 12) / 26), 20 + (yy - 46) // 9 + (xx > 48) * 7)
-    d = np.where(yy < 46, np.hypot((xx + 0.5 - 48) / 29, (yy + 0.5 - 46) / 28), abs(xx + 0.5 - 48) / 29)
+    d = np.where(yy < 46, steady.hypot((xx + 0.5 - 48) / 29, (yy + 0.5 - 46) / 28), abs(xx + 0.5 - 48) / 29)
     joint = ring & ((block != np.roll(block, 1, axis=1)) | (block != np.roll(block, 1, axis=0)))
     lit = ring & ((block != np.roll(block, 2, axis=1)) | (block != np.roll(block, 2, axis=0))) & ~joint
     pixel.paint(img, ring & (xx < 60) & (yy < 44), mix(r[2], r[3], 0.6))
@@ -504,7 +504,7 @@ def mural() -> np.ndarray:
     pixel.paint(img, low & ((yy - 25 + np.round(1.4 * steady.sin(xx * 0.8))) > 0), teal)
     pixel.paint(img, low & ((yy - 27 + np.round(1.4 * steady.sin(xx * 0.8 + 1.5))) == 0), mix(teal, r[4], 0.6))
     pixel.grid(img, 3, 13, MURAL_HAND, {"o": clay, "d": mix(RAMP["roof"][0], wall, 0.25), "l": mix(RAMP["roof"][3], wall, 0.35)})
-    d, angle = np.hypot(xx + 0.5 - 26, yy + 0.5 - 9), np.degrees(steady.arctan2(yy + 0.5 - 9, xx + 0.5 - 26)) % 45
+    d, angle = steady.hypot(xx + 0.5 - 26, yy + 0.5 - 9), np.degrees(steady.arctan2(yy + 0.5 - 9, xx + 0.5 - 26)) % 45
     pixel.paint(img, panel & (d > 5.4) & (d < 8.4) & ((angle < 9) | (angle > 36)), mix(a[2], wall, 0.25))
     pixel.paint(img, d < 4.6, a[2])
     pixel.paint(img, d < 3.7, a[3])
@@ -613,14 +613,14 @@ def tide_well(state: str, frame: int) -> np.ndarray:
     # The rock and its hollow.
     back = pixel.new(w, h)
     bumps = 1.6 * steady.sin(steady.arctan2(yy - 46, xx - 48) * 9) + 1.1 * steady.sin(steady.arctan2(yy - 46, xx - 48) * 5 + 1)
-    far = np.hypot((xx + 0.5 - 48) / 43, (yy + 0.5 - 47) / 45) * 44
+    far = steady.hypot((xx + 0.5 - 48) / 43, (yy + 0.5 - 47) / 45) * 44
     rock = (far < 43 + bumps) & (yy < 84)
     rubble(back, rock, ROCK_AROUND, STONE)
-    hollow = np.hypot((xx + 0.5 - 48) / 27, (yy + 0.5 - 44) / 32)
+    hollow = steady.hypot((xx + 0.5 - 48) / 27, (yy + 0.5 - 44) / 32)
     inside = (hollow < 1 + bumps * 0.012) & rock
     pixel.paint(back, inside, STONE[0])
     pixel.paint(back, inside & (hollow < 0.94), TOP[0])
-    around = np.hypot((xx + 0.5 - 48) / 25, (yy + 0.5 - (36 if lit else 72)) / (30 if lit else 32))
+    around = steady.hypot((xx + 0.5 - 48) / 25, (yy + 0.5 - (36 if lit else 72)) / (30 if lit else 32))
     if lit or warm:
         colors = (mix(MOSS[0], TOP[0], 0.6), mix(MOSS[0], TOP[0], 0.25), MOSS[0]) if lit else (mix(amber[0], TOP[0], 0.7), mix(amber[0], TOP[0], 0.45), mix(amber[1], MOSS[0], 0.55))
         for reach, color in zip((1.0, 0.8, 0.62), colors):
@@ -670,7 +670,7 @@ def tide_well(state: str, frame: int) -> np.ndarray:
     pixel.paint(well, pixel.shift(top, 0, 2) & drum & ~top, r[1])
     pixel.paint(well, top, r[3])
     pixel.paint(well, top & ~ellipse(w, h, 48.6, 67, 38.6, 10.6), r[4])
-    pixel.paint(well, top & joints & (np.hypot((xx - 48) / 39, (yy - 66) / 11) > 0.8), r[2])
+    pixel.paint(well, top & joints & (steady.hypot((xx - 48) / 39, (yy - 66) / 11) > 0.8), r[2])
     hole = ellipse(w, h, 48, 66, 31.5, 7.8)
     pixel.paint(well, pixel.grow(hole) & ~hole, r[1])
     pixel.paint(well, hole, r[0])
@@ -766,7 +766,7 @@ def moss_patch(variant: int) -> np.ndarray:
     """A thin carpet of moss on the floor, to walk over."""
     img = pixel.new(32, T)
     yy, xx = np.mgrid[0:T, 0:32]
-    d = np.hypot((xx - 15.5) / 14.5, (yy - 7.5 - variant) / 6.2) + 0.16 * steady.sin(xx * 1.1 + variant * 2) + 0.12 * steady.sin(yy * 1.9 + xx * 0.7)
+    d = steady.hypot((xx - 15.5) / 14.5, (yy - 7.5 - variant) / 6.2) + 0.16 * steady.sin(xx * 1.1 + variant * 2) + 0.12 * steady.sin(yy * 1.9 + xx * 0.7)
     pixel.paint(img, d < 0.98, mix(MOSS[1], FLOOR[1], 0.45))
     pixel.paint(img, d < 0.82, mix(MOSS[1], FLOOR[1], 0.15))
     for x, y in ((6, 6), (11, 4), (12, 9), (18, 6), (19, 11), (24, 5), (25, 9), (15, 7)):

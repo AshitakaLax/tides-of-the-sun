@@ -8,6 +8,7 @@ extends Node
 const STEP: float = 8.0
 const STEPS: int = 12
 const PATIENCE: int = 3000
+const HERD_SECONDS: float = 300.0
 
 var world: WorldScreen
 ## Part of a question to the number of the answer. Other questions get the first answer.
@@ -23,6 +24,7 @@ var sail_to: String = ""
 ## The game hangs. Nothing more is tried, so that the test ends and tells where.
 var stuck: bool = false
 var fights: int = 0
+var _battle: BattleScreen
 var lines: int = 0
 var visited: Dictionary[String, bool] = {}
 
@@ -31,7 +33,7 @@ func _trace(text: String) -> void:
 	if OS.get_cmdline_user_args().has("--trace"):
 		var health := GameSession.party.members.map(func(one: PartyMember) -> String:
 			return "%s %d: %d/%d" % [one.id, one.level, one.hp, one.stat("max_hp")])
-		printerr("%6d  %s %s: %s  (%s)" % [Engine.get_process_frames(), world.map.id, world.ellie().cell(), text,
+		printerr("%6d  %s %s: %s  (%s)" % [Engine.get_process_frames(), world.map.id, world.leader().cell(), text,
 				", ".join(PackedStringArray(health))])
 
 
@@ -65,7 +67,10 @@ func _process(_delta: float) -> void:
 		lines += 1
 		world.dialogue.advance()
 	for screen: Node in world.overlay.get_children():
-		if screen is ShopScreen and not screen.is_queued_for_deletion():
+		if screen is BattleScreen and screen != _battle:
+			_battle = screen as BattleScreen
+			fights += 1
+		elif screen is ShopScreen and not screen.is_queued_for_deletion():
 			_shop(screen as ShopScreen)
 		elif screen is SaveScreen and not screen.is_queued_for_deletion():
 			(screen as SaveScreen).choose("slot_1")
@@ -75,6 +80,8 @@ func _process(_delta: float) -> void:
 			RacePlayer.new((screen as RaceScreen).run).finish()
 		elif screen is BellPad and not screen.is_queued_for_deletion():
 			(screen as BellPad).over.emit(true)
+		elif screen is TeamScreen and not screen.is_queued_for_deletion():
+			(screen as TeamScreen).chosen.emit((screen as TeamScreen).suggestion())
 
 
 ## Waits until the player could walk again.
@@ -95,22 +102,26 @@ func idle() -> void:
 func go(cell: Vector2i) -> void:
 	var here := world.map
 	for i: int in PATIENCE:
-		if stuck or world.map != here or world.ellie().cell() == cell:
+		if stuck or world.map != here or world.leader().cell() == cell:
 			break
 		if world.is_busy():
 			await idle()
 			continue
-		var way := world.map.path(world.ellie().cell(), cell)
+		var way := world.map.path(world.leader().cell(), cell)
 		if way.is_empty():
-			problems.append("%s: no way from %s to %s" % [here.id, world.ellie().cell(), cell])
+			problems.append("%s: no way from %s to %s" % [here.id, world.leader().cell(), cell])
 			return
 		for step: int in STEPS:
-			if world.is_busy() or way.is_empty():
+			# In a hurry the curtain takes no time, so one step can already end on the next map.
+			if world.is_busy() or world.map != here or way.is_empty():
 				break
 			var goal := GameMap.point_of(way[0])
-			world.move((goal - world.ellie().position).limit_length(STEP))
-			if world.ellie().position.distance_to(goal) < 0.5:
+			world.move((goal - world.leader().position).limit_length(STEP))
+			if world.leader().position.distance_to(goal) < 0.5:
 				way.pop_front()
+		if world.is_busy() and world._on_exit and way.size() <= 1:
+			# Either the way leads on, or the story said no and sends everybody a step back. Once is enough.
+			break
 		await get_tree().process_frame
 	if not stuck:
 		await idle()
@@ -132,10 +143,10 @@ func use(id: String) -> void:
 	await go(stand)
 	if stuck or world.map.thing(id) != thing or not thing.present:
 		return
-	var cell := world.ellie().cell()
-	world.ellie().position = GameMap.point_of(cell)
+	var cell := world.leader().cell()
+	world.leader().position = GameMap.point_of(cell)
 	for way: String in Walker.DIRECTIONS:
-		world.ellie().look(way)
+		world.leader().look(way)
 		if world.in_front() != null and world.in_front().id == id:
 			world.interact()
 			await idle()
@@ -143,14 +154,20 @@ func use(id: String) -> void:
 	problems.append("%s: %s does nothing" % [world.map.id, id])
 
 
-## Fights everybody on this map who can be reached from here.
-func fight_all() -> void:
+## Fights everybody on this map who can be reached from here. With a limit it is careful as well, and
+## stops as soon as somebody at the front is badly hurt and there is nothing left to eat.
+func fight_all(most: int = 0) -> void:
 	var here := world.map
+	var first := fights
 	for thing: MapThing in here.things:
 		if thing.kind != "fight" or not thing.present or stuck or world.map != here:
 			continue
+		if most > 0:
+			_eat()
+			if fights - first >= most or GameSession.party.active().any(func(one: PartyMember) -> bool: return one.hp * 2 < one.stat("max_hp")):
+				return
 		var cell := GameMap.cell_of(thing.position)
-		if not here.path(world.ellie().cell(), cell).is_empty():
+		if not here.path(world.leader().cell(), cell).is_empty():
 			_trace("fight " + thing.id)
 			_eat()
 			await go(cell)
@@ -161,6 +178,49 @@ func _eat() -> void:
 	for member: PartyMember in GameSession.party.members:
 		while member.hp * 2 < member.stat("max_hp") and GameSession.bag.use("it_mango", [member]):
 			pass
+
+
+## Walks somewhere with the baby raptors: a few steps, a rest until all three are close, and on.
+func herd_to(id: String) -> void:
+	if stuck:
+		return
+	_trace("herd to " + id)
+	var here := world.map
+	var goal := here.thing(id).area
+	Engine.time_scale = 8.0
+	# They walk by the clock, so a fast machine needs more frames for it than a slow one.
+	var patience := HERD_SECONDS
+	while true:
+		if stuck or world.map != here:
+			break
+		if goal.has_point(world.leader().cell()) and not world.is_busy() and GameSession.dials.get("herd", 3) == 3:
+			break
+		patience -= get_process_delta_time()
+		if patience < 0.0:
+			problems.append("%s: the raptors never came to %s" % [here.id, id])
+			break
+		if world.is_busy():
+			await idle()
+			continue
+		if GameSession.dials.get("herd", 3) == 3:
+			var way := here.path(world.leader().cell(), goal.position)
+			if way.is_empty():
+				problems.append("%s: no way with the raptors to %s" % [here.id, id])
+				break
+			var next := GameMap.point_of(way[0])
+			world.move((next - world.leader().position).limit_length(Walker.WALK_SPEED * get_process_delta_time()))
+		await get_tree().process_frame
+	Engine.time_scale = 1.0
+	await idle()
+
+
+## Leads the other of two teams from here on.
+func change_team() -> void:
+	if stuck:
+		return
+	_trace("change team")
+	await world.switch_team()
+	await idle()
 
 
 ## Goes through an exit, or onto a trigger.
@@ -176,7 +236,7 @@ func enter(id: String) -> void:
 	for y: int in thing.area.size.y:
 		for x: int in thing.area.size.x:
 			var cell := thing.area.position + Vector2i(x, y)
-			if world.map == before and world.map.is_free(cell) and not world.map.path(world.ellie().cell(), cell).is_empty():
+			if world.map == before and world.map.is_free(cell) and not world.map.path(world.leader().cell(), cell).is_empty():
 				await go(cell)
 				return
 	problems.append("%s: no way to %s" % [before.id, id])
@@ -201,20 +261,20 @@ func ride(wheels: PackedStringArray, cell: Vector2i) -> void:
 func _walk_when_open(cell: Vector2i) -> void:
 	var here := world.map
 	for i: int in PATIENCE * 4:
-		if stuck or world.map != here or world.ellie().cell() == cell:
+		if stuck or world.map != here or world.leader().cell() == cell:
 			return
 		if world.is_busy():
 			await idle()
 			continue
-		var way := world.map.path(world.ellie().cell(), cell)
+		var way := world.map.path(world.leader().cell(), cell)
 		if not way.is_empty() and not world.is_riding():
 			for next: Vector2i in way:
 				var goal := GameMap.point_of(next)
 				for step: int in STEPS:
-					if not world.is_busy() and world.map == here and world.ellie().position.distance_to(goal) > 0.5:
-						world.move((goal - world.ellie().position).limit_length(STEP))
+					if not world.is_busy() and world.map == here and world.leader().position.distance_to(goal) > 0.5:
+						world.move((goal - world.leader().position).limit_length(STEP))
 		await get_tree().process_frame
-	problems.append("%s: the wheels never led from %s to %s" % [here.id, world.ellie().cell(), cell])
+	problems.append("%s: the wheels never led from %s to %s" % [here.id, world.leader().cell(), cell])
 
 
 ## A counter may stand between Ellie and somebody.
@@ -231,15 +291,15 @@ func _beside(thing: MapThing) -> Vector2i:
 					cell += way
 				if area.has_point(cell) or not world.map.is_free(cell):
 					continue
-				var length := world.map.path(world.ellie().cell(), cell).size()
-				if cell == world.ellie().cell():
+				var length := world.map.path(world.leader().cell(), cell).size()
+				if cell == world.leader().cell():
 					length = 0
 				elif length == 0:
 					continue
 				if length < shortest:
 					shortest = length
 					best = cell
-	if best.x < 0 and world.map.is_free(area.position) and not world.map.path(world.ellie().cell(), area.position).is_empty():
+	if best.x < 0 and world.map.is_free(area.position) and not world.map.path(world.leader().cell(), area.position).is_empty():
 		return area.position
 	return best
 

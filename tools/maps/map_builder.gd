@@ -20,15 +20,18 @@ const SURROUND: Dictionary[String, Color] = {
 	"port_brass_interior": Color("#2A2139"), "undertow_clockworks": Color("#1D2A33"), "windrunner": Color("#1A5A88"),
 	# Gullrest's small maps lie in the harbor.
 	"port_brass": Color("#2C7DA0"),
+	"mistwood_isle_interior": Color("#1B2A24"), "temple_of_two_hands": Color("#16241F"),
+	"mistwood_isle": Color("#163A2A"),
+	"fernhollow": Color("#163A2A"),
 }
 ## Under the open sky the ground goes on past the edge of a map that is narrower than the widest
 ## display, so nobody sees where it ends. It is only drawn: nobody can go there.
-const OUTDOORS: PackedStringArray = ["verbena_cay", "port_brass"]
+const OUTDOORS: PackedStringArray = ["verbena_cay", "port_brass", "mistwood_isle"]
 const WIDEST: int = 40
 const FOOTING: Dictionary[String, String] = {
 	"sand": "s", "grass": "g", "road": "g", "cliff_top": "g", "pier": "w", "floor": "w", "rug": "w",
 	"ladder": "w", "stairs": "t", "cave_floor": "t", "shallow": "~", "cobble": "t", "paving": "t", "deck": "w",
-	"grating": "m", "canal": "~",
+	"grating": "m", "canal": "~", "trap_tile": "x",
 }
 const WHEEL := "res://assets/props/gear_wheel.png"
 ## Art that no family has may be a sheet of its own with a .json beside it, such as the Windrunner.
@@ -73,6 +76,9 @@ func _build(id: String) -> void:
 	map.music = text.music
 	map.music_when = text.music_when
 	map.dark_when = text.dark_when
+	map.traps_to = text.traps_to
+	map.traps_when = text.traps_when
+	map.weather = text.weather
 	map.surround = SURROUND.get(text.families[0], map.surround)
 	map.cells = text.size()
 	map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -86,7 +92,7 @@ func _build(id: String) -> void:
 	for y: int in text.size().y:
 		for x: int in text.size().x:
 			map.open_ground.append(1 if text.ground_is_free(Vector2i(x, y)) else 0)
-			map.footing += FOOTING.get(text.ground(Vector2i(x, y)), " ")
+			map.footing += "#" if _is_roof(text, Vector2i(x, y)) else FOOTING.get(text.ground(Vector2i(x, y)), " ")
 	_add(map, map, _draw_ground(text))
 	if not text.levels.is_empty():
 		map.level_dial = text.levels[0]
@@ -193,6 +199,12 @@ func _tile_for(text: RefCounted, sheet: Dictionary, cell: Vector2i) -> Vector2i:
 			mask &= ~(1 << corner)
 	var index := _masks.find(mask)
 	return _vector(sheet["edges"]["%s/%s" % [ground, under]]["at"]) + Vector2i(index % 16, index / 16)
+
+
+## The dark around a room. Where there is weather, none of it is seen there.
+func _is_roof(text: RefCounted, cell: Vector2i) -> bool:
+	return not text.weather.is_empty() and text.ground(cell) == "wall" \
+			and _face_of(text, _sheet(text.families[0]), cell, "wall") == ""
 
 
 ## The lowest cell of a wall is its foot and the one above it the face, if the sheet has them.

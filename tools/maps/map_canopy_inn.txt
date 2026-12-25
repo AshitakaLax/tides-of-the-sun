@@ -1,0 +1,70 @@
+// The Low Branch. story/islands/villages/fernhollow.md sections 2, 5 and 6.
+// A round room inside a living tree. The branch on the left is the counter, the bamboo floor at the back the balcony.
+// Oriel walks in her sleep: chalk steps show the way to the rope, and back.
+family mistwood_isle_interior
+music mus_fernhollow
+
+ground
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGG
+GGGGdddd____GGGG
+GGdddddd____ddGG
+GddddddddddddddG
+GddddddddddddddG
+GddddddddddddddG
+GddddddddddddddG
+GddddddddddddddG
+GddddddddddddddG
+GddddddddddddddG
+GddddddddddddddG
+GGddddddddddddGG
+GGGGddddddddGGGG
+GGGGGGGGdGGGGGGG
+
+objects
+spawn door 8 14 up
+exit out 8 15 1 1 map_fernhollow from_inn
+flat rings 5 6 8 8 tree_rings
+look ring_flags 9 9 1 1
+flat door_glow 7 13 3 2 door_light
+flat doormat 8 15 1 1 doormat
+flat door_posts 7 15 3 1 door_posts
+flat slate_art 4 1 2 2 night_slate
+look night_slate 4 2 2 1
+flat keys_art 6 1 2 2 key_board
+look key_board 6 2 2 1
+flat balcony_art 8 1 4 2 balcony
+look rope_railing 8 2 4 1
+flat knot_1 2 2 2 2 knot_window
+flat knot_2 12 2 2 2 knot_window
+look knot_window 12 3 2 1
+stand branch 1 7 8 1 low_branch
+prop counter 1 7 6 1 -
+person npc_oriel 4 6 down
+prop innkeeper_bed 2 4 2 1 innkeeper_bed
+flat steps_1 7 5 1 1 sleep_steps_there
+flat steps_2 8 4 1 1 sleep_steps_there
+flat steps_3 9 3 1 1 sleep_steps_there
+flat steps_4 10 4 1 1 sleep_steps_back
+flat steps_5 9 5 1 1 sleep_steps_back
+look sleep_steps 9 5 1 1
+flat steps_6 8 6 1 1 sleep_steps_back
+prop bunks 13 8 2 1 bunk_a
+prop bunks 13 11 2 1 bunk_b
+prop hammocks 1 11 3 1 hammock_a
+prop sleeping_guest 2 13 3 1 hammock_guest
+prop breakfast 9 11 2 1 stump_table
+prop stool_1 8 11 1 1 stump_stool
+prop stool_2 11 11 1 1 stump_stool
+prop orchid 13 5 1 1 plant_orchid
+prop hammocks 11 13 3 1 hammock_b
+prop fern 1 9 1 1 plant_fine
+flat strip_1 8 3 1 1 floor_strip_left
+flat strip_2 11 3 1 1 floor_strip_right
+stand lamp_3 8 8 1 1 sway_lamp
+stand lamp_3_light 8 8 1 1 sway_lamp_light
+flat lamp_1 14 3 1 2 pod_lamp
+flat lamp_1_light 14 3 1 2 pod_lamp_light:steady
+flat lamp_2 1 3 1 2 pod_lamp
+flat lamp_2_light 1 3 1 2 pod_lamp_light:steady

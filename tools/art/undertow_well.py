@@ -180,7 +180,7 @@ def crane(state: str, frame: int) -> np.ndarray:
     hole = pixel.new(w, h)
     a = steady.arctan2(yy - 12, xx - 46)
     jag = 0.10 * steady.sin(a * 9 + 1) + 0.07 * steady.sin(a * 17)
-    d = np.hypot((xx + 0.5 - 46) / 43, (yy + 0.5 - 8) / 25) + jag
+    d = steady.hypot((xx + 0.5 - 46) / 43, (yy + 0.5 - 8) / 25) + jag
     pixel.paint(hole, d < 1.0, BRICK[1])
     pixel.paint(hole, (d < 1.0) & (yy % 4 == 3), BRICK[0])
     pixel.paint(hole, (d < 1.0) & (yy > 20) & (yy % 4 == 0), BRICK[3])
@@ -278,7 +278,7 @@ def seal() -> np.ndarray:
     img = pixel.new(w, h)
     yy, xx = np.mgrid[0:h, 0:w]
     dx, dy = (xx + 0.5 - 64) / 62.0, (yy + 0.5 - 40) / 38.0
-    d, a = np.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx))
+    d, a = steady.hypot(dx, dy), np.degrees(steady.arctan2(dy, dx))
     dark, soft = mix(IRON[1], IRON[2], 0.35), mix(BRASS[1], IRON[2], 0.45)
     tooth = np.abs((a / 15.0) % 1 - 0.5) < 0.27
     ring = (d < 0.9) & (d > 0.8) | (d >= 0.9) & (d < 0.99) & tooth

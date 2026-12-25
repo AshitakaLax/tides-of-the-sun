@@ -258,7 +258,7 @@ class Ship(Room):
         pixel.paint(img, self.along & (x < 596) & (crest > 1) & (crest < 3 + wave + bow * 0.8) & (slide > 5), FOAM)
         pixel.paint(img, self.along & (crest >= 3) & (crest < 6) & (slide < 4), FROTH)
         # The bow wave stands off from the stem.
-        d = np.hypot((x - 604) / 1.1, y - 160)
+        d = steady.hypot((x - 604) / 1.1, y - 160)
         ring = (d > 13 + wave * 0.6) & (d < 15.4 + wave * 0.6) & (x > 606) & (y > 158)
         pixel.paint(img, ring, FOAM)
         pixel.paint(img, (d >= 18 + wave) & (d < 19.6 + wave) & (x > 604) & (y > 164) & (slide > 5), FROTH)

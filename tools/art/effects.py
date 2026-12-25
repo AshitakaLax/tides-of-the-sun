@@ -147,7 +147,7 @@ def petals(cx: float, cy: float, r: float, depth: float, count: int, turn: float
     yy, xx = np.mgrid[0:S, 0:S]
     x, y = xx + 0.5 - cx, (yy + 0.5 - cy) / squash
     a = steady.arctan2(y, x) - math.radians(turn)
-    return np.hypot(x, y) <= r * (1 - depth + depth * np.abs(steady.cos(a * count / 2)))
+    return steady.hypot(x, y) <= r * (1 - depth + depth * np.abs(steady.cos(a * count / 2)))
 
 
 def ribbon(points: list[Point], widths: list[float]) -> np.ndarray:

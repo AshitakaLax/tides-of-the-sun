@@ -7,6 +7,8 @@ islands to wake the voices that hold back the Static Tide.
 
 ![Teapot Plaza on a neon evening](docs/screenshots/m2_neon_2400x1080.png)
 
+![Kate says goodbye to three small raptors](docs/screenshots/m3_raptors_2400x1080.png)
+
 The game is in development. [docs/PROGRESS.md](docs/PROGRESS.md) shows what is playable, and
 [docs/android_build.md](docs/android_build.md) explains how to install a build.
 

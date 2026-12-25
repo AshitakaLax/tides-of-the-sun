@@ -187,13 +187,15 @@ func _open_map() -> void:
 
 
 ## `--shot=scene --event=b03_pier --lines=9 --map=map_cave_landing --beats=b01,b02`: plays a scene as
-## far as its ninth line. The event `sail` is the first voyage.
+## far as its ninth line. The event `sail` is the first voyage. `--answers=1,0,2`: which options to
+## choose, one after the other; without it always the first.
 func _open_scene() -> void:
 	var world := _main.find_child("WorldScreen", true, false) as WorldScreen
 	for one: PartyMember in GameSession.party.members:
 		one.level = 20
 		one.hp = 999
-	world.player.hurry = true
+	# With `--aim=1.4` the scene stops so many seconds after somebody begins to aim at something.
+	world.player.hurry = _option("aim") == ""
 	world.dialogue.instant = true
 	world.strategy = func(battle: Battle, who: Fighter) -> BattleCommand:
 		return BattleCommand.make("attack", who, [battle.standing(battle.enemies)[0]])
@@ -202,6 +204,7 @@ func _open_scene() -> void:
 	else:
 		world.player.play(world.event(_option("event")))
 	var left := _option("lines").to_int()
+	var answers := Array(_option("answers").split(",", false))
 	for frame: int in 5000:
 		# Nobody plays: the race is won in time, and the bird is content.
 		for screen: Node in world.overlay.get_children():
@@ -211,12 +214,15 @@ func _open_scene() -> void:
 				(screen as RaceScreen).run.finished = true
 			elif screen is BellPad and not screen.is_queued_for_deletion():
 				(screen as BellPad).over.emit(true)
+		if _option("aim") != "" and _main.find_children("*", "Node2D", true, false).any(func(one: Node) -> bool: return one is Fetch):
+			await _main.get_tree().create_timer(_option("aim").to_float()).timeout
+			return
 		if world.dialogue.visible:
 			left -= 1
 			if left <= 0:
 				return
 			if world.dialogue.is_asking():
-				world.dialogue.choose(0)
+				world.dialogue.choose((answers.pop_front() as String).to_int() if not answers.is_empty() else 0)
 			else:
 				world.dialogue.advance()
 		await _main.get_tree().process_frame

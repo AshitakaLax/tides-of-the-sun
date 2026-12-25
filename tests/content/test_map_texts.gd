@@ -24,13 +24,34 @@ const MOMENTS: Dictionary[String, Dictionary] = {
 	"after b08": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08"], "quests": {}},
 	"after b08 and all quests": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08"],
 			"quests": {"sq_great_canopy_race": 4, "sq_clockwork_parrot_chorus": 5}, "used": ["tower_hatch"]},
+	"after b09": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09"], "quests": {}},
+	"after b10": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09", "b10"], "quests": {}},
+	"raptors at the cables": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09", "b10"],
+			"quests": {"sq_dino_sitting_duty": 1}},
+	"raptors on the way home": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09", "b10"],
+			"quests": {"sq_dino_sitting_duty": 3}},
+	"after b10 and the raptors": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09", "b10"],
+			"quests": {"sq_dino_sitting_duty": 5}},
 }
+## The two halves of the temple open each other, so they are explored together in a test of their own.
+const HANDS: PackedStringArray = ["map_temple_left_hand", "map_temple_right_hand"]
+## How often the player has to change teams at least: three exchanges, there and back.
+const LEAST_CHANGES: int = 5
 ## Where nobody can be before a flag is set.
 const OPENS: Dictionary[String, String] = {
 	"map_undertow": "corin_joined", "map_gullrest": "core_port_brass_lent", "map_bellamy_yard": "core_port_brass_lent",
 	"map_upside_down": "core_port_brass_lent", "map_windrunner_berth": "core_port_brass_lent",
 	"map_windrunner_deck": "windrunner_gained", "map_windrunner_cabin": "windrunner_gained",
 	"map_brass_quay": "port_brass_open", "map_port_brass": "port_brass_open",
+	"map_mistwood": "windrunner_gained", "map_fernhollow": "windrunner_gained", "map_joss_house": "windrunner_gained",
+	"map_seedhouse": "windrunner_gained", "map_canopy_inn": "windrunner_gained", "map_cloud_stair": "windrunner_gained",
+	"map_temple_steps": "windrunner_gained", "map_temple_hall": "windrunner_gained", "map_temple_mural": "sun_key_legend",
+	"map_temple_well": "sun_key_legend", "map_high_ceiba": "core_mistwood_awake", "map_keepers_hall": "core_mistwood_awake",
+	"map_ceiba_aqueduct": "core_mistwood_awake", "map_mossy_valley": "core_mistwood_lent", "map_berry_grove": "core_mistwood_lent",
+}
+## Where somebody can only be after the steps of a quest.
+const OPENS_BY_QUEST: Dictionary[String, Array] = {
+	"map_mossy_valley": ["sq_dino_sitting_duty", 3], "map_berry_grove": ["sq_dino_sitting_duty", 5],
 }
 
 
@@ -42,6 +63,8 @@ func test_maps_can_be_read() -> void:
 		check(FileAccess.get_file_as_string("res://scenes/maps/%s.tscn" % id).contains("\nid = \"%s\"\n" % id), id + " holds itself")
 		equal(map.size(), Vector2i(Content.map(id).width, Content.map(id).height), id + ": size")
 		check(not map.families.is_empty() and map.music.begins_with("mus_"), id + " has a tile family and music")
+		for condition: String in map.weather.values() + [map.traps_when]:
+			equal(Conditions.problems(condition), PackedStringArray(), id + ": weather and traps")
 		for condition: String in map.music_when:
 			equal(Conditions.problems(condition), PackedStringArray(), id + ": music")
 			check(ResourceLoader.exists("res://assets/music/%s.ogg" % map.music_when[condition]), id + " has the track")
@@ -81,12 +104,18 @@ func test_exits_lead_to_a_real_place() -> void:
 ## Walks through every map at several moments of the story, clearing what can be cleared on the
 ## way: a log is out of the way only once somebody has stood in front of it.
 func test_everything_can_be_reached_on_foot() -> void:
+	var known: Dictionary[String, bool] = {}
 	for moment: String in MOMENTS:
 		_live(MOMENTS[moment])
 		for id: String in _written():
-			if not _is_open_yet(id):
+			if not _is_open_yet(id) or HANDS.has(id):
 				continue
-			var map := MapText.read(id)
+			var map := _read_once(id)
+			# Most maps are the same at most moments.
+			var looks := id + _what_counts(map, MOMENTS[moment].get("used", []))
+			if known.has(looks):
+				continue
+			known[looks] = true
 			# The first spawn is the way in. Whoever comes from elsewhere has been through here.
 			GameSession.used.clear()
 			for name: String in MOMENTS[moment].get("used", []):
@@ -101,6 +130,131 @@ func test_everything_can_be_reached_on_foot() -> void:
 					if _there(thing) and not ["flat", "stand", "spawn"].has(thing["kind"]) and thing.get("art", "") != "-":
 						equal(_touches(reached, thing["area"]), _is_open(thing["name"]), "%s: %s" % [where, thing["name"]])
 	GameSession.new_game()
+
+
+## The Left Hand and the Right Hand, played with every wheel and mirror either team can reach.
+func test_the_two_hands_open_each_other() -> void:
+	equal(_written().has(HANDS[0]), _written().has(HANDS[1]), "one hand needs the other")
+	if not _written().has(HANDS[0]):
+		return
+	_live(MOMENTS["after b09"])
+	GameSession.party.split(PackedStringArray(["ellie", "sophie", "corin", "champ"]))
+	var maps: Array[MapText] = [MapText.read(HANDS[0]), MapText.read(HANDS[1])]
+	var starts: Array[Vector2i] = []
+	for map: MapText in maps:
+		starts.append(_spawn(map, "from_hall"))
+	var states := _both_teams(maps, starts)
+	var at_the_door: Array[String] = []
+	var seen: Array[Dictionary] = [{} as Dictionary[Vector2i, bool], {} as Dictionary[Vector2i, bool]]
+	for key: String in states:
+		for side: int in 2:
+			seen[side].merge(states[key]["reach"][side])
+		if range(2).all(func(side: int) -> bool: return states[key]["reach"][side].has(_door(maps[side]))):
+			at_the_door.append(key)
+	check(not at_the_door.is_empty(), "both teams can stand at the door of the Mural Room")
+	for side: int in 2:
+		for thing: Dictionary in maps[side].objects:
+			if not ["flat", "stand", "spawn"].has(thing["kind"]) and thing.get("art", "") != "-":
+				check(_touches(seen[side], thing["area"]), "%s: %s" % [HANDS[side], thing["name"]])
+	# Whatever somebody turned, there is a way on.
+	var good: Dictionary[String, bool] = {}
+	for key: String in at_the_door:
+		good[key] = true
+	var grew := true
+	while grew:
+		grew = false
+		for key: String in states:
+			if not good.has(key) and (states[key]["next"] as Array).any(func(next: Array) -> bool: return good.has(next[0])):
+				good[key] = true
+				grew = true
+	for key: String in states:
+		check(good.has(key), "nobody is stuck with " + key)
+	check(_fewest_changes(states, at_the_door) >= LEAST_CHANGES, "each team has to wait for the other three times: %d"
+			% _fewest_changes(states, at_the_door))
+	GameSession.new_game()
+
+
+## Every situation the two teams can bring about together: {"reach": [cells, cells], "next": [[key, side]]}.
+func _both_teams(maps: Array[MapText], starts: Array[Vector2i]) -> Dictionary[String, Dictionary]:
+	var states: Dictionary[String, Dictionary] = {}
+	var open: Array[Array] = [[starts, GameSession.dials.duplicate(), "", 0]]
+	while not open.is_empty():
+		var now: Array = open.pop_front()
+		GameSession.dials = now[1]
+		var reach: Array[Dictionary] = []
+		var key := str(GameSession.dials)
+		for side: int in 2:
+			var team_here := GameSession.party.is_here("ellie") == (side == 0)
+			if not team_here:
+				GameSession.party.change_team()
+			reach.append(maps[side].reach([now[0][side]] as Array[Vector2i], _there, GameSession.dials))
+			check(not reach[side].is_empty(), "%s: nobody is left standing in the water with %s" % [HANDS[side], now[1]])
+			if reach[side].is_empty():
+				return states
+			key += " %s" % reach[side].keys().min()
+		if now[2] != "":
+			states[now[2]]["next"].append([key, now[3]])
+		if states.has(key):
+			continue
+		states[key] = {"reach": reach, "next": []}
+		if now[2] == "":
+			states[key]["first"] = true
+		for side: int in 2:
+			if GameSession.party.is_here("ellie") != (side == 0):
+				GameSession.party.change_team()
+			for lever: Dictionary in maps[side].of_kind("lever"):
+				if not _there(lever):
+					continue
+				var turned: Dictionary[String, int] = GameSession.dials.duplicate()
+				turned[lever["dial"]] = WorldScreen.next_value(turned.get(lever["dial"], 0), int(lever["top"]), lever["way"])
+				if turned == GameSession.dials:
+					continue
+				for cell: Vector2i in reach[side]:
+					if _touches({cell: true} as Dictionary[Vector2i, bool], lever["area"]):
+						var stand: Array[Vector2i] = [now[0][0], now[0][1]]
+						stand[side] = cell
+						open.append([stand, turned, key, side])
+						break
+	GameSession.dials.clear()
+	return states
+
+
+## The least number of times one has to change teams on the way to one of the goals.
+func _fewest_changes(states: Dictionary[String, Dictionary], goals: Array[String]) -> int:
+	var best: Dictionary[String, int] = {}
+	var open: Array[Array] = []
+	for key: String in states:
+		if states[key].has("first"):
+			open = [[key, 0, 0], [key, 1, 0]]
+	while not open.is_empty():
+		open.sort_custom(func(a: Array, b: Array) -> bool: return a[2] < b[2])
+		var now: Array = open.pop_front()
+		if goals.has(now[0]):
+			return now[2]
+		var here := "%s/%d" % [now[0], now[1]]
+		if best.has(here):
+			continue
+		best[here] = now[2]
+		for next: Array in states[now[0]]["next"]:
+			open.append([next[0], next[1], now[2] + (0 if next[1] == now[1] else 1)])
+	return 99
+
+
+func _spawn(map: MapText, name: String) -> Vector2i:
+	for spawn: Dictionary in map.of_kind("spawn"):
+		if spawn["name"] == name:
+			return (spawn["area"] as Rect2i).position
+	check(false, "%s has the spawn %s" % [map.id, name])
+	return Vector2i.ZERO
+
+
+## Where the way to the Mural Room begins.
+func _door(map: MapText) -> Vector2i:
+	for exit: Dictionary in map.of_kind("exit"):
+		if exit["map"] == "map_temple_mural":
+			return (exit["area"] as Rect2i).position
+	check(false, map.id + " leads to the Mural Room")
+	return Vector2i.ZERO
 
 
 ## Milestones that are done need every one of their maps.
@@ -120,6 +274,31 @@ func _written() -> PackedStringArray:
 	for file: String in DirAccess.get_files_at("res://tools/maps"):
 		if file.begins_with("map_") and file.ends_with(".txt"):
 			out.append(file.get_basename())
+	return out
+
+
+var _texts: Dictionary[String, MapText] = {}
+
+
+func _read_once(id: String) -> MapText:
+	if not _texts.has(id):
+		_texts[id] = MapText.read(id)
+	return _texts[id]
+
+
+## Everything a map asks the story, with the answers.
+func _what_counts(map: MapText, used: Array) -> String:
+	GameSession.used.clear()
+	for name: String in used:
+		GameSession.used[name] = true
+	var out := ""
+	for thing: Dictionary in map.objects + [{"if": map.traps_when, "name": "", "kind": ""}]:
+		for word: String in (thing["if"] as String).split(",", false):
+			out += "1" if Conditions.met(word) else "0"
+		if thing["kind"] == "chest":
+			out += "1" if _is_open(thing["name"]) else "0"
+		elif thing["kind"] == "spawn":
+			out += "1" if _way_in_is_closed(map.id, thing["name"]) else "0"
 	return out
 
 
@@ -156,13 +335,14 @@ func _is_open_yet(id: String) -> bool:
 	for place: String in OPENS:
 		if id.begins_with(place) and not GameSession.has_flag(OPENS[place]):
 			return false
-	return true
+	var quest: Array = OPENS_BY_QUEST.get(id, [])
+	return quest.is_empty() or GameSession.quest_steps.get(quest[0], -1) >= quest[1]
 
 
 ## An exit elsewhere that leads to this spawn may not be open yet.
 func _way_in_is_closed(id: String, spawn: String) -> bool:
 	for other: String in _written():
-		for exit: Dictionary in MapText.read(other).of_kind("exit"):
+		for exit: Dictionary in _read_once(other).of_kind("exit"):
 			if exit["map"] == id and exit["spawn"] == spawn:
 				return not _there(exit)
 	return false

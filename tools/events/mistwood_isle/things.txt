@@ -1,0 +1,926 @@
+// Signs, furniture and small discoveries on Mistwood Isle.
+
+// ----- Papa Joss's house -------------------------------------------------------------------
+
+event joss_shelf
+on look map_joss_house stone_shelf
+  say - - *Stones, in rows, all polished. The labels do not say what kind they are. They say "Dorothea", "The Quiet One", "Little Hank".*
+
+event joss_postcards
+on look map_joss_house postcards
+  say - - *Postcards from every place that has a plant and a post office. Most of them say, "You were right about the leaf."*
+
+event joss_drawings
+on look map_joss_house drawings
+  say - - *There is a wall behind here somewhere. Mount Ignis at dawn. Mount Ignis asleep. Mount Ignis, with hat. Mount Ignis saying sorry.*
+
+event joss_drawing_212
+on look map_joss_house drawing_212
+if !kate_joined
+  say - - *Number 212. It hangs upside down. The lava is falling up into the sky, and it looks rather pleased about it.*
+
+event joss_drawing_212_kate
+on look map_joss_house drawing_212
+  say kate neutral That's 212! It's upside down on *purpose*. It marks the spot. I'm not going to tell you for *what*.
+  say - - *She looks very hard at the floor just beside it.*
+
+event joss_rack
+on look map_joss_house letter_rack
+if !kate_joined
+  say - - *A letter rack with five hooks. Somebody has carved a name on it, as if they had been getting ready for something for a long time: KATE.*
+
+event joss_rack_kate
+on look map_joss_house letter_rack
+  say - - *Five empty hooks, one for each port. Papa Joss has put his chair where he can see it from.*
+  say kate thoughtful I'll fill it. Every single one.
+
+event joss_marks
+on look map_joss_house height_marks
+  say - - *Marks on the doorpost. Kate at four, at five, at six, seven, eight and nine. Next to them is somebody called Biscuit, who has grown two hands since Sunday.*
+
+event joss_bed
+on look map_joss_house kate_bed
+  say - - *A bed under a volcano made of blankets. The pillow is the crater.*
+
+event joss_dino
+on look map_joss_house stick_dino
+  say - - *A dinosaur made of sticks and string. It has a mango stone for an eye. It has seen everything.*
+
+event joss_table
+on look map_joss_house drawing_table
+  say - - *Number 401 is on the table, not finished. It has a very small ship in front of it.*
+
+event joss_cocoa
+on look map_joss_house cocoa
+  say - - *Cocoa with a little chili in it. It is kept warm all day, in case.*
+
+event joss_jar
+on look map_joss_house story_jar
+if used:story_jar
+  say - - *The jar is full of folded slips. It would be greedy to take two in one day.*
+
+event joss_jar_first
+on look map_joss_house story_jar
+if !kate_joined
+  use story_jar
+  say - - *A jar full of folded slips. "Take one, and Joss must tell it." This one says: "The time I was wrong about a mushroom."*
+  say papa_joss - Ah. Well. I was *blue* until the Thursday.
+
+event joss_jar_kate
+on look map_joss_house story_jar
+  use story_jar
+  say - - *A jar full of folded slips. "Take one, and Joss must tell it." This one says: "How Kate came to me."*
+  say papa_joss - By basket. Her mother and father go where the plants are, and that's wherever nobody's been. She was two. She had a stone in each fist, and she wouldn't let go of either one to eat.
+  say kate eyes_shut_laugh So he fed me with a *ladle!*
+
+// ----- The Seedhouse -----------------------------------------------------------------------
+
+event seed_shelves
+on look map_seedhouse seed_shelves
+  say - - *Packets of seeds stand here like books, with their names on their backs. There is a slip in each of them for the date when they are due back.*
+
+event seed_chart
+on look map_seedhouse leaf_chart
+  say - - *It is an eye chart, but for leaves. The bottom row is only for people who are showing off.*
+
+event seed_care
+on look map_seedhouse care_shelf
+if sq_great_canopy_race_done
+  say - - *Salves, bandages, and a jar of brass-pollen from Port Brass. There is one spoonful left in it, and a label: "Thank the runner."*
+
+event seed_care_empty
+on look map_seedhouse care_shelf
+  say - - *Salves, bandages, and an empty jar of brass-pollen. "On its way" is written on the label. So is "still".*
+
+event seed_window
+on look map_seedhouse window
+  say - - *A round window with a reed blind. Two leaves have grown in to see what the fuss was about.*
+
+event seed_fern
+on look map_seedhouse hanging_fern
+  say - - *Whoever stands here is wearing a green hat. It suits nearly everybody.*
+
+event seed_ladder
+on look map_seedhouse ladder
+  say - - *A snail is on its way up the ladder. It started on Tuesday. There is a cushion at the bottom, just in case.*
+
+event seed_seedlings
+on look map_seedhouse seedlings
+  say - - *SHH, says a sign. All of the seedlings are leaning toward a small brass horn, through which somebody reads to them in the evening.*
+
+event seed_stool
+on look map_seedhouse whisper_stool
+  say - - *A stool for whispering from. The book on it is "Tall Trees and How They Did It".*
+
+event seed_tree
+on look map_seedhouse overdue_tree
+  say - - *Borrowed as a packet. Returned eleven years late, as this. Sorrel has not charged for it.*
+
+event seed_cart
+on look map_seedhouse book_cart
+  say - - *A cart of returned packets. A frog has borrowed the top one, and is sitting on it until further notice.*
+
+event seed_cot
+on look map_seedhouse cot
+  say - - *A bed for patients. There is a small palm in it, tucked in up to the leaves. It is feeling better.*
+
+event seed_gear
+on look map_seedhouse gear_rack
+  say - - *Staffs and coats, all of them made of something that is still growing a little.*
+
+// ----- The Low Branch ----------------------------------------------------------------------
+
+event inn_slate
+on look map_canopy_inn night_slate
+if core_mistwood_lent
+  say - - *"NIGHTS IN BED: 1." It has been underlined three times.*
+
+event inn_slate_none
+on look map_canopy_inn night_slate
+  say - - *"NIGHTS IN BED: 0." The nought has been drawn with great patience, and very often.*
+
+event inn_keys
+on look map_canopy_inn key_board
+  say - - *Eleven keys. The inn has no doors. People feel better if they are given one.*
+
+event inn_railing
+on look map_canopy_inn rope_railing
+if core_mistwood_lent
+  say - - *It is still one rope, but next to it lies a good deal of brand-new railing, with a bow on it.*
+
+event inn_railing_before
+on look map_canopy_inn rope_railing
+  say - - *One rope, between the inn and a very long way down. There is a sign on it. It says SOON.*
+
+event inn_window
+on look map_canopy_inn knot_window
+  say - - *Once this was a knot in the wood, and now it is a window. A leaf is looking in.*
+
+event inn_steps
+on look map_canopy_inn sleep_steps
+  say - - *Somebody has drawn a line of chalk around each footprint. They go out to the balcony, stop at the rope, turn on one heel, and come back to bed.*
+  say champ head_tilt *Champ follows them there and back with his nose. All asleep, he reports.*
+
+event inn_rings
+on look map_canopy_inn ring_flags
+  say - - *Little flags are stuck into the rings of the tree. "Joss is born." "The big rain." "No idea, but it was a good year."*
+
+event inn_bed
+on look map_canopy_inn innkeeper_bed
+  say - - *The bed has bells on it, and sandbags, and a red cord that ties somebody's ankle to the tree. There is nobody in it. The knot has been undone from inside.*
+
+event inn_guest
+on look map_canopy_inn sleeping_guest
+  say - - *"...five more minutes," says the hammock.*
+
+event inn_breakfast
+on look map_canopy_inn breakfast
+  say - - *The soup is level. The bowl is not. After a while one gets used to it, and then one goes home and falls over.*
+
+// ----- The Keepers' Hall -------------------------------------------------------------------
+
+event hall_carvings
+on look map_keepers_hall carvings
+  say - - *A hand, a wave and a wheel, all older than the wall that they are in. Children have been measured against the hand for so long that its thumb shines.*
+
+event hall_strings
+on look map_keepers_hall string_board
+  say - - *Every house in both villages has a string here, with a knot for each thing it has borrowed. One string in the corner is nearly all knots. The tag says "Joss (ladder)".*
+
+event hall_rota
+on look map_keepers_hall rota
+  say - - *Steps, drains, statues, gutters, drains. No name stands here more often than any other. Next to today it says: "Amaro. AGAIN. He asked for it."*
+
+event hall_banner
+on look map_keepers_hall banner
+if sun_key_legend
+  say - - *Two hands, and a sun between them that neither one is holding. The last time you saw it, it did not look like a maintenance record.*
+
+event hall_banner_before
+on look map_keepers_hall banner
+  say - - *Two hands, and a sun between them that neither one is holding.*
+
+event hall_brooms
+on look map_keepers_hall brooms
+  say - - *Eight brooms, in order of size. The last one is half as long, and it has a ribbon. Four hundred years of wisdom, and it all begins with this.*
+
+event hall_window
+on look map_keepers_hall window
+  say - - *The clouds use this window as well. They come in at the top and go out by the door.*
+
+event hall_table
+on look map_keepers_hall table
+  say - - *One long table, with no head and no foot. The chair at the end is Amaro's only because of the draft.*
+
+event hall_bench
+on look map_keepers_hall mending_bench
+  say - - *Brushes, bronze, and a pot of glue. A note says: "Mend it so that one can see it was mended."*
+
+event hall_sun
+on look map_keepers_hall mended_sun
+  say - - *A stone sun that broke in two and has been put together again. The bronze along the crack shines more than the rest of it.*
+
+event hall_boat
+on look map_keepers_hall mended_boat
+  say - - *A little boat of stone. Three people carry an island on their shoulders in it. They do not look as if it were heavy.*
+
+event hall_tea
+on look map_keepers_hall tea
+  say - - *Tea. It is always ready. It has been the same pot since the last council, and perhaps since the first.*
+
+event hall_buckets
+on look map_keepers_hall buckets
+  say - - *MONDAY. TUESDAY. WEDNESDAY. Wednesday's bucket has a face on it.*
+
+event hall_sign
+on look map_keepers_hall ask_first
+  say - - *ASK FIRST, says a sign. It does not say about what.*
+
+event hall_shoes
+on look map_keepers_hall shoes
+  say - - *Shoes, from the largest to the smallest. At the end stands a pair no longer than a thumb. Nobody will say whose they are.*
+
+event hall_stand
+on look map_keepers_hall core_stand
+if core_mistwood_awake
+  say - - *Two open hands of stone, just far enough apart. Now it is plain what they were for.*
+
+event hall_stand_before
+on look map_keepers_hall core_stand
+  say - - *Two open hands of stone. They are not holding anything. They have been dusted very carefully all the same.*
+
+// ----- The landing -------------------------------------------------------------------------
+
+event landing_gangway
+on look map_mistwood_landing gangway
+  ask - - *A plank leads up to the Windrunner. It bends in the middle, and it squeaks one note higher for every person.*
+  option aboard Go aboard
+  option stay Stay ashore
+  label aboard
+  sound step_wood
+  goto map_windrunner_deck from_berth
+  end
+  label stay
+
+event landing_pool
+on look map_mistwood_landing tide_pool
+  say - - *A tide pool. A crab looks up out of it.*
+  say caelen embarrassed *Caelen takes one step back, and looks to see what is behind him.*
+
+event landing_toes
+on look map_mistwood_landing three_toes
+if core_mistwood_awake
+  say - - *Small footprints with three toes. They go around the lantern five times. Somebody had a wonderful evening.*
+
+event landing_toes_before
+on look map_mistwood_landing three_toes
+  say - - *Footprints in the black sand. They are small, and they have three toes.*
+  say tessa neutral A chicken?
+  say - - *Next to them something has bitten a piece out of the driftwood.*
+  say tessa determined ...A chicken with *opinions*.
+
+event landing_mist
+on look map_mistwood_landing mist_line
+if core_mistwood_awake
+  say - - *The mist has drawn back to where it belongs, half a mile out. From there it looks at the island like everyone else.*
+
+event landing_mist_before
+on look map_mistwood_landing mist_line
+  say - - *The mist begins twenty steps from the shore. One can hear the sea in there, but it sounds as if it were talking about something else.*
+
+// ----- The Fern Trail ----------------------------------------------------------------------
+
+event trail_down
+on look map_mistwood_trail long_way_down
+  say - - *Far down in the mist there are treetops. Somewhere below the treetops there is a river. It takes a pebble until the count of seven.*
+  say corin crooked_grin That was my lucky pebble.
+
+event trail_ledge
+on look map_mistwood_trail mango_ledge
+if used:ch_mw_01
+  say - - *The ledge below the bridge is empty now. An orchid has it all to itself.*
+
+event trail_ledge_chest
+on look map_mistwood_trail mango_ledge
+  say - - *Beside the bridge there is a ledge in the rock, with a chest on it. No path goes there. It looks as though the path had fallen off.*
+  say tessa determined I could jump that. I could jump that *twice*.
+
+event trail_stream
+on look map_mistwood_trail stream_view
+  say - - *The stream does not slow down before the edge. It goes over as if it had read about it somewhere and always wanted to try.*
+
+event trail_beetles
+on look map_mistwood_trail beetle_hole
+if core_mistwood_awake
+  say - - *Holes in the ground, as big as a fist. From inside comes a low hum, like somebody working with the door open.*
+
+event trail_beetles_before
+on look map_mistwood_trail beetle_hole
+  say - - *Holes in the ground, as big as a fist. They hum, all on one note, and the note is a little too high. The hair on Ellie's arm stands up.*
+  say - - *Somebody has laid a green leaf over one of them. That one is quiet.*
+
+event trail_hollow_tree_after
+on look map_mistwood_trail hollow_tree
+if used:hollow_empty
+  say - - *A hollow in an old tree, about as deep as an arm. A few very small scraps of paper are caught in the moss. There is not a whole word on any of them.*
+  if party:corin corin
+  end
+  label corin
+  say corin neutral *Corin is looking at something on the other side of the path.*
+
+event trail_hollow_tree
+on look map_mistwood_trail hollow_tree
+  say - - *An old tree with a hollow in it, about as deep as an arm. It is dry inside. One could keep a secret in there, or a squirrel.*
+
+event trail_sign
+on look map_mistwood_trail fork_sign
+  say - - *FERNHOLLOW, this way. TEMPLE, that way. Under that, in crayon: VOLCANOS, very far that way.*
+
+event trail_sign_landing
+on look map_mistwood_trail landing_sign
+  say - - *BLACK SAND LANDING. Somebody has added a drawing of a boat, and somebody else has added a face to the boat.*
+
+// ----- The Mossy Valley and the Berry Grove ------------------------------------------------
+
+event valley_butterflies
+on look map_mossy_valley butterfly_corner
+  say - - *Blue butterflies. They sit down on anything that stands still for long enough. Sophie has four.*
+
+event valley_puddle
+on look map_mossy_valley valley_puddle_look
+  say - - *A warm puddle, exactly deep enough. It is full of footprints from people who found that out.*
+
+event valley_mango
+on look map_mossy_valley runaway_mango
+  say - - *A mango has rolled all the way down here from somewhere. It looks tired, but satisfied.*
+
+event valley_holes
+on look map_mossy_valley valley_beetle_hole
+  say - - *A beetle looks out, sees how many people there are, and pulls the door shut. It has a door.*
+
+event valley_footprint
+on look map_mossy_valley big_footprint
+  say - - *A footprint. Champ sits down in it, and there is room for a second Champ.*
+  say champ alert_ears *He gets out of it again. He does so quite slowly, and looks around.*
+
+event valley_spring
+on look map_mossy_valley warm_spring
+  say - - *Warm water comes up from below and steams between the ferns. Whoever lives here has very good taste.*
+
+event valley_mother_alone
+on look map_mossy_valley mother_home
+if used:raptors_visit
+  act mother_home bow 1.0
+  say - - *The great head comes down, looks at every one of you in turn, and counts. Then she looks toward the village. It smells of supper there. She does not seem to be worried.*
+
+event valley_mother_home
+on look map_mossy_valley mother_home
+  act mother_home bow 1.0
+  say - - *The great head comes down, looks at every one of you in turn, and counts. Then she counts her own. It comes out right.*
+
+event grove_prints
+on look map_berry_grove tiny_footprints
+  say - - *Footprints with three toes lead to the red bush, the blue bush and the gold one. Then, much closer together, they lead to a quiet corner.*
+
+event grove_spring
+on look map_berry_grove spring_bubbles
+  say - - *Bubbles come up through the spring, and each of them smells faintly of berries. It would be rude to ask how.*
+
+// ----- Fernhollow --------------------------------------------------------------------------
+
+event hollow_mast_1
+on look map_fernhollow mast_1
+if !core_mistwood_awake
+  sound element_static
+  say - - *A mast for the solar cables. It hisses, and spits a small white spark at Tessa's boots.*
+  say tessa pouting *Rude*.
+
+event hollow_mast_2
+on look map_fernhollow mast_2
+if !core_mistwood_awake
+  sound element_static
+  say - - *A mast for the solar cables. Bram has tied a rag around the worst place, and another rag around the rag.*
+
+event hollow_mast_3
+on look map_fernhollow mast_3
+if !core_mistwood_awake
+  sound element_static
+  say - - *A mast for the solar cables. There is a sign on it: DO NOT TOUCH. Under that: KATE.*
+
+event hollow_mast_1_after
+on look map_fernhollow mast_1
+  say - - *A mast for the solar cables. It hums to itself, quietly and in tune.*
+
+event hollow_mast_2_after
+on look map_fernhollow mast_2
+  say - - *A mast for the solar cables. All of Bram's rags have been washed, folded, and laid beside it.*
+
+event hollow_mast_3_after
+on look map_fernhollow mast_3
+  say - - *A mast for the solar cables. There is a sign on it: DO NOT TOUCH. Under that: KATE. Under that: I DIDN'T.*
+
+event hollow_basket
+on look map_fernhollow basket
+  say - - *The basket of the lift. It creaks in a friendly way. A note is pinned to the rim: "You may say thank you to it. Tomasa asks."*
+
+event hollow_sign
+on look map_fernhollow town_sign
+  say - - *FERNHOLLOW. Below, in several kinds of crayon: "and Kate", "and Biscuit", "and also Bean".*
+
+event hollow_board_after
+on look map_fernhollow notice_board
+if core_mistwood_awake
+  say - - *"Lost: one gloomy feeling. Do not return." "Supper tonight. Also tomorrow." "Whoever has my ladder: keep it, Joss, I give up."*
+
+event hollow_board
+on look map_fernhollow notice_board
+  say - - *"Lamps: sorry. Bram." "Lamps: still sorry. Bram." "If you see six people who only sit, please sit with them for a bit."*
+
+event hollow_mail
+on look map_fernhollow mail_box
+if kate_joined
+  say - - *A hollow gourd with a door. Somebody has emptied it, dusted it, and painted "KATE'S LETTERS GO HERE" on it with an arrow.*
+
+event hollow_mail_before
+on look map_fernhollow mail_box
+  say - - *A hollow gourd with a door. It is full of letters about leaves.*
+
+event hollow_heights
+on look map_fernhollow height_chart
+  say - - *A notch in the wood for every month of Kate, each with a label like a plant. "Month 40. Growing. Loud."*
+
+event hollow_volcanoes
+on look map_fernhollow volcano_drawings
+if !kate_joined
+  say - - *The outside of the house is covered in crayon volcanoes, as high up as a nine-year-old can reach with a chair on a table.*
+
+event hollow_volcanoes_kate
+on look map_fernhollow volcano_drawings
+  say kate neutral The ones at the top are from when I found the *second* chair.
+
+event hollow_hats
+on look map_fernhollow hat_rack
+  say - - *Straw hats, every one with a label. "Bram, for rain." "Bram, for sparks." "Bram, singed."*
+
+event hollow_drums
+on look map_fernhollow drums
+  say - - *A drum made of a log, for calling everybody to supper. Next to it stands a very small one, for calling somebody very small.*
+
+event hollow_labels
+on look map_fernhollow plant_labels
+  say - - *The labels are longer than the plants. One of them goes on over the page: "...and it was at this moment that I understood that it was not a fern at all."*
+
+event hollow_net
+on look map_fernhollow bram_net
+if sq_dino_sitting_duty_done
+  say - - *Bram's net. Somebody has turned it into a hammock, about as long as a baby raptor. It is occupied by a mango stone.*
+
+event hollow_net_before
+on look map_fernhollow bram_net
+  say - - *Bram's net. It has been mended many times, and it has never caught anything. It is knitted out of very soft wool.*
+
+event hollow_washing
+on look map_fernhollow washing
+  say - - *Washing. One small coat is nearly all pockets. Something in one of the pockets is still ticking.*
+
+event hollow_stone
+on look map_fernhollow old_stone
+  say - - *A carved block, where the cable from the temple comes in. A hand, a leaf, a hand. Somebody has hung a flowerpot on it, and it does not seem to mind.*
+
+event hollow_boots
+on look map_fernhollow boots
+  say - - *Boots on a porch, side by side, all muddy. One pair has been planted with thyme.*
+
+event hollow_table
+on look map_fernhollow supper_table
+if core_mistwood_awake
+  say - - *Bowls, bread, spoons, lamps. Nobody has a place of their own, so everybody has all of them.*
+
+event hollow_table_before
+on look map_fernhollow supper_table
+  say - - *A table for thirty. Four bowls are standing on it, close together.*
+
+event hollow_pot
+on look map_fernhollow cauldron
+if core_mistwood_awake
+  say - - *The pot on the cooking green is as big as a bathtub. It has not been empty since Mattie Plum was a girl.*
+
+event hollow_pot_before
+on look map_fernhollow cauldron
+  say - - *The pot on the cooking green is as big as a bathtub. It is still half full, and there are a great many clean bowls.*
+
+event hollow_kite
+on look map_fernhollow kite
+  say - - *A kite with a smile, stuck in a tree. It has been there for years. It is said to like the view.*
+
+event hollow_hammock
+on look map_fernhollow hammock
+  say - - *A hammock over nothing at all. It is still warm. Whoever was sleeping in it has walked off, probably without waking.*
+
+event hollow_curtain
+on look map_fernhollow fern_curtain
+if !kate_joined
+  say - - *Giant ferns grow right across the old road. Something small has made a hole in them, low down, and has used it often.*
+
+event hollow_curtain_kate
+on look map_fernhollow fern_curtain
+  say kate thoughtful There's nothing behind there.
+  say ellie neutral Kate.
+  say kate neutral There's nothing behind there *yet*.
+
+// ----- The Cloud Stair ---------------------------------------------------------------------
+
+event stair_wheel
+on look map_cloud_stair lift_wheel
+if core_mistwood_lent
+  say - - *The big wheel of the lift goes round and round. It squeaks at one place, once in every turn, and the basket seems to wait for it.*
+
+event stair_wheel_before
+on look map_cloud_stair lift_wheel
+  say - - *The wheel of a lift. It stands still. Moss has begun to grow on the lowest spoke, as if to say that it can wait.*
+
+event stair_arch
+on look map_cloud_stair arch_carving
+  say - - *Carved into the old arch are people with buckets, all in a row, each handing one to the next. The last one gives his to a flower.*
+
+event stair_west
+on look map_cloud_stair view_west
+  say - - *Treetops, and then mist, and then, very small, a jetty with a very small ship. One can just see the laundry.*
+
+event stair_water
+on look map_cloud_stair falling_water
+  say - - *The water falls so far that it forgets that it was water. What gets to the bottom is a cloud.*
+
+event stair_east
+on look map_cloud_stair view_east
+if core_mistwood_awake
+  say - - *Below lies the forest, and there is a thread of light in it, going from the temple to every house. It does not flicker.*
+
+event stair_east_before
+on look map_cloud_stair view_east
+  say - - *Below lies the forest, and there is a thread of light in it, going from the temple to every house. It flickers like somebody trying to remember a word.*
+
+event stair_lift_down
+on leave map_cloud_stair lift
+  if used:lift_thanked again
+  use lift_thanked
+  say tessa huge_grin It's *open!* There isn't any *side!* This is the best thing on the whole island!
+  say caelen embarrassed Knees bent. Back straight.
+  say kate eyes_shut_laugh *Thank you, basket!*
+  say sophie side_eye *Sophie sits down in the middle of the basket. It is now a somewhat lower basket.*
+  call lift_down
+  end
+  label again
+  say - - *"Thank you," says everybody to the basket.*
+  call lift_down
+
+event lift_down
+on call
+  sound basket_lift
+  fade out 0.8
+  wait 0.6
+  goto map_fernhollow from_lift
+
+event hollow_lift_up
+on leave map_fernhollow lift
+  ask - - *The basket creaks, and looks as if it had been expecting somebody.*
+  option up Up to the Cloud Stair
+  option stay Stay down here
+  label up
+  say - - *"Thank you," says everybody to the basket.*
+  sound basket_lift
+  fade out 0.8
+  wait 0.6
+  goto map_cloud_stair from_lift
+  end
+  label stay
+
+// ----- The forecourt -----------------------------------------------------------------------
+
+event steps_horizon
+on look map_temple_steps horizon
+  picture ignis_smudge
+  say - - *The sea, and at the very edge of it a smudge with a thread of smoke.*
+  if party:kate kate
+  picture -
+  end
+  label kate
+  say kate thoughtful It's smaller than I thought. That's all right. I'll go *closer*.
+  picture -
+
+event steps_lights
+on look map_temple_steps front_lights
+if core_mistwood_awake
+  say - - *Lamps run along the front of the temple like beads. All of them are lit, and they all agree about it.*
+
+event steps_lights_before
+on look map_temple_steps front_lights
+  say - - *Lamps run along the front of the temple like beads. They flicker one after another, as if they were passing something on that nobody wants to keep.*
+
+event steps_fallen_stone
+on look map_temple_steps fallen_stone
+  say - - *A carved block has come down across the steps. It took a good deal of forest with it.*
+  say caelen neutral If I get my shoulder under it...
+  say sophie calm *Sophie walks past him, puts her head against the stone, and goes for a walk with it.*
+  sound hit_heavy
+  shake 0.6
+  use fallen_stone
+  say caelen embarrassed ...Or that.
+  say sophie big_grin *She would like it to be mentioned that she did not even spill anybody.*
+
+event steps_polite
+on look map_temple_steps polite_statue
+if !used:polite_statue
+  say - - *This statue holds out its hand as if it had been waiting for somebody to take it. It must have been waiting for a while. There is a nest in the crook of its arm.*
+  ask ellie neutral It seems rude just to walk past.
+  option shake Shake its hand
+  option bow Bow
+  option leave Walk past anyway
+  label shake
+  sound mirror_turn
+  use polite_statue
+  say - - *The hand of stone goes down, slowly, and up, and down again. Then the statue steps back a little. Behind it stands a chest.*
+  say caelen gentle_smile What a nice person.
+  end
+  label bow
+  say - - *The statue goes on holding out its hand. It is very patient with beginners.*
+  end
+  label leave
+
+event steps_polite_after
+on look map_temple_steps polite_statue
+  say - - *The statue looks satisfied. Its hand is at its side at last.*
+
+event steps_waterfall
+on look map_temple_steps waterfall
+  say - - *Water falls from a stone lip into a basin. Somebody has carved a cup beside it, and somebody else has worn it smooth.*
+
+event steps_rota
+on look map_temple_steps rota_board
+  say - - *WHOSE TURN IT IS TO SWEEP. The first name is four hundred years old. Beside the last one it says "Amaro, AGAIN".*
+
+// ----- The Hall of Traps -------------------------------------------------------------------
+
+event hall_first_plate
+on look map_temple_hall first_plate
+  say - - *This tile stands a finger's width higher than the others. Around it lies a neat ring of very old dust.*
+  say champ head_tilt *Champ sniffs at the footprints instead. Small boots, a lot of mud, no doubts at all.*
+
+event hall_switch
+on look map_temple_hall hand_switch
+  say - - *A small stone hand in the wall. Somebody has given it five, and now all the tiles lie flat.*
+  if party:kate kate
+  end
+  label kate
+  say kate neutral It's for *going home*. Otherwise you'd have to do the whole thing backward.
+
+event hall_switch_before
+on look map_temple_hall listener
+if !kate_joined
+  say - - *A statue with its head on one side. It looks as if it had been told a great deal lately.*
+
+event hall_listener
+on look map_temple_hall listener
+  say - - *A statue with its head on one side. One could swear that it is waiting for the end of the story.*
+
+event hall_blanket
+on look map_temple_hall blanket
+  say - - *A picnic blanket with volcanoes on it, a jar of pencils, and a tooth. It is not a child's tooth.*
+
+event hall_peel
+on look map_temple_hall mango_peel
+  say - - *A mango peel. There are two sorts of bites in it. One of them went through the stone as well.*
+
+event hall_drawings
+on look map_temple_hall drawings
+  say - - *Drawings of Mount Ignis, spread out on the floor so that the statue can see them.*
+
+event hall_circle
+on look map_temple_hall chalk_circle
+  say - - *A circle of chalk. In it stands: "BISCUIT'S OFFICE. Knock."*
+
+// ----- The Left Hand -----------------------------------------------------------------------
+
+event left_bather
+on look map_temple_left_hand bather
+  say - - *A statue with its feet in the water. For four hundred years nobody has told it that it is time to come out.*
+
+event left_water
+on look map_temple_left_hand clear_water
+  say - - *The water is so clear that the lilies seem to float in the air. Down at the bottom lies a sandal.*
+
+event left_pads
+on look map_temple_left_hand old_pads
+if dial:wheel_2=0
+  say - - *Two rows of lily pads, and only one of them is ever up. Someone has scratched into the stone: "First you, then you."*
+
+event left_pads_after
+on look map_temple_left_hand old_pads
+  say - - *Two rows of lily pads, both of them up. They look a little surprised to meet each other.*
+
+event left_gap
+on look map_temple_left_hand last_gap
+if dial:wheel_3=0
+  say - - *The last piece of the way is missing. On the far side is the door. There is a sun on the stone in front of it, and no light on the sun.*
+
+event left_gap_after
+on look map_temple_left_hand last_gap
+  say - - *Lily pads, a vine bridge, and then the door. From the other side of the wall one can hear singing.*
+
+event left_heavy_wheel
+on look map_temple_left_hand heavy_wheel
+if party:sophie
+  say - - *An old wheel has fallen off its axle, right on top of something. A corner of a chest looks out from below.*
+  say sophie side_eye *Sophie looks at the wheel, and then at everybody else, and sighs. She gets under it and stands up.*
+  sound hit_heavy
+  shake 0.4
+  use wheel_lifted
+  say sophie big_grin *She will hold still for the applause now.*
+
+event left_heavy_wheel_alone
+on look map_temple_left_hand heavy_wheel
+  say - - *An old wheel has fallen off its axle, right on top of a chest. Nobody here can move it. One would have to be about as strong as Sophie.*
+
+// ----- The Right Hand ----------------------------------------------------------------------
+
+event right_dark
+on look map_temple_right_hand dark_depth
+  say - - *It goes down here for longer than one would think. A long way below somebody has left a lamp on.*
+
+event right_curtain
+on look map_temple_right_hand root_curtain
+  say - - *A curtain of roots. Behind it one can feel a draft, and it smells of old wood and brass.*
+
+event right_buds
+on look map_temple_right_hand three_buds
+if dial:wheel_3=0
+  say - - *One seed pod with three buds: a wave, a leaf and a sun. All of them are shut. It seems to want everything at once.*
+
+event right_buds_after
+on look map_temple_right_hand three_buds
+  say - - *One seed pod with three buds: a wave, a leaf and a sun. Each of them turns its head toward its own light.*
+
+event right_mirror
+on look map_temple_right_hand old_mirror
+  say - - *This mirror has grown fast. It has been pointing in the right direction since before there were clocks, and is rather proud of it.*
+
+// ----- The Mural Room and the Tide-Well ----------------------------------------------------
+
+event mural_again
+on look map_temple_mural mural
+  picture sun_key_mural
+  box bottom
+  say - - *Two hands, and two halves of a golden sun. "Given, it opens. Taken, it sleeps."*
+  if core_mistwood_lent calm
+  picture -
+  end
+  label calm
+  say - - *The longer one looks at it, the less it looks as if anybody had been sad about it.*
+  picture -
+
+event mural_rest
+on look map_temple_mural mural_font
+  say - - *Cold, clear water in a stone hand, and a bench that is just long enough for seven. It would be impolite not to sit down.*
+  rest
+  save
+
+event mural_water
+on look map_temple_mural still_water
+  say - - *The water lies so still that there are two murals. In the lower one the hands are reaching up.*
+
+event mural_painter
+on look map_temple_mural painter_mark
+  say - - *Down in the corner is the print of a very small hand, in the same gold as the sun. Somebody was allowed to help.*
+
+event well_siphon
+on look map_temple_well siphon_mark
+if !used:siphon_mistwood
+  say - - *The iron clamp is new. Nothing else in this room is. The needle on its dial shivers, and the hose twitches like something that is swallowing.*
+
+event well_siphon_after
+on look map_temple_well siphon_mark
+  say - - *What is left of the siphon. The mark on the iron is still there: a ship's wheel with an eye in the middle, and the eye struck out.*
+
+event well_pool
+on look map_temple_well amber_pool
+if core_mistwood_awake
+  say - - *Light the color of honey comes up through the water. There are bubbles in it, and each of them seems to have a tiny fern in it.*
+
+event well_pool_before
+on look map_temple_well amber_pool
+  say - - *The water is as dark as tea. Every now and then a light goes on in it, far below, as if someone were dreaming.*
+
+event well_vines
+on look map_temple_well thirsty_vines
+if core_mistwood_awake
+  say - - *The vines have turned around. All of their leaves are looking at the well, and some of them have started to flower out of sheer relief.*
+
+event well_vines_before
+on look map_temple_well thirsty_vines
+  say - - *The vines grow away from the well, up the wall and as far off as they can get. Plants do not do that. Plants *never* do that.*
+
+// ----- High Ceiba --------------------------------------------------------------------------
+
+event ceiba_save
+on look map_high_ceiba ceiba_root
+  say - - *One root of the great tree has grown into a bench. Whoever sits on it can feel the tree breathe, about once an hour.*
+  save
+
+event ceiba_hammock
+on look map_high_ceiba hammock
+  ask - - *A hammock between two roots. "For anybody," it says on a tag, "but shake it out afterward."*
+  option rest Lie down for a while
+  option leave Not now
+  label rest
+  fade out 0.8
+  rest
+  wait 0.8
+  fade in 0.8
+  say - - *The clouds went by underneath. It was very hard to say who was moving.*
+  end
+  label leave
+
+event ceiba_rope
+on look map_high_ceiba tree_rope
+  say - - *A cord goes around the great ceiba with a knot in it for every year that somebody has thanked it. It goes around quite often.*
+
+event ceiba_rail
+on look map_high_ceiba gallery_rail
+  say - - *A railing, worn smooth by elbows. This is where one leans in order to think about the weather.*
+
+event ceiba_rota
+on look map_high_ceiba hall_rota
+  say - - *The list for the week. Under "Mysteries" it says: "none, thank you".*
+
+event ceiba_bell
+on look map_high_ceiba bell_rope
+  say - - *A bell rope with a tag: "Ring if you are lost in the cloud. Somebody will come out and be lost with you."*
+
+event ceiba_beds
+on look map_high_ceiba dry_beds
+  say - - *The beds on this terrace are dry. A bean has been given a little umbrella, for encouragement.*
+
+event ceiba_lift
+on look map_high_ceiba lift_wheel
+  say - - *The upper wheel of the lift, with a bow of wool on it. Tomasa changes the bow every month. Nobody has ever dared to ask why.*
+
+event ceiba_aqueduct_view
+on look map_high_ceiba aqueduct_view
+  say - - *The Old Waterworks lie below the lowest terrace. They grumble like somebody who has been woken before breakfast.*
+
+event ceiba_clouds
+on look map_high_ceiba cloud_sea
+  say - - *A sea of clouds, with other mountains standing in it up to their knees. For a moment it is not at all clear why anybody ever built a harbor.*
+
+// ----- The Old Waterworks ------------------------------------------------------------------
+
+event works_sluice
+on look map_ceiba_aqueduct sluice_gate
+  say - - *The big sluice gate. A boulder is stuck in it, as if the hill had put its thumb there.*
+
+event works_junction_1
+on look map_ceiba_aqueduct junction_1
+  say - - *Stone pipes meet here, and roots have moved in where they meet. A lamp in the wall glows, thinks about it, and goes on glowing.*
+
+event works_junction_2
+on look map_ceiba_aqueduct junction_2
+  say - - *Another place where the pipes meet. Something inside goes* tock*. A little later it goes* tock *again.*
+
+event works_junction_3
+on look map_ceiba_aqueduct junction_3
+  say - - *The roots have tied a bow around this one. It looks deliberate.*
+
+event works_junction_4
+on look map_ceiba_aqueduct junction_4
+  say - - *A small wheel sits on the side of the pipe. It twitches, like a dog that is running in its sleep.*
+  say champ head_tilt *Champ knows how that is.*
+
+event works_window
+on look map_ceiba_aqueduct window
+  say - - *Through the window one can see the gardens from below. All of the beans are looking the other way.*
+
+event works_pipes
+on look map_ceiba_aqueduct old_pipes
+  say - - *Pipes of stone, as wide as a person. Children's names have been scratched inside, as far in as an arm can reach.*
+
+event works_steps
+on look map_ceiba_aqueduct way_out_of_the_water
+  say - - *Three small steps lead out of the water. They have been built for somebody with quite short legs, or for a duck.*
+
+event works_wood_wheel
+on look map_ceiba_aqueduct wood_wheel
+if quest:sq_tangled_aqueduct>=4
+  say - - *The wooden wheel turns. It creaks at one particular place, and it does so with great pleasure.*
+
+event works_wood_wheel_still
+on look map_ceiba_aqueduct wood_wheel
+  say - - *A water wheel of wood, as still as a picture of one. A spider has moved in, and has hung up a curtain.*
+
+event works_stone_wheel
+on look map_ceiba_aqueduct stone_wheel
+if quest:sq_tangled_aqueduct>=4
+  say - - *The stone wheel turns so slowly that one has to look away and back again to be sure.*
+
+event works_stone_wheel_still
+on look map_ceiba_aqueduct stone_wheel
+  say - - *A wheel of stone. A wave has been carved into every blade, so that it would feel at home.*

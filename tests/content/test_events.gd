@@ -4,6 +4,7 @@ extends TestCase
 
 const MapText := preload("res://tools/maps/map_text.gd")
 const HOME: Array = ["b01", "b02", "b03", "b04", "b05"]
+const SAILING: Array = ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08"]
 ## The states of the story as finished beats, quest steps and used things.
 const MOMENTS: Array[Dictionary] = [
 	{"name": "before the Static", "beats": []},
@@ -35,6 +36,14 @@ const MOMENTS: Array[Dictionary] = [
 	{"name": "after b08, all quests", "beats": HOME + ["b06", "b07", "b08"], "used": ["lanterns_proud"],
 			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5, "sq_great_canopy_race": 4,
 			"sq_clockwork_parrot_chorus": 5}},
+	{"name": "after b09", "beats": SAILING + ["b09"], "used": ["cable_mended"], "dials": {"ship_at": 3}},
+	{"name": "before the farewell supper", "beats": SAILING + ["b09", "b10"], "dials": {"ship_at": 3}},
+	{"name": "after b10", "beats": SAILING + ["b09", "b10"], "used": ["supper"], "dials": {"ship_at": 3}},
+	{"name": "walking the raptors home", "beats": SAILING + ["b09", "b10"], "used": ["supper"],
+			"quests": {"sq_dino_sitting_duty": 3}},
+	{"name": "after b10, all quests", "beats": SAILING + ["b09", "b10"], "used": ["supper"],
+			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5, "sq_great_canopy_race": 4,
+			"sq_clockwork_parrot_chorus": 5, "sq_dino_sitting_duty": 5}},
 ]
 
 var _known: Dictionary[String, Array] = {}
@@ -68,8 +77,13 @@ func _check_start(event: StoryEvent, at: String) -> void:
 					fights.append("%s@%d,%d" % [thing["name"], thing["area"].position.x, thing["area"].position.y])
 			check(fights.has(words[2]), at + "no fight is there: " + event.on)
 		"talk":
-			check(Content.has("npcs", words[1]) or CastArt.is_cast(words[1]) or words[1].begins_with("villager_"),
+			check(Content.has("npcs", words[1]) or CastArt.is_cast(words[1]) or CastArt.name_of(words[1]) != "speaker." + words[1],
 					at + event.on)
+		"greet":
+			check(Content.has("enemies", words[1]), at + event.on)
+			check(event.steps.any(func(step: PackedStringArray) -> bool: return step[0] == "befriend"), at + "nobody makes friends")
+		"trap":
+			check(Content.has("maps", words[1]), at + event.on)
 
 
 func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String) -> void:
@@ -112,6 +126,13 @@ func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String)
 				check(Content.has("characters", who), at + who)
 		"chart":
 			check(labels.has(word), at + "label " + word)
+		"split":
+			check(labels.has(step[3]), at + "label " + step[3])
+			check(_thing_names(word).has(step[2]), at + "spawn " + step[2])
+		"fetch":
+			check(labels.has(step[6]), at + "label " + step[6])
+		"picture":
+			check(word == "-" or ResourceLoader.exists("res://assets/story/%s.png" % word), at + "picture " + word)
 		"notes":
 			check(labels.has(step[2]), at + "label " + step[2])
 			for note: String in word:
@@ -170,6 +191,32 @@ func test_every_look_and_trigger_has_an_event() -> void:
 					check(starts.has("look %s %s" % [id, thing["name"]]), "%s: nothing happens at %s" % [id, thing["name"]])
 				elif thing["kind"] == "trigger":
 					check(starts.has("step %s %s" % [id, thing["name"]]), "%s: nothing happens at %s" % [id, thing["name"]])
+
+
+## Of two things on one cell the first that does something answers, and would hide the other for good.
+func test_nothing_to_look_at_is_hidden() -> void:
+	var starts := PackedStringArray()
+	for event: StoryEvent in _events():
+		starts.append(event.on)
+	for id: String in Content.ids("maps"):
+		if not _is_built(id):
+			continue
+		var before: Array[Dictionary] = []
+		for thing: Dictionary in _things(id):
+			var answers: bool = starts.has("look %s %s" % [id, thing["name"]]) if ["look", "prop"].has(thing["kind"]) \
+					else WorldScreen.TALKABLE.has(thing["kind"])
+			if not answers:
+				continue
+			var area := thing["area"] as Rect2i
+			if thing["kind"] == "look":
+				var hidden := 0
+				for i: int in area.get_area():
+					var cell := area.position + Vector2i(i % area.size.x, i / area.size.x)
+					if before.any(func(other: Dictionary) -> bool: return other["name"] != thing["name"] \
+							and (other["if"] == "" or other["if"] == thing["if"]) and (other["area"] as Rect2i).has_point(cell)):
+						hidden += 1
+				check(hidden < area.get_area(), "%s: %s is hidden behind something else" % [id, thing["name"]])
+			before.append(thing)
 
 
 func test_every_line_fits_the_box() -> void:

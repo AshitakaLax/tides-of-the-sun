@@ -495,7 +495,7 @@ def orange_cart() -> np.ndarray:
     wheel = pixel.new(f.w, f.h)
     w = RAMP["wood"]
     cx, cy = 21, 23
-    far = np.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
+    far = steady.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
     pixel.paint(wheel, far < 8, w[1])
     pixel.paint(wheel, (far < 8) & (f.xx + f.yy < cx + cy - 4), w[3])
     pixel.paint(wheel, far < 6, DARK)
@@ -589,7 +589,7 @@ def cannon() -> np.ndarray:
     for cx, cy, rad in ((46, 39, 7.4), (24, 38, 8.4)):
         wheel = pixel.new(f.w, f.h)
         w = RAMP["wood"]
-        far = np.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
+        far = steady.hypot(f.xx + 0.5 - cx, f.yy + 0.5 - cy)
         pixel.paint(wheel, far < rad, w[2])
         pixel.paint(wheel, (far < rad) & (f.xx + f.yy < cx + cy - rad * 0.8), w[4])
         pixel.paint(wheel, (far < rad) & (f.xx + f.yy > cx + cy + rad * 0.7), w[1])
@@ -767,7 +767,7 @@ def fire_shine(frame: int) -> np.ndarray:
     """What a fire or a lamp throws on the ground at night: loose grains of warm light."""
     w, h = 48, 32
     yy, xx = np.mgrid[0:h, 0:w]
-    far = np.hypot((xx + 0.5 - 24) / 23, (yy + 0.5 - 16) / 15) + (0, 0.03, 0.0, -0.03)[frame]
+    far = steady.hypot((xx + 0.5 - 24) / 23, (yy + 0.5 - 16) / 15) + (0, 0.03, 0.0, -0.03)[frame]
     a = RAMP["amber"]
     img = pixel.new(w, h)
     wide = (xx % 4 == 0) & (yy % 4 == 0) | (xx % 4 == 2) & (yy % 4 == 2)

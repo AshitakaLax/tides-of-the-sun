@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 
 
 func listen(world: WorldScreen) -> void:
-	var here := world.ellie().position
+	var here := world.leader().position
 	closeness = 0.0
 	var nearest: MapThing = null
 	for thing: MapThing in world.map.things:

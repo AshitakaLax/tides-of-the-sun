@@ -51,6 +51,12 @@ var is_part: bool = false
 var acts: bool = true
 ## Which row of its picture a part shows.
 var look: String = "idle"
+## Kate said hello, so it forgets its first turn.
+var greeted: bool = false
+## Fire or wind has hit it since its last turn: nothing grows back.
+var withered: bool = false
+## Ids of what it wears.
+var worn: PackedStringArray = []
 ## Multiplies the speed: a boss in a hurry.
 var pace: float = 1.0
 
@@ -72,6 +78,7 @@ static func from_member(who: PartyMember, has_flag: Callable) -> Fighter:
 	one.resists = who.def().resists
 	one.abilities = who.abilities(has_flag)
 	for piece: GearDef in who.worn():
+		one.worn.append(piece.id)
 		one.immune.append_array(piece.immune)
 		one.evasion += piece.evasion
 		one.healing_bonus += piece.healing

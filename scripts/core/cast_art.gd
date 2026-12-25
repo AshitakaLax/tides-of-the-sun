@@ -12,6 +12,7 @@ const LOOKS: Dictionary[String, Array] = {
 	"caelen": [["caelen_default", "port_brass_open"], ["caelen_pier", ""]],
 	"tessa": [["tessa_default", ""]],
 	"corin": [["corin_harbor", ""]],
+	"kate": [["kate_default", ""]],
 }
 const SPECIAL := "res://assets/characters/%s/special.png"
 const TALL := Vector2i(32, 48)

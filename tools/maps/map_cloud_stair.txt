@@ -1,0 +1,217 @@
+// The Cloud Stair. story/islands/03_mistwood_isle.md sections 3, 7 and 11.
+family mistwood_isle
+music mus_mistwood
+weather mist
+weather showers
+
+ground
+TTTTTTTTTTT,KKKKKTTTTTTTTTTTTT
+TTTTTTTTTTT,KKKKKTTTTTTTTTTTTT
+TTTTTTTTTTTTKKKKKTTTTTTTTTTTTT
+TTTTTTTTTTTTKKKKKTTTTTTTTTTTTT
+TTTTTTTTTTTTKKKKKTTTTTTTTTTTTT
+TTTTTTTTTTTTKKKKKTTTTTTTTTTTTT
+TTTTTTTTTTTTKKKKK,TTTTTTTTTTTT
+TTTTTTTTTTTTKKKKK,TTTTTTTTTTTT
+############HHHHH#############
+############HHHHH#############
+############HHHHH#############
+---,,,,,,,,,KKKKK,,,,,,,vvvvvv
+---,,,,,,,,,KKKKK,,,,,,,vvvvvv
+---,,,,,,,,,KKKKK,,,,,,,vvvvvv
+---,,,KKKKKKKKKKKKKKKKK,vvvvvv
+---,,,KKKKKKKKKKKKKKKKK,vvvvvv
+---,,,KKKKKKKKKKKKKKKKK,vvvvvv
+---,,,KKKK,,,,,,,,,,,,,,vvvvvv
+######HHHH##############vvvvvv
+######HHHH##############vvvvvv
+######HHHH##############vvvvvv
+######HHHH##############vvvvvv
+######HHHH##############vvvvvv
+---,,,KKKK,,,,,,,,,,,,,Tvvvvvv
+---,,,KKKKKKKKK,,,,,,,,Tvvvvvv
+---,,,KKKKKKKKK,,,,,,,,Tvvvvvv
+---,,,KKKKKKKKK,,,,,,,,Tvvvvvv
+---,,,,,,,,,KKK,,,,,,,,Tvvvvvv
+############HHH#########vvvvvv
+############HHH#########vvvvvv
+############HHH#########vvvvvv
+############HHH#########vvvvvv
+############HHH#########vvvvvv
+############HHH#########vvvvvv
+vvvvv,,,,,,,KKK,,,,,,,,,,,TTTT
+vvvvv,,,,,,,KKKKKKKKKK,f,,TTTT
+vvvvv,,,,,,,KKKKKKKKKK,,iTTTTT
+vvvvv,,;,,,,KKKKKKKKKK,,,TTTTT
+vvvvv,,,,,,,,,,,,,KKKK,,,,TTTT
+vvvvv#############HHHH########
+vvvvv#############HHHH########
+vvvvv#############HHHH########
+vvvvv#############HHHH########
+vvvvv#############HHHH########
+vvvvv,,,,,,,,,,,,,KKKK,,TTTTTT
+vvvvv,,KKKKKKKKKKKKKKK,,TTTTTT
+vvvvv,,KKKKKKKKKKKKKKK,,TTTTTT
+vvvvv,,KKKKKKKKKKKKKKK,;TTTTTT
+vvvvv,,KKKK,,,,,,,,,,,,,,TTTTT
+vvvvv##HHHH###################
+vvvvv##HHHH###################
+vvvvv##HHHH###################
+vvvvv##HHHH###################
+vvvvv##HHHH###################
+vvvvvT,KKKK,,,,,,,,,,,,TTTTTTT
+vvvvvT,KKKKKKKKKK,,,,,,TTTTTTT
+TTTTTT,KKKKKKKKKK,,,;,,,TTTTTT
+TTTTTT,KKKKKKKKKK,,,,,f,TTTTTT
+TTTTTT,,,,,,,KKKK,,,,,,TTTTTTT
+TTTTTT,,,,,,,KKKK,,,,,,TTTTTTT
+
+objects
+// Ways in and out. The vines give way when the core has woken.
+spawn from_temple 14 57 up
+spawn from_high_ceiba 14 9 down
+spawn from_lift 20 15 left
+exit to_temple 13 59 4 1 map_temple_steps from_cloud_stair
+exit to_high_ceiba 12 0 5 1 map_high_ceiba from_cloud_stair if=core_mistwood_awake
+exit lift 22 14 2 2 map_fernhollow from_lift if=core_mistwood_lent
+prop vine_gate 12 7 5 1 vine_gate if=!core_mistwood_awake
+stand vine_gate_parted 12 7 5 1 vine_gate_open if=core_mistwood_awake
+trigger amaro_gate 12 8 5 1
+// The lift. Its wheel turns once the core lends its light.
+prop lift_station 19 13 6 1 lift_station
+stand wheel_turning 23 13 2 1 lift_wheel if=core_mistwood_lent
+stand lift_basket 24 15 1 1 basket_lift:still if=core_mistwood_lent
+look lift_wheel 22 13 1 1
+// An arch of the old aqueduct over the way. Only its feet are in the way.
+stand aqueduct_arch 10 35 7 1 aqueduct_arch
+prop arch_foot_w 10 35 2 1 -
+prop arch_foot_e 15 35 2 1 -
+look arch_carving 12 34 3 1
+// Things along the way.
+prop step_stone 5 55 2 1 waystone
+stand step_stone_light 5 55 2 1 waystone_lights
+prop foot_lantern 12 54 1 1 lantern
+stand foot_lantern_light 12 54 1 1 lantern_light
+flat foot_lantern_shine 11 54 3 2 lantern_shine
+prop foot_blocks 19 55 3 1 temple_block_b
+prop foot_frog 8 58 1 1 frog_b
+flat foot_puddle 18 57 3 2 puddle_b
+prop climbing_snail 11 49 1 1 snail
+prop first_bench 23 45 1 1 stump_seat
+look view_west 5 46 1 1
+prop first_hand 15 44 3 1 stone_hand
+stand first_hand_light 15 44 3 1 stone_hand_lights
+flat first_puddle 14 48 2 1 puddle
+prop first_block 6 44 2 1 temple_block_c
+prop second_mushrooms 24 37 2 1 mushrooms_c
+stand second_mushrooms_lights 24 37 2 1 mushrooms_c_lights
+prop second_lantern 17 34 1 1 lantern
+stand second_lantern_light 17 34 1 1 lantern_light
+flat second_lantern_shine 16 34 3 2 lantern_shine
+prop second_column 5 38 4 1 fallen_column
+look falling_water 5 34 1 1
+prop third_stone 19 24 2 1 waystone_b
+stand third_stone_light 19 24 2 1 waystone_b_lights
+look view_east 21 26 2 1
+prop third_frog 3 26 1 1 frog_c
+prop third_blocks 15 23 4 1 temple_block
+stand stream_dragonfly 1 25 2 1 dragonfly
+prop third_boulder 17 27 2 1 boulder
+prop top_lantern 10 11 1 1 lantern
+stand top_lantern_light 10 11 1 1 lantern_light
+flat top_lantern_shine 9 11 3 2 lantern_shine
+prop top_seat 7 12 2 1 stump_seat
+prop top_mushrooms 20 17 2 1 mushrooms_b
+prop top_frog 3 15 1 1 frog
+stand top_butterflies 11 16 2 1 butterflies_b
+flat top_moss 9 13 3 2 moss_patch_b
+stand gate_lantern_w 11 5 1 1 lantern
+stand gate_lantern_w_light 11 5 1 1 lantern_light
+stand gate_lantern_e 17 5 1 1 lantern
+stand gate_lantern_e_light 17 5 1 1 lantern_light
+// Cables on their posts. They stutter until the core is awake.
+prop span_0_w 12 48 1 1 cable_post
+prop span_0_e 17 48 1 1 cable_post
+stand span_0_sparking 13 46 4 1 cable_span:sparking if=!core_mistwood_awake
+stand span_0_sparking_lights 13 46 4 1 cable_span_lights:sparking if=!core_mistwood_awake
+stand span_0_steady 13 46 4 1 cable_span:steady if=core_mistwood_awake
+stand span_0_steady_lights 13 46 4 1 cable_span_lights:steady if=core_mistwood_awake
+stand span_0_w_light 12 48 1 1 cable_post_lights
+stand span_0_e_light 17 48 1 1 cable_post_lights
+prop span_1_w 17 58 1 1 cable_post
+prop span_1_e 22 58 1 1 cable_post
+stand span_1_sparking 18 56 4 1 cable_span:sparking if=!core_mistwood_awake
+stand span_1_sparking_lights 18 56 4 1 cable_span_lights:sparking if=!core_mistwood_awake
+stand span_1_steady 18 56 4 1 cable_span:steady if=core_mistwood_awake
+stand span_1_steady_lights 18 56 4 1 cable_span_lights:steady if=core_mistwood_awake
+stand span_1_w_light 17 58 1 1 cable_post_lights
+stand span_1_e_light 22 58 1 1 cable_post_lights
+prop span_2_w 13 17 1 1 cable_post
+prop span_2_e 18 17 1 1 cable_post
+stand span_2_sparking 14 15 4 1 cable_span:sparking if=!core_mistwood_awake
+stand span_2_sparking_lights 14 15 4 1 cable_span_lights:sparking if=!core_mistwood_awake
+stand span_2_steady 14 15 4 1 cable_span:steady if=core_mistwood_awake
+stand span_2_steady_lights 14 15 4 1 cable_span_lights:steady if=core_mistwood_awake
+stand span_2_w_light 13 17 1 1 cable_post_lights
+stand span_2_e_light 18 17 1 1 cable_post_lights
+stand cable_down_1 26 10 1 1 cable_down
+stand cable_down_light_1 26 10 1 1 cable_down_lights
+stand cable_down_2 18 20 1 1 cable_down
+stand cable_down_light_2 18 20 1 1 cable_down_lights
+stand cable_down_3 19 30 1 1 cable_down
+stand cable_down_light_3 19 30 1 1 cable_down_lights
+stand cable_down_4 27 41 1 1 cable_down
+stand cable_down_light_4 27 41 1 1 cable_down_lights
+stand cable_down_5 14 51 1 1 cable_down
+stand cable_down_light_5 14 51 1 1 cable_down_lights
+stand cable_down_6 22 51 1 1 cable_down
+stand cable_down_light_6 22 51 1 1 cable_down_lights
+// One on each landing; there is room to walk around them.
+fight enc_mw_06 15 45
+fight enc_mw_06 8 35
+fight enc_mw_06 17 26
+// All the frogs, after the core has woken.
+hum frogs_1 3 15 frogs 7 if=core_mistwood_awake
+hum frogs_2 3 26 frogs 7 if=core_mistwood_awake
+hum frogs_3 8 58 frogs 7 if=core_mistwood_awake
+// Falling water and what rises from the depth.
+stand fall_top 0 23 2 1 waterfall_high
+stand fall_top_2 1 23 2 1 waterfall_high
+stand fall_low 0 33 2 1 waterfall_high
+stand fall_low_2 1 33 2 1 waterfall_high
+flat far_1 25 19 4 3 far_trees
+flat far_2 27 27 3 2 far_trees_b
+flat far_3 24 32 4 3 far_trees
+flat far_4 1 42 3 2 far_trees_b
+flat far_5 0 52 4 3 far_trees
+flat mist_1 24 17 4 1 mist_bank_b
+flat mist_2 25 23 4 2 mist_bank_b
+flat mist_3 26 29 3 1 mist_bank_c
+flat mist_4 24 33 6 1 mist_bank
+flat mist_5 0 35 4 1 mist_bank_b
+flat mist_6 1 39 3 1 mist_bank_c
+flat mist_7 0 47 4 1 mist_bank_b
+flat mist_8 1 54 4 1 mist_bank_b
+flat mist_9 26 13 3 1 mist_bank_c
+// Trees and the roof of leaves.
+stand cloud_tree_1 4 7 2 1 cloud_tree
+stand cloud_tree_b_1 25 48 2 1 cloud_tree_b
+stand umbrella_tree_1 0 7 2 1 umbrella_tree
+stand cloud_tree_b_2 23 55 2 1 cloud_tree_b
+stand canopy_d_1 25 58 1 1 canopy_d
+stand canopy_1 28 57 2 1 canopy
+stand canopy_d_2 0 1 1 1 canopy_d
+stand canopy_d_3 25 1 1 1 canopy_d
+stand canopy_d_4 22 3 1 1 canopy_d
+stand canopy_b_1 3 58 2 1 canopy_b
+stand canopy_d_5 7 2 1 1 canopy_d
+stand canopy_d_6 21 1 1 1 canopy_d
+stand canopy_2 25 4 2 1 canopy
+stand canopy_d_7 5 0 1 1 canopy_d
+stand canopy_d_8 29 5 1 1 canopy_d
+stand canopy_d_9 28 59 1 1 canopy_d
+stand palm_top_1 29 1 1 1 palm_top
+stand canopy_d_10 26 37 1 1 canopy_d
+stand canopy_d_11 4 2 1 1 canopy_d
+stand canopy_d_12 8 0 1 1 canopy_d
+stand canopy_d_13 8 5 1 1 canopy_d

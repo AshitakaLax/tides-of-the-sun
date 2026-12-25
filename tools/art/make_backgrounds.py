@@ -222,7 +222,7 @@ def fan(w: int, h: int, ramp: list[str]) -> np.ndarray:
     img = pixel.new(w, h)
     yy, xx = np.mgrid[0:h, 0:w]
     a = np.degrees(steady.arctan2(h - 1 - yy, xx + 0.5 - w / 2))
-    r = np.hypot((xx + 0.5 - w / 2) / (w / 2 - 1), (h - 1 - yy) / (h - 2))
+    r = steady.hypot((xx + 0.5 - w / 2) / (w / 2 - 1), (h - 1 - yy) / (h - 2))
     mask = (r < 0.94 + 0.06 * steady.sin(np.radians(a) * 11)) & (a > 22) & (a < 158) & (yy < h - 1)
     tones(mask, ramp, img)
     pixel.paint(img, mask & (r > 0.3) & (r < 0.86) & ((xx + yy) % 3 == 0) & ((xx - yy) % 3 == 0), ramp[0])

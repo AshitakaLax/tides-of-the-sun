@@ -78,6 +78,8 @@ works in the project: `tools/export/smoke.gd` plays the exported game, and its h
   resource that names its document. Maps are text grids in `tools/maps/`.
 - **Flags:** the canon's own names. Set once, never unset. What goes back and forth (levers, water, night,
   sails) is a dial in `GameSession.dials`.
+- **Teams:** in the temple the party is split. `Party.split`, `GameSession.away` and dials keep both sides; `spot`
+  saves the exact cell. A map's `weather` lines lay pictures over it, never over the dark around a room.
 - **Battle:** side-view ATB, wait mode by default, encounters visible on the map, retry after a loss.
 - **Story:** section 3.4 of the canon is binding. Caelen is absent b21 to b26, Corin's look changes
   at b16, nobody guesses the shield's secret before b22, and the tone stays PG.

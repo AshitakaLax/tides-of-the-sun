@@ -5,10 +5,11 @@ Nobody can hear the music while it is made here, so these rules stand in for a f
 
 from __future__ import annotations
 
+from dataclasses import replace
 from fractions import Fraction
 
-from motifs import (CORIN_HOOK, CORIN_LEAN, DOG_TUNE_A, DOG_TUNE_B, HOME, PORT_BRASS_TUNE, SHIELD, TESSA_TUNE,
-                    VERBENA_CHORDS, VERBENA_TUNE)
+from motifs import (CORIN_HOOK, CORIN_LEAN, DOG_TUNE_A, DOG_TUNE_B, HOME, HOME_RETURN, KATE_HOOK, KATE_TUNE,
+                    MISTWOOD_TUNE, PORT_BRASS_TUNE, SHIELD, TESSA_TUNE, VERBENA_CHORDS, VERBENA_TUNE)
 from score import Channel, Chord, Note, Song, tune
 
 SCALE = {0, 2, 4, 5, 7, 9, 11}
@@ -160,6 +161,83 @@ def _port_brass_faults(songs: dict[str, Song]) -> list[str]:
     return out
 
 
+def _sings(notes: list[Note], beat: Fraction) -> Note | None:
+    return next((n for n in notes if n.start <= beat < n.start + n.length), None)
+
+
+def canon_faults(song: Song, voices: tuple[str, ...], late: Fraction, first_bar: Fraction) -> list[str]:
+    """Whether every voice sings the notes of the first one, each `late` beats after the one before.
+
+    The loop runs from `first_bar` to the end of the song. On the first beat of a bar no two voices may
+    clash. They may pass a second for one beat at most, never a half tone, and they never move side by
+    side in fifths or octaves.
+    """
+    out, size = [], song.length - first_bar
+    parts = {v: [n for n in song.notes[v] if n.start >= first_bar] for v in voices}
+    lead = {((n.start - first_bar) % size, n.length): n.pitch for n in parts[voices[0]]}
+    for i, voice in enumerate(voices[1:], 1):
+        mine = {((n.start - first_bar - i * late) % size, n.length): n.pitch for n in parts[voice]}
+        steps = {mine[k] - lead[k] for k in mine if k in lead}
+        if mine.keys() != lead.keys() or len(steps) != 1 or steps.pop() % 12:
+            out.append(f"canon: {voice} does not sing what {voices[0]} sang")
+        enters = min(n.start for n in parts[voice] if n.start >= first_bar + i * late - song.beats)
+        if not _sings(parts[voices[i - 1]], enters):
+            out.append(f"canon: {voice} enters after {voices[i - 1]} has finished")
+    if not _sings(parts[voices[-1]], parts[voices[0]][-1].start):
+        out.append(f"canon: {voices[0]} begins again after {voices[-1]} has finished")
+    beats = sorted({n.start for notes in parts.values() for n in notes})
+    for i, one in enumerate(voices):
+        for two in voices[i + 1:]:
+            before = None
+            for at, after in zip(beats, beats[1:] + [song.length]):
+                a, b = _sings(parts[one], at), _sings(parts[two], at)
+                now = (a.pitch, b.pitch) if a and b else None
+                if now:
+                    apart = abs(now[0] - now[1]) % 12
+                    where = f"{one} and {two}, {_place(song, at)}: {named(now[0])} with {named(now[1])}"
+                    if apart in (1, 11) or apart in (2, 6, 10) and (at % song.beats == 0 or after - at > 1):
+                        out.append(f"canon: {where} clash")
+                    if before and before[0] != now[0] and before[1] != now[1] and apart in (0, 7) \
+                            and (now[0] - now[1]) % 12 == (before[0] - before[1]) % 12:
+                        out.append(f"canon: {where} move side by side")
+                before = now
+    return out
+
+
+def _mistwood_faults(songs: dict[str, Song]) -> list[str]:
+    out = []
+    forest, town, village = songs["mus_mistwood"], songs["mus_fernhollow"], songs["mus_high_ceiba"]
+    temple, kate = songs["mus_temple"], songs["mus_theme_kate"]
+    for song, channel, text, skip in ((forest, "flute", MISTWOOD_TUNE, forest.intro), (town, "singer", MISTWOOD_TUNE, town.intro),
+                                      (kate, "kazoo", KATE_HOOK, Fraction(0)), (kate, "trumpet", KATE_TUNE, kate.intro)):
+        want = list(tune(text + (" -:1" if text == KATE_HOOK else "")).notes)
+        if _shape(_opening(song, channel, len(want), skip)) != _shape(want):
+            out.append(f"motif: {song.name} does not open with its tune")
+
+    # In b26 the tunes of the islands sound together
+    both = Song("the tunes of three islands", 100, 0, "C", "8", {
+        "pan": Channel("steel_pan", 0, melodic=True), "trumpet": Channel("trumpet", 0, melodic=True),
+        "flute": Channel("flute", 0, melodic=True)})
+    both.add(VERBENA_CHORDS, pan=tune(VERBENA_TUNE), trumpet=tune(PORT_BRASS_TUNE), flute=tune(MISTWOOD_TUNE))
+    out += [f"motif: {fault}" for fault in faults(both)[0]]
+
+    out += canon_faults(village, ("child", "woman", "man"), Fraction(24), village.intro)
+
+    # The drops of the temple: no drop is lost again, each time there are more, and in the end it is Ellie's tune
+    turns = [[replace(n, start=(n.start - temple.intro) % 32) for n in temple.notes["right_hand"]
+              if i == (n.start - temple.intro) // 32] for i in range(4)]
+    heard = [{(n.start, n.pitch % 12) for n in turn} for turn in turns]
+    if not all(a < b for a, b in zip(heard, heard[1:])):
+        out.append("motif: the drops of the temple do not add up")
+    if _shape(turns[3][:4]) != _shape(list(tune(HOME + " -:2.5").notes)):
+        out.append("motif: the temple does not find the home notes")
+    if _shape(turns[3][-5:]) != _shape(list(tune(HOME_RETURN + " -:1").notes)):
+        out.append("motif: the temple does not find the way back")
+    if any({n.pitch % 12 for n in temple.notes[f"stone_{i}"]} - {0, 2, 4, 7, 9} for i in range(1, 5)):
+        out.append("motif: the chord of the temple changes")
+    return out
+
+
 def motif_faults(songs: dict[str, Song]) -> list[str]:
     home, shield = list(tune(HOME + " -:2.5").notes), list(tune(SHIELD + ":4").notes)
     out = []
@@ -201,4 +279,4 @@ def motif_faults(songs: dict[str, Song]) -> list[str]:
     same("mus_theme_dogs_slow lost its tune", _opening(slow, "bass_tune", len(both)), both)
     if slow.bpm >= quick.bpm * 0.75:
         out.append("motif: the slow dogs are not slow")
-    return out + _port_brass_faults(songs)
+    return out + _port_brass_faults(songs) + _mistwood_faults(songs)

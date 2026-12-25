@@ -14,6 +14,7 @@ const CARRIED: int = 1
 const CARRIED_PREPARED: int = 3
 const THREE: PackedStringArray = ["ellie", "champ", "sophie"]
 const FOUR: PackedStringArray = ["ellie", "champ", "sophie", "caelen"]
+const WITH_KATE: PackedStringArray = ["ellie", "sophie", "caelen", "kate"]
 const CHILDREN: PackedStringArray = ["ellie", "caelen", "tessa", "corin"]
 
 ## Encounter, who is there, their level.
@@ -36,6 +37,19 @@ const FIGHTS: Array[Array] = [
 	["enc_pb_05", CHILDREN, 8],
 	["enc_pb_06", FOUR, 8],
 	["enc_pb_06", CHILDREN, 8],
+	["enc_mw_01", FOUR, 10],
+	["enc_mw_01", CHILDREN, 10],
+	["enc_mw_02", FOUR, 10],
+	["enc_mw_02", CHILDREN, 10],
+	["enc_mw_03", FOUR, 12],
+	["enc_mw_03", WITH_KATE, 12],
+	# Each hand of the temple has to be won by three.
+	["enc_mw_04", ["ellie", "champ", "tessa"], 12],
+	["enc_mw_04", ["ellie", "sophie", "corin", "champ"], 12],
+	["enc_mw_05", ["kate", "caelen", "corin"], 12],
+	["enc_mw_05", ["kate", "champ", "tessa"], 12],
+	["enc_mw_06", WITH_KATE, 13],
+	["enc_mw_06", FOUR, 13],
 ]
 ## Quest, step, level.
 const QUEST_FIGHTS: Array[Array] = [
@@ -50,6 +64,8 @@ const BOSSES: Array[Array] = [
 	# Level 9 needs every enemy of the Undertow, and they can be walked around. The scripted player
 	# misses two and comes at level 8.
 	["boss_crane_colossus", FOUR, 8, 9],
+	["boss_rootbound_idol", FOUR, 13, 14],
+	["boss_rootbound_idol", WITH_KATE, 13, 14],
 ]
 
 
@@ -126,6 +142,15 @@ func test_levels_on_the_way() -> void:
 			_fight(party, "enc_pb_01")
 		party.gain_beat_xp()
 		check(party.member("ellie").level in [11, 12], "Ellie sets sail at level 11 or 12, not %d" % party.member("ellie").level)
+		# Each fight of the trail and the temple once. Whoever fights them all has two levels more.
+		for id: String in ["enc_mw_01", "enc_mw_02", "enc_mw_03"]:
+			_fight(party, id)
+		party.gain_beat_xp()
+		party.join("kate")
+		check(party.member("ellie").level - party.member("kate").level <= 1, "Kate keeps up" + how)
+		for id: String in ["enc_mw_04", "enc_mw_05"]:
+			_fight(party, id)
+		check(party.member("ellie").level in [13, 14], "Ellie meets the Idol at level 13 or 14, not %d" % party.member("ellie").level)
 
 
 ## A boss and the story beat it ends.

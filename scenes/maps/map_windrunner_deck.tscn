@@ -2745,3 +2745,26 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
+
+[node name="kate" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(488, 160)
+script = ExtResource("4")
+id = "kate"
+kind = "person"
+area = Rect2i(30, 9, 1, 1)
+condition = "bench:kate"
+facing = "left"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()

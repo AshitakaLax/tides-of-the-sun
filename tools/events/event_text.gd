@@ -12,7 +12,7 @@ extends RefCounted
 ##
 ## `once` and `if` may be left out. Lines that begin with `//` are notes.
 
-const STARTS: PackedStringArray = ["enter", "talk", "look", "step", "leave", "use", "after", "call", "meet"]
+const STARTS: PackedStringArray = ["enter", "talk", "look", "step", "leave", "use", "after", "call", "meet", "greet", "trap"]
 
 ## Each has id, on, if, once, steps (Array of PackedStringArray, text still in English).
 var events: Array[Dictionary] = []

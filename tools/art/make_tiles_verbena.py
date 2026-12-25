@@ -218,7 +218,7 @@ def arch(running: bool) -> np.ndarray:
     r = RAMP["rock"]
     yy, xx = np.mgrid[0:h, 0:w]
     cx, spring, radius = 40, 42, 24
-    dist = np.hypot(xx + 0.5 - cx, (yy + 0.5 - spring) * 1.0)
+    dist = steady.hypot(xx + 0.5 - cx, (yy + 0.5 - spring) * 1.0)
     opening = ((dist < radius) & (yy < spring)) | ((yy >= spring) & (abs(xx + 0.5 - cx) < radius))
     wall = (yy >= 9) & ~opening
     stones(img, wall, 6, 8, 3)

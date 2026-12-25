@@ -8,6 +8,12 @@ signal ended(result: String)
 const PARTY_SPOTS: Array[Vector2] = [Vector2(196, 145), Vector2(228, 152), Vector2(261, 159), Vector2(295, 166),
 		Vector2(186, 170)]
 const DOG_PILE := "res://assets/characters/%s/special_join_dog_pile.png"
+## Partners whom the picture of a Sea-Sync shows by itself, so nobody is seen twice.
+const IN_THE_EFFECT: Dictionary = {"zoomies": ["tessa", "champ"], "dino_stampede": ["sophie"]}
+## Whoever is called has a voice of their own.
+const CRIES: Dictionary[String, String] = {"dino_call_raptor": "raptor", "dino_call_triceratops": "dino_roar", "dino_stampede": "dino_roar"}
+## Seconds that one frame of an effect lasts when it fills the whole screen.
+const WHOLE_SECONDS: float = 0.1
 const CARGO := "res://assets/enemies/boss_crane_colossus_cargo.png"
 const CARGO_FRAME := Vector2i(32, 32)
 const ENEMY_SPOTS: Dictionary[int, Array] = {
@@ -25,6 +31,8 @@ const SPARED := Color("#A9B4C8")
 ## Status effects shown over a fighter while the battle tells about them.
 const NOTES: Dictionary[String, String] = {"weak": "battle.weak", "resisted": "battle.resisted", "shielded": "battle.shielded",
 		"high_up": "battle.high_up"}
+## What one hears when a boss changes.
+const CHANGES: Dictionary[String, String] = {"palm_up": "idol_palm", "wraps": "vines", "arm_back": "vines", "arms_back": "vines"}
 
 @onready var _field: Node2D = $Field
 @onready var _picture: Sprite2D = $Field/Picture
@@ -47,6 +55,8 @@ var _groups: Array[EnemyGroup] = []
 var _how: Dictionary = {}
 var _showing: bool = false
 var _asked: Fighter
+## An ability whose blows land here and there: its effect is shown with each of them.
+var _each_blow: String = ""
 var _tries: int = 0
 
 
@@ -77,6 +87,16 @@ func start(groups: Array[EnemyGroup], how: Dictionary) -> void:
 	var spots: Array = ENEMY_SPOTS[mini(foes.size(), 5)]
 	for i: int in foes.size():
 		_add_view(foes[i], battle.boss_spot() if battle.boss_spot() != Vector2.ZERO else spots[i])
+	# The first places are the ones at the back. Whoever is tall stands there and hides nobody.
+	if battle.boss_spot() == Vector2.ZERO:
+		var row := range(foes.size())
+		row.sort_custom(func(a: int, b: int) -> bool:
+			var taller := _views[foes[a]].frame_size().y - _views[foes[b]].frame_size().y
+			return taller > 0 or taller == 0 and a < b)
+		for i: int in row.size():
+			_views[foes[row[i]]].home = spots[i]
+			_views[foes[row[i]]].position = spots[i]
+			_field.move_child(_views[foes[row[i]]], -1)
 	for one: Fighter in battle.enemies:
 		if one.is_part:
 			_add_view(one, battle.boss_spot(one))
@@ -169,6 +189,7 @@ func _show_events(events: Array[BattleEvent]) -> void:
 		var event := events[i]
 		if event.kind == "act":
 			actors = [_views[event.who]]
+			_each_blow = ""
 			if event.note == "sync":
 				for partner: Fighter in battle.partners(event.id):
 					if partner != event.who:
@@ -201,6 +222,10 @@ func _show_act(event: BattleEvent, actors: Array[FighterView]) -> void:
 		actor.show_rest()
 		await _pause(0.25)
 		return
+	if event.who.is_part and actor.has_pose("attack") and event.target != null:
+		await actor.play("attack", 0.3)
+		await _show_effect(actor.fighter.id.get_slice("_left_", 0).get_slice("_right_", 0), event.target, "one_enemy", event.who.attack_element)
+		return
 	if event.who.is_part or event.note == "flee":
 		await _pause(0.2)
 		return
@@ -213,7 +238,10 @@ func _show_act(event: BattleEvent, actors: Array[FighterView]) -> void:
 	if event.id == "cargo":
 		await _drop_cargo()
 	if event.target != null and event.note == "ability":
-		await _show_effect(event.id, event.target, Content.ability(event.id).target, Content.ability(event.id).element)
+		if Content.ability(event.id).target == "random_enemies":
+			_each_blow = event.id
+		else:
+			await _show_effect(event.id, event.target, Content.ability(event.id).target, Content.ability(event.id).element)
 	elif event.target != null and ["move", "repeat", "boss"].has(event.note):
 		await _show_effect(event.who.id, event.target, "one_enemy", event.who.attack_element)
 
@@ -235,8 +263,14 @@ func _show_sync(event: BattleEvent, actors: Array[FighterView]) -> void:
 		for actor: FighterView in actors:
 			actor.pose("attack", true)
 		await _pause(0.25)
+	# Some of them can be seen in the effect itself.
+	for actor: FighterView in actors:
+		if (IN_THE_EFFECT.get(event.id, []) as Array).has(actor.fighter.id):
+			actor.modulate.a = 0.0
 	if event.target != null:
 		await _show_effect(event.id, event.target, Content.sea_sync(event.id).target, "")
+	for actor: FighterView in actors:
+		actor.modulate.a = 1.0
 
 
 ## Crates, a barrel and an anchor, one for each who stands there.
@@ -271,6 +305,8 @@ func _show_event(event: BattleEvent, at_once: bool = false) -> void:
 	var view: FighterView = _views.get(event.target) if event.target != null else null
 	match event.kind:
 		"damage":
+			if _each_blow != "":
+				await _show_effect(_each_blow, event.target, "one_enemy", "")
 			var strong := event.amount * 5 >= event.target.stats["max_hp"]
 			Sound.play("hit_critical" if event.note == "weak" else "hit_heavy" if strong else "hit_light")
 			view.pose("hurt", true)
@@ -360,10 +396,19 @@ func _show_event(event: BattleEvent, at_once: bool = false) -> void:
 		"sync_off":
 			_say("battle.sync_off", {"name": Content.sea_sync(event.id).display_name})
 			await _pause(0.6)
+		"shove":
+			view.show_text(tr("battle.shove"), SPARED)
+			await _pause(0.4)
+		"burst":
+			_say("battle.burst", {"name": Content.enemy(event.who.id).ability_name})
+			if not battle.standing(battle.party).is_empty():
+				await _show_effect(event.who.id, battle.standing(battle.party)[0], "all_enemies", event.who.attack_element)
 		"skip":
 			view.show_text(tr("status." + event.id), SPARED)
 			await _pause(0.4)
 		"phase":
+			if CHANGES.has(event.id):
+				Sound.play(CHANGES[event.id])
 			_say("battle.%s.%s" % [event.who.id, event.id])
 			await _pause(1.0)
 		"fall":
@@ -446,13 +491,15 @@ func _show_effect(id: String, target: Fighter, target_kind: String, element: Str
 	var path := "res://assets/effects/%s.png" % id
 	if hurry or not ResourceLoader.exists(path):
 		return
-	if element != "":
+	if CRIES.has(id):
+		Sound.play(CRIES[id])
+	elif element != "":
 		Sound.play("element_" + element)
 	if EffectSprite.frame_of(load(path) as Texture2D) == EffectSprite.WHOLE_SCREEN:
 		var whole := EffectSprite.new()
 		whole.position = Vector2(160, 120)
 		_field.add_child(whole)
-		await whole.play(id)
+		await whole.play(id, WHOLE_SECONDS)
 		return
 	var targets: Array[Fighter] = [target]
 	if not target_kind.begins_with("one_") and target_kind != "self":

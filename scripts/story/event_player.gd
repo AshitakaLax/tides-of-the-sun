@@ -59,6 +59,17 @@ func play(event: StoryEvent) -> void:
 			"notes":
 				if not await world.play_bells(step[1]):
 					at = _label(event, step[2])
+			"split":
+				var first := await world.choose_teams()
+				if first.is_empty():
+					at = _label(event, step[3])
+				else:
+					GameSession.party.split(first)
+					GameSession.away = {"map": step[1], "spawn": step[2]}
+					_changed = true
+			"fetch":
+				if not await _fetch(step):
+					at = _label(event, step[6])
 			"label":
 				pass
 			_:
@@ -85,10 +96,11 @@ func _end_scene() -> void:
 	world.scene_music = null
 	world.box_at_top = false
 	world.scene_drain = null
+	world.show_picture("")
 	GameSession.scene_night = null
 	world.refresh()
 	if not world.walks_as_it_should():
-		world.gather(world.ellie().position, world.ellie().facing)
+		world.gather(world.leader().position, world.leader().facing)
 	await world.curtain(0.0, RESTS["fade"])
 
 
@@ -150,13 +162,13 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"act":
 			await _act(step[1], step[2], step[3].to_float() if step.size() > 3 else RESTS["act"])
 		"gather":
-			world.gather(world.ellie().position, world.ellie().facing)
+			world.gather(world.leader().position, world.leader().facing)
 		"camera":
 			await _camera(GameMap.point_of(Vector2i(step[1].to_int(), step[2].to_int())), step[3].to_float())
 		"box":
 			world.box_at_top = step[1] == "top"
 		"camera_home":
-			await _camera(world.ellie().position - Vector2(0, 8), step[1].to_float())
+			await _camera(world.leader().position - Vector2(0, 8), step[1].to_float())
 			world.camera = null
 		"fade":
 			await world.curtain(1.0 if step[1] == "out" else 0.0, step[2].to_float() if step.size() > 2 else RESTS["fade"])
@@ -179,6 +191,8 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 			await _effect(step[1], GameMap.point_of(Vector2i(step[2].to_int(), step[3].to_int())))
 		"title":
 			await _title(step[1])
+		"picture":
+			await _picture("" if step[1] == "-" else step[1])
 		"sound":
 			Sound.play(step[1])
 		"music":
@@ -198,7 +212,7 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"front":
 			for who: String in step[1].split(","):
 				GameSession.party.call_up(who, step[1].split(","))
-			world.gather(world.ellie().position, world.ellie().facing)
+			world.gather(world.leader().position, world.leader().facing)
 		"turn":
 			await world.turn(step[1], step[2].to_int())
 		"give":
@@ -223,6 +237,13 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 			await world.enter(step[1], step[2], step.size() > 3 and step[3] == "dark")
 			_moved = true
 			_changed = true
+		"unite":
+			GameSession.party.unite()
+			GameSession.away.clear()
+			GameSession.spot.clear()
+			_changed = true
+		"befriend":
+			await _befriend()
 		"sail":
 			await world.sail()
 		"race":
@@ -286,7 +307,7 @@ func _place(who: String, cell: Vector2i, dir: String) -> void:
 		else:
 			walker.set_prop("res://assets/enemies/field_%s.png" % name)
 		_guests[who] = walker
-		walker.modulate = world.ellie().modulate
+		walker.modulate = world.leader().modulate
 		world.map.stands.add_child(walker)
 	walker.visible = true
 	walker.position = GameMap.point_of(cell)
@@ -300,7 +321,7 @@ func _on_stage(who: String) -> Array[Walker]:
 	var walker := find(who)
 	if walker != null:
 		return [walker]
-	if not GameSession.party.has(who):
+	if not GameSession.party.is_here(who):
 		push_error("Nobody called '%s' is here" % who)
 	return []
 
@@ -333,8 +354,13 @@ func _emote(who: String, emote: String) -> void:
 	await _wait(RESTS["emote"])
 
 
-## A special animation of the cast, or a state of a prop.
+## A special animation of the cast, or a state of a prop, whether the event or the map put it there.
 func _act(who: String, animation: String, seconds: float) -> void:
+	var thing := world.map.thing(who)
+	if thing != null and thing.walker == null and not _guests.has(who):
+		thing.set_state(animation)
+		await _wait(seconds)
+		return
 	if _on_stage(who).is_empty():
 		return
 	var walker := find(who)
@@ -366,7 +392,7 @@ func _clear_guests() -> void:
 
 
 func _camera(point: Vector2, seconds: float) -> void:
-	var from: Vector2 = world.camera if world.camera != null else world.ellie().position - Vector2(0, 8)
+	var from: Vector2 = world.camera if world.camera != null else world.leader().position - Vector2(0, 8)
 	world.camera = from
 	if hurry:
 		world.camera = point
@@ -418,6 +444,22 @@ func _effect(id: String, point: Vector2) -> void:
 	sprite.position = point
 	world.map.add_child(sprite)
 	await sprite.play(id)
+
+
+## The curtain closes for the change, so that a picture never jumps in.
+func _picture(name: String) -> void:
+	await world.curtain(1.0, RESTS["fade"])
+	world.show_picture(name)
+	await world.curtain(0.0, RESTS["fade"])
+
+
+func _fetch(step: PackedStringArray) -> bool:
+	var game := Fetch.new()
+	world.map.add_child(game)
+	var good := await game.throw_from(world, find(step[1]).position, find(step[2]),
+			GameMap.point_of(Vector2i(step[3].to_int(), step[4].to_int())), step[5].to_float() * GameMap.TILE)
+	game.queue_free()
+	return good
 
 
 func _title(beat: String) -> void:
@@ -481,6 +523,28 @@ func _say_level_ups(who: PackedStringArray) -> void:
 	for id: String in who:
 		Sound.play("level_up")
 		await _tell(tr("level.up").format({"name": CastArt.name_of(id), "level": GameSession.party.member(id).level}))
+
+
+## What the party would have learned from the fight, it learns from making friends.
+func _befriend() -> void:
+	var thing := world.meeting
+	if thing == null:
+		push_error("befriend: nobody has been met")
+		return
+	GameSession.used["friend_" + GameMap.fight_name(thing)] = true
+	_changed = true
+	Sound.play("level_up")
+	var picture := AtlasTexture.new()
+	picture.atlas = load("res://assets/ui/emotes.png") as Texture2D
+	picture.region = Rect2(Steps.EMOTES.find("heart") * 16, 0, 16, 16)
+	thing.walker.show_emote(picture, 0.01 if hurry else 1.4)
+	await _effect("friend_to_everyone", thing.walker.position - Vector2(0, 12))
+	var encounter := Content.encounter(thing.id)
+	var xp := 0
+	for group: EnemyGroup in encounter.groups:
+		xp += Content.enemy(group.enemy).xp * group.count
+	await _tell(tr("befriend.done").format({"name": CastArt.name_of("kate"), "xp": xp}))
+	await _say_level_ups(GameSession.party.gain_xp(xp))
 
 
 ## `enc_vc_01`, `boss_old_clamps` or `quest:sq_runaway_shell_bots=4`.
