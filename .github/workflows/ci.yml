@@ -103,7 +103,17 @@ jobs:
             exit 1
           fi
           git status --porcelain
+          git diff --binary > /tmp/changed-files.patch
           test -z "$(git status --porcelain)"
+
+      # Another processor drew or packed something differently: this shows what.
+      - name: Keep what came out differently
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: changed-files
+          path: /tmp/changed-files.patch
+          if-no-files-found: ignore
 
       # Rendering the music again could differ in the last bit on another processor, so the
       # finished files are measured instead.
