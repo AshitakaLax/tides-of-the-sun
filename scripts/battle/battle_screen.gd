@@ -87,6 +87,16 @@ func start(groups: Array[EnemyGroup], how: Dictionary) -> void:
 	var spots: Array = ENEMY_SPOTS[mini(foes.size(), 5)]
 	for i: int in foes.size():
 		_add_view(foes[i], battle.boss_spot() if battle.boss_spot() != Vector2.ZERO else spots[i])
+	# The first places are the ones at the back. Whoever is tall stands there and hides nobody.
+	if battle.boss_spot() == Vector2.ZERO:
+		var row := range(foes.size())
+		row.sort_custom(func(a: int, b: int) -> bool:
+			var taller := _views[foes[a]].frame_size().y - _views[foes[b]].frame_size().y
+			return taller > 0 or taller == 0 and a < b)
+		for i: int in row.size():
+			_views[foes[row[i]]].home = spots[i]
+			_views[foes[row[i]]].position = spots[i]
+			_field.move_child(_views[foes[row[i]]], -1)
 	for one: Fighter in battle.enemies:
 		if one.is_part:
 			_add_view(one, battle.boss_spot(one))

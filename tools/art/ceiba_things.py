@@ -17,7 +17,7 @@ from houses import LINE, RAMP, blend
 from tiles import T
 
 STONE, SLAB, WOOD, MOSS, LEAF, FERN, ROPE, ORCHID, AMBER, CLAY, IRON, EARTH, CLOUD, DAWN, WATER, BRASS, CYAN = (RAMP[n] for n in (
-    "temple_stone", "village_slab", "village_wood", "mossy", "ceiba_leaf", "fern", "woven", "orchid", "amber_glow", "hearth", "iron", "jungle_earth", "cloud_sea", "dawn_pink",
+    "temple_stone", "village_slab", "village_wood", "mossy", "great_leaf", "fern", "woven", "orchid", "amber_glow", "hearth", "iron", "jungle_earth", "cloud_sea", "dawn_pink",
     "jungle_water", "brass", "cable_cyan"))
 CHALK = "#f7f4e6"
 

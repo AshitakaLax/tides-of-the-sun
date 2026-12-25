@@ -663,14 +663,14 @@ func in_front() -> MapThing:
 	var way := Vector2(Walker.DIRECTIONS[leader().facing])
 	var cell := GameMap.cell_of(leader().position + way * 13.0)
 	for step: int in 2:
-		var thing := map.thing_at(cell, TALKABLE)
-		if thing != null and _does_something(thing):
-			return thing
-		if thing == null or not TALK_THROUGH.has(thing.id):
+		var useful := map.things_at(cell, TALKABLE).filter(_does_something)
+		if not useful.is_empty():
+			return useful[0]
+		if not map.things_at(cell, TALKABLE).any(func(thing: MapThing) -> bool: return TALK_THROUGH.has(thing.id)):
 			break
 		cell += Walker.DIRECTIONS[leader().facing]
-	var under := map.thing_at(leader().cell(), ["look", "vault"])
-	return under if under != null and _does_something(under) else null
+	var under := map.things_at(leader().cell(), ["look", "vault"]).filter(_does_something)
+	return under[0] if not under.is_empty() else null
 
 
 func has_event(on: String) -> bool:

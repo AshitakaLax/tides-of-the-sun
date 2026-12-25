@@ -20,7 +20,7 @@ from undertow_ground import XX, YY, cut, fill, lay, spread
 
 RAMP, mix = palette.RAMPS, palette.mix
 FERN, MOSS, LEAF, COB, SLAB, WALL, CLOUD, BED, EARTH, DAWN, WATER = (RAMP[n] for n in (
-    "fern", "mossy", "ceiba_leaf", "village_cobble", "village_slab", "temple_stone", "cloud_sea", "dry_bed", "jungle_earth", "dawn_pink", "jungle_water"))
+    "fern", "mossy", "great_leaf", "village_cobble", "village_slab", "temple_stone", "cloud_sea", "dry_bed", "jungle_earth", "dawn_pink", "jungle_water"))
 Painter = Callable[[int, int, int], np.ndarray]
 
 

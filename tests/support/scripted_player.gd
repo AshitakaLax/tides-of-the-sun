@@ -107,7 +107,8 @@ func go(cell: Vector2i) -> void:
 			problems.append("%s: no way from %s to %s" % [here.id, world.leader().cell(), cell])
 			return
 		for step: int in STEPS:
-			if world.is_busy() or way.is_empty():
+			# In a hurry the curtain takes no time, so one step can already end on the next map.
+			if world.is_busy() or world.map != here or way.is_empty():
 				break
 			var goal := GameMap.point_of(way[0])
 			world.move((goal - world.leader().position).limit_length(STEP))

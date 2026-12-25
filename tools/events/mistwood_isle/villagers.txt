@@ -261,6 +261,7 @@ if !used:sefa_said
 event sefa
 on talk npc_little_sefa
   say npc_little_sefa - You have to ask first. Even if nobody answers. *Especially* if nobody answers, because then you have to think about it yourself.
+  say - - *She has the highest stool in the room, so that nobody can talk over her head.*
 
 // ----- Yara -----
 

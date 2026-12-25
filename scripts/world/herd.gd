@@ -1,7 +1,7 @@
 class_name Herd
 extends Node
 ## Three baby raptors who walk home with Kate, in `sq_dino_sitting_duty`. They follow while she walks, stop
-## when she stops, and chase butterflies as soon as somebody runs.
+## when she stops, and chase butterflies as soon as somebody runs. Whoever is far behind catches up in any case.
 
 const NAMES: PackedStringArray = ["raptor_biscuit", "raptor_crumb", "raptor_toast"]
 ## They follow after the third step of the quest, on these two maps.
@@ -52,7 +52,7 @@ func follow(world: WorldScreen, delta: float) -> void:
 		var away := raptor.position.distance_to(_last)
 		if _astray > 0.0:
 			_step(world, raptor, _goals[i], ASTRAY_SPEED * delta)
-		elif moved != Vector2.ZERO and away > GAPS[i]:
+		elif away > NEAR or moved != Vector2.ZERO and away > GAPS[i]:
 			_step(world, raptor, world.leader().cell(), SPEED * delta * (1.25 if away > NEAR else 1.0))
 		else:
 			raptor.stride(Vector2.ZERO)

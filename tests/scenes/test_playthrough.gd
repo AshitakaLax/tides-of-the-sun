@@ -466,11 +466,23 @@ func _to_the_hall(player: ScriptedPlayer, everything: bool) -> void:
 	if everything:
 		await player.use("tide_pool")
 	await player.enter("to_trail")
-	await player.fight_all()
 	if everything:
+		await player.fight_all()
 		await player.use("ledge_jump")
 	await player.enter("to_fernhollow")
-	if everything:
+	if not everything:
+		# Whoever is in a hurry goes to the village first, for a bed and some mangoes.
+		player.larder["it_mango"] = 10
+		await player.enter("to_seedhouse")
+		await player.use("npc_sorrel")
+		await player.enter("out")
+		await player.enter("to_trail")
+		await player.fight_all()
+		await player.enter("to_fernhollow")
+		await player.enter("to_inn")
+		await player.use("npc_oriel")
+		await player.enter("out")
+	else:
 		player.shopping.append_array(["fernheart_staff", "ruin_crushers", "lucky_amber"])
 		await player.enter("to_joss")
 		await player.use("papa_joss")
@@ -492,6 +504,10 @@ func _to_the_hall(player: ScriptedPlayer, everything: bool) -> void:
 	await player.enter("to_trail")
 	await player.enter("to_temple")
 	await player.fight_all()
+	if everything:
+		await player.use("polite_statue")
+		await player.use("ch_mw_02")
+		await player.use("ch_mw_06")
 	await player.use("fallen_stone")
 	await player.enter("to_hall")
 	await player.enter("meet_kate")
@@ -587,7 +603,7 @@ func _around_high_ceiba(player: ScriptedPlayer) -> void:
 	for who: String in ["npc_ilan", "npc_old_tomasa"]:
 		await player.use(who)
 	await player.use("ceiba_root")
-	await player.use("ch_hc_01")
+	await player.use("to_high_branch")
 	await player.enter("to_waterworks")
 	await player.enter("to_high_ceiba")
 	await player.enter("to_hall")

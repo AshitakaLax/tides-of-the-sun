@@ -331,8 +331,8 @@ on call
 
 event b10_lent
 on call
-  place keeper_amaro 10 9 down
-  place npc_little_sefa 14 9 down
+  place keeper_amaro 10 10 down
+  place npc_little_sefa 14 10 down
   place ellie 10 12 up
   place kate 12 12 up
   place caelen 8 12 up
@@ -358,7 +358,7 @@ on call
   say - - *At his own name Corin looks up, as if someone had put a hand on his shoulder.*
   sound light_beam
   say ellie neutral *The compass is warm. Ellie opens the lid and holds it out.* Would you say something to it? It keeps voices. Only the once.
-  walk keeper_amaro 10 10 40
+  walk keeper_amaro 10 11 40
   music -
   say keeper_amaro - The young ones asked before they touched. Remember that they asked.
   flag voice_mistwood
@@ -479,7 +479,7 @@ if core_mistwood_lent,used:supper,!ship_reef_keel
   place kate 25 12 up
   place caelen 19 12 up
   place champ 28 11 left
-  place sophie 17 12 right
+  place sophie 18 11 right
   place corin 21 10 right
   camera 24 13 0.1
   music mus_gullrest

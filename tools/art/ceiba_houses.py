@@ -14,7 +14,7 @@ from tiles import T
 from townhouses import LAMP_OFF, Town
 
 STONE, SLAB, WOOD, MOSS, LEAF, FERN, ROPE, ORCHID, AMBER, CLAY, IRON = (RAMP[n] for n in (
-    "temple_stone", "village_slab", "village_wood", "mossy", "ceiba_leaf", "fern", "woven", "orchid", "amber_glow", "hearth", "iron"))
+    "temple_stone", "village_slab", "village_wood", "mossy", "great_leaf", "fern", "woven", "orchid", "amber_glow", "hearth", "iron"))
 SHINGLE = RAMP["village_shingle"]
 SHADOW = "#2a2530"
 LINE.setdefault(pixel.rgb(SHADOW), SHADOW)
@@ -452,8 +452,8 @@ def loom() -> np.ndarray:
     for x in range(9, 39, 6):
         pixel.rect(cloth, x, 30, 3, 1, RAMP["cloud_sea"][4])
         pixel.rect(cloth, x + 3, 33, 2, 1, RAMP["cloud_sea"][4])
-    pixel.rect(cloth, 21, 24, 5, 10, RAMP["ceiba_bark"][2])
-    pixel.rect(cloth, 21, 24, 1, 10, RAMP["ceiba_bark"][3])
+    pixel.rect(cloth, 21, 24, 5, 10, RAMP["great_bark"][2])
+    pixel.rect(cloth, 21, 24, 1, 10, RAMP["great_bark"][3])
     pixel.rect(cloth, 14, 20, 19, 4, LEAF[2])
     pixel.rect(cloth, 16, 20, 6, 2, LEAF[3])
     pixel.rect(cloth, 9, 19, 30, 1, ROPE[4])

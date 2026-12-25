@@ -193,6 +193,32 @@ func test_every_look_and_trigger_has_an_event() -> void:
 					check(starts.has("step %s %s" % [id, thing["name"]]), "%s: nothing happens at %s" % [id, thing["name"]])
 
 
+## Of two things on one cell the first that does something answers, and would hide the other for good.
+func test_nothing_to_look_at_is_hidden() -> void:
+	var starts := PackedStringArray()
+	for event: StoryEvent in _events():
+		starts.append(event.on)
+	for id: String in Content.ids("maps"):
+		if not _is_built(id):
+			continue
+		var before: Array[Dictionary] = []
+		for thing: Dictionary in _things(id):
+			var answers: bool = starts.has("look %s %s" % [id, thing["name"]]) if ["look", "prop"].has(thing["kind"]) \
+					else WorldScreen.TALKABLE.has(thing["kind"])
+			if not answers:
+				continue
+			var area := thing["area"] as Rect2i
+			if thing["kind"] == "look":
+				var hidden := 0
+				for i: int in area.get_area():
+					var cell := area.position + Vector2i(i % area.size.x, i / area.size.x)
+					if before.any(func(other: Dictionary) -> bool: return other["name"] != thing["name"] \
+							and (other["if"] == "" or other["if"] == thing["if"]) and (other["area"] as Rect2i).has_point(cell)):
+						hidden += 1
+				check(hidden < area.get_area(), "%s: %s is hidden behind something else" % [id, thing["name"]])
+			before.append(thing)
+
+
 func test_every_line_fits_the_box() -> void:
 	for event: StoryEvent in _events():
 		for step: PackedStringArray in event.steps:

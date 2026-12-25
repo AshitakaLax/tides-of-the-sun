@@ -21,7 +21,7 @@ from tiles import T, facing
 
 RAMP, mix = palette.RAMPS, palette.mix
 BARK, LEAF, MOSS, FERN, WOOD, ROPE, ORCHID, AMBER, MIST, SLAB = (RAMP[n] for n in (
-    "ceiba_bark", "ceiba_leaf", "mossy", "fern", "village_wood", "woven", "orchid", "amber_glow", "mist", "village_slab"))
+    "great_bark", "great_leaf", "mossy", "fern", "village_wood", "woven", "orchid", "amber_glow", "mist", "village_slab"))
 COLUMNS, ROWS = 40, 22
 CX = 320  # the middle of the trunk
 BARK_DIM = [BARK[0], mix(BARK[1], BARK[0], 0.35), mix(BARK[2], BARK[1], 0.45), mix(BARK[3], BARK[2], 0.6), BARK[3]]

@@ -1171,9 +1171,6 @@ msgstr "*The clouds use this window as well. They come in at the top and go out 
 msgid "hall_table.1"
 msgstr "*One long table, with no head and no foot. The chair at the end is Amaro's only because of the draft.*"
 
-msgid "hall_stool.1"
-msgstr "*The highest stool in the room. Whoever is the youngest gets it, so that nobody can talk over their head.*"
-
 msgid "hall_bench.1"
 msgstr "*Brushes, bronze, and a pot of glue. A note says: \"Mend it so that one can see it was mended.\"*"
 
@@ -2010,6 +2007,9 @@ msgstr "...I'll think about it."
 
 msgid "sefa.1"
 msgstr "You have to ask first. Even if nobody answers. *Especially* if nobody answers, because then you have to think about it yourself."
+
+msgid "sefa.2"
+msgstr "*She has the highest stool in the room, so that nobody can talk over her head.*"
 
 msgid "yara_first.1"
 msgstr "You were *in there* when it woke. So? Did it hum before the light, or after? How many turns in the spiral?"

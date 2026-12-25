@@ -212,10 +212,6 @@ event hall_table
 on look map_keepers_hall table
   say - - *One long table, with no head and no foot. The chair at the end is Amaro's only because of the draft.*
 
-event hall_stool
-on look map_keepers_hall counter
-  say - - *The highest stool in the room. Whoever is the youngest gets it, so that nobody can talk over their head.*
-
 event hall_bench
 on look map_keepers_hall mending_bench
   say - - *Brushes, bronze, and a pot of glue. A note says: "Mend it so that one can see it was mended."*

@@ -116,6 +116,15 @@ func is_dark() -> bool:
 	return dark_when != "" and Conditions.met(dark_when)
 
 
+## Everything that is there now on a cell. A solid prop often shares its place with a `look`.
+func things_at(cell: Vector2i, kinds: PackedStringArray) -> Array[MapThing]:
+	var found: Array[MapThing] = []
+	for thing: MapThing in things:
+		if thing.present and kinds.has(thing.kind) and thing.area.has_point(cell):
+			found.append(thing)
+	return found
+
+
 ## The first thing of these kinds on a cell, or null.
 func thing_at(cell: Vector2i, kinds: PackedStringArray) -> MapThing:
 	for thing: MapThing in things:

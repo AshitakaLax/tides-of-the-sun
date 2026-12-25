@@ -12,16 +12,14 @@ import sys
 
 import numpy as np
 
-import cave_things as cave
-import palette
 import pixel
 import steady
+import temple_well as core_on_the_map
 from make_backgrounds import GROUND_Y, XX, YY, noise
 from make_picture_ship_deck import fit
-from mistwood_scenery import (AMBER, BARK, CYAN, FERN, JUNGLE, MOSSY, ORCHID, PAPER, RAMP, SIGNS, STONE, WET, cable, courses, fall,
+from mistwood_scenery import (AMBER, BARK, CYAN, FERN, JUNGLE, MOSSY, ORCHID, PAPER, RAMP, STONE, WET, cable, courses, fall,
                               fern_bush, foliage, gardener, inlay, mix, mossy, open_hand, orchid, paving, shaft, sign, slab, solid, standing,
                               trunk, veil, vine, wash, water_wheel)
-from rig import Rig
 from scenery import H, W, bands, cumulus, ridge
 from undertow_well import smooth
 
@@ -469,30 +467,6 @@ def temple_right_hand() -> np.ndarray:
 
 # The Tide-Well -------------------------------------------------------------------------------------
 
-ASLEEP = ["#3e2524", "#7e4a2a", "#a96c33", "#cb9448", "#f0cb84"]
-
-
-def amber_core(f: Rig, ramp: list[str]) -> np.ndarray:
-    """A lump of amber as tall as a person, broken on all sides, with a fern leaf in it that is older than the temple."""
-    rim = [(49, 1), (61, 6), (71, 19), (75, 37), (70, 54), (58, 65), (42, 66), (28, 57), (21, 40), (25, 21), (36, 6)]
-    crown, waist, keel = [(38, 14), (52, 11), (62, 20)], [(30, 34), (46, 30), (64, 36)], [(38, 54), (58, 55)]
-    whole = pixel.poly(96, 96, rim)
-    img = pixel.new(96, 96)
-    pixel.paint(img, whole, ramp[2])
-    for points, tone in (([rim[9], rim[10], crown[0], waist[0], rim[8]], 3), ([rim[10], rim[0], crown[1], crown[0]], 4), ([rim[0], rim[1], crown[2], crown[1]], 3), ([crown[0], crown[1], waist[1], waist[0]], 3),
-                         ([rim[1], rim[2], rim[3], waist[2], crown[2]], 1), ([rim[3], rim[4], rim[5], keel[1], waist[2]], 1), ([rim[5], rim[6], keel[0], keel[1]], 0), ([rim[7], rim[8], waist[0], keel[0]], 2), ([rim[6], rim[7], keel[0]], 1)):
-        pixel.paint(img, whole & pixel.poly(96, 96, points), ramp[tone] if tone else mix(ramp[0], ramp[1], 0.6))
-    edges = [(rim[10], crown[0]), (crown[0], crown[1]), (crown[1], crown[2]), (crown[0], waist[0]), (crown[1], waist[1]), (crown[2], waist[2]), (waist[0], waist[1]), (waist[1], waist[2]), (waist[0], keel[0]), (waist[2], keel[1]), (keel[0], keel[1])]
-    for a, b in edges:
-        pixel.paint(img, f.stroke(a, b) & whole, ramp[4] if a[0] + a[1] < 74 else mix(ramp[2], ramp[3], 0.6))
-    for i in range(9):  # the leaf inside, above the collar
-        x, y = 50 + i // 4, 27 - i * 2
-        pixel.rect(img, x, y - 1, 1, 2, ramp[0])
-        for k in range(1, (5, 5, 6, 5, 5, 4, 3, 2, 1)[i]):
-            pixel.put(img, x - k, y - k // 2, ramp[1])
-            pixel.put(img, x + k, y - k // 2, ramp[0])
-    return pixel.inner_line(img, {pixel.rgb(c): ramp[0] for c in ramp + [mix(ramp[0], ramp[1], 0.6), mix(ramp[2], ramp[3], 0.6)]})
-
 
 def temple_well() -> np.ndarray:
     """The round hall under the temple. The Amber Core sits dark in its well on the right, with the siphon at it.
@@ -571,30 +545,10 @@ def temple_well() -> np.ndarray:
     for _ in range(46):
         x, y, n = int(rng.integers(cx - 90, cx + 84)), int(rng.integers(115, 134)), int(rng.integers(3, 11))
         pixel.paint(img, pool(92, 10) & (YY == y) & (XX >= x) & (XX < x + n), amber[3] if rng.random() < 0.6 else amber[4])
-    # The well, the core in it, and the siphon.
-    f = Rig(96, 96)
-    base = pixel.new(96, 96)
-    drum = np.zeros((96, 96), bool)
-    yy, xx = np.mgrid[0:96, 0:96]
-    for y in range(66, 82):
-        drum |= ((xx + 0.5 - 48) / 33) ** 2 + ((yy + 0.5 - y) / 7.5) ** 2 < 1
-    lid = ((xx + 0.5 - 48) / 33) ** 2 + ((yy + 0.5 - 66) / 7.5) ** 2 < 1
-    warm = [mix(c, AMBER[2], 0.12) for c in near_well(STONE)]
-    pixel.paint(base, drum, warm[2])
-    pixel.paint(base, drum & (xx > 60), mix(warm[1], warm[2], 0.5))
-    pixel.paint(base, drum & (xx > 72), warm[1])
-    pixel.paint(base, lid, warm[4])
-    pixel.paint(base, ((xx + 0.5 - 48) / 30) ** 2 + ((yy + 0.5 - 66.6) / 5.6) ** 2 < 1, warm[1])
-    pixel.paint(base, ((xx + 0.5 - 48) / 28) ** 2 + ((yy + 0.5 - 67) / 4.6) ** 2 < 1, amber[1])
-    for x, name in ((18, "wave"), (31, "leaf"), (44, "hand"), (57, "sun"), (69, "wave")):
-        y = 74 + round(4.5 * float(np.sqrt(max(0.0, 1 - ((x + 4 - 48) / 33.0) ** 2)))) - 4
-        rows = SIGNS[name].split("\n")
-        for dy, line in enumerate(rows):
-            for dx, c in enumerate(line):
-                if c == "x" and drum[min(y + dy, 95), min(x + dx, 95)]:
-                    pixel.put(base, x + dx, y + dy, warm[0] if x < 60 else dark[0])
-    layers = [pixel.inner_line(base, {pixel.rgb(c): dark[0] for c in warm}), amber_core(f, ASLEEP)] + cave.siphon(f, 0)
-    pixel.over(img, pixel.stack(layers, palette.LINE_OF), cx - 48, 39)
+    # The core in its two stone hands and the siphon, the same ones as on the map, a little darker.
+    for layer in (core_on_the_map.cradle("asleep"), core_on_the_map.siphon("running", 0)):
+        layer[..., :3] = np.round(layer[..., :3] * 0.88 + np.array(pixel.rgb(dusk)) * 0.12)
+        pixel.over(img, layer, cx - 48, 39)
     foam = np.hypot((XX + 0.5 - cx) / 37.0, (YY + 0.5 - 121) / 9.0)
     here = (foam < 1) & (YY > 121) & (foam > 0.86) & ((XX + YY * 2) % 5 < 3)
     pixel.paint(img, here, amber[4])
@@ -623,10 +577,6 @@ def temple_well() -> np.ndarray:
     d = np.hypot((XX - 330) / 350.0, (YY - 150) / 104.0)
     wash(img, (YY > 150) & ((d > 1.0) | (d > 0.93) & ((XX + YY) % 2 == 0)), dusk, 0.3)
     return fit(img)
-
-
-def near_well(ramp: list[str]) -> list[str]:
-    return [mix(c, "#2a2030", part) for c, part in zip(ramp, (0.4, 0.22, 0.14, 0.1, 0.04))]
 
 
 SCENES = {"temple_steps": temple_steps, "temple_left_hand": temple_left_hand, "temple_right_hand": temple_right_hand, "temple_well": temple_well}

@@ -17,7 +17,7 @@ from houses import LINE, RAMP, blend
 from tiles import T
 
 STONE, SLAB, WOOD, MOSS, LEAF, FERN, ROPE, ORCHID, AMBER, CLAY, IRON, CLOUD, WATER, BRASS, CYAN, BED, DAWN = (RAMP[n] for n in (
-    "temple_stone", "village_slab", "village_wood", "mossy", "ceiba_leaf", "fern", "woven", "orchid", "amber_glow", "hearth", "iron", "cloud_sea",
+    "temple_stone", "village_slab", "village_wood", "mossy", "great_leaf", "fern", "woven", "orchid", "amber_glow", "hearth", "iron", "cloud_sea",
     "jungle_water", "brass", "cable_cyan", "dry_bed", "dawn_pink"))
 DARK = "#22262a"
 LINE.setdefault(pixel.rgb(DARK), DARK)
@@ -275,9 +275,9 @@ def junction(state: str, frame: int = 0) -> np.ndarray:
     layers = [f.layer(img), hub]
     if not clear:
         breathe = (0, 0, 1, 1)[frame]
-        for points, widths, ramp in ((((4, 46), (8, 34), (16, 27), (27, 24), (34, 14), (31, 6)), (4, 4, 3.4, 3, 2.6, 1.6), "ceiba_leaf"),
+        for points, widths, ramp in ((((4, 46), (8, 34), (16, 27), (27, 24), (34, 14), (31, 6)), (4, 4, 3.4, 3, 2.6, 1.6), "great_leaf"),
                                      (((44, 46), (41, 34), (33, 27), (22, 21), (14, 12 + breathe), (18, 5 + breathe)), (4, 4, 3.4, 3, 2.4, 1.6), "jungle"),
-                                     (((12, 46), (15, 40), (26, 37), (36, 40), (38, 46)), (3, 3, 3, 3, 3), "ceiba_leaf")):
+                                     (((12, 46), (15, 40), (26, 37), (36, 40), (38, 46)), (3, 3, 3, 3, 3), "great_leaf")):
             layers.append(f.limb(list(points), list(widths), ramp))
         green = f.blank()
         for x, y in ((6, 32), (30, 21), (35, 11), (12, 14), (24, 35), (39, 33), (18, 3), (27, 2), (43, 40), (2, 41)):
