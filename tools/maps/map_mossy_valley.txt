@@ -112,10 +112,10 @@ prop blue_mushrooms 9 21 2 1 mushrooms_c
 stand blue_mushrooms_lights 9 21 2 1 mushrooms_c_lights
 prop gold_mushrooms 7 35 2 1 mushrooms_b
 // After the quest the family is at home.
-prop mother_home 16 9 3 1 raptor_mother:idle if=sq_dino_sitting_duty_done
-prop biscuit_home 14 10 1 1 raptor_family:biscuit_sit if=sq_dino_sitting_duty_done
-prop crumb_home 20 10 1 1 raptor_family:crumb_tail_curl if=sq_dino_sitting_duty_done
-prop toast_home 18 11 1 1 raptor_family:toast_chew if=sq_dino_sitting_duty_done
+prop mother_home 16 9 3 1 raptor_mother:idle if=used:raptors_home
+prop biscuit_home 14 10 1 1 raptor_family:biscuit_sit if=used:raptors_home,!used:raptors_visit
+prop crumb_home 20 10 1 1 raptor_family:crumb_tail_curl if=used:raptors_home,!used:raptors_visit
+prop toast_home 18 11 1 1 raptor_family:toast_chew if=used:raptors_home,!used:raptors_visit
 // All the frogs, after the core has woken.
 hum frogs_1 30 10 frogs 7 if=core_mistwood_awake
 hum frogs_2 5 28 frogs 7 if=core_mistwood_awake

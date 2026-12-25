@@ -23,6 +23,7 @@ var sail_to: String = ""
 ## The game hangs. Nothing more is tried, so that the test ends and tells where.
 var stuck: bool = false
 var fights: int = 0
+var _battle: BattleScreen
 var lines: int = 0
 var visited: Dictionary[String, bool] = {}
 
@@ -65,7 +66,10 @@ func _process(_delta: float) -> void:
 		lines += 1
 		world.dialogue.advance()
 	for screen: Node in world.overlay.get_children():
-		if screen is ShopScreen and not screen.is_queued_for_deletion():
+		if screen is BattleScreen and screen != _battle:
+			_battle = screen as BattleScreen
+			fights += 1
+		elif screen is ShopScreen and not screen.is_queued_for_deletion():
 			_shop(screen as ShopScreen)
 		elif screen is SaveScreen and not screen.is_queued_for_deletion():
 			(screen as SaveScreen).choose("slot_1")
@@ -146,12 +150,18 @@ func use(id: String) -> void:
 	problems.append("%s: %s does nothing" % [world.map.id, id])
 
 
-## Fights everybody on this map who can be reached from here.
-func fight_all() -> void:
+## Fights everybody on this map who can be reached from here. With a limit it is careful as well, and
+## stops as soon as somebody at the front is badly hurt and there is nothing left to eat.
+func fight_all(most: int = 0) -> void:
 	var here := world.map
+	var first := fights
 	for thing: MapThing in here.things:
 		if thing.kind != "fight" or not thing.present or stuck or world.map != here:
 			continue
+		if most > 0:
+			_eat()
+			if fights - first >= most or GameSession.party.active().any(func(one: PartyMember) -> bool: return one.hp * 2 < one.stat("max_hp")):
+				return
 		var cell := GameMap.cell_of(thing.position)
 		if not here.path(world.leader().cell(), cell).is_empty():
 			_trace("fight " + thing.id)

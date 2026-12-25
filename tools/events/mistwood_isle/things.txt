@@ -367,6 +367,12 @@ event valley_spring
 on look map_mossy_valley warm_spring
   say - - *Warm water comes up from below and steams between the ferns. Whoever lives here has very good taste.*
 
+event valley_mother_alone
+on look map_mossy_valley mother_home
+if used:raptors_visit
+  act mother_home bow 1.0
+  say - - *The great head comes down, looks at every one of you in turn, and counts. Then she looks toward the village. It smells of supper there. She does not seem to be worried.*
+
 event valley_mother_home
 on look map_mossy_valley mother_home
   act mother_home bow 1.0

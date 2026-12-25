@@ -27,10 +27,13 @@ var _time: float = 0.0
 var _wisps: Array[Sprite2D] = []
 var _rain := AudioStreamPlayer.new()
 var _corner := Vector2.ZERO
+## The map without the dark around its rooms, in pixels.
+var _places: Array[Rect2] = []
 
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 
 
 func _ready() -> void:
@@ -44,6 +47,7 @@ func look_up(world: WorldScreen) -> void:
 	_wisps.clear()
 	_shown.clear()
 	material = world.map.material
+	_places = _find_places(world.map)
 	for kind: String in world.map.weather:
 		_shown[kind] = 1.0 if _is_on(world.map, kind) else 0.0
 	if world.map.weather.has("cloud"):
@@ -101,11 +105,7 @@ func _draw() -> void:
 		_tile(MIST, _corner * 1.25 + Vector2(101, 57) + DRIFT * 0.6 * _time, tint * Color(1, 1, 1, 0.7))
 	if _part("sun") > 0.0:
 		# The beams hang between the trees and pass by a little slower than the ground.
-		var width := SUN.get_width()
-		var x := -fposmod(roundf(_corner.x * 0.5), width)
-		while x < size.x:
-			draw_texture(SUN, Vector2(x, 0), Color(1, 1, 1, _part("sun") * (0.85 + 0.15 * sin(_time * 0.7))))
-			x += width
+		_tile(SUN, Vector2(_corner.x * 0.5, 0), Color(1, 1, 1, _part("sun") * (0.85 + 0.15 * sin(_time * 0.7))))
 	if _part("showers") > 0.0:
 		var tint := Color(1, 1, 1, _part("showers"))
 		_tile(RAIN, _corner - FALL * _time, tint)
@@ -125,7 +125,34 @@ func _part(kind: String) -> float:
 
 func _tile(picture: Texture2D, corner: Vector2, tint: Color) -> void:
 	var from := corner.round().posmodv(picture.get_size())
-	draw_texture_rect_region(picture, Rect2(Vector2.ZERO, size), Rect2(from, size), tint)
+	for place: Rect2 in _places:
+		var seen := Rect2(place.position - _corner, place.size).intersection(Rect2(Vector2.ZERO, size))
+		if seen.has_area():
+			draw_texture_rect_region(picture, seen, Rect2(from + seen.position, seen.size), tint)
+
+
+## Rows of cells. Rows of the same width become one place.
+static func _find_places(map: GameMap) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var open: Dictionary[Vector2i, Rect2] = {}
+	for y: int in map.cells.y + 1:
+		var row: Dictionary[Vector2i, Rect2] = {}
+		var x := 0
+		while x < map.cells.x and y < map.cells.y:
+			var first := x
+			while x < map.cells.x and map.footing_at(Vector2i(x, y)) != "#":
+				x += 1
+			if x > first:
+				var span := Vector2i(first, x)
+				row[span] = open[span].grow_side(SIDE_BOTTOM, GameMap.TILE) if open.has(span) \
+						else Rect2(Vector2(first, y) * GameMap.TILE, Vector2(x - first, 1) * GameMap.TILE)
+			else:
+				x += 1
+		for span: Vector2i in open:
+			if not row.has(span):
+				out.append(open[span])
+		open = row
+	return out
 
 
 static func _scatter(seed_number: int, below: int) -> int:

@@ -1668,7 +1668,7 @@ script = ExtResource("6")
 id = "mother_home"
 kind = "prop"
 area = Rect2i(16, 9, 3, 1)
-condition = "sq_dino_sitting_duty_done"
+condition = "used:raptors_home"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1696,7 +1696,7 @@ script = ExtResource("6")
 id = "biscuit_home"
 kind = "prop"
 area = Rect2i(14, 10, 1, 1)
-condition = "sq_dino_sitting_duty_done"
+condition = "used:raptors_home,!used:raptors_visit"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1724,7 +1724,7 @@ script = ExtResource("6")
 id = "crumb_home"
 kind = "prop"
 area = Rect2i(20, 10, 1, 1)
-condition = "sq_dino_sitting_duty_done"
+condition = "used:raptors_home,!used:raptors_visit"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1752,7 +1752,7 @@ script = ExtResource("6")
 id = "toast_home"
 kind = "prop"
 area = Rect2i(18, 11, 1, 1)
-condition = "sq_dino_sitting_duty_done"
+condition = "used:raptors_home,!used:raptors_visit"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

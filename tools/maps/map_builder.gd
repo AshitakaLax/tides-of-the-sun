@@ -92,7 +92,7 @@ func _build(id: String) -> void:
 	for y: int in text.size().y:
 		for x: int in text.size().x:
 			map.open_ground.append(1 if text.ground_is_free(Vector2i(x, y)) else 0)
-			map.footing += FOOTING.get(text.ground(Vector2i(x, y)), " ")
+			map.footing += "#" if _is_roof(text, Vector2i(x, y)) else FOOTING.get(text.ground(Vector2i(x, y)), " ")
 	_add(map, map, _draw_ground(text))
 	if not text.levels.is_empty():
 		map.level_dial = text.levels[0]
@@ -199,6 +199,12 @@ func _tile_for(text: RefCounted, sheet: Dictionary, cell: Vector2i) -> Vector2i:
 			mask &= ~(1 << corner)
 	var index := _masks.find(mask)
 	return _vector(sheet["edges"]["%s/%s" % [ground, under]]["at"]) + Vector2i(index % 16, index / 16)
+
+
+## The dark around a room. Where there is weather, none of it is seen there.
+func _is_roof(text: RefCounted, cell: Vector2i) -> bool:
+	return not text.weather.is_empty() and text.ground(cell) == "wall" \
+			and _face_of(text, _sheet(text.families[0]), cell, "wall") == ""
 
 
 ## The lowest cell of a wall is its foot and the one above it the face, if the sheet has them.

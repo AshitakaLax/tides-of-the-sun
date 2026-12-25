@@ -124,6 +124,10 @@ func test_showers_come_and_go() -> void:
 	for i: int in 30:
 		world._weather.blow(world, 0.1)
 	equal(world._weather.strength("showers"), 0.0, "and pauses between them")
+	# The hall is smaller than the widest screen, and what lies around it is no place for light.
+	world.set_map("map_temple_hall", "from_steps")
+	check(world._weather._places.all(func(place: Rect2) -> bool: return not place.has_point(Vector2(8, 8))), "no light in the dark around a room")
+	check(world._weather._places.any(func(place: Rect2) -> bool: return place.has_point(world.leader().position)), "light where Ellie stands")
 
 
 func _with_seven() -> WorldScreen:

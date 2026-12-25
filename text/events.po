@@ -1297,6 +1297,9 @@ msgstr "*He gets out of it again. He does so quite slowly, and looks around.*"
 msgid "valley_spring.1"
 msgstr "*Warm water comes up from below and steams between the ferns. Whoever lives here has very good taste.*"
 
+msgid "valley_mother_alone.1"
+msgstr "*The great head comes down, looks at every one of you in turn, and counts. Then she looks toward the village. It smells of supper there. She does not seem to be worried.*"
+
 msgid "valley_mother_home.1"
 msgstr "*The great head comes down, looks at every one of you in turn, and counts. Then she counts her own. It comes out right.*"
 

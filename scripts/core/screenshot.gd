@@ -194,7 +194,8 @@ func _open_scene() -> void:
 	for one: PartyMember in GameSession.party.members:
 		one.level = 20
 		one.hp = 999
-	world.player.hurry = true
+	# With `--aim=1.4` the scene stops so many seconds after somebody begins to aim at something.
+	world.player.hurry = _option("aim") == ""
 	world.dialogue.instant = true
 	world.strategy = func(battle: Battle, who: Fighter) -> BattleCommand:
 		return BattleCommand.make("attack", who, [battle.standing(battle.enemies)[0]])
@@ -213,6 +214,9 @@ func _open_scene() -> void:
 				(screen as RaceScreen).run.finished = true
 			elif screen is BellPad and not screen.is_queued_for_deletion():
 				(screen as BellPad).over.emit(true)
+		if _option("aim") != "" and _main.find_children("*", "Node2D", true, false).any(func(one: Node) -> bool: return one is Fetch):
+			await _main.get_tree().create_timer(_option("aim").to_float()).timeout
+			return
 		if world.dialogue.visible:
 			left -= 1
 			if left <= 0:

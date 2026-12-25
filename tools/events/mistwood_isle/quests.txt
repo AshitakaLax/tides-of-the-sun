@@ -246,7 +246,7 @@ if quest:sq_dino_sitting_duty=3
   place corin 24 11 down
   place champ 16 11 down
   place sophie 15 12 down
-  camera 19 14 1.0
+  camera 19 12 1.0
   say kate eyes_shut_laugh And *that's* how you do it! Nobody ran, nobody fell in, and nobody got eaten!
   say caelen neutral Was that... ever a possibility?
   place raptor_mother 25 6 down
@@ -286,6 +286,7 @@ if quest:sq_dino_sitting_duty=3
   tell The ferns at the end of the valley have been pushed aside. The *Berry Grove* is open.
   music mus_mistwood
   fade out 0.5
+  use raptors_home
   gather
   camera_home 0.1
   fade in 0.5
@@ -295,6 +296,11 @@ on step map_mossy_valley mother_scene
   end
 
 // ----- Supper guests -----
+
+event raptors_come_to_supper
+on enter map_fernhollow
+if used:raptors_home,!used:raptors_visit
+  use raptors_visit
 
 event raptors_supper
 on look map_fernhollow biscuit

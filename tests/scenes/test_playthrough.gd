@@ -135,7 +135,13 @@ func _check_everything_seen(player: ScriptedPlayer, island: String, later: Array
 			check(player.visited.has(id), id + " was visited")
 
 
+## `--seed=3` tries another run of luck. With the same one a failure can be looked at again.
 func _new_run() -> ScriptedPlayer:
+	var luck := 1
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--seed="):
+			luck = arg.trim_prefix("--seed=").to_int()
+	seed(luck)
 	GameSession.new_game()
 	var player := show(ScriptedPlayer.new()) as ScriptedPlayer
 	await player.begin()
@@ -471,17 +477,23 @@ func _to_the_hall(player: ScriptedPlayer, everything: bool) -> void:
 		await player.use("ledge_jump")
 	await player.enter("to_fernhollow")
 	if not everything:
-		# Whoever is in a hurry goes to the village first, for a bed and some mangoes.
+		# Whoever is in a hurry goes to the village first, for a bed and some mangoes, and comes back
+		# whenever the forest has been too much.
 		player.larder["it_mango"] = 10
 		await player.enter("to_seedhouse")
 		await player.use("npc_sorrel")
 		await player.enter("out")
-		await player.enter("to_trail")
-		await player.fight_all()
-		await player.enter("to_fernhollow")
-		await player.enter("to_inn")
-		await player.use("npc_oriel")
-		await player.enter("out")
+		var enough := player.fights + 4
+		for night: int in 5:
+			await player.enter("to_inn")
+			await player.use("npc_oriel")
+			await player.enter("out")
+			if player.fights >= enough:
+				break
+			await player.enter("to_trail")
+			await player.fight_all(enough - player.fights)
+			await player.enter("to_fernhollow")
+		check(player.fights >= enough, "four fights on the trail")
 	else:
 		player.shopping.append_array(["fernheart_staff", "ruin_crushers", "lucky_amber"])
 		await player.enter("to_joss")
