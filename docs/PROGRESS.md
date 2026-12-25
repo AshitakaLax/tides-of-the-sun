@@ -8,14 +8,14 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 1 | Verbena Cay | partial | `milestone-1-verbena-cay` | v0.1.0 |
 | 2 | Port Brass | partial | `milestone-2-port-brass` | v0.2.0 |
 | 3 | Mistwood Isle | partial | `milestone-3-mistwood-isle` | v0.3.0 |
-| 4 | Crownhaven Atoll | not started |  | v0.4.0 |
+| 4 | Crownhaven Atoll | in progress | `milestone-4-crownhaven-atoll` | v0.4.0 |
 | 5 | Starlight Shoals | not started |  | v0.5.0 |
 | 6 | Last sail and the Channel | not started |  | v0.6.0 |
 | 7 | Mount Ignis | not started |  | v0.7.0 |
 | 8 | Finale | not started |  | v0.9.0 |
 | 9 | Finish | not started |  | v1.0.0 |
 
-What comes next: milestone 4, once the pull request of milestone 3 is merged. Milestones 1, 2 and 3 are
+What comes next: milestone 4 is being made, see its plan below. Milestones 1, 2 and 3 are
 `partial` for one reason only: nobody has listened to their music and sounds yet.
 
 Status is `not started`, `in progress`, `partial` or `done`. Marking a milestone `done` switches on
@@ -355,6 +355,21 @@ channel opens with The Tangled Aqueduct, a quest of milestone 4.
 
 ## Milestone 4: Crownhaven Atoll
 
+### Plan
+
+As in milestone 3, art, maps and audio run beside the code, one lane each, and meet it through
+`docs/ASSET_LAYOUT.md`, `tools/maps/map_text.gd` and the list of assets. Each part leaves the game working.
+
+1. **Formats**: petals on the wind, footsteps with a sound of their own, the red night of b13; colors, extra
+   assets and the layout of their files; a test that nobody can be shut in by the doors of the Ring.
+2. **Engine**: nine members in every menu; Levi's and Jen's abilities and Royal Anchor; the five enemies and
+   Warden Prime; one person who walks alone; the keypad; the cores aboard and which of them leads.
+3. **Lanes**: reef and Causeway, Kingsreach, Glasswater, vault, palace rooms, glass rooms, scenery, Levi, Jen,
+   enemies, effects, people, audio.
+4. **Story**: b11, b12, b13, the three quests, everybody's lines, letters home, return visits, journal.
+5. **Play it**: scripted playthroughs with and without the quests, saves of milestone 3, balance at the levels
+   people really arrive with, screenshots of every place and scene, documents, pull request.
+
 ### Story beats
 
 - [ ] `b11` The Prince Comes Home
@@ -414,7 +429,10 @@ channel opens with The Tangled Aqueduct, a quest of milestone 4.
 
 ### Music
 
-- [ ] `mus_crownhaven`, `mus_crownhaven_stone`, `mus_crownhaven_glass`, `mus_theme_levi`, `mus_theme_jen`, `mus_theme_varek`
+- [ ] `mus_crownhaven`, `mus_crownhaven_stone`, `mus_crownhaven_glass`, `mus_theme_levi`, `mus_theme_jen`, `mus_theme_varek`, `mus_kings_shanty`, `mus_kings_shanty_band`
+
+Named here, because the documents describe them without an id: the shanty on the King's cylinder, and the
+same shanty once the palace band has learned it.
 
 ### Systems and work
 

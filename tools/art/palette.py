@@ -400,3 +400,54 @@ MISTWOOD_ROOMS: dict[str, list[str]] = {
 _add(MISTWOOD_ROOMS)
 MISTWOOD_SCENERY: dict[str, list[str]] = {}
 _add(MISTWOOD_SCENERY)
+
+
+# Crownhaven Atoll: a city of honey stone, a city of green glass, and a vault under the sea.
+CROWNHAVEN = {
+    "palace_stone": ["#6b4c4c", "#b8946f", "#e6cfa5", "#f6e8c8", "#fffaea"],  # anchor: base
+    "palace_roof": ["#4f1f2a", "#87382f", "#b9543a", "#dd8457", "#f7bb8c"],  # anchor: base
+    "bougainvillea": ["#5a1a45", "#9b2a63", "#d6417b", "#f283a6", "#ffd0dc"],  # anchor: base
+    "royal_blue": ["#141c44", "#1d3369", "#274c8e", "#4f7fc0", "#a4c8ea"],  # anchor: base
+    "lagoon": ["#0f5a74", "#1f8aa0", "#35b8c6", "#7fdcda", "#e4fbf4"],  # anchor: base
+    "lagoon_deep": ["#0f3f63", "#17587f", "#1f779b", "#4aa3b8", "#a6dde0"],
+    "dome_glass": ["#1b5354", "#3a9384", "#6cc7b0", "#a9e6cf", "#effff4"],  # anchor: base
+    "crown_brass": ["#4a2c20", "#8a6128", "#bf9440", "#e5c56e", "#fff0b8"],  # anchor: base
+    "crystal": ["#14546e", "#2fa6c8", "#7debff", "#c4f8ff", "#ffffff"],  # anchor: base
+    "atoll_sand": ["#8f7660", "#cdb088", "#eed9ac", "#faebca", "#fffbe8"],
+    "bridge_stone": ["#5c5a70", "#a3a1ad", "#d3d0cd", "#efece2", "#ffffff"],  # the old white arches
+    "white_walk": ["#56657c", "#9fb0ba", "#d5dfde", "#f1f7f1", "#ffffff"],  # the walks of Glasswater
+    "palace_garden": ["#1c3b34", "#2f6a43", "#4c9450", "#85bd5e", "#cbe387"],
+    "vault_iron": ["#161d30", "#2a3a50", "#44596c", "#6f8794", "#aac0c4"],
+    "vault_floor": ["#2c3648", "#4d5f70", "#6b8090", "#8ea4ae", "#c5d6d8"],
+    "lit_floor": ["#0d2a44", "#13506a", "#1f8a96", "#5fd6cb", "#d8fff0"],  # Glasswater's floors at night
+    "far_storm": ["#3a3f5c", "#565d7d", "#767e9b", "#9ba3b8", "#c6ccd6"],  # on the southern horizon
+    "beacon_red": ["#4a1026", "#94202f", "#e0403a", "#ff8a5c", "#ffe2b8"],
+}
+_add(CROWNHAVEN)
+
+
+# Colors that belong to one group of Crownhaven's pictures only.
+LEVI: dict[str, list[str]] = {}
+_add(LEVI)
+JEN: dict[str, list[str]] = {}
+_add(JEN)
+CROWNHAVEN_PEOPLE: dict[str, list[str]] = {}
+_add(CROWNHAVEN_PEOPLE)
+CROWNHAVEN_ENEMIES: dict[str, list[str]] = {}
+_add(CROWNHAVEN_ENEMIES)
+CROWNHAVEN_EFFECTS: dict[str, list[str]] = {}
+_add(CROWNHAVEN_EFFECTS)
+REEF: dict[str, list[str]] = {}
+_add(REEF)
+KINGSREACH: dict[str, list[str]] = {}
+_add(KINGSREACH)
+GLASSWATER: dict[str, list[str]] = {}
+_add(GLASSWATER)
+VAULT: dict[str, list[str]] = {}
+_add(VAULT)
+PALACE_ROOMS: dict[str, list[str]] = {}
+_add(PALACE_ROOMS)
+GLASS_ROOMS: dict[str, list[str]] = {}
+_add(GLASS_ROOMS)
+CROWNHAVEN_SCENERY: dict[str, list[str]] = {}
+_add(CROWNHAVEN_SCENERY)

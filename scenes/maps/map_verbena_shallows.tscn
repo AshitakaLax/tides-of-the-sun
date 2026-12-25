@@ -267,6 +267,50 @@ numbers = Dictionary[String, int]({
 states = PackedStringArray("closed", "open")
 corner = Vector2(32, 1072)
 
+[node name="reef_hop" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(136, 96)
+script = ExtResource("4")
+id = "reef_hop"
+kind = "vault"
+area = Rect2i(8, 4, 1, 2)
+condition = "item:sky_thruster_part"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": "ship"
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 5,
+"to_row": 5,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="reef_hop_back" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(88, 80)
+script = ExtResource("4")
+id = "reef_hop_back"
+kind = "vault"
+area = Rect2i(5, 4, 1, 1)
+condition = "item:sky_thruster_part"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": "ship"
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 8,
+"to_row": 5,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="rock_28_0" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(456, 16)

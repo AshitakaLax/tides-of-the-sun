@@ -18,6 +18,8 @@ const SOLID: PackedStringArray = ["person", "chest", "prop", "save", "lever"]
 @export var traps_when: String = ""
 ## Kind of weather to the conditions under which it is seen.
 @export var weather: Dictionary[String, String] = {}
+## A sound that every step makes besides its own to the conditions under which it does.
+@export var footsteps: Dictionary[String, String] = {}
 @export var cells: Vector2i
 ## One byte for each cell, row by row: 1 where the ground alone can be walked on.
 @export var open_ground: PackedByteArray
@@ -65,7 +67,8 @@ func refresh() -> void:
 			_way.set_point_solid(cell, not is_free(cell, true) or is_trap(cell))
 
 
-## The track of this place at this point of the story, or an empty text when it has its usual one.
+## The track of this place at this point of the story, or an empty text when it has its usual one. `-` is
+## silence.
 func special_music() -> String:
 	for condition: String in music_when:
 		if Conditions.met(condition):

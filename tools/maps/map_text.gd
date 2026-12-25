@@ -9,6 +9,7 @@ extends RefCounted
 ##     levels canal_water canal_low canal canal_high
 ##     traps from_steps !kate_joined
 ##     weather mist !mistwood_reached
+##     footsteps purse_step red_night
 ##
 ##     ground
 ##     ~~~---...
@@ -26,8 +27,10 @@ extends RefCounted
 ## `dark_when` says when it is night on this map. `levels` names a dial of `GameSession` and the
 ## three looks of the ground `canal`, for the dial at 0, 1 and 2. At 0 people can walk on its bed.
 ## `traps` names the spawn to which a step on a `trap_tile` sends people back, and when it does.
-## `weather` is mist, sun, showers or cloud, always or while its conditions are met. A map may have
-## several.
+## `weather` is mist, sun, showers, cloud or petals, always or while its conditions are met. A map may
+## have several.
+## `footsteps` is a sound that every step makes besides its own, always or while its conditions are met.
+## The track `-` in `music_when` is silence.
 
 ## Ground character to [name, can be walked on].
 const GROUND: Dictionary[String, Array] = {
@@ -84,12 +87,13 @@ const KINDS: Dictionary[String, Array] = {
 	## begins again at 0. The states of its art are the values of the dial.
 	"lever": ["w", "h", "art", "dial", "top", "way"],
 	## Tessa crosses from here to another cell. `who` is all when the party follows her, or
-	## tessa when she only uses what is beside that cell and comes back.
+	## tessa when she only uses what is beside that cell and comes back. With `ship` the Windrunner hops
+	## there with everybody, once she has the sky-thruster.
 	"vault": ["w", "h", "to_col", "to_row", "who"],
 	## A sound that is louder the closer Ellie is, heard from `reach` cells away.
 	"hum": ["sound", "reach"],
 }
-const WEATHER: PackedStringArray = ["mist", "sun", "showers", "cloud"]
+const WEATHER: PackedStringArray = ["mist", "sun", "showers", "cloud", "petals"]
 const SOLID: PackedStringArray = ["person", "chest", "prop", "save", "lever"]
 const SIDES: PackedStringArray = ["down", "left", "up", "right"]
 
@@ -107,6 +111,8 @@ var traps_to: String = ""
 var traps_when: String = ""
 ## Kind of weather to its conditions.
 var weather: Dictionary[String, String] = {}
+## A sound that steps make to its conditions.
+var footsteps: Dictionary[String, String] = {}
 var rows: PackedStringArray = []
 ## Each has kind, name, area (Rect2i), if (String) and the words of its kind.
 var objects: Array[Dictionary] = []
@@ -148,6 +154,8 @@ static func read(map_id: String) -> RefCounted:
 				map.traps_when = words[2] if words.size() == 3 else ""
 			elif words[0] == "weather" and [2, 3].has(words.size()) and WEATHER.has(words[1]):
 				map.weather[words[1]] = words[2] if words.size() == 3 else ""
+			elif words[0] == "footsteps" and [2, 3].has(words.size()):
+				map.footsteps[words[1]] = words[2] if words.size() == 3 else ""
 			else:
 				map.problems.append("unknown line: " + line)
 	map._check_grid()
@@ -237,7 +245,7 @@ func reach(starts: Array[Vector2i], there: Callable, dials: Dictionary[String, i
 			var landing := Vector2i(int(vault["to_col"]), int(vault["to_row"]))
 			if (vault["area"] as Rect2i).grow(1).has_point(cell) and walkable.has(landing) and not seen.has(landing):
 				seen[landing] = true
-				if vault["who"] == "all":
+				if vault["who"] != "tessa":
 					queue.append(landing)
 		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			if walkable.has(cell + step) and not seen.has(cell + step):
@@ -259,7 +267,8 @@ func _add_object(words: PackedStringArray) -> void:
 		thing[KINDS[words[0]][i]] = words[4 + i]
 	thing["area"] = Rect2i(int(words[2]), int(words[3]), int(thing.get("w", 1)), int(thing.get("h", 1)))
 	if words[0] == "vault":
-		thing["if"] = "party:tessa" + ("," + thing["if"] if thing["if"] != "" else "")
+		var needs := "item:sky_thruster_part" if thing["who"] == "ship" else "party:tessa"
+		thing["if"] = needs + ("," + thing["if"] if thing["if"] != "" else "")
 	objects.append(thing)
 
 
@@ -283,7 +292,7 @@ func _check_grid() -> void:
 				if not SIDES.has(side):
 					problems.append("%s: no side '%s'" % [thing["name"], side])
 		elif thing["kind"] == "vault":
-			if not inside(Vector2i(int(thing["to_col"]), int(thing["to_row"]))) or not ["all", "tessa"].has(thing["who"]):
+			if not inside(Vector2i(int(thing["to_col"]), int(thing["to_row"]))) or not ["all", "tessa", "ship"].has(thing["who"]):
 				problems.append("%s: where to, and who?" % thing["name"])
 		elif thing["kind"] == "lever" and not ["up", "down", "next"].has(thing["way"]):
 			problems.append("%s: no way '%s'" % [thing["name"], thing["way"]])

@@ -28,7 +28,7 @@ from dsp import RATE
 
 MILESTONES = ("1", "2", "3")
 MUSIC_WINDOW, SOUND_WINDOW = 1.0, 1.5  # LU to both sides of the target
-MOST_BYTES = {"1": 12_000_000, "2": 8_000_000, "3": 8_000_000}  # for all sound of a milestone together
+MOST_BYTES = {"1": 12_000_000, "2": 8_000_000, "3": 8_000_000, "4": 10_000_000}  # for all sound of a milestone together
 
 
 @dataclass

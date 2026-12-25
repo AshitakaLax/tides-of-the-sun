@@ -220,6 +220,8 @@ func refresh() -> void:
 	var music := map.special_music()
 	if music == "":
 		music = QUIET_MUSIC.get(map.music, map.music) if is_drained() else map.music
+	if music == "-":
+		music = ""
 	Sound.music(scene_music if scene_music != null else music)
 
 
@@ -405,6 +407,9 @@ func move(by: Vector2) -> void:
 	if _step > 22.0:
 		_step = 0.0
 		Sound.play(STEP_SOUNDS.get(map.footing_at(walker.cell()), "step_stone"))
+		for sound: String in map.footsteps:
+			if Conditions.met(map.footsteps[sound]):
+				Sound.play(sound)
 	_arrive(walker.cell())
 
 
@@ -606,6 +611,10 @@ func _vault(thing: MapThing) -> void:
 	lock()
 	var goal := GameMap.point_of(Vector2i(thing.numbers["to_col"], thing.numbers["to_row"]))
 	await play_event("look %s %s" % [map.id, thing.id])
+	if thing.words["who"] == "ship":
+		await _hop(goal)
+		unlock()
+		return
 	var tessa := player.find("tessa")
 	var on_bench := tessa == null
 	if on_bench:
@@ -627,6 +636,19 @@ func _vault(thing: MapThing) -> void:
 	if on_bench:
 		tessa.queue_free()
 	unlock()
+
+
+## Over dry sand with the sky-thruster: the ship jumps, and so do all the plates in the galley.
+func _hop(goal: Vector2) -> void:
+	Sound.play("sails")
+	if not player.hurry:
+		shake = 2.0
+		await get_tree().create_timer(0.6).timeout
+		shake = 0.0
+	await curtain(1.0, 0.3)
+	gather(goal, leader().facing)
+	_place_camera()
+	await curtain(0.0, 0.4)
 
 
 func _tessa_alone(cell: Vector2i) -> void:

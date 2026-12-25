@@ -23,6 +23,9 @@ const SURROUND: Dictionary[String, Color] = {
 	"mistwood_isle_interior": Color("#1B2A24"), "temple_of_two_hands": Color("#16241F"),
 	"mistwood_isle": Color("#163A2A"),
 	"fernhollow": Color("#163A2A"),
+	"crownhaven_atoll": Color("#17587F"), "kingsreach": Color("#17587F"), "glasswater": Color("#17587F"),
+	"causeway_vault": Color("#101828"), "crownhaven_atoll_interior": Color("#2A2036"),
+	"glasswater_interior": Color("#14283A"),
 }
 ## Under the open sky the ground goes on past the edge of a map that is narrower than the widest
 ## display, so nobody sees where it ends. It is only drawn: nobody can go there.
@@ -79,6 +82,7 @@ func _build(id: String) -> void:
 	map.traps_to = text.traps_to
 	map.traps_when = text.traps_when
 	map.weather = text.weather
+	map.footsteps = text.footsteps
 	map.surround = SURROUND.get(text.families[0], map.surround)
 	map.cells = text.size()
 	map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

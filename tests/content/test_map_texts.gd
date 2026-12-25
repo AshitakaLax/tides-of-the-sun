@@ -5,7 +5,8 @@ const MapText := preload("res://tools/maps/map_text.gd")
 const Progress := preload("res://tests/content/test_progress.gd")
 
 ## What cannot be reached on a first visit, and the thing that opens it.
-const LATER: Dictionary[String, String] = {"ch_vc_05": "sky_thruster_part"}
+const LATER: Dictionary[String, String] = {"ch_vc_05": "sky_thruster_part", "ch_ch_05": "sky_thruster_part"}
+const ACT_ONE: Array[String] = ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09", "b10", "b11", "b12", "b13"]
 ## The story at some moments of a visit: beats that are over, and quest steps that are done.
 const MOMENTS: Dictionary[String, Dictionary] = {
 	"before anything": {"beats": [], "quests": {}},
@@ -32,7 +33,18 @@ const MOMENTS: Dictionary[String, Dictionary] = {
 			"quests": {"sq_dino_sitting_duty": 3}},
 	"after b10 and the raptors": {"beats": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09", "b10"],
 			"quests": {"sq_dino_sitting_duty": 5}},
+	"after b11": {"until": "b11", "quests": {}, "used": ["vault_hatch"]},
+	"the vault is open": {"until": "b11", "quests": {}, "used": VAULT_OPEN},
+	"after b12": {"until": "b12", "quests": {}, "used": VAULT_OPEN},
+	"the red lantern": {"until": "b12", "quests": {}, "used": VAULT_OPEN + ["red_lantern"]},
+	"drones in the museum": {"until": "b12", "quests": {"sq_kings_lost_shanty": 1, "sq_rogue_blueprint": 1}, "used": VAULT_OPEN},
+	"twelve cylinders": {"until": "b12", "quests": {"sq_kings_lost_shanty": 2, "sq_rogue_blueprint": 2}, "used": VAULT_OPEN},
+	"after b13 and all quests": {"until": "b13", "items": ["sky_thruster_part"], "used": VAULT_OPEN + ["red_lantern"],
+			"quests": {"sq_kings_lost_shanty": 5, "sq_rogue_blueprint": 5, "sq_tangled_aqueduct": 5}},
 }
+## What somebody has done in the Causeway Vault who stands before its core.
+const VAULT_OPEN: Array[String] = ["vault_hatch", "lock_riddle", "lock_weight", "lock_ribbon", "core_door"]
+const RING: String = "map_vault_ring"
 ## The two halves of the temple open each other, so they are explored together in a test of their own.
 const HANDS: PackedStringArray = ["map_temple_left_hand", "map_temple_right_hand"]
 ## How often the player has to change teams at least: three exchanges, there and back.
@@ -48,10 +60,15 @@ const OPENS: Dictionary[String, String] = {
 	"map_temple_steps": "windrunner_gained", "map_temple_hall": "windrunner_gained", "map_temple_mural": "sun_key_legend",
 	"map_temple_well": "sun_key_legend", "map_high_ceiba": "core_mistwood_awake", "map_keepers_hall": "core_mistwood_awake",
 	"map_ceiba_aqueduct": "core_mistwood_awake", "map_mossy_valley": "core_mistwood_lent", "map_berry_grove": "core_mistwood_lent",
+	"map_kingsreach": "core_mistwood_lent", "map_throne_room": "core_mistwood_lent", "map_anchor_inn": "core_mistwood_lent",
+	"map_royal": "core_mistwood_lent", "map_crown_reef": "levi_joined", "map_causeway": "levi_joined",
+	"map_glasswater": "levi_joined", "map_jens_study": "levi_joined", "map_beaker_inn": "levi_joined",
+	"map_test_vault": "core_crownhaven_lent", "map_empty_workshop": "relay_built", "map_vault": "crownhaven_reached",
 }
 ## Where somebody can only be after the steps of a quest.
 const OPENS_BY_QUEST: Dictionary[String, Array] = {
 	"map_mossy_valley": ["sq_dino_sitting_duty", 3], "map_berry_grove": ["sq_dino_sitting_duty", 5],
+	"map_test_vault": ["sq_rogue_blueprint", 2],
 }
 
 
@@ -67,7 +84,11 @@ func test_maps_can_be_read() -> void:
 			equal(Conditions.problems(condition), PackedStringArray(), id + ": weather and traps")
 		for condition: String in map.music_when:
 			equal(Conditions.problems(condition), PackedStringArray(), id + ": music")
-			check(ResourceLoader.exists("res://assets/music/%s.ogg" % map.music_when[condition]), id + " has the track")
+			check(map.music_when[condition] == "-" or ResourceLoader.exists("res://assets/music/%s.ogg" % map.music_when[condition]),
+					id + " has the track")
+		for sound: String in map.footsteps:
+			equal(Conditions.problems(map.footsteps[sound]), PackedStringArray(), id + ": footsteps")
+			check(ResourceLoader.exists("res://assets/sounds/%s.ogg" % sound), "%s has the sound %s" % [id, sound])
 		for thing: Dictionary in map.objects:
 			equal(Conditions.problems(thing["if"]), PackedStringArray(), "%s: %s" % [id, thing["name"]])
 
@@ -171,6 +192,54 @@ func test_the_two_hands_open_each_other() -> void:
 		check(good.has(key), "nobody is stuck with " + key)
 	check(_fewest_changes(states, at_the_door) >= LEAST_CHANGES, "each team has to wait for the other three times: %d"
 			% _fewest_changes(states, at_the_door))
+	GameSession.new_game()
+
+
+## Each terminal of the Ring holds one door open and shuts another. Whatever somebody has set, there is a way
+## back to the lift and a way on.
+func test_the_ring_shuts_nobody_in() -> void:
+	check(Content.has("maps", RING), "the design has a Ring")
+	if not _written().has(RING):
+		return
+	_live(MOMENTS["the vault is open"])
+	var map := MapText.read(RING)
+	check(map.of_kind("lever").size() >= 3, "the Ring has its terminals")
+	var states: Dictionary[String, Dictionary] = {}
+	var open: Array[Array] = [[_spawn(map, "from_lift"), {} as Dictionary[String, int], ""]]
+	while not open.is_empty():
+		var now: Array = open.pop_front()
+		GameSession.dials = now[1]
+		var reach: Dictionary[Vector2i, bool] = map.reach([now[0]] as Array[Vector2i], _there, GameSession.dials)
+		check(not reach.is_empty(), "no door shuts on somebody's foot with %s" % now[1])
+		if reach.is_empty():
+			break
+		var key := "%s %s" % [GameSession.dials, reach.keys().min()]
+		if now[2] != "":
+			states[now[2]]["next"].append(key)
+		if states.has(key):
+			continue
+		states[key] = {"reach": reach, "next": []}
+		for lever: Dictionary in map.of_kind("lever"):
+			var turned: Dictionary[String, int] = GameSession.dials.duplicate()
+			turned[lever["dial"]] = WorldScreen.next_value(turned.get(lever["dial"], 0), int(lever["top"]), lever["way"])
+			for cell: Vector2i in reach:
+				if _touches({cell: true} as Dictionary[Vector2i, bool], lever["area"]):
+					open.append([cell, turned, key])
+					break
+	GameSession.dials.clear()
+	check(states.size() >= 4, "the terminals change something")
+	for exit: Dictionary in map.of_kind("exit"):
+		var good: Dictionary[String, bool] = {}
+		var grew := true
+		while grew:
+			grew = false
+			for key: String in states:
+				if not good.has(key) and (_touches(states[key]["reach"], exit["area"])
+						or (states[key]["next"] as Array).any(func(next: String) -> bool: return good.has(next))):
+					good[key] = true
+					grew = true
+		for key: String in states:
+			check(good.has(key), "%s can be reached with %s" % [exit["name"], key])
 	GameSession.new_game()
 
 
@@ -315,12 +384,14 @@ func _there(thing: Dictionary) -> bool:
 func _is_open(name: String) -> bool:
 	if Content.has("chests", name) and Content.chest(name).from_quest != "":
 		return GameSession.quest_steps.get(Content.chest(name).from_quest, 0) >= Content.chest(name).from_step
-	return not LATER.has(name)
+	return not LATER.has(name) or GameSession.bag.count_of(LATER[name]) > 0
 
 
 func _live(moment: Dictionary) -> void:
 	GameSession.new_game()
-	for id: String in moment["beats"]:
+	for id: String in moment.get("items", []):
+		GameSession.bag.add(id)
+	for id: String in moment["beats"] if moment.has("beats") else ACT_ONE.slice(0, ACT_ONE.find(moment["until"]) + 1):
 		for flag: String in Content.beat(id).sets:
 			GameSession.set_flag(flag)
 		for who: String in Content.beat(id).party:

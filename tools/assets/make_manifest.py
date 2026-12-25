@@ -52,6 +52,12 @@ SCENE_PEOPLE = {"dario": (5, "Corin's brother, in the telling of b14"), "remy": 
                 "villager_k": (3, "Cable climber of Fernhollow with a coil"),
                 "villager_l": (3, "Keeper of High Ceiba with a broom"),
                 "villager_m": (3, "Gardener of High Ceiba with a basket"),
+                "villager_n": (4, "Guard of the palace in royal blue, with a very tall plume"),
+                "villager_o": (4, "Dock hand of the Royal Harbor with a boat hook"),
+                "villager_p": (4, "Bandsman of the palace garden with a tuba"),
+                "villager_q": (4, "Resident of Kingsreach who counts the steps, with a shopping basket of flowers"),
+                "villager_r": (4, "Researcher of Glasswater with goggles and smoking hair"),
+                "villager_s": (4, "Student of Glasswater, asleep on her feet with a cup of cold coffee"),
                 "raptor_biscuit": (3, "Kate's baby raptor, teal"), "raptor_crumb": (3, "Baby raptor, sandy"),
                 "raptor_toast": (3, "Baby raptor, reddish brown"),
                 "dino_professor": (3, "Kate's baby triceratops, blue-grey"),
@@ -77,6 +83,14 @@ PROPS = [("stranded_seabird", 1, "The bird of b01, caught in the grey water, the
          ("basket_lift", 3, "The basket between Fernhollow and the Cloud Stair"),
          ("levis_rowboat", 4, "Levi's rowboat, b11"),
          ("hover_cart", 4, "Pim's hover-cart"),
+         ("throne_pillar", 4, "The pillar of the throne room: whole, cracked, falling, caught and set down"),
+         ("windrunner_prow", 4, "The storm prow, laid over the Windrunner in her berth"),
+         ("post_box", 4, "The post box of a port, for Kate's letters home"),
+         ("marmalade", 4, "Captain Isolde's cat, who is not her favorite"),
+         ("core_relay", 4, "The Tide-Core Relay: its parts, half built, and running"),
+         ("beacon", 4, "One of Varek's beacons: dark, burning red, and going out"),
+         ("phonograph", 4, "The King's phonograph, still and playing"),
+         ("purse", 4, "Corin's purse: thrown, and lying on the floor"),
          ("diving_bell", 5, "Brass diving bell and its winch"),
          ("iron_vow", 5, "Varek's flagship"),
          ("magma_gecko", 7, "Hiding, and asleep on a boot"),
@@ -110,6 +124,8 @@ PICTURES = [("port_brass_in_sight", 1, "Port Brass from the sea, where the fog o
             ("canopy_race", 2, "Roofs, harbor and sky behind the Great Canopy Race, repeats sideways"),
             ("sun_key_mural", 3, "The mural of the two hands and the two halves of the sun, from close by"),
             ("ignis_smudge", 3, "Mount Ignis as a smudge on the horizon, from the top step of the temple"),
+            ("crownhaven_in_sight", 4, "Both cities and the Causeway from the sea, on arrival in b11"),
+            ("open_water_night", 4, "The Night of Open Water, as the King tells it"),
             ("lantern_night", 5, "Driftlight on Lantern Night, before and after the red light"),
             ("pillar_of_light", 6, "Caelen holds the Tide-Lock open"),
             ("caldera", 8, "The Heart of the Caldera and the Tide-Engine"),
@@ -134,6 +150,7 @@ INTERFACE = [("logo", 0, "260x63", "Title lettering with the sun emblem", "asset
              ("save_slot", 1, "48x24", "Save slot, plain and chosen, two nine-patches", ""),
              ("hope_gauge", 1, "128x24", "Hope Gauge", ""),
              ("throw_mark", 3, "24x16", "Where the stick will land", ""),
+             ("keypad", 4, "", "Keys and old-world symbols of the keypad in Glasswater", ""),
              ("air_gauge", 5, "", "Air left outside the diving bell", ""),
              ("sync_gauge", 2, "", "Sea-Sync prompt and gauge", ""),
              ("sea_chart", 2, "640x240", "Sea chart of the seven islands, revealed island by island", ""),
@@ -141,10 +158,11 @@ INTERFACE = [("logo", 0, "260x63", "Title lettering with the sun emblem", "asset
              ("held_button", 6, "", "The held button of b20", ""),
              ("set_meter", 8, "", "Set meter of the final battle", "")]
 
-WEATHER = {"weather_mist": "Banks of mist, repeating both ways", "weather_rain": "Rain, repeating both ways",
-           "weather_splash": "A drop on the ground", "weather_sun": "Shafts of sun through leaves",
-           "weather_cloud": "Wisps of cloud at ankle height, three of them",
-           "dust_puff": "A rude puff of dust from a floor plate"}
+WEATHER = {"weather_mist": (3, "Banks of mist, repeating both ways"), "weather_rain": (3, "Rain, repeating both ways"),
+           "weather_splash": (3, "A drop on the ground"), "weather_sun": (3, "Shafts of sun through leaves"),
+           "weather_cloud": (3, "Wisps of cloud at ankle height, three of them"),
+           "dust_puff": (3, "A rude puff of dust from a floor plate"),
+           "weather_petals": (4, "Petals of bougainvillea on the wind")}
 
 SOUNDS = [(1, "menu_move menu_confirm menu_cancel menu_error text_tick save_bell door chest_open item_get "
               "level_up step_sand step_grass step_stone step_wood step_water hit_light hit_heavy hit_critical "
@@ -156,7 +174,8 @@ SOUNDS = [(1, "menu_move menu_confirm menu_cancel menu_error text_tick save_bell
               "race_tick fountain vault"),
           (3, "rain frogs kids_cheer dino_roar vines dust_puff water_wheel mirror_turn light_beam pod_open "
               "basket_lift raptor munch throw idol_palm kazoo crickets"),
-          (4, "glass_hum shutter vault_door beacon_hum"),
+          (4, "glass_hum shutter vault_door beacon_hum pillar_fall stone_lift decode key_press key_sigh old_lift "
+              "purse_step purse_fall speech shanty_far lapping applause meow alarm thruster"),
           (5, "diving_bell lantern_rise varek_null relay"),
           (6, "thunder lock_groan catwalk hold_breath"),
           (7, "ash_wind lava anvil magma_gate"),
@@ -287,6 +306,8 @@ def rows() -> list[dict[str, object]]:
         add(f"tiles_{site['id']}", "tileset", f"assets/tiles/{site['id']}.png", "16x16", milestone,
             f"{site['display_name']}; drained and cured")
     add("tiles_windrunner", "tileset", "assets/tiles/windrunner.png", "16x16", 2, "The Windrunner, deck and cabin")
+    add("tiles_glasswater_interior", "tileset", "assets/tiles/glasswater_interior.png", "16x16", 4,
+        "Rooms of Glasswater: study, inn, test vault and empty workshop")
     add("tiles_canopy_race", "tileset", "assets/tiles/canopy_race.png", "16x16", 2,
         "Roofs, awnings and parcels of the Great Canopy Race, seen from the side")
     add("tiles_treasure_cays", "tileset", "assets/tiles/treasure_cays.png", "16x16", 5, "The four treasure cays")
@@ -313,8 +334,8 @@ def rows() -> list[dict[str, object]]:
             f"Sea-Sync: {sync['display_name']}")
     for name in STATUSES:
         add(f"fx_status_{name}", "effect", f"assets/effects/status_{name}.png", "", 1, f"Status shown on a fighter: {name}")
-    for name, what in WEATHER.items():
-        add(f"fx_{name}", "effect", f"assets/effects/{name}.png", "", 3, what)
+    for name, (milestone, what) in WEATHER.items():
+        add(f"fx_{name}", "effect", f"assets/effects/{name}.png", "", milestone, what)
     add("fx_static_tide", "effect", "assets/effects/static_tide.png", "", 1, "The Static Tide creeping over land and sea")
     for core in data["cores"]:
         add(f"fx_{core['id']}", "effect", f"assets/effects/{core['id']}.png", "", when[core["id"]],

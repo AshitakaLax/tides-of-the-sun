@@ -6,7 +6,8 @@ const KINDS: PackedStringArray = ["beats", "quests", "maps", "chests", "encounte
 		"shops", "characters", "abilities", "sea_syncs", "enemies", "items", "gear", "key_items"]
 ## Tracks the documents describe but do not name.
 const UNNAMED_TRACKS: PackedStringArray = ["mus_title", "mus_battle", "mus_boss", "mus_victory", "mus_defeat",
-		"mus_final_battle", "mus_theme_dogs_slow", "mus_theme_corin_minor", "mus_lantern_waltz_finished"]
+		"mus_final_battle", "mus_theme_dogs_slow", "mus_theme_corin_minor", "mus_lantern_waltz_finished",
+		"mus_kings_shanty", "mus_kings_shanty_band"]
 
 
 func test_every_id_has_one_milestone() -> void:
