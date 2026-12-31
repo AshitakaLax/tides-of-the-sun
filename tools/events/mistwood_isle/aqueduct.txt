@@ -1,0 +1,203 @@
+// The Tangled Aqueduct. villages/high_ceiba.md section 9. A return visit, with Ellie, Levi and Jen.
+// A number in `quest <id> <n>` is how many steps are done. The wheel that twitches stands beside the next
+// junction: three, one, four, two.
+
+// ----- 1. Dry gardens ----------------------------------------------------------------------
+
+event aqueduct_offer
+on talk npc_ilan
+if core_crownhaven_lent,party:levi,party:jen,!quest:sq_tangled_aqueduct>=0
+  say npc_ilan - You've come a good long way. Four showers and a rainbow, I should say. We've had none of it.
+  say ellie worried What's happened to your beans?
+  say npc_ilan - Nothing. That's what has happened to them. The core's awake, and everything on this hill is drinking, and the old waterworks can't keep up. They're all in a knot down there.
+  say npc_ilan - I asked the vines to let go. They said "you first". I haven't been able to work out what they meant.
+  quest sq_tangled_aqueduct 0
+  say jen focused Is it Tidewright work? With *conduits?*
+  say npc_ilan - There's writing on the walls. Nobody can read it. Little Sefa says that it's rude.
+  say jen hidden_smile I should so like it to be rude.
+  quest sq_tangled_aqueduct 1
+  say levi big_grin Vines, pipes and a cellar! Lead on, Captain!
+  say ellie blushing I'm not a captain.
+  say levi neutral You go first, and then everybody else goes. I've looked it up.
+
+event aqueduct_waiting
+on talk npc_ilan
+if quest:sq_tangled_aqueduct>=1,!quest:sq_tangled_aqueduct>=4
+  say npc_ilan - The steps down are at the end of this terrace. Mind the last one. It's further than you'd think, and then it isn't.
+
+// ----- 2. Four junctions -------------------------------------------------------------------
+
+event aqueduct_first
+on enter map_ceiba_aqueduct
+if quest:sq_tangled_aqueduct=1
+once
+  camera 19 20 1.8
+  say - - *It is dry down here, and very still. One single thread of light runs along the wall, and stops at a knot of vines.*
+  say jen focused I know this. It's the same hand. It's the same *joints!* This is how our domes are built, at home. The Dean will be so annoyed.
+  sound decode
+  say jen neutral It says: "When a wheel stirs, see to its neighbor." It isn't rude at all. It is *considerate*.
+  say levi neutral Which one's stirring?
+  camera 13 25 1.2
+  wait 1.0
+  say ellie neutral That one. Look, it's twitching. Like Champ when he dreams.
+  camera_home 1.0
+  tell Go to the junction beside the wheel that *twitches*. Jen reads where the current wants to go, and Ellie asks the vines to let go.
+
+event junction_3_free
+on look map_ceiba_aqueduct junction_3
+if quest:sq_tangled_aqueduct=1,!used:junction_3
+  sound decode
+  say jen neutral The current comes in from the left. It would like to go on. It has been saying "excuse me" for about two hundred years.
+  act ellie raise_staff 1.0
+  say ellie neutral *You're holding something that isn't yours,* she tells the vines. *I know that it's warm. There's more of it outside.*
+  sound vines
+  use junction_3
+  say - - *One finger after the other, they let go. Water starts to talk, somewhere in the pipe.*
+
+event junction_1_free
+on look map_ceiba_aqueduct junction_1
+if quest:sq_tangled_aqueduct=1,used:junction_3,!used:junction_1
+  sound decode
+  say jen neutral Up here it says "Do not lean". Somebody has leaned.
+  act ellie raise_staff 1.0
+  sound vines
+  use junction_1
+  say levi neutral You didn't even *pull*.
+  say ellie neutral If you pull, they hold on. I would, too.
+  say - - *Levi thinks about that for longer than he would like anybody to notice.*
+
+event junction_4_free
+on look map_ceiba_aqueduct junction_4
+if quest:sq_tangled_aqueduct=1,used:junction_1,!used:junction_4
+  sound decode
+  say jen neutral This one's a poem. It's about a frog. It does not scan.
+  say levi big_grin *I* like it.
+  say jen hidden_smile I thought that you might.
+  act ellie raise_staff 1.0
+  sound vines
+  use junction_4
+  say - - *The vines let go, and wave a little.*
+
+event junction_2_free
+on look map_ceiba_aqueduct junction_2
+if quest:sq_tangled_aqueduct=1,used:junction_4,!used:junction_2
+  sound decode
+  say jen focused And the last one. "Thank you for your patience."
+  act ellie raise_staff 1.0
+  sound vines
+  use junction_2
+  sound light_beam
+  quest sq_tangled_aqueduct 2
+  say - - *Light runs along the walls, from knot to knot, and everything wakes up at once. Everything.*
+  call aqueduct_fight
+
+event junction_wrong
+on look map_ceiba_aqueduct junction_1
+if quest:sq_tangled_aqueduct=1,!used:junction_1
+  call aqueduct_not_yet
+
+event junction_wrong_2
+on look map_ceiba_aqueduct junction_2
+if quest:sq_tangled_aqueduct=1,!used:junction_2
+  call aqueduct_not_yet
+
+event junction_wrong_4
+on look map_ceiba_aqueduct junction_4
+if quest:sq_tangled_aqueduct=1,!used:junction_4
+  call aqueduct_not_yet
+
+event aqueduct_not_yet
+on call
+  say - - *The vines hold on tighter. The wheel beside them is quite still.*
+  if used:not_yet_said done
+  use not_yet_said
+  say jen neutral Not its turn yet. We want the wheel that *stirs*.
+  label done
+
+// ----- 3. Everything wakes up --------------------------------------------------------------
+
+event aqueduct_fight
+on call
+  shake 0.8
+  say - - *Two heaps of roots beside the wall get to their feet. Something long and full of sparks comes out of a pipe, and then something else does.*
+  say ellie determined They aren't angry. They've only been *startled!*
+  say levi neutral They're startled rather *hard*.
+  battle quest:sq_tangled_aqueduct=3
+  quest sq_tangled_aqueduct 3
+  say levi neutral Is that all of the water?
+  say jen focused No. There's something in the gate. Something large, round and stupid.
+  say levi flexing_smirk Say no more.
+
+event aqueduct_fight_again
+on enter map_ceiba_aqueduct
+if quest:sq_tangled_aqueduct=2
+  call aqueduct_fight
+
+// ----- 4. Not bad, Prince ------------------------------------------------------------------
+
+event aqueduct_boulder
+on look map_ceiba_aqueduct sluice_gate
+if quest:sq_tangled_aqueduct=3
+  fade out 0.4
+  place levi 5 16 up
+  place jen 8 16 left
+  place ellie 10 16 left
+  camera 9 18 0.1
+  music -
+  fade in 0.4
+  say - - *The boulder sits in the gate like a cork. Behind it one can hear a whole hill's worth of water, waiting.*
+  say levi neutral Right.
+  say - - *He does not make a speech. He gets underneath it, and he breathes out, and he stands up.*
+  effect heavy_lift 5 14
+  act levi lift_pillar 2.0
+  sound stone_lift
+  with shake 1.4
+  fade out 0.3
+  quest sq_tangled_aqueduct 4
+  sound water_wheel
+  place levi 5 16 right
+  fade in 0.6
+  music mus_theme_levi
+  say - - *And then there is water. It goes past them on both sides, cold and loud and in excellent spirits. One after the other all of the wheels begin to turn.*
+  say - - *Levi is standing in it up to his knees, wet through, with moss on one ear. He turns around, and he grins.*
+  wait 0.8
+  walk jen 6 16 34
+  say jen tender Not bad, Prince.
+  wait 1.4
+  say levi speechless ...
+  say - - *It is not much. He has been called a great many things, by a great many people with trumpets. He will be able to remember for the rest of his life where he was standing.*
+  say ellie bright_smile *Ellie looks at the wheels. She looks at them for quite a long time, so that nobody has to be looked at.*
+  music mus_temple
+  gather
+  camera_home 0.6
+
+// ----- 5. Water ----------------------------------------------------------------------------
+
+event aqueduct_reward
+on talk npc_ilan
+if quest:sq_tangled_aqueduct=4
+  say - - *All down the spiral of the terraces there is a sound of running, and of people running after their laundry.*
+  say npc_ilan - Listen to that. That's four hundred years of beans, saying thank you. How long did it take you? No. Don't tell me. It took *exactly* as long as it should.
+  say npc_ilan - This was in the oldest bed. It never came up, and it never went bad. I think that it was waiting for somebody with better manners than mine.
+  say - - *It is a seed, as large as a fist and as green as glass. Ellie holds it, and it gets warm.*
+  quest sq_tangled_aqueduct 5
+  tell Ellie has learned *Emerald Bloom*. Vines rise under every foe at once.
+
+event ilan_green
+on talk npc_ilan
+if sq_tangled_aqueduct_done
+  say npc_ilan - Two showers' worth, every day, whether it rains or not. I hardly know what to complain about. I've started on the clouds.
+
+// ----- The carving -------------------------------------------------------------------------
+
+event yara_carving
+on talk npc_yara
+if varek_named,party:jen,!used:yara_carving
+  use yara_carving
+  say npc_yara - You're the one from the glass city who *counts* things. Good. Come and look at this.
+  say - - *Behind the ladder is a carving that is hardly there any more. Somebody tall stands in front of a crowd of small people, and holds up a shield.*
+  say npc_yara - It's been damaged. Long ago, on purpose, and very carefully. Not the face. Not the people. Only the *shield*. Somebody has taken the middle out of it.
+  say jen focused The chisel marks run outward. It wasn't broken off. It was... removed. How curious. Why would one take the middle out of a picture of a shield?
+  say npc_yara - I've been asking myself that for eleven years.
+  say jen neutral I shall write it down. It will turn out to have been important, on some occasion when it is too late.
+  say caelen neutral *Caelen has leaned his own shield against the wall, to hold the ladder. He puts it on again.* It's a nice shield, though. In the picture.

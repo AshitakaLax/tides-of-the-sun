@@ -1,0 +1,68 @@
+// Papa Joss reads what has come for him. The dial `letters` counts how many hang on his rack: five hooks, for
+// Lantern Cove, Brass Quay, Gullrest, the Royal Harbor and, in milestone 5, Driftlight.
+
+event joss_letter_cove
+on talk papa_joss
+if used:letter_lantern_cove,!used:read_lantern_cove
+  use read_lantern_cove
+  call joss_hangs_up
+  say papa_joss - "...measured me with a spoon and said that I'd do." Hm! She's a woman of judgment, that gran. I must send her a leaf.
+  say kate neutral Did you get the P.S.?
+  say papa_joss - I got it. It has jam on it.
+
+event joss_letter_quay
+on talk papa_joss
+if used:letter_brass_quay,!used:read_brass_quay
+  use read_brass_quay
+  call joss_hangs_up
+  say papa_joss - "I haven't been on the roofs." That's underlined twice.
+  say kate neutral Yes.
+  say papa_joss - How was the view?
+  say kate eyes_shut_laugh You could see *everything!* ...Oh.
+
+event joss_letter_gullrest
+on talk papa_joss
+if used:letter_gullrest,!used:read_gullrest
+  use read_gullrest
+  call joss_hangs_up
+  say papa_joss - "They leave a gap in the talking where he goes." That's a good sentence, little storm. I've been at it for sixty years, and I'd have been glad of that one.
+  say - - *He looks at Corin over his spectacles, and he does not say anything. He puts another cup on the table.*
+
+event joss_letter_harbor
+on talk papa_joss
+if used:letter_royal_harbor,!used:read_royal_harbor
+  use read_royal_harbor
+  call joss_hangs_up
+  say papa_joss - "There's a prince, and he carried me by mistake." I've read that one to the whole Green. Mattie laughed so much that the soup caught.
+  say levi flustered You were very well *packed!*
+  say papa_joss - And a wizard with footnotes. She sounds like somebody who'd say "I don't know" if she didn't.
+  say jen neutral I try to.
+  say papa_joss - Then she can have the good chair.
+
+event joss_hangs_up
+on call
+  sound door
+  if dial:letters>=3 four
+  if dial:letters>=2 three
+  if dial:letters>=1 two
+  turn letters 1
+  say - - *There is a letter on the rack. The first hook had been waiting for it. Papa Joss has read it so often that it has gone soft at the folds.*
+  end
+  label two
+  turn letters 2
+  say - - *Two letters hang on the rack, and Papa Joss has moved his chair a little closer.*
+  end
+  label three
+  turn letters 3
+  say - - *Three letters. He has started to read them aloud in the evenings, and people have started to bring their own stools.*
+  end
+  label four
+  turn letters 4
+  say - - *Four letters, and one empty hook. He has polished it.*
+
+event joss_rack_letters
+on look map_joss_house letter_rack
+if dial:letters>=1
+  say - - *Letters in crayon, one to a hook, in the order in which they came. The empty hooks have been dusted.*
+  say kate thoughtful He *kept* them.
+  say papa_joss - What did you think that I'd do with them, little storm? Plant them?

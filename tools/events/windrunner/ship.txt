@@ -1,11 +1,12 @@
 // The Windrunner: her wheel, the way ashore, and what is on deck and below.
-// The dial `ship_at` says where she lies: 1 is Verbena Cay, 0 and 2 are Port Brass, 3 is Mistwood Isle.
+// The dial `ship_at` says where she lies: 1 is Verbena Cay, 0 and 2 are Port Brass, 3 is Mistwood Isle, 4 is Crownhaven Atoll.
 
 event helm
 on look map_windrunner_deck helm
   chart stay
   if dial:ship_at=1 verbena
   if dial:ship_at=3 mistwood
+  if dial:ship_at=4 crownhaven
   say corin neutral Port Brass. Mags'll be on the dock already, counting planks.
   call ashore
   end
@@ -22,12 +23,23 @@ on look map_windrunner_deck helm
   label again
   say ellie neutral Black sand. We can put the gangway straight down on it.
   call ashore
+  end
+  label crownhaven
+  if crownhaven_reached royal
+  say - - *Coral slides past below the keel, green and rose and gold, close enough to touch. Something large scrapes along it, and it is not the ship that says "ow".*
+  say corin crooked_grin No deep ship's been in here since the spring. Look at them all on the wall. They think we're a *ghost*.
+  call ashore
+  end
+  label royal
+  say levi big_grin Home! It's the one with the flowers on it! Mind the third bollard, I dented it when I was six.
+  call ashore
   label stay
 
 event ashore
 on look map_windrunner_deck ashore
   if dial:ship_at=1 verbena
   if dial:ship_at=3 mistwood
+  if dial:ship_at=4 crownhaven
   ask - - *The gangway is down. Gullrest creaks in the wind.*
   option go Go ashore
   option stay Stay aboard
@@ -49,6 +61,13 @@ on look map_windrunner_deck ashore
   label land
   sound step_water
   goto map_mistwood_landing from_ship
+  end
+  label crownhaven
+  ask - - *She lies at the royal quay, between two very clean bollards. Somebody has put down a carpet. It does not quite reach.*
+  option royal Go ashore
+  option stay Stay aboard
+  label royal
+  goto map_kingsreach_harbor from_ship
   end
   label stay
 
@@ -97,7 +116,13 @@ on look map_windrunner_deck windlass
 
 event deck_bucket
 on look map_windrunner_deck bucket
+  if levi_joined prince
   say - - *It is a bucket. PRINCE is written on it, in old paint. Nobody aboard knows why.*
+  end
+  label prince
+  say levi sincere ...It's got my *name* on it.
+  say corin neutral It's had that on it for four years. Dario called it that. He said that every ship ought to have one.
+  say - - *Levi has asked whether he may carry the bucket. He carries it everywhere.*
 
 // ----- The crew, when they do not walk with Ellie -----
 
@@ -144,6 +169,26 @@ if !used:kate_said
 event talk_kate_again
 on talk kate
   say kate neutral I'm on volcano watch. There isn't one yet. That's why somebody has to watch.
+
+event talk_levi
+on talk levi
+if !used:levi_said
+  use levi_said
+  say levi big_grin Little ship, big heart! I've already hit my head on every single part of her!
+
+event talk_levi_again
+on talk levi
+  say levi flexing_smirk Is there anything that wants lifting? An anchor? A piano? Has she got a piano?
+
+event talk_jen
+on talk jen
+if !used:jen_said
+  use jen_said
+  say jen neutral I have corrected your chart. Only in pencil. There were three islands too many, and one that was a gravy stain.
+
+event talk_jen_again
+on talk jen
+  say jen hidden_smile He is going to sing in a moment. One can tell by the shoulders. ...I'm not going anywhere.
 
 event talk_champ
 on talk champ
@@ -215,3 +260,11 @@ event cabin_chest
 on look map_windrunner_cabin sea_chest
   say - - *It is locked. "D. and C." is burned into the lid, in crooked letters.*
   say ellie neutral It isn't ours to open.
+
+event cabin_nine
+on enter map_windrunner_cabin
+if levi_joined,jen_joined
+once
+  say tessa determined Right! New list! Jen gets the bunk by the lamp. Levi gets the floor, because he broke the bunk.
+  say levi flustered I only *sat* on it.
+  say jen neutral It was a very old bunk. I heard it give notice.

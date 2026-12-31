@@ -479,6 +479,23 @@ on talk villager_e
 
 // ----- Gullrest -----
 
+event mags_prow
+on talk mags_bellamy
+if ship_storm_prow,!used:mags_prow
+  use mags_prow
+  say mags_bellamy - What have you put on the *front* of her? It's *glass!* ...No, it isn't, is it. It's humming. Hello, you.
+  say mags_bellamy - He used to say that he'd take her through a storm one day, and come out at the other end with his hat on. She's built for it, too. I never told him so. He'd have *gone*.
+  say corin neutral We'll come out at the other end, Mags.
+  say mags_bellamy - I know you will, love. I'd just like it if you said it as though you'd *thought* about it.
+
+event mags_keel
+on talk mags_bellamy
+if crownhaven_reached,!used:mags_keel
+  use mags_keel
+  say mags_bellamy - You took her over the Crown Reef. I had to sit down. I was already sitting down, so I got up first.
+  say mags_bellamy - Turn her a bit. Hm. Not a scratch. That's a better keel than I'd have made, and I'll thank you not to repeat that.
+  say mags_bellamy - I've put a plant in the berth, so that it doesn't look so empty. When she's in I have to move it. It's no trouble.
+
 event mags_ship
 on talk mags_bellamy
 if windrunner_gained,map:map_bellamy_yard
@@ -532,6 +549,29 @@ event perpetua
 on talk npc_figurehead
   say - - *Saint Perpetua looks out over the boardwalk with great patience. Somebody has painted her crown this spring.*
   say champ head_tilt *Champ sits down in front of her and waits for a pat. He has waited longer for less.*
+
+event dogwatch_varek
+on talk npc_dogwatch
+if varek_named,!used:dogwatch_told
+  use dogwatch_told
+  say npc_dogwatch - You've got a name for him now. It's in how you all came through the door. Sit. This one's not on the slate.
+  say npc_dogwatch - Varek. I signed on with him. Six years back, after a winter that I won't tell you about. I was so *tired*, you see. Every day, all those things to decide. And every one of them wrong.
+  say npc_dogwatch - And there's this man, with a voice like a harbor, and he says: you needn't choose any more. I'll do it. You may put it down now.
+  say ellie worried Was he lying?
+  say npc_dogwatch - He's not lying, the Admiral. That's the trouble. It *is* quiet.
+  wait 1.0
+  say tessa neutral Why did you leave?
+  say npc_dogwatch - Someone was singing in the galley. Badly. And nobody told him to stop, and nobody joined in. I stood there with my mouth open and I couldn't think which I wanted. So I got off at the next port, before I'd forgotten that there *was* a which.
+  say - - *He stirs. The tune that he hums has a great many verses.*
+  say npc_dogwatch - You. The one by the door, with the coin. It's stew or it's soup. You pick, I don't.
+  say corin guarded ...Soup.
+  say npc_dogwatch - Good lad. Hard, isn't it?
+
+event dogwatch_after
+on talk npc_dogwatch
+if used:dogwatch_told
+  say npc_dogwatch - If you meet them, the ones with the badges, don't you be hard on them. There's not one that's wicked. They're only tired.
+  call dogwatch_stew
 
 event dogwatch_ship
 on talk npc_dogwatch

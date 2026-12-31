@@ -1,0 +1,15 @@
+// Kate's letters home: one from every port, for the rack that Papa Joss has made. He reads them in mistwood_isle/letters.txt.
+
+event letter_lantern_cove
+on look map_lantern_cove post_box
+if kate_joined,!used:letter_lantern_cove
+  say - - *A post box, brass and red. Kate has had a pencil behind her ear since breakfast.*
+  say kate thoughtful "Dear Papa Joss. This is where Ellie lives. It smells of fish and buns. Her gran measured me with a *spoon* and said that I'd do."
+  say kate neutral "There isn't a volcano, so they have to make do with a lighthouse. I told them that I was sorry."
+  say kate eyes_shut_laugh "Love, Kate. P.S. Champ has been here and says that he agrees." That's not a paw. It's a *signature*.
+  use letter_lantern_cove
+  say - - *Down it goes. One can hear it land on the others.*
+
+event post_box_cove
+on look map_lantern_cove post_box
+  say - - *The post box of Lantern Cove. It is emptied on Tuesdays, by whoever remembers.*

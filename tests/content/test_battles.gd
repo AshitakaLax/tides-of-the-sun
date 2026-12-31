@@ -16,6 +16,9 @@ const THREE: PackedStringArray = ["ellie", "champ", "sophie"]
 const FOUR: PackedStringArray = ["ellie", "champ", "sophie", "caelen"]
 const WITH_KATE: PackedStringArray = ["ellie", "sophie", "caelen", "kate"]
 const CHILDREN: PackedStringArray = ["ellie", "caelen", "tessa", "corin"]
+## Whoever has just joined wants to be seen.
+const NEW: PackedStringArray = ["ellie", "caelen", "levi", "jen"]
+const MIXED: PackedStringArray = ["ellie", "kate", "levi", "jen"]
 
 ## Encounter, who is there, their level.
 const FIGHTS: Array[Array] = [
@@ -50,11 +53,25 @@ const FIGHTS: Array[Array] = [
 	["enc_mw_05", ["kate", "champ", "tessa"], 12],
 	["enc_mw_06", WITH_KATE, 13],
 	["enc_mw_06", FOUR, 13],
+	["enc_ch_01", FOUR, 17],
+	["enc_ch_01", NEW, 17],
+	["enc_ch_02", FOUR, 17],
+	["enc_ch_02", NEW, 17],
+	["enc_ch_03", FOUR, 18],
+	["enc_ch_03", NEW, 18],
+	["enc_ch_04", FOUR, 18],
+	["enc_ch_04", MIXED, 18],
+	["enc_ch_05", FOUR, 18],
+	["enc_ch_05", MIXED, 18],
+	["enc_ch_06", FOUR, 18],
+	["enc_ch_06", NEW, 18],
 ]
 ## Quest, step, level.
 const QUEST_FIGHTS: Array[Array] = [
 	["sq_runaway_shell_bots", 4, 4],
 	["sq_missing_bone_cracker", 4, 4],
+	["sq_tangled_aqueduct", 3, 20],
+	["sq_rogue_blueprint", 4, 20],
 ]
 ## Boss, who is there, their level without any quest, and with the quests open by then.
 const BOSSES: Array[Array] = [
@@ -66,6 +83,8 @@ const BOSSES: Array[Array] = [
 	["boss_crane_colossus", FOUR, 8, 9],
 	["boss_rootbound_idol", FOUR, 13, 14],
 	["boss_rootbound_idol", WITH_KATE, 13, 14],
+	["boss_warden_prime", MIXED, 19, 21],
+	["boss_warden_prime", NEW, 18, 20],
 ]
 
 
@@ -151,6 +170,18 @@ func test_levels_on_the_way() -> void:
 		for id: String in ["enc_mw_04", "enc_mw_05"]:
 			_fight(party, id)
 		check(party.member("ellie").level in [13, 14], "Ellie meets the Idol at level 13 or 14, not %d" % party.member("ellie").level)
+		_beat(party, "boss_rootbound_idol")
+		if with_quests:
+			for id: String in ["sq_raptor_babysitter", "sq_echoes_of_the_tide_lock"]:
+				party.gain_xp(Balance.quest_xp(Content.quest(id).recommended_level))
+		print(party.member("ellie").level)
+		party.gain_beat_xp()
+		party.join("levi")
+		party.join("jen")
+		print(party.member("ellie").level, " ", party.member("levi").level, " ", party.member("jen").level)
+		for id: String in ["enc_ch_02", "enc_ch_03", "enc_ch_04", "enc_ch_05", "enc_ch_06"]:
+			_fight(party, id)
+			print(id, " ", party.member("ellie").level)
 
 
 ## A boss and the story beat it ends.

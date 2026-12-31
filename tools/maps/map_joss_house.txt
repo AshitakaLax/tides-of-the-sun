@@ -52,7 +52,11 @@ prop counter 8 4 1 1 story_chair_front
 flat drawing_212_art 10 1 2 2 drawing_212
 look drawing_212 10 2 2 1
 chest ch_fh_01 11 3
-flat rack_art 12 1 2 2 letter_rack:empty
+flat rack_art 12 1 2 2 letter_rack:empty if=!dial:letters>=1
+flat rack_art_1 12 1 2 2 letter_rack:one if=dial:letters=1
+flat rack_art_2 12 1 2 2 letter_rack:two if=dial:letters=2
+flat rack_art_3 12 1 2 2 letter_rack:three if=dial:letters=3
+flat rack_art_4 12 1 2 2 letter_rack:four if=dial:letters=4
 look letter_rack 12 2 2 1
 flat marks_art 14 1 1 2 height_marks
 look height_marks 14 2 1 1
