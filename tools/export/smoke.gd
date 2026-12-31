@@ -101,10 +101,10 @@ func _play(session: Node) -> void:
 	await create_timer(0.3).timeout
 	var overlay := world.get("overlay") as Node
 	_check(overlay.get_child_count() == 1, "the menu opens")
-	for page: String in ["gear", "status", "journal", "options"]:
+	for page: String in ["items", "party", "gear", "status", "journal", "options"]:
 		overlay.get_child(0).call("show_page", page)
 		await process_frame
-	for place: PackedStringArray in [["enc_vc_01", "verbena_shallows"], ["enc_mw_02", "mistwood_trail"]] as Array[PackedStringArray]:
+	for place: PackedStringArray in [["enc_vc_01", "verbena_shallows"], ["enc_mw_02", "mistwood_trail"], ["enc_ch_04", "vault_ring"]] as Array[PackedStringArray]:
 		var battle := (load("res://scenes/battle/battle_screen.tscn") as PackedScene).instantiate()
 		root.add_child(battle)
 		battle.call("start", load("res://data/encounters/%s.tres" % place[0]).get("groups"), {"background": place[1]})
@@ -130,9 +130,9 @@ func _tour(session: Node, world: Node) -> void:
 		await process_frame
 		_check(session.get("map") == file.get_basename(), file + " opens")
 		count += 1
-	_check(count > 50, "only %d maps are in the export" % count)
+	_check(count > 70, "only %d maps are in the export" % count)
 	print("maps: %d opened" % count)
-	for scene: String in ["race/race_screen", "ship/chart_screen", "ship/sailing_screen", "ui/bell_pad"]:
+	for scene: String in ["race/race_screen", "ship/chart_screen", "ship/sailing_screen", "ui/bell_pad", "ui/keypad"]:
 		var screen := (load("res://scenes/%s.tscn" % scene) as PackedScene).instantiate()
 		root.add_child(screen)
 		if screen.has_method("pick"):
