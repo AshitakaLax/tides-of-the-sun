@@ -1,0 +1,498 @@
+// Signs, furniture and small discoveries in Glasswater. On the night of the red lantern Corin is out here alone,
+// so nobody else speaks in these texts unless a line has checked it.
+
+// ----- The walks ---------------------------------------------------------------------------
+
+event glass_gate_night
+on look map_glasswater causeway_gate
+  say - - *A brass chain hangs across the way to the Causeway. "Until morning," says a tag. "Whenever that is."*
+
+event glass_inn_door
+on look map_glasswater inn_door
+  say - - *The Warm Beaker. It is the only door in Glasswater with a light above it, all night. "In case," says the sign.*
+
+event glass_workshop_door
+on look map_glasswater workshop_door
+if !jen_saw_corin
+  say - - *A workshop at the end of the pier. The boards in front of it are grey. The place for a name on the door is empty.*
+
+event glass_workshop_door_after
+on look map_glasswater workshop_door
+  say - - *The workshop with no name is locked. Vesper has hung a tag on the door: "One beacon, burned out. Good."*
+
+event glass_vault_door
+on look map_glasswater test_vault_door
+  say - - *The test vault. "Kindly explode inside," says the sign. It was put up after they had been exploding in front of it.*
+
+event glass_observatory
+on look map_glasswater observatory_door
+  say - - *"The observatory. Open from dusk." Below it, in pencil: "By day we do not observe anything. We have tried."*
+
+event glass_greenhouse
+on look map_glasswater greenhouse_door
+  say - - *The greenhouse is full. A palm has gone out through the roof. "Please go round," says a note. It is addressed to the palm.*
+
+event glass_lab
+on look map_glasswater lab_door
+if party:jen,!sq_rogue_blueprint_done
+  say - - *A small laboratory. "Out to lunch," says a sign.*
+  say jen neutral It has said that since I was twelve.
+
+event glass_lab_lunch
+on look map_glasswater lab_door
+if sq_rogue_blueprint_done
+  say - - *"Out to lunch," says the sign on the laboratory. Lunch is on the roof. It landed there on its first flight.*
+
+event glass_lab_other
+on look map_glasswater lab_door
+  say - - *A small laboratory. "Out to lunch," says a sign.*
+
+event glass_stuck_tram
+on look map_glasswater stuck_tram
+  say - - *The other tram has stopped in its shed. On a slate in the window somebody has written "We are still here", and has drawn a cake.*
+
+event glass_slow_glass
+on look map_glasswater slow_glass
+if !core_crownhaven_awake
+  say - - *The Slow Glass, the pride of the city. Its sand stands still, halfway. Everybody who goes by taps on it once.*
+
+event glass_slow_glass_after
+on look map_glasswater slow_glass
+  say - - *The Slow Glass. The sand in it runs upward. It takes a hundred years, and then somebody is allowed to turn it over.*
+
+event glass_counter
+on look map_glasswater counter
+  say - - *Drawers, from the floor to the edge. SCREWS. SCREWS, SAD. SPRINGS. DO NOT. One of them has never quite shut.*
+
+event glass_blackboard
+on look map_glasswater blackboard_wheels
+  say - - *Two large wheels and a very small one, in chalk. "Without the small one," it says beside them, "nothing."*
+  if red_night night
+  if party:kate kate
+  end
+  label kate
+  say kate neutral I *like* this blackboard.
+  end
+  label night
+  say corin neutral Hm.
+
+event glass_question
+on look map_glasswater chalk_question
+  say - - *Somebody has worked out a sum on the ground, round and round, inward. In the middle there is a question mark. It has been underlined.*
+
+event glass_chalk_window
+on look map_glasswater chalk_window
+  say - - *The sum began on the blackboard. Then it went over the frame, across the wall and on to this window. The answer must be on the inside.*
+
+event glass_chalk_rail
+on look map_glasswater chalk_rail
+  say - - *Numbers, along the whole handrail. One can follow them with one's hand. At the end it says "carry on", and the rail stops.*
+
+event glass_tea_trolley
+on look map_glasswater tea_trolley
+  say - - *One pot and nine cups. Unit Nine counted the visitors, and then went and fetched one more cup, very slowly.*
+
+event glass_shelf
+on look map_glasswater beacon_shelf
+if red_night
+  say - - *Fourteen dark beacons, each on its hook. The fifteenth hook has only a tag on it.*
+  say corin guarded *Corin looks at the tag. He does not touch it.*
+
+event glass_shelf_day
+on look map_glasswater beacon_shelf
+  say - - *Fourteen beacons with a wheel and a struck-out eye, each on its hook, each with a tag. The fifteenth hook has only the tag.*
+  say - - *"Walks," it says.*
+
+event glass_table
+on look map_glasswater table_1
+  say - - *A drawing, and on it a cup of cold coffee. The ring that the cup has made has been worked into the plan.*
+
+event glass_table_two
+on look map_glasswater table_2
+  say - - *Three cups of cold coffee, and a note: "The left one is from today." It does not say when today was.*
+
+event glass_table_three
+on look map_glasswater table_3
+  say - - *A machine for stirring coffee. It is finished, and it works. Nobody has remembered to put any coffee in.*
+
+event glass_star_table
+on look map_glasswater star_table
+  say - - *A map of the stars. One of them has been given a name, "Mother", and beside that, "please do not correct this".*
+
+event glass_scorch
+on look map_glasswater scorch
+  say - - *A black star on the deck, four paces wide. Somebody has put a little brass plate next to it, with a date and "Bravo".*
+
+event glass_applause
+on look map_glasswater applause_sign
+  say - - *A sign with lamps in it. When it is lit, it says APPLAUSE. It has a second setting: CAKE.*
+
+event glass_cake
+on look map_glasswater cake
+  say - - *"To Pim, for the smoke." One slice is missing. The cake is only for failures, and they are not strict about it.*
+
+event glass_coil
+on look map_glasswater spark_coil
+  say - - *A coil that makes sparks. "What is it for?" says a slip of paper. The answer has been written below it: "Look at it."*
+
+event glass_bubbles
+on look map_glasswater bubble_machine
+  say - - *A machine for making soap bubbles that last. One of them has been here since spring. It has a name.*
+
+event glass_kite
+on look map_glasswater kite_winch
+  say - - *A winch with two miles of string on it. At the other end there is a kite. Nobody has seen it for a year, but it still pulls.*
+
+event glass_telescope
+on look map_glasswater telescope
+  say - - *A telescope for the stars. By day it is turned on the window of the bakery in Kingsreach.*
+
+event glass_sea_telescope
+on look map_glasswater sea_telescope
+if ship_storm_prow
+  say - - *Through the glass one can see the south. The clouds stand there like a wall, from one end to the other, and they do not move.*
+
+event glass_sea_telescope_before
+on look map_glasswater sea_telescope
+  say - - *A telescope for the sea. Somebody has scratched a line on the rim, and beside it, "The storm was here on Monday".*
+
+event glass_gull
+on look map_glasswater gull
+  say - - *A gull with a small number on its leg. It takes part in an experiment. It believes that it is in charge of it, and that may be so.*
+
+event glass_octopus_night
+on look map_glasswater octopus_tank
+if red_night
+  say - - *The octopus is asleep. It has all eight arms wrapped round a pile of examination papers.*
+
+event glass_octopus
+on look map_glasswater octopus_tank
+  say - - *An octopus. It looks at the visitors, thinks for a moment, and holds a slip against the glass. It has given them an F.*
+  if party:levi levi
+  end
+  label levi
+  say levi flustered What was the *question?*
+
+event glass_warning_arms
+on look map_glasswater warning_arms
+  say - - *"Do not shake hands with the octopus. It takes too long."*
+
+event glass_warning_splash
+on look map_glasswater warning_splash
+  say - - *"You may get wet." Behind it stands a rack with umbrellas. All the umbrellas have holes in them, for the view.*
+
+event glass_warning_bang
+on look map_glasswater warning_bang
+  say - - *"BANG." It is not quite clear whether this is a warning or a timetable.*
+
+event glass_warning_hush
+on look map_glasswater warning_hush
+  say - - *"Quiet, please. The astronomers are asleep. They were up all night, being right."*
+
+event glass_last_bench
+on look map_glasswater last_bench
+  if red_night night
+  say - - *The last bench before the long pier. Nobody ever goes farther. There is nothing to work on out there.*
+  end
+  label night
+  say - - *The last bench before the long pier. One could sit down here. One could also just stay.*
+
+event glass_study_bench
+on look map_glasswater study_bench
+  say - - *A bench beside Jen's door. "For people who are thinking of knocking," it says on it, in her handwriting.*
+
+event glass_deck_bench
+on look map_glasswater deck_bench
+  say - - *A bench with a good view of whatever goes wrong next.*
+
+// ----- Jen's study -------------------------------------------------------------------------
+
+event study_books
+on look map_jens_study book_wall
+  say - - *Books up to the ceiling, sorted by color. "By subject would be simpler," says a card, "but I would never come across anything."*
+
+event study_books_two
+on look map_jens_study book_wall_2
+if party:kate
+  say kate amazed The *dinosaurs* are in with the green ones!
+  say jen hidden_smile Where would you have put them?
+
+event study_books_two_other
+on look map_jens_study book_wall_2
+  say - - *From blue to green. At the end stands one very thin book in pink. It has no title. It has been read more than all the others.*
+
+event study_clock
+on look map_jens_study tide_clock
+  say - - *A clock that shows the tide. It has a hand for "now", one for "soon", and one that is only for the moon.*
+
+event study_window
+on look map_jens_study study_window
+  say - - *The lagoon, and over there the white arches, and behind them the red roofs. She has seen the palace from here for eight months.*
+
+event study_weed
+on look map_jens_study weed
+  say - - *A small pink flower, in a laboratory glass. "Weed," says the label. The water is fresh.*
+
+event study_work_table
+on look map_jens_study work_table
+if relay_built
+  say - - *The table is empty and wiped clean. There is one burned ring in the middle. She has drawn a frame round it and written the date.*
+
+event study_work_table_before
+on look map_jens_study work_table
+  say - - *A plan in blue, with five sockets in a ring. In the corner it says "for whom?", and the answer has been left open.*
+
+event study_orrery
+on look map_jens_study orrery
+  say - - *Little worlds go round a crystal. One of them is always a bit late, and the others have been set so that they wait for it.*
+
+event study_globe
+on look map_jens_study globe
+  say - - *The archipelago on a globe. The rest of it is blue. "I assume," says a note, right at the bottom.*
+
+event study_drawer
+on look map_jens_study untidy_drawer
+if party:jen
+  say jen regretful That drawer is not to be opened.
+  say - - *It is the only thing in the whole room that is not straight.*
+
+event study_drawer_other
+on look map_jens_study untidy_drawer
+  say - - *One drawer that does not shut. It is the only thing in the whole room that is not straight.*
+
+event study_bed
+on look map_jens_study bed
+  say - - *The bed has been made, and then papers have been laid out on it, in rows. Nobody has slept here for some time. The papers have.*
+
+event study_glyphs
+on look map_jens_study glyph_case
+  say - - *An old tablet, broken in two. Red threads go from sign to sign, and on each hangs a slip. "Rain?" "Rain." "No. *Us*."*
+
+event study_coffee
+on look map_jens_study cold_coffee
+  say - - *Seven cups of cold coffee in a row, one for each day of the week. All of them are labeled.*
+
+event study_easel
+on look map_jens_study map_easel
+if core_crownhaven_awake
+  say - - *A map of the islands, with a red mark for every place that has gone grey. Four of the marks have been rubbed out again.*
+
+event study_easel_before
+on look map_jens_study map_easel
+  say - - *A map of the islands, with a red mark for every place that has gone grey. They start in the north, and they come closer.*
+
+event study_desk
+on look map_jens_study writing_desk
+  say - - *An open notebook. "Question: is it possible to be right and to be listened to?" The rest of the page is empty.*
+
+// ----- The Warm Beaker ---------------------------------------------------------------------
+
+event beaker_soups
+on look map_beaker_inn soup_flasks
+  say - - *Five soups, over five small flames, in five flasks. One of them is blue. Osei says that it is the blue one.*
+
+event beaker_menu
+on look map_beaker_inn menu
+  say - - *"Carrot + onion + time > soup." It has been proved, on the back.*
+
+event beaker_plates
+on look map_beaker_inn plate_rack
+  say - - *The rack for the plates is half empty. A slate hangs on it. "Plates," it says. "Minus fourteen."*
+
+event beaker_plate_box
+on look map_beaker_inn plate_box
+  say - - *A box, marked PLATES. In it there is one fork.*
+
+event beaker_chart
+on look map_beaker_inn coffee_chart
+  say - - *A chart of how much coffee the city drinks. The line leaves the paper after a week. It goes on along the wall.*
+
+event beaker_stand_bed
+on look map_beaker_inn stand_bed_1
+  say - - *A bed for sleeping upright, with a strap. A man is asleep in it. He is still holding his mug quite straight.*
+
+event beaker_stand_bed_free
+on look map_beaker_inn stand_bed_2
+  say - - *A bed for sleeping upright. "For people who only want to rest their eyes," says the sign.*
+
+event beaker_fall_bed
+on look map_beaker_inn fall_bed_1
+  say - - *A bed that stands exactly where one comes in and has had enough. "FALL HERE," says an arrow.*
+
+event beaker_fall_bed_taken
+on look map_beaker_inn fall_bed_2
+  say - - *Somebody has fallen here. The boots are still on. Osei has put a blanket over the rest.*
+
+event beaker_stove
+on look map_beaker_inn stove
+  say - - *A pot that is never empty, and beside it one covered bowl, kept warm. It is for whoever comes in last.*
+
+event beaker_counter
+on look map_beaker_inn counter
+  say - - *The counter is an old laboratory bench. There is a burn on it in the shape of a hand, and next to that one in the shape of a sandwich.*
+
+event beaker_still
+on look map_beaker_inn coffee_still
+  say - - *Glass tubes, right round the corner and back again. At the end of them a drop of coffee falls into a cup. It is always the same cup.*
+
+event beaker_lab_table
+on look map_beaker_inn lab_table
+  say - - *A bowl and a flask, side by side, both of them steaming. "One of these is lunch," says a slip. It does not go on.*
+
+event beaker_sleeper
+on look map_beaker_inn sleeper
+  say - - *She has fallen asleep on her drawing, and holds up her cup with one arm, so that it does not make a ring.*
+
+event beaker_chalk
+on look map_beaker_inn chalk
+  say - - *A sum on the floor. Everybody has swept around it for a year. It is not finished, and one does not interrupt people.*
+
+// ----- The test vault ----------------------------------------------------------------------
+
+event vault_helmets
+on look map_test_vault helmet_rack
+  say - - *Helmets for visitors. One is dented. One is as small as an egg cup, and it is dented too.*
+
+event vault_buckets
+on look map_test_vault fire_buckets
+  say - - *Three buckets: sand, water, confetti. The one with the confetti is almost empty.*
+
+event vault_jack
+on look map_test_vault door_jack
+  say - - *An iron post holds the shutter up. It has a blue ribbon round it. "CAELEN," says the plate. "Load: one pier."*
+
+event vault_keypad_inside
+on look map_test_vault keypad
+  say - - *The same keypad, seen from the inside. It is a good deal more talkative from here. It hums.*
+
+event vault_bang
+on look map_test_vault sign_bang
+  say - - *"MIND THE BANG." The bang seems to have minded the sign. One corner is missing.*
+
+event vault_track
+on look map_test_vault test_track
+if !core_crownhaven_awake
+  say - - *A straw man sits on a sled and waits for the power. He has been about to be very brave for three weeks.*
+
+event vault_track_after
+on look map_test_vault test_track
+  say - - *A straw man on a sled goes from left to right, and then from right to left. He has done this four hundred times, and he still looks surprised.*
+
+event vault_target
+on look map_test_vault target
+  say - - *A target. Every hole is beside it. "Consistent," somebody has noted, and has given it a gold star.*
+
+event vault_egg_window
+on look map_test_vault egg_window
+  say - - *A room that has burned out completely. In the middle of it stands an egg cup, and in it an egg. It is boiled. Otherwise it is fine.*
+
+event vault_duck
+on look map_test_vault sign_duck
+  say - - *"PLEASE DUCK." The dent beside it is at the height of a prince.*
+
+event vault_launcher
+on look map_test_vault plate_launcher
+  say - - *A machine that throws plates. They say "The Warm Beaker" on the back. That makes fourteen.*
+
+event vault_dummy
+on look map_test_vault dummy
+  say - - *A man of straw, with a clipboard round his neck. "How do you feel?" it asks. Somebody has ticked "fine". It has been ticked eleven times.*
+
+event vault_dummy_two
+on look map_test_vault dummy_2
+  say - - *A second man of straw. He leans on the wall, and he has not been told anything.*
+
+event vault_parts
+on look map_test_vault parts_bench
+  say - - *Springs, a scorched glove, and an egg with a bandage on. It got well again. It is a very good story, and it is all in the notes.*
+
+event vault_gauges
+on look map_test_vault gauges
+  say - - *Two dials. One goes from HM to AHA. The other goes from OH to OH NO.*
+
+event vault_shaft
+on look map_test_vault drop_shaft
+  say - - *A shaft, a long way down, and at the bottom of it a mattress. On the mattress lie eleven eggs. All of them are whole.*
+
+event vault_crane
+on look map_test_vault egg_crane
+  say - - *The twelfth egg. It has a parachute. It has been waiting for a while, and it looks composed.*
+
+event vault_cake
+on look map_test_vault sorry_cake
+  say - - *A cake. "Better luck next time," it says in icing. Under that, in different icing: "This WAS next time."*
+
+event vault_dent
+on look map_test_vault padded_dent
+  say - - *A dent in the wall, exactly the shape of a hover-cart. Somebody has padded it, for the next time.*
+
+event vault_sorry
+on look map_test_vault sign_sorry
+  say - - *"SO SORRY THANK YOU." It hangs on the wall that has been hit most often. It is addressed to the wall.*
+
+event vault_days
+on look map_test_vault day_counter
+  say - - *"Days without an incident: 00." The second zero is new. They had once hoped to need two figures.*
+
+event vault_crate
+on look map_test_vault heavy_crate
+if party:levi
+  say - - *A crate, as high as the ceiling. "DO NOT LIFT," it says, "you can't."*
+  say levi big_grin Oh, now that's just *rude*.
+  effect heavy_lift 9 13
+  sound stone_lift
+  shake 0.4
+  fade out 0.3
+  use heavy_crate
+  fade in 0.3
+  say - - *There is an alcove behind it. Levi has turned the crate round, so that one cannot see the writing any more.*
+
+event vault_crate_other
+on look map_test_vault heavy_crate
+  say - - *A crate, as high as the ceiling. "DO NOT LIFT," it says, "you can't." One would have to know a prince.*
+
+event vault_cart
+on look map_test_vault hover_cart_parked
+  say - - *The hover-cart. It is parked very neatly between the lines, like somebody who knows that he should not be here.*
+
+event vault_lunch
+on look map_test_vault lunch_box
+  say - - *The lunch. It is best to stand on the other side of it.*
+
+event vault_blueprint
+on look map_test_vault blueprint
+  say - - *The only blueprint of the only hover-cart. In the margin it says "Sorry, sorry, sorry", and then a really brilliant idea.*
+
+// ----- The empty workshop ------------------------------------------------------------------
+
+event workshop_hooks
+on look map_empty_workshop tool_hooks
+  say - - *Somebody has painted the outline of every tool on the wall, so that it finds its way back to its place. There is no tool here any more.*
+
+event workshop_window
+on look map_empty_workshop black_window
+  say - - *A window on to the water. There is nothing in it but the dark, and whoever is looking.*
+
+event workshop_calendar
+on look map_empty_workshop calendar
+  say - - *A calendar. The days are crossed out, one after the other, up to the ninth of a month in spring. Then they stop.*
+
+event workshop_stove
+on look map_empty_workshop cold_stove
+  say - - *Cold ash. The kettle on it is still full. Somebody was going to make tea.*
+
+event workshop_plant
+on look map_empty_workshop dry_plant
+  say - - *A plant in a pot, quite dry. It has grown all the way to the window, and that was as far as it could go.*
+
+event workshop_bench
+on look map_empty_workshop bare_bench
+  say - - *A bench, thick with dust, but for one clean square. Something has stood here, not long ago.*
+
+event workshop_chair
+on look map_empty_workshop sheeted_chair
+  say - - *A chair under a cloth. Somebody meant to come back, and wanted to find it clean.*
+
+event workshop_crate
+on look map_empty_workshop beacon_crate
+  say - - *An empty crate. An hourglass and the number 4 are stamped on it. That is Vesper's shelf.*

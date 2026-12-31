@@ -215,7 +215,7 @@ if !core_crownhaven_awake
   label leave
   end
   label talk
-  say npc_dame_orla - That everybody upstairs is worn out, that the lamps aren't coming back by themselves, and that you've got a button missing. Eat something.
+  say npc_dame_orla - That everybody upstairs is worn out. That the lamps aren't coming back by themselves. And that you've got a button missing. Eat something.
   end
   label sleep
   call orla_bed

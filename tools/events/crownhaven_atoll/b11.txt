@@ -219,7 +219,7 @@ on call
   music mus_crownhaven_stone
   fade in 0.6
   look jen ellie
-  say jen focused I have warned this court for eight months that the core is being drained. It lies in a vault under the Causeway. It can only be reached with a ship that comes over the reef, or by somebody who can read the locks and somebody who can lift them.
+  say jen focused I have warned this court for eight months that the core is being drained. It lies in a vault under the Causeway. It takes somebody who can read the locks, and somebody who can lift them.
   say jen neutral This morning I had one half of one of those. Now I appear to have all of it. I dislike coincidences. I am prepared to make an exception.
   say ellie neutral It's a siphon. We've broken three of them. There's a clamp on the core, and it bites, and... there's always something guarding it.
   say caelen neutral And after that everybody wakes up. Everybody has, so far.
@@ -232,7 +232,7 @@ on call
   say levi sincere ...She'd have said that anyway. She'd have said it *louder*.
   join levi
   tell *Levi* has joined the crew. His *Heavy Lift* raises what even Sophie cannot push.
-  say jen neutral And I shall come because the locks are four hundred years old, and none of you would close them properly behind you.
+  say jen neutral And I shall come, because the locks are four hundred years old. None of you would close them properly behind you.
   join jen
   tell *Jen* has joined the crew. She *decodes* the signs of the old world.
   flag levi_joined
@@ -292,7 +292,7 @@ on enter map_causeway
 if !used:causeway_pillar
 once
   camera 33 8 2.4
-  say - - *White arches, a mile of them, straight across the bluest water in the world. A tram hangs on its cable halfway over, and does not go anywhere. Somebody is asleep in it.*
+  say - - *White arches, a mile of them, straight across the bluest water in the world. A tram has stopped halfway over, and does not go anywhere. Somebody is asleep in it.*
   say levi big_grin The Causeway! I learned to walk on it! I learned to *fall* on it!
   say jen neutral It was built four hundred years ago, for carriages. Since then the two cities have agreed about it on one occasion. That was a Thursday.
   camera_home 1.4

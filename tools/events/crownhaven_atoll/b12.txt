@@ -149,6 +149,7 @@ if !used:lift_rode
   say levi neutral Nine of us. And the dogs. What does it say on that sign?
   say jen neutral "Six persons."
   say caelen startled *Oh.*
+  goto map_vault_ring from_lift
 
 // ----- 2. The Ring -------------------------------------------------------------------------
 
@@ -246,7 +247,7 @@ if !core_crownhaven_awake
 once
   music -
   camera 14 10 2.0
-  say - - *Shelves, up into the dark. Here every ship that ever sailed from the atoll has a drawer, and somebody has kept on putting papers into them until quite lately.*
+  say - - *Shelves, up into the dark. Every ship that ever sailed from the atoll has a drawer here. Papers have been put into them until quite lately.*
   say jen neutral The fleet records. The palace sends them down once a year. I asked twice to see them, and both times I was told that the damp had got in.
   say - - *It is as dry as a biscuit in here.*
   camera_home 1.2
@@ -276,7 +277,7 @@ if !varek_named
   if used:petition_read again
   use petition_read
   say - - *One paper has a drawer to itself. It is addressed to the King.*
-  say jen focused "I ask for one order, for every ship and every sailor, so that there shall never be another night like it. I ask for nothing else." It is dated seventeen years ago.
+  say jen focused "I ask for one order, for every ship and every sailor. There shall never be another night like it. I ask for nothing else." It is dated seventeen years ago.
   say jen neutral And across it, in the King's hand: "No. My friend, no."
   say tessa neutral Who's it from?
   say jen neutral There isn't a name. There's a seal.
@@ -294,7 +295,7 @@ on look map_vault_archive code_terminal
 if !used:archive_code
   sound decode
   effect decode 22 17
-  say jen focused The watch book. Every evening somebody wrote down what the door would ask that night, and what one had to answer.
+  say jen focused The watch book. Every evening somebody wrote down what the door would ask, and what one had to answer.
   say jen neutral "By whose order do you come?" "The harbor's." "By whose order do you come?" "My grandmother's." They seem to have enjoyed themselves.
   say kate eyes_shut_laugh I want to do *that* one!
   say jen neutral And the last evening. The writing is very careful. "By whose order do you come?"
@@ -426,7 +427,7 @@ if !core_crownhaven_awake
   flag kindled_crownhaven
   hide boss_warden_prime
   drain 0 1.0
-  say - - *A light goes up like a held breath let out. It runs along the brass, up the shaft, through the road and out on both sides, and over their heads, a mile long, lamp after lamp after lamp comes on.*
+  say - - *A light goes up like a held breath let out. It runs along the brass, up the shaft and out on both sides. Over their heads, a mile long, lamp after lamp after lamp comes on.*
   say - - *From very far above one can hear a tram bell. And then somebody inside the tram, asking whether they are there yet.*
   say levi speechless ...
   say jen tender It is quite warm.
@@ -446,7 +447,7 @@ if !core_crownhaven_awake
   say jen neutral Because you had your hand on a core when it woke. It has lit something in you, and no siphon can put it out again. The old word is *Kindled*.
   flag kindling_understood
   say levi neutral Then we go up, and we fetch the guard. A hundred of them. Two hundred! And we go after whoever...
-  say jen regretful And then two hundred more people will be standing still, Levi, wherever the Static finds them. It can't be an army.
+  say jen regretful And then two hundred more people will be standing still, wherever the Static finds them. It can't be an army.
   wait 0.8
   say jen neutral It can only be somebody who has been *here*. There are nine of us, if one counts the dogs.
   say caelen gentle_smile One always counts the dogs.

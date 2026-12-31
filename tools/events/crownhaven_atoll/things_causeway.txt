@@ -1,0 +1,303 @@
+// Signs, furniture and small discoveries on the Causeway and in the vault below it. A family of keepers lived
+// down here once, and there was a child: that is what most of the things in the Ring are about.
+
+// ----- The Causeway ------------------------------------------------------------------------
+
+event causeway_stop_west
+on look map_causeway tram_stop_west
+if !core_crownhaven_awake
+  say - - *"Kingsreach side. Next tram:" and then nothing. Somebody has put a chair there.*
+
+event causeway_stop_west_after
+on look map_causeway tram_stop_west
+  say - - *"Kingsreach side." The trams go by overhead with a hum, and everybody in them waves, because one does.*
+
+event causeway_stop_east
+on look map_causeway tram_stop_east
+  say - - *"Glasswater side. The next tram comes when it is ready. We have asked it."*
+
+event causeway_fares
+on look map_causeway fare_board
+  say - - *"Child: one half. Goose: one half. Child with goose: one whole." Both cities have signed it, and so has the goose.*
+
+event causeway_bench_kings
+on look map_causeway bench_kings
+  say - - *A bench made of stone and blue cushions. It has a very good view of the bench opposite.*
+
+event causeway_bench_glass
+on look map_causeway bench_glass
+  say - - *A bench made of brass and green glass. "Improved," says a plate. It wobbles.*
+
+event causeway_telescope
+on look map_causeway telescope
+  say - - *For one mark one can see the other city. Somebody from the other city is looking back.*
+
+event causeway_rod
+on look map_causeway fishing_rod
+  say - - *A fishing rod, wedged between two stones, with a line that goes a very long way down. A bell is tied to it. It has never rung.*
+
+event causeway_drum
+on look map_causeway pillar_drum
+  say - - *A piece of a pillar, as high as a table. It has been used as one. There are crumbs.*
+
+event causeway_border
+on look map_causeway painted_border
+  say - - *A line across the road, blue on one side, green on the other. Each city paints it again in spring, one hand's breadth farther.*
+  say - - *One can see all the old ones. In two hundred years the border has gone nowhere at all.*
+
+event causeway_hopscotch
+on look map_causeway chalk_game
+  say - - *A hopscotch, in chalk. It begins in Kingsreach and ends in Glasswater. Nobody has asked the cities about it.*
+
+event causeway_stuck_tram
+on look map_causeway stuck_tram
+  say - - *The tram has stopped in the middle of the bridge. A card stands in the window: "Eleven of us. We are playing cards. Hugo is cheating."*
+
+event causeway_signs
+on look map_causeway old_signs
+if party:jen
+  say - - *Signs of the old world, on a pillar.*
+  say jen neutral "Mind the step." There is no step. There may have been one four hundred years ago. I still lift my foot.
+
+event causeway_halves
+on look map_causeway two_halves
+  say - - *Brass, let into the stone. Anchors on the left, hourglasses on the right. In the middle an anchor and an hourglass have been set back to back.*
+
+event causeway_island
+on look map_causeway small_island
+  say - - *Far below there is an island with one palm, one hut and one boat. Somebody is standing beside the hut and shaking out a cloth.*
+
+event causeway_storm_wheel
+on look map_causeway storm_wheel
+  say - - *A gate against storms. It has two locks. The blue key hangs in one city and the green key in the other, so that nobody can shut it alone.*
+
+event causeway_pennants
+on look map_causeway glass_pennants
+  say - - *Pennants made of green glass. When the wind blows they ring, always the same three notes. They were tuned to a kettle.*
+
+// ----- The Lift Hall -----------------------------------------------------------------------
+
+event lift_window
+on look map_vault_lift small_window
+  say - - *A thick round window. A fish as flat as a plate comes and looks in. It does not seem to be impressed.*
+
+event lift_watchman
+on look map_vault_lift sleeping_watchman
+if party:jen,!core_crownhaven_awake
+  say - - *A machine is sitting in a niche with its hands in its lap. Its lamp glows very faintly, about once a minute.*
+  say jen neutral It isn't broken. It's off duty. There *is* a difference, and I am glad that somebody thought of it.
+
+event lift_watchman_after
+on look map_vault_lift sleeping_watchman
+  say - - *The old watchman in his niche. His lamp glows, and goes out, and glows. It is the slowest snoring in the world.*
+
+event lift_map
+on look map_vault_lift map_of_the_ring
+  say - - *A map in the stone: a ring, and in the ring a small round room. The doors on it have the colors of their desks.*
+  say - - *Sun, fish, star and moon. A small hand has scratched in a fifth sign. It is a cat.*
+
+event lift_bench
+on look map_vault_lift guard_bench
+  say - - *A bench for the watch. The cushion has been mended, with much love and the wrong thread.*
+
+event lift_trunk
+on look map_vault_lift tool_trunk
+  say - - *A trunk full of tools, all of them oiled. On top lies a list. "Things to mend one day." Everything on it has been ticked off.*
+
+event lift_bucket
+on look map_vault_lift drip_bucket
+  say - - *A bucket, exactly below the drop. It has been standing there for four hundred years. It is nearly full.*
+
+event lift_weight
+on look map_vault_lift great_weight
+if !used:lock_weight
+  call b12_weight
+
+// ----- The Ring ----------------------------------------------------------------------------
+
+event ring_watchman
+on look map_vault_ring sleeping_watchman
+  say - - *A second watchman, asleep where he sat down. Beside him stands a cup. It is a doll's cup.*
+
+event ring_tucked_in
+on look map_vault_ring tucked_in_watchman
+  say - - *Somebody has put a checked blanket over this one. It reaches as far as his knees. It was made for somebody much smaller.*
+  if party:sophie sophie
+  end
+  label sophie
+  say sophie soft_eyes *Sophie pulls it up a little at the shoulder.*
+
+event ring_raincoat
+on look map_vault_ring small_raincoat
+  say - - *Two hooks. On the high one hangs a keeper's coat, and on the low one a very small yellow raincoat.*
+  say - - *It never rains here. We are below the sea. She must have insisted.*
+
+event ring_roster
+on look map_vault_ring duty_board
+  say - - *A board for the watch, with little tags. "On duty" is empty. All three tags hang under "Rest".*
+
+event ring_drawing
+on look map_vault_ring childs_drawing
+  say - - *A child's drawing. A big machine and a small person hold hands. Both of them have the same smile.*
+  if party:kate kate
+  end
+  label kate
+  say kate thoughtful She's drawn its hand *right*. That's the hard part. She must have looked at it a lot.
+
+event ring_marks
+on look map_vault_ring height_marks
+  say - - *Marks on the wall. The lower ones go up a little every year. The one at the top is always at the same height, and it has been measured every year as well.*
+
+event ring_bench
+on look map_vault_ring mended_bench
+  say - - *A bench with one new leg. "New" means that it is only three hundred and ninety years old.*
+
+event ring_tea
+on look map_vault_ring tea_for_the_watch
+  say - - *A kettle on a warm plate. It has kept the water hot, for four hundred years, in case somebody came home from the watch.*
+  if party:tessa tessa
+  end
+  label tessa
+  say tessa neutral Is it rude if we have some?
+  say jen tender I think that it would be rude not to.
+  rest
+  say - - *It tastes of nothing at all, and it is the best tea that anybody has had all day.*
+
+event ring_fish
+on look map_vault_ring wooden_fish
+  say - - *A wooden fish on wheels, with a string to pull it by. It has been all the way round the Ring, and more than once. One can see the track.*
+
+event ring_glass_room
+on look map_vault_ring glass_room
+  say - - *A chest, behind glass. One can see it quite well from here. That seems to be the idea.*
+
+event ring_lagoon_window
+on look map_vault_ring lagoon_window
+if !core_crownhaven_awake
+  say - - *The lagoon, from below. High up something long and dark lies on the light. It is the tram.*
+
+event ring_lagoon_window_after
+on look map_vault_ring lagoon_window
+  say - - *The lagoon, from below. High up a small shadow goes over the light from one side to the other, and it hums.*
+
+event ring_second_window
+on look map_vault_ring second_window
+  say - - *A shoal goes by, and in the middle of it swims one fish of quite a different kind. The others are going round it with great care.*
+
+event ring_boat
+on look map_vault_ring sunken_boat
+  say - - *A small rowboat lies on the sand outside. Coral has grown over the bench. Two shrimps are sitting on it, side by side.*
+
+event ring_step
+on look map_vault_ring step_for_small_feet
+  say - - *A stool, just below a window that is much too high for a child. There are two worn places on it, very close together.*
+
+event ring_map
+on look map_vault_ring map_of_the_ring
+  say - - *The map of the Ring. Sun, fish, star and moon. "You are here," it says, and a small hand has added: "so am I".*
+
+event ring_shaft_bench
+on look map_vault_ring bench_at_the_shaft
+  say - - *A bench for people who have walked all the way round and have come back to the same place.*
+
+event ring_bench_below
+on look map_vault_ring bench_below
+  say - - *A bench. On the wall above it one can still read, "Hold somebody's hand on the way down." It means the lift.*
+
+event ring_sign_rest
+on look map_vault_ring sign_rest
+  say - - *A sign without any words: a bench and a cup. "Here one may sit down," it seems to say. It is as large as all the warnings.*
+
+event ring_sign_care
+on look map_vault_ring sign_care
+  say - - *A sign: a tall figure kneels down beside a small one. Jen's lips move, and then she does not translate it.*
+
+event ring_sign_together
+on look map_vault_ring sign_together
+  say - - *A sign: two people, hand in hand. An arrow points into the Ring. "Not alone," it may mean, or only, "This way."*
+
+event ring_sign_keep
+on look map_vault_ring sign_keep
+  say - - *A sign: the crowned anchor, held up by two hands. They are the hands of two different people.*
+
+event ring_trunk
+on look map_vault_ring tool_trunk
+  say - - *A trunk with tools in it, and among the tools a wooden spoon, a skipping rope and one red shoe.*
+
+event ring_bucket
+on look map_vault_ring drip_bucket
+  say - - *A bucket. Something has painted a face on it. It looks glad to have company.*
+
+// ----- The Archive -------------------------------------------------------------------------
+
+event archive_flowers
+on look map_vault_archive fresh_flowers
+  say - - *Flowers, in a jam jar, below all those names. They are not old. Somebody must come down here, and must know another way in.*
+
+event archive_ladder
+on look map_vault_archive rolling_ladder
+  say - - *A ladder on wheels. The highest step has been sat on the most.*
+
+event archive_cards
+on look map_vault_archive card_index
+  say - - *The index. One drawer has been left open, at the letter V. There is a gap where a card was.*
+
+event archive_cart
+on look map_vault_archive book_cart
+  say - - *Log books, on their way back to the shelf. They have been on their way for eleven years.*
+
+event archive_globe
+on look map_vault_archive old_globe
+  say - - *A very old globe with five islands on it. In the south there is a white place. It says "Not here", and then, in another hand, "Look again".*
+
+event archive_book
+on look map_vault_archive open_book
+  say - - *A log book, open. "Fine weather. Everybody well. The cook has made up with the first mate." Somebody has read this page often.*
+
+event archive_cup
+on look map_vault_archive cold_cup
+  say - - *A cup of coffee, stone cold. For once it was not anybody from Glasswater. There is sugar in it.*
+
+event archive_chair
+on look map_vault_archive chair
+  say - - *A reading chair. It has been turned round, so that it faces the wall with the names.*
+
+// ----- The Tide-Well -----------------------------------------------------------------------
+
+event well_siphon
+on look map_vault_core siphon_mark
+if core_crownhaven_awake
+  say - - *Where the clamp was there are four small marks in the glass. They are fading while one looks at them.*
+
+event well_siphon_before
+on look map_vault_core siphon_mark
+  say - - *The clamp hums. On its plate one can see a wheel, and an eye with a cut across it.*
+
+event well_deep
+on look map_vault_core tide_well
+  say - - *The Tide-Well. Down there the water goes up and down with the moon, very slowly, like somebody asleep.*
+
+event well_eyelid
+on look map_vault_core great_eyelid
+if core_crownhaven_awake
+  say - - *The shutters are open. The lagoon looks in, green and gold, and a whole class of small fish has been brought to see the core.*
+
+event well_eyelid_before
+on look map_vault_core great_eyelid
+  say - - *A window as high as a house. Its iron shutters are shut tight, like eyes that do not want to see something.*
+
+event well_stool
+on look map_vault_core tiny_stool
+  say - - *A child's stool, beside the place where the great watchman rests. It is just near enough for somebody to lean on him.*
+
+event well_bench
+on look map_vault_core watch_bench
+  say - - *A bench, with a view of the core. "Sit with it for a while," it says on the back. "It likes that."*
+
+event well_warden
+on look map_vault_core warden_at_rest
+  say - - *Warden Prime, off duty. The light behind its shutters has gone warm and small. As one goes by it opens one of them a little.*
+  if party:jen jen
+  end
+  label jen
+  say jen tender "GOOD NIGHT. MIND THE LIFT."

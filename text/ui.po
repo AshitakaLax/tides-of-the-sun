@@ -76,6 +76,24 @@ msgstr "Keeper with a broom"
 msgid "speaker.villager_m"
 msgstr "Gardener"
 
+msgid "speaker.villager_n"
+msgstr "Palace guard"
+
+msgid "speaker.villager_o"
+msgstr "Boat hand"
+
+msgid "speaker.villager_p"
+msgstr "Tuba player"
+
+msgid "speaker.villager_q"
+msgstr "Lady with a basket"
+
+msgid "speaker.villager_r"
+msgstr "Researcher"
+
+msgid "speaker.villager_s"
+msgstr "Tinkerer"
+
 msgid "speaker.raptor_mother"
 msgstr "Mother"
 

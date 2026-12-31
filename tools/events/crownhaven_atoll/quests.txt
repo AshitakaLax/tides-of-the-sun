@@ -116,7 +116,7 @@ on call
   sound stone_lift
   if used:carried_once short
   use carried_once
-  say levi neutral *Levi puts his arms around four hundred years of glass, and breathes in, and carries it to the alcove like somebody else's baby.*
+  say levi neutral *Levi puts his arms around four hundred years of glass, and breathes in. He carries it to the alcove like somebody else's baby.*
   say jen raised_eyebrow You *can* be careful.
   say levi flustered It's all I'm ever being.
   end
