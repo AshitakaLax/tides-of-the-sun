@@ -17,7 +17,7 @@ from tiles import E, N, NE, NW, PAD, S, SE, SW, T, WEST, Bank, facing, wide
 RAMP, mix = palette.RAMPS, palette.mix
 SAND, REEF, ROCK, TOP, ABYSS, SEA, STONE, BRASS = (RAMP["prism_" + n] for n in ("sand", "reef", "rock", "top", "abyss", "sea", "stone", "brass"))
 ROSE, VIOLET, TEAL, GOLD, ORANGE, LIME, CREAM = (RAMP["deep_" + n] for n in ("rose", "violet", "teal", "gold", "orange", "lime", "cream"))
-KELP, PEARL, BUBBLE = RAMP["kelp"], RAMP["pearl_light"], RAMP["bubble"]
+KELP, PEARL, BUBBLE, DEEP_WELL = RAMP["kelp"], RAMP["pearl_light"], RAMP["bubble"], RAMP["prism_well"]
 FOUR = range(4)
 
 
@@ -337,7 +337,7 @@ def hall_foot(variant: int) -> np.ndarray:
 HALL_FACES, HALL_FEET = [hall_face(v) for v in range(4)], [hall_foot(v) for v in range(6)]
 
 RIPPLES = [([(2, 4, 6, 0)], [(12, 11, 1)]), ([(9, 12, 7, 2)], [(4, 6, 3)]), ([(5, 9, 4, 1), (12, 2, 4, 3)], []), ([(1, 13, 5, 3)], [(10, 5, 0)])]
-WELL = [water("pearl_light", f, *r) for r in RIPPLES for f in FOUR]
+WELL = [water("prism_well", f, *r) for r in RIPPLES for f in FOUR]
 
 
 # Edges of what grew ------------------------------------------------------------------------------------
@@ -587,10 +587,10 @@ def by_well(mask: int, frame: int, number: int) -> np.ndarray:
     img = wide(WELL[frame * 2])
     land = d > 0
     below = pixel.shift(land, 0, 1) | pixel.shift(land, 0, 2) | pixel.shift(land, 0, 3) | pixel.shift(land, 0, 4)
-    pixel.paint(img, (d > -3 - frame % 2) & ((xx + yy * 3 + frame) % 7 < 4), PEARL[3])
-    pixel.paint(img, pixel.shift(below, 0, 1) & ~land, PEARL[1])
+    pixel.paint(img, (d > -3 - frame % 2) & ((xx + yy * 3 + frame) % 7 < 4), DEEP_WELL[3])
+    pixel.paint(img, pixel.shift(below, 0, 1) & ~land, DEEP_WELL[1])
     pixel.paint(img, below & ~land, STONE[1])
-    pixel.paint(img, pixel.shift(land, 0, 1) & ~land, PEARL[0])
+    pixel.paint(img, pixel.shift(land, 0, 1) & ~land, DEEP_WELL[0])
     pixel.over(img, np.where(land[..., None], wide(CALM_SLAB), 0).astype(np.uint8))
     for far, color in ((7, STONE[1]), (6, STONE[3]), (4.6, BRASS[1]), (3.6, BRASS[3]), (2.4, BRASS[1]), (1.4, STONE[4])):
         pixel.paint(img, land & (d < far), color)

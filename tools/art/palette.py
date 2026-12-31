@@ -614,6 +614,7 @@ PRISM: dict[str, list[str]] = {
     "beam_amber": ["#7c3a30", "#d8662e", "#ff9c4c", "#ffd29a", "#fff6e4"],  # red-orange, far from Varek's crimson
     "beam_green": ["#1c5c50", "#2fae72", "#6cf0a0", "#bcffd4", "#f4fff8"],
     "beam_blue": ["#1e429c", "#3c7eea", "#7cb8ff", "#c4e4ff", "#f6fcff"],
+    "prism_well": ["#372f78", "#5546a6", "#7a6ad0", "#a997f0", "#e4d6ff"],  # the water of the Tide-Well
     "pearl_light": ["#4a4290", "#7e6cd0", "#b8a4f8", "#e4d6ff", "#fffaff"],  # the Tide-Well and its core
 }
 _add(PRISM)

@@ -223,13 +223,15 @@ def pane(look: str = "", frame: int = 0) -> np.ndarray:
 def low_glass() -> np.ndarray:
     """The near side of the room, seen from within: only the rail, so that nobody is hidden behind it."""
     img = tiles(2, 1)
-    pixel.rect(img, 0, 5, 32, 2, BRASS[3])
-    pixel.rect(img, 0, 7, 32, 2, BRASS[2])
-    pixel.rect(img, 0, 9, 32, 1, BRASS[0])
-    for x in (3, 9, 24):
-        pixel.rect(img, x, 11, 5, 1, SEA[4])
-    block(img, 13, 3, 6, 12, BRASS)
-    pixel.rect(img, 13, 14, 6, 1, BRASS[0])
+    pixel.rect(img, 0, 0, 32, 1, BRASS[4])
+    pixel.rect(img, 0, 1, 32, 2, BRASS[2])
+    pixel.rect(img, 0, 3, 32, 1, BRASS[0])
+    pixel.rect(img, 0, 4, 32, 2, mix(SEA[3], SEA[4], 0.6))
+    pixel.rect(img, 0, 6, 32, 1, SEA[1])
+    for x in (4, 24):
+        pixel.rect(img, x, 4, 6, 1, BUBBLE[3])
+    block(img, 14, 0, 4, 9, BRASS)
+    pixel.rect(img, 14, 9, 4, 1, BRASS[0])
     return img
 
 

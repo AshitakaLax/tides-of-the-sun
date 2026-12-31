@@ -12,33 +12,33 @@ ground
 ~~~~WWWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWWW~~~~
 ~~~~~KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~~~
 ~~~~~KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~~~
-~~~~~KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~~~
-~~~~~KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKKK....K~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKK.....K~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKK.....K~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKK....KK~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKK....KK~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KKK...KKKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KK.....KKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KK.....KKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KK.....KKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KK.....KKKKKK_________KKKKKKKKKKKKK~~~~~
-~~~~~KKK...KKKKKKK_________KKKKKKKKKKKKK~~~~~
+vv~~~KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~vv
+vv~~~KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~vv
+vv~~~KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~vv
+vv~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~vv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKK....K~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKK.....K~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKK.....K~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKK....KK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKK....KK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKK...KKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KK.....KKKKKK_________KKKKKKKKKKKKK~~vvv
+vv~~~KK.....KKKKKK_________KKKKKKKKKKKKK~~~vv
+vv~~~KK.....KKKKKK_________KKKKKKKKKKKKK~~~vv
+vv~~~KK.....KKKKKK_________KKKKKKKKKKKKK~~~vv
+vv~~~KKK...KKKKKKK_________KKKKKKKKKKKKK~~~vv
 ~~~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~~~
 ~~~~~~~~~KKKKKKKKK_________KKKKKKKKK~~~~~~~~~
-~~~~~~~~~KKKKKKKKK_________KKKKKKKKK~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~_____~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~_____~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~KKKKKKKKKKKK___KKKKKKKKKKKK~~~~~~~~~
+~~~~~~~~~~~~~~~~~KKKK___KKKK~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~K___K~~~~~~~~~~~~~~~~~~~~
 
 objects
 spawn from_wall 22 32 up
@@ -80,16 +80,14 @@ look mosaic_hand 22 24 1 1
 look mosaic_wave 22 30 1 1
 
 // Pillars.
-prop pillar_1 15 14 2 1 pillar
-prop pillar_2 28 14 2 1 pillar
-prop pillar_3 15 20 2 1 pillar_coral
-prop pillar_4 28 20 2 1 pillar
-prop pillar_5 15 26 2 1 pillar
-prop pillar_6 28 26 2 1 pillar_coral
-prop pillar_7 15 31 2 1 pillar
-prop pillar_8 28 31 2 1 pillar
+prop pillar_1 15 16 2 1 pillar
+prop pillar_2 28 16 2 1 pillar
+prop pillar_3 15 22 2 1 pillar_coral
+prop pillar_4 28 22 2 1 pillar
+prop pillar_5 15 28 2 1 pillar
+prop pillar_6 28 28 2 1 pillar_coral
 prop broken_pillar 8 20 2 1 pillar_broken
-prop fallen_pillar 10 22 4 1 pillar_fallen
+prop fallen_pillar 9 22 4 1 pillar_fallen
 
 stand glass_w0 4 6 1 4 side_glass
 stand glass_e0 40 6 1 4 side_glass
@@ -122,17 +120,22 @@ prop bench_2 36 18 3 1 stone_bench
 prop bench_3 31 25 3 1 stone_bench
 prop urn_1 5 6 1 1 urn
 prop urn_2 39 6 1 1 urn_b
-prop urn_3 14 9 1 1 urn if=by_scene
 prop urns 32 30 1 1 urn
 prop urn_4 33 30 1 1 urn_b
-prop lamp_1 18 9 1 1 pearl_lamp:dim if=!core_starlight_awake
-prop lamp_1 18 9 1 1 pearl_lamp:lit if=core_starlight_awake
-prop lamp_2 26 9 1 1 pearl_lamp:dim if=!core_starlight_awake
-prop lamp_2 26 9 1 1 pearl_lamp:lit if=core_starlight_awake
-prop lamp_3 17 22 1 1 pearl_lamp:dim if=!core_starlight_awake
-prop lamp_3 17 22 1 1 pearl_lamp:lit if=core_starlight_awake
-prop lamp_4 27 22 1 1 pearl_lamp:dim if=!core_starlight_awake
-prop lamp_4 27 22 1 1 pearl_lamp:lit if=core_starlight_awake
+prop lamp_1 17 9 1 1 pearl_lamp:dim if=!core_starlight_awake
+prop lamp_1 17 9 1 1 pearl_lamp:lit if=core_starlight_awake
+prop lamp_2 27 9 1 1 pearl_lamp:dim if=!core_starlight_awake
+prop lamp_2 27 9 1 1 pearl_lamp:lit if=core_starlight_awake
+prop lamp_3 17 25 1 1 pearl_lamp:dim if=!core_starlight_awake
+prop lamp_3 17 25 1 1 pearl_lamp:lit if=core_starlight_awake
+prop lamp_4 27 25 1 1 pearl_lamp:dim if=!core_starlight_awake
+prop lamp_4 27 25 1 1 pearl_lamp:lit if=core_starlight_awake
+flat far_1 1 10 1 6 beam_fading:fading if=!core_starlight_awake
+flat far_1 1 10 1 6 beam_fading:lit if=core_starlight_awake
+flat far_2 43 14 1 6 beam_fading_c:fading if=!core_starlight_awake
+flat far_2 43 14 1 6 beam_fading_c:lit if=core_starlight_awake
+flat far_3 0 20 1 6 beam_fading_b:lit if=core_starlight_awake
+flat far_4 44 8 1 6 beam_fading_b:lit if=core_starlight_awake
 flat star_1 9 27 1 1 starfish
 flat star_2 36 14 1 1 starfish_c
 flat shells_1 10 25 1 1 shells

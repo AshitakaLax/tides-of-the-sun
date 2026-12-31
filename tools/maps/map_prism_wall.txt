@@ -6,52 +6,52 @@ music mus_prism_deep
 air 60
 
 ground
-wwwwww~~vvvvvvvvv~~wwwwww
-wwwwww~~vvvvvvvvv~~wwwwww
-wwHHww~~vvvvvvvvv~~wwwwww
-wwHHww~~vvvvvvvvv~~wwwwww
-woooooo~vvvvvvvvv~~wwwwww
-woooooo~vvvvvvvvv~~wwwwww
-woooooo~vvvvvvvvv~oooooow
-woooooo~vvvvvvvvv~oooooow
+wwwwww~~~vvvvvvv~~~wwwwww
+wwwwww~~~vvvvvvv~~~wwwwww
+wwHHww~~~vvvvvvv~~~wwwwww
+wwHHww~~~vvvvvvv~~~wwwwww
+woooooo~~vvvvvvv~~~wwwwww
+woooooo~~vvvvvvv~~~wwwwww
+woooooo~~vvvvvvv~~oooooow
+woooooo~~vvvvvvv~~oooooow
 woooooogggggggggggoooooow
 woooooogggggggggggoooooow
 woooooogggggggggggoooooow
-w######~vvvvvvvvv~oooooow
-w######~vvvvvvvvv~###HH#w
+w######~~vvvvvvv~~oooooow
+w######~~vvvvvvvv~###HH#w
 w######~vvvvvvvvv~###HH#w
 w######~vvvvvvvvv~###HH#w
 w######~vvvvvvvvv~###HH#w
 w######~vvvvvvvvv~###HH#w
 w######~vvvvvvvvvooooooow
-w######~vvvvvvvvvooooooow
-w######~vvvvvvvvvooooooow
+w######~~vvvvvvv~ooooooow
+w######~~vvvvvvv~ooooooow
 wooooooggggggggggooooooow
 wooooooggggggggggooooooow
 wooooooggggggggggooooooow
-woooooo~vvvvvvvvv#######w
-woooooo~vvvvvvvvv#######w
-woooooo~vvvvvvvvv#######w
+woooooo~~vvvvvvv~#######w
+woooooo~~vvvvvvv~#######w
+woooooo~~vvvvvvvv#######w
 wooooooggggggvvvv#######w
 wooooooggggggvvvv#######w
-###LL##~vvvvvvvvvooooooow
-###LL##~vvvvvvvvvooooooow
+###LL##~~vvvvvvvvooooooow
+###LL##~~vvvvvvvvooooooow
 ###LL##~vvvvvvvvvooooooow
 ###LL##~vvvvvvvvvooooooow
 ###LL##~vvvvvvvvv#######w
 ###LL##~vvvvvvvvv#######w
-woooooo~vvvvvvvvv#######w
-woooooo~vvvvvvvvv~oooooow
-woooooo~vvvvvvvvv~oooooow
+woooooo~vvvvvvvv~#######w
+woooooo~~vvvvvvv~~oooooow
+woooooo~~vvvvvvv~~oooooow
 woooooogggggggggggoooooow
 woooooogggggggggggoooooow
 woooooogggggggggggoooooow
-woooooo~vvvvvvvvv~oooooow
-#######~vvvvvvvvv~oooooow
-#######~vvvvvvvvv~oooooow
-#######~vvvvvvvvv~###HH#w
-#######~vvvvvvvvv~###HH#w
-#######~vvvvvvvvv~###HH#w
+woooooo~~vvvvvvv~~oooooow
+#######~~vvvvvvv~~oooooow
+#######~~vvvvvvv~~oooooow
+#######~~vvvvvvv~~###HH#w
+#######~~vvvvvvv~~###HH#w
+#######~~~~~~~~~~~###HH#w
 #####################HH#w
 #####################HH#w
 #####################HH#w
@@ -207,14 +207,15 @@ prop garden_1 1 5 2 1 coral_head
 prop kelp_1 6 5 1 1 kelp
 prop fan_1 1 10 2 1 rose_fan
 prop sponge_1 23 7 1 1 tube_sponge
-prop table_1 20 22 4 1 table_coral
+prop kelp_4 23 22 1 1 kelp_b
+prop anemone_4 20 22 2 1 anemone_b
 prop anemone_1 5 21 2 1 anemone
 prop bush_1 1 27 2 1 staghorn
 prop kelp_2 1 21 1 1 kelp_b
 prop fans_2 22 29 2 1 rose_fan
 prop anemone_2 5 40 2 1 anemone_c
 prop fan_3 1 35 2 1 sea_fans
-prop kelp_3 23 38 1 1 kelp
+prop kelp_3 23 41 1 1 kelp
 prop head_2 18 42 2 1 coral_head
 prop garden_2 1 58 5 1 coral_garden
 prop garden_3 19 58 5 1 coral_garden_b
@@ -222,7 +223,6 @@ prop urn_1 9 57 1 1 urn
 prop urn_2 16 57 1 1 urn_b
 prop pillar_1 8 53 1 1 pillar_coral
 prop pillar_2 16 53 1 1 pillar_broken
-prop fallen 17 57 1 1 rock
 flat star_1 4 9 1 1 starfish
 flat star_2 19 18 1 1 starfish_c
 flat star_3 5 38 1 1 starfish_b

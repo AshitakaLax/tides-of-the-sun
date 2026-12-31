@@ -159,8 +159,8 @@ def far_beam(color: str, state: str, frame: int) -> np.ndarray:
     near_end = np.minimum(yy, 6 * T - 1 - yy)
     soft = (near_end >= 12) | ((xx + yy) % 2 == 0) & (near_end >= 6) | ((xx + yy * 2) % 4 == 0)
     if state == "lit":
-        pixel.paint(img, (out == 2) & ((yy + frame * 2) % 4 < 3) & soft, c[0])
-        pixel.paint(img, (out <= 1) & soft, c[1])
+        pixel.paint(img, (out == 1) & ((xx + yy + frame) % 2 == 0) & soft, c[0])
+        pixel.paint(img, (out == 0) & soft, c[1])
         pixel.paint(img, (out == 0) & ((yy - frame * 4) % 32 < 14) & soft, c[2])
     else:
         alive = chance(yy // 8, np.full_like(yy, frame // 2), 11) % 100 < (62 if frame % 2 else 48)

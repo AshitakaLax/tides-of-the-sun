@@ -24,13 +24,13 @@ wwoooooooooooooooooooooo##ooooooowwwHHww
 w#################HH######ooooooowwwHHww
 w#################HH######ooooooowwwwwww
 ~~~~~~~~~~ooooooooooooooooooooooowwwwwww
-~~~~~~~~~~ooooooooooooooooooooooo~wwwwww
-~~~~~~~~~~ooooooooooooooooooooooo~wwwwww
-~~~~~~~~~~~~ooooooooooooooooooo~~~wwwwww
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~wwwwww
-vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv~vvvwww
-vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvwvvvwww
-vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvwvvvwww
+~~~~~~~~~~ooooooooooooooooooooooowwwwwww
+~~~~~~~~~~ooooooooooooooooooooooowwwwwww
+~vvvvvv~~~~~ooooooooooooooooooo~~wwwwwww
+~vvvvvv~~~~~~~~~~~~~~~~~~~~~~~~~~wwwwwww
+vvvvvvvvvvvvvvvvvvvvvv~~~~~~~~~~vwwwwwww
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwww
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvwwwwwww
 
 objects
 spawn from_driftlight 6 7 down
@@ -107,7 +107,9 @@ look drop_off 22 20 3 1
 // Far out in the shaft: rays, small fish, and beams that go out one by one.
 flat far_1 5 19 1 6 beam_fading:fading if=!core_starlight_awake
 flat far_1 5 19 1 6 beam_fading:lit if=core_starlight_awake
-flat far_2 14 21 1 4 beam_fading_b:lit
+flat far_2 15 21 1 4 beam_fading_b:lit
+flat far_6 2 19 1 6 beam_fading_b:fading if=!core_starlight_awake
+flat far_6 2 19 1 6 beam_fading_b:lit if=core_starlight_awake
 flat far_3 24 21 1 4 beam_fading_c:fading if=!core_starlight_awake
 flat far_3 24 21 1 4 beam_fading_c:lit if=core_starlight_awake
 flat far_4 9 21 1 4 beam_fading_c:lit if=core_starlight_awake

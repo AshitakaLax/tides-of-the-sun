@@ -11,10 +11,10 @@ vvvvv~~~~~~~~~~~~~~~~~~~~vvvvv
 vvvvv~~~~~~~~~~~~~~~~~~~~vvvvv
 vvvvv~~~~~~~~~~~~~~~~~~~~vvvvv
 vv~~~~~~~~~KKKKKKKK~~~~~~~~~vv
-vv~~~~~~~KKppppppppKK~~~~~~~vv
+vv~~~~~~~KKKppppppKKK~~~~~~~vv
 vv~~~~~KKKKppppppppKKKK~~~~~vv
 vv~~~KKKKKKppppppppKKKKKK~~~vv
-vv~~~KKKKKKppppppppKKKKKK~~~vv
+vv~~~KKKKKKKppppppKKKKKKK~~~vv
 vv~~~KKKKKKKKKKKKKKKKKKKK~~~vv
 vv~~~KKKKKKKKKKKKKKKKKKKK~~~vv
 vv~~~KKKKKKKKKKKKKKKKKKKK~~~vv
@@ -24,11 +24,11 @@ vvv~~KKKKKKKKKKKKKKKKKKKK~~vvv
 vvv~~~~KKKKKKKKKKKKKKKK~~~~vvv
 vvvvvv~~~KKKKKKKKKKKK~~~vvvvvv
 vvvvvv~~~~~KKKKKKKK~~~~~vvvvvv
-vvvvvv~~~~~~~____~~~~~~~vvvvvv
-vvvvvv~~~~~~~____~~~~~~~vvvvvv
-vvvvvv~~~~~~~____~~~~~~~vvvvvv
-vvvvvv~~~~~~~____~~~~~~~vvvvvv
-vvvvvv~~~~~~~____~~~~~~~vvvvvv
+vvvvvv~~~~~~~KKKK~~~~~~~vvvvvv
+vvvvvv~~~~~~~K__K~~~~~~~vvvvvv
+vvvvvv~~~~~~~K__K~~~~~~~vvvvvv
+vvvvvv~~~~~~~K__K~~~~~~~vvvvvv
+vvvvvv~~~~~~~K__K~~~~~~~vvvvvv
 
 objects
 spawn from_hall 14 21 up
