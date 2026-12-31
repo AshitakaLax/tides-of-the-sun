@@ -23,6 +23,7 @@ func play() -> void:
 	if everything:
 		await lost_shanty()
 		await rogue_blueprint()
+		await old_friends()
 		await tangled_aqueduct()
 	await the_red_lantern()
 
@@ -190,13 +191,48 @@ func rogue_blueprint() -> void:
 	await player.enter("to_harbor")
 
 
+## Kate's letters to Papa Joss, one from every post box, and what Dogwatch knows about the name.
+func old_friends() -> void:
+	await player.use("post_box")
+	await player.use("gangway")
+	for talk: int in 5:
+		await player.use("brazier")
+	test.check(GameSession.used.has("camp_choice"), "they have talked about it at the brazier")
+	player.sail_to = "verbena_cay"
+	await player.use("helm")
+	await player.use("post_box")
+	player.answers["Where to?"] = 0
+	await player.enter("skiff")
+	player.sail_to = "port_brass"
+	await player.use("helm")
+	await player.enter("to_yard")
+	await player.enter("to_gullrest")
+	await player.use("post_box")
+	await player.enter("upside_down_door")
+	await player.use("npc_dogwatch")
+	test.check(GameSession.used.has("dogwatch_told"), "Dogwatch has told them about the man with the voice like a harbor")
+	await player.enter("to_boardwalk")
+	await player.enter("to_spit")
+	await player.enter("to_city")
+	await player.use("post_box")
+	await player.enter("to_spit")
+	await player.enter("to_gullrest")
+	await player.enter("to_yard")
+	await player.enter("to_berth")
+	await player.use("gangway")
+
+
 ## Back to High Ceiba with somebody who reads currents.
 func tangled_aqueduct() -> void:
-	await player.use("gangway")
 	player.sail_to = "mistwood_isle"
 	await player.use("helm")
 	await player.enter("to_trail")
 	await player.enter("to_fernhollow")
+	await player.enter("to_joss")
+	for letter: int in 4:
+		await player.use("papa_joss")
+	test.equal(GameSession.dials.get("letters", 0), 4, "four letters hang on the rack of Papa Joss")
+	await player.enter("out")
 	await player.enter("lift")
 	await player.enter("to_high_ceiba")
 	await player.use("npc_ilan")

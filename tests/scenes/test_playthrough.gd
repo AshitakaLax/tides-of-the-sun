@@ -3,7 +3,7 @@ extends TestCase
 ## optional quest, once with every one of them.
 
 ## The level everybody has at least reached by the end of a beat.
-const FIRST_LEVELS: Dictionary[String, int] = {"b05": 3, "b08": 6, "b10": 14}
+const FIRST_LEVELS: Dictionary[String, int] = {"b05": 3, "b08": 6, "b10": 14, "b13": 19}
 ## What makes friends of each enemy of Mistwood Isle, by a part of Kate's question.
 const GREETINGS: Dictionary[String, int] = {"They're only grumpy": 0, "Hello, big garden": 1, "keep time for the whole": 0,
 	"still a cable": 1, "hold the door for people": 0}
@@ -26,6 +26,9 @@ func test_the_story_without_quests() -> void:
 	await _two_teams(player, false)
 	await _to_the_reef_keel(player, false)
 	_check_end(player, "b10", 30)
+	player = await _check_save(player)
+	await CrownhavenRoute.new(self, player, false).play()
+	_check_end(player, "b13", 40)
 	await _check_save(player)
 
 
@@ -63,8 +66,11 @@ func test_the_story_with_every_quest() -> void:
 	await _two_teams(player, true)
 	await _to_the_reef_keel(player, true)
 	_check_end(player, "b10", 48)
-	# The drained channel of the Old Waterworks belongs to a quest of milestone 4.
-	_check_everything_seen(player, "mistwood_isle", ["ch_hc_02"])
+	await CrownhavenRoute.new(self, player, true).play()
+	_check_end(player, "b13", 67)
+	_check_everything_seen(player, "mistwood_isle", [])
+	# The purse that Corin left lies there until b14.
+	_check_everything_seen(player, "crownhaven_atoll", ["ch_gw_03"])
 
 
 ## Saves that milestone 1 wrote, in the middle of Verbena Cay and after its end, with and without
