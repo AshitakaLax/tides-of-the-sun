@@ -455,7 +455,13 @@ REEF: dict[str, list[str]] = {}
 _add(REEF)
 KINGSREACH: dict[str, list[str]] = {}
 _add(KINGSREACH)
-GLASSWATER: dict[str, list[str]] = {}
+GLASSWATER: dict[str, list[str]] = {
+    "glass_lagoon": ["#0f4a68", "#1c7696", "#2790ab", "#52b7c2", "#d2f6ee"],  # the calm water between the domes
+    "glass_asleep": ["#1c4450", "#3b7078", "#5a9390", "#8dbcb0", "#d3eadf"],  # panes with no light behind them
+    "wash_stone": ["#54566a", "#8f949e", "#b8bab6", "#d6d5c9", "#f0eee2"],  # the old workshop at the edge
+    "chalk_blue": ["#1c2f6b", "#33539e", "#5077c4", "#8fb0e4", "#d9e8fb"],  # chalk that shows on white walks
+    "board_green": ["#152b2f", "#23454a", "#2f5a5c", "#4a7b78", "#8fb3aa"],  # blackboards
+}
 _add(GLASSWATER)
 VAULT: dict[str, list[str]] = {}
 _add(VAULT)

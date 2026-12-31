@@ -631,7 +631,7 @@ fx_boss_warden_prime,effect,assets/effects/boss_warden_prime.png,,4,todo,Warden 
 tiles_crownhaven_atoll,tileset,assets/tiles/crownhaven_atoll.png,16x16,4,todo,"Crownhaven Atoll outdoors, animated water and lights; normal, drained and cured",
 tiles_crownhaven_atoll_interior,tileset,assets/tiles/crownhaven_atoll_interior.png,16x16,4,final,"Rooms on Crownhaven Atoll; normal, drained and cured",
 tiles_kingsreach,tileset,assets/tiles/kingsreach.png,16x16,4,todo,"Buildings, signs and props of Kingsreach, for each of its story states",
-tiles_glasswater,tileset,assets/tiles/glasswater.png,16x16,4,todo,"Buildings, signs and props of Glasswater, for each of its story states",
+tiles_glasswater,tileset,assets/tiles/glasswater.png,16x16,4,final,"Buildings, signs and props of Glasswater, for each of its story states",
 tiles_causeway_vault,tileset,assets/tiles/causeway_vault.png,16x16,4,todo,The Causeway Vault; drained and cured,
 tiles_glasswater_interior,tileset,assets/tiles/glasswater_interior.png,16x16,4,todo,"Rooms of Glasswater: study, inn, test vault and empty workshop",
 bg_crown_reef,battle_background,assets/backgrounds/crown_reef.png,640x240,4,todo,Battle background: Crown Reef,
