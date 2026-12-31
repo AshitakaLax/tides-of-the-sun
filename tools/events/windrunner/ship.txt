@@ -1,5 +1,6 @@
 // The Windrunner: her wheel, the way ashore, and what is on deck and below.
-// The dial `ship_at` says where she lies: 1 is Verbena Cay, 0 and 2 are Port Brass, 3 is Mistwood Isle, 4 is Crownhaven Atoll.
+// The dial `ship_at` says where she lies: 1 is Verbena Cay, 0 and 2 are Port Brass, 3 is Mistwood Isle, 4 is Crownhaven Atoll,
+// 5 are the Starlight Shoals, 8 is Teakettle Cay, 9 is Long Nap Cay. After b16 Levi has the wheel.
 
 event helm
 on look map_windrunner_deck helm
@@ -7,7 +8,15 @@ on look map_windrunner_deck helm
   if dial:ship_at=1 verbena
   if dial:ship_at=3 mistwood
   if dial:ship_at=4 crownhaven
+  if dial:ship_at=5 starlight
+  if dial:ship_at=8 teakettle
+  if dial:ship_at=9 long_nap
+  if corin_left levi_brass
   say corin neutral Port Brass. Mags'll be on the dock already, counting planks.
+  call ashore
+  end
+  label levi_brass
+  say levi sincere Port Brass. ...Mags is on the dock. She's counting us.
   call ashore
   end
   label verbena
@@ -18,6 +27,27 @@ on look map_windrunner_deck helm
   if mistwood_reached again
   say tessa huge_grin No harbor. No lights. Just *trees*, all the way up into the clouds!
   say corin neutral Nobody pilots in here. You go by the color of the water, and by being lucky.
+  call ashore
+  end
+  label starlight
+  if starlight_open lanterns
+  call b14_sail
+  end
+  label lanterns
+  if corin_left dimmed
+  say - - *The lanterns of Driftlight come up over the edge of the sea, one after the other, and then their reflections.*
+  call ashore
+  end
+  label dimmed
+  say levi neutral There it is. They've left one lantern lit at the end of the dock. I think that it's for us.
+  call ashore
+  end
+  label teakettle
+  say tessa huge_grin The sails go all *stiff*, and then she just... *lifts* a bit! We came right over the sandbar! I could hear it being surprised!
+  call ashore
+  end
+  label long_nap
+  say sophie calm *Sophie is at the rail before the anchor is down. There is something over there between two palm trees. She has seen it.*
   call ashore
   end
   label again
@@ -40,6 +70,9 @@ on look map_windrunner_deck ashore
   if dial:ship_at=1 verbena
   if dial:ship_at=3 mistwood
   if dial:ship_at=4 crownhaven
+  if dial:ship_at=5 starlight
+  if dial:ship_at=8 teakettle
+  if dial:ship_at=9 long_nap
   ask - - *The gangway is down. Gullrest creaks in the wind.*
   option go Go ashore
   option stay Stay aboard
@@ -68,6 +101,29 @@ on look map_windrunner_deck ashore
   option stay Stay aboard
   label royal
   goto map_kingsreach_harbor from_ship
+  end
+  label starlight
+  ask - - *She lies at the end of the Long Dock. The boards on the other side of the rail are quite dry, and move a little.*
+  option dock Go ashore
+  option stay Stay aboard
+  label dock
+  goto map_driftlight_long_dock from_ship
+  end
+  label teakettle
+  ask - - *One rock, one palm tree, and a whistle.*
+  option kettle Climb down the ladder
+  option stay Stay aboard
+  label kettle
+  sound step_water
+  goto map_cay_teakettle from_ship
+  end
+  label long_nap
+  ask - - *Two palm trees with a hammock between them. Nothing else whatever.*
+  option nap Climb down the ladder
+  option stay Stay aboard
+  label nap
+  sound step_water
+  goto map_cay_long_nap from_ship
   end
   label stay
 
@@ -121,8 +177,13 @@ on look map_windrunner_deck bucket
   end
   label prince
   say levi sincere ...It's got my *name* on it.
+  if corin_left left
   say corin neutral It's had that on it for four years. Dario called it that. He said that every ship ought to have one.
   say - - *Levi has asked whether he may carry the bucket. He carries it everywhere.*
+  end
+  label left
+  say levi sincere He told me that Dario had called it that. He said that every ship ought to have one.
+  say - - *Levi puts the bucket back, exactly where it was.*
 
 // ----- The crew, when they do not walk with Ellie -----
 
@@ -198,6 +259,7 @@ on talk champ
 
 event cabin_first
 on enter map_windrunner_cabin
+if !corin_left
 once
   say tessa huge_grin *Bunks!* Bags the top one! Bags *all* the top ones!
   say caelen startled It has a stove. It has *curtains*.
@@ -217,7 +279,12 @@ on look map_windrunner_cabin bunk_tessa
 
 event bunk_corin
 on look map_windrunner_cabin bunk_corin
+if !corin_left
   say - - *It is really two bunks, with the board between them taken out. There are two pillows. Only one of them has been slept on.*
+
+event bunk_corin_empty
+on look map_windrunner_cabin bunk_corin
+  say - - *Two pillows. Tessa has made the bed, with the corners folded in. On the blanket there is a letter. It is stamped, and there is no address on it.*
 
 event dog_corner_kate
 on look map_windrunner_cabin dog_corner
@@ -226,7 +293,12 @@ if kate_joined
 
 event dog_corner
 on look map_windrunner_cabin dog_corner
+if !corin_left
   say champ asleep *The dogs have a blanket of their own. They use it to keep Corin's bunk free of cold feet.*
+
+event dog_corner_after
+on look map_windrunner_cabin dog_corner
+  say champ asleep *The dogs have a blanket of their own. Nobody has slept on it since the festival. They sleep on the bunk at the end now.*
 
 event cabin_chart
 on look map_windrunner_cabin chart

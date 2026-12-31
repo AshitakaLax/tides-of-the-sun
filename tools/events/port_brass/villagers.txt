@@ -226,8 +226,12 @@ event hanna_cured
 on talk npc_widow_teague
 if core_port_brass_lent
   say npc_widow_teague - Forty-one complaints before breakfast! I've never been so happy. I could have kissed every one of them.
+  if corin_left left
   say npc_widow_teague - Tell your friend with the hooks... Tell him the ferry office has a stove, and it's on all winter. That's all. He needn't say anything.
   say corin guarded *Corin is looking at the boats. He is looking at them very hard.*
+  end
+  label left
+  say npc_widow_teague - Your friend with the hooks isn't with you. ...No, don't tell me. I'll leave the stove on.
 
 // ----- Salt and Lime -----
 
@@ -481,7 +485,7 @@ on talk villager_e
 
 event mags_prow
 on talk mags_bellamy
-if ship_storm_prow,!used:mags_prow
+if ship_storm_prow,!used:mags_prow,!corin_left
   use mags_prow
   say mags_bellamy - What have you put on the *front* of her? It's *glass!* ...No, it isn't, is it. It's humming. Hello, you.
   say mags_bellamy - He used to say that he'd take her through a storm one day, and come out at the other end with his hat on. She's built for it, too. I never told him so. He'd have *gone*.
@@ -508,6 +512,7 @@ if windrunner_gained,map:map_bellamy_yard
 
 event mags_before
 on talk mags_bellamy
+if !windrunner_gained
   say mags_bellamy - Twice a week I pump her out. Not for you. For her. Well, a bit for you.
   say corin small_true_smile ...Thank you, Mags.
   say mags_bellamy - Get on with you. Berth's through there. You know the way.
@@ -563,9 +568,15 @@ if varek_named,!used:dogwatch_told
   say tessa neutral Why did you leave?
   say npc_dogwatch - Someone was singing in the galley. Badly. And nobody told him to stop, and nobody joined in. I stood there with my mouth open and I couldn't think which I wanted. So I got off at the next port, before I'd forgotten that there *was* a which.
   say - - *He stirs. The tune that he hums has a great many verses.*
+  if corin_left left
   say npc_dogwatch - You. The one by the door, with the coin. It's stew or it's soup. You pick, I don't.
   say corin guarded ...Soup.
   say npc_dogwatch - Good lad. Hard, isn't it?
+  end
+  label left
+  say npc_dogwatch - There were nine of you, last time I heard you on the stairs. The light one's missing. He used to step over the board that creaks.
+  wait 0.8
+  say npc_dogwatch - ...Ah. So he's tired as well.
 
 event dogwatch_after
 on talk npc_dogwatch

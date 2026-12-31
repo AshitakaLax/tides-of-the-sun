@@ -91,9 +91,13 @@ event memorial_ship
 on look map_brass_quay_docks memorial
 if windrunner_gained
   say - - *The bronze wheel of the Marigold. The last name is Dario. The flowers are fresh again.*
+  if corin_left left
   say corin guarded Every week. I've never found out who does it.
   wait 0.6
   say corin neutral Come on. Tide's turning.
+  end
+  label left
+  say ellie worried He always stood on the other side of it. So that he didn't have to read it.
 
 event memorial
 on look map_brass_quay_docks memorial
@@ -307,7 +311,7 @@ on look map_port_brass_spit toll_sign
 event toll_bar
 on look map_port_brass_spit toll_bar
   say caelen startled They've built a gate across the road. There's nothing on either *side* of it.
-  say corin crooked_grin Don't tell them. They were so proud.
+  here say corin crooked_grin Don't tell them. They were so proud.
 
 event spit_plank
 on look map_port_brass_spit plank
@@ -753,7 +757,11 @@ event tower_initials
 on look map_bell_tower initials
 if corin_joined
   say - - *Two sets of letters are cut into the top step, a long time ago: a D, and lower down, not quite straight, a C.*
+  if corin_left left
   say corin guarded *Corin steps over that stair without looking at it. He steps over it every time.*
+  end
+  label left
+  say ellie worried *Ellie sits down on the step beside it for a moment. There is room for two there, if they are small.*
 
 event tower_initials_before
 on look map_bell_tower initials

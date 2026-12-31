@@ -16,7 +16,7 @@ if core_mistwood_lent,used:supper,party:kate,!quest:sq_dino_sitting_duty>=0
   place sophie 19 27 up
   place caelen 23 27 up
   place tessa 17 27 up
-  place corin 24 26 left
+  here place corin 24 26 left
   place raptor_family-1 16 24 down
   act raptor_family-1 biscuit_chew 0.1
   place raptor_family-2 34 24 down
@@ -107,7 +107,7 @@ on call
   place sophie 23 28 up
   place caelen 25 28 up
   place tessa 17 27 up
-  place corin 26 27 left
+  here place corin 26 27 left
   camera 21 29 0.1
   fade in 0.4
   say npc_bram - They've stopped. They've *stopped*. What do I do now?
@@ -213,7 +213,12 @@ once
   camera 13 30 1.6
   say - - *Behind the ferns the path goes down into a valley that is not on any map. Everything in it is soft. There are footprints in the moss, small ones, and some that are not small.*
   camera_home 1.2
+  if corin_left left
   say corin neutral Kate? These ones are bigger than my *head*.
+  jump on
+  label left
+  say levi speechless Kate? These ones are bigger than my *head*. And I've got a big head.
+  label on
   say kate neutral Yes! Isn't it good?
 
 event dino_valley_back
@@ -243,7 +248,7 @@ if quest:sq_dino_sitting_duty=3,dial:herd>=3
   place kate 19 11 down
   place caelen 21 12 down
   place tessa 23 12 down
-  place corin 24 11 down
+  here place corin 24 11 down
   place champ 16 11 down
   place sophie 15 12 down
   camera 19 12 1.0
@@ -253,10 +258,10 @@ if quest:sq_dino_sitting_duty=3,dial:herd>=3
   walk raptor_mother 22 9 60
   say - - *There is a very soft sound behind them. It is the sound of something enormous being careful.*
   say champ worried *Champ sits down. All of his fur has gone up.*
-  say corin guarded There's something behind us, isn't there?
+  here say corin guarded There's something behind us, isn't there?
   wait 0.8
   look caelen up
-  look corin up
+  here look corin up
   look tessa up
   look ellie up
   emote tessa surprise
@@ -279,10 +284,17 @@ if quest:sq_dino_sitting_duty=3,dial:herd>=3
   say ellie neutral They're *real*. I thought... The ones you call up, in the battles. The golden ones.
   say kate thoughtful Those are what the amber remembers. They were a long, long time ago. They come because I say hello, and then they've got to go back.
   say kate neutral But *these* are now. And nobody's supposed to know, because somebody'd want one. So you've got to promise.
+  if corin_left left
   say corin neutral Who'd we tell?
   say kate neutral *Promise*, Corin.
   wait 0.8
   say corin small_true_smile ...I promise.
+  jump on
+  label left
+  say tessa neutral Who'd we *tell?*
+  say kate neutral *Promise*, Tessa.
+  say tessa determined On my satchel. And on everything in it.
+  label on
   tell The ferns at the end of the valley have been pushed aside. The *Berry Grove* is open.
   music mus_mistwood
   fade out 0.5

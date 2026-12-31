@@ -155,7 +155,7 @@ func _read_events() -> void:
 		_done[event.on] = true
 		_said_when += event.condition + " "
 		for step: PackedStringArray in event.steps:
-			var words := step.slice(1) if step[0] == "with" else step
+			var words := Steps.bare(step)
 			_done[" ".join(words.slice(0, 3))] = true
 			_done[" ".join(words.slice(0, 2))] = true
 

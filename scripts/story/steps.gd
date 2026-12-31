@@ -96,4 +96,11 @@ const KNOWN: Dictionary[String, Array] = {
 ## Steps that may run beside the next one, when `with` is written before them.
 const BESIDE: PackedStringArray = ["walk", "act", "vault", "emote", "camera", "camera_home", "fade", "shake",
 		"drain", "night", "dusk", "heal_land", "effect"]
+## With `here` before it a step is only taken while that person is with the party: `here say corin wink ...`.
+const PREFIXES: PackedStringArray = ["with", "here"]
 const EMOTES: PackedStringArray = ["surprise", "question", "dots", "heart", "sweat", "note", "anger", "sleep"]
+
+
+## A step without the words before it.
+static func bare(step: PackedStringArray) -> PackedStringArray:
+	return step.slice(1) if PREFIXES.has(step[0]) else step

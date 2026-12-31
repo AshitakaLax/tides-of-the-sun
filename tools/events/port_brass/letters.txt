@@ -19,11 +19,18 @@ on look map_gullrest post_box
 if kate_joined,!used:letter_gullrest
   say kate thoughtful "Dear Papa Joss. This is where ships go to have a rest. A man told me about a whale that said pardon. I believe him. He cried a bit."
   say kate neutral "Corin's brother used to live here. Nobody says so. They just leave a gap in the talking where he goes."
+  if corin_left left
   wait 0.6
-  say corin guarded ...You can take that bit out.
+  here say corin guarded ...You can take that bit out.
   say kate neutral Why? It's true. And he'll like you, if he knows.
   wait 0.8
-  say corin neutral *Corin looks at the letter for a moment. He licks the stamp and puts it on, quite straight.*
+  here say corin neutral *Corin looks at the letter for a moment. He licks the stamp and puts it on, quite straight.*
+  jump stamp
+  label left
+  say kate neutral "Now it's two gaps."
+  wait 0.8
+  say ellie neutral *Ellie licks the stamp and puts it on, quite straight.*
+  label stamp
   use letter_gullrest
 
 event post_box_gullrest

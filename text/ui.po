@@ -403,6 +403,72 @@ msgstr "Blue shutters: hit it hard!"
 msgid "battle.boss_warden_prime.calls"
 msgstr "ASSISTANCE REQUIRED. PLEASE REMAIN CALM."
 
+msgid "battle.unmoved"
+msgstr "Unmoved"
+
+msgid "battle.mirage_gone"
+msgstr "Only light"
+
+msgid "battle.refracts"
+msgstr "Bends light!"
+
+msgid "battle.refracted"
+msgstr "It comes back!"
+
+msgid "battle.shield_gone"
+msgstr "Shield broken!"
+
+msgid "battle.vow"
+msgstr "Not today!"
+
+msgid "battle.drag"
+msgstr "Dragged!"
+
+msgid "battle.null_decree"
+msgstr "Null Decree. There is no sound at all, and nothing that anybody has learned will answer."
+
+msgid "battle.boost.princes_vow"
+msgstr "My word on it!"
+
+msgid "battle.boss_gloam_ray.shadow"
+msgstr "Circle"
+
+msgid "battle.boss_gloam_ray.strike"
+msgstr "Falling Shadow"
+
+msgid "battle.boss_gloam_ray.wing"
+msgstr "Dark Wing"
+
+msgid "battle.boss_gloam_ray.wash"
+msgstr "Pressure Wave"
+
+msgid "battle.boss_gloam_ray.gust"
+msgstr "Gale"
+
+msgid "battle.boss_gloam_ray.lights_out"
+msgstr "Lights Out"
+
+msgid "battle.boss_gloam_ray.shadow_falls"
+msgstr "Something passes over the glass. Its shadow falls on {name}."
+
+msgid "battle.boss_gloam_ray.phase_2"
+msgstr "Every light goes out. Only the edges of it are left. Something bright would help!"
+
+msgid "battle.boss_gloam_ray.dark"
+msgstr "It swallows the light again."
+
+msgid "battle.boss_gloam_ray.light"
+msgstr "Light! There it is."
+
+msgid "battle.boss_gloam_ray.phase_3"
+msgstr "The glass gives way. The ray is inside, with its storm, and cannot get out again!"
+
+msgid "battle.scripted_varek_first_meeting.watch"
+msgstr "He waits, with one hand behind his back, as if somebody had to finish a sentence."
+
+msgid "battle.scripted_varek_first_meeting.enough"
+msgstr "\"That is enough, I think.\" He lowers the harpoon."
+
 msgid "element.physical"
 msgstr "blows"
 
@@ -907,6 +973,39 @@ msgstr "Tideglass: everybody is ready sooner when a battle begins."
 msgid "relay.core_starlight"
 msgstr "Pearl: everybody gets back a little MP after each battle that you win."
 
+msgid "goal.sq_messages_in_neon_bottles.0"
+msgstr "Nan Pelican of Driftlight has seen lights under the sand at low tide."
+
+msgid "goal.sq_messages_in_neon_bottles.1"
+msgstr "Three scents lead through the Glass Grotto: marigold, cocoa and tar. Champ knows the way."
+
+msgid "goal.sq_messages_in_neon_bottles.2"
+msgstr "The bottle that smells of marigold is for Hanna Teague, at the docks of Brass Quay."
+
+msgid "goal.sq_messages_in_neon_bottles.3"
+msgstr "The bottle that smells of cocoa is for Mattie Plum in Fernhollow."
+
+msgid "goal.sq_messages_in_neon_bottles.4"
+msgstr "The bottle that smells of tar is for Dame Orla at the Anchor in Kingsreach."
+
+msgid "goal.sq_messages_in_neon_bottles.5"
+msgstr "All three letters have arrived. Tell Nan Pelican in Driftlight."
+
+msgid "goal.sq_zip_line_showdown.0"
+msgstr "The lantern lines of Skein are down. Juno Marl is in the Riggers' Loft."
+
+msgid "goal.sq_zip_line_showdown.1"
+msgstr "Tessa has to string three wires, from tower to tower along Tower Row."
+
+msgid "goal.sq_zip_line_showdown.2"
+msgstr "Something is nesting in the relay on top of Skein, and it crackles."
+
+msgid "goal.sq_zip_line_showdown.3"
+msgstr "Juno wants to look at Tessa's knots, up at the relay."
+
+msgid "goal.sq_zip_line_showdown.4"
+msgstr "The lanterns are waiting on the Star Flats. They need somebody to show them the way."
+
 msgid "key.tide_compass"
 msgstr "Mama's compass. The needle points to whatever is calling for help."
 
@@ -936,6 +1035,15 @@ msgstr "The light of Mistwood Isle. Lent by its keepers. Something golden sleeps
 
 msgid "key.core_crownhaven"
 msgstr "The light of Crownhaven. Lent by the King, out loud and before witnesses."
+
+msgid "key.core_starlight"
+msgstr "The Pearl Core. Isaura lent it. \"We light them for people we can't see.\""
+
+msgid "key.pier_charm"
+msgstr "Carved from the pier under which Caelen hid. He wears its twin."
+
+msgid "key.starlight_lantern"
+msgstr "A lantern of old sea glass from Nan Pelican. It never quite goes out."
 
 msgid "key.core_relay"
 msgstr "Jen's brass ring. All the lent cores work together in it. The Party page says which one leads."

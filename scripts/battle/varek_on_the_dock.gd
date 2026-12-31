@@ -8,7 +8,7 @@ extends BossScript
 const LATER := "boss_varek_tide_engine"
 const NAMES: PackedStringArray = ["strength", "magic", "defense", "resistance", "speed"]
 ## He leaves everybody time for one turn in each round.
-const PACE: float = 0.33
+const PACE: float = 0.3
 ## What gets through to him.
 const FELT: float = 0.2
 const SPOT := Vector2(82, 160)

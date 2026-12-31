@@ -293,7 +293,7 @@ on look map_mistwood_landing mist_line
 event trail_down
 on look map_mistwood_trail long_way_down
   say - - *Far down in the mist there are treetops. Somewhere below the treetops there is a river. It takes a pebble until the count of seven.*
-  say corin crooked_grin That was my lucky pebble.
+  here say corin crooked_grin That was my lucky pebble.
 
 event trail_ledge
 on look map_mistwood_trail mango_ledge

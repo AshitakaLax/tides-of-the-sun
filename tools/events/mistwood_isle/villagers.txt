@@ -42,7 +42,7 @@ on talk papa_joss
 
 event bram_before
 on talk npc_bram
-if !used:cable_mended
+if !used:cable_mended,!corin_left
   use cable_mended
   say npc_bram - Don't touch that. Or that. That one *looks* dead, and it's waiting.
   say ellie worried The cables... they feel wrong. Like a tooth.
@@ -111,11 +111,17 @@ if ship_reef_keel,!used:mattie_said
 
 event mattie_cured
 on talk npc_mattie_plum
+  if corin_left left
   say npc_mattie_plum - Handsome crew. Sit. No, *you* sit by *me*, big fellow.
   say corin crooked_grin *Corin takes the seat. She has already filled the bowl.*
   say corin crooked_grin I've a story about a man called Gus and a fish.
   say npc_mattie_plum - Is it true?
   say corin crooked_grin The fish is.
+  end
+  label left
+  say npc_mattie_plum - Sit. There's one bowl over, I count by habit. The one with the story about the fish.
+  wait 0.8
+  say npc_mattie_plum - No. Don't tell me now. It'll keep, and so will the soup.
 
 // ----- Twig and Bean -----
 
@@ -287,7 +293,12 @@ on talk npc_yara
 event ilan
 on talk npc_ilan
   say npc_ilan - How long have you been walking? No, don't tell me in *hours*. Three showers? Four?
+  if corin_left left
   say corin crooked_grin About a drizzle and a half.
+  jump on
+  label left
+  say kate neutral Two showers and a hailstone. It had a *bit* of a leaf in it.
+  label on
   say npc_ilan - That's not far at all, then. Good rain this week. The old waterworks are grumbling, but the beans don't listen.
 
 // ----- Tomasa -----

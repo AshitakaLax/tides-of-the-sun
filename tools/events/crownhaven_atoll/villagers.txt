@@ -71,7 +71,7 @@ if core_crownhaven_lent,ship_storm_prow,!used:queens_label
   say levi neutral You're putting it *back?* After everything that he's...
   say queen_seraphine - He went into that water nine times. That was true then, and it's true now. What he did with it afterward goes on another plate.
   wait 0.8
-  say corin guarded *Corin reads it, all four words. He reads it for longer than four words take.*
+  here say corin guarded *Corin reads it, all four words. He reads it for longer than four words take.*
 
 event queen_shanty
 on talk queen_seraphine
@@ -235,7 +235,7 @@ if varek_named
   use orla_varek
   say npc_dame_orla - I cooked on his ship for six years. He knew the name of every ship's boy, and he took his coffee last. There wasn't one of us who wouldn't have gone over the side for him.
   say npc_dame_orla - That's what I can't get past. He could have had the lot of us, for ever, just by *asking*.
-  say corin neutral *Corin has stopped eating.*
+  here say corin neutral *Corin has stopped eating.*
   end
   label more
   say npc_dame_orla - Two hundred and twelve plates I'd washed that week. I still count when I do the dishes.
@@ -409,7 +409,7 @@ if !core_crownhaven_lent
 
 event osei_free_days
 on talk npc_osei
-if ship_storm_prow,!used:red_lantern
+if ship_storm_prow,!used:red_lantern,!corin_left
   ask npc_osei - Nine of you, and the wind's turning. Beds for everybody? The crown's paying, the Queen sent word.
   option sleep Sleep, and sail on in the morning
   option rest Only a nap, there's still something to do

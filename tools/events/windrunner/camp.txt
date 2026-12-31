@@ -17,7 +17,7 @@ on look map_windrunner_deck brazier
   place sophie 19 11 left
   place caelen 19 8 left
   place tessa 17 7 down
-  place corin 14 7 right
+  here place corin 14 7 right
   if !kate_joined seated
   place kate 20 10 left
   if !levi_joined seated
@@ -42,6 +42,7 @@ on look map_windrunner_deck brazier
 
 event camp_talk
 on call
+  if corin_left gone
   if !kate_joined six
   if !levi_joined seven
   if !used:camp_table table
@@ -67,6 +68,38 @@ on call
   label fish
   say corin crooked_grin I caught that fish, you know. With my *hands*.
   say tessa pouting You bought it from a man called Gus. I was *there*.
+  end
+
+  label gone
+  if !used:camp_place place
+  if !used:camp_legs legs
+  if !used:camp_ninth ninth
+  if !used:camp_minutes minutes
+  if !used:camp_whys whys
+  say - - *Nobody says very much tonight. Somebody has cut the bread into nine pieces, and nobody says anything about that either.*
+  end
+
+  label place
+  use camp_place
+  say - - *They sit down around the fire the way they always do. That leaves a gap between Tessa and Jen, just wide enough for one.*
+  wait 1.0
+  say levi sincere Should we... move up?
+  say tessa determined *No.*
+  wait 0.8
+  say - - *Nobody moves up. After a while Sophie gets to her feet, turns around three times, and lies down beside the gap. Not in it. Beside it.*
+  end
+
+  label ninth
+  use camp_ninth
+  say kate thoughtful There's a coin in the ashes.
+  wait 0.8
+  say jen neutral A half-mark. It has been in there for some time. He must have dropped it one evening.
+  say ellie neutral He never dropped one. Not once.
+  wait 0.8
+  say jen regretful ...No. I don't suppose that he did.
+  say kate neutral Which side is it?
+  say ellie worried Don't look. He never did.
+  say - - *Kate rubs it on her sleeve until it shines, and puts it into the ammonite, where the important things go. She shuts her eyes while she does it.*
   end
 
   label table

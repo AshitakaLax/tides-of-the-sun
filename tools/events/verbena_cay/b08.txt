@@ -15,14 +15,22 @@ once
   say ellie joyful_tears We came by *ship*, Gran! There isn't any sand!
   say gran_odile - Then you've brought it on purpose. Come here.
   place tessa 13 18 right
-  place corin 11 19 right
+  here place corin 11 19 right
   look gran_odile tessa
   say gran_odile - And this one never stands still.
   say tessa huge_grin Tessa! Courier! You're the *voice!* You're smaller than you sound!
+  if corin_left left
   say gran_odile - I get that a good deal. And who's that, at the back, working out how long he has to stay?
-  look corin gran_odile
-  say corin crooked_grin Just passing through, ma'am.
+  here look corin gran_odile
+  here say corin crooked_grin Just passing through, ma'am.
   say gran_odile - Hm. You'll be passing through the kitchen, then. You're thin.
+  jump supper
+  label left
+  say gran_odile - I get that a good deal. Your letters said that there was a thin one, with a coin. I've put him a plate.
+  wait 1.0
+  say ellie worried He isn't... He didn't come, Gran.
+  say gran_odile - Then it'll go in the oven. In you come, the lot of you.
+  label supper
   fade out 0.6
   say - - *There is supper, and there are eleven questions each. When it is dark, Gran Odile goes down to the water with a box of matches.*
   night 1 0
@@ -30,7 +38,7 @@ once
   place ellie 17 33 up
   place tessa 18 34 up
   place caelen 19 33 up
-  place corin 21 32 left
+  here place corin 21 32 left
   place champ 16 34 up
   place sophie 15 33 up
   camera 18 35 0.1
@@ -40,10 +48,18 @@ once
   say gran_odile - Your lantern's lit by somebody else, never by yourself. That's how it knows who to wait for.
   say caelen embarrassed You really didn't need to. ...Thank you. Nobody's ever...
   say gran_odile - Hush. It's a lantern, not a medal.
+  if corin_left one_more
   say corin neutral I don't live here.
   say gran_odile - Neither does the sea, and I leave a light on for that.
   wait 0.8
   say corin guarded *Corin looks at the last lantern in the row for a long time. It burns as brightly as the others.*
+  jump lit
+  label one_more
+  say tessa neutral There's one too many.
+  say gran_odile - No, there isn't.
+  wait 0.8
+  say - - *She lights the last one in the row as well. It burns as brightly as the others.*
+  label lit
   fade out 0.8
   night 0 0
   gather

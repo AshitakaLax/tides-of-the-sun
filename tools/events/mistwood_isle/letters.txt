@@ -26,7 +26,11 @@ if used:letter_gullrest,!used:read_gullrest
   use read_gullrest
   call joss_hangs_up
   say papa_joss - "They leave a gap in the talking where he goes." That's a good sentence, little storm. I've been at it for sixty years, and I'd have been glad of that one.
+  if corin_left left
   say - - *He looks at Corin over his spectacles, and he does not say anything. He puts another cup on the table.*
+  end
+  label left
+  say - - *He counts the people in his house over his spectacles, and he does not say anything. He puts out nine cups.*
 
 event joss_letter_harbor
 on talk papa_joss

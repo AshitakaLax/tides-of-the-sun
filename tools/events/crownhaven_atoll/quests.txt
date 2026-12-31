@@ -30,7 +30,7 @@ on call
   place kate 9 11 up
   place caelen 7 10 right
   place tessa 10 11 up
-  place corin 12 11 left
+  here place corin 12 11 left
   place champ 7 12 up
   place sophie 11 12 up
   camera 10 14 0.1
@@ -219,7 +219,7 @@ event cylinder_6
 on look map_royal_museum cylinder_6
   sound speech
   say - - *"...both cities agree that the fare for a child, or a goose, shall be one half..."*
-  say corin crooked_grin Which half of the goose?
+  here say corin crooked_grin Which half of the goose?
 
 event cylinder_7
 on look map_royal_museum cylinder_7
@@ -283,13 +283,18 @@ if quest:sq_kings_lost_shanty=3
   place kate 43 4 down
   place ellie 44 4 down
   place caelen 45 4 down
-  place corin 50 4 down
+  here place corin 50 4 down
   place sophie 51 4 down
   place champ 53 4 left
   camera 47 9 0.1
   fade in 1.4
   say - - *The stones have turned the color of honey, and the sea has turned the color of the stones. The band has gone home for its supper. There is nobody here.*
+  if corin_left left
   say - - *There are seven people behind the hedge. Two of them are dogs.*
+  jump on
+  label left
+  say - - *There are six people behind the hedge. Two of them are dogs.*
+  label on
   say levi neutral So this is the garden. It's got... roses.
   say jen neutral I had noticed the roses.
   act phonograph playing 0.1
@@ -343,7 +348,7 @@ if quest:sq_kings_lost_shanty=4
   place kate 9 11 up
   place caelen 7 10 right
   place tessa 10 11 up
-  place corin 12 11 left
+  here place corin 12 11 left
   place champ 7 12 up
   place sophie 11 12 up
   camera 10 14 0.1
@@ -481,7 +486,7 @@ on call
   place levi 41 12 up
   place tessa 36 12 up
   place kate 38 12 up
-  place corin 39 12 up
+  here place corin 39 12 up
   place champ 35 12 up
   place sophie 42 11 up
   camera 38 13 0.1
@@ -592,7 +597,7 @@ on call
   place jen 40 11 left
   place tessa 36 12 up
   place kate 38 12 up
-  place corin 39 12 up
+  here place corin 39 12 up
   place champ 35 12 right
   place sophie 42 11 left
   camera 38 14 0.1
@@ -622,9 +627,9 @@ on call
   say caelen gentle_smile I'd like to do a light thing, one of these days. A tent, perhaps.
   say npc_pim_hartley-3 - Here! Take this! It's the spare thruster! It makes a thing go *up*, for about as long as you can say "oh no"!
   quest sq_rogue_blueprint 5
-  say corin crooked_grin On a *ship*. Up. A ship.
+  here say corin crooked_grin On a *ship*. Up. A ship.
   wait 0.6
-  say corin neutral ...That'd get her over a sandbar. Dario would've sold his boots for that.
+  here say corin neutral ...That'd get her over a sandbar. Dario would've sold his boots for that.
   turn test_shutter 0
   sound shutter
   say jen neutral There is a button here for the shutter. It is labeled "Up".

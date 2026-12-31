@@ -14,7 +14,7 @@ once
 
 event hatch_open
 on look map_bell_tower hatch
-if corin_joined,!used:tower_hatch
+if corin_joined,!used:tower_hatch,!corin_left
   say - - *It is a round iron hatch with no handle and no keyhole. Something underneath it is ticking.*
   place corin 7 38 up
   say corin crooked_grin Every harbor's got a back door. You only have to ask it nicely. And have a hook.
@@ -89,7 +89,7 @@ on look map_undertow_canal chalk_mark
 
 event looters
 on meet map_undertow_canal enc_pb_06@30,5
-if !used:looters_met
+if !used:looters_met,!corin_left
   use looters_met
   camera 30 5 0.5
   say - - *Three bandits are filling a sack with brass cogs. The smallest one's hat is too big for him.*

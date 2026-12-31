@@ -6,6 +6,7 @@ const MapText := preload("res://tools/maps/map_text.gd")
 const HOME: Array = ["b01", "b02", "b03", "b04", "b05"]
 const SAILING: Array = ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08"]
 const TOWER: Array = SAILING + ["b09", "b10"]
+const ACT_ONE: Array = TOWER + ["b11", "b12", "b13"]
 const VAULT: Array = ["supper", "jen_is_packing", "jen_packed", "siphon_crownhaven"]
 ## The states of the story as finished beats, quest steps and used things.
 const MOMENTS: Array[Dictionary] = [
@@ -64,7 +65,27 @@ const MOMENTS: Array[Dictionary] = [
 			"dials": {"ship_at": 4}, "quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5,
 			"sq_great_canopy_race": 4, "sq_clockwork_parrot_chorus": 5, "sq_dino_sitting_duty": 5,
 			"sq_kings_lost_shanty": 5, "sq_rogue_blueprint": 5, "sq_tangled_aqueduct": 5}},
+	{"name": "the first day of the voyage", "beats": ACT_ONE, "used": VAULT + ["red_lantern"], "dials": {"ship_at": 5, "b14": 1}},
+	{"name": "Jen cannot sleep", "beats": ACT_ONE, "used": VAULT + ["red_lantern"], "dials": {"ship_at": 5, "b14": 2, "night": 1}},
+	{"name": "the night on the bow", "beats": ACT_ONE, "used": VAULT + ["red_lantern"], "dials": {"ship_at": 5, "b14": 3, "night": 1}},
+	{"name": "after b14", "beats": ACT_ONE + ["b14"], "used": VAULT + ["red_lantern"], "dials": {"ship_at": 5}},
+	{"name": "the bell is ready", "beats": ACT_ONE + ["b14"], "used": VAULT + ["red_lantern", "bell_ready"], "dials": {"ship_at": 5}},
+	{"name": "the Shoals by day", "beats": ACT_ONE + ["b14"], "used": VAULT + ["red_lantern"], "dials": {"ship_at": 5, "shoals_day": 1}},
+	{"name": "Lantern Night", "beats": ACT_ONE + ["b14", "b15"], "used": VAULT + ["red_lantern"], "dials": {"ship_at": 5}},
+	{"name": "Lantern Night, bottles and lines", "beats": ACT_ONE + ["b14", "b15"], "used": VAULT + ["red_lantern"], "dials": {"ship_at": 5},
+			"quests": {"sq_messages_in_neon_bottles": 1, "sq_zip_line_showdown": 2}},
+	{"name": "after b16", "beats": ACT_ONE + ["b14", "b15", "b16"], "used": VAULT + ["red_lantern"], "dials": {"ship_at": 5}},
+	{"name": "after b16, by day at home", "beats": ACT_ONE + ["b14", "b15", "b16"], "used": VAULT + ["red_lantern"], "dials": {"ship_at": 1, "shoals_day": 1}},
+	{"name": "after b16, bottles and lines", "beats": ACT_ONE + ["b14", "b15", "b16"], "used": VAULT + ["red_lantern"], "dials": {"ship_at": 3},
+			"quests": {"sq_messages_in_neon_bottles": 3, "sq_zip_line_showdown": 4}},
+	{"name": "after b16, all quests", "beats": ACT_ONE + ["b14", "b15", "b16"], "used": VAULT + ["red_lantern"], "dials": {"ship_at": 5},
+			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5,
+			"sq_great_canopy_race": 4, "sq_clockwork_parrot_chorus": 5, "sq_dino_sitting_duty": 5,
+			"sq_kings_lost_shanty": 5, "sq_rogue_blueprint": 5, "sq_tangled_aqueduct": 5,
+			"sq_messages_in_neon_bottles": 6, "sq_zip_line_showdown": 5}},
 ]
+## Words of a condition that a player can have or not have at any time.
+const OPEN_WORDS: PackedStringArray = ["used:", "dial:", "quest:", "marks:", "bench:", "party:", "item:", "map:"]
 
 var _known: Dictionary[String, Array] = {}
 ## The books stay open: a file that nobody holds would be read again for every person.
@@ -81,7 +102,7 @@ func test_everything_named_exists() -> void:
 			if step[0] == "label":
 				labels.append(step[1])
 		for step: PackedStringArray in event.steps:
-			_check_step(step.slice(1) if step[0] == "with" else step, labels, at)
+			_check_step(Steps.bare(step), labels, at)
 
 
 func _check_start(event: StoryEvent, at: String) -> void:
@@ -197,6 +218,80 @@ func test_everybody_has_something_to_say() -> void:
 					check(_book(id).find("talk " + CastArt.kind_of(thing["name"])) != null, "%s, %s: %s is silent" % [moment["name"], id, thing["name"]])
 
 
+## After b16 Corin is gone, wherever the ship goes. What somebody else says about him is another matter.
+func test_nobody_speaks_who_has_left() -> void:
+	_live({"beats": ACT_ONE + ["b14", "b15", "b16"]})
+	for event: StoryEvent in _events():
+		if event.on.begins_with("talk corin") or event.on.begins_with("call") or not _may_be(event.condition):
+			continue
+		for step: PackedStringArray in _may_happen(event, PackedStringArray()):
+			var words := Steps.bare(step)
+			if words.size() > 1 and step[0] != "here" and words[0] != "hide":
+				check(CastArt.kind_of(words[1]) != "corin", "%s: Corin has left, and still: %s" % [event.id, " ".join(words)])
+
+
+## Whether a condition could be met now. Nobody knows what the player has used, turned or counted.
+func _may_be(condition: String) -> bool:
+	for word: String in condition.split(",", false):
+		if word.contains(":corin"):
+			if not Conditions.met(word):
+				return false
+			continue
+		if not Array(OPEN_WORDS).any(func(start: String) -> bool: return word.trim_prefix("!").begins_with(start)) and not Conditions.met(word):
+			return false
+	return true
+
+
+## Every step that could be taken now, in this event and in those it calls.
+func _may_happen(event: StoryEvent, seen: PackedStringArray) -> Array[PackedStringArray]:
+	var out: Array[PackedStringArray] = []
+	if seen.has(event.id):
+		return out
+	seen = seen + PackedStringArray([event.id])
+	var labels: Dictionary[String, int] = {}
+	for i: int in event.steps.size():
+		if event.steps[i][0] == "label":
+			labels[event.steps[i][1]] = i
+	var open: Array[int] = [0]
+	var been: Dictionary[int, bool] = {}
+	while not open.is_empty():
+		var at: int = open.pop_back()
+		if at >= event.steps.size() or been.has(at):
+			continue
+		been[at] = true
+		var step := event.steps[at]
+		out.append(step)
+		match step[0]:
+			"end":
+				continue
+			"jump":
+				open.append(labels[step[1]])
+				continue
+			"if":
+				if not _may_be(step[1]):
+					pass
+				elif OPEN_WORDS.has(step[1].trim_prefix("!").get_slice(":", 0) + ":") or step[1].contains(":"):
+					open.append(labels[step[2]])
+				else:
+					open.append(labels[step[2]])
+					continue
+			"option":
+				open.append(labels[step[1]])
+				if at + 1 < event.steps.size() and event.steps[at + 1][0] != "option":
+					continue
+			"call":
+				for book: EventBook in _books():
+					if book.event(step[1]) != null:
+						out.append_array(_may_happen(book.event(step[1]), seen))
+						break
+			_:
+				# Every step with a way out: its label is the last word.
+				if ["still", "chart", "split", "notes", "keypad", "fetch", "ride"].has(step[0]) and labels.has(step[-1]):
+					open.append(labels[step[-1]])
+		open.append(at + 1)
+	return out
+
+
 ## Nobody is in two places at once.
 func test_people_are_in_one_place() -> void:
 	for moment: Dictionary in MOMENTS:
@@ -254,7 +349,8 @@ func test_nothing_to_look_at_is_hidden() -> void:
 
 func test_every_line_fits_the_box() -> void:
 	for event: StoryEvent in _events():
-		for step: PackedStringArray in event.steps:
+		for full: PackedStringArray in event.steps:
+			var step := Steps.bare(full)
 			if not ["say", "tell", "ask", "option"].has(step[0]):
 				continue
 			var text := tr(step[-1])
@@ -273,6 +369,8 @@ func _live(moment: Dictionary) -> void:
 			GameSession.party.join(who)
 		for flag: String in Content.beat(beat).sets:
 			GameSession.set_flag(flag)
+	if GameSession.has_flag("corin_left"):
+		GameSession.party_loses("corin")
 	for flag: String in moment.get("flags", []):
 		GameSession.set_flag(flag)
 	for name: String in moment.get("used", []):

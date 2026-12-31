@@ -33,6 +33,10 @@ func play(event: StoryEvent) -> void:
 	while at >= 0 and at < event.steps.size():
 		var step := event.steps[at]
 		at += 1
+		if step[0] == "here":
+			step = step.slice(1)
+			if not GameSession.party.has(step[1]):
+				continue
 		if step[0] == "with":
 			_take(step.slice(1), event)
 			continue

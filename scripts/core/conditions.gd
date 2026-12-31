@@ -21,6 +21,9 @@ extends RefCounted
 ## The islands where a neon evening of Brass Quay is an evening as well. The Windrunner belongs to none.
 ## Everywhere else it is day, unless a scene says otherwise.
 const NIGHTS: PackedStringArray = ["port_brass", ""]
+const ABOARD: PackedStringArray = ["map_windrunner_deck", "map_windrunner_cabin"]
+## The dial `ship_at` at the Shoals and at the two cays beside them.
+const STARRY: PackedInt32Array = [5, 8, 9]
 
 
 static func met(list: String) -> bool:
@@ -73,7 +76,11 @@ static func _is_true(word: String) -> bool:
 	if word == "night":
 		if GameSession.scene_night != null:
 			return GameSession.scene_night > 0.5
-		return GameSession.dials.get("night", 0) == 1 and NIGHTS.has(Content.map(GameSession.map).island)
+		if GameSession.dials.get("night", 0) == 1 and NIGHTS.has(Content.map(GameSession.map).island):
+			return true
+		# A ship that lies in the Shoals lies under their stars.
+		return ABOARD.has(GameSession.map) and STARRY.has(GameSession.dials.get("ship_at", 0)) and GameSession.has_flag("starlight_open") \
+				and _is_true("starry")
 	if not word.contains(":"):
 		return GameSession.has_flag(word)
 	var name := word.get_slice(":", 1)

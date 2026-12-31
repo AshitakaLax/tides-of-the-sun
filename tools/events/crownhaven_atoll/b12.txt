@@ -5,7 +5,7 @@
 
 event b12_hatch
 on look map_causeway vault_hatch
-if used:jen_packed,!used:vault_hatch
+if used:jen_packed,!used:vault_hatch,!corin_left
   title b12
   fade out 0.4
   place jen 48 8 left
@@ -80,7 +80,7 @@ if !used:lock_riddle
   sound lever
   say - - *The brass face shuts its eye again, and something behind it goes* clack*. The first lamp comes on.*
   say kate neutral That's a *sad* riddle.
-  say corin neutral *Corin has wandered off to look at the fish.*
+  here say corin neutral *Corin has wandered off to look at the fish.*
   end
   label leave
 

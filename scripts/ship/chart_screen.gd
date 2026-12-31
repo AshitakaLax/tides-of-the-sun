@@ -21,7 +21,7 @@ const ISLANDS: Dictionary[String, Array] = {
 	"port_brass": [Vector2(264, 108), "", "map_windrunner_berth", "from_ship", ""],
 	"mistwood_isle": [Vector2(336, 150), "windrunner_gained", "map_mistwood_landing", "from_ship", "ship_paddle_engine"],
 	"crownhaven_atoll": [Vector2(320, 58), "core_mistwood_lent", "map_kingsreach_harbor", "from_ship", "ship_reef_keel"],
-	"starlight_shoals": [Vector2(402, 102), "core_crownhaven_lent", "map_driftlight_long_dock", "from_ship", "ship_storm_prow"],
+	"starlight_shoals": [Vector2(402, 102), "jen_saw_corin", "map_driftlight_long_dock", "from_ship", "ship_storm_prow"],
 	"obsidian_channel": [Vector2(408, 158), "varek_plan_known", "", "", "ship_storm_prow"],
 	"mount_ignis": [Vector2(446, 52), "ch_never_open", "", "", ""],
 	"cay_teakettle": [Vector2(366, 92), "ship_glider_sails", "map_cay_teakettle", "from_ship", "ship_glider_sails"],
@@ -163,6 +163,8 @@ func _look(id: String, column: int) -> AtlasTexture:
 func _lay_out() -> void:
 	ScreenFit.fit($Safe as Control)
 	_sea.position = ((size - PICTURE) / 2.0).round()
+	# Below the compass rose, where the chart is empty.
+	_core.position.x = maxf(6.0, roundf(size.x / 2.0) - 212.0 - ($Safe as Control).position.x)
 
 
 ## A dotted course from the ship to the island the player looks at, and a red pennant at the ship.

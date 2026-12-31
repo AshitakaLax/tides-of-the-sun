@@ -62,7 +62,7 @@ on call
   place caelen 32 11 right
   place champ 34 12 up
   place sophie 32 12 right
-  place corin 31 10 right
+  here place corin 31 10 right
   camera 35 9 0.1
   quest sq_great_canopy_race 3
   fade in 0.5
@@ -105,7 +105,7 @@ if core_port_brass_lent,!quest:sq_clockwork_parrot_chorus>=0
   say npc_professor_chime - Small, shiny, and very fond of their own voices. One flew to the docks. One went up to the Dyers' street. And the third... *hm*. It was last heard going into a *bar*.
   quest sq_clockwork_parrot_chorus 0
   quest sq_clockwork_parrot_chorus 1
-  say corin crooked_grin Lost: three notes. Answer to the names of... what do they answer to?
+  here say corin crooked_grin Lost: three notes. Answer to the names of... what do they answer to?
   say npc_professor_chime - D, B, and F sharp. Do hurry. They pick up *habits*.
 
 event chorus_wait
@@ -193,7 +193,7 @@ if quest:sq_clockwork_parrot_chorus=3
   say caelen embarrassed I don't think that's a... Is that word a *kind of fish?*
   say npc_captain_fenn - "The Mermaid of Barnacle Bay"! Forty verses! I taught it myself! It's got a *lovely* ear!
   say tessa huge_grin I know that one! Mama says I *don't* know that one.
-  say corin crooked_grin It won't follow anybody who can't keep a tune. Go on. Sing it something better.
+  here say corin crooked_grin It won't follow anybody who can't keep a tune. Go on. Sing it something better.
   label again
   say - - *The bird puts its head on one side and sings three notes. Then it waits.*
   notes 213 later
@@ -215,12 +215,16 @@ event chorus_race_offer
 on talk npc_professor_chime
 if quest:sq_clockwork_parrot_chorus=4
   say npc_professor_chime - All three! And here's the crystal, it had rolled under the... *hm*. If somebody would put it back on its stand, right at the top. My knees and those stairs aren't on... *hmm*.
+  if corin_left left
   say corin crooked_grin Right at the top?
   say ellie neutral Why are you looking at me like that?
+  end
+  label left
+  say ellie neutral I'll go. I know the way.
 
 event chorus_race_start
 on step map_bell_tower race_start
-if quest:sq_clockwork_parrot_chorus=4,!used:tower_race
+if quest:sq_clockwork_parrot_chorus=4,!used:tower_race,!corin_left
   use tower_race
   walk ellie 6 18 100
   gather
@@ -236,7 +240,7 @@ if quest:sq_clockwork_parrot_chorus=4,!used:tower_race
 
 event chorus_race_top
 on step map_bell_tower race_top
-if quest:sq_clockwork_parrot_chorus=4
+if quest:sq_clockwork_parrot_chorus=4,!corin_left
   music mus_theme_corin
   walk ellie 6 8 100
   gather
@@ -270,3 +274,34 @@ if quest:sq_clockwork_parrot_chorus=4
   tell Ellie and Tessa have learned a new Sea-Sync: *Ribbon Tempest*.
   gather
   camera_home 0.6
+event chorus_climb_alone
+on step map_bell_tower race_top
+if quest:sq_clockwork_parrot_chorus=4,corin_left
+  walk ellie 6 8 100
+  gather
+  look ellie up
+  camera 7 6 0.6
+  say - - *Nobody has raced her. On the last flight she sees that something is cut into the top step: a D, and lower down, not quite straight, a C.*
+  wait 1.0
+  say ellie worried *She steps over it. She does not quite know why.*
+  walk ellie 6 6 60
+  say - - *Ellie sets the crystal on its stand. Below her three small birds shuffle along the perch until there is room for everybody.*
+  use bells_ring
+  sound core_wake
+  wait 0.4
+  sound note_1
+  wait 0.4
+  sound note_2
+  wait 0.4
+  sound note_3
+  wait 0.6
+  sound bells
+  quest sq_clockwork_parrot_chorus 5
+  say - - *It is sunset. The whole city stops to listen. For the length of one song nobody in Brass Quay is selling anything.*
+  say ellie neutral He'd have said something about it. Something silly.
+  wait 1.0
+  say ellie determined ...I'll put it in the log. So that he can read it.
+  tell Ellie and Tessa have learned a new Sea-Sync: *Ribbon Tempest*.
+  gather
+  camera_home 0.6
+
