@@ -8,7 +8,6 @@ Every state is one row, and a `.json` beside each picture names the rows and say
 from __future__ import annotations
 
 import json
-import math
 
 import numpy as np
 
