@@ -434,6 +434,44 @@ def concertina(f: float, n: int, vel: float) -> np.ndarray:
     return dsp.shaped(out, dsp.peak(1150, 1.2, 4.0)) * bellows * rise(n, 0.03)
 
 
+# Starlight Shoals: one cello, a music box that lies at the bottom of the sea, and somebody who breathes.
+
+def cello(f: float, n: int, vel: float) -> np.ndarray:
+    """One cello, close by. The finger slides into the note, and the vibrato comes when the note has settled."""
+    start = seeded("one cello").uniform(0, 2 * np.pi, 48)
+    angle = bend(f, n, 12.0, 5.1, 0.28, 28, 0.035)
+    tone = np.zeros(n)
+    for k in range(1, 46):
+        if f * k < 6500:
+            tone += np.sin(k * angle + start[k]) / k ** 0.9 / (1 + (f * k / (1350 + 950 * vel)) ** 2)
+    body = dsp.shaped(tone, dsp.peak(120, 1.2, 2.0), dsp.peak(235, 1.6, 3.5), dsp.peak(440, 1.5, 3.0),
+                      dsp.peak(1000, 1.3, 3.0), dsp.low(4300))
+    hair = noise(n, dsp.band(1500, 0.7), dsp.high(500), seed="cello hair")
+    swell = 0.8 + 0.2 * np.clip(times(n) / 0.4, 0, 1)
+    return (body * swell + hair * (0.03 + 0.14 * vel * np.exp(-times(n) / 0.03))) * rise(n, 0.05)
+
+
+def sunken_box(f: float, n: int, vel: float) -> np.ndarray:
+    """A music box under water: the comb still rings, longer than in air, but its ticks do not reach us."""
+    fall = 1.35 * (660 / f) ** 0.3
+    comb = decaying(f, n, [(1, 1, fall), (1.0025, 0.45, fall * 1.1), (2.01, 0.26, fall * 0.55), (3.02, 0.12, fall * 0.3),
+                           (5.4, 0.07 * vel, 0.1)])
+    return comb * rise(n, 0.01)
+
+
+def breath(f: float, n: int, vel: float) -> np.ndarray:
+    """A chord that breathes in and out: a soft tone, and the air around it."""
+    t, tone = times(n), np.zeros(n)
+    x = np.minimum(t / (n / RATE), 1.0)
+    for layer, cents in enumerate((-6.0, 6.0)):
+        line = bend(f * 2 ** (cents / 1200), n, 4.0, 0.7 + 0.2 * layer, 0.0)
+        for k, strength in enumerate((1, 0.5, 0.34, 0.2, 0.12, 0.07), 1):
+            if f * k < 4000:
+                tone += strength * np.sin(k * line + k * k + 2 * layer)
+    air = noise(n, dsp.band(min(f * 3, 1500), 2.0), dsp.low(2400), seed=("breath pad", round(f)))
+    return (tone + 0.8 * air * np.sin(np.pi * x) ** 2) * (0.15 + 0.85 * np.sin(np.pi * x ** 0.75) ** 1.2) * rise(n, 0.35)
+
+
 @dataclass(frozen=True)
 class Voice:
     make: Callable[[float, int, float], np.ndarray]
@@ -456,6 +494,7 @@ VOICES = {
     "cornet": Voice(cornet, 0.06), "euphonium": Voice(euphonium, 0.08), "glass_harmonica": Voice(glass_harmonica, 0.3),
     "glass_bell": Voice(glass_bell, 0.4), "harp": Voice(harp, 0.45), "low_strings": Voice(low_strings, 0.3),
     "concertina": Voice(concertina, 0.05),
+    "cello": Voice(cello, 0.13), "sunken_box": Voice(sunken_box, 0.7), "breath": Voice(breath, 0.35),
 }
 
 
@@ -607,6 +646,38 @@ def _ping(n: int) -> np.ndarray:
     return decaying(2489, n, [(1, 1, 0.24), (1.003, 0.5, 0.22), (2.41, 0.4, 0.09), (4.1, 0.2, 0.03)]) * rise(n, 0.0006)
 
 
+def _pulley(n: int) -> np.ndarray:
+    """A small wheel runs over a rope: its spokes click, faster and faster, and it sings a little."""
+    out, at, gap = np.zeros(n), 0.0, 0.03
+    while int(at * RATE) < min(n, RATE * 3 // 10):
+        first = int(at * RATE)
+        out[first:] += (0.35 + 1.4 * at) * _gear(n - first, 1750 + 1500 * at, 0.012)
+        at, gap = at + gap, max(gap * 0.93, 0.013)
+    return out / (1 + np.exp((times(n) - 0.29) / 0.012))
+
+
+def _deep(n: int) -> np.ndarray:
+    """A slow pulse from far below, like a heart. Its overtones keep it audible on a phone."""
+    t = times(n)
+    turn = 2 * np.pi * np.cumsum(73.4 * (1 + 0.25 * np.exp(-t / 0.05))) / RATE
+    tone = sum(level * np.sin(k * turn) * np.exp(-t / fall)
+               for k, level, fall in ((1, 1, 0.38), (2, 0.6, 0.3), (3, 0.4, 0.22), (5, 0.12, 0.1)))
+    return tone * rise(n, 0.022)
+
+
+def _bubbles(n: int) -> np.ndarray:
+    """A few bubbles on their way up."""
+    out, hand = np.zeros(n), seeded("bubbles")
+    for i in range(6):
+        first, m = int((0.11 * i + hand.uniform(0, 0.05)) * RATE), int(hand.uniform(0.05, 0.09) * RATE)
+        if first + m > n:
+            break
+        f = hand.uniform(420, 760) * (1 + 0.05 * i)
+        x = np.linspace(0, 1, m)
+        out[first:first + m] += hand.uniform(0.4, 1) * np.sin(2 * np.pi * np.cumsum(f * (1 + 0.6 * x)) / RATE) * np.sin(np.pi * x) ** 2
+    return out
+
+
 DRUMS: dict[str, Callable[[int], np.ndarray]] = {
     "low": lambda n: _skin(n, 98, 0.26, 0.10, 0.35, 900),
     "open": lambda n: _skin(n, 196, 0.17, 0.05, 0.4, 1500),
@@ -623,6 +694,8 @@ DRUMS: dict[str, Callable[[int], np.ndarray]] = {
     "tom_big": lambda n: _tom(n, 87, 0.3), "tom": lambda n: _tom(n, 117, 0.24),
     "tom_small": lambda n: _tom(n, 175, 0.18),
     "gear": lambda n: _gear(n, 3100, 0.018), "gear_low": lambda n: _gear(n, 2150, 0.026), "spring": _spring, "ping": _ping,
+    "pulley": _pulley, "deep": _deep, "bubbles": _bubbles,
+    "block_high": lambda n: decaying(1290, n, [(1, 1, 0.028), (1.49, 0.6, 0.02), (2.6, 0.3, 0.008)]),
 }
 
 
@@ -746,6 +819,18 @@ def on_cylinder(mix: np.ndarray, head: int, body: int) -> np.ndarray:
     return np.stack([out, out], axis=1)
 
 
+def through_water(mix: np.ndarray, head: int, body: int) -> np.ndarray:
+    """Everything as one hears it from inside the sea: no edges, a soft hollow in the middle, and it all sways a
+    little, on each side in its own way. The swaying repeats with the loop, so the loop stays seamless."""
+    around = 2 * np.pi * (np.arange(len(mix)) - head) / body
+    slow, slower = max(round(body / RATE * 0.31), 1), max(round(body / RATE * 0.11), 1)
+    out = np.zeros_like(mix)
+    for side in range(2):
+        late = 0.0007 * np.sin(slow * around + 1.9 * side) + 0.0016 * np.sin(slower * around + 0.8 * side)
+        out[:, side] = np.interp(np.arange(len(mix)) - late * RATE, np.arange(len(mix)), mix[:, side])
+    return dsp.shaped(out, dsp.peak(520, 0.7, 3.0), dsp.low(1500, 0.6), dsp.low(2300, 0.6))
+
+
 def render(song: Song) -> tuple[np.ndarray, int]:
     """The finished stereo sound, and the sample where the loop starts."""
     assert len(song.channels) <= 8, f"{song.name} has more than eight channels"
@@ -777,6 +862,8 @@ def render(song: Song) -> tuple[np.ndarray, int]:
                      dsp.low(11000))
     if song.cylinder:
         mix = on_cylinder(mix, head, body)
+    if song.sunken:
+        mix = through_water(mix, head, body)
     if not song.loops:
         mix = mix[:end]
         mix[-RATE:] *= np.linspace(1, 0, RATE)[:, None] ** 2

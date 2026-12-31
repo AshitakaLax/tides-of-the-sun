@@ -87,6 +87,19 @@ class Part:
         return Part(tuple(replace(n, start=self.length - n.start - n.length) for n in reversed(self.notes)),
                     self.length)
 
+    def drifts(self, *late: str) -> Part:
+        """A player who does not keep the tempo of the others: so many beats late (with a minus: early), at
+        evenly spaced moments from the first beat to the end."""
+        by = [Fraction(x) for x in late]
+        assert by[0] == by[-1] == 0, "whoever drifts has to come back"
+
+        def heard(beat: Fraction) -> Fraction:
+            at = beat / self.length * (len(by) - 1)
+            i = min(int(at), len(by) - 2)
+            return beat + by[i] + (by[i + 1] - by[i]) * (at - i)
+        return Part(tuple(replace(n, start=heard(n.start), length=heard(n.start + n.length) - heard(n.start))
+                          for n in self.notes), self.length)
+
     def grow(self, first: float, last: float) -> Part:
         """Gets louder or softer from the first note to the end."""
         def at(n: Note) -> float:
@@ -239,6 +252,7 @@ class Song:
     room: float = 0.0  # seconds a room rings on; 0 plays without one
     loops: bool = True
     cylinder: bool = False  # heard from an old wax cylinder, through a small horn
+    sunken: bool = False  # heard through a lot of water
     exceptions: tuple[tuple[int, str, str], ...] = ()  # bar, channel, reason
     notes: dict[str, list[Note]] = field(default_factory=dict)
     harmony: list[Chord] = field(default_factory=list)
