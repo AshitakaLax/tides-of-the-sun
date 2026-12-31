@@ -9,6 +9,7 @@ from contextlib import contextmanager
 
 import numpy as np
 
+import make_tiles_verbena as cay
 import palette
 import pixel
 import reef_coral as reef
@@ -162,17 +163,20 @@ def starfish_sign() -> np.ndarray:
 # Birds -----------------------------------------------------------------------------------------------
 
 ASLEEP = """
-.....www........
-....wwwww.......
-....wkkwwwww....
-...yyswwwwwwww..
-..yyyswwwwwwwww.
-...ysswwwwwwwwww
+................
+.....wwww.......
+....wwwwww......
+...wwkkwwww.....
+..yyyswwwwwww...
+.yy.sswwwwwwww..
+....swwwwwwwwww.
+....swwwswwwwwws
 ....swwwwsswwwws
-....swwwwwwsswss
-.....swwwwwwsss.
-......sswwwss..s
-........sss.....
+....sswwwwwsswws
+.....sswwwwwwsss
+......sswwwwws.s
+........ssssss.s
+...............s
 """
 AWAKE = """
 .....www........
@@ -198,14 +202,17 @@ def egret(awake: bool, frame: int) -> np.ndarray:
     if awake:
         pixel.grid(img, 0, 11, AWAKE, ink)
         legs = ((9, 23), (12, 23))
-    else:
-        pixel.grid(img, 0, 12 - breath, ASLEEP, ink)
-        legs = ((9, 23 - breath),)
+    else:  # a cushion on a stick
+        pixel.grid(img, 0, 4 - breath, ASLEEP, ink)
+        legs = ((9, 17 - breath),)
     out = pixel.outline(img, LINE, PEARL[0])
+    leg = mix(ROPE[2], YELLOW[1], 0.3)
     for x, y in legs:
-        pixel.rect(out, x, y, 1, 30 - y, mix(ROPE[2], YELLOW[1], 0.3))
+        pixel.rect(out, x, y, 1, 30 - y, leg)
+        pixel.put(out, x - 1, 24, leg)
     if not awake:
-        pixel.rect(out, 10, 24, 3, 1, mix(ROPE[2], YELLOW[1], 0.3))  # the other leg, folded
+        pixel.rect(out, 10, 18 - breath, 1, 3, leg)  # the other leg, folded under the feathers
+        pixel.rect(out, 11, 20 - breath, 2, 1, leg)
     for x in range(5, 15):
         if (x + frame) % 4 < 2:
             pixel.put(out, x, 30, MIRROR[4])
@@ -244,8 +251,8 @@ def paper_lantern(color: str | None) -> np.ndarray:
     return img
 
 
-def pole(color: str | None = None) -> np.ndarray:
-    """A crooked driftwood pole with an arm, and a paper lantern on it."""
+def pole(color: str | None = None, bare: bool = False) -> np.ndarray:
+    """A crooked driftwood pole with an arm, and a paper lantern on it. When the lanterns are taken in, a hook is left."""
     img = pixel.new(T, 3 * T)
     for y in range(6, 45):
         x = 2 + (1 if 18 < y < 33 else 0)
@@ -260,7 +267,8 @@ def pole(color: str | None = None) -> np.ndarray:
         pixel.rect(img, 2, y, 3, 1, ROPE[3])
     pixel.put(img, 10, 10, ROPE[2])
     img = pixel.outline(img, LINE, WOOD[0])
-    pixel.over(img, paper_lantern(color), 6, 11)
+    if not bare:
+        pixel.over(img, paper_lantern(color), 6, 11)
     for x in range(0, 8):
         if x % 3:
             pixel.put(img, x, 45, MIRROR[4])
@@ -286,7 +294,7 @@ def pole_light(color: str, frame: int) -> np.ndarray:
     return img
 
 
-def stake_and_rope(frame: int, last: bool = False) -> np.ndarray:
+def stake_and_rope(frame: int, last: bool = False, double: bool = False) -> np.ndarray:
     """Two stakes with a rope between them and a pearl shell on each. Whoever keeps them on the left comes home dry."""
     w = T if last else 3 * T
     img = pixel.new(w, 2 * T)
@@ -308,6 +316,27 @@ def stake_and_rope(frame: int, last: bool = False) -> np.ndarray:
             y = 13 + round(20 * t * (1 - t) * 1.3)
             pixel.put(img, x, y, ROPE[4] if x % 3 else ROPE[2])
             pixel.put(img, x, y + 1, ROPE[1])
+            if double:
+                pixel.put(img, x, y + 4, ROPE[4] if (x + 1) % 3 else ROPE[2])
+                pixel.put(img, x, y + 5, ROPE[1])
+    if double:
+        for x in (6, 38):
+            pixel.rect(img, x - 1, 17, 5, 1, ROPE[4])
+            pixel.rect(img, x - 1, 18, 5, 1, ROPE[1])
+    return img
+
+
+def water_lantern(color: str, frame: int) -> np.ndarray:
+    """A paper lantern in a boat of bark, for whoever has not been pulled out yet. The name is on the side that one
+    cannot see."""
+    img = pixel.new(T, 2 * T)
+    c = LAMPS[color]
+    dip = (0, 0, 1, 1)[frame]
+    halo(img, 8, 12 + dip, 8, c)
+    pixel.grid(img, 4, 6 + dip, "..aaaa..\n.abbbba.\n.bbccbb.\n.bbccbb.\n.abccba.\noooooooo\n.oooooo.", {"a": c[2], "b": c[3], "c": c[4], "o": mix(NIGHT_WATER, WOOD[1], 0.35)})
+    for k, y in enumerate((15, 17, 20, 23)):
+        n = (8, 6, 4, 2)[k] + (frame + k) % 2
+        pixel.rect(img, 8 - n // 2 + (0, 0, 1, -1)[(k + frame) % 4], y + dip, n, 1, mix(c[2], NIGHT_WATER, k * 0.16))
     return img
 
 
@@ -781,14 +810,14 @@ def add_to(page) -> None:
         for i, letter in enumerate(("", "_b")):
             page.thing("sunken_stones" + letter, reef.sunken_stones(i))
         page.thing("coral_arch", [[arch(True, f) for f in range(2)]])
-        page.thing("coral_arch_shut", [[arch(False, f) for f in range(2)]])
         page.thing("grotto_sand", arch_sand())
     page.light("coral_arch_light", [[arch_light(f)[:, 32:96] for f in FOUR]])
     page.light("pearl_light", [[pearl_light(f) for f in FOUR]])
     page.thing("egret", [[egret(False, f) for f in FOUR], [egret(True, f) for f in FOUR]], ["asleep", "awake"])
-    page.thing("lantern_pole", [[pole(None)], [pole("gold")], [pole("pink")], [pole("violet")], [pole("green")]], ["dark", "gold", "pink", "violet", "green"])
+    page.thing("lantern_pole", [[pole(None)], [pole("gold")], [pole("pink")], [pole("violet")], [pole("green")], [pole(None, True)]], ["dark", "gold", "pink", "violet", "green", "bare"])
+    page.light("water_lantern", [[water_lantern(color, f) for f in FOUR] for color in LAMPS], list(LAMPS))
     page.light("lantern_light", [[pole_light(color, f) for f in FOUR] for color in LAMPS], list(LAMPS))
-    page.thing("way_rope", [[stake_and_rope(f) for f in FOUR]])
+    page.thing("way_rope", [[stake_and_rope(f, False, two) for f in FOUR] for two in (False, True)], ["single", "double"])
     page.thing("way_stake", [[stake_and_rope(f, True) for f in FOUR]])
     page.thing("net_floats", [[rope_on_water(f) for f in FOUR]])
     page.thing("driftwood", driftwood(0))
@@ -804,3 +833,4 @@ def add_to(page) -> None:
     page.thing("towel_post", [[towel_post(f) for f in FOUR]])
     page.thing("swing", [[swing(f) for f in FOUR]])
     page.thing("lost_lantern", lost_lantern())
+    page.thing("chest", [[cay.chest(cay.CHEST_CLOSED)], [cay.chest(cay.CHEST_OPEN)]], ["closed", "open"])

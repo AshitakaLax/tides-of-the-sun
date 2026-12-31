@@ -174,7 +174,7 @@ def mast(kind: str) -> np.ndarray:
     """What rises from the upper deck: a lattice that gets thinner, a cross arm with pulleys, and the lamp. One of them has
     lost its head in a storm, and one has been taken over by gulls."""
     img = pixel.new(MAST_W, MAST_H)
-    x, top = MAST_W // 2, 31 if kind != "broken" else 44
+    x, top = MAST_W // 2, 31 if kind != "broken" else 36
     for a, b, back in ((-1, 1, True), (1, -1, False)):
         for y in range(top, MAST_H - 6, 14):
             n0, n1 = 5 + (y - top) // 14, 5 + (y + 14 - top) // 14
@@ -188,7 +188,7 @@ def mast(kind: str) -> np.ndarray:
             if int(chance(at, y // 5, 9)) < 60:
                 pixel.put(img, at, y, RUST[2])
     beam(img, x - 12, x + 13, MAST_H - 5)
-    arm = 40 if kind != "broken" else 58
+    arm = 40
     beam(img, x - 32, x + 33, arm)
     for side in (-1, 1):
         brace(img, (x + side * 28, arm + 3), (x + side * 9, arm + 17))
@@ -317,28 +317,28 @@ def wire_post(strung: bool) -> np.ndarray:
     return img
 
 
-SPAN = 8 * T
-STRING = ("gold", "pink", "violet", "gold", "green", "pink", "gold")
+SPAN = 10 * T  # from the pulley of one mast to the pulley of the next, thirteen tiles further
+STRING = ("gold", "pink", "violet", "gold", "green", "pink", "gold", "violet")
 
 
 def _hanging(strung: bool, light: bool, frame: int) -> np.ndarray:
     w, h = SPAN, 5 * T
     img = pixel.new(w, h)
-    points = []
+    first, last = 5, w - 5
+    line = {}
     if strung:
-        for x in range(w):
-            t = (x + 0.5) / w
-            points.append((x, 6 + round(4 * t * (1 - t) * 15)))
-        lamps = [(8 + i * 18, STRING[i]) for i in range(7)]
+        for x in range(first, last):
+            t = (x - first) / (last - 1 - first)
+            line[x] = 6 + round(4 * t * (1 - t) * 15)
+        lamps = [(15 + i * 19, STRING[i]) for i in range(8)]
     else:  # it has come off in the middle: two ends hang down, and one lantern swims
-        for x in range(0, 40):
-            points.append((x, 6 + round((x / 40) ** 2 * 62)))
-        for x in range(92, w):
-            points.append((x, 6 + round(((w - x) / 36) ** 2 * 60)))
-        lamps = [(9, None), (24, None), (105, None), (119, None)]
-    line = dict(points)
+        for x in range(first, 48):
+            line[x] = 6 + round(((x - first) / 43) ** 2 * 62)
+        for x in range(116, last):
+            line[x] = 6 + round(((last - 1 - x) / 38) ** 2 * 58)
+        lamps = [(16, None), (31, None), (133, None), (147, None)]
     if not light:
-        for x, y in points:
+        for x, y in line.items():
             next_ = line.get(x + 1, y)
             for k in range(min(y, next_), max(y, next_) + 1):
                 pixel.put(img, x, k, PULLEY[2] if k % 3 else PULLEY[1])
@@ -346,16 +346,15 @@ def _hanging(strung: bool, light: bool, frame: int) -> np.ndarray:
     for i, (x, color) in enumerate(lamps):
         y = line[x] + 1
         sway = (0, 1)[(frame + i) % 2] if strung else 0
-        if light and strung:
-            halo(img, x + 0.5, y + 8, 11.5 + (frame + i) % 2, LAMPS[color])
+        if light:
+            halo(img, x + 0.5, y + 8, 11 + (frame + i) % 2, LAMPS[color])
             pixel.over(img, paper_lantern(color), x - 4 + sway, y + 2)
-        elif not light:
-            pixel.put(img, x, y, ROPE[1])
-            pixel.put(img, x, y + 1, ROPE[1])
-            pixel.over(img, paper_lantern(None if not strung else color), x - 4 + sway, y + 2)
+        else:
+            pixel.rect(img, x, y, 1, 2, ROPE[1])
+            pixel.over(img, paper_lantern(color), x - 4 + sway, y + 2)
     if not strung and not light:
-        pixel.over(img, paper_lantern(None), 52, 64)
-        rippled(img, 73, 48, 66, frame)
+        pixel.over(img, paper_lantern(None), 70, 64)
+        rippled(img, 73, 66, 84, frame)
     return img
 
 
@@ -368,13 +367,12 @@ def deck_lamp(frame: int, light: bool = False) -> np.ndarray:
     img = pixel.new(3 * T if light else T, 2 * T)
     x = 24 if light else 8
     if light:
-        halo(img, x + 0.5, 16.5, 13 + frame % 2, GOLD)
+        halo(img, x + 4.5, 14.5, 12.5 + frame % 2, GOLD)
     else:
         pixel.rect(img, x - 1, 4, 2, 27, WOOD[2])
         pixel.rect(img, x - 1, 4, 1, 27, WOOD[4])
         pixel.rect(img, x - 1, 4, 7, 1, WOOD[3])
         img = pixel.outline(img, LINE, WOOD[0])
-    at = x + 3 if not light else x
     at = x + 1
     pixel.rect(img, at, 9, 7, 2, RAMP["brass"][2])
     pixel.rect(img, at, 18, 7, 2, RAMP["brass"][1])
@@ -445,21 +443,32 @@ def hammock(frame: int) -> np.ndarray:
 
 
 def coils() -> np.ndarray:
-    """Rope, sorted by length, a bucket of grease, a spare pulley."""
+    """Rope in neat coils, a bucket of grease and a brush."""
     w, h = 2 * T, 2 * T
     img = pixel.new(w, h)
-    yy, xx = np.mgrid[0:h, 0:w]
-    for cx, cy, r, ramp in ((9, 26, 7.5, ROPE), (9, 21, 6.8, WOOD), (9, 17, 6.0, ROPE), (24, 27, 5.6, PULLEY)):
+    for x, foot, wide, turns, ramp in ((1, 30, 17, 5, ROPE), (3, 17, 13, 2, WOOD), (19, 30, 12, 3, PULLEY)):
         one = pixel.new(w, h)
-        for k, shade in ((0.0, 2), (0.9, 3), (2.0, 1), (2.9, 3), (4.0, 0)):
-            if r - k > 0.8:
-                pixel.paint(one, ((xx + 0.5 - cx) / (r - k)) ** 2 + ((yy + 0.5 - cy) / ((r - k) * 0.52)) ** 2 <= 1, ramp[shade])
+        for k in range(turns):  # every turn is a sausage with light on its left half
+            y = foot - 3 - k * 3
+            for dx in range(wide):
+                rim = dx in (0, wide - 1)
+                pixel.rect(one, x + dx, y + rim, 1, 3 - rim, ramp[2])
+                pixel.put(one, x + dx, y + rim, ramp[4] if dx < wide * 0.6 else ramp[3])
+                pixel.put(one, x + dx, y + 2, ramp[1])
+                if (dx + k) % 4 == 0:
+                    pixel.put(one, x + dx, y + 1, ramp[3])
+        top = foot - 3 - turns * 3
+        for dx in range(2, wide - 2):  # the hole in the middle
+            pixel.rect(one, x + dx, top + 1, 1, 2, ramp[3])
+            if 4 <= dx < wide - 4:
+                pixel.put(one, x + dx, top + 2, ramp[0])
         pixel.over(img, pixel.outline(one, LINE, ramp[0]))
     bucket = pixel.new(w, h)
-    pixel.rect(bucket, 19, 12, 8, 9, IRON[2])
-    pixel.rect(bucket, 19, 12, 1, 9, IRON[4])
-    pixel.rect(bucket, 26, 12, 1, 9, IRON[1])
-    pixel.rect(bucket, 19, 12, 8, 2, RAMP["bottle_amber"][1])
+    pixel.rect(bucket, 21, 10, 8, 8, IRON[2])
+    pixel.rect(bucket, 21, 10, 1, 8, IRON[4])
+    pixel.rect(bucket, 28, 10, 1, 8, IRON[1])
+    pixel.rect(bucket, 21, 10, 8, 2, RAMP["bottle_amber"][1])
+    pixel.rect(bucket, 26, 4, 1, 7, WOOD[3])
     pixel.over(img, pixel.outline(bucket, LINE, IRON[0]))
     return img
 
@@ -515,6 +524,23 @@ def fallen_lamp(frame: int) -> np.ndarray:
     img = reef.tint(img, 34, 42, MIRROR[0], 0.5)
     shaded(img, 42, 40, 38, 5)
     return rippled(img, 40, 4, 78, frame)
+
+
+def broken_ladder() -> np.ndarray:
+    """Two tiles of ladder of which the lower half fell into the sea. Nobody comes up here from below."""
+    img = pixel.new(T, 2 * T)
+    for x in (2, 11):
+        pixel.rect(img, x, 0, 3, 15 if x == 2 else 10, WOOD[2])
+        pixel.rect(img, x, 0, 1, 15 if x == 2 else 10, WOOD[4])
+        pixel.rect(img, x + 2, 0, 1, 15 if x == 2 else 10, WOOD[0])
+    pixel.rect(img, 1, 3, 14, 2, WOOD[3])
+    pixel.rect(img, 1, 4, 14, 1, WOOD[1])
+    for k in range(8):  # one rung hangs by a rope
+        pixel.put(img, 4 + k, 11 + k // 2, WOOD[3])
+        pixel.put(img, 4 + k, 12 + k // 2, WOOD[1])
+    pixel.rect(img, 12, 10, 1, 9, ROPE[3])
+    pixel.put(img, 13, 18, ROPE[4])
+    return pixel.outline(img, LINE, WOOD[0])
 
 
 def seabird(frame: int, right: bool) -> np.ndarray:
@@ -577,7 +603,8 @@ def add_to(page) -> None:
     page.thing("tower_shadow", shadow_on_water())
     for name in ("whole", "broken", "nest"):
         page.thing("tower_mast" + ("" if name == "whole" else "_" + name), mast(name))
-    page.light("tower_mast_light", [[mast_light(0)], [mast_light(1)]][0:1])
+    page.light("tower_mast_light", [[mast_light(f) for f in range(3)]])
+    page.thing("broken_ladder", broken_ladder())
     page.thing("deck_rail", rail(False))
     page.thing("deck_rail_gap", rail(True))
     page.thing("zip_post", zip_post(0))

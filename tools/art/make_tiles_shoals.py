@@ -8,6 +8,7 @@ from __future__ import annotations
 import numpy as np
 
 import pixel
+import shoals_grotto as grotto
 import shoals_ground as land
 import shoals_sky as sky
 import shoals_things as things
@@ -38,7 +39,7 @@ class ShoalsPage(CityPage):
         pixel.over(board, ground)
         for name, img in sorted(self.loose, key=lambda one: (-one[1].shape[0], -one[1].shape[1], one[0])):
             h, w = img.shape[0] // T, img.shape[1] // T
-            assert w <= 16 and img.shape[0] % T == 0 and img.shape[1] % T == 0, name
+            assert w <= COLUMNS and img.shape[0] % T == 0 and img.shape[1] % T == 0, name
             y, x = next((y, x) for y in range(1024) for x in range(COLUMNS + 1 - w) if not taken[y:y + h, x:x + w].any())
             taken[y:y + h, x:x + w] = True
             self.info["objects"][name]["at"] = [x, y]
@@ -53,6 +54,7 @@ def build() -> ShoalsPage:
     sky.add_to(page)
     things.add_to(page)
     towers.add_to(page)
+    grotto.add_to(page)
     return page
 
 
