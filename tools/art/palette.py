@@ -608,6 +608,8 @@ SHOALS_ROOMS: dict[str, list[str]] = {
     "hemp": ["#5a4532", "#957850", "#c4a673", "#e1ca98", "#f6e9c6"],  # new rope, beside the tarred
     "mango": ["#7c3a1c", "#d87a2a", "#f6a93b", "#ffd368", "#fff2b4"],
     "cay_rock": ["#3b3647", "#756c79", "#a2979a", "#c9bfb6", "#eee6d6"],  # the treasure cays
+    "cay_sea": ["#0f2a54", "#17597c", "#1f7799", "#38a0b9", "#74d3d3"],
+    "cay_wet_sand": ["#a88f8a", "#cdb59d", "#e6d4b4", "#f3e6cb"],
     "cay_grass": ["#33564a", "#5f9160", "#8dbb6c", "#bcdc8b", "#e6f4b6"],
     "cay_palm": ["#17393d", "#2b6b4c", "#4f9c54", "#8ec860", "#d6eb8e"],
 }
