@@ -182,16 +182,16 @@ def spike(e: Easel, x: float, y: float) -> np.ndarray:
     return e.stamp(SPIKE, x - 3, y - 7)
 
 
-def epaulette(e: Easel, x: float, y: float, w: float, far: bool) -> list[np.ndarray]:
+def epaulette(e: Easel, x: float, y: float, w: float, far: bool, cord: float = 13) -> list[np.ndarray]:
     """A plate with a golden border, three spikes, and heavy cords that hang over the arm."""
-    cords = e.part("varek_gold", (x, y + 7, 0), (x + w, y + 7, 0), (x + w, y + 20, 0), (x, y + 20, 0))
+    cords = e.part("varek_gold", (x, y + 7, 0), (x + w, y + 7, 0), (x + w, y + 7 + cord, 0), (x, y + 7 + cord, 0))
     for k in range(int(w) + 1):
         if k % 3 == 0:
-            cords.pen(0, (x + k, y + 7), (x + k, y + 20))
+            cords.pen(0, (x + k, y + 7), (x + k, y + 7 + cord))
         elif k % 3 == 1:
             cords.pen(1 if far else 3, (x + k, y + 9), (x + k, y + 14))
         else:
-            cords.pen(1, (x + k, y + 9), (x + k, y + 20))
+            cords.pen(1, (x + k, y + 9), (x + k, y + 7 + cord))
     plate = e.part("varek_plate", (x - 1, y + 3), (x + 3, y - 0.6), (x + w / 2, y - 1.6), (x + w, y, 0), (x + w + 1, y + 9, 0), (x + w / 2, y + 9.6), (x - 1, y + 9, 0))
     plate.rim(3, 0, -1).strand(3, 2, (x + 1, y + 2.6), (x + 5, y + 1), (x + 9, y + 1)).strand(1, 3, (x + 3, y + 6.4), (x + w / 2, y + 6.8), (x + w, y + 6))
     plate.rim(GOLD[1], 0, 1).fill(pixel.shift(plate.mask, 0, -1) & ~pixel.shift(plate.mask, 0, -3), GOLD[2 if far else 3])
@@ -227,22 +227,30 @@ def shoulders(e: Easel) -> list[np.ndarray]:
     return [neck.layer(), coat.layer(), stand.layer(), plate.layer(), far.layer(), *epaulette(e, -3, 49, 12, True), lapel.layer(), wheel, *epaulette(e, 53.6, 48, 14, False), near.layer(), star]
 
 
-def head(e: Easel) -> list[np.ndarray]:
+def head(e: Easel, behind: bool = False) -> list[np.ndarray]:
+    """`behind` is for the status picture, which is turned around as a whole: there the light comes from behind his ear."""
     nape = e.part("varek_hair", (41, 18), (50, 18), (54.6, 26), (53, 33), (56, 38.6, 0), (51, 38), (52, 44.6, 0), (47, 42), (44.6, 46, 0), (42.4, 38))
-    nape.fill(nape.mask, 1)
+    if not behind:
+        nape.fill(nape.mask, 1)
     nape.strand(2, 2.2, (50, 23), (50.6, 32), (54, 37)).strand(2, 1.6, (47.6, 34), (48, 39), (51, 43)).strand(0, 1.4, (46, 34), (46.4, 40), (45, 44))
     face = e.part("varek_skin", (17.6, 12), (16.2, 18), (16, 23), (14.8, 26.4), (15.4, 31), (17, 34), (17.6, 39), (19.4, 43.6), (22.6, 47.4), (26, 48.6), (30.6, 48), (36, 44.6), (41, 39.6), (43.6, 33), (45, 22), (42, 10), (28, 6))
     ear = e.part("varek_skin", (42.6, 25), (45, 22.6), (48.4, 23), (49.2, 27), (47.4, 32.4), (44.6, 35.4), (42.4, 33))
     ear.strand(1, 2.4, (47, 24.6), (47.2, 28), (44.8, 32.4)).strand(3, 1.2, (45, 23.6), (48, 24))
     # Light from the top left: the forehead and the ridge of the cheek. The side of the head falls into shade.
-    face.blob(MID, (39, 12), (38, 22), (37.4, 30), (34, 35), (30, 39), (30, 45), (28, 50), (40, 46), (48, 34), (48, 12))
-    face.blob(1, (42.4, 14), (41, 24), (41, 32), (38, 38), (33, 43), (30, 50), (44, 44), (50, 30), (48, 14))
-    face.blob(3, (19, 13), (18.4, 18), (20.6, 20.6), (26, 19), (28, 15), (24, 12))
-    face.blob(3, (26, 31), (29, 31.6), (34, 30.4), (36, 30), (33.6, 33.6), (28.6, 35), (26, 33.4))
+    if not behind:
+        face.blob(MID, (39, 12), (38, 22), (37.4, 30), (34, 35), (30, 39), (30, 45), (28, 50), (40, 46), (48, 34), (48, 12))
+        face.blob(1, (42.4, 14), (41, 24), (41, 32), (38, 38), (33, 43), (30, 50), (44, 44), (50, 30), (48, 14))
+        face.blob(3, (19, 13), (18.4, 18), (20.6, 20.6), (26, 19), (28, 15), (24, 12))
+        face.blob(3, (26, 31), (29, 31.6), (34, 30.4), (36, 30), (33.6, 33.6), (28.6, 35), (26, 33.4))
+    else:
+        face.blob(MID, (13, 24), (19, 25), (22.4, 33), (24, 39), (29, 44), (34, 46), (26, 52), (14, 44))
+        face.blob(3, (36, 14), (40, 19), (40.4, 24), (37, 24.6), (33, 18))
+        face.blob(3, (30, 31), (34, 30), (39, 28.6), (40, 31), (36.6, 34.4), (32, 35))
     # Gray stubble: the lip, the chin, along the jaw and up to the ear. The hollow of the cheek lies above it.
     beard = e.blob((17.4, 38.4), (21, 37.6), (25.6, 38), (31, 40.6), (35.6, 38), (39.6, 33), (41, 27, 0), (45, 27, 0), (45, 36), (38, 45), (30, 50), (23, 50), (17, 44))
     face.fill(beard, STUBBLE)
-    face.fill(beard & e.blob((40.6, 26), (39.6, 34), (34, 40.6), (31, 45), (26, 46.6), (24, 50), (40, 48), (47, 34), (46, 26)), STUBBLE_DARK)
+    dark = ((14, 36), (18.6, 40), (21, 44), (27, 46.6), (36, 43.6), (38, 48), (20, 52), (14, 46)) if behind else ((40.6, 26), (39.6, 34), (34, 40.6), (31, 45), (26, 46.6), (24, 50), (40, 48), (47, 34), (46, 26))
+    face.fill(beard & e.blob(*dark), STUBBLE_DARK)
     for x, y in ((19.4, 41), (21.6, 39), (22, 44.6), (24.6, 46.4), (33, 43.4), (36, 40.4), (38.6, 37), (40.6, 33), (28, 47)):
         face.fill(e.pen((x, y), (x + 0.4, y + 1)), GRAY)
     face.strand(1, 2, (31.6, 34.4), (33.4, 37), (32.6, 40))  # the fold beside his mouth
@@ -272,25 +280,30 @@ def strap(e: Easel) -> list[np.ndarray]:
     return [band.layer(), over.layer(), last.layer()]
 
 
+def whole_head(e: Easel, m: Mood, behind: bool = False) -> list[np.ndarray]:
+    """The hair at his nape first: it lies behind his collar."""
+    nape, skull, ear, hair, wisp = head(e, behind)
+
+    def scars(*spots: tuple[float, float]) -> np.ndarray:
+        return e.dots([(*(round(v) for v in e.at(x, y)), SCAR) for x, y in spots])
+
+    return [
+        nape, skull, ear,
+        scars((22, 16), (22, 17), (23, 18), (23, 19), (39, 28), (38, 29), (37, 30), (36, 31), (35, 32), (34, 33), (33, 34), (37, 34), (36, 35), (35, 36), (38, 41), (37, 42), (36, 43)),
+        e.stamp(NOSE, 19, 26, ink={"A": SKIN[2], "a": SKIN[3], "m": SKIN[2]} if behind else None),
+        e.stamp(EYES[m.eyes], 26, 23), e.stamp(BROWS[m.brows], 25, 20), e.stamp(MOUTHS[m.mouth], 20, 39.4),
+        scars((22, 32), (23, 31), (24, 31), (25, 30)),
+        hair, *strap(e), e.stamp(COVER, 15.4, 23), wisp,
+    ]
+
+
 def bust(m: Mood) -> np.ndarray:
     e = Easel(64, 64, INK)
     e.pose(0, 0, 1)
     body = shoulders(e)
     e.pose(-m.bow, m.dx, m.dy + 2, (34, 46))
-    nape, skull, ear, hair, wisp = head(e)
-
-    def scars(*spots: tuple[float, float]) -> np.ndarray:
-        return e.dots([(*(round(v) for v in e.at(x, y)), SCAR) for x, y in spots])
-
-    marks = [
-        scars((22, 16), (22, 17), (23, 18), (23, 19), (39, 28), (38, 29), (37, 30), (36, 31), (35, 32), (34, 33), (33, 34), (37, 34), (36, 35), (35, 36), (38, 41), (37, 42), (36, 43)),
-        e.stamp(NOSE, 19, 26),
-        e.stamp(EYES[m.eyes], 26, 23),
-        e.stamp(BROWS[m.brows], 25, 20),
-        e.stamp(MOUTHS[m.mouth], 20, 39.4),
-        scars((22, 32), (23, 31), (24, 31), (25, 30)),
-    ]
-    return pixel.stack([nape, *body, skull, ear, *marks, hair, *strap(e), e.stamp(COVER, 15.4, 23), wisp], palette.LINE_OF)
+    nape, *skull = whole_head(e, m)
+    return pixel.stack([nape, *body, *skull], palette.LINE_OF)
 
 
 def main() -> None:
