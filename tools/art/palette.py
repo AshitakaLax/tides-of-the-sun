@@ -585,7 +585,15 @@ SHOALS_PEOPLE: dict[str, list[str]] = {}
 _add(SHOALS_PEOPLE)
 SHOALS_ENEMIES: dict[str, list[str]] = {}
 _add(SHOALS_ENEMIES)
-SHOALS_EFFECTS: dict[str, list[str]] = {}
+SHOALS_EFFECTS: dict[str, list[str]] = {
+    "manta_back": ["#0b1738", "#17325f", "#26548c", "#4386b8", "#9fd0e2"],  # a night sea with wings
+    "manta_belly": ["#4c5f8a", "#9db6cc", "#d6e6ec", "#f8fcf8", "#ffffff"],
+    "dawn_rose": ["#8c4060", "#dc7d88", "#f7b096", "#ffd8ac", "#fff6dc"],  # the sky just before the sun
+    "royal_vow": ["#141f52", "#2a4494", "#4b74cc", "#93b8f0", "#eaf4ff"],  # Levi's blue, when he means it
+    "kind_rain": ["#2b5c92", "#5aa2d2", "#a6dcee", "#e6faf6", "#ffffff"],
+    "shadow_water": ["#0a1322", "#14293e", "#1f455c", "#34708a", "#74b4c0"],  # Corin's side of the sea
+    "pearl_glow": ["#5d4f96", "#a898dc", "#e4d8f6", "#fbf4ff", "#ffffff"],
+}
 _add(SHOALS_EFFECTS)
 FLATS: dict[str, list[str]] = {}
 _add(FLATS)
