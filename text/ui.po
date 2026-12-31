@@ -751,6 +751,54 @@ msgstr "Walk the raptors home to the Mossy Valley. Do not run, or they wander of
 msgid "goal.sq_dino_sitting_duty.4"
 msgstr "Somebody large is standing behind you in the Mossy Valley. Say hello."
 
+msgid "goal.before.b13"
+msgstr "The wind is not good yet. Look around in Kingsreach and Glasswater, and take beds at The Warm Beaker when you want to sail on."
+
+msgid "goal.sq_kings_lost_shanty.0"
+msgstr "The King has something to whisper to you, in the Royal Rooms."
+
+msgid "goal.sq_kings_lost_shanty.1"
+msgstr "Quiet the drones in the three galleries of the Royal Museum. Levi can carry the glass cases out of the way first."
+
+msgid "goal.sq_kings_lost_shanty.2"
+msgstr "Find the King's cylinder among the twelve in the sound archive. Stand close and listen: eleven of them are speeches."
+
+msgid "goal.sq_kings_lost_shanty.3"
+msgstr "It is nearly evening. Levi wants to show Jen something in the palace garden, by the bandstand."
+
+msgid "goal.sq_kings_lost_shanty.4"
+msgstr "Take the cylinder back to the King in the Royal Rooms. Quietly."
+
+msgid "goal.sq_rogue_blueprint.0"
+msgstr "Something is completely fine at Pim's Counter in Glasswater. Ask Pim about it."
+
+msgid "goal.sq_rogue_blueprint.1"
+msgstr "Let Jen look at the keypad of the test vault in Glasswater. Each sign is one half of a picture."
+
+msgid "goal.sq_rogue_blueprint.2"
+msgstr "Caelen is holding the door of the test vault. Find the hover-cart at the far end of it."
+
+msgid "goal.sq_rogue_blueprint.3"
+msgstr "Something in the test vault is guarding the hover-cart."
+
+msgid "goal.sq_rogue_blueprint.4"
+msgstr "Go back to Caelen at the door of the test vault. He is still holding it."
+
+msgid "goal.sq_tangled_aqueduct.0"
+msgstr "The gardens of High Ceiba are thirsty. Hear what Ilan has to say."
+
+msgid "goal.sq_tangled_aqueduct.1"
+msgstr "Clear the four junctions of the Old Waterworks. The wheel that twitches is the next one."
+
+msgid "goal.sq_tangled_aqueduct.2"
+msgstr "Something in the Old Waterworks does not want to be untangled."
+
+msgid "goal.sq_tangled_aqueduct.3"
+msgstr "A boulder is stuck in the sluice gate of the Old Waterworks. Perhaps Levi will notice it."
+
+msgid "goal.sq_tangled_aqueduct.4"
+msgstr "Tell Ilan that the water is coming."
+
 msgid "chart.here"
 msgstr "The ship lies here."
 

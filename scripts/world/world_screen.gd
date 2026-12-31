@@ -45,6 +45,11 @@ const STATIC: Dictionary[String, Array] = {
 	"mistwood_isle": [["!core_mistwood_awake", 0.12]],
 	"fernhollow": [["!core_mistwood_awake", 0.4]],
 	"map_joss_house": [["!core_mistwood_awake", 0.1]],
+	# Crownhaven goes dark district by district. The vault is dark enough by itself.
+	"map_throne_room": [["!core_crownhaven_awake", 0.4]],
+	"map_kingsreach": [["!core_crownhaven_awake", 0.36]],
+	"map_vault_lift": [["", 0.0]], "map_vault_ring": [["", 0.0]], "map_vault_archive": [["", 0.0]], "map_vault_core": [["", 0.0]],
+	"crownhaven_atoll": [["!core_crownhaven_awake", 0.15]],
 }
 const STATIC_DRAIN: float = 0.6
 ## From here on people are Quieted and the music is the slow one.

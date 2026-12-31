@@ -3,12 +3,17 @@ extends MenuPage
 ## Where the story stands, the quests, and the Hope Gauge.
 
 const GAUGE := preload("res://assets/ui/hope_gauge.png")
+## What stands here before a beat has begun whose goal would tell too much: the beat, and until when.
+const BEFORE: Dictionary[String, String] = {"b13": "!used:red_lantern"}
 
 
 func build() -> void:
 	var goal := current_beat()
 	add_child(label(tr("journal.now"), GOLD))
-	add_child(label(goal.objective if goal != null else "", Color.TRANSPARENT, true))
+	var text := goal.objective if goal != null else ""
+	if goal != null and BEFORE.has(goal.id) and Conditions.met(BEFORE[goal.id]):
+		text = tr("goal.before." + goal.id)
+	add_child(label(text, Color.TRANSPARENT, true))
 	add_child(label(tr("journal.quests"), GOLD))
 	var rows := scroller()
 	var none := true
