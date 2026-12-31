@@ -667,7 +667,7 @@ func _vault(thing: MapThing) -> void:
 
 ## Over dry sand with the sky-thruster: the ship jumps, and so do all the plates in the galley.
 func _hop(goal: Vector2) -> void:
-	Sound.play("sails")
+	Sound.play("thruster")
 	if not player.hurry:
 		shake = 2.0
 		await get_tree().create_timer(0.6).timeout

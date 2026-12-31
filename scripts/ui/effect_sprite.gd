@@ -8,14 +8,15 @@ const WHOLE_SCREEN := Vector2i(640, 240)
 const FRAME_SECONDS: float = 0.07
 
 
-func play(id: String, seconds_each: float = FRAME_SECONDS) -> void:
+## `held` gives single frames a time of their own.
+func play(id: String, seconds_each: float = FRAME_SECONDS, held: Dictionary = {}) -> void:
 	texture = load("res://assets/effects/%s.png" % id) as Texture2D
 	var frame := frame_of(texture)
 	region_enabled = true
 	z_index = 10
 	for i: int in texture.get_width() / frame.x:
 		region_rect = Rect2(Vector2(i * frame.x, 0), frame)
-		await get_tree().create_timer(seconds_each).timeout
+		await get_tree().create_timer(held.get(i, seconds_each) as float).timeout
 	queue_free()
 
 

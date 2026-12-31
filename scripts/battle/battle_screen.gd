@@ -11,7 +11,12 @@ const DOG_PILE := "res://assets/characters/%s/special_join_dog_pile.png"
 ## Partners whom the picture of a Sea-Sync shows by itself, so nobody is seen twice.
 const IN_THE_EFFECT: Dictionary = {"zoomies": ["tessa", "champ"], "dino_stampede": ["sophie"]}
 ## Whoever is called has a voice of their own.
-const CRIES: Dictionary[String, String] = {"dino_call_raptor": "raptor", "dino_call_triceratops": "dino_roar", "dino_stampede": "dino_roar"}
+const CRIES: Dictionary[String, String] = {"dino_call_raptor": "raptor", "dino_call_triceratops": "dino_roar", "dino_stampede": "dino_roar",
+		"dino_call_trex": "dino_roar"}
+## Several blows on one enemy, each with the effect.
+const BLOW_BY_BLOW: PackedStringArray = ["gauntlet_rush"]
+## Frames of an effect that stay longer than the others: number of the frame to seconds.
+const HELD: Dictionary = {"royal_anchor": {1: 0.25, 2: 0.25}}
 ## Seconds that one frame of an effect lasts when it fills the whole screen.
 const WHOLE_SECONDS: float = 0.1
 const CARGO := "res://assets/enemies/boss_crane_colossus_cargo.png"
@@ -240,7 +245,7 @@ func _show_act(event: BattleEvent, actors: Array[FighterView]) -> void:
 	if event.id == "cargo":
 		await _drop_cargo()
 	if event.target != null and event.note == "ability":
-		if Content.ability(event.id).target == "random_enemies":
+		if Content.ability(event.id).target == "random_enemies" or BLOW_BY_BLOW.has(event.id):
 			_each_blow = event.id
 		else:
 			await _show_effect(event.id, event.target, Content.ability(event.id).target, Content.ability(event.id).element)
@@ -544,7 +549,7 @@ func _show_effect(id: String, target: Fighter, target_kind: String, element: Str
 		var whole := EffectSprite.new()
 		whole.position = Vector2(160, 120)
 		_field.add_child(whole)
-		await whole.play(id, WHOLE_SECONDS)
+		await whole.play(id, WHOLE_SECONDS, HELD.get(id, {}) as Dictionary)
 		return
 	var targets: Array[Fighter] = [target]
 	if not target_kind.begins_with("one_") and target_kind != "self":

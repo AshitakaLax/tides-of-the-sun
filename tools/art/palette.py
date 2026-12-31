@@ -467,7 +467,14 @@ CROWNHAVEN_ENEMIES: dict[str, list[str]] = {
     "stalker_rock": ["#3a3350", "#6a6078", "#958a96", "#bdb2b0", "#e2d8cc"],
 }
 _add(CROWNHAVEN_ENEMIES)
-CROWNHAVEN_EFFECTS: dict[str, list[str]] = {}
+CROWNHAVEN_EFFECTS: dict[str, list[str]] = {
+    "star_chart": ["#5a3a28", "#b8843a", "#f5d98c", "#fff5d2", "#ffffff"],  # Jen's thin lines of white gold
+    "hour_glow": ["#2d2563", "#5c4fb0", "#988ce6", "#d6cfff", "#ffffff"],  # time that runs slowly
+    "emerald_bloom": ["#0d3b35", "#12714f", "#1fb673", "#7ff0a4", "#e8ffe6"],
+    "hammer_iron": ["#22233a", "#454960", "#6a7087", "#99a1b3", "#d9e0e8"],
+    "cast_iron": ["#23253a", "#474c62", "#717891", "#a9b1c1", "#eef3f7"],  # Sophie, for a moment
+    "coat_blue": ["#141c44", "#1f3a78", "#2f5fae", "#6a9be0"],
+}
 _add(CROWNHAVEN_EFFECTS)
 REEF: dict[str, list[str]] = {  # living coral and what lives in it
     "polyp_pink": ["#6b2048", "#c23f74", "#f2708f", "#ffb0ad", "#fff0e6"],
