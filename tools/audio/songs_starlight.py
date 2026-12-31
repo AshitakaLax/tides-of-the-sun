@@ -109,7 +109,7 @@ def mus_prism_deep() -> Song:
                  "breath_2": Channel("breath", -7, 0.4, 0.3),
                  "deep_strings": Channel("low_strings", -8, 0.0, 0.15),
                  "pulse": Channel("drums", -5, 0.0, 0.15),
-                 "bubbles": Channel("drums", -17, 0.55, 0.5),
+                 "bubbles": Channel("drums", -12, 0.55, 0.5),
              }, echo_time=0.804, room=3.0, sunken=True, seam=2)
 
     def under(text: str, turning: str = "0 . . 2 . . 3 .", heart: str = "D..d............") -> dict[str, Part]:
