@@ -390,9 +390,10 @@ func _act(who: String, animation: String, seconds: float) -> void:
 		walker.set_state(animation)
 		await _wait(seconds)
 		return
-	if hurry:
-		return
 	var row := Content.character(who).special_animations.find(animation)
+	if hurry:
+		walker.strike(CastArt.special(who), CastArt.special_frame(who), row, CastArt.special_frames(who, row) - 1)
+		return
 	await walker.play(CastArt.special(who), CastArt.special_frame(who), row, CastArt.special_frames(who, row), seconds)
 
 

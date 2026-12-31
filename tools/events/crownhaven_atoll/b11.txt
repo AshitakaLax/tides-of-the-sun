@@ -156,6 +156,7 @@ once
   with walk kate 13 15 60
   with walk caelen 12 15 60
   camera 8 20 1.0
+  look party levi
   wait 0.6
   say - - *Below the pillar there is a small table, with a lamp on it, and at the table somebody is writing.*
   place jen 5 17 left
@@ -246,9 +247,9 @@ on call
 event b11_blank_hour
 on call
   fade out 0.8
-  hide queen_seraphine
   turn royal_hour 1
-  place caelen 12 6 right
+  hide queen_seraphine
+  place caelen 12 7 right
   hide ellie
   hide champ
   hide sophie
@@ -330,6 +331,7 @@ on call
   use causeway_pillar
   wait 0.4
   say - - *It goes up slowly, and then it stands. It has not stood for thirty years. A gull lands on top of it at once, as if it had been waiting for this.*
+  look levi jen
   say levi flexing_smirk Did you see that? Jen, did you *see* that?
   say jen neutral I was looking at the tram.
   say - - *She was not looking at the tram.*
@@ -364,16 +366,16 @@ if !used:jen_packed
 once
   music mus_theme_jen
   fade out 0.3
-  place jen 8 8 up
-  place ellie 5 10 up
-  place levi 11 9 left
-  place tessa 4 9 right
-  place corin 13 10 left
-  place caelen 7 10 up
-  place kate 10 10 up
-  place champ 3 10 right
-  place sophie 12 11 up
-  camera 8 13 0.1
+  place jen 8 6 up
+  place ellie 5 8 up
+  place levi 11 7 left
+  place tessa 4 7 right
+  place corin 12 9 left
+  place caelen 7 8 up
+  place kate 10 8 up
+  place champ 3 8 right
+  place sophie 6 9 up
+  camera 8 10 0.1
   fade in 0.6
   say - - *Every book stands exactly at the edge of its shelf. The pencils lie in order of length. The bed has not been slept in for some time.*
   say tessa neutral It's so *tidy*. I'm afraid to have elbows.

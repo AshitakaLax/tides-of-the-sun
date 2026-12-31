@@ -3179,6 +3179,52 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
+[node name="villager_n" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(152, 128)
+script = ExtResource("10")
+id = "villager_n"
+kind = "person"
+area = Rect2i(9, 7, 1, 1)
+condition = "!core_crownhaven_awake"
+facing = "down"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="villager_n-2" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(280, 128)
+script = ExtResource("10")
+id = "villager_n-2"
+kind = "person"
+area = Rect2i(17, 7, 1, 1)
+condition = "!core_crownhaven_awake"
+facing = "down"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="villager_o" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(392, 160)

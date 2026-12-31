@@ -345,7 +345,7 @@ event throne_pillar_cracked
 on look map_throne_room throne_pillar
 if !levi_joined
   say - - *A pillar with a crack in it. A chalk line shows how long the crack was last week, and another one how long it is now.*
-  say caelen worried I think that we ought to talk quietly near this one.
+  say caelen neutral I think that we ought to talk quietly near this one.
 
 event throne_pillar_down
 on look map_throne_room throne_pillar
