@@ -587,6 +587,9 @@ SHOALS_ENEMIES: dict[str, list[str]] = {
     "gloam": ["#544ca4", "#0b0f2c", "#141a42", "#20295e", "#33407f"],  # night with a lit rim: its line is lighter than itself
     "gloam_rim": ["#544ca4", "#7d74d2", "#a9a2f0", "#d6d1ff", "#ffffff"],
     "silver_ray": ["#4b4488", "#918bc9", "#c4c0ea", "#e8e6fb", "#ffffff"],
+    "jelly_frill": ["#5a4a9c", "#9c86dc", "#c9b4f4", "#eadcff", "#ffffff"],
+    "prism_glass": ["#2b4a86", "#6a9ad6", "#a6d2f2", "#d9f2fb", "#ffffff"],
+    "storm_cloud": ["#2f2c60", "#54519a", "#7f7dc4", "#b3b5e6", "#e8e9fc"],
 }
 _add(SHOALS_ENEMIES)
 SHOALS_EFFECTS: dict[str, list[str]] = {}
