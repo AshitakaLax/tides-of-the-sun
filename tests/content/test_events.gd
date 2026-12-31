@@ -107,6 +107,11 @@ func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String)
 				check(Content.character(word).special_animations.has(step[2]), at + word + " cannot " + step[2])
 		"box":
 			check(word in ["top", "bottom"], at + "the box stands at the top or the bottom, not " + word)
+		"place":
+			var name := CastArt.kind_of(word)
+			var pictures := ["people/%s.png", "props/%s.png", "enemies/field_%s.png"]
+			check(CastArt.is_cast(name) or pictures.any(func(path: String) -> bool: return ResourceLoader.exists("res://assets/" + path % name)),
+				at + "there is no picture of " + word)
 		"emote":
 			check(Steps.EMOTES.has(step[2]), at + "emote " + step[2])
 		"effect":

@@ -53,10 +53,10 @@ const FIGHTS: Array[Array] = [
 	["enc_mw_05", ["kate", "champ", "tessa"], 12],
 	["enc_mw_06", WITH_KATE, 13],
 	["enc_mw_06", FOUR, 13],
-	["enc_ch_01", FOUR, 17],
-	["enc_ch_01", NEW, 17],
-	["enc_ch_02", FOUR, 17],
-	["enc_ch_02", NEW, 17],
+	["enc_ch_01", FOUR, 15],
+	["enc_ch_01", NEW, 15],
+	["enc_ch_02", FOUR, 15],
+	["enc_ch_02", NEW, 15],
 	["enc_ch_03", FOUR, 18],
 	["enc_ch_03", NEW, 18],
 	["enc_ch_04", FOUR, 18],
@@ -172,12 +172,12 @@ func test_levels_on_the_way() -> void:
 		check(party.member("ellie").level in [13, 14], "Ellie meets the Idol at level 13 or 14, not %d" % party.member("ellie").level)
 		_beat(party, "boss_rootbound_idol")
 		if with_quests:
-			for id: String in ["sq_dino_sitting_duty", "sq_echoes_of_the_tide_lock"]:
-				party.gain_xp(Balance.quest_xp(Content.quest(id).recommended_level))
+			party.gain_xp(Balance.quest_xp(Content.quest("sq_dino_sitting_duty").recommended_level))
 		party.gain_beat_xp()
 		party.join("levi")
 		party.join("jen")
-		check(party.member("ellie").level in [16, 17, 18], "Ellie meets Levi at level 16 to 18, not %d" % party.member("ellie").level)
+		# The first battles of Crownhaven are weighed above at the lowest of these.
+		check(party.member("ellie").level in [15, 16, 17], "Ellie meets Levi at level 15 to 17, not %d" % party.member("ellie").level)
 		for id: String in ["enc_ch_02", "enc_ch_03", "enc_ch_04", "enc_ch_05", "enc_ch_06"]:
 			_fight(party, id)
 		# Whoever walks around half of them comes a level earlier.

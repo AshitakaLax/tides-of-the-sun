@@ -384,6 +384,7 @@ once
   say jen neutral Correspondence.
   walk jen 11 5 60
   look jen up
+  use jen_is_packing
   say - - *Jen packs one bag. It takes her four minutes, and nothing in it rattles. Then she stands at the drawer, with her back to everybody.*
   wait 1.0
   say - - *She takes out one letter. She does not need to look for it. She looks at it, puts it between two pages of her spellbook, and shuts the book.*

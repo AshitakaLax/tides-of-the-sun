@@ -48,9 +48,9 @@ flat work_table_art 7 4 3 2 work_table
 prop work_table 7 4 3 2 -
 // b12 builds the relay here: parts, half and done are shown by the scene, one after the other.
 // `relay_light` goes with `relay_done` and shines at night.
-stand relay_parts 8 4 1 1 core_relay:parts if=by_scene
-stand relay_half 8 4 1 1 core_relay:half if=by_scene
-stand relay_done 8 4 1 1 core_relay:running if=relay_built
+stand relay_parts 8 4 1 1 core_relay:parts if=used:relay_parts,!used:relay_half
+stand relay_half 8 4 1 1 core_relay:half if=used:relay_half,!relay_built
+stand relay_done 8 4 1 1 core_relay:running if=relay_built,!item:core_relay
 stand relay_light 8 4 1 1 relay_light if=relay_built
 prop orrery 1 6 2 1 orrery
 prop globe 3 4 2 1 globe_stand
@@ -61,4 +61,4 @@ prop cold_coffee 1 12 3 1 cup_sideboard
 prop map_easel 5 12 2 1 map_easel
 prop writing_desk 12 12 3 1 writing_desk
 stand desk_lamp 13 12 2 1 oil_lamp_light
-stand travel_bag 12 6 1 1 travel_bag:open if=by_scene
+stand travel_bag 12 6 1 1 travel_bag:open if=used:jen_is_packing,!used:jen_packed

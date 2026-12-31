@@ -511,7 +511,7 @@ script = ExtResource("5")
 id = "siphon"
 kind = "stand"
 area = Rect2i(13, 8, 2, 1)
-condition = "!core_crownhaven_awake"
+condition = "!core_crownhaven_awake,!used:siphon_crownhaven"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -529,6 +529,35 @@ states = PackedStringArray("running", "broken")
 corner = Vector2(0, 5328)
 
 [node name="siphon2" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(224, 144)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-56, -112)
+region_enabled = true
+region_rect = Rect2(0, 5440, 112, 112)
+script = ExtResource("5")
+id = "siphon"
+kind = "stand"
+area = Rect2i(13, 8, 2, 1)
+condition = "!core_crownhaven_awake,used:siphon_crownhaven"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 2
+states = PackedStringArray("running", "broken")
+corner = Vector2(0, 5328)
+
+[node name="siphon3" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(224, 144)
 texture = ExtResource("2")

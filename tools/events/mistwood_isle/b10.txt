@@ -277,7 +277,8 @@ if !core_mistwood_awake
   use siphon_mistwood
   say sophie big_grin *Sophie has it in her teeth. It does not look like very much, once it is on the floor.*
   say ellie worried It's still so dark. Grandfather's words... I don't know these ones. We ought to say something, or ask...
-  say caelen neutral *Caelen has taken his glove off. He holds his hand near the amber, without touching it.* Excuse me. May we?
+  say caelen neutral *Caelen has taken his glove off. He holds his hand near the amber, without touching it.*
+  say caelen neutral Excuse me. May we?
   wait 0.8
   say - - *Nothing answers. But it is the kind of nothing that has heard you.*
   walk kate 12 9 90
@@ -357,7 +358,8 @@ on call
   look corin left
   say - - *At his own name Corin looks up, as if someone had put a hand on his shoulder.*
   sound light_beam
-  say ellie neutral *The compass is warm. Ellie opens the lid and holds it out.* Would you say something to it? It keeps voices. Only the once.
+  say ellie neutral *The compass is warm. Ellie opens the lid and holds it out.*
+  say ellie neutral Would you say something to it? It keeps voices. Only the once.
   walk keeper_amaro 10 11 40
   music -
   say keeper_amaro - The young ones asked before they touched. Remember that they asked.

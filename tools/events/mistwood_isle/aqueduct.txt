@@ -200,4 +200,5 @@ if varek_named,party:jen,!used:yara_carving
   say jen focused The chisel marks run outward. It wasn't broken off. It was... removed. How curious. Why would one take the middle out of a picture of a shield?
   say npc_yara - I've been asking myself that for eleven years.
   say jen neutral I shall write it down. It will turn out to have been important, on some occasion when it is too late.
-  say caelen neutral *Caelen has leaned his own shield against the wall, to hold the ladder. He puts it on again.* It's a nice shield, though. In the picture.
+  say caelen neutral *Caelen has leaned his own shield against the wall, to hold the ladder. He puts it on again.*
+  say caelen neutral It's a nice shield, though. In the picture.

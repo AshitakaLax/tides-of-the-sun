@@ -8,20 +8,20 @@ on look map_causeway vault_hatch
 if used:jen_packed,!used:vault_hatch
   title b12
   fade out 0.4
-  place jen 45 10 up
-  place levi 47 10 up
-  place ellie 43 10 up
-  place caelen 41 10 right
-  place tessa 43 11 up
-  place corin 48 9 left
-  place kate 46 11 up
-  place champ 40 9 right
-  place sophie 49 10 left
+  place jen 48 8 left
+  place levi 50 9 left
+  place corin 51 7 left
+  place kate 49 7 left
+  place ellie 41 8 right
+  place caelen 39 7 right
+  place tessa 40 9 right
+  place champ 41 6 right
+  place sophie 38 9 right
   camera 45 13 0.1
   fade in 0.4
   say jen focused Stand back a little, please. Not because it is dangerous. Because you are in my light.
   act jen spin_orrery 1.2
-  effect decode 45 8
+  effect decode 44 8
   sound decode
   say - - *One after the other the signs begin to shine, all the way around. She reads them with one finger, the way other people read a menu.*
   say jen neutral "This house is watched. Come in company, state your business, wipe your feet."
@@ -99,7 +99,7 @@ if !used:lock_weight
   place sophie 7 20 left
   place jen 10 20 left
   place ellie 9 19 left
-  camera 8 22 0.1
+  camera 8 21 0.1
   fade in 0.3
   sound stone_lift
   with act levi lift_pillar 1.2
@@ -357,7 +357,7 @@ if !core_crownhaven_awake
   place corin 18 16 up
   place champ 12 15 up
   place sophie 10 15 up
-  camera 13 17 0.1
+  camera 13 15 0.1
   fade in 0.4
   sound alarm
   shake 0.8
@@ -536,13 +536,15 @@ on call
   say queen_seraphine - It's a kitchen chair, Alaric. We've talked about it.
   say king_alaric - But one can ask. And one can lend a hand.
   sound light_beam
+  use core_on_stand
   say king_alaric - So I say it out loud, before witnesses. I, Alaric, *lend* the Tideglass Core of Crownhaven. To Ellie. To Champ, and to Sophie. To Tessa, to Corin, to Kate. To my son, and to the lady Jen, who told me so.
   look king_alaric caelen
   say king_alaric - And to the boy who sat with me when I wasn't here.
   say levi neutral ...*Caelen?*
   say caelen embarrassed It was only an hour, sir.
   say king_alaric - It was the longest one I've had. I couldn't have said a word to you. But I knew all the time that somebody had my hand, and that he wasn't in a hurry.
-  say ellie neutral *The compass has turned warm. Ellie opens the lid.* Would you say something to it, please? It keeps voices.
+  say ellie neutral *The compass has turned warm. Ellie opens the lid.*
+  say ellie neutral Would you say something to it, please? It keeps voices.
   music -
   wait 0.8
   say king_alaric - I let you all choose, and I would again. But this time I'll keep a light on.
@@ -562,7 +564,8 @@ on call
   say ellie worried It's Mama's. She only... she left it on the kitchen table. With a *note*.
   say tessa huge_grin And where's the *other* one? The *Face?*
   say jen neutral Nobody knows. It would be round, I suppose, and rather plain. It has been lost for four hundred years. It might be hanging on somebody's wall.
-  say caelen neutral *Caelen shifts the shield on his back to a more comfortable place.* It must be *enormous*.
+  say caelen neutral *Caelen shifts the shield on his back to a more comfortable place.*
+  say caelen neutral It must be *enormous*.
   say queen_seraphine - And now everybody is going to eat something. That's not a request. I've an hour or two to make up for.
   fade out 1.0
   goto map_jens_study door dark
@@ -581,7 +584,7 @@ on call
   place levi 11 6 left
   place champ 4 8 right
   place sophie 7 8 up
-  place relay_parts 8 4 down
+  use relay_parts
   night 0.5 0
   camera 8 10 0.1
   music mus_theme_jen
@@ -592,9 +595,8 @@ on call
   act jen spin_orrery 1.4
   sound decode
   say sophie calm *Sophie is a table. She is very good at it.*
-  hide relay_parts
-  place relay_half 8 4 down
   fade out 0.5
+  use relay_half
   wait 0.4
   fade in 0.5
   say - - *One o'clock. Two o'clock. Kate has fallen asleep, and is still holding up the lamp.*
@@ -610,8 +612,6 @@ on call
   say caelen gentle_smile It's rather a nice way for a lock to be.
   sound core_wake
   effect decode 8 4
-  use relay_glow
-  hide relay_half
   flag relay_built
   say - - *A brass ring, small enough to hold in two hands. It hums. There is a green light in it, and a gold, an amber and a cyan one, and one place that is still dark.*
   give core_relay

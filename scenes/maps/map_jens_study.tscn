@@ -646,7 +646,7 @@ script = ExtResource("5")
 id = "relay_parts"
 kind = "stand"
 area = Rect2i(8, 4, 1, 1)
-condition = "by_scene"
+condition = "used:relay_parts,!used:relay_half"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -674,7 +674,7 @@ script = ExtResource("5")
 id = "relay_half"
 kind = "stand"
 area = Rect2i(8, 4, 1, 1)
-condition = "by_scene"
+condition = "used:relay_half,!relay_built"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -702,7 +702,7 @@ script = ExtResource("5")
 id = "relay_done"
 kind = "stand"
 area = Rect2i(8, 4, 1, 1)
-condition = "relay_built"
+condition = "relay_built,!item:core_relay"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1004,7 +1004,7 @@ script = ExtResource("5")
 id = "travel_bag"
 kind = "stand"
 area = Rect2i(12, 6, 1, 1)
-condition = "by_scene"
+condition = "used:jen_is_packing,!used:jen_packed"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

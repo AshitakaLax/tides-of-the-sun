@@ -1025,6 +1025,35 @@ script = ExtResource("5")
 id = "core_stand_empty"
 kind = "prop"
 area = Rect2i(18, 6, 1, 1)
+condition = "!used:core_on_stand"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray("empty", "core")
+corner = Vector2(192, 880)
+
+[node name="core_stand_empty2" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(296, 112)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-8, -32)
+region_enabled = true
+region_rect = Rect2(192, 880, 16, 32)
+script = ExtResource("5")
+id = "core_stand_empty"
+kind = "prop"
+area = Rect2i(18, 6, 1, 1)
+condition = "used:core_on_stand,core_crownhaven_lent"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1052,7 +1081,7 @@ script = ExtResource("5")
 id = "core_stand_core"
 kind = "prop"
 area = Rect2i(18, 6, 1, 1)
-condition = "by_scene"
+condition = "used:core_on_stand,!core_crownhaven_lent"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1079,7 +1108,7 @@ script = ExtResource("5")
 id = "core_stand_light"
 kind = "stand"
 area = Rect2i(18, 6, 1, 1)
-condition = "by_scene"
+condition = "used:core_on_stand,!core_crownhaven_lent"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1136,7 +1165,7 @@ script = ExtResource("5")
 id = "pillars"
 kind = "prop"
 area = Rect2i(7, 10, 2, 1)
-condition = "!core_crownhaven_lent"
+condition = "!relay_built"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1164,7 +1193,7 @@ script = ExtResource("5")
 id = "pillars"
 kind = "prop"
 area = Rect2i(7, 10, 2, 1)
-condition = "core_crownhaven_lent"
+condition = "relay_built"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1192,7 +1221,7 @@ script = ExtResource("5")
 id = "pillars"
 kind = "prop"
 area = Rect2i(21, 10, 2, 1)
-condition = "!core_crownhaven_lent"
+condition = "!relay_built"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1220,7 +1249,7 @@ script = ExtResource("5")
 id = "pillars"
 kind = "prop"
 area = Rect2i(21, 10, 2, 1)
-condition = "core_crownhaven_lent"
+condition = "relay_built"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1248,7 +1277,7 @@ script = ExtResource("5")
 id = "pillars"
 kind = "prop"
 area = Rect2i(21, 17, 2, 1)
-condition = "!core_crownhaven_lent"
+condition = "!relay_built"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1276,7 +1305,7 @@ script = ExtResource("5")
 id = "pillars"
 kind = "prop"
 area = Rect2i(21, 17, 2, 1)
-condition = "core_crownhaven_lent"
+condition = "relay_built"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1332,7 +1361,7 @@ script = ExtResource("5")
 id = "throne_pillar"
 kind = "prop"
 area = Rect2i(6, 17, 4, 1)
-condition = "levi_joined,!core_crownhaven_lent"
+condition = "levi_joined,!relay_built"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1360,7 +1389,7 @@ script = ExtResource("5")
 id = "throne_pillar"
 kind = "prop"
 area = Rect2i(7, 17, 2, 1)
-condition = "core_crownhaven_lent"
+condition = "relay_built"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

@@ -70,21 +70,22 @@ prop chairs 14 6 1 1 plain_chair
 prop chairs 15 6 1 1 plain_chair_cushion
 person king_alaric 13 6 down
 person queen_seraphine 16 6 down
-prop core_stand_empty 18 6 1 1 core_stand:empty
-prop core_stand_core 18 6 1 1 core_stand:core if=by_scene
-stand core_stand_light 18 6 1 1 core_light if=by_scene
+prop core_stand_empty 18 6 1 1 core_stand:empty if=!used:core_on_stand
+prop core_stand_empty 18 6 1 1 core_stand:empty if=used:core_on_stand,core_crownhaven_lent
+prop core_stand_core 18 6 1 1 core_stand:core if=used:core_on_stand,!core_crownhaven_lent
+stand core_stand_light 18 6 1 1 core_light if=used:core_on_stand,!core_crownhaven_lent
 prop petitions 10 6 2 1 petitions
 
 // Pillars.
-prop pillars 7 10 2 1 pillar_cracked if=!core_crownhaven_lent
-prop pillars 7 10 2 1 pillar_braced if=core_crownhaven_lent
-prop pillars 21 10 2 1 pillar_whole if=!core_crownhaven_lent
-prop pillars 21 10 2 1 pillar_braced if=core_crownhaven_lent
-prop pillars 21 17 2 1 pillar_cracked if=!core_crownhaven_lent
-prop pillars 21 17 2 1 pillar_braced if=core_crownhaven_lent
+prop pillars 7 10 2 1 pillar_cracked if=!relay_built
+prop pillars 7 10 2 1 pillar_braced if=relay_built
+prop pillars 21 10 2 1 pillar_whole if=!relay_built
+prop pillars 21 10 2 1 pillar_braced if=relay_built
+prop pillars 21 17 2 1 pillar_cracked if=!relay_built
+prop pillars 21 17 2 1 pillar_braced if=relay_built
 prop throne_pillar 7 17 2 1 throne_pillar:cracked if=!levi_joined
-prop throne_pillar 6 17 4 1 throne_pillar:down if=levi_joined,!core_crownhaven_lent
-prop throne_pillar 7 17 2 1 pillar_braced if=core_crownhaven_lent
+prop throne_pillar 6 17 4 1 throne_pillar:down if=levi_joined,!relay_built
+prop throne_pillar 7 17 2 1 pillar_braced if=relay_built
 prop writing_table 3 17 2 1 writing_table
 
 // Along the walls.

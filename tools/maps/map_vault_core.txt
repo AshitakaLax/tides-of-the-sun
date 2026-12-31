@@ -39,7 +39,8 @@ stand cradle 13 8 2 1 cradle:asleep if=!core_crownhaven_awake
 stand cradle 13 8 2 1 cradle:awake if=core_crownhaven_awake,!core_crownhaven_lent
 stand cradle 13 8 2 1 cradle:empty if=core_crownhaven_lent
 stand cradle_shine 13 8 2 1 cradle_light if=core_crownhaven_awake,!core_crownhaven_lent
-stand siphon 13 8 2 1 siphon:running if=!core_crownhaven_awake
+stand siphon 13 8 2 1 siphon:running if=!core_crownhaven_awake,!used:siphon_crownhaven
+stand siphon 13 8 2 1 siphon:broken if=!core_crownhaven_awake,used:siphon_crownhaven
 stand siphon 13 8 2 1 siphon:broken if=core_crownhaven_awake
 look siphon_mark 13 9 2 1
 look tide_well 9 9 3 1

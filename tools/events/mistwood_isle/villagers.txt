@@ -112,7 +112,8 @@ if ship_reef_keel,!used:mattie_said
 event mattie_cured
 on talk npc_mattie_plum
   say npc_mattie_plum - Handsome crew. Sit. No, *you* sit by *me*, big fellow.
-  say corin crooked_grin *Corin takes the seat. She has already filled the bowl.* I've a story about a man called Gus and a fish.
+  say corin crooked_grin *Corin takes the seat. She has already filled the bowl.*
+  say corin crooked_grin I've a story about a man called Gus and a fish.
   say npc_mattie_plum - Is it true?
   say corin crooked_grin The fish is.
 

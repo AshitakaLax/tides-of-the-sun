@@ -995,45 +995,51 @@ msgid "b12_lent.8"
 msgstr "It was the longest one I've had. I couldn't have said a word to you. But I knew all the time that somebody had my hand, and that he wasn't in a hurry."
 
 msgid "b12_lent.9"
-msgstr "*The compass has turned warm. Ellie opens the lid.* Would you say something to it, please? It keeps voices."
+msgstr "*The compass has turned warm. Ellie opens the lid.*"
 
 msgid "b12_lent.10"
-msgstr "I let you all choose, and I would again. But this time I'll keep a light on."
+msgstr "Would you say something to it, please? It keeps voices."
 
 msgid "b12_lent.11"
-msgstr "*Fourth First Voice.* The Hope Gauge has risen."
+msgstr "I let you all choose, and I would again. But this time I'll keep a light on."
 
 msgid "b12_lent.12"
-msgstr "May I see that? Closer. Don't shut it."
+msgstr "*Fourth First Voice.* The Hope Gauge has risen."
 
 msgid "b12_lent.13"
-msgstr "It keeps voices. It points at whatever calls for help. It is brass, it is Tidewright work, and there is no north on it *anywhere*."
+msgstr "May I see that? Closer. Don't shut it."
 
 msgid "b12_lent.14"
-msgstr "Kate. You told me about a mural. What did the first half do?"
+msgstr "It keeps voices. It points at whatever calls for help. It is brass, it is Tidewright work, and there is no north on it *anywhere*."
 
 msgid "b12_lent.15"
-msgstr "\"A Needle that finds...\""
+msgstr "Kate. You told me about a mural. What did the first half do?"
 
 msgid "b12_lent.16"
-msgstr "*\"...and a Face that shelters!\"*"
+msgstr "\"A Needle that finds...\""
 
 msgid "b12_lent.17"
-msgstr "This is not a compass. It never was. It is the *Needle*. It is half of the Sun-Key."
+msgstr "*\"...and a Face that shelters!\"*"
 
 msgid "b12_lent.18"
-msgstr "It's Mama's. She only... she left it on the kitchen table. With a *note*."
+msgstr "This is not a compass. It never was. It is the *Needle*. It is half of the Sun-Key."
 
 msgid "b12_lent.19"
-msgstr "And where's the *other* one? The *Face?*"
+msgstr "It's Mama's. She only... she left it on the kitchen table. With a *note*."
 
 msgid "b12_lent.20"
-msgstr "Nobody knows. It would be round, I suppose, and rather plain. It has been lost for four hundred years. It might be hanging on somebody's wall."
+msgstr "And where's the *other* one? The *Face?*"
 
 msgid "b12_lent.21"
-msgstr "*Caelen shifts the shield on his back to a more comfortable place.* It must be *enormous*."
+msgstr "Nobody knows. It would be round, I suppose, and rather plain. It has been lost for four hundred years. It might be hanging on somebody's wall."
 
 msgid "b12_lent.22"
+msgstr "*Caelen shifts the shield on his back to a more comfortable place.*"
+
+msgid "b12_lent.23"
+msgstr "It must be *enormous*."
+
+msgid "b12_lent.24"
 msgstr "And now everybody is going to eat something. That's not a request. I've an hour or two to make up for."
 
 msgid "b12_relay.1"
@@ -3686,7 +3692,10 @@ msgid "yara_carving.6"
 msgstr "I shall write it down. It will turn out to have been important, on some occasion when it is too late."
 
 msgid "yara_carving.7"
-msgstr "*Caelen has leaned his own shield against the wall, to hold the ladder. He puts it on again.* It's a nice shield, though. In the picture."
+msgstr "*Caelen has leaned his own shield against the wall, to hold the ladder. He puts it on again.*"
+
+msgid "yara_carving.8"
+msgstr "It's a nice shield, though. In the picture."
 
 msgid "b09_landing.1"
 msgstr "*Black sand, and then green, all the way up. Three mountains stand in a row with their heads in the clouds. There is no harbor here. There is not one light.*"
@@ -4154,33 +4163,36 @@ msgid "b10_boss.11"
 msgstr "It's still so dark. Grandfather's words... I don't know these ones. We ought to say something, or ask..."
 
 msgid "b10_boss.12"
-msgstr "*Caelen has taken his glove off. He holds his hand near the amber, without touching it.* Excuse me. May we?"
+msgstr "*Caelen has taken his glove off. He holds his hand near the amber, without touching it.*"
 
 msgid "b10_boss.13"
-msgstr "*Nothing answers. But it is the kind of nothing that has heard you.*"
+msgstr "Excuse me. May we?"
 
 msgid "b10_boss.14"
-msgstr "*HELLO!* You've been asleep for *ages!*"
+msgstr "*Nothing answers. But it is the kind of nothing that has heard you.*"
 
 msgid "b10_boss.15"
-msgstr "*And she puts both of her arms around the Amber Core, as far as they will go, and her cheek against it.*"
+msgstr "*HELLO!* You've been asleep for *ages!*"
 
 msgid "b10_boss.16"
-msgstr "*Deep inside the amber something opens an eye the color of honey. Light runs up the walls, along the cables, out through the roof and down the whole mountain.*"
+msgstr "*And she puts both of her arms around the Amber Core, as far as they will go, and her cheek against it.*"
 
 msgid "b10_boss.17"
-msgstr "...It's *warm*. It says... it doesn't say anything. It's just really pleased."
+msgstr "*Deep inside the amber something opens an eye the color of honey. Light runs up the walls, along the cables, out through the roof and down the whole mountain.*"
 
 msgid "b10_boss.18"
-msgstr "Outside. Listen. *Listen*."
+msgstr "...It's *warm*. It says... it doesn't say anything. It's just really pleased."
 
 msgid "b10_boss.19"
-msgstr "*All over the island, all at once, frogs.*"
+msgstr "Outside. Listen. *Listen*."
 
 msgid "b10_boss.20"
-msgstr "Kate is *Kindled*. The Static has gone from Mistwood Isle."
+msgstr "*All over the island, all at once, frogs.*"
 
 msgid "b10_boss.21"
+msgstr "Kate is *Kindled*. The Static has gone from Mistwood Isle."
+
+msgid "b10_boss.22"
 msgstr "There's daylight at the end of that passage. And there's somebody standing in it."
 
 msgid "b10_amaro.1"
@@ -4241,21 +4253,24 @@ msgid "b10_lent.10"
 msgstr "*At his own name Corin looks up, as if someone had put a hand on his shoulder.*"
 
 msgid "b10_lent.11"
-msgstr "*The compass is warm. Ellie opens the lid and holds it out.* Would you say something to it? It keeps voices. Only the once."
+msgstr "*The compass is warm. Ellie opens the lid and holds it out.*"
 
 msgid "b10_lent.12"
-msgstr "The young ones asked before they touched. Remember that they asked."
+msgstr "Would you say something to it? It keeps voices. Only the once."
 
 msgid "b10_lent.13"
-msgstr "*The needle goes round once, slowly, and comes to rest. There are three voices in it now.*"
+msgstr "The young ones asked before they touched. Remember that they asked."
 
 msgid "b10_lent.14"
-msgstr "*Third First Voice.* The Hope Gauge has risen."
+msgstr "*The needle goes round once, slowly, and comes to rest. There are three voices in it now.*"
 
 msgid "b10_lent.15"
-msgstr "Tomasa has got the basket running again. Go down to Fernhollow in that. My knees and I will wave."
+msgstr "*Third First Voice.* The Hope Gauge has risen."
 
 msgid "b10_lent.16"
+msgstr "Tomasa has got the basket running again. Go down to Fernhollow in that. My knees and I will wave."
+
+msgid "b10_lent.17"
 msgstr "There's a *BASKET?*"
 
 msgid "b10_no_supper.1"
@@ -5588,12 +5603,15 @@ msgid "mattie_cured.1"
 msgstr "Handsome crew. Sit. No, *you* sit by *me*, big fellow."
 
 msgid "mattie_cured.2"
-msgstr "*Corin takes the seat. She has already filled the bowl.* I've a story about a man called Gus and a fish."
+msgstr "*Corin takes the seat. She has already filled the bowl.*"
 
 msgid "mattie_cured.3"
-msgstr "Is it true?"
+msgstr "I've a story about a man called Gus and a fish."
 
 msgid "mattie_cured.4"
+msgstr "Is it true?"
+
+msgid "mattie_cured.5"
 msgstr "The fish is."
 
 msgid "twins_before.1"
