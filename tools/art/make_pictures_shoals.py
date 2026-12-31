@@ -17,11 +17,13 @@ import numpy as np
 import cave_things
 import pixel
 import steady
+from crownhaven_scenery import CRYSTAL
 from make_backgrounds import XX, YY, noise
-from make_backgrounds_shoals import night_sky, sea_below
+from make_backgrounds_shoals import night_sky
 from make_pictures_crownhaven import foredeck, heavy_cloud
 from mistwood_scenery import PAPER, hang, rope, solid, wash
 from scenery import H, W, bands
+from undertow_well import smooth
 from shoals_scenery import (AIR, ALL, CHECK, GLOW, HAZE, MAST, MIRROR, NIGHT, PAPERS, RAMP, STAR, TIMBER, few_colors, far_driftlight, garland, glow, graded, lantern, mast,
                             mirror, mix, prism_lamp, ripples, round_lantern, sail_roof, shine, spark, stars, steps)
 
@@ -45,8 +47,9 @@ def long_cloud(img: np.ndarray, x: float, y: float, wide: float, tall: float, to
     middle = y + 1.4 * steady.sin(XX / 31.0 + seed)
     body = (np.abs(t) < 1) & (YY >= np.round(middle - thick * 0.6)) & (YY < np.round(middle + thick * 0.4))
     pixel.paint(img, body, tones[0])
-    pixel.paint(img, body & ~pixel.shift(body, 0, -2), tones[1])
-    pixel.paint(img, body & ~pixel.shift(body, 0, -1), tones[2])
+    lit = body & (thick > 1.8) & (np.abs(t + 0.12 * steady.sin(XX / 5.0 + seed)) < 0.82)
+    pixel.paint(img, lit & ~pixel.shift(body, 0, -2), tones[1])
+    pixel.paint(img, lit & ~pixel.shift(body, 0, -1) & (thick > 2.6), tones[2])
 
 
 def bow_at_dusk(img: np.ndarray, x: int, y: int) -> None:
@@ -54,17 +57,19 @@ def bow_at_dusk(img: np.ndarray, x: int, y: int) -> None:
     that there is no foam."""
     ship = pixel.new(W, H)
     foredeck(ship, np.random.default_rng(1), 322, 198)
-    colors = {tuple(ship[230, px, :3]) for px in (2, 60)} | {pixel.rgb("#d3ecec"), pixel.rgb("#ffffff")} | {tuple(ship[py, 20, :3]) for py in range(226, 240)}
-    for color in colors:  # leave the foam behind
-        ship[(ship[..., :3] == np.array(color)).all(axis=2)] = 0
-    lit = ship[..., 3] > 0
-    near = pixel.shift(lit, 0, 1) & pixel.shift(lit, 0, -1) | pixel.shift(lit, 1, 0) & pixel.shift(lit, -1, 0)
-    ship[lit & ~near] = 0  # and its last drops
+    left, _ = smooth([(18, H + 46), (96, H + 1), (176, 214), (252, 193), (315, 198)], [1.0] * 5)  # her rail, as in `foredeck`
+    rail = left + [(644 - px, py) for px, py in left[::-1]]
+    keep = pixel.poly(W, H, rail) | PAPER.limb_mask(rail, [7.0 + 3.0 * abs(px - 322) / 330 for px, _ in rail]) | (np.abs(XX - 322) < 11) & (YY < 200)
+    ship[~keep] = 0  # leave the foam behind
+    ship[80:98, 323:342] = 0  # the pennant hangs down this evening
     pixel.over(img, graded(ship, "#a184b4", "#2c2a63", 0.22), x - 322, y - 198)
-    rope(img, [(x + 2, y - 80), (x - 5, -4)], (mix(TIMBER[1], DUSK[1], 0.3),))
-    glow(img, [(x + 1, y - 6, 44, 0.9)], RAMP["star_glow"][1], 0.34, YY < y + 30)
-    ice = [mix(c, DUSK[1], part) for c, part in zip(RAMP["star_glow"], (0.5, 0.34, 0.16, 0.06, 0.0))]
-    for dx, foot, tall, broad, lean in ((-15, 9, 21, 7, -9), (18, 9, 19, 7, 9), (-8, 5, 27, 8, -4), (11, 5, 26, 8, 4)):
+    tarred = mix(TIMBER[1], DUSK[1], 0.3)
+    rope(img, [(x + 2, y - 80), (x - 5, -4)], (tarred,))
+    for px, py in (left[-6], (644 - left[-6][0], left[-6][1])):
+        rope(img, hang((x + 2, y - 80), (x - 322 + px, y - 198 + py), 3), (tarred,))
+    glow(img, [(x + 1, y - 6, 44, 0.9)], RAMP["star_glow"][1], 0.3, YY < y + 30)
+    ice = [mix(c, DUSK[0], part) for c, part in zip(CRYSTAL, (0.6, 0.46, 0.34, 0.24, 0.1))]
+    for dx, foot, tall, broad, lean in ((-17, 11, 14, 6, -8), (20, 11, 13, 6, 8), (-11, 8, 21, 7, -5), (14, 8, 20, 7, 5)):
         shard = cave_things.prism(pixel.new(W, H), x + dx, y + foot, tall, broad, lean, ice)
         edge = shard[..., 3] > 0
         pixel.paint(img, pixel.grow(edge) & ~edge, mix(ice[0], NIGHT[1], 0.6))
@@ -101,10 +106,10 @@ def shoals_in_sight() -> np.ndarray:
         rope(img, hang(a, b, 5), (iron[0],))
         rope(img, hang((a[0], a[1] + 24), (b[0], b[1] + 24), 4), (iron[0],))
     # Driftlight: a string of paper lanterns with a village under it.
-    village, lamps = far_driftlight(rng, 268, line, 74, 0.0)
-    glow(img, lamps + [(268, line - 6, 104, 0.7)], AIR["gold"], 0.4, YY < line)
+    village, lamps = far_driftlight(rng, 278, line, 74, 0.0)
+    glow(img, lamps + [(278, line - 4, 64, 0.5)], AIR["gold"], 0.4, YY < line)
     pixel.over(img, graded(village, "#efe0f0", DUSK[1], 0.1))
-    for x0, x1, tall in ((158, 192, 9), (344, 376, 9)):  # the string goes on, over rafts too low to see
+    for x0, x1, tall in ((166, 200, 9), (354, 380, 9)):  # the string goes on, over rafts too low to see
         points = hang((x0, line - tall), (x1, line - tall - 3), 4)
         rope(img, points, (DUSK[1],))
         for k, (px, py) in enumerate(points[1::4]):
@@ -112,19 +117,19 @@ def shoals_in_sight() -> np.ndarray:
             pixel.put(img, round(px), round(py), PAPERS["gold"][4])
         for x, y in ((x0, line - tall), (x1, line - tall - 3)):
             pixel.rect(img, x, y, 1, line - y, DUSK[0])
-    for x, y, size, kind in ((252, 66, 2, "gold"), (283, 58, 2, "pink"), (296, 72, 2, "gold")):  # somebody tries one out
+    for x, y, size, kind in ((262, 64, 3, "gold"), (295, 54, 3, "pink"), (309, 70, 2, "gold"), (247, 48, 2, "gold")):  # somebody tries one out
         lantern(img, x, y, size, kind)
     # The sheet of water.
     mirror(img, line, H, [(line, DUSK[3], 0.12), (112, DUSK[2], 0.2), (126, DUSK[1], 0.3), (146, mix(MIRROR[3], DUSK[1], 0.4), 0.42), (176, MIRROR[2], 0.56)], 0.7, 0.8)
-    pixel.paint(img, (YY == line) & (XX % 6 < 4) & (np.abs(XX - 268) > 76), DUSK[6])
+    pixel.paint(img, (YY == line) & (XX % 6 < 4) & (np.abs(XX - 278) > 76), DUSK[6])
     t = np.clip((YY + 0.5 - line) / (H - line), 0.02, 1)
     u, v = (XX - 320) / (12 + 100 * t), 6.0 / (0.14 + t)
     shoal = noise(rng, u * 1.6 + 40, v * 2.4 + 4) + 0.4 * noise(rng, u * 4.0 + 3, v * 5.0) + np.where((XX + YY * 2) % 4 == 0, 0.06, 0)
-    for least, part in ((0.34, 0.2), (0.62, 0.24), (0.86, 0.26)):  # pale sand and coral just under it
+    for least, part in ((0.42, 0.12), (0.72, 0.15), (0.98, 0.18)):  # pale sand and coral just under it
         wash(img, (YY > line + 9) & (shoal > least), RAMP["star_lagoon"][2], part)
     ripples(img, rng, YY > line + 1, line + 2, H, 110)
     ripples(img, rng, YY > line + 6, line + 8, H, 60, DUSK[5], 0.26)
-    for x, reach in ((268, 26), (246, 16), (292, 16), (214, 12), (322, 12)):
+    for x, reach in ((278, 26), (256, 16), (302, 16), (224, 12), (332, 12)):
         shine(img, rng, x, line + 1, reach, 4, "gold", 0.55)
     for x in (392, 418, 446):
         shine(img, rng, x, line + 1, 22, 3, "blue", 0.45)
@@ -134,14 +139,13 @@ def shoals_in_sight() -> np.ndarray:
             spark(img, x, y, 2, (STAR[1], STAR[2], STAR[3]))
         else:
             pixel.rect(img, x, y, 1 + int(y > 190), 1, STAR[2] if rng.random() < 0.6 else GLOW[3])
-    for side in (-1, 1):  # two lines of light run from the bow
-        for k in range(150):
-            x, y = 230 + side * (16 + k * 1.9), 206 + k * 0.42 + 1.5 * float(steady.sin(k * 0.3))
-            if k % 9 < 6 and 0 <= x < W - 4 and y < H:
-                pixel.rect(img, int(x), int(y), 4, 1, GLOW[3] if k % 5 else "#ffffff")
-                pixel.rect(img, int(x), int(y) + 1, 4, 1, GLOW[1])
-    bow_at_dusk(img, 230, 206)
-    lamp = (262, 210)
+    before = img.copy()
+    bow_at_dusk(img, 204, 206)
+    hull = (img != before).any(axis=2) & (np.abs(XX - 204) > 34)
+    for far, tone, part in ((3, GLOW[1], 0.5), (6, GLOW[2], 0.24)):  # the water shines where the ship touches it
+        rim = ~hull & pixel.shift(hull, 0, -far) & ~pixel.shift(hull, 0, 2 - far) & (YY > 190)
+        wash(img, rim & ((XX + far * 5) % 17 < 12), tone, part)
+    lamp = (238, 210)
     pixel.rect(img, lamp[0], lamp[1] - 26, 2, 30, TIMBER[1])
     pixel.rect(img, lamp[0] - 6, lamp[1] - 26, 8, 2, TIMBER[2])
     glow(img, [(lamp[0] - 5, lamp[1] - 18, 30, 0.9)], AIR["gold"], 0.42)
@@ -186,9 +190,9 @@ def marigold_pier() -> np.ndarray:
     bands(img, between(DAWN)[1:13], [0, 26, 40, 52, 62, 71, 79, 86, 92, 97, 101, 105], 0, line)
     steps(img, YY < line, np.clip(1 - steady.hypot((XX - 430) / 250.0, (YY - line) / 52.0), 0, 1), "#f6dcb0", [(0.1, 0.14), (0.32, 0.24), (0.6, 0.4)])
     stars(img, rng, YY < 60, 26, None, 0.0)  # the last ones
-    heavy_cloud(img, rng, 24, 34, [mix(DAWN[0], NIGHT[2], 0.3), DAWN[0], mix(DAWN[1], DAWN[2], 0.3), mix(DAWN[2], DAWN[3], 0.5)], 46)
-    for x, y, wide, tall, k in ((96, 47, 130, 8, 3), (560, 45, 130, 8, 8), (330, 56, 110, 6, 1), (470, 68, 120, 5, 4), (180, 72, 120, 5, 6), (610, 80, 90, 4, 2), (330, 82, 80, 3, 9)):
-        long_cloud(img, x, y, wide, tall, (DAWN[1 + int(y > 60)], DAWN[3], mix(DAWN[5], DAWN[6], np.clip((x - 200) / 260.0, 0, 1))), k)
+    heavy_cloud(img, rng, 27, 36, [mix(DAWN[0], NIGHT[2], 0.3), mix(DAWN[0], NIGHT[2], 0.1), mix(DAWN[0], DAWN[1], 0.6), mix(DAWN[1], DAWN[2], 0.5)], 130)
+    for x, y, wide, tall, k in ((96, 50, 150, 13, 3), (570, 47, 150, 14, 8), (344, 58, 120, 9, 1), (476, 70, 126, 7, 4), (196, 73, 120, 7, 6), (610, 82, 90, 5, 2), (330, 84, 86, 4, 9)):
+        long_cloud(img, x, y, wide, tall, (mix(DAWN[1], DAWN[2], np.clip((y - 44) / 40.0, 0, 1)), DAWN[3], mix(DAWN[4], DAWN[5], np.clip((x - 160) / 260.0, 0, 1))), k)
     # Brass Quay sleeps at the left: roofs, a crane, two windows in which somebody else is awake.
     town = [mix(DAWN[0], DAWN[1], 0.5), DAWN[1], mix(DAWN[1], DAWN[2], 0.6)]
     for x, w, tall, tone in ((-6, 30, 44, 1), (20, 24, 33, 0), (40, 34, 40, 1), (70, 20, 26, 0), (86, 30, 32, 1), (112, 22, 20, 0), (128, 26, 14, 1)):
@@ -203,20 +207,20 @@ def marigold_pier() -> np.ndarray:
     # The sea, grey and quite calm.
     mirror(img, line, H, [(line, DAWN[4], 0.36), (114, DAWN[3], 0.46), (128, DAWN[2], 0.56), (156, mix(DAWN[1], DAWN[2], 0.5), 0.64), (196, DAWN[1], 0.7)], 1.3, 0.9)
     ripples(img, rng, YY > line, line + 1, H, 170)
-    ripples(img, rng, YY > line + 2, line + 3, H, 150, DAWN[5], 0.3)
+    ripples(img, rng, (YY > line + 2) & (np.abs(XX - 324) > 34), line + 3, H, 150, DAWN[5], 0.3)
     ripples(img, rng, YY > line + 8, line + 10, H, 90, DAWN[0], 0.24)
     for _ in range(120):  # the light comes over it
         y = int(line + 1 + 46 * steady.power(rng.random(), 1.6))
         n = 2 + int((y - line) * 0.24)
         x = int(436 + rng.normal(0, 1) * (16 + (y - line) * 0.9))
-        pixel.rect(img, x, y, n, 1, DAWN[6] if rng.random() < 0.6 else DAWN[5])
+        if x > 356 or y < 128 and x > 330:  # none of it near the boy
+            pixel.rect(img, x, y, n, 1, DAWN[6] if rng.random() < 0.6 else DAWN[5])
     # The pier goes out to the left of us.
     end, near = 150, (H - line)
     left = vx + (18 - vx) * (YY + 0.5 - line) / near
     right = vx + (330 - vx) * (YY + 0.5 - line) / near
     wood = ["#2c2f3e", "#4c4a55", "#696269", "#857a79", "#ab9d92"]
     # Its piles stand in the water, and there again upside down.
-    deep = 0.36 * (330 - vx) * -1
     for k, z in enumerate((1.0, 0.78, 0.6, 0.47, 0.375, 0.33)):
         y = line + near * z
         x, high, wide = vx + (330 - vx) * z, 74 * z, max(round(11 * z), 3)
@@ -226,7 +230,6 @@ def marigold_pier() -> np.ndarray:
         dark = (XX >= x - wide) & (XX < x) & (YY >= y + high) & (YY < y + high * 1.9) & (steady.sin(YY * 1.3 + k) > -0.5)
         wash(img, dark, wood[0], 0.55)
     side = (XX >= right) & (XX < vx + (330 - vx) * (YY + 0.5 - line) / near / 1.16) & (YY >= end)
-    del deep
     top = (XX + 0.5 >= left) & (XX + 0.5 < right) & (YY >= end)
     beam = pixel.new(W, H)[..., 3] > 0
     for k in range(1, 15):
@@ -248,10 +251,11 @@ def marigold_pier() -> np.ndarray:
     pixel.paint(img, top & np.roll(gap, 1, axis=0) & (YY > 164), wood[3])
     pixel.paint(img, top & gap, wood[0])
     wet = noise(rng, across * 1.7 + 11, z * 5.0 + 3) + 0.3 * noise(rng, across * 5.0, z * 12.0)
-    pool = top & (wet > 0.42) & (YY > end + 6)  # rain still lies on it
-    pixel.paint(img, pool, mix(DAWN[4], wood[2], 0.3))
-    pixel.paint(img, pool & (wet > 0.56), DAWN[4])
-    pixel.paint(img, pool & (wet > 0.7), DAWN[5])
+    pixel.paint(img, top & (wet > 0.3), mix(wood[1], wood[2], 0.45))
+    pool = top & (wet > 0.62) & (YY > end + 6)  # rain still lies on it
+    pixel.paint(img, pool, mix(DAWN[2], wood[2], 0.35))
+    pixel.paint(img, pool & (wet > 0.74), DAWN[3])
+    pixel.paint(img, pool & (wet > 0.86) & (np.floor(YY / 2.0 + XX / 23.0) % 3 > 0), DAWN[4])
     pixel.paint(img, pool & ~pixel.shift(pool, 0, 1), wood[1])
     pixel.paint(img, top & (XX + 0.5 > right - 1 - (YY - end) * 0.02), wood[4])
     pixel.paint(img, top & (YY == end), wood[4])
@@ -279,10 +283,9 @@ def marigold_pier() -> np.ndarray:
     head = np.zeros((H, W), bool)
     head[by - 23:by - 14, bx - 8:bx + 9] = True
     pixel.paint(img, head & (img[..., :3] == np.array(pixel.rgb(wool[1]))).all(axis=2), hair[0])
-    pixel.grid(img, bx + 13, by - 4, ".www.\nwcccwk\nwwwwkk\nbwwbk.\n.bbb..", {"w": "#c9c6b8", "c": "#8a6a58", "b": "#77879a", "k": "#56657b"})  # a mug that somebody has brought him
-    pixel.grid(img, bx + 14, by - 10, ".s.\ns..\n.s.\n..s", {"s": DAWN[5]})
+    pixel.grid(img, bx + 13, by - 4, ".www.\nwcccwk\nwwwwkk\nbwwbk.\n.bbb..", {"w": "#c9c6b8", "c": "#8a6a58", "b": "#77879a", "k": "#56657b"})  # a mug that somebody has brought him, cold by now
     # One gull has come back. It stands on a pile and does not mind him.
-    pixel.grid(img, 334, end - 9, "..ww....\n.wkw....\nowwwww..\n..wwggg.\n..wwwggk\n...ww...\n...o....", {"w": "#efeae0", "g": "#77879a", "k": "#29334a", "o": "#d98c3c"})
+    pixel.grid(img, 343, end - 5, "..ww....\n.wkw....\nowwwww..\n..wwggg.\n..wwwggk\n...ww...\n...o....", {"w": "#efeae0", "g": "#77879a", "k": "#29334a", "o": "#d98c3c"})
     return img
 
 
@@ -350,56 +353,61 @@ def small_person(img: np.ndarray, x: int, foot: int, tone: str, kind: str, arms:
         lantern(img, x + 1, foot - 10, 3, kind)
 
 
+NEAR = [(192, 50, 7, "gold"), (441, 44, 7, "pink"), (396, 82, 6, "gold"), (232, 86, 6, "violet"), (116, 34, 7, "blue"), (548, 58, 8, "gold"), (58, 84, 8, "gold"), (604, 24, 7, "green"),
+        (166, 106, 5, "pink"), (472, 98, 5, "gold"), (340, 22, 7, "gold"), (276, 40, 6, "green"), (372, 48, 5, "blue"), (500, 20, 6, "gold"), (20, 30, 6, "pink")]
+
+
 def rising(rng: np.random.Generator) -> list[tuple[float, float, int, str]]:
-    """Where the lanterns are. They leave the village as a cloud, and the wind of the height draws them into two
-    long arms. The farther they are along, the nearer they are to us."""
-    out: list[tuple[float, float, int, str]] = []
-    for n in range(560):
-        t = float(steady.power(rng.random(), 0.9))
-        way = 1 if n % 5 < 3 else -1
-        turn = float(steady.sin(t * 2.6))
-        x = 320 + way * (24 * t + 250 * t * t * (0.75 + 0.25 * turn)) + rng.normal(0, 1) * (20 + 46 * t) * (1.6 if n % 7 == 0 else 1)
-        y = 138 - 128 * t + (18 * t * t if way < 0 else 0) + rng.normal(0, 1) * (9 + 15 * t)
-        pick = rng.random()
-        size = 1 + int(pick < 0.62) + int(pick < 0.2 + 0.2 * t) + int(pick < 0.24 * t) + int(pick < 0.13 * t) + int(pick < 0.07 * t * t)
-        kind = KINDS[int(rng.integers(0, len(KINDS)))]
-        if y > 146 or y < -6 or (y > 74 and abs(x - 320) < 24 and size > 1):
-            continue
-        if size > 3 and any(abs(x - a) + abs(y - b) < 4.2 * size for a, b, s, _ in out if s > 3):
-            size = 2
-        out.append((x, y, size, kind))
-    out += [(196, 52, 7, "gold"), (437, 40, 7, "pink"), (404, 74, 6, "gold"), (236, 84, 6, "violet"), (116, 34, 7, "blue"), (548, 58, 8, "gold"), (58, 84, 8, "gold"), (604, 24, 7, "green"), (168, 104, 5, "pink"), (470, 100, 5, "gold")]
+    """Where the lanterns are. They leave the village as a cloud, and the wind of the height draws them into long arms.
+    The farther they are along, the nearer they are to us."""
+    out: list[tuple[float, float, int, str]] = list(NEAR)
+    for size, count, apart in ((5, 26, 21), (4, 60, 13), (3, 130, 8), (2, 230, 4), (1, 170, 2)):
+        done = tries = 0
+        while done < count and tries < count * 30:
+            tries += 1
+            t = float(steady.power(rng.random(), 0.62 + 0.13 * size - 0.1 * int(size > 3)))
+            way = (-1, 1, 0, -1, 1)[int(rng.integers(0, 5))]
+            x = 314 + way * (14 + 40 * t + 240 * t * t) + (24 * float(steady.sin(t * 5.0)) if way == 0 else 0) + rng.normal(0, 1) * (12 + 34 * t)
+            y = 134 - 132 * t + (12 * t * t if way < 0 else 0) + rng.normal(0, 1) * (7 + 10 * t)
+            kind = KINDS[int(rng.integers(0, len(KINDS)))]
+            if not -4 < y < 142 or y > 70 and abs(x - 312) < 12 + (y - 70) * 0.45:  # the house itself stays free
+                continue
+            if any(abs(x - a) < apart * 0.8 + s and abs(y - b) < apart + s for a, b, s, _ in out if s >= min(size, 3)):
+                continue
+            out.append((x, y, size, kind))
+            done += 1
     return sorted(out, key=lambda one: one[2])
 
 
 def black_ship(img: np.ndarray, x: int, line: int) -> None:
     """The Iron Vow at the edge of the sea: very straight, quite dark, one lamp."""
     tone = RED[0]
-    pixel.paint(img, pixel.poly(W, H, [(x - 25, line - 6), (x + 23, line - 6), (x + 27, line - 9), (x + 22, line + 1), (x - 21, line + 1)]), tone)
-    pixel.rect(img, x - 25, line - 10, 9, 5, tone)
-    for dx, tall in ((-11, 27), (3, 32), (15, 25)):
+    pixel.paint(img, pixel.poly(W, H, [(x - 22, line - 6), (x + 18, line - 6), (x + 21, line - 9), (x + 17, line + 1), (x - 19, line + 1)]), tone)
+    pixel.rect(img, x - 22, line - 10, 8, 5, tone)
+    for dx, tall in ((-9, 27), (3, 32), (13, 25)):
         pixel.rect(img, x + dx, line - tall, 1, tall - 5, tone)
         for k in range(8, tall - 2, 4):
-            pixel.rect(img, x + dx - 5, line - k - 3, 10, 3, tone)
-    glow(img, [(x - 24, line - 12, 13, 1.0)], AIR["red"], 0.5)
-    pixel.rect(img, x - 25, line - 13, 3, 3, PAPERS["red"][2])
-    pixel.put(img, x - 24, line - 12, PAPERS["red"][4])
+            pixel.rect(img, x + dx - 4, line - k - 3, 9, 3, tone)
+    glow(img, [(x - 21, line - 12, 13, 1.0)], AIR["red"], 0.5)
+    pixel.rect(img, x - 22, line - 13, 3, 3, PAPERS["red"][2])
+    pixel.put(img, x - 21, line - 12, PAPERS["red"][4])
 
 
 def festival(red: bool) -> np.ndarray:
     """Driftlight from the lagoon, once by the light of all its lanterns and once by a red one. Every part has its
     own dice, so that both pictures place everything alike."""
     img = pixel.new(W, H)
-    line, cx = NIGHT_LINE, 320
-    night_sky(img, np.random.default_rng(601), line, ((70, 176), (500, -70)), 1000, 40, 0.5)
+    line, cx = NIGHT_LINE, 312
+    night_sky(img, np.random.default_rng(601), line, ((70, 176), (500, -70)), 1000, 40, 0.42, True)
     lights = rising(np.random.default_rng(607))
     air = {kind: AIR["red"] if red else AIR[kind] for kind in KINDS}
     dice = np.random.default_rng(613)
     # The light over the village, and around every lantern that is large enough to have some.
-    glow(img, [(cx, line + 6, 215, 1.0)], air["gold"], 0.36, YY < line, 0.62)
+    glow(img, [(cx, line + 6, 190, 1.0)], air["gold"], 0.42, YY < line, 0.6)
     glow(img, [(cx, line - 14, 84, 0.9)], air["pink"], 0.3, YY < line, 0.8)
     for kind in ("violet", "blue", "green", "pink", "gold"):
-        glow(img, [(x, y, 3.4 * size + 3, 0.8) for x, y, size, k in lights if k == kind and size > 2], air[kind], 0.38, YY < line)
+        glow(img, [(x, y, 6, 0.6) for x, y, size, k in lights if k == kind and size == 3], air[kind], 0.3, YY < line)
+        glow(img, [(x, y, 3 * size + 1, 0.85) for x, y, size, k in lights if k == kind and size > 3], air[kind], 0.4, YY < line)
     def draw(some: list[tuple[float, float, int, str]]) -> None:
         for x, y, size, kind in some:
             lantern(img, x, y, size, "red" if red else kind)
@@ -428,18 +436,18 @@ def festival(red: bool) -> np.ndarray:
     glow(img, [(x, y, 8, 0.7) for x, y, _ in strings], air["gold"], 0.3, (YY < line) & (img[..., 3] > 0))
     for x, y, kind in strings:
         round_lantern(img, round(x), round(y - 1.5), 3, "red" if red else kind)
-    for k, x in enumerate((206, 226, 247, 262, 279, 296, 343, 359, 372, 391, 409, 430)):
+    for k, x in enumerate((202, 222, 241, 256, 273, 290, 335, 351, 364, 381, 398, 414)):
         small_person(img, x, line - 1, (wood[0], "#3b2c4e", "#2c3558")[k % 3], "red" if red else KINDS[(k * 3 + 2) % 10], k % 3 != 1)
     draw([one for one in lights if one[2] >= 4])
     if red:
-        black_ship(img, 456, line)
+        black_ship(img, 459, line)
         bands_of_dark(img, line)
         cut = np.random.default_rng(617)
         for x, y, _ in strings[::3]:
             shine(img, cut, x, line + 2, 9 + (int(x) * 7) % 12, 3, "red", 0.4)
-        shine(img, cut, 432, line + 2, 12, 2, "red", 0.5)
+        shine(img, cut, 437, line + 2, 12, 2, "red", 0.5)
     else:
-        mirror(img, line, H, [(line, MIRROR[3], 0.1), (170, MIRROR[2], 0.2), (196, MIRROR[2], 0.32), (220, MIRROR[1], 0.44)], 0.8, 1.25)
+        mirror(img, line, H, [(line, MIRROR[3], 0.06), (170, MIRROR[2], 0.13), (196, MIRROR[2], 0.2), (220, MIRROR[1], 0.3)], 0.55, 1.3)
         soft = np.random.default_rng(617)
         ripples(img, soft, YY > line + 1, line + 2, H, 150)
         ripples(img, soft, YY > line + 8, line + 10, H, 46, GLOW[2], 0.2)
@@ -458,7 +466,12 @@ def bands_of_dark(img: np.ndarray, line: int) -> None:
     ripples(img, np.random.default_rng(619), YY > line + 2, line + 3, H, 60, RED[3], 0.22)
 
 
+HER = "...kk....\n..khhk...\n..kkkkk..\n..khhhhk.\n..khhhlk.\n...khhk..\n..kccclk.\n.kcccclkk\n.kcccccck\n.kccccckk\nkcccclk..\nkcccclk.."
+HIM = "..kkkkk..\n.khhhhhk.\nkkkkkkkkk\n.klhhhk..\n.klhhhk..\n..khhk...\n.klccck..\nkklccccck\nkcccccck.\nkkcccccck\n..klccccc\n..klccccc"
+
+
 def boat(img: np.ndarray, x: int, y: int, red: bool) -> None:
+    """Two old people who have done this in every year."""
     hull = pixel.poly(W, H, [(x - 21, y - 5), (x + 21, y - 5), (x + 14, y + 4), (x - 13, y + 4)])
     glow(img, [(x + 1, y - 17, 30, 0.9)], AIR["red" if red else "gold"], 0.36)
     if not red:
@@ -467,13 +480,10 @@ def boat(img: np.ndarray, x: int, y: int, red: bool) -> None:
     pixel.paint(img, pixel.grow(hull), NIGHT[0])
     pixel.paint(img, hull, TIMBER[1])
     pixel.paint(img, hull & (YY < y - 3), TIMBER[4])
-    for dx, coat in ((-9, "#4b3560"), (9, "#2f4a70")):
-        solid(img, (np.abs(XX + 0.5 - x - dx) < 4) & (YY >= y - 14) & (YY < y - 4), [NIGHT[0], NIGHT[1], coat, mix(coat, "#ff9f6b", 0.4)], 1)
-        pixel.paint(img, pixel.disc(W, H, x + dx, y - 17, 4.2), NIGHT[0])
-        pixel.paint(img, pixel.disc(W, H, x + dx, y - 17, 3.2), "#4a3040" if dx < 0 else "#8d8aa6")
-        side = 1 if dx < 0 else -1
-        pixel.rect(img, x + dx + side * 3 - int(side < 0), y - 15, 2, 2, coat)
-    lantern(img, x, y - 19, 6, "red" if red else "gold")
+    lamp = PAPERS["red" if red else "gold"][1]
+    for dx, coat, hair, rows in ((-16, "#4b3560", "#4a3040", HER), (8, "#2f4a70", "#8d8aa6", HIM)):
+        pixel.grid(img, x + dx, y - 16, rows, {"k": NIGHT[0], "h": hair, "c": coat, "l": mix(coat, lamp, 0.6)})
+    lantern(img, x + 1, y - 15, 6, "red" if red else "gold")
 
 
 # The zip-line ----------------------------------------------------------------------------------------
@@ -494,15 +504,35 @@ def long_wire(img: np.ndarray, near: tuple[float, float], far: tuple[float, floa
     pixel.paint(img, body & twist & (half > 1.4), MAST[2])
 
 
+def reefs_below(img: np.ndarray, rng: np.random.Generator, line: int) -> None:
+    """The lagoon as a gull sees it: rings of pale sand around gardens of coral, and deep blue between them."""
+    down = np.maximum(YY + 0.5 - line, 0.5)
+    lagoon = RAMP["star_lagoon"]
+    bands(img, [HAZE[1], NIGHT[5], mix(NIGHT[4], MIRROR[3], 0.5), mix(MIRROR[2], NIGHT[4], 0.2), MIRROR[2], mix(MIRROR[2], MIRROR[1], 0.5)], [0, 2, 6, 14, 34, 80], line, H)
+    u, v = (XX + 0.5 - 320) / down * 2.6 + 30, 190.0 / down * 2.6 + 9
+    ring = noise(rng, u, v) + 0.34 * noise(rng, u * 2.7 + 5, v * 2.7) + 0.14 * noise(rng, u * 7 + 2, v * 7)
+    ring = ring - 0.55 * np.clip(1.2 - np.abs(XX - 320) / 84.0, 0, 1) * np.clip((YY - 118) / 20.0, 0, 1)  # calm where the rider hangs
+    ring = ring + np.where((XX + YY * 2) % 4 == 0, 0.03, 0)
+    ring = np.where(down < 22, ring - 0.5 * np.clip((22 - down) / 18.0, 0, 1), ring)  # far away it is only blue
+    far = (down > 5) & (YY >= line)
+    for least, tone in ((0.06, mix(MIRROR[2], lagoon[1], 0.26)), (0.2, mix(MIRROR[3], lagoon[1], 0.4)), (0.34, mix(MIRROR[4], lagoon[2], 0.45)), (0.5, mix(MIRROR[3], lagoon[1], 0.6)),
+                        (0.66, mix(MIRROR[3], RAMP["star_violet"][1], 0.5)), (0.84, mix(MIRROR[3], RAMP["star_coral"][2], 0.42))):
+        pixel.paint(img, far & (ring > least), tone)
+    pixel.paint(img, far & (ring > 0.4) & (ring < 0.45) & (down > 26), mix(MIRROR[5], lagoon[3], 0.4))
+    buds = noise(rng, u * 11, v * 11) > 0.45
+    pixel.paint(img, far & (down > 22) & (ring > 0.58) & buds, mix(MIRROR[4], RAMP["star_coral"][3], 0.4))
+    for _ in range(150):  # stars in it
+        x, y = int(rng.integers(0, W)), int(line + 4 + rng.random() * (H - line - 4))
+        pixel.put(img, x, y, STAR[2] if rng.random() < 0.6 else GLOW[2])
+
+
 def zip_ride() -> np.ndarray:
     """Along the line to the next tower. The sea lies so far below that its coral looks like clouds."""
     rng = np.random.default_rng(631)
     img = pixel.new(W, H)
     vx, line = 320, 96
     night_sky(img, rng, line, ((40, 110), (330, -50)), 900, 30, 0.44)
-    sea_below(img, rng, line, H)
-    wash(img, (YY > 128) & (np.abs(XX - vx) < 92 + (YY - 128) * 0.3), MIRROR[2], 0.4)  # calm where the rider hangs
-    wash(img, (YY > 134) & (np.abs(XX - vx) < 74 + (YY - 134) * 0.3) & CHECK, MIRROR[2], 0.4)
+    reefs_below(img, rng, line)
     for x, y, w in ((132, 150, 9), (166, 128, 6), (452, 138, 7), (520, 176, 12), (78, 190, 13), (246, 112, 4), (404, 114, 4)):  # rafts, and the light they stand in
         glow(img, [(x, y, w * 2.6, 0.9)], AIR["gold"], 0.42, YY > line + 1, 0.6)
         pixel.rect(img, x - w // 2, y, w, max(w // 5, 1), TIMBER[4])
@@ -527,10 +557,10 @@ def zip_ride() -> np.ndarray:
             round_lantern(img, vx + side * half, y - 8, 3, "gold")
         rope(img, [(vx - half, y - 4), (vx + half, y - 4)], (TIMBER[3],))
     sail_roof(img, vx - 14, vx + 15, 90, (vx + 0.5, 78), RAMP["night_cloth_pink"], 1)
-    prism_lamp(img, vx, 45, 13)
+    prism_lamp(img, vx, 45, 18)
     for side in (-1, 1):
         long_wire(img, (vx + side * 350, -14), (vx + side * 9, 92), 3.6)
-    long_wire(img, (vx, -26), (vx + 0.5, 90), 5.4)
+    long_wire(img, (vx, -26), (vx + 0.5, 90), 4.4)
     # Lanterns on both side wires, each nearer than the one before it.
     hung = []
     for side in (-1, 1):
@@ -563,7 +593,7 @@ def sky_path() -> np.ndarray:
     rng = np.random.default_rng(641)
     img = pixel.new(W, H)
     line = 212
-    night_sky(img, rng, line, ((60, 250), (520, -60)), 1500, 52, 0.42)
+    night_sky(img, rng, line, ((60, 250), (520, -60)), 1500, 52, 0.42, True)
     village, lamps = far_driftlight(rng, 222, line, 44, 0.05)
     glow(img, lamps, AIR["gold"], 0.4, YY < line)
     pixel.over(img, village)

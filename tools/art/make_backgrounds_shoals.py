@@ -53,14 +53,17 @@ def light_lamp(img: np.ndarray, x: int, y: int, kind: str = "gold", reach: float
 LINE = 90  # the horizon
 
 
-def night_sky(img: np.ndarray, rng: np.random.Generator, line: int, way: tuple[tuple[float, float], tuple[float, float]], count: int = 900, wide: float = 30, part: float = 0.34) -> None:
-    """Indigo above, violet at the horizon, stars, and the band of light across it."""
+def night_sky(img: np.ndarray, rng: np.random.Generator, line: int, way: tuple[tuple[float, float], tuple[float, float]], count: int = 900, wide: float = 30, part: float = 0.34, fine: bool = False) -> None:
+    """Indigo above, violet at the horizon, stars, and the band of light across it. `fine`: more steps, for a high sky."""
     tones = [NIGHT[0], NIGHT[1], NIGHT[2], NIGHT[3], NIGHT[4], HAZE[0], HAZE[1], HAZE[2]]
     at = [round(line * s) for s in (0, 0.17, 0.36, 0.54, 0.7, 0.82, 0.91, 0.97)]
+    if fine:
+        tones = [c for a, b in zip(tones, tones[1:]) for c in (a, mix(a, b, 0.5))] + tones[-1:]
+        at = [c for a, b in zip(at, at[1:]) for c in (a, (a + b) // 2)] + at[-1:]
     bands(img, tones, at, 0, line)
     sky = YY < line
     dense = milky_way(img, rng, sky & (YY < line - 6), way[0], way[1], wide, part)
-    stars(img, rng, YY < line - 5, count, None, 0.035)
+    stars(img, rng, YY < (line * 0.86 if fine else line - 5), count, None, 0.035)
     stars(img, rng, YY < line - 9, count * 3, np.where(dense > 0.3, dense, 0) - 0.3, 0.01)
 
 
