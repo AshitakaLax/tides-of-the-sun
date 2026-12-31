@@ -699,9 +699,10 @@ func _attack_stat(who: Fighter) -> String:
 	return "magic" if who.enemy != null and who.enemy.role == "caster" else "strength"
 
 
-## One blow. Returns false when it misses. A `sure` one cannot.
+## One blow. Returns false when it misses. A `sure` one cannot. Nobody answers an `answer`, or two who both
+## strike back could go on for ever.
 func _strike(who: Fighter, target: Fighter, stat_name: String, power: int, element: String,
-		events: Array[BattleEvent], sure: bool = false) -> bool:
+		events: Array[BattleEvent], sure: bool = false, answer: bool = false) -> bool:
 	target = _covered(who, target, events)
 	sure = sure or target.scanned
 	target.scanned = false
@@ -709,7 +710,8 @@ func _strike(who: Fighter, target: Fighter, stat_name: String, power: int, eleme
 		var miss := target.dodges() + (Balance.BLIND_MISS_PERCENT if who.has_status("blind") else 0)
 		if not target.has_status("sleep") and rng.randi_range(1, 100) <= miss:
 			events.append(BattleEvent.make("miss", who, target))
-			_counter(target, who, events)
+			if not answer:
+				_counter(target, who, events)
 			return false
 	var guard_stat := "defense" if stat_name == "strength" else "resistance"
 	var damage := float(Balance.damage(who.force(stat_name), power, target.guard(guard_stat)))
@@ -750,7 +752,7 @@ func _strike(who: Fighter, target: Fighter, stat_name: String, power: int, eleme
 func _counter(who: Fighter, missed_by: Fighter, events: Array[BattleEvent]) -> void:
 	if who.boosts.keys().any(func(ability: String) -> bool: return AbilityEffects.of(ability).has("counter")):
 		events.append(BattleEvent.make("counter", who, missed_by))
-		_strike(who, missed_by, _attack_stat(who), Balance.BASIC_ATTACK_POWER, who.attack_element, events)
+		_strike(who, missed_by, _attack_stat(who), Balance.BASIC_ATTACK_POWER, who.attack_element, events, false, true)
 
 
 func _hurt(who: Fighter, target: Fighter, amount: int, note: String, events: Array[BattleEvent], by_hand: bool = false) -> void:

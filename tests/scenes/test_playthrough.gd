@@ -544,7 +544,8 @@ func _to_the_hall(player: ScriptedPlayer, everything: bool) -> void:
 		await player.use("tide_pool")
 	await player.enter("to_trail")
 	if everything:
-		await player.fight_all()
+		# The groups on the trail and what jumps out between them are too much for one day.
+		await player.fight_all(6)
 		await player.use("ledge_jump")
 	await player.enter("to_fernhollow")
 	if not everything:
@@ -573,6 +574,12 @@ func _to_the_hall(player: ScriptedPlayer, everything: bool) -> void:
 		await player.enter("to_seedhouse")
 		await player.use("npc_sorrel")
 		await player.enter("out")
+		await player.enter("to_inn")
+		await player.use("npc_oriel")
+		await player.enter("out")
+		await player.enter("to_trail")
+		await player.fight_all()
+		await player.enter("to_fernhollow")
 		await player.enter("to_inn")
 		await player.use("npc_oriel")
 		await player.enter("out")

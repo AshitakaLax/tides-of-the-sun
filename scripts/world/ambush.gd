@@ -10,8 +10,9 @@ const SOONEST: float = 40.0
 const LATEST: float = 100.0
 ## Seconds of peace at least after any battle.
 const BREATH: float = 20.0
-## A party with less than this share of its HP is left alone, or a lost battle could be tried again for ever.
-const TIRED: float = 0.5
+## A party with less than this share of its HP is left alone. The scripted player showed why: attacked at 60 percent
+## and out of mangoes, it had too little left for the groups that stand in the way.
+const TIRED: float = 0.67
 
 var _left: float = randf_range(SOONEST, LATEST)
 

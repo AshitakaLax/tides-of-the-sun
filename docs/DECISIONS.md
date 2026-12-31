@@ -22,8 +22,12 @@ each milestone, because they also go into its report.
     Cloud Stair, the Crown Reef, the Causeway and two halls of the Vault's Ring. Never in towns, houses, on
     the ship, in puzzle rooms, at a light to rest at or in front of a boss.
   - *When not:* the clock stands still in menus, talks, scenes and battles, and there are at least 20 seconds
-    of peace after any battle. Nobody attacks a party with less than half of its HP, half a party, or
+    of peace after any battle. Nobody attacks a party with less than two thirds of its HP, half a party, or
     somebody who walks alone. Groups that Kate made friends with keep their kind away on that map.
+  - *How it was weighed:* the scripted player first lost 3 of 24 games in the Undertow and on the Mistwood trail.
+    Attacked at 60% and out of mangoes, it had too little left for the groups in its way. The limit was half
+    of the HP then. With two thirds, and a night in Fernhollow before the last groups of the trail, 64 of 64
+    games ended well, at the same levels as before.
   - The numbers are at the top of `scripts/world/ambush.gd`.
 
 ### What changed for the whole game

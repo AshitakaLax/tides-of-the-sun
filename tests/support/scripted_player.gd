@@ -49,7 +49,9 @@ func begin() -> void:
 	world.dialogue.instant = true
 	world.strategy = func(battle: Battle, who: Fighter) -> BattleCommand:
 		return SimpleStrategy.choose(battle, who)
-	world.left_for_title.connect(func() -> void: problems.append("the party gave up"))
+	world.left_for_title.connect(func() -> void:
+		problems.append("%s %s: the party gave up in battle %d" % [world.map.id, world.leader().cell(), fights])
+		_trace(problems[-1]))
 	world.begin()
 	await idle()
 

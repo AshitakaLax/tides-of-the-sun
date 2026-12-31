@@ -44,6 +44,19 @@ func test_a_blur_strikes_back() -> void:
 	check(battle.enemies[0].hp < battle.enemies[0].stats["max_hp"], "with a bite")
 
 
+## A parrot can repeat the blur. When both dodge everything, one answer is still enough.
+func test_an_answer_is_not_answered() -> void:
+	var battle := _battle({"champ": 12}, {"en_rogue_parrot": 1})
+	var champ := battle.party[0]
+	var parrot := battle.enemies[0]
+	for one: Fighter in [champ, parrot] as Array[Fighter]:
+		one.boosts["brindle_blur"] = 3
+		one.evasion = 200
+	var events: Array[BattleEvent] = []
+	battle._strike(parrot, champ, "strength", 100, "physical", events)
+	equal(events.map(func(one: BattleEvent) -> String: return one.kind), ["miss", "counter", "miss"], "a miss, the answer, and no more")
+
+
 func test_iron_hide() -> void:
 	var battle := _battle({"sophie": 22}, {"en_reef_stalker": 1})
 	var before := battle.party[0].guard("defense")
