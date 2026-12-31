@@ -577,12 +577,19 @@ func _to_the_hall(player: ScriptedPlayer, everything: bool) -> void:
 		await player.enter("to_inn")
 		await player.use("npc_oriel")
 		await player.enter("out")
-		await player.enter("to_trail")
-		await player.fight_all()
-		await player.enter("to_fernhollow")
-		await player.enter("to_inn")
-		await player.use("npc_oriel")
-		await player.enter("out")
+		# Something may jump out at a tired party as well, so it goes back to bed as often as it has to.
+		var left := 1
+		for night: int in 5:
+			await player.enter("to_trail")
+			await player.fight_all(6)
+			left = player.groups_left()
+			await player.enter("to_fernhollow")
+			await player.enter("to_inn")
+			await player.use("npc_oriel")
+			await player.enter("out")
+			if left == 0:
+				break
+		equal(left, 0, "every group on the trail was beaten once")
 		await player.use("tree_gap")
 		await player.use("ch_fh_02")
 		await player.use("tree_gap_back")

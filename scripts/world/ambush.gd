@@ -10,9 +10,6 @@ const SOONEST: float = 40.0
 const LATEST: float = 100.0
 ## Seconds of peace at least after any battle.
 const BREATH: float = 20.0
-## A party with less than this share of its HP is left alone. The scripted player showed why: attacked at 60 percent
-## and out of mangoes, it had too little left for the groups that stand in the way.
-const TIRED: float = 0.67
 
 var _left: float = randf_range(SOONEST, LATEST)
 
@@ -24,7 +21,7 @@ func wait(map: GameMap, cell: Vector2i, seconds: float) -> String:
 	if here.is_empty() or not GameSession.away.is_empty():
 		return ""
 	_left -= seconds
-	if _left > 0.0 or is_tired():
+	if _left > 0.0:
 		return ""
 	_left = randf_range(SOONEST, LATEST)
 	return Array(here).pick_random()
@@ -39,15 +36,6 @@ static func lurking(map: GameMap, cell: Vector2i) -> PackedStringArray:
 				if not map.things.any(func(one: MapThing) -> bool: return one.id == encounter and GameMap.is_friend(one)):
 					out.append(encounter)
 	return out
-
-
-static func is_tired() -> bool:
-	var hp := 0
-	var most := 0
-	for one: PartyMember in GameSession.party.active():
-		hp += one.hp
-		most += one.stat("max_hp")
-	return hp < most * TIRED
 
 
 func rest() -> void:
