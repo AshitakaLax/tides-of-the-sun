@@ -170,6 +170,25 @@ def far_beam(color: str, state: str, frame: int) -> np.ndarray:
     return img
 
 
+def air_pocket(frame: int) -> np.ndarray:
+    """Air that is caught under a roof of rock. From below it is a mirror of silver, and its lower side never holds still."""
+    img = tiles(5, 2)
+    yy, xx = np.mgrid[0:32, 0:80]
+    roof = 3 + np.array([3, 1, 0, 1, 2, 4, 3, 1, 0, 0, 2, 3, 5, 4, 2, 3])[(xx // 3) % 16] + (np.abs(xx - 39.5) / 40) ** 4 * 10
+    low = 21 + 1.6 * steady.sin(xx * 0.24 + frame * math.pi / 2) - (np.abs(xx - 39.5) / 40) ** 4 * 14
+    air = (yy >= roof) & (yy <= low)
+    pixel.paint(img, air, BUBBLE[1])
+    band = (yy * 2 + np.round(2.4 * steady.sin(xx * 0.16 + yy * 0.3 + frame * math.pi / 2))) % 9
+    pixel.paint(img, air & (band < 4), BUBBLE[2])
+    pixel.paint(img, air & (band < 1.6), BUBBLE[3])
+    pixel.paint(img, air & (yy < roof + 2), BUBBLE[0])
+    pixel.paint(img, air & (yy > low - 1.2), BUBBLE[4])
+    pixel.paint(img, (yy > low) & (yy < low + 2) & (roof < low), SEA[1])
+    for i, x in enumerate((14, 33, 52, 66)):
+        ball(img, x, 30 - (frame * 2 + i * 3) % 8, 2 + i % 2)
+    return img
+
+
 # Prisms ------------------------------------------------------------------------------------------------
 
 ARROW = {"left": "..a.....\n.aaaaaaa\naaaaaaaa\n.aaaaaaa\n..a....."}
@@ -547,6 +566,7 @@ def add_to(page) -> None:
         light(f"prism_{color}", [[prism(color, way, f) for f in (0, 1)] for way in WAYS[color]], ["0", "1", "2"])
     for letter, color in (("", "amber"), ("_b", "green"), ("_c", "blue")):
         light("beam_fading" + letter, [[far_beam(color, state, f) for f in FOUR] for state in ("lit", "fading")], ["lit", "fading"])
+    light("air_pocket", [[air_pocket(f) for f in range(3)]])
     page.thing("light_mirror", [[mirror("left")], [mirror("right")]], ["left", "right"])
     page.thing("bloom_shut", bloom("shut", 0))
     page.thing("bloom_open", [[bloom("open", f) for f in FOUR]])

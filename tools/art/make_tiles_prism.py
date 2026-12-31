@@ -5,9 +5,13 @@ from __future__ import annotations
 import numpy as np
 
 import prism_ground as land
+import prism_hall as hall
 import prism_life as life
 import prism_light as light
+import prism_well as well
 from make_tiles_temple import Packed
+
+COLORS = 248
 
 
 class Sorted(Packed):
@@ -31,6 +35,19 @@ class Sorted(Packed):
             super().thing(name, *self.waiting[name])
             self.info["objects"][name] |= notes
 
+    def save(self, name: str) -> None:
+        """A sheet holds 256 colors. The rarest ones give way to what is nearest to them."""
+        sheet = np.vstack(self.rows)
+        shades, counts = np.unique(sheet.reshape(-1, 4), axis=0, return_counts=True)
+        solid = [(int(n), tuple(int(v) for v in c)) for c, n in zip(shades, counts) if c[3]]
+        solid.sort()
+        for i in range(max(0, len(solid) - COLORS)):
+            rare = solid[i][1]
+            near = min((sum((a - b) ** 2 for a, b in zip(rare, c)), c) for _, c in solid[i + 1:])[1]
+            sheet[(sheet == np.array(rare)).all(axis=2)] = near
+        self.rows = np.split(sheet, len(self.rows))
+        super().save(name)
+
 
 def build() -> Sorted:
     page = Sorted()
@@ -39,6 +56,8 @@ def build() -> Sorted:
     page.packing = True
     life.add_to(page)
     light.add_to(page)
+    hall.add_to(page)
+    well.add_to(page)
     page.place_all()
     return page
 
