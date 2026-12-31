@@ -328,6 +328,13 @@ def jelly(kind: str, frame: int) -> np.ndarray:
     return img
 
 
+def beside(img: np.ndarray, right: bool) -> np.ndarray:
+    """In the outer third of a wider picture, so that it drifts in from beyond the border of a map."""
+    out = tiles(3, img.shape[0] // T)
+    pixel.over(out, img, 2 * T if right else 0, 0)
+    return out
+
+
 # What swims --------------------------------------------------------------------------------------------
 
 DART = [".bb.k\naabbk\n.bb.k", ".bbk.\naabbk\n.bbk."]
@@ -401,7 +408,7 @@ def add_to(page) -> None:
     page.thing("shells", shells())
     page.thing("urchin", [[urchin(f) for f in FOUR]])
     for letter, kind in (("", "deep_teal"), ("_b", "deep_violet"), ("_c", "deep_rose")):
-        page.thing("jelly" + letter, [[jelly(kind, f) for f in FOUR]])
+        page.thing("jelly" + letter, [[beside(jelly(kind, f), letter == "_b") for f in FOUR]])
     for letter, kind in (("", "deep_gold"), ("_b", "bubble")):
         for way in ("left", "right"):
             page.thing(f"shoal{letter}_{way}", [[shoal(kind, way == "right", f) for f in FOUR]])

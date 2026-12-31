@@ -1,0 +1,241 @@
+// Prism Deep: the Wall. story/islands/05_starlight_shoals.md section 9, room 2.
+// Three beams fall down the shaft, and a prism stands in each. When amber looks down (1), green looks down (2) and blue looks
+// down (1), all three meet in the crystal over the gate and are white. The third prism can only be judged from the gate.
+family prism_deep
+music mus_prism_deep
+air 60
+
+ground
+wwwwww~~vvvvvvvvv~~wwwwww
+wwwwww~~vvvvvvvvv~~wwwwww
+wwHHww~~vvvvvvvvv~~wwwwww
+wwHHww~~vvvvvvvvv~~wwwwww
+woooooo~vvvvvvvvv~~wwwwww
+woooooo~vvvvvvvvv~~wwwwww
+woooooo~vvvvvvvvv~oooooow
+woooooo~vvvvvvvvv~oooooow
+woooooogggggggggggoooooow
+woooooogggggggggggoooooow
+woooooogggggggggggoooooow
+w######~vvvvvvvvv~oooooow
+w######~vvvvvvvvv~###HH#w
+w######~vvvvvvvvv~###HH#w
+w######~vvvvvvvvv~###HH#w
+w######~vvvvvvvvv~###HH#w
+w######~vvvvvvvvv~###HH#w
+w######~vvvvvvvvvooooooow
+w######~vvvvvvvvvooooooow
+w######~vvvvvvvvvooooooow
+wooooooggggggggggooooooow
+wooooooggggggggggooooooow
+wooooooggggggggggooooooow
+woooooo~vvvvvvvvv#######w
+woooooo~vvvvvvvvv#######w
+woooooo~vvvvvvvvv#######w
+wooooooggggggvvvv#######w
+wooooooggggggvvvv#######w
+###LL##~vvvvvvvvvooooooow
+###LL##~vvvvvvvvvooooooow
+###LL##~vvvvvvvvvooooooow
+###LL##~vvvvvvvvvooooooow
+###LL##~vvvvvvvvv#######w
+###LL##~vvvvvvvvv#######w
+woooooo~vvvvvvvvv#######w
+woooooo~vvvvvvvvv~oooooow
+woooooo~vvvvvvvvv~oooooow
+woooooogggggggggggoooooow
+woooooogggggggggggoooooow
+woooooogggggggggggoooooow
+woooooo~vvvvvvvvv~oooooow
+#######~vvvvvvvvv~oooooow
+#######~vvvvvvvvv~oooooow
+#######~vvvvvvvvv~###HH#w
+#######~vvvvvvvvv~###HH#w
+#######~vvvvvvvvv~###HH#w
+#####################HH#w
+#####################HH#w
+#####################HH#w
+#####################HH#w
+#####################HH#w
+###################ooooow
+w##################ooooow
+woooooooKKKKKKKKKooooooow
+woo.....KKKKKKKKK.....oow
+woo.....KKKKKKKKK.....oow
+woo.....KKKKKKKKK.....oow
+woo.....KKKKKKKKK.....oow
+wooooooooooooooooooooooow
+wwwwwwwwwwwwwwwwwwwwwwwww
+
+objects
+spawn from_shelf 3 4 down
+exit to_shelf 2 2 2 1 map_prism_shelf from_wall
+spawn from_hall 12 54 down
+exit to_hall 11 52 3 1 map_prism_hall from_wall if=used:hall_gate
+
+// Amber: 0 left against bare rock, 1 down to the gate, 2 right to a flower.
+flat amber_in_0 9 0 1 4 beam_amber_v_4
+flat amber_in_1 9 4 1 1 beam_amber_v_1
+flat amber_in_2 9 5 1 1 beam_amber_v_1
+lever prism_amber 9 8 1 1 prism_amber prism_amber 2 next
+flat amber_left_0 1 7 4 1 beam_amber_h_4 if=dial:prism_amber=0
+flat amber_left_1 5 7 1 1 beam_amber_h_1 if=dial:prism_amber=0
+flat amber_left_2 6 7 1 1 beam_amber_h_1 if=dial:prism_amber=0
+flat amber_left_3 7 7 1 1 beam_amber_h_1 if=dial:prism_amber=0
+flat amber_left_end 0 7 1 1 beam_amber_end:left if=dial:prism_amber=0
+flat amber_right_0 11 7 4 1 beam_amber_h_4 if=dial:prism_amber=2
+flat amber_right_1 15 7 4 1 beam_amber_h_4 if=dial:prism_amber=2
+flat amber_right_2 19 7 1 1 beam_amber_h_1 if=dial:prism_amber=2
+prop flower 21 8 2 1 bloom_shut if=!dial:prism_amber=2
+prop flower 21 8 2 1 bloom_open if=dial:prism_amber=2
+flat amber_down_0 9 9 1 4 beam_amber_v_4 if=dial:prism_amber=1
+flat amber_down_1 9 13 1 4 beam_amber_v_4 if=dial:prism_amber=1
+flat amber_down_2 9 17 1 4 beam_amber_v_4 if=dial:prism_amber=1
+flat amber_down_3 9 21 1 4 beam_amber_v_4 if=dial:prism_amber=1
+flat amber_down_4 9 25 1 4 beam_amber_v_4 if=dial:prism_amber=1
+flat amber_down_5 9 29 1 4 beam_amber_v_4 if=dial:prism_amber=1
+flat amber_down_6 9 33 1 4 beam_amber_v_4 if=dial:prism_amber=1
+flat amber_down_7 9 37 1 4 beam_amber_v_4 if=dial:prism_amber=1
+flat amber_down_8 9 41 1 4 beam_amber_v_4 if=dial:prism_amber=1
+flat amber_down_9 9 45 1 1 beam_amber_v_1 if=dial:prism_amber=1
+flat amber_down_10 9 46 1 1 beam_amber_v_1 if=dial:prism_amber=1
+flat amber_turn 9 47 1 1 beam_amber_turn:right if=dial:prism_amber=1
+flat amber_gate_0 10 47 1 1 beam_amber_h_1 if=dial:prism_amber=1
+flat amber_gate_1 11 47 1 1 beam_amber_h_1 if=dial:prism_amber=1
+stand amber_mirror 8 47 2 1 light_mirror:right
+
+// Green: 0 right to an old chart, 1 left against bare rock, 2 down to the gate.
+flat green_in_0 12 0 1 4 beam_green_v_4
+flat green_in_1 12 4 1 4 beam_green_v_4
+flat green_in_2 12 8 1 4 beam_green_v_4
+flat green_in_3 12 12 1 4 beam_green_v_4
+flat green_in_4 12 16 1 1 beam_green_v_1
+flat green_in_5 12 17 1 1 beam_green_v_1
+lever prism_green 12 20 1 1 prism_green prism_green 2 next
+flat green_right_0 14 19 4 1 beam_green_h_4 if=dial:prism_green=0
+flat green_right_end 18 19 1 1 beam_green_end:right if=dial:prism_green=0
+prop star_chart 19 20 4 1 star_chart:dark if=!dial:prism_green=0
+prop star_chart 19 20 4 1 star_chart:lit if=dial:prism_green=0
+flat green_left_0 7 19 4 1 beam_green_h_4 if=dial:prism_green=1
+flat green_left_end 6 19 1 1 beam_green_end:left if=dial:prism_green=1
+flat green_down_0 12 21 1 4 beam_green_v_4 if=dial:prism_green=2
+flat green_down_1 12 25 1 4 beam_green_v_4 if=dial:prism_green=2
+flat green_down_2 12 29 1 4 beam_green_v_4 if=dial:prism_green=2
+flat green_down_3 12 33 1 4 beam_green_v_4 if=dial:prism_green=2
+flat green_down_4 12 37 1 4 beam_green_v_4 if=dial:prism_green=2
+flat green_down_5 12 41 1 4 beam_green_v_4 if=dial:prism_green=2
+flat green_down_6 12 45 1 1 beam_green_v_1 if=dial:prism_green=2
+flat green_down_7 12 46 1 1 beam_green_v_1 if=dial:prism_green=2
+
+// Blue: 0 left to a mirror and down to somebody's bedroom, 1 down to the gate, 2 right against bare rock.
+flat blue_in_0 15 0 1 4 beam_blue_v_4
+flat blue_in_1 15 4 1 4 beam_blue_v_4
+flat blue_in_2 15 8 1 4 beam_blue_v_4
+flat blue_in_3 15 12 1 4 beam_blue_v_4
+flat blue_in_4 15 16 1 4 beam_blue_v_4
+flat blue_in_5 15 20 1 4 beam_blue_v_4
+flat blue_in_6 15 24 1 4 beam_blue_v_4
+flat blue_in_7 15 28 1 4 beam_blue_v_4
+flat blue_in_8 15 32 1 1 beam_blue_v_1
+flat blue_in_9 15 33 1 1 beam_blue_v_1
+flat blue_in_10 15 34 1 1 beam_blue_v_1
+lever prism_blue 15 37 1 1 prism_blue prism_blue 2 next
+flat blue_left_0 8 36 4 1 beam_blue_h_4 if=dial:prism_blue=0
+flat blue_left_1 12 36 1 1 beam_blue_h_1 if=dial:prism_blue=0
+flat blue_left_2 13 36 1 1 beam_blue_h_1 if=dial:prism_blue=0
+flat blue_left_turn 7 36 1 1 beam_blue_end:left if=dial:prism_blue=0
+stand blue_mirror 6 36 2 1 light_mirror:right
+flat blue_left_down_0 7 37 1 4 beam_blue_v_4 if=dial:prism_blue=0
+flat blue_left_down_1 7 41 1 4 beam_blue_v_4 if=dial:prism_blue=0
+flat blue_left_down_2 7 45 1 4 beam_blue_v_4 if=dial:prism_blue=0
+flat blue_left_down_3 7 49 1 4 beam_blue_v_4 if=dial:prism_blue=0
+flat blue_left_down_4 7 53 1 1 beam_blue_v_1 if=dial:prism_blue=0
+prop octopus 7 55 2 1 octopus:asleep if=!dial:prism_blue=0
+prop octopus 7 55 2 1 octopus:awake if=dial:prism_blue=0
+flat blue_right_0 17 36 4 1 beam_blue_h_4 if=dial:prism_blue=2
+flat blue_right_1 21 36 1 1 beam_blue_h_1 if=dial:prism_blue=2
+flat blue_right_2 22 36 1 1 beam_blue_h_1 if=dial:prism_blue=2
+flat blue_right_end 23 36 1 1 beam_blue_end:right if=dial:prism_blue=2
+flat blue_down_0 15 38 1 4 beam_blue_v_4 if=dial:prism_blue=1
+flat blue_down_1 15 42 1 4 beam_blue_v_4 if=dial:prism_blue=1
+flat blue_down_2 15 46 1 1 beam_blue_v_1 if=dial:prism_blue=1
+flat blue_turn 15 47 1 1 beam_blue_turn:left if=dial:prism_blue=1
+flat blue_gate_0 13 47 1 1 beam_blue_h_1 if=dial:prism_blue=1
+flat blue_gate_1 14 47 1 1 beam_blue_h_1 if=dial:prism_blue=1
+stand blue_mirror_low 15 47 2 1 light_mirror:left
+
+// The gate. Its crystal shows a lit face for every beam that reaches it, and white light when all three do.
+prop hall_gate 10 52 5 1 hall_gate if=!used:hall_gate
+stand hall_gate_open 10 52 5 1 hall_gate_open if=used:hall_gate
+stand gate_amber 10 52 5 1 gate_light:amber if=dial:prism_amber=1
+stand gate_green 10 52 5 1 gate_light:green if=dial:prism_green=2
+stand gate_blue 10 52 5 1 gate_light:blue if=dial:prism_blue=1
+stand white_light 10 52 5 1 white_light if=dial:prism_amber=1,dial:prism_green=2,dial:prism_blue=1,!used:hall_gate
+
+// Vents.
+vent top_vent 3 7 2 2 vent
+stand top_vent_rise 3 7 2 2 vent_rise
+vent flower_vent 19 9 2 2 vent
+stand flower_vent_rise 19 9 2 2 vent_rise
+vent chart_vent 18 21 2 2 vent
+stand chart_vent_rise 18 21 2 2 vent_rise
+vent pier_vent 2 23 2 2 vent
+stand pier_vent_rise 2 23 2 2 vent_rise
+vent jump_vent 18 30 1 1 vent_small
+stand jump_vent_rise 18 30 1 1 vent_small_rise
+vent jump_vent_2 22 30 1 1 vent_small
+stand jump_vent_2_rise 22 30 1 1 vent_small_rise
+vent left_vent 2 37 2 2 vent
+stand left_vent_rise 2 37 2 2 vent_rise
+vent right_vent 20 40 2 2 vent
+stand right_vent_rise 20 40 2 2 vent_rise
+vent foot_vent 18 55 2 2 vent
+stand foot_vent_rise 18 55 2 2 vent_rise
+
+// Only Tessa's jump reaches the ledge between the second and the third prism.
+vault ledge 12 26 1 2 17 30 all
+vault ledge_back 17 29 1 2 12 27 all
+chest ch_ss_03 20 29
+
+fight enc_ss_05 20 11
+fight enc_ss_05 4 26
+fight enc_ss_05 20 37
+ambush lower_ledges 1 34 23 9 enc_ss_05
+
+// What grows on the ledges.
+prop garden_1 1 5 2 1 coral_head
+prop kelp_1 6 5 1 1 kelp
+prop fan_1 1 10 2 1 rose_fan
+prop sponge_1 23 7 1 1 tube_sponge
+prop table_1 20 22 4 1 table_coral
+prop anemone_1 5 21 2 1 anemone
+prop bush_1 1 27 2 1 staghorn
+prop kelp_2 1 21 1 1 kelp_b
+prop fans_2 22 29 2 1 rose_fan
+prop anemone_2 5 40 2 1 anemone_c
+prop fan_3 1 35 2 1 sea_fans
+prop kelp_3 23 38 1 1 kelp
+prop head_2 18 42 2 1 coral_head
+prop garden_2 1 58 5 1 coral_garden
+prop garden_3 19 58 5 1 coral_garden_b
+prop urn_1 9 57 1 1 urn
+prop urn_2 16 57 1 1 urn_b
+prop pillar_1 8 53 1 1 pillar_coral
+prop pillar_2 16 53 1 1 pillar_broken
+prop fallen 17 57 1 1 rock
+flat star_1 4 9 1 1 starfish
+flat star_2 19 18 1 1 starfish_c
+flat star_3 5 38 1 1 starfish_b
+flat shells_1 21 56 1 1 shells
+flat shells_2 4 56 1 1 shells
+flat grass_1 3 57 3 2 seagrass
+flat grass_2 20 53 3 2 seagrass
+look shaft_edge 8 9 1 1
+look gate_steps 12 56 1 1
+
+glide small_fish 24 14 1 1 shoal_left -4 16 19 8
+glide small_fish_2 0 31 1 1 shoal_b_right 28 28 18 11
+glide small_fish_3 24 44 1 1 shoal_left -4 45 21 5
+glide jelly_1 0 32 1 1 jelly 28 6 75 3
+glide jelly_2 24 50 1 1 jelly_b -3 24 80 12
+glide jelly_3 0 58 1 1 jelly_c 28 40 85 20

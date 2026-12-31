@@ -1,0 +1,103 @@
+// Prism Deep: the Tide-Well. story/islands/05_starlight_shoals.md section 9, room 4.
+// A round room of glass over the depth. Whoever comes out of the tunnel steps on boss_line, and in front of the well there is
+// room for everybody.
+family prism_deep
+music mus_prism_deep
+
+ground
+vvvvv~~~~~~~~~~~~~~~~~~~~vvvvv
+vvvvv~~~~~~~~~~~~~~~~~~~~vvvvv
+vvvvv~~~~~~~~~~~~~~~~~~~~vvvvv
+vvvvv~~~~~~~~~~~~~~~~~~~~vvvvv
+vvvvv~~~~~~~~~~~~~~~~~~~~vvvvv
+vv~~~~~~~~~KKKKKKKK~~~~~~~~~vv
+vv~~~~~~~KKppppppppKK~~~~~~~vv
+vv~~~~~KKKKppppppppKKKK~~~~~vv
+vv~~~KKKKKKppppppppKKKKKK~~~vv
+vv~~~KKKKKKppppppppKKKKKK~~~vv
+vv~~~KKKKKKKKKKKKKKKKKKKK~~~vv
+vv~~~KKKKKKKKKKKKKKKKKKKK~~~vv
+vv~~~KKKKKKKKKKKKKKKKKKKK~~~vv
+vv~~~KKKKKKKKKKKKKKKKKKKK~~~vv
+vvv~~KKKKKKKKKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKKKKKKKKK~~vvv
+vvv~~~~KKKKKKKKKKKKKKKK~~~~vvv
+vvvvvv~~~KKKKKKKKKKKK~~~vvvvvv
+vvvvvv~~~~~KKKKKKKK~~~~~vvvvvv
+vvvvvv~~~~~~~____~~~~~~~vvvvvv
+vvvvvv~~~~~~~____~~~~~~~vvvvvv
+vvvvvv~~~~~~~____~~~~~~~vvvvvv
+vvvvvv~~~~~~~____~~~~~~~vvvvvv
+vvvvvv~~~~~~~____~~~~~~~vvvvvv
+
+objects
+spawn from_hall 14 21 up
+exit to_hall 13 23 4 1 map_prism_hall from_well
+trigger boss_line 13 19 4 1 if=!core_starlight_awake
+
+// The well, the shell with the pearl, and the last siphon.
+flat floor_sign 11 11 8 4 seal
+flat shine_on_the_water 11 6 8 4 well_shine if=core_starlight_awake
+stand cradle 14 8 2 1 cradle:asleep if=!core_starlight_awake
+stand cradle 14 8 2 1 cradle:awake if=core_starlight_awake,!core_starlight_lent
+stand cradle 14 8 2 1 cradle:empty if=core_starlight_lent
+stand cradle_shine 14 8 2 1 cradle_light if=core_starlight_awake,!core_starlight_lent
+stand siphon 14 8 2 1 siphon if=!core_starlight_awake,!used:siphon_starlight
+stand siphon 14 8 2 1 siphon_broken if=!core_starlight_awake,used:siphon_starlight
+stand siphon 14 8 2 1 siphon_broken if=core_starlight_awake
+look siphon_mark 14 10 2 1
+look tide_well 11 10 2 1
+look three_rings 14 13 2 1
+
+// Panes of glass, high in the north and only a rail in the south.
+stand pane_1 11 4 2 1 pane
+stand pane_2 13 4 2 1 pane
+stand pane_3 15 4 2 1 pane
+stand cracked_pane 17 4 2 1 pane if=!core_starlight_awake
+stand cracked_pane 17 4 2 1 pane_mended if=core_starlight_awake
+stand pane_5 9 5 2 1 pane
+stand pane_6 19 5 2 1 pane
+stand pane_7 7 6 2 1 pane
+stand pane_8 21 6 2 1 pane
+stand pane_9 5 7 2 1 pane
+stand pane_10 23 7 2 1 pane
+stand side_w0 4 8 1 4 side_glass
+stand side_e0 25 8 1 4 side_glass
+stand side_w1 4 12 1 4 side_glass
+stand side_e1 25 12 1 4 side_glass
+flat rail_16_5 5 16 2 1 low_glass
+flat rail_16_23 23 16 2 1 low_glass
+flat rail_17_7 7 17 2 1 low_glass
+flat rail_17_21 21 17 2 1 low_glass
+flat rail_18_9 9 18 2 1 low_glass
+flat rail_18_19 19 18 2 1 low_glass
+flat rail_19_11 11 19 2 1 low_glass
+flat rail_19_17 17 19 2 1 low_glass
+stand tunnel_w 12 20 1 4 side_glass
+stand tunnel_e 17 20 1 4 side_glass
+look mended_pane 17 5 2 1 if=core_starlight_awake
+look dark_water 5 11 1 2
+look tunnel_glass 13 21 1 1
+
+// The guardian outside the glass, before and after.
+// prop ray_outside 13 2 3 1 boss_gloam_ray:idle if=!core_starlight_awake
+// prop ray_free 5 3 3 1 boss_gloam_ray:freed if=core_starlight_awake
+
+prop lamp_1 8 8 1 1 pearl_lamp:dim if=!core_starlight_awake
+prop lamp_1 8 8 1 1 pearl_lamp:lit if=core_starlight_awake
+prop lamp_2 21 8 1 1 pearl_lamp:dim if=!core_starlight_awake
+prop lamp_2 21 8 1 1 pearl_lamp:lit if=core_starlight_awake
+prop lamp_3 6 15 1 1 pearl_lamp:dim if=!core_starlight_awake
+prop lamp_3 6 15 1 1 pearl_lamp:lit if=core_starlight_awake
+prop lamp_4 23 15 1 1 pearl_lamp:dim if=!core_starlight_awake
+prop lamp_4 23 15 1 1 pearl_lamp:lit if=core_starlight_awake
+
+flat far_1 7 0 1 6 beam_fading_b:fading if=!core_starlight_awake
+flat far_1 7 0 1 6 beam_fading_b:lit if=core_starlight_awake
+flat far_2 26 8 1 6 beam_fading_c:lit if=core_starlight_awake
+flat far_3 3 9 1 6 beam_fading:lit if=core_starlight_awake
+flat far_4 22 0 1 5 beam_fading:lit if=core_starlight_awake
+glide fish_1 29 2 1 1 shoal_left -4 3 22 6 if=core_starlight_awake
+glide fish_2 0 21 1 1 shoal_b_right 33 21 26 4
+glide jelly_1 0 20 1 1 jelly 7 -3 60 6
+glide jelly_2 29 18 1 1 jelly_b 25 -3 70 3

@@ -16,7 +16,7 @@ from prism_life import ellipse, shadow, tiles
 from rig import Rig
 from shipwright import chance
 from tiles import T
-from undertow_things import block
+from undertow_things import block, chest
 
 mix, LINE = palette.mix, palette.LINE_OF
 FLOOR_SHADE = STONE[1]
@@ -510,3 +510,4 @@ def add_to(page) -> None:
     page.thing("urn", urn(0))
     page.thing("urn_b", urn(1))
     page.thing("stone_bench", bench())
+    page.thing("chest", chest(), ["closed", "open"])

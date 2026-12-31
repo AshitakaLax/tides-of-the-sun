@@ -1,35 +1,120 @@
 // Prism Deep: the Shelf. story/islands/05_starlight_shoals.md section 9, room 1.
+// Three terraces go down to the southeast, and the shaft opens in the south. The bell waits in the northwest.
 family prism_deep
 music mus_prism_deep
 air 60
+weather sun
 
 ground
 wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
-wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
-wwwwwwwwwwwwwwwwwoooooowwwwwwwwwwwwwwwww
-wwww.......wwwwwwoooooowwwwwwwwwwwwwwwww
-www.........wwwwwwwoowwwwwwwwwwwwwwwwwww
-ww...........wwwwwwoowwwwwwoooowwwwwwwww
-ww...........##ooooooooo##ooooooowwwwwww
-w............##oooooooooo#oooooooowwwwww
-ww##..........#oooooooooo#oooooooowwwwww
-ww#######HH###oooooooooo##oooooooowwwwww
-wwoo#####HH###ooooooooooo#oooooooowoooow
-wwooooooooooooooooooooooo#ooooooowwoooow
-woooooooooooooooooooooooo#ooooooooooooow
+wwwwwwwwwwwwwwwwwwwooowwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwooooowwwwwwwwwwwwwwwww
+wwww......wwwwwwwwooooowwwwwwwwwwwwwwwww
+ww...........wwwwwwwoowwwwwwwwwwwwwwwwww
+ww...........wwwwwwwoowwwwwwwwwwwwwwwwww
+ww...........##wwwwwoowwwwwwwwwwwwwwwwww
+ww...........##ooooooooo##wwwwwwwwwwwwww
+www..........##ooooooooo##wooooowwwwwwww
+w########HH####ooooooooo##ooooooowwwwwww
+w########HH####ooooooooo##ooooooowwoooow
+wooooooooooooooooooooooo##ooooooowwoooow
 wooooooooooooooooooooooo##ooooooooooooow
-wwoooooooooooooooooooooo##ooooooooooooow
-ww################HH######oooooooowwHHww
-ww################HH######oooooooowwHHww
-ww#########oooooooooooooooooooooowwwwwww
-ww########~~oooooooooooooooooooooowwwwww
-~~~~~~~~~~~~ooooooooooooooooooooooowwwww
-~~vvvvvvv~~~~ooooooooooooooooooooowwwwww
-~vvvvvvvvvv~~~~oooooooo~~~ooooooowwwwwww
-vvvvvvvvvvvvvv~~~~~~~~~~~~~~~~~~~~wwwwww
-vvvvvvvvvvvvvvvvvv~~~~vvvvvvvvvvvvwwwwww
-vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvwwwwww
+wooooooooooooooooooooooo##ooooooooooooow
+wwoooooooooooooooooooooo##ooooooowwwHHww
+w#################HH######ooooooowwwHHww
+w#################HH######ooooooowwwwwww
+~~~~~~~~~~ooooooooooooooooooooooowwwwwww
+~~~~~~~~~~ooooooooooooooooooooooo~wwwwww
+~~~~~~~~~~ooooooooooooooooooooooo~wwwwww
+~~~~~~~~~~~~ooooooooooooooooooo~~~wwwwww
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~wwwwww
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv~vvvwww
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvwvvvwww
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvwvvvwww
 
 objects
 spawn from_driftlight 6 7 down
-spawn from_wall 36 14 up
+exit to_driftlight 4 5 3 1 map_driftlight from_shelf
+spawn from_wall 36 13 up
+exit to_wall 36 15 2 1 map_prism_wall from_shelf
+
+// The bell and its vent. Until its picture is there, the bell is only a place.
+// prop bell 4 5 3 1 diving_bell:deep
+vent bell_vent 8 5 2 2 vent
+stand bell_vent_rise 8 5 2 2 vent_rise
+
+// More vents. Each can be seen from the one before, or nearly.
+vent terrace_vent 5 12 2 2 vent
+stand terrace_vent_rise 5 12 2 2 vent_rise
+vent coral_vent 16 10 2 2 vent
+stand coral_vent_rise 16 10 2 2 vent_rise
+vent cave_vent 19 1 1 1 vent_small
+stand cave_vent_rise 19 1 1 1 vent_small_rise
+vent low_vent 21 18 2 2 vent
+stand low_vent_rise 21 18 2 2 vent_rise
+vent tall_vent 30 14 2 2 vent
+stand tall_vent_rise 30 14 2 2 vent_rise
+vent grotto_vent 35 12 1 1 vent_small
+stand grotto_vent_rise 35 12 1 1 vent_small_rise
+
+// The side cave behind the kelp. Champ smells it.
+chest ch_ss_02 21 2
+scent side_cave 20 8
+stand kelp_door 20 6 2 1 kelp_curtain
+
+// The grotto: air under its roof.
+stand silver_roof 34 9 5 1 air_pocket
+look air_pocket 36 10 2 1
+
+fight enc_ss_04 12 12
+fight enc_ss_04 15 18
+fight enc_ss_04 28 11
+ambush open_shelf 12 17 20 4 enc_ss_04
+
+// Coral, and who lives in it.
+prop clam 21 8 3 1 clam
+prop anemone_home 3 14 2 1 anemone
+prop garden_1 8 14 5 1 coral_garden
+prop garden_2 24 19 5 1 coral_garden_b
+prop fan_1 2 4 2 1 rose_fan
+prop fans_2 27 8 3 1 sea_fans
+prop head_1 11 4 2 1 coral_head
+prop bush_1 1 11 2 1 staghorn
+prop table_1 14 14 4 1 table_coral
+prop sponge_1 23 7 1 1 tube_sponge
+prop sponge_2 32 16 1 1 tube_sponge
+prop anemone_2 26 12 2 1 anemone_b
+prop anemone_3 11 19 2 1 anemone_c
+prop kelp_1 3 3 1 1 kelp
+prop kelp_2 23 11 1 1 kelp_b
+prop kelp_3 32 10 1 1 kelp
+prop kelp_4 38 11 1 1 kelp_b
+prop old_urn 13 11 1 1 urn_b
+flat grass_1 4 7 3 2 seagrass
+flat grass_2 9 11 3 2 seagrass
+flat grass_3 28 16 3 2 seagrass
+flat star_1 11 7 1 1 starfish
+flat star_2 18 12 1 1 starfish_b
+flat star_3 19 12 1 1 starfish
+flat star_4 20 12 1 1 starfish_c
+flat star_5 19 13 1 1 starfish_b
+flat star_6 18 13 1 1 starfish_c
+look star_meeting 19 12 1 1
+flat shells_1 7 4 1 1 shells
+flat shells_2 26 16 1 1 shells
+look drop_off 22 20 3 1
+
+// Far out in the shaft: rays, small fish, and beams that go out one by one.
+flat far_1 5 19 1 6 beam_fading:fading if=!core_starlight_awake
+flat far_1 5 19 1 6 beam_fading:lit if=core_starlight_awake
+flat far_2 14 21 1 4 beam_fading_b:lit
+flat far_3 24 21 1 4 beam_fading_c:fading if=!core_starlight_awake
+flat far_3 24 21 1 4 beam_fading_c:lit if=core_starlight_awake
+flat far_4 9 21 1 4 beam_fading_c:lit if=core_starlight_awake
+flat far_5 29 21 1 4 beam_fading:lit if=core_starlight_awake
+glide manta 39 23 1 1 manta_left -4 23 38 9
+glide manta_2 0 24 1 1 manta_right 44 24 46 21
+glide small_fish 39 6 1 1 shoal_left -4 10 26 7
+glide small_fish_2 0 14 1 1 shoal_b_right 43 11 24 12
+glide jelly_1 0 20 1 1 jelly 43 4 90 4
+glide jelly_2 39 21 1 1 jelly_b -4 8 110 15
