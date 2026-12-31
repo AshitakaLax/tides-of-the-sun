@@ -12,7 +12,10 @@ from __future__ import annotations
 import driftlight_ground as under
 import driftlight_houses as houses
 import driftlight_lanterns as light
+import driftlight_things as things
 from city_sheet import CityPage
+from make_tiles_gullrest import gangway
+from make_tiles_verbena import CHEST_CLOSED, CHEST_OPEN, chest
 
 
 def grounds(page: CityPage) -> None:
@@ -51,23 +54,87 @@ def on_the_rafts(page: CityPage) -> None:
 def village(page: CityPage) -> None:
     for name, build_house in houses.LARGE.items():
         house = build_house()
+        houses.spill(house)
         page.thing(name, house.picture)
         page.light(name + "_light", house.glow)
     for name, build_house in houses.HOMES.items():
         house = build_house()
+        houses.spill(house)
         page.thing(name, [[house.picture], [houses.drained(house.picture)]], ["plain", "quiet"])
         page.light(name + "_light", house.glow)
+
+
+def life(page: CityPage) -> None:
+    """What people have built, planted, moored and hung up."""
+    show = things.stage()
+    page.thing("stage", show.picture)
+    page.light("stage_light", show.glow)
+    page.thing("quartet", [[things.quartet(True, f) for f in range(2)], [things.quartet(False, f) for f in range(2)]], ["play", "still"])
+    page.light("quartet_lit", [[houses.by_lamplight(things.quartet(True, f), (0.90, 0.74, 0.64)) for f in range(2)]])
+    page.thing("bell_crane", things.bell_crane())
+    page.thing("chest", [[chest(CHEST_CLOSED)], [chest(CHEST_OPEN)]], ["closed", "open"])
+    page.thing("name_board", things.name_board())
+    page.thing("garden_cabbages", things.garden(0))
+    page.thing("garden_tomatoes", things.garden(1))
+    page.thing("boat_bed", things.boat_bed())
+    page.thing("tub_tree", things.tub_tree())
+    page.thing("hen_coop", things.hen_coop())
+    page.thing("hens", [[things.hens(f) for f in range(4)]])
+    page.thing("oar_fence", things.oar_fence(0))
+    page.thing("oar_fence_2", things.oar_fence(2))
+    page.thing("oar_fence_side", things.oar_fence_side(1))
+    for columns in (2, 4):
+        page.thing(f"rope_rail_{columns}", things.rope_rail(columns))
+    page.thing("rope_rail_side", things.rope_rail_side())
+    page.thing("towel_post", things.towel_post())
+    page.thing("chime_post", [[things.chime_post(f) for f in range(4)]])
+    page.thing("fish_rack", things.fish_rack())
+    page.thing("towels", [[things.towels(f) for f in range(3)]])
+    page.thing("hammock", [[things.hammock(False)], [things.hammock(True)]], ["empty", "asleep"])
+    page.thing("bench", things.bench(False))
+    page.thing("bench_back", things.bench(True))
+    page.thing("table", [[things.table(f) for f in range(4)]])
+    page.thing("signpost", things.signpost())
+    page.thing("chalk", things.chalk())
+    for name, ramp, seed in (("rowboat", "star_sail_pink", 5), ("rowboat_yellow", "star_sail_yellow", 6), ("rowboat_teal", "paint_teal", 7)):
+        page.thing(name, [[things.rowboat(ramp, seed, f) for f in range(4)]])
+    page.thing("sailboat", [[things.sailboat(f) for f in range(3)]])
+    page.thing("mooring_post", [[things.mooring_post(False, f) for f in range(4)]])
+    page.thing("mooring_gull", [[things.mooring_post(True, f) for f in range(4)]])
+    page.thing("bollard", things.bollard())
+    page.thing("crates", things.crates(0))
+    page.thing("barrels", things.crates(1))
+    page.thing("rope_coil", things.rope_coil())
+    page.thing("fishing_spot", [[things.fishing_spot(f) for f in range(4)]])
+    page.thing("dock_sign", things.dock_sign())
+    page.thing("gangway", gangway())
+    page.light("south_glow", [[things.south_glow(0)], [things.south_glow(1)]], ["one", "two"])
 
 
 PAPER = ["flat", "gold", "pastel", "red", "taken_in"]
 LIGHTS = ["weak", "gold", "pastel", "red"]
 
 
+def festival(page: CityPage) -> None:
+    """The stall with towels, which is always there, and what else is there on Lantern Night."""
+    for kind in ("towels", "sweets", "names", "rings"):
+        booth = things.stall(kind)
+        page.thing("stall_" + kind, booth.picture)
+        page.light(f"stall_{kind}_light", booth.glow)
+    page.thing("names_line", [[things.names_line(f) for f in range(3)]])
+    page.thing("garland", things.garland())
+    page.thing("pennants", [[things.pennants(f) for f in range(2)]])
+
+
 def lanterns(page: CityPage) -> None:
     """Every lantern stands on the sheet twice: as paper in all its states, and as light alone."""
-    for name, columns, beats in (("lantern_string", 6, 2), ("lantern_eaves", 3, 4)):
+    page.thing("mast", light.mast())
+    for name, columns in (("lantern_string", 6), ("lantern_string_long", 8)):
         page.thing(name, [[light.string(columns, s)] for s in PAPER], PAPER)
-        page.light(name + "_glow", [[light.string(columns, s, b * 4 // beats) for b in range(beats)] for s in LIGHTS], LIGHTS)
+        page.light(name + "_glow", [[light.string(columns, s, b) for b in (0, 2)] for s in LIGHTS], LIGHTS)
+    for name, tall in (("lantern_eaves", 3), ("lantern_eaves_high", 5)):
+        page.thing(name, [[light.eaves(tall, s)] for s in PAPER], PAPER)
+        page.light(name + "_glow", [[light.eaves(tall, s, b) for b in range(4)] for s in LIGHTS], LIGHTS)
     for name, paint in (("lantern_pole", light.pole), ("lantern_tree", light.tree)):
         page.thing(name, [[paint(s)] for s in PAPER], PAPER)
         page.light(name + "_glow", [[paint(s, b) for b in range(4)] for s in LIGHTS], LIGHTS)
@@ -78,6 +145,7 @@ def lanterns(page: CityPage) -> None:
         page.light(name + "_glow", [[light.dock_lamp(right, s, b) for b in range(4)] for s in shine], shine)
     page.light("dock_light", [[light.dock_light(s)] for s in shine], shine)
     page.light("light_pool", [[light.pool_of_light(s)] for s in shine], shine)
+    page.light("light_wide", [[light.pool_of_light(s, 9, 5)] for s in shine[1:]], shine[1:])
     page.light("lamp_shine", [[light.shine_on_water(s, f) for f in range(4)] for s in shine], shine)
     page.thing("blank_lantern", light.blank(False))
     page.light("blank_lantern_light", [[light.blank(True, f) for f in range(4)]])
@@ -92,7 +160,9 @@ def build() -> dict[str, CityPage]:
     grounds(pages["driftlight"])
     on_the_rafts(pages["driftlight"])
     village(pages["driftlight"])
+    life(pages["driftlight"])
     lanterns(pages["driftlight_lanterns"])
+    festival(pages["driftlight_lanterns"])
     return pages
 
 

@@ -177,6 +177,36 @@ def ring(f: Yard, x: int, y: int) -> np.ndarray:
     return f.grid(RING, palette.keys(**{"0123": "star_sail_pink"}), x, y)
 
 
+# The order in which the pixels of a 4x4 square light up, so that light can fade without a blur.
+ORDER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
+
+
+def by_lamplight(img: np.ndarray, tint_: tuple[float, float, float] = (0.80, 0.62, 0.52)) -> np.ndarray:
+    """A picture in warm light, in few colors."""
+    out = img.copy()
+    out[..., :3] = np.minimum(255, np.round(img[..., :3] * np.array(tint_) / 12) * 12).astype(np.uint8)
+    return out
+
+
+def spill(f: Yard, reach: int = 9) -> None:
+    """What shines in a house also falls on the wall around it: boards, frames and the lower side of the roof."""
+    lit = f.glow[..., 3] > 0
+    house = (f.picture[..., 3] == 255) & ~lit
+    near = np.full(lit.shape, 99)
+    grown = lit
+    for k in range(reach):
+        more = grown.copy()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if k % 2 else ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)):
+            more |= pixel.shift(grown, dx, dy)
+        near[more & ~grown] = k
+        grown = more
+    rank = (ORDER[f.yy % 4, f.xx % 4] + 0.5) / 16
+    strong = 1 - near / reach
+    warm, dusk = by_lamplight(f.picture), by_lamplight(f.picture, (0.58, 0.52, 0.62))
+    for part, pic in ((house & (strong * 1.5 > rank), dusk), (house & ((strong - 0.42) * 1.9 > rank), warm)):
+        f.glow[part] = pic[part]
+
+
 def drained(img: np.ndarray) -> np.ndarray:
     """All color gone, and a little of the light: what the Static leaves of a house."""
     out = img.copy()

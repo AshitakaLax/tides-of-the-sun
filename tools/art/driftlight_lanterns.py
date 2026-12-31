@@ -92,7 +92,7 @@ def string(columns: int, state: str, beat: int | None = None) -> np.ndarray:
     """A string of lanterns between two places. With a beat it is only their light."""
     w = columns * T
     img = pixel.new(w, 2 * T)
-    line = _sag(w, 3 + columns * 0.9)
+    line = _sag(w, min(3 + columns * 0.9, 10))
     colors = STRINGS[state] if beat is not None else _look(state)[1]
     look = "lit" if beat is not None else _look(state)[0]
     if beat is None:
@@ -128,6 +128,13 @@ def pole(state: str, beat: int | None = None) -> np.ndarray:
     img = pixel.new(f.w, f.h)
     lantern(img, 23, 9, "big", "pink" if state == "pastel" else state, "lit", beat)
     return img
+
+
+def mast() -> np.ndarray:
+    """A bare post for the ends of strings. It has a cleat, and a rag that shows the wind."""
+    f = Yard(1, 4)
+    return ground_shadow(f.done([_pole(f, 8, 4), f.limb([(5.6, 40), (11, 40)], [2.2, 2.2], "canvas"), f.limb([(5.6, 43), (11, 43)], [2.2, 2.2], "canvas"), f.limb([(5, 7), (11, 7)], [2.4, 2.4], "canvas"),
+                                 f.cloth([(9, 2), (15, 4), (9, 6)], "star_sail_yellow")]), 11, 61.5, 5, 1.6)
 
 
 def tree(state: str, beat: int | None = None) -> np.ndarray:
@@ -225,22 +232,29 @@ def afloat(state: str, frame: int) -> np.ndarray:
     return img
 
 
+# The order in which the pixels of a 4x4 square light up, so that light can fade without a blur.
+ORDER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
+ON_BOARDS = {"gold": ("#5f5058", "#7d6558", "#a08060"), "weak": ("#4a4450", "#544a52", "#605252"), "red": ("#5a2c44", "#762c42", "#983446")}
+
+
+def _fall(img: np.ndarray, strong: np.ndarray, state: str) -> None:
+    """Light on boards. `strong` is 1 under the lamp and 0 where it ends; it fades by fewer and fewer pixels."""
+    h, w = strong.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    rank = (ORDER[yy % 4, xx % 4] + 0.5) / 16
+    dim, mid, near = ON_BOARDS[state]
+    pixel.paint(img, strong * 1.9 > rank, dim)
+    pixel.paint(img, (strong - 0.36) * 1.5 > rank, mid)
+    pixel.paint(img, (strong - 0.72) * 1.6 > rank, near)
+
+
 def pool_of_light(state: str, columns: int = 5, rows: int = 3) -> np.ndarray:
-    """What a lantern throws on the boards: short dashes on their lit edges, fewer toward the rim."""
+    """What a lantern, a door or a stall throws on the boards."""
     img = pixel.new(columns * T, rows * T)
     h, w = img.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w]
-    far = ((xx + 0.5 - w / 2) / (w / 2)) ** 2 + ((yy + 0.5 - h / 2) / (h / 2)) ** 2
-    rim, body, _, _ = LIT[state]
-    board = {"gold": "#8c6f55", "weak": "#5d5364", "red": "#6e2f4a"}[state]
-    dice = ((xx // 4) * 13 + yy * 7 + (xx // 4) * yy) % 17
-    line = yy % 2 == 0
-    for reach, shade, few in ((1.0, mix(board, DEEP[1], 0.45), 9), (0.72, mix(board, DEEP[1], 0.2), 6), (0.46, board, 3), (0.24, mix(board, body, 0.35), 2)):
-        inner = {1.0: 0.72, 0.72: 0.46, 0.46: 0.24, 0.24: 0}[reach]
-        here = (far <= reach) & (far > inner)
-        pixel.paint(img, here & line & (dice >= few), shade)
-        if reach < 0.6:
-            pixel.paint(img, here & ~line & (dice >= few + 6), mix(shade, DEEP[1], 0.25))
+    far = np.sqrt(((xx + 0.5 - w / 2) / (w / 2)) ** 2 + ((yy + 0.5 - h / 2) / (h / 2)) ** 2)
+    _fall(img, (1 - far).clip(0), state)
     return img
 
 
@@ -250,21 +264,8 @@ def dock_light(state: str) -> np.ndarray:
     w, h = 5 * T, 5 * T
     img = pixel.new(w, h)
     yy, xx = np.mgrid[0:h, 0:w]
-    rim, body, _, _ = LIT[state]
-    board = {"gold": "#94765a", "weak": "#5d5364", "red": "#7a3048"}[state]
-    away = np.abs(yy + 0.5 - h / 2) / (h / 2)
-    side = 1 - np.minimum(xx, w - 1 - xx) / (w / 2)  # the lamps hang at both sides
-    reach = 0.62 + 0.34 * side
-    dice = ((xx // 5) * 11 + yy * 5 + (xx // 5) * (yy // 2)) % 19
-    line = yy % 5 == 0  # the upper edges of the boards
-    grain = yy % 5 == 2
-    for part, shade, few in ((1.0, mix(board, DEEP[1], 0.38), 7), (0.7, mix(board, DEEP[1], 0.15), 4), (0.42, board, 1)):
-        here = away < reach * part
-        pixel.paint(img, here & line & (dice >= few), shade)
-        pixel.paint(img, here & grain & (dice >= few + 7), mix(shade, DEEP[1], 0.25))
-        pixel.paint(img, here & (yy % 5 == 1) & (dice >= few + 10), mix(shade, DEEP[1], 0.2))
-    near = (away < 0.3) & (side > 0.55)
-    pixel.paint(img, near & line & (dice > 4), mix(board, body, 0.4))
+    lamp = [np.sqrt(((xx + 0.5 - x) / 46) ** 2 + ((yy + 0.5 - h / 2) / (h / 2)) ** 2) for x in (6, w - 6)]
+    _fall(img, (1 - np.minimum(*lamp)).clip(0) * 0.92, state)
     return img
 
 
@@ -315,6 +316,8 @@ def plankton(frame: int) -> np.ndarray:
 
 # In the houses -------------------------------------------------------------------------------------
 
-def eaves(state: str, beat: int | None = None) -> np.ndarray:
-    """Three lanterns under an eave, for houses and stalls."""
-    return string(3, state, beat)
+def eaves(rows: int, state: str, beat: int | None = None) -> np.ndarray:
+    """Lanterns under the eave of a house or a stall. The picture reaches down to the ground, because a thing is
+    drawn in front of a house only when both stand on the same row."""
+    one = string(3, state, beat)
+    return np.vstack([one, pixel.new(one.shape[1], (rows - 2) * T)])
