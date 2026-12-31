@@ -46,6 +46,9 @@ const KNOWN: Dictionary[String, Array] = {
 	"picture": ["picture"],
 	# Sound
 	"sound": ["sound"], "music": ["music"],
+	# The music breaks off in the middle of a bar, always the same one. From the next bar on it plays what it
+	# has at second `from`, and stops at second `until`. A bar lasts `bar` seconds.
+	"cut_music": ["from", "until", "bar"],
 	# The game
 	"flag": ["flag"], "beat": ["beat"], "use": ["name"], "join": ["who"],
 	# Somebody leaves the party. What they were wearing goes back into the bag, except what they began with.

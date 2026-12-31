@@ -214,6 +214,13 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"music":
 			world.scene_music = "" if step[1] == "-" else step[1]
 			Sound.music(world.scene_music as String)
+		"cut_music":
+			var bar := step[3].to_float()
+			await _wait(bar - fmod(Sound.position(), bar))
+			Sound.seek(step[1].to_float())
+			await _wait(step[2].to_float() - step[1].to_float())
+			world.scene_music = ""
+			Sound.music("")
 		"flag":
 			GameSession.set_flag(step[1])
 			world.refresh()

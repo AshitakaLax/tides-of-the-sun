@@ -556,7 +556,7 @@ _add(CROWNHAVEN_SCENERY)
 
 # The Starlight Shoals: every outdoor family, the grotto and Prism Deep use these.
 STARLIGHT: dict[str, list[str]] = {
-    "star_shallow": ["#2f94a6", "#5cc3c9", "#8fe6dc", "#c3f5e9", "#f4fffa"],  # anchor: base
+    "star_shallow": ["#2f94a6", "#5cc3c9", "#8fe6dc", "#c3f5e9", "#f4fffb"],  # anchor: base
     "star_lagoon": ["#17597c", "#2587a0", "#38b2c4", "#74d3d3", "#c9f4ea"],  # anchor: base
     "star_deep": ["#0a1a3d", "#0f2a54", "#143b6b", "#255d92", "#5a95bd"],  # anchor: base
     "star_sand": ["#a88f8a", "#dcc4a6", "#fbf1d9", "#fffaee", "#ffffff"],  # anchor: base

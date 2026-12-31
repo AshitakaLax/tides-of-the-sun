@@ -65,6 +65,17 @@ const FIGHTS: Array[Array] = [
 	["enc_ch_05", MIXED, 18],
 	["enc_ch_06", FOUR, 18],
 	["enc_ch_06", NEW, 18],
+	["enc_ss_01", FOUR, 21],
+	["enc_ss_01", MIXED, 21],
+	["enc_ss_02", FOUR, 21],
+	["enc_ss_02", MIXED, 21],
+	["enc_ss_03", FOUR, 27],
+	["enc_ss_04", FOUR, 22],
+	["enc_ss_04", MIXED, 22],
+	["enc_ss_05", FOUR, 22],
+	["enc_ss_05", MIXED, 22],
+	["enc_ss_06", FOUR, 23],
+	["enc_ss_06", MIXED, 23],
 ]
 ## Quest, step, level.
 const QUEST_FIGHTS: Array[Array] = [
@@ -72,6 +83,7 @@ const QUEST_FIGHTS: Array[Array] = [
 	["sq_missing_bone_cracker", 4, 4],
 	["sq_tangled_aqueduct", 3, 20],
 	["sq_rogue_blueprint", 4, 20],
+	["sq_zip_line_showdown", 3, 27],
 ]
 ## Boss, who is there, their level without any quest, and with the quests open by then.
 const BOSSES: Array[Array] = [
@@ -85,6 +97,9 @@ const BOSSES: Array[Array] = [
 	["boss_rootbound_idol", WITH_KATE, 13, 14],
 	["boss_warden_prime", MIXED, 19, 21],
 	["boss_warden_prime", NEW, 18, 20],
+	["boss_gloam_ray", FOUR, 24, 26],
+	# With Jen's light it is quickly over, so she comes as early as somebody who walks around half of the fights.
+	["boss_gloam_ray", MIXED, 23, 26],
 ]
 
 
@@ -182,6 +197,16 @@ func test_levels_on_the_way() -> void:
 			_fight(party, id)
 		# Whoever walks around half of them comes a level earlier.
 		check(party.member("ellie").level in [19, 20], "Ellie meets Warden Prime at level 19 or 20, not %d" % party.member("ellie").level)
+		_beat(party, "boss_warden_prime")
+		if with_quests:
+			for id: String in ["sq_tangled_aqueduct", "sq_kings_lost_shanty", "sq_rogue_blueprint"]:
+				party.gain_xp(Balance.quest_xp(Content.quest(id).recommended_level))
+		party.gain_beat_xp()
+		party.gain_beat_xp()
+		check(party.member("ellie").level in [21, 22, 23], "Ellie comes to the Shoals at level 21 to 23, not %d" % party.member("ellie").level)
+		for id: String in ["enc_ss_01", "enc_ss_04", "enc_ss_05", "enc_ss_06"]:
+			_fight(party, id)
+		check(party.member("ellie").level in [24, 25, 26], "Ellie meets the Gloam Ray at level 24 to 26, not %d" % party.member("ellie").level)
 
 
 ## A boss and the story beat it ends.
