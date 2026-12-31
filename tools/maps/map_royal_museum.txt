@@ -189,7 +189,8 @@ look cylinder_7 23 12 2 1 if=quest:sq_kings_lost_shanty>=2
 stand cylinder_8_art 28 12 2 1 cylinder_8
 prop cylinder_8 28 12 2 1 -
 look cylinder_8 28 12 2 1 if=quest:sq_kings_lost_shanty>=2
-stand cylinder_9_art 32 12 2 1 cylinder_9
+trigger archive_step 26 18 2 1 if=quest:sq_kings_lost_shanty=2
+stand cylinder_9_art 32 12 2 1 cylinder_9 if=!used:cylinder_taken
 prop cylinder_9 32 12 2 1 -
 look cylinder_9 32 12 2 1 if=quest:sq_kings_lost_shanty>=2
 stand cylinder_10_art 23 16 2 1 cylinder_10

@@ -49,10 +49,10 @@ prop sheeted_chair 5 9 1 1 sheeted_chair
 flat crate_art 10 3 2 2 straw_crate
 prop beacon_crate 10 3 2 2 -
 look beacon 10 4 2 1
-stand beacon_red 10 3 2 1 beacon:red if=red_night,!corin_met_varek
-prop beacon_dark 10 3 2 1 beacon:dark if=corin_met_varek
-stand beacon_glow 10 3 2 1 beacon_light:red if=red_night,!corin_met_varek
-flat red_floor 9 5 4 3 red_floor:red if=red_night,!corin_met_varek
-hum beacon_hum 10 4 beacon_hum 6 if=red_night,!corin_met_varek
-// flat purse_left 9 6 1 1 purse:lie if=corin_met_varek,!starlight_open
+stand beacon_red 10 3 2 1 beacon:red if=red_night,!used:beacon_dead
+prop beacon_dark 10 3 2 1 beacon:dark if=used:beacon_dead
+stand beacon_glow 10 3 2 1 beacon_light:red if=red_night,!used:beacon_dead
+flat red_floor 9 5 4 3 red_floor:red if=red_night,!used:beacon_dead
+hum beacon_hum 10 4 beacon_hum 6 if=red_night,!used:beacon_dead
+flat purse_left 9 6 1 1 purse:lie if=corin_met_varek,!starlight_open
 chest ch_gw_03 12 4 if=starlight_open

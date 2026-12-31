@@ -445,7 +445,18 @@ JEN: dict[str, list[str]] = {
     "sage_slops": ["#1f1730", "#352a49", "#4c3e61", "#6a5a80"],
 }
 _add(JEN)
-CROWNHAVEN_PEOPLE: dict[str, list[str]] = {}
+CROWNHAVEN_PEOPLE: dict[str, list[str]] = {
+    "court_honey": ["#5f3322", "#b06f30", "#dda04a", "#f6cd7e"],  # Kingsreach: honey, linen and royal blue
+    "court_linen": ["#6b5357", "#c4a88f", "#ecdcbd", "#fff7e6"],
+    "court_blue": ["#151d49", "#24407c", "#3563b0", "#6b9bdc"],
+    "bay_green": ["#12352f", "#256353", "#41937a", "#86cbaa"],  # Glasswater: white, green and brass
+    "bay_white": ["#4f5b74", "#a9b6c4", "#e2e9e8", "#ffffff"],
+    "night_coat": ["#14162a", "#262b47", "#3a4264", "#5f6b92"],
+    "hair_sandy": ["#51474f", "#978a83", "#cabfae", "#ebe3d0", "#fbf7ea"],
+    "hair_ginger": ["#4b2019", "#94412a", "#cf6d38", "#f3a660", "#ffd492"],
+    "marmalade": ["#5c2618", "#bd5a20", "#ee8f37", "#ffc070", "#fff1d8"],
+    "smoke": ["#4a4554", "#827c8a", "#b3aeb8", "#dcd9de"],
+}
 _add(CROWNHAVEN_PEOPLE)
 CROWNHAVEN_ENEMIES: dict[str, list[str]] = {}
 _add(CROWNHAVEN_ENEMIES)

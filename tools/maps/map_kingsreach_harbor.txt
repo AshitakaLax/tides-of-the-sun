@@ -141,7 +141,7 @@ scent berth_scent 37 23 if=!used:berth_scent
 trigger berth_smell 37 23 1 1 if=!used:berth_scent
 bridge low_ledge 37 22 2 1 low_ledge if=used:berth_scent
 chest ch_kr_03 38 22 if=used:berth_scent
-prop levis_rowboat 14 13 3 2 levis_rowboat:empty if=levi_joined
+prop levis_rowboat 14 13 3 2 levis_rowboat:empty if=crownhaven_reached
 look landing_stair 10 13 4 1 if=levi_joined
 stand fishing_boat_1 6 20 6 1 fishing_boat:teal
 stand fishing_boat_2 44 22 6 1 fishing_boat:gold

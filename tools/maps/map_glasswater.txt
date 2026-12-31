@@ -250,7 +250,7 @@ stand bed_flowers 3 35 2 2 bed_flowers
 prop star_table 3 9 2 1 drawing_table:other
 // The lookout.
 prop sea_telescope 42 20 1 1 telescope
-look red_light 43 20 1 2 if=red_night,!corin_met_varek
+look red_light 43 20 1 2 if=red_night,!used:beacon_dead
 // The promenade, and what floats beside it.
 prop octopus_tank 24 37 3 1 octopus_tank:awake if=!red_night
 prop octopus_tank 24 37 3 1 octopus_tank:asleep if=red_night
@@ -331,11 +331,11 @@ flat stars_12 30 30 4 3 stars_on_water:three if=red_night
 flat stars_13 32 37 4 3 stars_on_water:one if=red_night
 flat stars_14 9 38 4 3 stars_on_water:two if=red_night
 // One red light in the farthest window, and its way over the water.
-stand red_window 46 22 2 1 red_window if=red_night,!corin_met_varek
-flat red_on_walk 45 23 4 2 red_on_walk if=red_night,!corin_met_varek
-flat red_water_near 45 26 4 4 red_on_water:near if=red_night,!corin_met_varek
-flat red_water_middle 45 30 4 4 red_on_water:middle if=red_night,!corin_met_varek
-flat red_water_far 45 34 4 4 red_on_water:far if=red_night,!corin_met_varek
+stand red_window 46 22 2 1 red_window if=red_night,!used:beacon_dead
+flat red_on_walk 45 23 4 2 red_on_walk if=red_night,!used:beacon_dead
+flat red_water_near 45 26 4 4 red_on_water:near if=red_night,!used:beacon_dead
+flat red_water_middle 45 30 4 4 red_on_water:middle if=red_night,!used:beacon_dead
+flat red_water_far 45 34 4 4 red_on_water:far if=red_night,!used:beacon_dead
 // No music that night, only water, and near the end a hum.
 hum lagoon_1 2 22 lapping 11 if=red_night
 hum lagoon_2 11 30 lapping 11 if=red_night
@@ -346,5 +346,5 @@ hum lagoon_6 42 40 lapping 11 if=red_night
 hum lagoon_7 50 36 lapping 11 if=red_night
 hum lagoon_8 15 9 lapping 12 if=red_night
 hum lagoon_9 40 12 lapping 11 if=red_night
-hum workshop_hum 48 22 beacon_hum 12 if=red_night,!corin_met_varek
+hum workshop_hum 48 22 beacon_hum 12 if=red_night,!used:beacon_dead
 hum slow_glass_hum 25 19 glass_hum 8 if=core_crownhaven_awake,!red_night
