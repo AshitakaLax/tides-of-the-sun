@@ -500,7 +500,7 @@ def rock_rim(top: np.ndarray):
 def dusk(mask: int, frame: int, number: int) -> np.ndarray:
     """Where the light ends: the bright water sinks into the dark in broken bands."""
     d = coast(mask, 5.0, 1.4, 6)
-    img = spread(DEPTH[4 + frame])
+    img = spread(DEPTH[4 + frame * 2])
     checker = (XX + YY) % 2 == 0
     sparse = (XX % 2 == 0) & (YY % 2 == 0)
     one, two = mix(ABYSS[1], SEA[2], 0.36), mix(ABYSS[1], SEA[2], 0.7)
@@ -509,7 +509,7 @@ def dusk(mask: int, frame: int, number: int) -> np.ndarray:
         pixel.paint(img, (d > at - 1.3) & checker, color)
         pixel.paint(img, d > at, color)
     pixel.paint(img, (d > 3.4) & checker, SEA[2])
-    fill(img, d > 4.8, SEAS[4 + frame])
+    fill(img, d > 4.8, SEAS[4 + frame * 2])
     return cut(img)
 
 
@@ -584,7 +584,7 @@ def by_well(mask: int, frame: int, number: int) -> np.ndarray:
     """The kerb of the Tide-Well: pale stone and brass, round at the corners, with light on the water beside it."""
     d = KERB.distance(mask)
     yy, xx = np.mgrid[0:d.shape[0], 0:d.shape[1]]
-    img = wide(WELL[frame])
+    img = wide(WELL[frame * 2])
     land = d > 0
     below = pixel.shift(land, 0, 1) | pixel.shift(land, 0, 2) | pixel.shift(land, 0, 3) | pixel.shift(land, 0, 4)
     pixel.paint(img, (d > -3 - frame % 2) & ((xx + yy * 3 + frame) % 7 < 4), PEARL[3])
@@ -633,9 +633,7 @@ def add_to(page) -> None:
         page.new_row()
     dark, light = DEPTH[8], SEAS[4]
     reef_rim, sand_rim = (LOW_REEF, REEF[4]), (SAND[3], SAND[4])
-    page.edge("cave_floor/pit", ledge(CALM_REEF, *reef_rim, dark, ABYSS[0]))
     page.edge("cave_floor/deep", ledge(CALM_REEF, *reef_rim, light, SEA[1]))
-    page.edge("sand/pit", ledge(CALM_SAND, *sand_rim, dark, ABYSS[0]))
     page.edge("sand/deep", ledge(CALM_SAND, *sand_rim, light, SEA[1]))
     page.edge("sand/cave_floor", patch(CALM_SAND, CALM_REEF, SAND[3], REEF[1]))
     page.edge("sand/paving", patch(CALM_SAND, CALM_SLAB, SAND[3], STONE[1]))
@@ -649,15 +647,14 @@ def add_to(page) -> None:
     page.edge("cave_wall/pit", rock_rim(TOPS[1]))
     for other in ("deep", "cave_floor", "sand", "stairs", "ladder", "paving", "cliff", "grating", "cliff_top"):
         page.same_edge(f"cave_wall/{other}", "cave_wall/pit")
-    page.edge("deep/pit", dusk, 4)
+    page.edge("deep/pit", dusk, 2)
     brass, pale = [BRASS[1], BRASS[2], BRASS[2], BRASS[3]], [STONE[1], STONE[3], BRASS[2], STONE[4]]
     girder = [BRASS[0], BRASS[1], mix(BRASS[1], BRASS[2], 0.4), BRASS[3]]
     page.edge("grating/pit", kerb_over(CALM_LATTICE, brass, dark, girder))
     page.edge("grating/deep", kerb_over(CALM_LATTICE, brass, light, girder))
-    page.edge("paving/pit", kerb_over(CALM_SLAB, pale, dark, STONE))
     page.edge("paving/deep", kerb_over(CALM_SLAB, pale, light, STONE))
     page.edge("floor/paving", inlaid(CALM_SHELL, CALM_SLAB))
-    page.edge("paving/pool", by_well, 4)
+    page.edge("paving/pool", by_well, 2)
     page.edge("wall/paving", hall_rim)
     for other in ("grating", "floor", "cave_floor", "sand", "pit", "deep", "pool", "stairs", "ladder", "cliff", "cave_wall"):
         page.same_edge(f"wall/{other}", "wall/paving")

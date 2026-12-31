@@ -390,7 +390,6 @@ def add_to(page) -> None:
     page.thing("kelp", [[kelp(2, 6, [(11, 84), (21, 66)], f) for f in FOUR]])
     page.thing("kelp_b", [[kelp(2, 4, [(20, 52), (9, 40)], f) for f in FOUR]])
     page.thing("kelp_curtain", [[kelp(4, 5, [(12, 66), (22, 70), (32, 64), (43, 72), (52, 62)], f) for f in FOUR]])
-    page.thing("kelp_far", [[kelp(3, 7, [(12, 100), (24, 84), (36, 96)], f, True) for f in FOUR]])
     page.thing("seagrass", [[seagrass(f) for f in FOUR]])
     page.thing("anemone", [[anemone(0, f, True) for f in FOUR]])
     page.thing("anemone_b", [[anemone(1, f, False) for f in FOUR]])
@@ -403,7 +402,7 @@ def add_to(page) -> None:
     page.thing("urchin", [[urchin(f) for f in FOUR]])
     for letter, kind in (("", "deep_teal"), ("_b", "deep_violet"), ("_c", "deep_rose")):
         page.thing("jelly" + letter, [[jelly(kind, f) for f in FOUR]])
-    for letter, kind in (("", "deep_gold"), ("_b", "bubble"), ("_c", "deep_rose")):
+    for letter, kind in (("", "deep_gold"), ("_b", "bubble")):
         for way in ("left", "right"):
             page.thing(f"shoal{letter}_{way}", [[shoal(kind, way == "right", f) for f in FOUR]])
     for way in ("left", "right"):
