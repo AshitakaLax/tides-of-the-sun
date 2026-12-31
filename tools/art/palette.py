@@ -581,7 +581,22 @@ _add(STARLIGHT)
 # Colors that belong to one group of the Shoals' pictures only.
 VAREK: dict[str, list[str]] = {}
 _add(VAREK)
-SHOALS_PEOPLE: dict[str, list[str]] = {}
+SHOALS_PEOPLE: dict[str, list[str]] = {
+    "diving_suit": ["#2f3a40", "#5c6b66", "#84958a", "#adbdae"],  # canvas and rubber, gone soft with salt
+    "scale_shell": ["#6e6684", "#b0a4b8", "#efe7e4", "#ffffff"],  # Coraline's scales of pearl shell
+    "abalone": ["#1c3a4a", "#2f6a70", "#4f9c94", "#93d3bd"],  # the inside of the shell, as a dress
+    "boat_cloak": ["#0d0f1d", "#1a1d32", "#282d48", "#434c6c"],  # the coats of the Ironbound
+    "vow_iron": ["#04050c", "#0c0f1b", "#171c2c", "#2a3247", "#4a566f"],  # the flagship, as she looks at night
+    "vow_sail": ["#05060c", "#0d0e18", "#181925", "#2b2c3c"],
+    "lantern_pink": ["#8c3f63", "#d97a9c", "#ffafc0", "#ffdade", "#fff6f2"],  # paper lanterns beside the gold and violet ones
+    "lantern_sky": ["#2a4a92", "#4f8ad2", "#86c6fb", "#c9ebff", "#f8feff"],
+    "lantern_green": ["#1f6150", "#4fb07e", "#96e2a6", "#d4f8c8", "#fafff0"],
+    "lantern_blank": ["#8c7868", "#d9c5a6", "#f8edd4", "#fffaec", "#ffffff"],
+    "bottle_marigold": ["#7c4410", "#d98a1c", "#ffbe2e", "#ffe27c", "#fffbdc"],
+    "bottle_cocoa": ["#5c2c28", "#a85c44", "#e09468", "#ffc8a0", "#fff0de"],
+    "bottle_tar": ["#1c1c4c", "#3f3f96", "#6f74dc", "#aab4ff", "#eef2ff"],
+    "bottle_sand": ["#1f6070", "#4fb0a0", "#a2eabc", "#dcffd8", "#ffffff"],
+}
 _add(SHOALS_PEOPLE)
 SHOALS_ENEMIES: dict[str, list[str]] = {}
 _add(SHOALS_ENEMIES)
