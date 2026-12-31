@@ -10,6 +10,8 @@ Letters are those of `walker.py`, `T` and `O` those of the people of Port Brass;
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 
 import palette
@@ -26,6 +28,13 @@ RAMP = palette.RAMPS
 def barefoot(legs: dict[str, list[str]]) -> dict[str, list[str]]:
     """Nobody on a raft wears shoes if it can be helped."""
     return each(legs, lambda grid: grid.replace("p", "a").replace("q", "b").replace("r", "b"))
+
+
+def moved(legs: dict[str, list[str]], dx: int) -> dict[str, list[str]]:
+    """The same steps under somebody who does not stand in the middle of the frame."""
+    def push(grid: str) -> str:
+        return "\n".join("." * dx + row[:16 - dx] if dx > 0 else row[-dx:] + "." * -dx for row in grid.strip("\n").split("\n"))
+    return each(legs, push)
 
 
 def dressed(legs: dict[str, list[str]], cloth: str) -> dict[str, list[str]]:
@@ -46,41 +55,41 @@ BRUSH = """
 """
 ISAURA = Person(
     heads={"down": """
-...ff..ff.fe....
-.ffeefeeefeeef..
-.feeefeefeeeeed.
-ffeefeeeefeefeed
-.eoonnnnnnnnmmd.
-.fonnnnonnnnnme.
-ffebbbbbbbbbbefd
-feebbbXbbXbbbeed
+....ff....ff....
+..ffeef..feeed..
+.ffeeeefffeeeed.
+.feefeeefeefeed.
+..oonnnnnnnnmm..
+.foonnnonnnnmme.
+.febbbbbbbbbbed.
 .eebbbXbbXbbbed.
-..ddbbbbbbbbdd..
+.eebbbXbbXbbbed.
+..edbbbbbbbbdd..
 ....abbMMbba....
 .....aaaaaa.....
 """, "left": """
-....ff..ff.fe...
-..ffeefeeefeef..
-..feeefeefeeeed.
-.ffeefeeeefeeed.
-..oonnnnnnnmmme.
-..onnnnnnnmmnnme
-..bbbbbbfeefdmmd
+....ff...ff.....
+..ffeef.feeed...
+..feeeeffeeeed..
+..feefeeefeeeed.
+..oonnnnnnnmmd..
+..onnnnnnnmmnne.
+..bbbbbbfeefdmm.
 ..bXbbbfeeefeed.
 ..bXbbbbeefeeed.
 .bbbbbbbaeeedd..
 ..Mbbbbaadd.....
 ....aaaa........
 """, "up": """
-....ef.ff..ff...
-..feeefeeefeeff.
-.deeeeefeefeeef.
-deefeefeeeefeeff
-.dmmnnnnnnnnooe.
-.emnnnonnonnnof.
-dfeefnmnnmnfeeff
-deefeennmneefeef
-.deefenmnmfeeee.
+....ff....ff....
+..deeef..feeff..
+.deeeeefffeeeff.
+.deefeefeeefeef.
+..mmnnnnnnnnoo..
+.emmnnnnonnnoof.
+.deefnmnnmnfeef.
+.deeennmneefeef.
+.ddefenmnmfeeee.
 ..ddeefeeefedd..
 ....dddddddd....
 .....abbbba.....
@@ -122,7 +131,7 @@ deefeennmneefeef
     ink=ink({"6": "#8f4a3a", "7": RAMP["wood"][2], "8": RAMP["star_violet"][1], "9": RAMP["star_violet"][2]},
             skin="skin_brown", hair="hair_silver", main="star_lantern", second="star_sail_pink", third="star_lagoon", leather="umber"),
     legs=HEM, head_y=0, body_y=12, bob=SWAY,
-    carry={"down": [(BRUSH, 13, 2, "top")], "left": [(mirrored(BRUSH), 5, 3, "top")], "up": [(mirrored(BRUSH), 0, 2, "top")]})
+    carry={"down": [(BRUSH, 13, 2, "top")], "left": [(BRUSH, 11, 3, "top")], "up": [(mirrored(BRUSH), 0, 2, "top")]})
 
 
 # Fitch ---------------------------------------------------------------------------------------------
@@ -198,7 +207,7 @@ FITCH = Person(
 ...rqhhghhgr....
 ...qr.....rq....
 """},
-    ink=ink({"Z": RAMP["brass"][4]}, hair="hair_sandy", main="diving_suit", second="canvas", third="diving_suit", leather="star_sand", metal="brass"),
+    ink=ink({"Z": RAMP["brass"][4]}, hair="hair_sandy", main="diving_suit", second="canvas", third="diving_suit", leather="canvas", metal="brass"),
     legs=each(walker.TROUSERS, lambda grid: grid.replace("p", "s").replace("q", "t").replace("r", "t")), head_y=2, body_y=11, bob=SWAY)
 
 
@@ -648,11 +657,12 @@ JUNO = Person(
 ..lkjnnnnnnjkj..
 ..bb.knkknj.bb..
 ..bb.knkknj.ba..
-..bbxtqqqqtxba..
-..bxwqqqqqqwxb..
-.xw.WhWqqWhW.wx.
-.xw.h.h..h.g.wx.
-..xx........xx..
+..bbqtqqqqtqba..
+..bwqqqqqqqqwb..
+.wwhhhhhhWhgwww.
+w..whWhhhWgw..w.
+w..w.W.....w..w.
+.ww.........ww..
 """, "left": """
 .....knkkj......
 ....lknkkkj.....
@@ -660,11 +670,11 @@ JUNO = Person(
 ....lnnnnnkj....
 ....kkbbkkj.....
 ....lkbbkkj.....
-....qtbbqtqqx...
-....qqabqqqxwx..
-....WhhWhWx..wx.
-....hhhhhgx..wx.
-....hh.hhg.xxw..
+....qtbbqtqq....
+....qqabqqqwww..
+....hWhhhhw..w..
+....hWhhhgw..w..
+...........ww...
 """, "up": """
 ....jnkkkknk....
 ...jknkkkknkl...
@@ -672,13 +682,14 @@ JUNO = Person(
 ..jkjknkknjkkk..
 ..ab.knkkn.kbb..
 ..ab.jnkkn.kbb..
-..abxtqqqqtxbb..
-..bxwqqqqqqwxb..
-.xw.WhWqqWhW.wx.
-.xw.g.h..h.h.wx.
-..xx........xx..
+..abqtqqqqtqbb..
+..bwqqqqqqqqwb..
+.wwwghWhhhhhhww.
+.w..wgWhhhWhw..w
+.w..w.....W.w..w
+..ww.........ww.
 """},
-    ink=ink({}, skin="skin_sun", hair="hair_black", main="tarred_rope", second="canvas", third="pulley_red", leather="umber", metal="steel", wood="star_sand"),
+    ink=ink({}, skin="skin_sun", hair="hair_black", main="tarred_rope", second="canvas", third="pulley_red", leather="umber", metal="steel", wood="canvas"),
     legs=dressed(walker.TROUSERS, "ghi"), head_y=0, body_y=11, bob=SWAY)
 
 
@@ -794,98 +805,113 @@ KIP = Person(
                   ([RUN_B, RUN_B, RUN_B, RUN_A, RUN_A], 0, 14, "under")]})
 
 
+KIP_CALM = replace(KIP, legs=townsfolk.SHORT, carry={
+    "down": [("..kk........kj..\n..bb........bb..\n..bb........ba..", 0, 15, "over"), ("hhh\nhhh\n.hh\n.gh\n..g", 7, 14, "over")],
+    "left": [("hh.\nhhh\n.hg\n.hg\n..g", 10, 14, "over"), ("kk\nbb\nba", 7, 15, "over")],
+    "up": [("..jk........kk..\n..bb........bb..\n..ab........bb..", 0, 15, "under"), (".hh\nhhh\nhh.\nhg.\ng..", 5, 14, "over")]})
+
+
 # Mother Abalone ------------------------------------------------------------------------------------
 # Forty winters of pearl diving have made her as calm as the bottom of the sea, and nearly as broad. The goggles
 # stay on her forehead. The ladle is for supper, and for pointing.
 
 LADLE = """
-.tttt.
-u5555s
-utttts
-.ssss.
-..xv..
-..wv..
-..xv..
-..wv..
-..xv..
-..wv..
+.ttt.
+utsts
+usssS
+utsts
+.tts.
+..t..
+..t..
+.cbb.
+.cbb.
+..bb.
 """
 ABALONE = Person(
     heads={"down": """
-....qrrqqrrp....
-...qr44rr44qp...
-...qq44qq44pp...
-...ffqqeeqped...
-..ffebbbbbbeed..
-..febbXbbXbbed..
-..feabXbbXbaed..
-..febbbbbbbbed..
-..fe.bbMMbb.ed..
-..fe..aaaa..ed..
+.......ffee.....
+......ffeeed....
+......eeeedd....
+.....qrrqqrrp...
+....qr44qr44qp..
+....qq44qq44pp..
+....feqqeeqqed..
+....febbbbbbed..
+....febXbbXbed..
+....edbXbbXbdd..
+.....bbbbbbbb...
+.....abbMMbba...
+......aaaaaa....
 """, "left": """
-.....qrrqeed....
-....q44rqeeed...
+.......ffee.....
+......ffeeed....
+......eeeedd....
+....qrrqqeeed...
+....q44rqeeeed..
 ....q44qfeeeed..
 ....bqqffeeeed..
-....bbbbfeefeed.
-....bXbbbeefeed.
-....bXbbbeefeed.
-...bbbbbbeefeed.
-....Mbbbaeefeed.
-.....aaaaeefed..
+....bbbbfeeeed..
+....bXbbbeeeed..
+....bXbbbeeedd..
+...bbbbbbeeed...
+....Mbbbaadd....
+.....aaaa.......
 """, "up": """
-.....deeeeff....
-....deeeeeeff...
-...pqqqqqqqqqr..
-...deeefeefeff..
-..deefeeefeefee.
-..deefeefeefeee.
-..deefeefeeefee.
-..deefeefeefeed.
-..deeeefeefeeed.
-..ddeefeefeefed.
+.....deff.......
+....deeeff......
+....ddeeee......
+...deeeeeff.....
+..pqqqqqqqqr....
+..deeefeefef....
+..deefeeefee....
+..deefeefeee....
+..ddeefeefee....
+...ddeeeeed.....
+....ddeedd......
+....abbbba......
+.....aaaa.......
 """},
     bodies={"down": """
-..feihhbbhhged..
-..eihhhhhhhhgd..
-.iihhWhhhhWhhgg.
-.iihhhWWWWhhhgg.
-.bbih6hhh7hhgbb.
-.cbblkkkkkkjbba.
-.cbbh7hh6hhhbba.
-..iihhh7hhh6hg..
-..ih6hhhh7hhhg..
-..iihh6hhhhhgg..
-...ggggggggggg..
+....iihbbbbhgg..
+...iihhhhhhhhgg.
+..iihWhhhhhWhhgg
+..iihhWWhWWhhhgg
+..iih6hhWhh7hhhg
+...ihhhhhhhhhhbb
+...ilkkkkkkkjgbb
+...hhh7hhh6hhgb.
+...ihhhh6hhhhgg.
+...ih7hhhhh6hhg.
+....ggggggggggg.
 """, "left": """
-.....hbbheefed..
-....ihhhheeedg..
-...iihWhhhedhgg.
-...ihhhWhhhhhgg.
-...ih7hhbbhhhgg.
-..bbbbbbbbkkjg..
-..bbbbbba7hhhg..
-...hh6hhhhh6hg..
-...ihhhh7hhhhg..
-...iih6hhhh7gg..
+.....hbbhhgg....
+....iihhhhhhg...
+...iihWhhhhhgg..
+...iihhWWhhhhgg.
+..bbbbbhhhhhhgg.
+..bbbbbh6hhhhgg.
+...ihhhkkkkkkjg.
+...ih7hhhhh6hhg.
+...ihhhh6hhhhhg.
+...iihhhhh7hhgg.
 ....gggggggggg..
 """, "up": """
-..deefeefeefeed.
-..gdeeeefeeeedg.
-.ghhddeeeeeddhi.
-.gghhhddddhhhhi.
-.bbg7hhhhhh6hbb.
-.abbjkkkkkklbbc.
-.abbhh6hhh7hbbc.
-..ghh7hhhh6hhi..
-..ghhhh6hhhhhi..
-..gghhhhh7hhii..
-...ggggggggggg..
+..gghhbbbhhii...
+.gghhhhhhhhiii..
+gghhhhhhhhhhhii.
+gghhhhhhhhhhhii.
+ghhh7hhhh6hhhii.
+bbhhhhhhhhhhhi..
+bbgjkkkkkkkkli..
+.bghh6hhh7hhh...
+.gghhhh6hhhhi...
+.ghhh7hhhhh6i...
+.ggggggggggg....
 """},
-    ink=ink({"4": RAMP["cyan"][3], "5": RAMP["coral_gold"][2], "6": RAMP["star_coral"][3], "7": RAMP["star_violet"][2]},
-            skin="skin_tan", hair="hair_silver", main="abalone", second="star_sand", leather="leather", metal="steel", wood="star_driftwood"),
-    legs=barefoot(HEM), head_y=2, body_y=11, bob=SWAY,
-    carry={"down": [(LADLE, 11, 7, "top")], "left": [(LADLE, 0, 8, "over")], "up": [(LADLE, 0, 7, "under")]})
+    ink=ink({"4": RAMP["cyan"][3], "6": RAMP["star_coral"][3], "7": RAMP["star_violet"][2]},
+            skin="skin_tan", hair="hair_silver", main="abalone", second="star_sand", leather="leather", metal="steel"),
+    legs=barefoot(HEM), head_y=0, body_y=12, bob=SWAY,
+    carry={"down": [(LADLE, 0, 7, "top")], "left": [(LADLE, 0, 7, "over")], "up": [(mirrored(LADLE), 11, 7, "under")]})
 
 
 # Gus -----------------------------------------------------------------------------------------------
@@ -929,18 +955,18 @@ abhhhh
 """
 GUS = Person(
     heads={"down": """
-...444..........
-..ihhhg.........
-.ihhhhhg........
-iihhhhhhg.......
-klkkkkkkj.......
-fbaabbaab.......
-ebbbbbbbb.......
-bbXbbXbbb.......
-abXbbXbbb.......
-.bbbbbbb........
-.abMMMba........
-..aaaaa.........
+....444.........
+...ihhhg........
+..ihhhhhg.......
+.iihhhhhhg......
+.klkkkkkkj......
+.fbaabbaab......
+.ebbbbbbbb......
+.bbXbbXbbb......
+.abXbbXbbb......
+..bbbbbbb.......
+..abMMMba.......
+...aaaaa........
 """, "left": """
 .........444....
 ........ihhhg...
@@ -955,28 +981,28 @@ abXbbXbbb.......
 ......MMbbbaa...
 .......aaaa.....
 """, "up": """
-...........444..
-..........ghhhi.
-.........ghhhhhi
-........ghhhhhhi
-........jkkkkkkl
-........deeeeeef
-........deeeeefe
-........deeeeeee
-........ddeeeeed
-.........deeeed.
-.........aabbba.
-..........aaaa..
+..........444...
+.........ghhhi..
+........ghhhhhi.
+.......ghhhhhhi.
+.......jkkkkkkl.
+.......deeeeeef.
+.......deeeeefe.
+.......deeeeeee.
+.......ddeeeeed.
+........deeeed..
+........aabbba..
+.........aaaa...
 """},
     bodies={"down": """
-.lkkbbkkj.......
-lkkkkkkkkj......
-hhhhhhhhhg......
-kkkkkkkkkj......
-hhhhhhhhhg......
-lkkkkkkkkj......
-.hhhhhhhg.......
-.oonnnnm........
+..lkkbbkkj......
+.lkkkkkkkkj.....
+.hhhhhhhhhg.....
+.kkkkkkkkkj.....
+.hhhhhhhhhg.....
+.lkkkkkkkkj.....
+..hhhhhhhg......
+..oonnnnm.......
 """, "left": """
 .......kkbkkj...
 ......lkkkkkkj..
@@ -987,19 +1013,22 @@ lkkkkkkkkj......
 .......hhhhhg...
 .......onnnm....
 """, "up": """
-.......jkkkkkkl.
-......jkkkkkkkkl
-......ghhhhhhhhh
-......jkkkkkkkkk
-......ghhhhhhhhh
-......jkkkkkkkkl
-.......ghhhhhhh.
-........mnnnnoo.
+......jkkkkkkl..
+.....jkkkkkkkkl.
+.....ghhhhhhhhh.
+.....jkkkkkkkkk.
+.....ghhhhhhhhh.
+.....jkkkkkkkkl.
+......ghhhhhhh..
+.......mnnnnoo..
 """},
     ink=ink({"4": RAMP["star_sand"][2]}, hair="hair_ginger", main="paint_teal", second="star_sand", third="tarred_rope", wood="star_driftwood", leather="leather"),
-    legs=dressed(HEM, "mno"), head_y=0, body_y=12, bob=(0, 0, -1, 0, -1),
-    carry={"down": [(POST, 10, 0, "over"), (HUG, 6, 14, "top"), (HUG, 5, 18, "top")], "left": [(POST, 2, 0, "over"), (HUG_SIDE, 1, 14, "top"), (HUG_SIDE, 1, 18, "top")],
-           "up": [(mirrored(POST), 2, 0, "under"), ("bk\nbh\n.j", 5, 14, "under")]})
+    legs={"front": moved(HEM, -2)["front"], "side": moved(HEM, 3)["side"]}, head_y=0, body_y=12, bob=(0, 0, -1, 0, -1),
+    carry={"down": [(POST, 11, 0, "over"), (HUG, 6, 14, "top"), (HUG, 6, 18, "top")], "left": [(POST, 2, 0, "over"), (HUG_SIDE, 1, 14, "top"), (HUG_SIDE, 1, 18, "top")],
+           "up": [(mirrored(POST), 1, 0, "under"), ("bk\nbh\n.j", 4, 14, "under")]})
+
+
+GUS_FROM_BEHIND = replace(GUS, legs=moved(HEM, 2))
 
 
 # Dario ---------------------------------------------------------------------------------------------
@@ -1095,7 +1124,7 @@ DARIO = Person(
 """},
     ink=ink({"G": "#e0a030"}, hair="hair_ink", main="harbor_teal", second="cream", third="pulley_red", wood="harbor_slops", metal="brass"),
     legs=dressed(walker.TROUSERS, "vwx"), head_y=0, body_y=11, bob=SWAY,
-    carry={"down": [(RING, 8, 11, "over"), ("bb\nba", 13, 17, "over")], "left": [(RING, 7, 10, "over")], "up": [(mirrored(RING), 0, 11, "over")]})
+    carry={"down": [(RING, 8, 9, "over"), ("bb\nba", 13, 16, "over")], "left": [(RING, 8, 9, "over")], "up": [(mirrored(RING), 0, 9, "over")]})
 
 
 # A sailor of the Ironbound -------------------------------------------------------------------------
@@ -1143,26 +1172,26 @@ IRONBOUND = Person(
 ...hhg.aa.hhg...
 ..iihhgggghhgg..
 ..ihhhhghhhhhg..
-..ihhRrhgthhhg..
-..ihhr.hghhhhg..
+..ihh12hgthhhg..
+..ihh21hghhhhg..
 ..ihhhhhgthhhg..
 ..ihqqqqtqqqhg..
-..ihhhhhgkhhhg..
-..bbhhhhgkhhbb..
-...ihhhhgkhhg...
-...ihhhhgkhhg...
+..ihhhhhgjhhhg..
+..bbhhhhgjhhbb..
+...ihhhhgjhhg...
+...ihhhhgjhhg...
 """, "left": """
 ....hggahhg.....
 ....hhgghhhg....
 ....hhhhhhhg....
-....Rhhihhhg....
-....rhhihhhg....
+....1hhihhhg....
+....2hhihhhg....
 ....thhihhhg....
 ....qqqihhqg....
 ....hhhihhhg....
-....hkhbbhhg....
-....hkhhhhhg....
-....hkhhhhhg....
+....hjhbbhhg....
+....hjhhhhhg....
+....hjhhhhhg....
 """, "up": """
 ...ghhaaaahhh...
 ..gghhhhhhhhii..
@@ -1176,7 +1205,7 @@ IRONBOUND = Person(
 ...ghhhghhhhi...
 ...ghhhghhhhi...
 """},
-    ink=ink({"R": RAMP["varek_red"][2], "r": RAMP["varek_red"][1], ".": "#000000"}, hair="hair_dark", main="boat_cloak", second="varek_red", leather="iron_far", metal="crown_brass"),
+    ink=ink({"1": palette.mix(RAMP["varek_red"][2], RAMP["varek_red"][1], 0.35), "2": RAMP["varek_red"][1], "j": palette.mix(RAMP["varek_red"][0], RAMP["varek_red"][1], 0.5)}, hair="hair_dark", main="boat_cloak", second="varek_red", leather="iron_far", metal="crown_brass"),
     legs=HEM, head_y=1, body_y=11, bob=SWAY)
 
 
@@ -1184,11 +1213,11 @@ IRONBOUND = Person(
 # Went in after somebody this morning. Barefoot, warm again, with the towel still on the shoulder.
 
 MUG = """
-.xxxx.
-.wvvww
-.wwwvw
-.wwwww
-..vvv.
+..xxxw
+.wqqqv
+v.xwwv
+.vxwwv
+..xwv.
 """
 RAFT = Person(
     heads={"down": """
@@ -1262,7 +1291,7 @@ RAFT = Person(
 ..mBBBBnnnnnoo..
 """},
     ink=ink({"R": RAMP["star_lagoon"][2], "W": RAMP["star_sand"][3], "B": RAMP["star_sand"][1]}, skin="skin_sun", hair="hair_ginger", main="star_lagoon", second="star_sail_pink", third="star_driftwood",
-            wood="star_violet"),
+            wood="quay_mint", leather="umber"),
     legs=barefoot(STOUT), head_y=1, body_y=12, bob=SWAY,
     carry={"down": [(MUG, 0, 15, "over")], "left": [(MUG, 0, 14, "over")], "up": []})
 
@@ -1382,41 +1411,38 @@ xv.wv
 """
 RIGGER = Person(
     heads={"down": """
-..ff.......ee...
-.ffef.hhh.feed..
-ffeefhhhhhfeeed.
-feeehihhhhgeeed.
-.eeehhhhhhgged..
-...ebbbbbbbbd...
-....bbXbbXbb....
-....bbXbbXbb....
-....bbbbbbba....
+......hhhh......
+....hhihhhhg....
+...hhihhhhhgg...
+.f.hhhhhhhhgg.e.
+fffebbbbbbbbdeed
+ffeebbXbbXbbeeed
+feeebbXbbXbbeedd
+.ee.bbbbbbba.dd.
 .....bbTTba.....
 ......aaaa......
 """, "left": """
-.........ee.....
-......hh.feed...
-....ihhhhfeeed..
-...ihhhhhgeeed..
-...hhhhhggeedd..
-...bbbeeeed.....
-...bXbbeeed.....
-...bXbbbeed.....
-..bbbbbbbd......
+......hhhg......
+....hhihhhgg....
+...hhihhhhhgg...
+...hhhhhhhhgffe.
+...bbbeeeeefffee
+...bXbbeeeefeeed
+...bXbbbeeeeeedd
+..bbbbbbbeeaedd.
 ...Tbbbba.......
 ....aaaa........
 """, "up": """
-...ee.......ff..
-..deef.hhh.feff.
-.deeefhhhhhfeeff
-.deeeghhhhihfeef
-..ddeghhhhhheee.
-...deeeeeeeee...
-....deeeeeee....
-....ddeeeeed....
-....adddddda....
-.....abbbba.....
-......aaaa......
+......hhhh......
+....ghhhhihh....
+...gghhhhhihh...
+.e.gghhhhhhhh.f.
+eeedgghhhhhheefe
+deeedeeeeeeeeeff
+ddeedeeeeeeeeeee
+.dd.ddeeeeed.ee.
+.....addddda....
+......abbba.....
 """},
     bodies={"down": """
 ....okbbbbkm....
@@ -1450,7 +1476,7 @@ feeehihhhhgeeed.
 .....jk..kl.....
 """},
     ink=ink({}, skin="skin_deep", hair="hair_black", main="pulley_red", second="star_driftwood", third="star_sail_yellow", wood="canvas", leather="tarred_rope", metal="steel"),
-    legs=dressed(walker.TROUSERS, "jkl"), head_y=1, body_y=12, bob=SWAY,
+    legs=dressed(walker.TROUSERS, "jkl"), head_y=2, body_y=12, bob=SWAY,
     carry={"down": [(PULLEY, 0, 13, "over"), (HIP_COIL, 11, 16, "over")], "left": [(PULLEY, 1, 13, "over"), (HIP_COIL, 9, 16, "over")],
            "up": [(PULLEY, 10, 13, "over"), (mirrored(HIP_COIL), 0, 16, "over")]})
 
@@ -1555,8 +1581,7 @@ vwwwwxwwwxwwwwxv
 
 STEAM = (((0, 0), (1, -1), (1, -2), (0, -3), (-1, -4)), ((0, 0), (-1, -1), (-1, -2), (0, -3), (1, -4)), ((0, 0), (0, -1), (1, -2), (1, -3), (0, -5)), ((0, 0), (0, -1), (-1, -2), (-1, -3), (0, -4)))
 # Where it begins and its two shades.
-RISING = {"villager_t": ({"down": (2, 13), "left": (2, 12)}, ("star_sand", 3, 2)), "npc_tomkin": ({"down": (14, 15), "left": (12, 15), "up": (8, 14)}, ("smoke", 2, 1)),
-          "npc_mother_abalone": ({"down": (13, 5), "left": (2, 6), "up": (2, 5)}, ("star_sand", 3, 2))}
+RISING = {"villager_t": ({"down": (1, 13), "left": (1, 12)}, ("star_sand", 3, 2)), "npc_tomkin": ({"down": (14, 15), "left": (12, 15), "up": (8, 14)}, ("smoke", 2, 1))}
 
 
 def rising(img: np.ndarray, name: str, facing: str, i: int, bob: int) -> np.ndarray:
@@ -1578,12 +1603,20 @@ PEOPLE = {"isaura": ISAURA, "npc_fitch": FITCH, "npc_coraline_day": CORALINE, "n
           "villager_t": RAFT, "villager_u": CHILD, "villager_v": RIGGER, "villager_w": KEEPER}
 
 
+# Who needs something else for one facing.
+VIEWS = {("npc_gus", "up"): GUS_FROM_BEHIND}
+# Who shows in more than the eyes that the wishes are gone.
+CALM = {"npc_kip": KIP_CALM}
+
+
 def rows(name: str) -> list[list[np.ndarray]]:
     """Twelve rows. Only what people with wishes hold is still hot."""
-    p = PEOPLE[name]
     out = []
     for mood in townsfolk.MOODS:
         for facing in walker.FACINGS:
+            p = VIEWS.get((name, facing), PEOPLE[name])
+            if mood != "normal":
+                p = CALM.get(name, p)
             row = [frame(p, facing, i, mood) for i in range(1 if mood == "stilled" else 5)]
             out.append([rising(img, name, facing, i, p.bob[i]) for i, img in enumerate(row)] if name in RISING and mood == "normal" else row)
     return out
