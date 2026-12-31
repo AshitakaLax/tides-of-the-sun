@@ -1,0 +1,467 @@
+// What the people of Crownhaven say, for each state of the story up to the end of b13. The first event that
+// fits is played, so special cases stand above general ones. The lines of the quests are in quests.txt and
+// those of the story in b11.txt to b13.txt, which are read before this file.
+//
+//   faltering  until the core wakes (b12)
+//   relit      after that
+//   ready      once Corin has been at the beacon (after b13)
+
+// ===== Kingsreach: the palace ==============================================================
+
+event royal_hour
+on enter map_throne_room
+if levi_joined,!core_crownhaven_awake
+  if dial:royal_hour=1 hers
+  turn royal_hour 1
+  end
+  label hers
+  turn royal_hour 0
+
+event king_quiet
+on talk king_alaric
+if !core_crownhaven_awake,dial:royal_hour=1
+  say king_alaric - ...
+  say queen_seraphine - It's his hour. He'll be back by the next bell. Tell him something, if you like. He says that he can hear it, in there.
+  if party:levi levi
+  end
+  label levi
+  say levi sincere I'm home, Father. I'm only popping downstairs.
+
+event king_faltering
+on talk king_alaric
+if !core_crownhaven_awake
+  say king_alaric - Careful where you sit, there's a good deal of ceiling about. Was that the Prince's step? He comes down on his heels, like his mother.
+  say king_alaric - It's her hour just now. I've got her hand. She'll be *furious* when she finds out what she has missed.
+
+event king_ready
+on talk king_alaric
+if jen_saw_corin
+  say king_alaric - You'll be off, then. If you meet him... No. I'll have to say it to him myself. But if you *do* meet him, look at him properly. I don't think that anybody has, for a long time.
+  say queen_seraphine - And wear a scarf.
+
+event king_relit
+on talk king_alaric
+  say king_alaric - I had them put a lamp in the harbor window. It isn't an order, you understand. It's only a lamp.
+  say queen_seraphine - He goes and looks at it every hour, to see whether it's still on.
+
+event queen_quiet
+on talk queen_seraphine
+if !core_crownhaven_awake,dial:royal_hour=0
+  say queen_seraphine - As you like.
+  say king_alaric - An hour ago she threw a ledger at a duke. I do so look forward to three o'clock.
+
+event queen_faltering
+on talk queen_seraphine
+if !core_crownhaven_awake
+  say queen_seraphine - Good, somebody who can stand up straight. I have one hour, two roofs, a tram with eleven people in it and a husband who isn't in. Be quick.
+  if party:levi levi
+  end
+  label levi
+  say queen_seraphine - And *you* put something on that nose, Levi.
+
+event queen_label
+on talk queen_seraphine
+if core_crownhaven_lent,ship_storm_prow,!used:queens_label
+  fade out 0.4
+  use queens_label
+  fade in 0.6
+  say - - *The Queen is standing on a stool, in front of the one empty frame, with a screwdriver between her teeth.*
+  say queen_seraphine - There. That has been in my sewing box for seventeen years. Alaric took it down, and I took it out of the bin.
+  say - - *Four small brass screws hold a small brass plate.* Captain Varek, for courage*, it says.*
+  say levi neutral You're putting it *back?* After everything that he's...
+  say queen_seraphine - He went into that water nine times. That was true then, and it's true now. What he did with it afterward goes on another plate.
+  wait 0.8
+  say corin guarded *Corin reads it, all four words. He reads it for longer than four words take.*
+
+event queen_shanty
+on talk queen_seraphine
+if sq_kings_lost_shanty_done
+  say queen_seraphine - The band has learned it. They play it at breakfast. They play it at *funerals*. I've only myself to blame.
+  say king_alaric - *(He is humming.)*
+
+event queen_relit
+on talk queen_seraphine
+  say queen_seraphine - He writes that he "manages quite well with his laundry". I have seen the laundry. Jen, dear, you may read *that* one aloud.
+  say levi flustered *Mother.*
+
+// ----- The city ----------------------------------------------------------------------------
+
+event isolde_faltering
+on talk npc_captain_isolde
+if !core_crownhaven_awake
+  say npc_captain_isolde - Halt! State your... Oh, go up, everybody else does. It's never been *locked*. Do you know what it's like to guard a door that is never *locked?*
+  say npc_captain_isolde - Half of my men have stopped moving. I'd put them on report, but it's the best that they have ever stood.
+  if used:marmalade_met done
+  use marmalade_met
+  sound meow
+  say npc_captain_isolde - I do not have a favorite cat. Her name is Marmalade.
+  label done
+
+event isolde_relit
+on talk npc_captain_isolde
+if !used:isolde_thanks
+  use isolde_thanks
+  say npc_captain_isolde - Men all awake and accounted for. First thing they did was slouch. I nearly wept.
+  say npc_captain_isolde - If you're going after that person, the Guard can't come. I asked. I asked *twice*. So take this with you instead: stand up straight, and don't lock anything.
+  say tessa proud That's *very* good advice.
+
+event isolde
+on talk npc_captain_isolde
+  say npc_captain_isolde - I do not have a favorite cat. Her name is Marmalade.
+  say npc_captain_isolde - She has her own hook in the guardroom. For her *hat*.
+
+event hugh
+on talk npc_hugh_the_florist
+if core_crownhaven_lent
+  if used:hugh_levi after
+  use hugh_levi
+  say npc_hugh_the_florist - Your Highness! Do tell me that it isn't true. A weed. Out of the *rubble*. To a lady of the court!
+  say levi flustered It was the only one there was!
+  say npc_hugh_the_florist - Do you *know* what it means? "I saw you first." One doesn't *say* that! One sends three lilies, and waits until spring!
+  say jen neutral I thought it admirably clear.
+  wait 0.8
+  say npc_hugh_the_florist - ...I shall order some weeds.
+  label after
+  ask npc_hugh_the_florist - Flowers? Or something stronger? For the shy I translate free of charge.
+  option buy Show me the stall
+  option talk What do the flowers say?
+  option leave Good-bye
+  label leave
+  end
+  label talk
+  say npc_hugh_the_florist - A white rose is "sorry". Two are "no, really". Lavender is "you left your umbrella". And a sunflower means "good morning", as loud as one can say it.
+  say ellie blushing And if somebody gives you, say, a tide-lily?
+  say npc_hugh_the_florist - "I would hold up a pier for you." It's rather specific. Nobody ever buys those.
+  say - - *Caelen has suddenly become very interested in the price of moss.*
+  end
+  label buy
+  shop shop_kingsreach_flower_market
+
+event hugh_faltering
+on talk npc_hugh_the_florist
+  ask npc_hugh_the_florist - Lamps or no lamps, a rose is a rose. One just has to stand a little closer. What may I wrap for you?
+  option buy Show me the stall
+  option leave Nothing, thank you
+  label leave
+  end
+  label buy
+  shop shop_kingsreach_flower_market
+
+event outfitter
+on talk villager_q
+if map:map_royal_outfitters
+  ask villager_q - Royal Outfitters, since before there were royals. Something that keeps out the wind? Something that keeps out a *crab?*
+  option buy Let me see
+  option leave Only looking
+  label leave
+  say villager_q - Everybody is. That's what the mirror's for.
+  end
+  label buy
+  shop shop_kingsreach_royal_outfitters
+
+event resident_quiet
+on talk villager_q
+if !core_crownhaven_awake
+  say villager_q - Good day. As you like. Good day.
+  say - - *The basket on her arm is full of flowers. They have been in it for a while.*
+
+event resident_singing
+on talk villager_q
+if sq_kings_lost_shanty_done
+  say villager_q - *"...IT'S THURSDAY, AND IT'S LATE!"* Oh, I do beg your pardon. It gets into one.
+
+event resident
+on talk villager_q
+  if used:visit_resident b
+  use visit_resident
+  say villager_q - And how is your mother?
+  say ellie neutral She's at sea. We're going to fetch her.
+  say villager_q - Then give her my best. I don't know her. But I'd like to have asked.
+  end
+  label b
+  say villager_q - Sixty-eight steps. I've gone up and down them every day of my life, and I've never once agreed with the thirty-first.
+
+event guard_quiet
+on talk villager_n
+if !core_crownhaven_awake
+  say villager_n - ...
+  say sophie soft_eyes *Sophie puts a paw on his boot, so that he knows that somebody is guarding him.*
+
+event guard
+on talk villager_n
+if map:map_throne_room
+  say villager_n - Palace guard. Would you kindly mind the pillars. They've been told to stay up, but they're only stone.
+
+event guard_city
+on talk villager_n
+  say villager_n - They tell me that I stood here for three weeks without blinking. My wife says that it's the longest she has ever seen me listen.
+
+event band_shanty
+on talk villager_p
+if sq_kings_lost_shanty_done
+  say villager_p - From the top! *"Leave a light on the water, love..."* It's got *two* verses, you know. We play them both. Six times a day.
+
+event band
+on talk villager_p
+  say villager_p - We're a *little* flat, I know. We've been a little flat for two hundred years. If one of us went up now, he'd be all by himself.
+
+event orla_faltering
+on talk npc_dame_orla
+if !core_crownhaven_awake
+  ask npc_dame_orla - The Crossed Anchors. Bed's 150 marks, and breakfast's the truth. I cooked for the fleet for thirty years, so don't tell me that you're not hungry.
+  option sleep Stay the night
+  option talk What is the truth?
+  option leave Not tonight
+  label leave
+  end
+  label talk
+  say npc_dame_orla - That everybody upstairs is worn out, that the lamps aren't coming back by themselves, and that you've got a button missing. Eat something.
+  end
+  label sleep
+  call orla_bed
+
+event orla
+on talk npc_dame_orla
+if varek_named
+  ask npc_dame_orla - So he's told you. About time. Do you want a bed, or do you want breakfast?
+  option sleep A bed, please
+  option talk You were there?
+  option leave Neither, thank you
+  label leave
+  end
+  label talk
+  say npc_dame_orla - They'll tell you it was weather. It was weather and a choice. Eat your eggs.
+  if used:orla_varek more
+  use orla_varek
+  say npc_dame_orla - I cooked on his ship for six years. He knew the name of every ship's boy, and he took his coffee last. There wasn't one of us who wouldn't have gone over the side for him.
+  say npc_dame_orla - That's what I can't get past. He could have had the lot of us, for ever, just by *asking*.
+  say corin neutral *Corin has stopped eating.*
+  end
+  label more
+  say npc_dame_orla - Two hundred and twelve plates I'd washed that week. I still count when I do the dishes.
+  end
+  label sleep
+  call orla_bed
+
+event orla_other
+on talk npc_dame_orla
+  say npc_dame_orla - Lamps are on! Look at the state of this *floor*. It was so much cleaner in the dark.
+
+event orla_bed
+on call
+  if marks:150 paid
+  say npc_dame_orla - That's 150 marks, dear, and you haven't got them. Sit down anyway. There's soup.
+  end
+  label paid
+  pay 150
+  inn kingsreach
+  say npc_dame_orla - Morning. Your left boot was coming undone, so I did it up. Don't thank me, it was annoying.
+
+event pell_before
+on talk npc_curator_pell
+if !quest:sq_kings_lost_shanty>=1
+  say npc_curator_pell - The museum's closed. The *drones* have closed it. They've decided that the safest thing for an exhibit is if nobody ever sees it again.
+  say npc_curator_pell - I only popped out for a sandwich. That was in *April*.
+
+event pell_quieted
+on talk npc_curator_pell
+if quest:sq_kings_lost_shanty=2
+  say npc_curator_pell - It's *quiet!* Oh, listen to that! You can hear the dust! Go through, go through. The sound archive is right at the back.
+
+event pell
+on talk npc_curator_pell
+  say npc_curator_pell - I've changed the signs. They used to say "Do not touch". Now they say "*Please* do not touch". One has to begin somewhere.
+
+// ----- The Royal Harbor --------------------------------------------------------------------
+
+event dock_hand
+on talk villager_o
+if !levi_joined
+  say villager_o - That was *him*, wasn't it? All by himself in a rowing boat! A year ago he helped me carry eleven barrels and dropped one, and he paid for two.
+
+event dock_hand_waiting
+on talk villager_o
+if !core_crownhaven_lent
+  say villager_o - Nothing's come in over that reef since the spring. We've painted all the bollards. We've painted all the bollards *again*.
+
+event dock_hand_after
+on talk villager_o
+  say villager_o - There's a queue out there! A real one, with *shouting!* Oh, I have missed the shouting.
+
+event the_thirty
+on talk npc_levis_crew
+if !used:thirty_met
+  use thirty_met
+  fade out 0.2
+  fade in 0.2
+  say npc_levis_crew - *There* he is! Three cheers for the Captain! We've come home on the ferry, sir, all thirty. We counted.
+  say levi flustered I lost your *ship*. I lost your bunks. I lost Big Agnes's accordion.
+  say npc_levis_crew - You rowed eleven miles with a cracked oar and sang the whole way, so that we could hear that you were still there. Then you couldn't hear us any more, and you *kept singing*.
+  wait 1.0
+  say npc_levis_crew - We could hear you for nearly four of them, sir.
+  say levi speechless ...
+  say npc_levis_crew - Now. Who's going to let us buy him a drink?
+  say jen tender I believe that he would like a glass of milk.
+
+event the_thirty_again
+on talk npc_levis_crew
+  say npc_levis_crew - He'll tell you it was a disaster. Ask him how many of us can still tell you so.
+
+// ===== Glasswater ==========================================================================
+
+event pim_before
+on talk npc_pim_hartley
+if !core_crownhaven_awake
+  ask npc_pim_hartley - Hello! Sorry about the dark. Sorry about the smell. The smell's new. Would you like to buy something? It's all *mostly* finished!
+  option buy Let me see
+  option leave Not just now
+  label leave
+  end
+  label buy
+  shop shop_glasswater_pims_counter
+
+event pim_after
+on talk npc_pim_hartley
+if sq_rogue_blueprint_done
+  ask npc_pim_hartley - She's delivering *lunches* now! Mostly to the right domes! She did the Dean's roof twice, but I think that she just likes it up there.
+  option buy What's on the counter?
+  option talk How is the shield-bot?
+  option leave Good luck
+  label leave
+  end
+  label talk
+  say npc_pim_hartley - He's doing really well. He holds the door for people now. I showed him how your friend does it.
+  say caelen embarrassed Oh. Well. It's mostly in the legs.
+  end
+  label buy
+  shop shop_glasswater_pims_counter
+
+event pim
+on talk npc_pim_hartley
+  ask npc_pim_hartley - Everything's *on!* I've got nineteen things running at once and only two of them are *mine!* Do you need anything?
+  option buy Let me see
+  option leave Not just now
+  label leave
+  end
+  label buy
+  shop shop_glasswater_pims_counter
+
+event abernathy
+on talk npc_dean_abernathy
+  if used:visit_dean b
+  use visit_dean
+  say npc_dean_abernathy - Ah! You must be the... no, don't tell me... the lunch.
+  say jen neutral This is the crew of the *Windrunner*, Dean.
+  say npc_dean_abernathy - Is it? It doesn't look like egg.
+  end
+  label b
+  say npc_dean_abernathy - This hat is for thinking. And the other one is... I had it a moment ago. The reason, I mean. The hat's on my head.
+
+event vesper_before
+on talk npc_vesper_lin
+if !core_crownhaven_lent
+  say npc_vesper_lin - Signals. I listen to things. There's somebody out there sending on the old harbor beacons, and it isn't the harbor.
+  say npc_vesper_lin - I've caught six of them so far. Red ones. They don't say a word to me.
+
+event vesper_ready
+on talk npc_vesper_lin
+if jen_saw_corin
+  say npc_vesper_lin - One of my beacons has burned out. In the empty workshop, of all places. I've no idea how it got there. I've locked it up now.
+  say jen regretful ...Did it say anything?
+  say npc_vesper_lin - Not to me.
+
+event vesper
+on talk npc_vesper_lin
+  say npc_vesper_lin - We catch his beacons and shelve them. They don't talk to us. They're waiting for somebody in particular.
+  say kate neutral Who?
+  say npc_vesper_lin - If I knew that, I'd go and sit with them.
+
+event unit_nine
+on talk npc_unit_nine
+  if used:visit_tea b
+  use visit_tea
+  say npc_unit_nine - Tea. In. Nine. Minutes.
+  say tessa huge_grin I'll time you!
+  end
+  label b
+  if used:visit_tea_done c
+  use visit_tea_done
+  say npc_unit_nine - Eight. Minutes.
+  end
+  label c
+  sound pod_open
+  say npc_unit_nine - ...Tea.
+  say - - *It is the best cup of tea in the world. It is also the only one that anybody has ever stayed for.*
+  rest
+  tell Everybody feels rested.
+
+event osei
+on talk npc_osei
+if !core_crownhaven_lent
+  ask npc_osei - Welcome to the Warm Beaker. I'm the only person in Glasswater who sleeps, so I can recommend it. 150 marks, soup included.
+  option sleep Stay the night
+  option leave Not tonight
+  label leave
+  say npc_osei - Then bring back a plate, if you see one. I started with sixty.
+  end
+  label sleep
+  call osei_bed
+
+event osei_free_days
+on talk npc_osei
+if ship_storm_prow,!used:red_lantern
+  ask npc_osei - Nine of you, and the wind's turning. Beds for everybody? The crown's paying, the Queen sent word.
+  option sleep Sleep, and sail on in the morning
+  option rest Only a nap, there's still something to do
+  option leave Not yet
+  label leave
+  say npc_osei - They'll be there. So will the soup.
+  end
+  label rest
+  inn glasswater
+  say npc_osei - That's better. You had a drawing stuck to your cheek.
+  end
+  label sleep
+  call b13_evening
+
+event osei_ready
+on talk npc_osei
+  ask npc_osei - Sixty plates! *Sixty!* Somebody has brought back every single one, and washed them. In the middle of the night. Bed?
+  option sleep Stay the night
+  option leave Not tonight
+  label leave
+  end
+  label sleep
+  call osei_bed
+
+event osei_bed
+on call
+  if marks:150 paid
+  say npc_osei - Short of money? Take the couch. It's a good couch. People have *graduated* on it.
+  fade out 0.6
+  rest
+  wait 0.8
+  fade in 0.6
+  end
+  label paid
+  pay 150
+  inn glasswater
+  say npc_osei - Morning. Or thereabouts. Nobody here is sure.
+
+event researcher
+on talk villager_r
+if !core_crownhaven_awake
+  say villager_r - Can you hold this candle? No, closer. No, not to my *sleeve*.
+
+event researcher_after
+on talk villager_r
+  say villager_r - It *worked!* Oh, dear. Now I don't know what to do with the rest of the week.
+
+event student
+on talk villager_s
+if !core_crownhaven_awake
+  say villager_s - I'm not asleep. I'm resting my... the... Is it Thursday?
+
+event student_after
+on talk villager_s
+  say villager_s - I've finished my paper! It proves that nobody can work for ninety hours without a mistake. I found it this morning. The mistake.
