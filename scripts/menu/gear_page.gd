@@ -22,13 +22,16 @@ func build() -> void:
 		MemberTabs.focus_in(self, member)))
 	var about := label("", DIM, true)
 	about.custom_minimum_size.y = 26
+	# On a narrow screen nine people need two rows, and then the slots scroll.
+	var rows := scroller()
 	for slot: String in SLOTS:
 		var id: String = _member.gear.get(slot, "")
 		var row := ListButton.make(EventPlayer.name_of_item(id) if id != "" else tr("menu.nothing_worn"), tr("menu." + slot),
 				_icon(id), true)
 		row.focus_entered.connect(func() -> void: about.text = ListButton.sentence(Content.gear(id).effect_text) if id != "" else "")
 		row.pressed.connect(_open_slot.bind(slot))
-		add_child(row)
+		row.name = slot
+		rows.add_child(row)
 	add_child(about)
 
 
@@ -41,13 +44,13 @@ func go_back() -> bool:
 
 func _open_slot(slot: String) -> void:
 	Sound.play("menu_confirm")
-	var before := SLOTS.find(_slot)
+	var before := _slot
 	_slot = slot
 	rebuild()
 	if slot != "":
 		take_focus()
 	else:
-		(get_child(1 + before) as Button).grab_focus()
+		(find_child(before, true, false) as Button).grab_focus()
 
 
 func _build_choices() -> void:

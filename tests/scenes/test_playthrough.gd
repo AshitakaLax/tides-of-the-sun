@@ -68,6 +68,7 @@ func test_the_story_with_every_quest() -> void:
 	_check_end(player, "b10", 48)
 	await CrownhavenRoute.new(self, player, true).play()
 	_check_end(player, "b13", 67)
+	_check_everything_seen(player, "verbena_cay", [])
 	_check_everything_seen(player, "mistwood_isle", [])
 	# The purse that Corin left lies there until b14.
 	_check_everything_seen(player, "crownhaven_atoll", ["ch_gw_03"])

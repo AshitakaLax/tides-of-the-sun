@@ -36,12 +36,14 @@ func test_everything_of_a_closed_milestone_is_in_the_game() -> void:
 				for step: int in Content.quest(id).steps.size():
 					var goal := "goal.%s.%d" % [id, step]
 					check(tr(goal) != goal, "the journal has no words for %s" % goal)
+			elif Content.has("key_items", id):
+				check(tr("key." + id) != "key." + id, "the bag has no words for " + id)
 	check(looked > 0 or not states.values().has("done"), "ids were looked at")
-	check(not _is_in_the_game("mus_theme_jen"), "something of a later milestone is not found")
-	check(not _is_in_the_game("b11"), "nor is its beat")
+	check(not _is_in_the_game("mus_starlight"), "something of a later milestone is not found")
+	check(not _is_in_the_game("b14"), "nor is its beat")
 	check(not _is_in_the_game("deep_time"), "nor a Sea-Sync with somebody who is not here")
-	check(not _is_in_the_game("ship_storm_prow"), "nor the next part of the ship")
-	check(not _is_in_the_game("core_relay"), "nor a key item that nobody has given")
+	check(not _is_in_the_game("ship_glider_sails"), "nor the next part of the ship")
+	check(not _is_in_the_game("core_starlight"), "nor a key item that nobody has given")
 
 
 func _is_in_the_game(id: String) -> bool:

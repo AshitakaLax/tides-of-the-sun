@@ -876,3 +876,39 @@ msgstr "Amber: enemies leave something behind more often."
 
 msgid "relay.core_crownhaven"
 msgstr "Tideglass: everybody is ready sooner when a battle begins."
+
+msgid "key.tide_compass"
+msgstr "Mama's compass. The needle points to whatever is calling for help."
+
+msgid "key.compass_chain"
+msgstr "Corin had one too many. It fits as if it had been made for this compass."
+
+msgid "key.amber_focus"
+msgstr "Amber remembers living things. This piece remembers Kate's dinosaurs."
+
+msgid "key.harmonic_tuner"
+msgstr "Professor Chime's tuning fork. Tessa learned the Ribbon Tempest with it."
+
+msgid "key.emerald_seed"
+msgstr "A seed from High Ceiba, as green as glass. Ellie learned the Emerald Bloom with it."
+
+msgid "key.sky_thruster_part"
+msgstr "Pim's spare thruster. With it the Windrunner hops over dry sandbars."
+
+msgid "key.core_verbena"
+msgstr "The light of Verbena Cay. Lent by Lantern Cove. It is as warm as a hand."
+
+msgid "key.core_port_brass"
+msgstr "The light of Port Brass. Lent by the city. Close to your ear it rings."
+
+msgid "key.core_mistwood"
+msgstr "The light of Mistwood Isle. Lent by its keepers. Something golden sleeps in it."
+
+msgid "key.core_crownhaven"
+msgstr "The light of Crownhaven. Lent by the King, out loud and before witnesses."
+
+msgid "key.core_relay"
+msgstr "Jen's brass ring. All the lent cores work together in it. The Party page says which one leads."
+
+msgid "key.sun_shield"
+msgstr "Round, plain and a little dented. Bastian gave it to Caelen."

@@ -201,6 +201,11 @@ func old_friends() -> void:
 	player.sail_to = "verbena_cay"
 	await player.use("helm")
 	await player.use("post_box")
+	await player.enter("to_reef")
+	await player.use("reef_hop")
+	await player.use("ch_vc_05")
+	await player.use("reef_hop_back")
+	await player.enter("to_cove")
 	player.answers["Where to?"] = 0
 	await player.enter("skiff")
 	player.sail_to = "port_brass"

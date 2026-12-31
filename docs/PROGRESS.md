@@ -8,15 +8,15 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 1 | Verbena Cay | partial | `milestone-1-verbena-cay` | v0.1.0 |
 | 2 | Port Brass | partial | `milestone-2-port-brass` | v0.2.0 |
 | 3 | Mistwood Isle | partial | `milestone-3-mistwood-isle` | v0.3.0 |
-| 4 | Crownhaven Atoll | in progress | `milestone-4-crownhaven-atoll` | v0.4.0 |
+| 4 | Crownhaven Atoll | partial | `milestone-4-crownhaven-atoll` | v0.4.0 |
 | 5 | Starlight Shoals | not started |  | v0.5.0 |
 | 6 | Last sail and the Channel | not started |  | v0.6.0 |
 | 7 | Mount Ignis | not started |  | v0.7.0 |
 | 8 | Finale | not started |  | v0.9.0 |
 | 9 | Finish | not started |  | v1.0.0 |
 
-What comes next: milestone 4 is being made, see its plan below. Milestones 1, 2 and 3 are
-`partial` for one reason only: nobody has listened to their music and sounds yet.
+What comes next: milestone 5, Starlight Shoals. Milestones 1 to 4 are `partial` for one reason only:
+nobody has listened to their music and sounds yet.
 
 Status is `not started`, `in progress`, `partial` or `done`. Marking a milestone `done` switches on
 the strict asset checks for it, so do that last.
@@ -372,79 +372,79 @@ As in milestone 3, art, maps and audio run beside the code, one lane each, and m
 
 ### Story beats
 
-- [ ] `b11` The Prince Comes Home
-- [ ] `b12` The Causeway Vault
-- [ ] `b13` The Red Lantern
+- [x] `b11` The Prince Comes Home
+- [x] `b12` The Causeway Vault
+- [x] `b13` The Red Lantern
 
 ### Side quests
 
-- [ ] `sq_tangled_aqueduct` The Tangled Aqueduct
-- [ ] `sq_kings_lost_shanty` The King's Lost Shanty
-- [ ] `sq_rogue_blueprint` The Rogue Blueprint
+- [x] `sq_tangled_aqueduct` The Tangled Aqueduct
+- [x] `sq_kings_lost_shanty` The King's Lost Shanty
+- [x] `sq_rogue_blueprint` The Rogue Blueprint
 
 ### Maps, with their people, chests and encounters
 
-- [ ] `map_crown_reef` Crown Reef: chests `ch_ch_01`, `ch_ch_05`; encounters `enc_ch_01`
-- [ ] `map_causeway` The Causeway: chests `ch_ch_02`; encounters `enc_ch_02`
-- [ ] `map_vault_lift` Vault: Lift Hall: encounters `enc_ch_03`
-- [ ] `map_vault_ring` Vault: The Ring: chests `ch_ch_03`; encounters `enc_ch_04`, `enc_ch_05`
-- [ ] `map_vault_archive` Vault: Archive: chests `ch_ch_04`; encounters `enc_ch_06`
-- [ ] `map_vault_core` Vault: The Tide-Well
-- [ ] `map_kingsreach_harbor` Royal Harbor: people `npc_levis_crew`; chests `ch_kr_03`
-- [ ] `map_kingsreach` Kingsreach: people `npc_captain_isolde`, `npc_hugh_the_florist`; chests `ch_kr_01`
-- [ ] `map_throne_room` The Throne Room: people `king_alaric`, `queen_seraphine`
-- [ ] `map_royal_rooms` The Royal Rooms
-- [ ] `map_royal_museum` The Royal Museum: people `npc_curator_pell`; chests `ch_kr_02`
-- [ ] `map_anchor_inn` The Crossed Anchors: people `npc_dame_orla`
-- [ ] `map_royal_outfitters` Royal Outfitters
-- [ ] `map_glasswater` Glasswater: people `npc_pim_hartley`, `npc_dean_abernathy`, `npc_vesper_lin`, `npc_unit_nine`; chests `ch_gw_01`
-- [ ] `map_jens_study` Jen's Study
-- [ ] `map_beaker_inn` The Warm Beaker: people `npc_osei`
-- [ ] `map_test_vault` The Test Vault: chests `ch_gw_02`
-- [ ] `map_empty_workshop` The Empty Workshop
+- [x] `map_crown_reef` Crown Reef: chests `ch_ch_01`, `ch_ch_05`; encounters `enc_ch_01`
+- [x] `map_causeway` The Causeway: chests `ch_ch_02`; encounters `enc_ch_02`
+- [x] `map_vault_lift` Vault: Lift Hall: encounters `enc_ch_03`
+- [x] `map_vault_ring` Vault: The Ring: chests `ch_ch_03`; encounters `enc_ch_04`, `enc_ch_05`
+- [x] `map_vault_archive` Vault: Archive: chests `ch_ch_04`; encounters `enc_ch_06`
+- [x] `map_vault_core` Vault: The Tide-Well
+- [x] `map_kingsreach_harbor` Royal Harbor: people `npc_levis_crew`; chests `ch_kr_03`
+- [x] `map_kingsreach` Kingsreach: people `npc_captain_isolde`, `npc_hugh_the_florist`; chests `ch_kr_01`
+- [x] `map_throne_room` The Throne Room: people `king_alaric`, `queen_seraphine`
+- [x] `map_royal_rooms` The Royal Rooms
+- [x] `map_royal_museum` The Royal Museum: people `npc_curator_pell`; chests `ch_kr_02`
+- [x] `map_anchor_inn` The Crossed Anchors: people `npc_dame_orla`
+- [x] `map_royal_outfitters` Royal Outfitters
+- [x] `map_glasswater` Glasswater: people `npc_pim_hartley`, `npc_dean_abernathy`, `npc_vesper_lin`, `npc_unit_nine`; chests `ch_gw_01`
+- [x] `map_jens_study` Jen's Study
+- [x] `map_beaker_inn` The Warm Beaker: people `npc_osei`
+- [x] `map_test_vault` The Test Vault: chests `ch_gw_02`
+- [x] `map_empty_workshop` The Empty Workshop
 
 ### Chests that open on a return visit
 
-- [ ] `ch_vc_05` in The Far Reef
-- [ ] `ch_hc_02` in The Old Waterworks
+- [x] `ch_vc_05` in The Far Reef
+- [x] `ch_hc_02` in The Old Waterworks
 
 ### Places and how they change
 
-- [ ] Island: `crownhaven_atoll`
-- [ ] Settlements: `kingsreach`, `glasswater`
-- [ ] Shops: `shop_kingsreach_flower_market`, `shop_kingsreach_royal_outfitters`, `shop_glasswater_pims_counter`
-- [ ] Story states: `gullrest/visited`, `high_ceiba/thirsty`, `high_ceiba/green`, `kingsreach/faltering`, `kingsreach/relit`, `kingsreach/singing`, `glasswater/dimmed`, `glasswater/bright`, `glasswater/night`, `glasswater/airborne`
+- [x] Island: `crownhaven_atoll`
+- [x] Settlements: `kingsreach`, `glasswater`
+- [x] Shops: `shop_kingsreach_flower_market`, `shop_kingsreach_royal_outfitters`, `shop_glasswater_pims_counter`
+- [x] Story states: `gullrest/visited`, `high_ceiba/thirsty`, `high_ceiba/green`, `kingsreach/faltering`, `kingsreach/relit`, `kingsreach/singing`, `glasswater/dimmed`, `glasswater/bright`, `glasswater/night`, `glasswater/airborne`
 
 ### Cast, battle and items
 
-- [ ] Characters: `levi`, `jen`
-- [ ] Looks: `levi_default`, `jen_default`
-- [ ] Abilities: `coral_haven`, `emerald_bloom`, `brindle_blur`, `iron_hide`, `over_here`, `cartwheel_combo`, `rigging_drop`, `dino_call_trex`, `royal_frame`, `anchor_drop`, `gauntlet_rush`, `show_off`, `ground_swell`, `heavy_lift`, `second_reading`, `light_lance`, `slow_hour`, `quicken`, `read_weakness`, `decode`
-- [ ] Sea-Syncs: `royal_anchor`
-- [ ] Enemies: `en_security_drone`, `en_reef_stalker`, `en_brass_sentry`, `en_glass_wisp`, `en_siphon_tick`
-- [ ] Bosses: `boss_warden_prime`
-- [ ] Gear: `causeway_sunguard`, `festival_streamer`, `museum_amber`, `harbor_anchor`, `princes_coat`, `court_orrery`, `hourglass_robes`, `crosswind_hooks`, `moss_mantle`, `glassthread_coat`, `palace_cuirass`, `glass_clasp_harness`, `static_ground_pin`, `royal_signet`
-- [ ] Key items: `core_relay`, `core_crownhaven`, `emerald_seed`, `sky_thruster_part`
-- [ ] Ship upgrades: `ship_storm_prow`
+- [x] Characters: `levi`, `jen`
+- [x] Looks: `levi_default`, `jen_default`
+- [x] Abilities: `coral_haven`, `emerald_bloom`, `brindle_blur`, `iron_hide`, `over_here`, `cartwheel_combo`, `rigging_drop`, `dino_call_trex`, `royal_frame`, `anchor_drop`, `gauntlet_rush`, `show_off`, `ground_swell`, `heavy_lift`, `second_reading`, `light_lance`, `slow_hour`, `quicken`, `read_weakness`, `decode`
+- [x] Sea-Syncs: `royal_anchor`
+- [x] Enemies: `en_security_drone`, `en_reef_stalker`, `en_brass_sentry`, `en_glass_wisp`, `en_siphon_tick`
+- [x] Bosses: `boss_warden_prime`
+- [x] Gear: `causeway_sunguard`, `festival_streamer`, `museum_amber`, `harbor_anchor`, `princes_coat`, `court_orrery`, `hourglass_robes`, `crosswind_hooks`, `moss_mantle`, `glassthread_coat`, `palace_cuirass`, `glass_clasp_harness`, `static_ground_pin`, `royal_signet`
+- [x] Key items: `core_relay`, `core_crownhaven`, `emerald_seed`, `sky_thruster_part`
+- [x] Ship upgrades: `ship_storm_prow`
 
 ### Music
 
-- [ ] `mus_crownhaven`, `mus_crownhaven_stone`, `mus_crownhaven_glass`, `mus_theme_levi`, `mus_theme_jen`, `mus_theme_varek`, `mus_kings_shanty`, `mus_kings_shanty_band`
+- [x] `mus_crownhaven`, `mus_crownhaven_stone`, `mus_crownhaven_glass`, `mus_theme_levi`, `mus_theme_jen`, `mus_theme_varek`, `mus_kings_shanty`, `mus_kings_shanty_band`
 
 Named here, because the documents describe them without an id: the shanty on the King's cylinder, and the
 same shanty once the palace band has learned it.
 
 ### Systems and work
 
-- [ ] Corin's solo scene in b13
-- [ ] Heavy lift
-- [ ] The return to High Ceiba for The Tangled Aqueduct
-- [ ] Sandbar chests that need the sky-thruster
-- [ ] Text for every beat, person, story state, shop and sign
-- [ ] Decode, the three locks of the Lift Hall and the paired doors of the Ring
-- [ ] Display cases carried before a battle, a cylinder found by ear, a symbol keypad
-- [ ] Letters home from Kate, one at each port, read by Papa Joss (through milestone 6)
-- [ ] Dogwatch's talk and the Queen's label, both after b12
+- [x] Corin's solo scene in b13
+- [x] Heavy lift
+- [x] The return to High Ceiba for The Tangled Aqueduct
+- [x] Sandbar chests that need the sky-thruster
+- [x] Text for every beat, person, story state, shop and sign
+- [x] Decode, the three locks of the Lift Hall and the paired doors of the Ring
+- [x] Display cases carried before a battle, a cylinder found by ear, a symbol keypad
+- [x] Letters home from Kate, one at each port, read by Papa Joss (through milestone 6)
+- [x] Dogwatch's talk and the Queen's label, both after b12
 
 ## Milestone 5: Starlight Shoals
 
