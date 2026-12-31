@@ -18,7 +18,6 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-import palette
 import pixel
 import steady
 from clockwork import LINE, RAMP, ball, flat, poly, sparks, tube, turned

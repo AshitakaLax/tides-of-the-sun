@@ -13,10 +13,9 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-import palette
 import pixel
 import steady
-from clockwork import LINE, RAMP, ball, bulk, flat, lined, poly, polar, puff, sparks, stamp, tube, turned
+from clockwork import LINE, RAMP, ball, flat, lined, poly, polar, sparks, stamp, tube, turned
 from growth import mass, smooth
 from ray_body import Body, render
 from rig import Point

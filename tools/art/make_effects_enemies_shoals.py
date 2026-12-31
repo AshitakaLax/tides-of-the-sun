@@ -14,7 +14,7 @@ import palette
 import pixel
 import steady
 from clockwork import LINE, ball, lined, poly, polar, stamp, tube, turned
-from effects import C, FEET, FX, S, arc, around, disc, flat, frame, light, mote, ring, spokes, streak
+from effects import C, FEET, FX, S, arc, around, flat, frame, light, mote, ring, spokes, streak
 from growth import mass, smooth
 from make_enemies_shoals import maze, oval
 from palette import RAMPS
@@ -23,7 +23,7 @@ from rig import Point
 SIZE = (S, S)
 for _name in ("star_glow", "star_violet", "star_lantern", "high_sky", "prism_glass", "storm_cloud", "gloam_rim", *palette.SHOALS_EFFECTS):
     FX[_name] = RAMPS[_name]
-INK, RIM, GLASS, CLOUD, CORAL, SKY, GLOW = (RAMPS[n] for n in ("gloam", "gloam_rim", "prism_glass", "storm_cloud", "star_coral", "high_sky", "star_glow"))
+INK, RIM, GLASS, CORAL, GLOW = (RAMPS[n] for n in ("gloam", "gloam_rim", "prism_glass", "star_coral", "star_glow"))
 HORN, FAN, SPONGE = (RAMPS[n] for n in ("polyp_cream", "polyp_violet", "polyp_teal"))
 RAINBOW = ("prism_rose", "prism_gold", "prism_mint", "prism_violet")
 ROWS, COLUMNS = np.mgrid[0:S, 0:S]
