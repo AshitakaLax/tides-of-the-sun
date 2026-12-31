@@ -59,6 +59,7 @@ spawn from_study 5 34 down
 spawn from_inn 24 13 down
 spawn from_test_vault 38 10 down
 spawn from_workshop 49 23 down
+spawn jen_sees 42 32 right
 exit to_causeway 0 20 1 4 map_causeway from_glasswater if=!red_night
 exit to_study 4 33 2 1 map_jens_study door if=!red_night
 exit to_inn 23 12 2 1 map_beaker_inn door if=!red_night

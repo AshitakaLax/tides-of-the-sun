@@ -56,7 +56,7 @@ func _open(screen: String) -> void:
 
 
 ## `--beats=b01,b02 --quests=sq_x=2 --used=name --dials=night=1 --front=corin,tessa`: the story up to
-## here, and who is to be among the four.
+## here, and who is to be among the four. `--alone=corin`: only they are there, and the others wait.
 func _live_beats() -> void:
 	GameSession.new_game()
 	for beat: String in _option("beats").split(",", false):
@@ -74,6 +74,8 @@ func _live_beats() -> void:
 		GameSession.dials[dial.get_slice("=", 0)] = dial.get_slice("=", 1).to_int()
 	for who: String in _option("front").split(",", false):
 		GameSession.party.call_up(who, _option("front").split(","))
+	if _option("alone") != "":
+		GameSession.party.split(_option("alone").split(","))
 
 
 ## `--page=gear` shows that page of the menu, `--press=5` presses its sixth button, and `--shop=<id>`

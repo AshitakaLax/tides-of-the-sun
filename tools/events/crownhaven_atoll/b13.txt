@@ -16,10 +16,10 @@ on call
   hide kate
   hide levi
   hide jen
-  hide npc_osei
   night 1 0
-  camera 13 11 0.1
   use red_lantern
+  hide npc_osei
+  camera 11 10 0.1
   sound dogs_snore
   fade in 1.4
   say - - *It is late. In the back room eight of them are asleep in a row, under blankets that smell of soup. The ninth bed has not been slept in.*
@@ -229,8 +229,7 @@ on call
   hide jen
   unite
   alone jen map_beaker_inn door
-  place jen 42 32 right
-  camera_home 0.1
+  goto map_glasswater jen_sees dark
   fade in 0.8
   tell Jen saw somebody come out of the farthest workshop. There is still a red light in it.
 
@@ -270,13 +269,22 @@ if red_night,corin_met_varek
 
 event b13_morning
 on call
-  gather
-  camera 8 8 0.1
+  place ellie 8 8 up
+  place champ 9 9 up
+  place sophie 5 9 right
+  place caelen 7 9 up
+  place tessa 4 8 right
+  place kate 10 8 up
+  place corin 6 8 up
+  place levi 11 9 up
+  place jen 12 8 left
+  camera 8 9 0.1
   music mus_crownhaven_glass
   fade in 1.2
   say npc_osei - Morning! Porridge, eggs, and an apology for the eggs. Somebody's washed up all my plates.
   say corin crooked_grin Couldn't sleep.
   say - - *Corin makes a joke about the porridge. It is a good one. Everybody laughs, and Jen, too, a moment after the others.*
   say ellie bright_smile The wind's gone round! Can you hear it?
+  gather
   camera_home 0.6
   tell The wind is good. The *Windrunner* is ready to go on, whenever you are.
