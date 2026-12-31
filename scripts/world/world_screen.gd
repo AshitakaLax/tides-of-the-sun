@@ -878,7 +878,7 @@ func _does_something(thing: MapThing) -> bool:
 	match thing.kind:
 		"chest":
 			return not GameSession.used.has(thing.id)
-		"save", "vault", "lever":
+		"save", "vault", "lever", "zip":
 			return true
 		"person":
 			return has_event("talk " + CastArt.kind_of(thing.id))
