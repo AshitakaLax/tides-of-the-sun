@@ -253,6 +253,7 @@ class Song:
     loops: bool = True
     cylinder: bool = False  # heard from an old wax cylinder, through a small horn
     sunken: bool = False  # heard through a lot of water
+    seam: int = 0  # bars by which the loop starts later than it must, when the encoder needs a calmer place
     exceptions: tuple[tuple[int, str, str], ...] = ()  # bar, channel, reason
     notes: dict[str, list[Note]] = field(default_factory=dict)
     harmony: list[Chord] = field(default_factory=list)

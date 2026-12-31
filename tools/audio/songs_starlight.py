@@ -37,7 +37,7 @@ def mus_starlight() -> Song:
                  "pan_low": Channel("steel_pan", -11, 0.5, 0.35),
                  "bed": Channel("low_strings", -13, -0.1, 0.3),
                  "bass": Channel("plucked_bass", -7, 0.0, 0.1),
-                 "water": Channel("drums", -21, 0.3, 0.3),
+                 "water": Channel("drums", -16, 0.3, 0.3),
              }, echo_time=0.417, room=1.6)
 
     waves = "w" + "." * 29 + "w."
@@ -53,7 +53,7 @@ def mus_starlight() -> Song:
     start = "C | F/C | C | Gsus4 G"
     s.add(start, intro=True, **{**evening(start), "bed": rest(2) + hold(chords("C | Gsus4 G"), 0, "B2"),
                                 "bass": tune("C2:4 | C2:4 | C2:4 | G2:4"), "pan_low": rest(4)},
-          pan=tune("-:4 | -:4 | E5:2 G5:2 | D5:3 -:1").vel(0.5))
+          pan=tune("-:4 | -:4 | E5:2 G5:2 | D5:3 -:1").vel(0.7))
 
     # One lantern after another, high up
     a = VERBENA_CHORDS
@@ -62,10 +62,10 @@ def mus_starlight() -> Song:
     a2 = "C | F | C/E | G | Am7 | F | C/G G7 | C"
     sparks = """-:3 C6:.5 E6:.5 | -:3 C6:.5 F6:.5 | -:3 E6:.5 G6:.5 | -:1 D6:.5 G6:.5 D6:.5 B5:.5 D6:1 | -:3 E6:.5 A6:.5 |
         -:3 A5:.5 C6:.5 | -:3 B5:.5 D6:.5 | -:1 G5:.5 C6:.5 G5:.5 C6:.5 E6:1"""
-    s.add(a2, **evening(a2, "0 1 2 3 4 3 2 1", "R . . 5 . . 8 ."), pan=tune(STARLIGHT_TUNE).vel(0.75),
+    s.add(a2, **evening(a2, "0 1 2 3 4 3 2 1", "R . . 5 . . 8 ."), pan=tune(STARLIGHT_TUNE).vel(0.95),
           box=tune(sparks).up(12).vel(0.55), cello=tune(
               """C4:3 D4:1 | C4:2 F4:2 | E4:2 G4:2 | D4:2 G4:1 F4:1 | E4:2 A4:1 G4:1 | F4:2 C4:1 D4:1 | E4:2 D4:1 B3:1 |
-              C4:2 G3:2""").vel(0.6))
+              C4:2 G3:2""").vel(0.5))
 
     # The cello has the tune: the same evening, seen in the water. Every lantern goes down there
     b = STARLIGHT_CHORDS_B
@@ -108,9 +108,9 @@ def mus_prism_deep() -> Song:
                  "breath": Channel("breath", -5, -0.35, 0.3),
                  "breath_2": Channel("breath", -7, 0.4, 0.3),
                  "deep_strings": Channel("low_strings", -8, 0.0, 0.15),
-                 "pulse": Channel("drums", -8, 0.0, 0.15),
+                 "pulse": Channel("drums", -5, 0.0, 0.15),
                  "bubbles": Channel("drums", -17, 0.55, 0.5),
-             }, echo_time=0.804, room=3.0, sunken=True)
+             }, echo_time=0.804, room=3.0, sunken=True, seam=2)
 
     def under(text: str, turning: str = "0 . . 2 . . 3 .", heart: str = "D..d............") -> dict[str, Part]:
         h, size = chords(text), len(text.split("|"))
@@ -126,7 +126,7 @@ def mus_prism_deep() -> Song:
     s.add(a, **under(a), box=tune(STARLIGHT_TUNE))
 
     b = STARLIGHT_CHORDS_B.replace("Em", "Em/G")
-    s.add(b, **{**under(b, "0 . 2 . 1 . 0 ."), "breath_2": hold(chords(b), 0, "C4")}, cello=tune(STARLIGHT_TUNE_B).up(-12), box=tune(
+    s.add(b, **{**under(b, "0 . 2 . 1 . 0 ."), "breath_2": hold(chords(b), 0, "C4")}, cello=tune(STARLIGHT_TUNE_B).up(-12).vel(1.2), box=tune(
         "-:4 | -:2 E5:.5 B5:.5 G5:1 | -:4 | -:2 C5:.5 G5:.5 E5:1 | -:4 | -:4 | -:4 | -:1 D5:.5 G5:.5 B5:2").vel(0.6))
 
     # Go down together, come up together: the first light. One bass note carries everything
@@ -163,11 +163,11 @@ def mus_lantern_night() -> Song:
                  "fiddle": Channel("solo_fiddle", 0, 0.12, 0.3, True, 2, 3, 0.012),
                  "concertina": Channel("concertina", -3, -0.4, 0.25, True, -3, 2, 0.016),
                  "cello": Channel("cello", -3, 0.42, 0.25, True, -2, 3, 0.014),
-                 "buttons": Channel("concertina", -13, -0.5, 0.15, loose=0.008),
-                 "buttons_2": Channel("concertina", -13, -0.3, 0.15, loose=0.008),
+                 "buttons": Channel("concertina", -10, -0.5, 0.15, loose=0.008),
+                 "buttons_2": Channel("concertina", -10, -0.3, 0.15, loose=0.008),
                  "bass": Channel("plucked_bass", -3, 0.0, 0.08, loose=0.008),
                  "feet": Channel("drums", -12, 0.2, 0.15),
-             }, beats=3, echo_time=0.2, room=1.1)
+             }, beats=3, echo_time=0.2, room=1.1, seam=1)
 
     def dance(text: str, feet: str = "f...........", low: str = "R . x x x x 5 . x x x x") -> dict[str, Part]:
         h, size = chords(text, 3), len(text.split("|"))
@@ -195,19 +195,19 @@ def mus_lantern_night() -> Song:
 
     # The concertina sings of the lanterns in the water, and the fiddle answers with those in the air
     b = LANTERN_CHORDS_B
-    s.add(b, **dance(b, "F.......t..."), concertina=tune(LANTERN_TUNE_B, 3).vel(1.1), fiddle=tune(
+    s.add(b, **dance(b, "F.......t..."), concertina=tune(LANTERN_TUNE_B, 3).vel(1.5), fiddle=tune(
         """-:3 | F5:1 C6:1 A5:1 | -:3 | E5:1 B5:1 G5:1 | -:3 | D5:1 A5:1 F5:1 | -:3 | C5:1 G5:1 E5:1 |
-        C6:3 | A5:2 F5:1 | G5:3 | C6:2 G5:1 | A5:3 | C6:3 | G5:3 | F5:2 G5:1""", 3).vel(0.6),
+        C6:3 | A5:2 F5:1 | G5:3 | C6:2 G5:1 | A5:3 | C6:3 | G5:3 | F5:2 G5:1""", 3).vel(0.45),
           cello=tune("""A3:3 | C4:3 | G3:3 | B3:3 | F3:3 | A3:3 | E3:3 | G3:3 | A3:3 | D4:3 | C4:3 | C4:3 | A3:3 | D4:3 | D4:3 |
           D4:2 B3:1""", 3).vel(0.6))
 
     # The cello has waited all evening for this. The fiddle dances around it
     a2 = "C | C/E | F | F | C | Am7 | G | G7 | Am | Am/G | F | Dm7 | C/G | G7 | Am7 | Dm7"
-    s.add(a2, **dance(a2, "F...f...f..."), cello=tune(LANTERN_TUNE, 3).up(-24).vel(1.25), fiddle=tune(
+    s.add(a2, **dance(a2, "F...f...f..."), cello=tune(LANTERN_TUNE, 3).up(-24).vel(1.55), fiddle=tune(
         """G5:.5 E5:.5 G5:.5 C6:.5 B5:.5 C6:.5 | E6:1 D6:.5 C6:.5 G5:1 | A5:.5 F5:.5 A5:.5 C6:.5 B5:.5 C6:.5 |
         C6:1 D6:.5 C6:.5 F5:1 | G5:.5 C6:.5 E6:.5 D6:.5 C6:.5 B5:.5 | A5:1 B5:.5 C6:.5 E6:1 | D6:1.5 C6:.5 B5:.5 A5:.5 |
         B5:.5 A5:.5 G5:.5 F5:.5 D5:1 | C5:.5 E5:.5 A5:.5 B5:.5 C6:.5 D6:.5 | E6:2 C6:1 | A5:.5 C6:.5 F5:.5 A5:.5 C6:.5 D6:.5 |
-        C6:1 A5:.5 F5:.5 D5:1 | E5:.5 G5:.5 C6:.5 E6:.5 C6:1 | D6:1 B5:1 G5:1 | A5:3 | F5:.5 A5:.5 C6:1 A5:1""", 3).vel(0.7))
+        C6:1 A5:.5 F5:.5 D5:1 | E5:.5 G5:.5 C6:.5 E6:.5 C6:1 | D6:1 B5:1 G5:1 | A5:3 | F5:.5 A5:.5 C6:1 A5:1""", 3).vel(0.5))
 
     # A small quarrel. The fiddle wants to run, the concertina counts in two, the cello in one and a half. Then
     # nobody plays, and a foot says one, two, three
@@ -250,7 +250,7 @@ def mus_skein() -> Song:
                  "marimba": Channel("marimba", -6, -0.3, 0.2, True),
                  "bass": Channel("plucked_bass", -4, 0.0, 0.06),
                  "blocks": Channel("drums", -10, 0.4, 0.15),
-                 "ropes": Channel("drums", -13, -0.55, 0.3),
+                 "ropes": Channel("drums", -10, -0.55, 0.3),
              }, echo_time=0.217)
 
     def lines(text: str, wood: str = "B.xhx.H.b.xHx.h.", rope: str = "............P... ................",
@@ -297,7 +297,7 @@ def mus_skein() -> Song:
     high["bass"] = bass(chords(c), "R . . . . . 5 .", "G2")
     s.add(c, **high, whistle=tune(
         """C5:.25 F5:.25 G5:.25 A5:.25 C6:3 | G5:3 -:1 | D5:.25 F5:.25 G5:.25 Bb5:.25 D6:3 | A5:3 -:1 |
-        E5:.25 A5:.25 B5:.25 C6:.25 E6:3 | C6:3 -:1 | F5:.25 A5:.25 C6:.25 D6:.25 F6:3 | G6:3 -:1""").vel(1.1), marimba=tune(
+        E5:.25 A5:.25 B5:.25 C6:.25 E6:3 | C6:3 -:1 | F5:.25 A5:.25 C6:.25 D6:.25 F6:3 | G6:3 -:1""").vel(0.85), marimba=tune(
         """-:2 F4:.5 A4:.5 C5:1 | -:2 E5:.5 C5:.5 G4:1 | -:2 F4:.5 Bb4:.5 D5:1 | -:2 C5:.5 A4:.5 F4:1 |
         -:2 A4:.5 C5:.5 E5:1 | -:2 F5:.5 C5:.5 A4:1 | -:2 A4:.5 D5:.5 F5:1 | -:2 G5:.5 D5:.5 B4:1""").vel(0.8))
 

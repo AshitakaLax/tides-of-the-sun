@@ -842,7 +842,7 @@ def render(song: Song) -> tuple[np.ndarray, int]:
         # The file runs on into the second pass until the first pass has died away, and jumps
         # back to the same moment in the first pass. The seam sits just before a bar line.
         bar = song.beats * 60 / song.bpm
-        loop_start = head + round(int(np.ceil(SETTLE / bar)) * bar * RATE) - RATE // 40
+        loop_start = head + round((int(np.ceil(SETTLE / bar)) + song.seam) * bar * RATE) - RATE // 40
         end = loop_start + body
     total = end + RATE  # the limiter must see past the seam
     dry, send = np.zeros((total, 2)), np.zeros((total, 2))
