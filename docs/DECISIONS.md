@@ -3,6 +3,16 @@
 Newest milestone first. Each entry says what was chosen and why. Story questions are at the end of
 each milestone, because they also go into its report.
 
+## Milestone 4: Crownhaven Atoll
+
+### Asked for by the person
+
+- **Things and people are easier to reach** (asked for on 2026-12-31). Until then only the cell straight ahead
+  of Ellie counted. Now the nearest thing counts that is up to one and a half cells from her feet, ahead or at
+  her sides, or half a cell behind her. What is straight ahead still comes first, people and chests come
+  before scenery, she turns to whatever she uses, and nothing is reached through a wall. The numbers are
+  `REACH` and its neighbors in `world_screen.gd`.
+
 ## Milestone 3: Mistwood Isle
 
 - **The two teams of the temple stand still and move in turn.** `Party.split` puts the others on hold,
