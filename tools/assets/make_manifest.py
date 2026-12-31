@@ -276,7 +276,7 @@ def rows() -> list[dict[str, object]]:
         if enemy["phases"]:
             what += f", and each of its {len(enemy['phases'])} phases"
         add(f"battle_{name}", "boss_sprite" if boss else "enemy_sprite", f"assets/enemies/{name}.png",
-            "96 to 160 wide" if boss else "32x32 to 64x64", when[name], what)
+            "96 to 160 wide" if boss else "32x32 to 90x71", when[name], what)
         add(f"field_{name}", "enemy_sprite", f"assets/enemies/field_{name}.png",
             "48x48" if boss else "24x24", when[name],
             f"{enemy['display_name']} standing on the map")

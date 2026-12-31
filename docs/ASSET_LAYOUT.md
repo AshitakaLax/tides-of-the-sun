@@ -78,10 +78,10 @@ One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
 | `high_ceiba` | grass, road, cobble, paving, terrace, stairs, thicket, pit (the cloud below the ridge), deep, shallow, canal, canal_rim |
 | `temple_of_two_hands` | paving, trap_tile, grass, wall, stairs, ladder, deep, shallow, pit, pool, thicket, cliff, cliff_top |
 | `mistwood_isle_interior` | floor, rug, wall, ladder, stairs, paving, terrace, deck, brick_wall: looks of rooms, see below |
-| `crownhaven_atoll` | deep, shallow, sand, grass, paving (the Causeway's white stone), pier (wading planks), cliff (reef rock), cliff_top, stairs, thicket |
+| `crownhaven_atoll` | deep, shallow, sand, grass, paving (the Causeway's white stone), pier (wading planks), cliff (reef rock), cliff_top, stairs, thicket, pit (between the arches of the bridge), canal_rim (its parapet) |
 | `kingsreach` | deep, shallow, grass, road, cobble, paving, terrace (the walls of the four terraces), stairs, pier, thicket (hedges and bougainvillea) |
 | `glasswater` | deep, shallow, paving (white walkways), floor (glass, lit from below at night), pier (covered walks), stairs, terrace, grass |
-| `causeway_vault` | floor, paving, grating, wall, stairs, ladder, pit, deep (lagoon behind windows), pool |
+| `causeway_vault` | floor, paving, grating, wall, stairs, ladder, pit, deep (lagoon behind windows), pool, rug |
 | `crownhaven_atoll_interior` | floor, paving, cobble, rug, stairs, wall, terrace, brick_wall: looks of rooms, see below |
 | `glasswater_interior` | floor, paving, grating, rug, stairs, wall, terrace, brick_wall, pit: looks of rooms, see below |
 
@@ -98,7 +98,8 @@ One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
 - In `port_brass_interior` a ground name means one look of a room. Walls: `wall` coral plaster, `terrace`
   cream, `cliff` mint, `brick_wall` the bare tower, `cave_wall` the inside of a hull. Floors: `floor`
   parquet, `paving` glazed tiles, `cobble` flagstones, `deck` old ship's boards.
-- `gullrest` has objects only and stands on the ground of `port_brass`.
+- `gullrest` has objects only and stands on the ground of `port_brass`; so has `crownhaven_causeway`, on that
+  of `crownhaven_atoll`.
 - A map may name several families. The first gives the ground, and objects come from the first family
   that has them, then from `props/`.
 - `terrace` and `brick_wall` are walls like `cliff` and `wall`: a face of two tiles under a top.

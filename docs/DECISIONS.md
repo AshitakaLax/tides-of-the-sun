@@ -13,6 +13,90 @@ each milestone, because they also go into its report.
   before scenery, she turns to whatever she uses, and nothing is reached through a wall. The numbers are
   `REACH` and its neighbors in `world_screen.gd`.
 
+### What changed for the whole game
+
+- **Jen's relay lets one core lead.** The canon says that b12 teaches core switching and not what a core does
+  for the party, so the four gifts are invented and small, each in the manner of its island: the Seedlight
+  Core heals everybody by 10% after a won battle, the Bellmetal Core brings 15% more marks, the Amber Core
+  finds things more often (+10%), and the Tideglass Core lets a battle begin with a quarter of the bar full. The
+  last row of the Party page changes it. `scripts/party/relay.gd` has the numbers.
+- **Somebody can walk alone.** b13 uses the split of the temple with a lock on it: the others sleep, the menu
+  does not lead to them, and a save in the middle of that night keeps it so. Later solo scenes can use the same.
+- **Nine people fit every menu.** The Party page shows cards, five beside each other, and a save slot nine
+  small heads. Levi and Jen step into the four who fight when they join, and the game says so. The
+  scripted player showed why: whoever left them on the bench met Warden Prime with four tired friends
+  and won one battle in five.
+- **Whoever stands behind a counter answers across it**, from one cell to each side as well, before the
+  counter does.
+
+### How it is built
+
+- **King and Queen take turns** through a dial (`royal_hour`). Until the core wakes, one of the two is always in
+  a blank hour, and after each talk it is the other one's.
+- **The doors of the Ring are four dials** (`ring_a` to `ring_d`), and each terminal opens one door and shuts another.
+  A test tries every order of terminals and proves that nobody can be shut in: the core's door and the archive
+  can always still be reached.
+- **Ways go around doors.** A path for a scene or for the scripted player counts an exit as twenty steps, so
+  nobody walks out of a map by accident.
+- **Boats, trams and fish glide** along a line that a map gives them. Before the core wakes the tram is stuck
+  between two arches, with its lunch cart still aboard.
+- **A pose can be held for a photograph.** Screenshots used to skip the poses of a scene.
+- **Key items have words of their own in the bag** (`key.*` in `text/ui.po`). The *Items* page stopped at the
+  first key item since milestone 1, because they have no effect text like other items. No test had opened that
+  page with a key item in the bag. Now one does, with nine people and all key items so far.
+
+### Rules the documents leave open
+
+- **Warden Prime is made for level 19**, where the scripted player arrives without quests, with 21 when it did them.
+  In the simulator Ellie, Champ, Levi and Jen win 61% at level 18, 86% at 19 and 93% at 20. Its shutters show in its
+  color what works: blue for blows, red for light. The lamp in the archive gives everybody their HP and MP back
+  before the fight, and saves.
+- **Jen's part of Royal Anchor is time**, and Levi's is his blow, so each half meets one color of the shutters.
+- **Over Here draws only what is meant for one person**, and for two turns.
+- **The runaway shield-bot is a Brass Sentry of level 23.** The document gives the quest a level and no enemy.
+- **Two chests are for Tessa's vault** (a roof in Kingsreach, a ledge of the Causeway), and the sandbars of two
+  reefs want the ship with Pim's thruster.
+
+### Pictures
+
+- **What is not described was given a look**: the reef-stalker carries a garden of coral on its back, the sentry
+  has a white moustache and a hand that says halt, the wisp is a small light under a glass bell, the tick is a
+  full drop with legs. Warden Prime is a harbor master of iron with a lamp for a face.
+- **The vault's red lamps stay red in battle** after the Warden has calmed down, and the tram in the
+  background of the Causeway always runs. Both are one picture for the whole story.
+- **The storm of the island document is on the horizon only**, in the backgrounds and in the picture of the King's window.
+- **Signs of the old world are Jen's to read.** The keypad's eight signs are halves of four pictures (sun, wave,
+  leaf, hourglass), and those on terminals and pillars mean nothing in any real writing.
+
+### Story questions of this milestone
+
+None of these change the plot.
+
+- **Caelen sits with the King through a blank hour.** The documents say that the hours come and what they are,
+  and leave open what one does with them. He holds the King's hand and talks about bread. In b12 the King
+  remembers "a hand".
+- **The first Heavy Lift is the pillar on the Causeway**, and b11 ends in Jen's study, because the hatch wants her notes.
+  Whoever tries it before that is told so.
+- **The three locks of the Lift Hall are one riddle, one weight and one ribbon**, for Jen, Levi and Tessa. The
+  riddle's answer is "a secret", and the word of the core's door is what the keepers answer when they are asked
+  whose the light is: "Nobody's. We asked."
+- **Levi's lost ship is called *Seraphine*, after his mother, and Varek's old ship the *Far Light*.** The King says that
+  his captain had people of his own on the water. He gives neither names nor an age: that is for b22.
+- **The Queen's portrait of Varek has a label again**: "Captain Varek, for courage." It can be read after b12.
+- **What the bright and the dim Glasswater need is time between them.** b13 begins when the player sleeps at the
+  Warm Beaker, so the bright city stays as long as one likes. (See "Glasswater bright and night" below.)
+- **The player hears only Corin's half** of what is said in b13, and nothing says who else may have heard it.
+  Only the player sees that Jen keeps the letter of the third of June.
+- **The words of the shanty are ours**, and the King's cylinder is number nine. Tessa finds it by ear among eight
+  others. Afterward the palace band plays it.
+- **Kate's letters begin here**, one at each post box, and Papa Joss reads them to whoever comes by. They go on
+  through milestone 6.
+- **Dogwatch knows Varek's voice**, and tells it after b12 to whoever goes back to Gullrest.
+- **Glasswater's empty workshop is only reached at night here.** Its chest `ch_gw_03` is for milestone 5.
+- **Small inventions**: a bath-tub in the museum with a sail, Orla's name boards, the rowboat *Mind Your Head*,
+  the crew of the *Little Tern*, a cat called Marmalade, beds that say FALL HERE, a sign that says PLEASE
+  DUCK, a family of keepers in the vault whose tea is still on the table.
+
 ## Milestone 3: Mistwood Isle
 
 - **The two teams of the temple stand still and move in turn.** `Party.split` puts the others on hold,

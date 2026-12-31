@@ -267,6 +267,113 @@ Added for Mistwood Isle:
 | tree_wall | `#4a2923` `#874f36` `#b3734a` `#d4975f` `#efc48c` |  |
 | tree_floor | `#6d4630` `#ba8d5e` `#d6b07c` `#e5c797` `#f4dfb8` |  |
 | canopy_light | `#2a6650` `#63b06f` `#a5da88` `#d9f2b0` `#f8fddb` |  |
+| palace_stone | `#6b4c4c` `#b8946f` `#e6cfa5` `#f6e8c8` `#fffaea` | Crownhaven Atoll, everywhere outdoors and in the vault |
+| palace_roof | `#4f1f2a` `#87382f` `#b9543a` `#dd8457` `#f7bb8c` |  |
+| bougainvillea | `#5a1a45` `#9b2a63` `#d6417b` `#f283a6` `#ffd0dc` |  |
+| royal_blue | `#141c44` `#1d3369` `#274c8e` `#4f7fc0` `#a4c8ea` |  |
+| lagoon | `#0f5a74` `#1f8aa0` `#35b8c6` `#7fdcda` `#e4fbf4` |  |
+| lagoon_deep | `#0f3f63` `#17587f` `#1f779b` `#4aa3b8` `#a6dde0` |  |
+| dome_glass | `#1b5354` `#3a9384` `#6cc7b0` `#a9e6cf` `#effff4` |  |
+| crown_brass | `#4a2c20` `#8a6128` `#bf9440` `#e5c56e` `#fff0b8` |  |
+| crystal | `#14546e` `#2fa6c8` `#7debff` `#c4f8ff` `#ffffff` |  |
+| atoll_sand | `#8f7660` `#cdb088` `#eed9ac` `#faebca` `#fffbe8` |  |
+| bridge_stone | `#5c5a70` `#a3a1ad` `#d3d0cd` `#efece2` `#ffffff` |  |
+| white_walk | `#56657c` `#9fb0ba` `#d5dfde` `#f1f7f1` `#ffffff` |  |
+| palace_garden | `#1c3b34` `#2f6a43` `#4c9450` `#85bd5e` `#cbe387` |  |
+| vault_iron | `#161d30` `#2a3a50` `#44596c` `#6f8794` `#aac0c4` |  |
+| vault_floor | `#2c3648` `#4d5f70` `#6b8090` `#8ea4ae` `#c5d6d8` |  |
+| lit_floor | `#0d2a44` `#13506a` `#1f8a96` `#5fd6cb` `#d8fff0` |  |
+| far_storm | `#3a3f5c` `#565d7d` `#767e9b` `#9ba3b8` `#c6ccd6` |  |
+| beacon_red | `#4a1026` `#94202f` `#e0403a` `#ff8a5c` `#ffe2b8` |  |
+| skin_sun | `#5f2a2c` `#b06b45` `#dd9d6c` `#f8cb9a` | Levi |
+| hair_sandy | `#40291f` `#75522f` `#a97e47` `#d6ae6c` `#f5dfab` |  |
+| beard | `#43271d` `#74482a` `#9f6b36` `#c69250` |  |
+| anchor_iron | `#1f1b26` `#3c3a45` `#5e5d66` `#8f9094` `#d0d3cf` |  |
+| prince_slops | `#131731` `#22294b` `#343f69` `#54659a` |  |
+| sea_boot | `#24181c` `#46312a` `#674a39` `#93704f` |  |
+| sage_hair | `#21151f` `#382626` `#4e362c` `#734f39` `#a98158` | Jen |
+| sage_robe | `#625468` `#b9aba9` `#ebe3d3` `#fffaef` |  |
+| sage_teal | `#10303c` `#1a525c` `#267a80` `#4fb0a8` |  |
+| sage_violet | `#241b40` `#453768` `#66538f` `#927fbc` |  |
+| sage_scarf | `#34706d` `#72b3a4` `#a6dcc6` `#def8e8` |  |
+| sage_slops | `#1f1730` `#352a49` `#4c3e61` `#6a5a80` |  |
+| court_honey | `#5f3322` `#b06f30` `#dda04a` `#f6cd7e` | the people of Kingsreach and Glasswater |
+| court_linen | `#6b5357` `#c4a88f` `#ecdcbd` `#fff7e6` |  |
+| court_blue | `#151d49` `#24407c` `#3563b0` `#6b9bdc` |  |
+| bay_green | `#12352f` `#256353` `#41937a` `#86cbaa` |  |
+| bay_white | `#4f5b74` `#a9b6c4` `#e2e9e8` `#ffffff` |  |
+| night_coat | `#14162a` `#262b47` `#3a4264` `#5f6b92` |  |
+| hair_court | `#51474f` `#978a83` `#cabfae` `#ebe3d0` `#fbf7ea` |  |
+| hair_ginger | `#4b2019` `#94412a` `#cf6d38` `#f3a660` `#ffd492` |  |
+| marmalade | `#5c2618` `#bd5a20` `#ee8f37` `#ffc070` `#fff1d8` |  |
+| smoke | `#4a4554` `#827c8a` `#b3aeb8` `#dcd9de` |  |
+| warden_iron | `#131733` `#27335e` `#3d4f80` `#6079ab` `#a9c1e4` | drones, sentries, stalkers, wisps, ticks and the Warden |
+| warden_far | `#131733` `#1f284c` `#2f3d66` `#46598a` `#6c82b2` |  |
+| shutter_blue | `#11245c` `#1d56b4` `#2f88e6` `#82c8fb` `#e6f8ff` |  |
+| shutter_red | `#4c0f22` `#a3242c` `#e5483a` `#ff8f5e` `#ffe4c0` |  |
+| stalker | `#1f1c4c` `#3d4191` `#6170c4` `#9fb0ea` `#e2ecff` |  |
+| stalker_rock | `#3a3350` `#6a6078` `#958a96` `#bdb2b0` `#e2d8cc` |  |
+| star_chart | `#5a3a28` `#b8843a` `#f5d98c` `#fff5d2` `#ffffff` | effects of b11 to b13 |
+| hour_glow | `#2d2563` `#5c4fb0` `#988ce6` `#d6cfff` `#ffffff` |  |
+| emerald_bloom | `#0d3b35` `#12714f` `#1fb673` `#7ff0a4` `#e8ffe6` |  |
+| hammer_iron | `#22233a` `#454960` `#6a7087` `#99a1b3` `#d9e0e8` |  |
+| cast_iron | `#23253a` `#474c62` `#717891` `#a9b1c1` `#eef3f7` |  |
+| coat_blue | `#141c44` `#1f3a78` `#2f5fae` `#6a9be0` |  |
+| polyp_pink | `#6b2048` `#c23f74` `#f2708f` `#ffb0ad` `#fff0e6` | Crown Reef and the Causeway |
+| polyp_violet | `#43265f` `#7d4aa3` `#ad74cf` `#d9aaee` `#f8e6ff` |  |
+| polyp_teal | `#12505a` `#1f8f8a` `#46c9ad` `#a2f0cf` `#ecfff4` |  |
+| polyp_lime | `#3a4a24` `#6f8a35` `#a6bd4c` `#dce27f` `#fbf9c8` |  |
+| polyp_orange | `#6e2c1f` `#c1562b` `#f08b45` `#ffc37f` `#fff0cf` |  |
+| polyp_gold | `#64391f` `#b87d2d` `#eab545` `#ffe28a` `#fffad6` |  |
+| polyp_cream | `#6b5566` `#b79b9c` `#e6cfbf` `#fbecd9` `#ffffff` |  |
+| honey_cobble | `#5d4a4e` `#a0866a` `#c5ab86` `#d9c09a` `#f1e3c2` | Kingsreach and its harbor |
+| honey_flag | `#6f5c5c` `#b39c82` `#d6c4a4` `#e8dabc` `#fbf4e0` |  |
+| honey_wall | `#5a4046` `#a08064` `#ccb08a` `#e3cda6` `#f7ecd0` |  |
+| garden_path | `#7a5f56` `#c09f80` `#dcc09c` `#ecd8b6` `#faeed2` |  |
+| clipped | `#17352f` `#28583c` `#3b7a45` `#5f9f4d` `#94c65f` |  |
+| bloom_leaf | `#1d3a32` `#2f5f3f` `#46854a` `#73ad55` `#a9cf6a` |  |
+| royal_cloth | `#141c44` `#1d3369` `#274c8e` `#3f69ae` `#7f9fd4` |  |
+| sun_plaster | `#6d4440` `#cf9f72` `#edc894` `#f9e0b6` `#fff3d8` |  |
+| shell_plaster | `#6a424a` `#cf9a8c` `#ecc2ac` `#f9ddc8` `#fff1e4` |  |
+| sea_shutter | `#153a4c` `#256a80` `#3d93a2` `#74bfc0` `#bfe6da` |  |
+| quay_plank | `#40303a` `#7d6353` `#a68a6c` `#c4a985` `#e0caa4` |  |
+| trim_stone | `#6f5a58` `#c8b091` `#f2e3c4` `#fff9ea` |  |
+| sunburn | `#6a2430` `#b95b48` `#e58a68` `#f7b48c` |  |
+| glass_lagoon | `#0f4a68` `#1c7696` `#2790ab` `#52b7c2` `#d2f6ee` | Glasswater outdoors |
+| glass_asleep | `#1c4450` `#3b7078` `#5a9390` `#8dbcb0` `#d3eadf` |  |
+| wash_stone | `#54566a` `#8f949e` `#b8bab6` `#d6d5c9` `#f0eee2` |  |
+| chalk_blue | `#1c2f6b` `#33539e` `#5077c4` `#8fb0e4` `#d9e8fb` |  |
+| board_green | `#152b2f` `#23454a` `#2f5a5c` `#4a7b78` `#8fb3aa` |  |
+| vault_top | `#080d1a` `#101828` `#1a2538` `#2a3a50` `#44596c` | the Causeway Vault |
+| vault_shaft | `#070c18` `#0c1424` `#131f36` `#1d3250` `#2f6480` |  |
+| vault_sea | `#0f3f63` `#175a80` `#1f7396` `#3493ad` `#8fd8dc` |  |
+| vault_plate | `#3b4a5c` `#6d8290` `#8fa4ae` `#a9bcc2` `#d8e6e4` |  |
+| well_cyan | `#12486a` `#1f86b0` `#3fbfdc` `#8fecf6` `#ffffff` |  |
+| sign_sun | `#5c3312` `#b8701c` `#f4b436` `#ffe27a` `#fff8d8` |  |
+| sign_fish | `#1d4a2a` `#3f8c3a` `#8ed64a` `#c9f27e` `#f6ffd8` |  |
+| sign_star | `#5a1a3c` `#b03a68` `#f47a9c` `#ffb4c4` `#fff0f0` |  |
+| sign_moon | `#2c2460` `#5f4fb8` `#a48cf4` `#d0c0ff` `#f8f4ff` |  |
+| archive_wood | `#2c2030` `#54403c` `#7a5c4a` `#9c7a5e` `#c4a482` |  |
+| archive_rug | `#141c3c` `#20305c` `#2e4680` `#5570a8` `#a8bce0` |  |
+| palace_dark | `#1d1630` `#2a2036` `#46334c` `#66505c` | rooms of Kingsreach |
+| hall_marble | `#6d6474` `#bdb4b0` `#dcd6cc` `#ebe6db` `#fbf8ee` |  |
+| marble_dot | `#4c5474` `#7484a6` `#93a2be` `#b4c0d2` |  |
+| royal_oak | `#553637` `#8f6247` `#b58459` `#c99c6e` `#e2bd8e` |  |
+| inn_flags | `#4d4453` `#85776f` `#a59787` `#b9ac99` `#d4cab4` |  |
+| papered | `#4d6064` `#a3bba9` `#c5d6c0` `#d9e6cf` |  |
+| panelling | `#70596a` `#c5b19c` `#ece0c8` `#fbf5e4` |  |
+| whitewash | `#645a72` `#bdb3b0` `#e4ddd0` `#f7f3e8` |  |
+| ship_rib | `#2f2029` `#5b3e38` `#80594a` `#a67c5f` `#c9a283` |  |
+| case_glass | `#467c8c` `#94c8d0` `#bfe3e4` `#e8faf6` |  |
+| velvet | `#4c1430` `#86234a` `#b83c5c` `#df7382` |  |
+| glassroom_top | `#0b1725` `#14283a` `#1f4354` `#3a7482` `#7fc0b8` | rooms of Glasswater |
+| glassroom_wood | `#6b5248` `#b39674` `#d9c29b` `#e9d8b6` `#f8eed6` |  |
+| glassroom_tile | `#566a78` `#a9bcc0` `#d3e0dd` `#e8f1ec` `#ffffff` |  |
+| glassroom_panel | `#53606e` `#b3bfc2` `#dce3de` `#eef3ec` `#ffffff` |  |
+| glassroom_violet | `#251c48` `#43367c` `#6553a4` `#9a87d2` `#dcd1f5` |  |
+| glassroom_pad | `#5e463e` `#b08d68` `#d8b98c` `#eed8b0` `#fcf0d4` |  |
+| glassroom_dust | `#4c4a4e` `#807d7a` `#a6a29a` `#c4c0b4` `#dedbcf` |  |
+| glassroom_water | `#07121f` `#0d2031` `#143046` `#24506a` `#6fa6b4` |  |
 
 The `_wet` ramps are the same cloth and hair a step darker. Colors fixed by the island documents are marked `# anchor` in `palette.py`.
 
@@ -279,7 +386,7 @@ The `_wet` ramps are the same cloth and hair a step darker. Colors fixed by the 
 | dogs on the map | 24x24 | 9 to 13 rows | 9 to 11 rows | 4 to 6 rows | standing height 21 or 22 |
 | dogs in battle | 32x32 | 14 or 15 rows | - | - | face three-quarter to the left, both eyes visible |
 | small enemies | 32x32 battle, 24x24 map | - | - | - | the tide-slime |
-| heavy enemies | 48x48 battle, 24x24 map | - | - | - | the crab-bot; bosses are larger |
+| heavy enemies | 48x48 to 90x71 battle, 24x24 map | - | - | - | the crab-bot, the vine golem, the reef-stalker, the brass sentry; bosses are larger |
 
 | busts | 64x64 | about 45 rows | shoulders | - | near eye 10x10, far eye 7x10; face turned to the text |
 | status pictures | 96x128 | - | - | - | the whole person, as on the portrait |

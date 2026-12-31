@@ -81,7 +81,6 @@ func test_nine_people_fit_the_screen() -> void:
 				await tree.process_frame
 				_check_fit(menu, "%s page of nine, %s" % [page, where], row, width)
 			clean_up_nodes()
-			GameSession.save_dir = "user://test_nine"
 			equal(GameSession.save("slot_1"), OK, "saved")
 			var saves := SAVES.instantiate() as SaveScreen
 			_with_theme(saves)
@@ -136,7 +135,6 @@ func _nine() -> void:
 
 func _by_night() -> WorldScreen:
 	_nine()
-	GameSession.save_dir = "user://test_night"
 	for name: String in ["jen_is_packing", "jen_packed", "red_lantern"]:
 		GameSession.used[name] = true
 	GameSession.party.split(["corin"])

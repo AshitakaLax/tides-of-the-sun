@@ -87,6 +87,9 @@ func _open_overlay(screen: String) -> void:
 		GameSession.bag.add(id)
 	for id: String in _option("bag").split(",", false):
 		GameSession.bag.add(id)
+	for one: PartyMember in GameSession.party.members:
+		one.level = maxi(one.level, _option("level").to_int())
+		one.hp = one.stat("max_hp")
 	GameSession.party.members[0].hp = 21
 	match screen:
 		"menu":
