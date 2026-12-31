@@ -597,5 +597,27 @@ PRISM: dict[str, list[str]] = {}
 _add(PRISM)
 SHOALS_ROOMS: dict[str, list[str]] = {}
 _add(SHOALS_ROOMS)
-SHOALS_SCENERY: dict[str, list[str]] = {}
+SHOALS_SCENERY: dict[str, list[str]] = {
+    "shoals_night": ["#0a0e2a", "#101742", "#18225a", "#233173", "#34438c", "#4b57a3"],  # the sky, from above down
+    "shoals_haze": ["#4a4a98", "#6a62b8", "#8d7cc6", "#b79bd0", "#e6c3cd", "#fbe0c4"],  # and at the horizon
+    "shoals_star": ["#4f59a4", "#8088d2", "#cfcafb", "#f7f5ff", "#ffeab4"],
+    "shoals_mirror": ["#0c1a42", "#13295a", "#1c3d73", "#2c5c8f", "#4f8fb4", "#9ad4dc"],  # still water at night
+    "shoals_bar": ["#2f3f72", "#48608f", "#6684a8", "#8dabbf", "#bcd3d4", "#e6f1e6"],  # sand under a hand of water
+    "night_timber": ["#17152e", "#2f2a48", "#4b4260", "#6d5f76", "#96868f", "#c4b3ab"],
+    "night_mast": ["#0b1026", "#1a2342", "#2e3d60", "#4a5d80", "#7389a5", "#b3c5d2"],
+    "night_cloth_pink": ["#33244f", "#5f436f", "#8d6488", "#b98a9f", "#e3b8b9"],
+    "night_cloth_gold": ["#332c4c", "#625463", "#93806f", "#c2ab83", "#ecd7a4"],
+    "paper_gold": ["#8a4a24", "#d98c3c", "#ffd37a", "#ffeab4", "#fffbe8"],
+    "paper_pink": ["#7c3560", "#cf6f98", "#ffb0c6", "#ffd8de", "#fff5f0"],
+    "paper_blue": ["#2b4f94", "#5a97da", "#a2d3ff", "#d2edff", "#f8fdff"],
+    "paper_violet": ["#4f3f9c", "#9180de", "#c9baff", "#e6dcff", "#fbf8ff"],
+    "paper_green": ["#27706a", "#58ba9d", "#aeeec6", "#dafbe0", "#f8fff6"],
+    "paper_red": ["#4a0c1c", "#8f1b2b", "#d42a3c", "#ff6a5e", "#ffc9a8"],
+    "shoals_dusk": ["#2c2a63", "#4a3d83", "#75559f", "#ab74ac", "#dd97a4", "#f7bd92", "#ffe0a0"],
+    "pier_dawn": ["#29334a", "#3c4960", "#56657b", "#77879a", "#9fa9af", "#c9c6b8", "#efe0bd"],
+    "red_dark": ["#0c0818", "#170d22", "#26142e", "#3b1c38", "#5a2742", "#8a3a48"],  # the same night under red lamps
+    "deep_blue": ["#07152f", "#0b2144", "#10315c", "#174777", "#246895", "#4597b6", "#8fd0d4"],  # Prism Deep, down to up
+    "deep_stone": ["#101f3c", "#1f3a5e", "#345a7e", "#527f9c", "#82adb9", "#bfdbd6"],
+    "deep_sand": ["#28507a", "#417394", "#6397ac", "#8fbcc0", "#c0dccf", "#e9f3dc"],
+}
 _add(SHOALS_SCENERY)
