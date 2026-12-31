@@ -25,6 +25,8 @@ const SMELL_CELLS: int = 9
 const TURNS: Dictionary[String, String] = {"wheel": "water_wheel", "mirror": "mirror_turn", "ring": "vault_door"}
 const TALKABLE: PackedStringArray = ["person", "chest", "prop", "look", "save", "lever", "vault"]
 const TALK_THROUGH: PackedStringArray = ["counter"]
+## Whoever stands behind a counter answers this many cells to each side, even when the counter itself has a text.
+const KEEPER_REACH: int = 1
 ## Nobody has to stand exactly in front of a thing. This many pixels lie between Ellie's feet and what she can
 ## still reach: ahead of her and to her sides, and behind her back. One free cell in between is 24.
 const REACH: float = 25.0
@@ -533,7 +535,10 @@ func _leave(exit: MapThing) -> void:
 		# One step back, so that Ellie does not stand in the doorway.
 		var back := -Vector2(Walker.DIRECTIONS[leader().facing]) * GameMap.TILE
 		if _fits(leader().position + back):
-			await leader().walk_to(leader().position + back)
+			if player.hurry:
+				leader().position += back
+			else:
+				await leader().walk_to(leader().position + back)
 			gather(leader().position, leader().facing)
 			_on_exit = false
 		unlock()
@@ -726,6 +731,9 @@ func in_front() -> MapThing:
 	var cell := GameMap.cell_of(leader().position + way * 13.0)
 	for step: int in 2:
 		var useful := map.things_at(cell, TALKABLE).filter(_does_something)
+		var keeper := _keeper_behind(cell, way) if _is_counter(cell) else null
+		if keeper != null and (useful.is_empty() or _aside(keeper, way) <= KEEPER_REACH):
+			return keeper
 		if not useful.is_empty():
 			return useful[0]
 		if not _is_counter(cell):
@@ -733,6 +741,24 @@ func in_front() -> MapThing:
 		cell += Walker.DIRECTIONS[leader().facing]
 	var under := map.things_at(leader().cell(), ["look", "vault"]).filter(_does_something)
 	return under[0] if not under.is_empty() else _nearest(way)
+
+
+## Whoever stands behind the counter at this cell, seen from Ellie, or null.
+func _keeper_behind(cell: Vector2i, way: Vector2) -> MapThing:
+	var counter: MapThing = map.things_at(cell, TALKABLE).filter(func(thing: MapThing) -> bool: return TALK_THROUGH.has(thing.id))[0]
+	var beyond := Rect2i(counter.area.position + Vector2i(way), counter.area.size)
+	var best: MapThing = null
+	for thing: MapThing in map.things:
+		if thing.kind == "person" and thing.present and beyond.intersects(thing.area) and not counter.area.intersects(thing.area) and _does_something(thing):
+			if best == null or _aside(thing, way) < _aside(best, way):
+				best = thing
+	return best
+
+
+## How many cells somebody stands to the left or right of where Ellie is looking.
+func _aside(thing: MapThing, way: Vector2) -> int:
+	var to := Vector2(thing.area.position - leader().cell())
+	return absi(roundi(to.dot(way.orthogonal())))
 
 
 func _nearest(way: Vector2) -> MapThing:

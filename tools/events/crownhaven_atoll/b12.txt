@@ -327,6 +327,7 @@ event b12_archive_lamp
 on look map_vault_archive archive_lamp
   sound save_bell
   say - - *A reading lamp, still burning, beside a chair that has been sat in a great deal. It is a good place to stop for a moment.*
+  rest
   save
 
 // ----- 4. The Tide-Well --------------------------------------------------------------------

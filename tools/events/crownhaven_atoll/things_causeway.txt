@@ -156,9 +156,11 @@ event ring_tea
 on look map_vault_ring tea_for_the_watch
   say - - *A kettle on a warm plate. It has kept the water hot, for four hundred years, in case somebody came home from the watch.*
   if party:tessa tessa
-  end
+  say ellie neutral Would they mind, do you think?
+  jump pour
   label tessa
   say tessa neutral Is it rude if we have some?
+  label pour
   say jen tender I think that it would be rude not to.
   rest
   say - - *It tastes of nothing at all, and it is the best tea that anybody has had all day.*

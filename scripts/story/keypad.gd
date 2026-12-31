@@ -69,6 +69,7 @@ func press(i: int) -> void:
 		_hint.text = tr("keypad.right")
 		Sound.play("decode")
 		if _is_whole():
+			_leave.disabled = true
 			await get_tree().create_timer(0.7).timeout
 			over.emit(true)
 	else:
@@ -98,4 +99,5 @@ func _draw_key(key: Button, i: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("cancel"):
 		accept_event()
-		over.emit(false)
+		if not _is_whole():
+			over.emit(false)

@@ -130,8 +130,13 @@ if red_night,!corin_met_varek
 
 event b13_wrong_way
 on leave map_glasswater to_causeway
-if red_night
+if red_night,!corin_met_varek
   say corin guarded No. It'll only be heavier tomorrow.
+
+event b13_wrong_way_jen
+on leave map_glasswater to_causeway
+if red_night
+  say jen neutral Not yet. There is still a light on over there.
 
 // ----- The empty workshop ------------------------------------------------------------------
 

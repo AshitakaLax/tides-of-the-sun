@@ -320,6 +320,9 @@ msgid "b11_blank_hour.10"
 msgstr "*The King does not see much. He looks at Caelen's outline for a long while, as if he meant to remember it.*"
 
 msgid "b11_blank_hour.11"
+msgstr "*Levi* and *Jen* walk in front now. On the *Party* page of the menu you choose who does."
+
+msgid "b11_blank_hour.12"
 msgstr "The guard on the third terrace has let the way to the *Causeway* go. Glasswater lies at its other end."
 
 msgid "b11_causeway.1"
@@ -1252,6 +1255,9 @@ msgstr "*One red window, at the very end.*"
 msgid "b13_wrong_way.1"
 msgstr "No. It'll only be heavier tomorrow."
 
+msgid "b13_wrong_way_jen.1"
+msgstr "Not yet. There is still a light on over there."
+
 msgid "b13_workshop.1"
 msgstr "*Dust. A cold stove. Hooks along the wall, with the shapes of tools behind them. Nobody has worked here since the spring.*"
 
@@ -1952,12 +1958,15 @@ msgid "ring_tea.1"
 msgstr "*A kettle on a warm plate. It has kept the water hot, for four hundred years, in case somebody came home from the watch.*"
 
 msgid "ring_tea.2"
-msgstr "Is it rude if we have some?"
+msgstr "Would they mind, do you think?"
 
 msgid "ring_tea.3"
-msgstr "I think that it would be rude not to."
+msgstr "Is it rude if we have some?"
 
 msgid "ring_tea.4"
+msgstr "I think that it would be rude not to."
+
+msgid "ring_tea.5"
 msgstr "*It tastes of nothing at all, and it is the best tea that anybody has had all day.*"
 
 msgid "ring_fish.1"
@@ -2483,7 +2492,13 @@ msgid "harbor_ropes.1"
 msgstr "Look at that. Coiled to the *left*, every one. You could eat off this harbor. It makes me nervous."
 
 msgid "harbor_gangway.1"
-msgstr "*The gangway of the* Windrunner*. It bounces a little, like somebody who is glad to see one.*"
+msgstr "*The gangway of the Windrunner. It bounces a little, like somebody who is glad to see one.*"
+
+msgid "harbor_gangway.2"
+msgstr "Go aboard"
+
+msgid "harbor_gangway.3"
+msgstr "Stay ashore"
 
 msgid "harbor_empty_berth.1"
 msgstr "*A berth between four posts, and nothing in it but clean water. In the whole crowded harbor nobody has tied up here.*"

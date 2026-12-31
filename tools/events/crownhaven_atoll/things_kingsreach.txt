@@ -73,7 +73,14 @@ on look map_kingsreach_harbor rope_1
 
 event harbor_gangway
 on look map_kingsreach_harbor gangway
-  say - - *The gangway of the* Windrunner*. It bounces a little, like somebody who is glad to see one.*
+  ask - - *The gangway of the Windrunner. It bounces a little, like somebody who is glad to see one.*
+  option aboard Go aboard
+  option stay Stay ashore
+  label aboard
+  sound step_wood
+  goto map_windrunner_deck from_berth
+  end
+  label stay
 
 event harbor_empty_berth
 on look map_kingsreach_harbor empty_berth

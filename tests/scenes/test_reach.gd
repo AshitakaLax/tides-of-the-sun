@@ -51,6 +51,30 @@ func test_what_is_straight_ahead_comes_first() -> void:
 				check(world.in_front() == thing, "%s, looking %s: %s" % [thing.id, way, world.in_front().id if world.in_front() != null else "nothing"])
 
 
+## A counter may have a text of its own. Whoever comes for a bed or a mango still gets the keeper first.
+func test_the_keeper_answers_across_the_counter() -> void:
+	var keepers: Dictionary[String, String] = {
+		"map_anchor_inn": "npc_dame_orla",
+		"map_beaker_inn": "npc_osei",
+		"map_royal_outfitters": "villager_q-2",
+		"map_royal_museum": "npc_curator_pell",
+		"map_salt_cellar_inn": "npc_salt_and_lime",
+	}
+	for id: String in keepers:
+		var world := await _on(id, "door")
+		var keeper := world.map.thing(keepers[id])
+		for aside: int in [-1, 0, 1]:
+			var cell := keeper.area.position + Vector2i(aside, 2)
+			if world._is_counter(cell + Vector2i.UP) and world.map.is_free(cell):
+				world.leader().position = GameMap.point_of(cell)
+				world.leader().look("up")
+				check(world.in_front() == keeper, "%s answers at %s" % [keepers[id], cell])
+	var inn := await _on("map_anchor_inn", "door")
+	inn.leader().position = GameMap.point_of(Vector2i(2, 7))
+	inn.leader().look("up")
+	equal(inn.in_front().id, "counter", "farther along there is only the counter")
+
+
 ## A solid cell in between is a wall, a cliff or a hedge. Only a shop counter lets words through.
 func test_nobody_reaches_through_a_wall() -> void:
 	var walls := 0

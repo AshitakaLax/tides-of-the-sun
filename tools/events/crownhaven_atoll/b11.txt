@@ -283,7 +283,9 @@ on call
   gather
   goto map_throne_room from_rooms dark
   music mus_crownhaven_stone
+  front levi,jen
   fade in 0.6
+  tell *Levi* and *Jen* walk in front now. On the *Party* page of the menu you choose who does.
   tell The guard on the third terrace has let the way to the *Causeway* go. Glasswater lies at its other end.
 
 // ----- The Causeway ------------------------------------------------------------------------
