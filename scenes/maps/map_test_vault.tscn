@@ -13,6 +13,7 @@ shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
 shader_parameter/night = 0.0
+shader_parameter/dusk = 0.0
 
 [node name="TestVault" type="Node2D"]
 texture_filter = 1
@@ -2477,6 +2478,28 @@ script = ExtResource("5")
 id = "day_counter"
 kind = "look"
 area = Rect2i(10, 14, 3, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="cart_hall" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(232, 384)
+script = ExtResource("5")
+id = "cart_hall"
+kind = "trigger"
+area = Rect2i(14, 18, 1, 6)
+condition = "quest:sq_rogue_blueprint>=2,!quest:sq_rogue_blueprint>=4"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

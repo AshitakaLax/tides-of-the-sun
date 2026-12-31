@@ -1,0 +1,356 @@
+// The Causeway Vault: the Ring. story/islands/04_crownhaven_atoll.md section 9, room 2.
+// Four terminals hold one door open each and shut another. All of them begin at 0.
+//   From the lift to the archive: terminal_a, terminal_b.
+//   From the lift to the core: terminal_a 1, terminal_b 1, terminal_d 1, terminal_c 1, terminal_b 0, terminal_c 0.
+//   The chest: after terminal_c 1 set terminal_d back to 0 and come around by the south to the glass room.
+family causeway_vault
+music mus_crownhaven
+
+ground
+~~~~~~~~~~~~~~~~~~~~WWWWWWWWW~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~WWWWWWWWW~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~WWWWWWWWW~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~WWWKKKWWW~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~WWWWWWWWWKKKWWWWWWWWW~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~WWWWWWWWWWKKKWWWWWWWWWW~~~~~~~~~~~~~~
+~~~~~~~~~~WWWWWWWWWWWWWKKKWWWWWWWWWWWWW~~~~~~~~~~~
+~~~~~~~~~WWWWWWKKKKKKKKKKKKKKKKKKKWWWWWW~~~~~~~~~~
+~~~~~~WWWWWWWWWKKKKKKKKKKKKKKKKKKKWWWWWWWWW~~~~~~~
+~~~~~WWWWWWKKKKKKKKKKKKKKKKKKKKKKKKKKKWWWWWW~~~~~~
+~~~~~WWWWWWKKKKKKKKKKKKKKKKKKKKKKKKKKKWWWWWW~~~~~~
+~~~~~WWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWW~~~~~~
+~~~~WWWKKKKKKKKKvvvvvvvvvvvvvvvvvKKKKKKKKKWWW~~~~~
+~~~WWWWKKKKKKKKKvvvvvvvvvvvvvvvvvKKKKKKKKKWWWW~~~~
+~~~WWWWKKKKKKKvvvWWWWWWWWWWWWWWWvvvKKKKKKKWWWW~~~~
+~~~WWKKKKKKKKKvvvWWWWWWWWWWWWWWWvWWWWWKKKKKKWW~~~~
+~~~WWKKKKKKKvvvvvWWWWWWWWWWWWWWWvWWWWWKKKKKKWW~~~~
+~~~WWWgggWWWvvvvvWWWWWWKKKWWWWWWvWKKKWWWgggWWW~~~~
+~~~WWWgggWWWvvvvvWKKKKKKKKKKKKKWvWKKKWWWgggWWW~~~~
+~~~WWWgggWWWvvvvvWKKKKKKKKKKKKKWvWKKKWWWgggWWW~~~~
+~~~WWKKKKKvvvvvvvWKKKKKKKKKKKKKWvWgggWvKKKKKWW~~~~
+~~~WWKKKKKvvvvvvvWKKKKKKKKKKKKKWvWgggWvKKKKKWW~~~~
+~~~WWKKKKKvvvvvvvWKKKKKKKKKKKKKWvWgggWvKKKKKWW~~~~
+~~~WWKKKKKvvvvvvvWKKKKKKKKKKKKKWvKKKKKKKKKKKWW~~~~
+~~~WWKKKKKvvvvvvvWWKKKKKKKKKKKWWvKKKKKKKKKKKWW~~~~
+~~~WWKKKKKvvvvvvvWWWKKKKKKKKKWWWvKKKKKKKKKKKWW~~~~
+~~~WWKKKKKvvvvvvvvWWWWWgggWWWWWvvKKKKKKKKKKKWW~~~~
+~~~WWKKKKKvvvvvvvvWWWWWgggWWWWWvvWgggWvKKKKKWW~~~~
+~~~WWKKKKKvvWWWWWWWWWWWgggWWWvvvvWgggWvKKKKKWW~~~~
+~~~WWKKKKKvvWWWWWWWWWvvgggvvvvvvvWgggWvKKKKKWW~~~~
+~~~WWWgggWWWWWWWWWWWWvvggggggggggggggWWWgggWWW~~~~
+~~~WWWgggWWWWKKKKKKKWvvggggggggggggggWWWgggWWW~~~~
+~~~WWWgggWWWWKKKKKKKWvvggggggggggggggWWWgggWWW~~~~
+~~~WWKKKKKKKWKKKKKKKWvvvvvvvvvvvvvvvvKKKKKKKWW~~~~
+~~~WWKKKKKKKWKKKKKKKWvvvvvvvvvvvvvvvvKKKKKKKWW~~~~
+~~~WWWWKKKKKWWWgggWWWvvvvvvvvvvvvvvKKKKKKKWWWW~~~~
+~~~WWWWKKKKKWWWgggWWWvvvvvvvvvvvvKKKKKKKKKWWWW~~~~
+~~~~WWWWWKKKWWWgggWWWvvvvvvvvvvvvKKKKKKKWWWWW~~~~~
+~~~~~WWWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWWW~~~~~~
+~~~~~~WWWWWKKKKKKKKKKKKKKKKKKKKKKKKKKKWWWWW~~~~~~~
+~~~~~~~WWWWKKKKKKKKKKKKKKKKKKKKKKKKKKKWWWW~~~~~~~~
+~~~~~~~~WWWWWKKKKKKKKKKKKKKKKKKKKKKKWWWWW~~~~~~~~~
+~~~~~~~~~WWWWKKKKKKKKKKKKKKKKKKKKKKKWWWW~~~~~~~~~~
+~~~~~~~~~~WWWWWWWWWWWWgggggWWWWWWWWWWWW~~~~~~~~~~~
+~~~~~~~~~~~WWWWWWWWWWWgggggWWWWWWWWWWW~~~~~~~~~~~~
+~~~~~~~~~~~~WWWWWWWWWWgggggWWWWWWWWWW~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~WWWWWWWWW~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~WWWWWWWWW~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~WWWWWWWWW~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+objects
+spawn from_lift 24 41 up
+spawn from_archive 24 8 down
+spawn from_core 24 19 down
+exit to_lift 23 44 3 1 map_vault_lift from_ring
+exit to_archive 23 5 3 1 map_vault_archive from_ring
+exit to_core 23 17 3 1 map_vault_core from_ring if=used:core_door
+
+// Four terminals. Each holds one door open and shuts the other one with its sign: a sun, a fish, a star, a moon.
+lever terminal_a 8 35 2 1 terminal_sun ring_a 1 next
+stand terminal_a_screen 8 35 2 1 terminal_sun_light:0 if=dial:ring_a=0
+stand terminal_a_screen 8 35 2 1 terminal_sun_light:1 if=dial:ring_a=1
+lever terminal_b 8 24 2 1 terminal_fish ring_b 1 next
+stand terminal_b_screen 8 24 2 1 terminal_fish_light:0 if=dial:ring_b=0
+stand terminal_b_screen 8 24 2 1 terminal_fish_light:1 if=dial:ring_b=1
+lever terminal_c 39 27 2 1 terminal_star ring_c 1 next
+stand terminal_c_screen 39 27 2 1 terminal_star_light:0 if=dial:ring_c=0
+stand terminal_c_screen 39 27 2 1 terminal_star_light:1 if=dial:ring_c=1
+lever terminal_d 39 14 2 1 terminal_moon ring_d 1 next
+stand terminal_d_screen 39 14 2 1 terminal_moon_light:0 if=dial:ring_d=0
+stand terminal_d_screen 39 14 2 1 terminal_moon_light:1 if=dial:ring_d=1
+
+// The doors. One nail in the lintel: open while the terminal shows 1. Two nails: open while it shows 0.
+flat door_a1_sill 6 30 3 3 door_sill
+prop door_a1 6 32 3 1 door_sun_1:shut if=dial:ring_a=0
+stand door_a1_open 6 32 3 1 door_sun_1:open if=dial:ring_a=1
+stand door_a1_lamp 6 32 3 1 door_sun_light:shut if=dial:ring_a=0
+stand door_a1_lit 6 32 3 1 door_sun_light:open if=dial:ring_a=1
+flat door_a2_sill 15 35 3 3 door_sill
+prop door_a2 15 37 3 1 door_sun_2:shut if=dial:ring_a=1
+stand door_a2_open 15 37 3 1 door_sun_2:open if=dial:ring_a=0
+stand door_a2_lamp 15 37 3 1 door_sun_light:shut if=dial:ring_a=1
+stand door_a2_lit 15 37 3 1 door_sun_light:open if=dial:ring_a=0
+flat door_b1_sill 6 17 3 3 door_sill
+prop door_b1 6 19 3 1 door_fish_1:shut if=dial:ring_b=0
+stand door_b1_open 6 19 3 1 door_fish_1:open if=dial:ring_b=1
+stand door_b1_lamp 6 19 3 1 door_fish_light:shut if=dial:ring_b=0
+stand door_b1_lit 6 19 3 1 door_fish_light:open if=dial:ring_b=1
+flat door_b2_sill 23 26 3 3 door_sill
+prop door_b2 23 28 3 1 door_fish_2:shut if=dial:ring_b=1
+stand door_b2_open 23 28 3 1 door_fish_2:open if=dial:ring_b=0
+stand door_b2_lamp 23 28 3 1 door_fish_light:shut if=dial:ring_b=1
+stand door_b2_lit 23 28 3 1 door_fish_light:open if=dial:ring_b=0
+flat door_c1_sill 40 30 3 3 door_sill
+prop door_c1 40 32 3 1 door_star_1:shut if=dial:ring_c=0
+stand door_c1_open 40 32 3 1 door_star_1:open if=dial:ring_c=1
+stand door_c1_lamp 40 32 3 1 door_star_light:shut if=dial:ring_c=0
+stand door_c1_lit 40 32 3 1 door_star_light:open if=dial:ring_c=1
+flat door_c2_sill 34 27 3 3 door_sill
+prop door_c2 34 29 3 1 door_star_2:shut if=dial:ring_c=1
+stand door_c2_open 34 29 3 1 door_star_2:open if=dial:ring_c=0
+stand door_c2_lamp 34 29 3 1 door_star_light:shut if=dial:ring_c=1
+stand door_c2_lit 34 29 3 1 door_star_light:open if=dial:ring_c=0
+flat door_d1_sill 40 17 3 3 door_sill
+prop door_d1 40 19 3 1 door_moon_1:shut if=dial:ring_d=0
+stand door_d1_open 40 19 3 1 door_moon_1:open if=dial:ring_d=1
+stand door_d1_lamp 40 19 3 1 door_moon_light:shut if=dial:ring_d=0
+stand door_d1_lit 40 19 3 1 door_moon_light:open if=dial:ring_d=1
+flat door_d2_sill 34 20 3 3 door_sill
+prop door_d2 34 22 3 1 door_moon_2:shut if=dial:ring_d=1
+stand door_d2_open 34 22 3 1 door_moon_2:open if=dial:ring_d=0
+stand door_d2_lamp 34 22 3 1 door_moon_light:shut if=dial:ring_d=1
+stand door_d2_lit 34 22 3 1 door_moon_light:open if=dial:ring_d=0
+
+// The lines in the floor, in the colors of the terminals.
+flat line_sun_1 8 36 1 1 wire_sun_nw
+flat line_sun_2 7 36 1 1 wire_sun_ne
+flat line_sun_3 7 35 1 1 wire_sun_v
+flat line_sun_4 7 34 1 1 wire_sun_v
+flat line_sun_5 7 33 1 1 wire_sun_v
+flat line_sun_6 9 36 1 1 wire_sun_v
+flat line_sun_7 9 37 1 1 wire_sun_v
+flat line_sun_8 9 38 1 1 wire_sun_ne
+flat line_sun_9 10 38 4 1 wire_sun_long
+flat line_sun_10 14 38 1 1 wire_sun_h
+flat line_sun_11 15 38 1 1 wire_sun_h
+flat line_sun_12 16 38 1 1 wire_sun_nw
+flat line_fish_1 8 25 1 1 wire_fish_nw
+flat line_fish_2 7 25 1 1 wire_fish_ne
+flat line_fish_3 7 21 1 4 wire_fish_tall
+flat line_fish_4 7 20 1 1 wire_fish_v
+flat line_fish_5 9 25 1 1 wire_fish_ne
+flat line_fish_6 10 25 1 1 wire_fish_h
+flat line_fish_7 11 25 1 1 wire_fish_h
+flat line_fish_8 12 25 1 1 wire_fish_sw
+flat line_fish_9 12 26 1 1 wire_fish_v
+flat line_fish_10 12 27 1 1 wire_fish_ne
+flat line_fish_11 13 27 4 1 wire_fish_long
+flat line_fish_12 17 27 1 1 wire_fish_h
+flat line_star_1 40 28 1 1 wire_star_ne
+flat line_star_2 41 28 1 1 wire_star_sw
+flat line_star_3 41 29 1 1 wire_star_v
+flat line_star_4 39 28 1 1 wire_star_nw
+flat line_star_5 38 28 1 1 wire_star_ne
+flat line_star_6 38 27 1 1 wire_star_v
+flat line_star_7 38 26 1 1 wire_star_sw
+flat line_star_8 37 26 1 1 wire_star_h
+flat line_star_9 36 26 1 1 wire_star_h
+flat line_star_10 35 26 1 1 wire_star_se
+flat line_moon_1 40 15 1 1 wire_moon_ne
+flat line_moon_2 41 15 1 1 wire_moon_sw
+flat line_moon_3 41 16 1 1 wire_moon_v
+flat line_moon_4 39 15 1 1 wire_moon_nw
+flat line_moon_5 38 15 1 1 wire_moon_ne
+flat line_moon_6 38 14 1 1 wire_moon_sw
+flat line_moon_7 37 14 1 1 wire_moon_h
+flat line_moon_8 36 14 1 1 wire_moon_h
+flat line_moon_9 35 14 1 1 wire_moon_se
+flat line_moon_10 35 17 1 1 wire_moon_v
+flat line_moon_11 35 18 1 1 wire_moon_v
+flat line_moon_12 35 19 1 1 wire_moon_v
+
+// The hub and the round door of the core. It asks for a word.
+prop core_door 23 17 3 1 core_door:shut if=!used:core_door
+stand core_door_glow 23 17 3 1 core_door_light:shut if=!used:core_door
+flat core_door_open 23 17 3 1 core_door:open if=used:core_door
+stand sleeper_1 18 17 4 1 sleeper
+stand sleeper_1_lamp 18 17 4 1 sleeper_light
+stand sleeper_2 27 17 4 1 sleeper_blanket
+stand sleeper_2_lamp 27 17 4 1 sleeper_light
+look sleeping_watchman 18 17 4 1
+look tucked_in_watchman 27 17 4 1
+
+flat hub_sign 20 19 9 5 seal
+prop lamp_1 19 24 1 1 post_lamp:dark if=!core_crownhaven_awake
+prop lamp_1 19 24 1 1 post_lamp:lit if=core_crownhaven_awake
+stand lamp_1_shine 19 24 1 1 post_lamp_light if=core_crownhaven_awake
+prop lamp_2 29 24 1 1 post_lamp:dark if=!core_crownhaven_awake
+prop lamp_2 29 24 1 1 post_lamp:lit if=core_crownhaven_awake
+stand lamp_2_shine 29 24 1 1 post_lamp_light if=core_crownhaven_awake
+prop tool_trunk 29 21 2 1 trunk
+
+// The guard room.
+prop small_raincoat 13 30 2 1 hooks
+prop duty_board 15 30 2 1 roster
+prop childs_drawing 17 30 2 1 child_drawing
+prop height_marks 19 30 1 1 height_marks
+prop mended_bench 13 32 3 1 bench
+prop tea_for_the_watch 18 32 2 1 tea_corner
+prop wooden_fish 13 34 1 1 toy_fish
+
+// The glass room.
+chest ch_ch_03 35 17
+stand glass_side_1 33 19 1 1 side_pane
+stand glass_side_2 37 19 1 1 side_pane
+look glass_room 38 20 1 2
+
+fight enc_ch_04 16 41
+fight enc_ch_04 10 13
+fight enc_ch_04 31 9
+fight enc_ch_04 37 25
+fight enc_ch_05 7 27
+fight enc_ch_05 33 40
+
+// Windows. Behind them the lagoon lives.
+flat pane_sea_1 15 4 4 3 pane_sea
+flat pane_sea_2 19 4 4 3 pane_sea
+stand pane_1 15 6 8 1 pane_8
+flat shine_1 15 7 4 3 sea_shine
+flat shine_2 19 7 4 3 sea_shine
+flat pane_sea_3 26 4 4 3 pane_sea
+flat pane_sea_4 30 4 4 3 pane_sea
+stand pane_2 26 6 8 1 pane_8
+flat shine_3 26 7 4 3 sea_shine
+flat shine_4 30 7 4 3 sea_shine
+flat pane_sea_5 11 6 4 3 pane_sea
+stand pane_3 11 8 4 1 pane_4
+flat shine_5 11 9 4 3 sea_shine
+flat pane_sea_6 34 6 4 3 pane_sea
+stand pane_4 34 8 4 1 pane_4
+flat shine_6 34 9 4 3 sea_shine
+flat pane_sea_7 7 8 4 3 pane_sea
+stand pane_5 7 10 4 1 pane_4
+flat shine_7 7 11 4 3 sea_shine
+flat pane_sea_8 38 8 4 3 pane_sea
+stand pane_6 38 10 4 1 pane_4
+flat shine_8 38 11 4 3 sea_shine
+glide fish_1 16 5 1 1 fish_sun_right 21 5 9 4
+glide fish_2 21 4 1 1 fish_moon_left 16 4 13 7
+glide fish_3 27 4 1 1 fish_moon_right 32 4 11 3
+glide fish_4 32 5 1 1 fish_sun_left 27 5 8 6
+glide fish_5 12 7 1 1 fish_moon_right 13 7 5 5
+glide fish_6 36 7 1 1 fish_sun_left 35 7 6 4
+look lagoon_window 15 6 8 1
+look second_window 26 6 8 1
+look sunken_boat 7 10 4 1
+stand porthole_1 5 14 2 1 porthole_small
+stand porthole_2 42 14 2 1 porthole_small
+prop step_for_small_feet 5 15 1 1 stool
+stand side_window_1 4 24 1 1 side_pane
+stand side_window_2 4 28 1 1 side_pane
+stand side_window_3 44 24 1 1 side_pane
+stand side_window_4 44 28 1 1 side_pane
+
+// Rails around the shaft, and the board in front of whoever comes out of the lift.
+prop map_of_the_ring 22 37 5 1 ring_map
+stand rail_1 27 37 3 1 rail
+stand rail_2 29 37 3 1 rail
+stand rail_end_1 32 37 1 1 rail_short
+stand rail_3 16 11 3 1 rail
+stand rail_4 19 11 3 1 rail
+stand rail_5 22 11 3 1 rail
+stand rail_6 25 11 3 1 rail
+stand rail_7 28 11 3 1 rail
+stand rail_8 29 11 3 1 rail
+stand rail_end_2 32 11 1 1 rail_short
+stand rail_side_1 10 23 1 1 rail_side
+stand rail_side_2 10 26 1 1 rail_side
+stand rail_side_3 10 29 1 1 rail_side
+stand rail_9 23 32 3 1 rail
+stand rail_10 26 32 3 1 rail
+stand rail_11 29 32 3 1 rail
+stand rail_12 32 32 3 1 rail
+stand rail_13 33 32 3 1 rail
+stand rail_end_3 36 32 1 1 rail_short
+stand rail_14 26 29 3 1 rail
+stand rail_15 29 29 3 1 rail
+stand rail_16 30 29 3 1 rail
+stand rail_end_4 33 29 1 1 rail_short
+flat lift 22 43 5 3 lift_platform
+prop bench_at_the_shaft 23 11 3 1 bench
+prop bench_below 29 38 3 1 bench
+prop sign_rest 9 19 2 1 board_rest
+prop sign_care 9 32 2 1 board_care
+prop sign_together 38 19 2 1 board_together
+prop sign_keep 38 32 2 1 board_keep
+prop drip_bucket 28 41 1 1 bucket
+flat wet_1 29 41 2 1 puddle
+flat wet_2 27 42 1 1 puddle_b
+flat wet_3 5 21 2 1 puddle
+flat wet_4 40 34 1 1 puddle_b
+prop tool_trunk 42 34 2 1 trunk
+prop lamp_3 13 42 1 1 post_lamp:dark if=!core_crownhaven_awake
+prop lamp_3 13 42 1 1 post_lamp:lit if=core_crownhaven_awake
+stand lamp_3_shine 13 42 1 1 post_lamp_light if=core_crownhaven_awake
+prop lamp_4 35 42 1 1 post_lamp:dark if=!core_crownhaven_awake
+prop lamp_4 35 42 1 1 post_lamp:lit if=core_crownhaven_awake
+stand lamp_4_shine 35 42 1 1 post_lamp_light if=core_crownhaven_awake
+prop lamp_5 10 11 1 1 post_lamp:dark if=!core_crownhaven_awake
+prop lamp_5 10 11 1 1 post_lamp:lit if=core_crownhaven_awake
+stand lamp_5_shine 10 11 1 1 post_lamp_light if=core_crownhaven_awake
+prop lamp_6 38 11 1 1 post_lamp:dark if=!core_crownhaven_awake
+prop lamp_6 38 11 1 1 post_lamp:lit if=core_crownhaven_awake
+stand lamp_6_shine 38 11 1 1 post_lamp_light if=core_crownhaven_awake
+
+// Lamps. The red ones turn calm when the core wakes.
+stand warning_1 12 36 1 1 warning_lamp:red if=!core_crownhaven_awake
+stand warning_1_shine 12 37 1 1 warning_light:red if=!core_crownhaven_awake
+stand warning_1 12 36 1 1 warning_lamp:calm if=core_crownhaven_awake
+stand warning_1_shine 12 37 1 1 warning_light:calm if=core_crownhaven_awake
+stand warning_2 20 36 1 1 warning_lamp:red if=!core_crownhaven_awake
+stand warning_2_shine 20 37 1 1 warning_light:red if=!core_crownhaven_awake
+stand warning_2 20 36 1 1 warning_lamp:calm if=core_crownhaven_awake
+stand warning_2_shine 20 37 1 1 warning_light:calm if=core_crownhaven_awake
+stand warning_3 21 28 1 1 warning_lamp:red if=!core_crownhaven_awake
+stand warning_3_shine 21 29 1 1 warning_light:red if=!core_crownhaven_awake
+stand warning_3 21 28 1 1 warning_lamp:calm if=core_crownhaven_awake
+stand warning_3_shine 21 29 1 1 warning_light:calm if=core_crownhaven_awake
+stand warning_4 27 28 1 1 warning_lamp:red if=!core_crownhaven_awake
+stand warning_4_shine 27 29 1 1 warning_light:red if=!core_crownhaven_awake
+stand warning_4 27 28 1 1 warning_lamp:calm if=core_crownhaven_awake
+stand warning_4_shine 27 29 1 1 warning_light:calm if=core_crownhaven_awake
+
+// The lagoon around the station.
+flat sand_1 1 3 6 4 sand_patch
+flat sand_2 42 1 6 4 sand_patch_b
+flat sand_3 1 41 6 4 sand_patch_b
+flat sand_4 41 43 6 4 sand_patch
+flat light_net_1 2 0 6 4 sun_net
+flat light_net_2 40 4 6 4 sun_net
+flat light_net_3 0 38 6 4 sun_net
+flat light_net_4 42 40 6 4 sun_net
+flat light_net_5 34 0 6 4 sun_net
+stand boat_below 2 6 5 1 sunk_boat
+stand reef_1 7 3 2 1 coral_fan
+stand reef_2 0 9 2 1 coral_tubes
+stand reef_3 44 4 3 1 coral_head
+stand reef_4 47 9 2 1 sea_rock
+stand reef_5 2 44 4 1 sea_rock_big
+stand reef_6 6 46 3 1 coral_head
+stand reef_7 0 39 2 1 sea_rock
+stand reef_8 43 46 4 1 sea_rock_big
+stand reef_9 40 47 2 1 coral_fan
+stand reef_10 46 41 2 1 coral_tubes
+stand grass_1 10 3 2 1 sea_grass
+stand grass_2 0 14 2 1 sea_grass
+stand grass_3 47 16 2 1 sea_grass
+stand grass_4 10 47 2 1 sea_grass
+stand grass_5 1 34 2 1 sea_grass
+stand grass_6 37 46 2 1 sea_grass
+stand grass_7 47 36 2 1 sea_grass
+glide ray_1 46 44 3 3 ray_up 46 0 38 9
+glide turtle_1 0 36 2 2 turtle_up 0 10 44 12
+glide shoal_1 0 1 3 2 shoal_right 17 1 14 6
+glide shoal_3 46 0 3 2 shoal_left 29 0 15 9
+glide shoal_2 17 47 3 2 shoal_left 0 47 15 8

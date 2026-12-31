@@ -13,6 +13,7 @@ shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
 shader_parameter/night = 0.0
+shader_parameter/dusk = 0.0
 
 [node name="JensStudy" type="Node2D"]
 texture_filter = 1
@@ -295,6 +296,7 @@ script = ExtResource("5")
 id = "weed_art"
 kind = "flat"
 area = Rect2i(9, 1, 1, 2)
+condition = "used:jen_packed"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -575,6 +577,7 @@ script = ExtResource("5")
 id = "weed"
 kind = "look"
 area = Rect2i(9, 2, 1, 1)
+condition = "used:jen_packed"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

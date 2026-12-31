@@ -18,6 +18,7 @@ shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
 shader_parameter/night = 0.0
+shader_parameter/dusk = 0.0
 
 [node name="KingsreachHarbor" type="Node2D"]
 texture_filter = 1
@@ -2951,7 +2952,7 @@ script = ExtResource("10")
 id = "levis_rowboat"
 kind = "prop"
 area = Rect2i(14, 13, 3, 2)
-condition = "levi_joined"
+condition = "crownhaven_reached"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

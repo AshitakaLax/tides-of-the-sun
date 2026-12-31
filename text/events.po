@@ -7,6 +7,1536 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "b11_arrival.1"
+msgstr "*Honey-colored stone, red roofs, blue banners, and flowers hanging over every wall like washing. A stair goes up through the middle of it all, to a palace.*"
+
+msgid "b11_arrival.2"
+msgstr "It's got a *front door!* The *palace* has! It's just standing *open!*"
+
+msgid "b11_arrival.3"
+msgstr "It's always open. No lock on it. They're very proud of that."
+
+msgid "b11_arrival.4"
+msgstr "Half of the lamps are out. And look at the guards. There's one on every stair, and not one of them is moving."
+
+msgid "b11_arrival.5"
+msgstr "*Sophie watches the nearest guard for a while. Then she sits down next to him, so that there are two of them.*"
+
+msgid "b11_arrival.6"
+msgstr "*Champ's ears go up. He looks at the water. Somebody out there is singing.*"
+
+msgid "b11_arrival.7"
+msgstr "\"Oh, the sea is wide and the sea is blue...\""
+
+msgid "b11_arrival.8"
+msgstr "\"...and the sea is wet, and *I* am too!\""
+
+msgid "b11_arrival.9"
+msgstr "He rhymed \"blue\" with \"too\"! That's a *real* one!"
+
+msgid "b11_arrival.10"
+msgstr "Does he know that he's got a whole crab in his hair?"
+
+msgid "b11_arrival.11"
+msgstr "*He is very large, very sunburned, and somebody has patched his coat with a piece of sail. He sets down an anchor as if it were a walking stick.*"
+
+msgid "b11_arrival.12"
+msgstr "Prince Levi of Crownhaven, at your service, and, I'm told, slightly in your way."
+
+msgid "b11_arrival.13"
+msgstr "A *PRINCE!*"
+
+msgid "b11_arrival.14"
+msgstr "The one and only. My parents stopped after me. They said that they'd got the idea."
+
+msgid "b11_arrival.15"
+msgstr "Is that your ship? She came over the *reef*. Nothing comes over that reef! Here, give me those bags. All of them. And the small one with the spots."
+
+msgid "b11_arrival.16"
+msgstr "I'm not a *bag!*"
+
+msgid "b11_arrival.17"
+msgstr "My mistake! You're beautifully packed."
+
+msgid "b11_arrival.18"
+msgstr "You've rowed all this way by yourself, sir?"
+
+msgid "b11_arrival.19"
+msgstr "Only the last eleven miles."
+
+msgid "b11_arrival.20"
+msgstr "It's *him!* It's the Prince! Three cheers! He's come *home!*"
+
+msgid "b11_arrival.21"
+msgstr "*All along the quay people wave their caps. He waves back with both arms. When he turns round again, he looks as though he would rather they had not.*"
+
+msgid "b11_arrival.22"
+msgstr "I had a ship. A year ago. They gave me a ship and thirty sailors, and a band played."
+
+msgid "b11_arrival.23"
+msgstr "What happened?"
+
+msgid "b11_arrival.24"
+msgstr "Reef-stalkers, off the south shelf. They took the keel out of her. I got the crew ashore on Little Tern, every one of them, and somebody had to go for help. So."
+
+msgid "b11_arrival.25"
+msgstr "All thirty?"
+
+msgid "b11_arrival.26"
+msgstr "I counted them. I counted them *twice*. Thirty."
+
+msgid "b11_arrival.27"
+msgstr "*Ellie looks at Corin, and Corin looks at the water. \"All thirty,\" he says, to nobody.*"
+
+msgid "b11_arrival.28"
+msgstr "Well! There's a King up there who's owed an explanation. You look like people who want to see a King. Everybody who comes here with a dog that size wants to see a King."
+
+msgid "b11_arrival.29"
+msgstr "There's a machine down under your island. It's drinking the light. We've found three of them."
+
+msgid "b11_arrival.30"
+msgstr "...Then you'd better come up right behind me. It's sixty-eight steps. Mind the eighth one, it's got a dip in it."
+
+msgid "b11_arrival.31"
+msgstr "He took the bags. He actually took *all* the bags."
+
+msgid "b11_arrival.32"
+msgstr "*Caelen looks at his empty hands. It is not a feeling that he knows.*"
+
+msgid "b11_city.1"
+msgstr "*The grand stair climbs through four terraces. On two of them the crystal lamps are dark. Somebody has put a candle on every step, and somebody else is going up and down with a bucket, in case.*"
+
+msgid "b11_city.2"
+msgstr "Sixty-eight steps. Who builds *sixty-eight* steps and no slide?"
+
+msgid "b11_city.3"
+msgstr "The palace is at the top. Come on."
+
+msgid "b11_throne.1"
+msgstr "*There are no thrones in the throne room. There are two plain wooden chairs, close enough together to hold hands.*"
+
+msgid "b11_throne.2"
+msgstr "Is that my boy? Come closer, I only see the outline."
+
+msgid "b11_throne.3"
+msgstr "It's a *good* outline."
+
+msgid "b11_throne.4"
+msgstr "I lost her, Father. The *Seraphine*. I lost your ship."
+
+msgid "b11_throne.5"
+msgstr "You lost a ship. I've lost four. Sit down, eat something."
+
+msgid "b11_throne.6"
+msgstr "And the thirty?"
+
+msgid "b11_throne.7"
+msgstr "Ashore. All of them. There's a ferry gone out for them, I asked at the..."
+
+msgid "b11_throne.8"
+msgstr "Then what was it that you came to be sorry for?"
+
+msgid "b11_throne.9"
+msgstr "*Levi opens his mouth. He has rowed eleven miles with a speech ready, and now there does not seem to be a place to put it.*"
+
+msgid "b11_throne.10"
+msgstr "He has his whole face burned off, Alaric. He looks like a boiled..."
+
+msgid "b11_throne.11"
+msgstr "*The Queen stops. It is not as if she had been interrupted. It is as if there had been nothing more to say, ever.*"
+
+msgid "b11_throne.12"
+msgstr "...Like a boiled what? Mother?"
+
+msgid "b11_throne.13"
+msgstr "As you like."
+
+msgid "b11_throne.14"
+msgstr "Ah. It's her hour, then. It'll be mine by four o'clock. We take turns. It's quite fair."
+
+msgid "b11_throne.15"
+msgstr "Come here, my dear. I have your hand. I'm just on this side of it."
+
+msgid "b11_throne.16"
+msgstr "*How long?*"
+
+msgid "b11_throne.17"
+msgstr "Since the spring. We didn't write it to you. Your mother said that you'd only turn the ship round."
+
+msgid "b11_throne.18"
+msgstr "Of *course* I'd have turned the..."
+
+msgid "b11_throne.19"
+msgstr "*Something groans, high up in the stone. The crystal lamps go out, all of them at once, and come on again half as bright.*"
+
+msgid "b11_throne.20"
+msgstr "It's the core. The whole island's leaning on it! *Everybody away from the...*"
+
+msgid "b11_throne.21"
+msgstr "*Nobody has time to be frightened. There is a pillar as thick as an oak. It was falling. It has stopped, because a man is standing under it with his arms up.*"
+
+msgid "b11_throne.22"
+msgstr "Is everybody... out? I'd like... everybody... to be *out*..."
+
+msgid "b11_throne.23"
+msgstr "*Below the pillar there is a small table, with a lamp on it, and at the table somebody is writing.*"
+
+msgid "b11_throne.24"
+msgstr "\"...and will therefore fail at the third pillar from the east, on or about...\" Hm. \"On or about *now*.\""
+
+msgid "b11_throne.25"
+msgstr "*She puts a full stop. She blots it. Then she picks up her lamp, her staff and her book, and walks out from under eleven tons of marble without hurrying at all.*"
+
+msgid "b11_throne.26"
+msgstr "Thank you. You may put it down. *Left* of the rug, please, it's three hundred years old."
+
+msgid "b11_throne.27"
+msgstr "..."
+
+msgid "b11_throne.28"
+msgstr "*The Prince of Crownhaven has just forgotten every word he knows. There were quite a lot of them, and one can see them go.*"
+
+msgid "b11_throne.29"
+msgstr "Oh, *no*. Oh, that's *wonderful*."
+
+msgid "b11_throne.30"
+msgstr "*Ssssh!* Nobody move! Nobody *breathe!*"
+
+msgid "b11_throne.31"
+msgstr "*He looks at the floor. In the rubble a small pink flower has been growing in a crack, for longer than anybody noticed. He picks it up. He holds it out.*"
+
+msgid "b11_throne.32"
+msgstr "Prince. I'm. Levi. That's a. For you. It was on the floor."
+
+msgid "b11_throne.33"
+msgstr "*In Kingsreach, where flowers are used as letters, this one means* I saw you first."
+
+msgid "b11_throne.34"
+msgstr "Prince Levi."
+
+msgid "b11_throne.35"
+msgstr "*She does not look up. She is writing the date.*"
+
+msgid "b11_throne.36"
+msgstr "You rhymed \"anchor\" with \"anchor\" in your letter of the third of June."
+
+msgid "b11_throne.37"
+msgstr "You've... read..."
+
+msgid "b11_throne.38"
+msgstr "All of them. Aloud. Your father's eyes are weak, and the post is part of my duties. There were forty-one."
+
+msgid "b11_throne.39"
+msgstr "Even the one with the... the *whale* song?"
+
+msgid "b11_throne.40"
+msgstr "I did the voices."
+
+msgid "b11_throne.41"
+msgstr "*Jen* is the name. Adviser to the throne. And this is a weed. I'm keeping it."
+
+msgid "b11_throne.42"
+msgstr "She reads them beautifully. The harbor-master comes in specially."
+
+msgid "b11_throne.43"
+msgstr "Are you a *wizard?*"
+
+msgid "b11_throne.44"
+msgstr "I am a scholar. It's the same thing, with footnotes."
+
+msgid "b11_plan.1"
+msgstr "I have warned this court for eight months that the core is being drained. It lies in a vault under the Causeway. It can only be reached with a ship that comes over the reef, or by somebody who can read the locks and somebody who can lift them."
+
+msgid "b11_plan.2"
+msgstr "This morning I had one half of one of those. Now I appear to have all of it. I dislike coincidences. I am prepared to make an exception."
+
+msgid "b11_plan.3"
+msgstr "It's a siphon. We've broken three of them. There's a clamp on the core, and it bites, and... there's always something guarding it."
+
+msgid "b11_plan.4"
+msgstr "And after that everybody wakes up. Everybody has, so far."
+
+msgid "b11_plan.5"
+msgstr "*Everybody?*"
+
+msgid "b11_plan.6"
+msgstr "It was my foster-gran, the first time. She told me that I hadn't eaten."
+
+msgid "b11_plan.7"
+msgstr "Then I'm coming. I can't read a lock. I can't steer, either, as it turns out. But if there's a door down there that's too heavy, I'd like it to be me."
+
+msgid "b11_plan.8"
+msgstr "As you like."
+
+msgid "b11_plan.9"
+msgstr "...She'd have said that anyway. She'd have said it *louder*."
+
+msgid "b11_plan.10"
+msgstr "*Levi* has joined the crew. His *Heavy Lift* raises what even Sophie cannot push."
+
+msgid "b11_plan.11"
+msgstr "And I shall come because the locks are four hundred years old, and none of you would close them properly behind you."
+
+msgid "b11_plan.12"
+msgstr "*Jen* has joined the crew. She *decodes* the signs of the old world."
+
+msgid "b11_plan.13"
+msgstr "I need one bag from my study in Glasswater, and it's on the way. Along the Causeway. It's a mile. I shall need nobody's arm."
+
+msgid "b11_plan.14"
+msgstr "I have *two!*"
+
+msgid "b11_plan.15"
+msgstr "So I had read."
+
+msgid "b11_blank_hour.1"
+msgstr "*The others are packing. It is four o'clock. The Queen has woken up in the middle of a word and gone to shout at somebody about scaffolding, and now it is the King's hour.*"
+
+msgid "b11_blank_hour.2"
+msgstr "..."
+
+msgid "b11_blank_hour.3"
+msgstr "*Caelen was only bringing up the bags. He looks at the old man on the chair, with his spectacles crooked and his hands open. He puts the bags down.*"
+
+msgid "b11_blank_hour.4"
+msgstr "I'll just sit here, sir. If it's all the same to you. You don't have to say anything."
+
+msgid "b11_blank_hour.5"
+msgstr "*He takes one of the hands, and holds it. He straightens the spectacles. He talks a little, about bread, and about a bell at home that is always two minutes late.*"
+
+msgid "b11_blank_hour.6"
+msgstr "...two minutes? I'd have it seen to."
+
+msgid "b11_blank_hour.7"
+msgstr "Oh! No, we like it, sir. It gives everybody two minutes."
+
+msgid "b11_blank_hour.8"
+msgstr "Were you here all the time?"
+
+msgid "b11_blank_hour.9"
+msgstr "I didn't want you to wake up by yourself. It seemed a bit of a lonely way to do it."
+
+msgid "b11_blank_hour.10"
+msgstr "*The King does not see much. He looks at Caelen's outline for a long while, as if he meant to remember it.*"
+
+msgid "b11_blank_hour.11"
+msgstr "The guard on the third terrace has let the way to the *Causeway* go. Glasswater lies at its other end."
+
+msgid "b11_causeway.1"
+msgstr "*White arches, a mile of them, straight across the bluest water in the world. A tram hangs on its cable halfway over, and does not go anywhere. Somebody is asleep in it.*"
+
+msgid "b11_causeway.2"
+msgstr "The Causeway! I learned to walk on it! I learned to *fall* on it!"
+
+msgid "b11_causeway.3"
+msgstr "It was built four hundred years ago, for carriages. Since then the two cities have agreed about it on one occasion. That was a Thursday."
+
+msgid "b11_lift.1"
+msgstr "*A pillar has come down right across the road. It would take a prince to move it.*"
+
+msgid "b11_lift.2"
+msgstr "Well, that's *that*. That's a whole *pillar*."
+
+msgid "b11_lift.3"
+msgstr "Excuse me. Mind your toes!"
+
+msgid "b11_lift.4"
+msgstr "Sophie and I could take the other..."
+
+msgid "b11_lift.5"
+msgstr "Little brother, watch. It isn't the arms. Everybody thinks it's the arms. It's the *legs*. You don't pick it up. You stand up, and it happens to be on you."
+
+msgid "b11_lift.6"
+msgstr "*It goes up slowly, and then it stands. It has not stood for thirty years. A gull lands on top of it at once, as if it had been waiting for this.*"
+
+msgid "b11_lift.7"
+msgstr "Did you see that? Jen, did you *see* that?"
+
+msgid "b11_lift.8"
+msgstr "I was looking at the tram."
+
+msgid "b11_lift.9"
+msgstr "*She was not looking at the tram.*"
+
+msgid "b11_lift.10"
+msgstr "*Heavy Lift*: Levi raises pillars, gates and boulders that nobody else can move. Walk up to them and press *confirm*."
+
+msgid "b11_hatch_first.1"
+msgstr "*A round door of brass and stone lies in the middle of the pier, wider than a cart. Old signs run around its edge.*"
+
+msgid "b11_hatch_first.2"
+msgstr "This is it. \"Go down only in company.\" It's a sensible door. I want my notes before I say another word to it."
+
+msgid "b11_hatch_first.3"
+msgstr "Jen's study is in *Glasswater*, at the east end of the Causeway."
+
+msgid "b11_glasswater.1"
+msgstr "*Domes of green glass stand over the water on short legs. Half of them are dark. In the other half people are working by the light of any lamp that they could find, and one of them is on fire. There is applause.*"
+
+msgid "b11_glasswater.2"
+msgstr "They *clapped!* He set fire to his own *hat* and they *clapped!*"
+
+msgid "b11_glasswater.3"
+msgstr "It failed in a new way. That is worth clapping for. If there is smoke, there is also cake."
+
+msgid "b11_glasswater.4"
+msgstr "My study is the quiet one. You'll know it. It has a doormat, and the doormat is straight."
+
+msgid "b11_study.1"
+msgstr "*Every book stands exactly at the edge of its shelf. The pencils lie in order of length. The bed has not been slept in for some time.*"
+
+msgid "b11_study.2"
+msgstr "It's so *tidy*. I'm afraid to have elbows."
+
+msgid "b11_study.3"
+msgstr "*There is one drawer that does not close. It is full to the top, and something is sticking out of it.*"
+
+msgid "b11_study.4"
+msgstr "What's in *that* one?"
+
+msgid "b11_study.5"
+msgstr "Correspondence."
+
+msgid "b11_study.6"
+msgstr "*Jen packs one bag. It takes her four minutes, and nothing in it rattles. Then she stands at the drawer, with her back to everybody.*"
+
+msgid "b11_study.7"
+msgstr "*She takes out one letter. She does not need to look for it. She looks at it, puts it between two pages of her spellbook, and shuts the book.*"
+
+msgid "b11_study.8"
+msgstr "*The date on it was the third of June.*"
+
+msgid "b11_study.9"
+msgstr "Anything heavy? I could carry something heavy. I could carry the *desk*."
+
+msgid "b11_study.10"
+msgstr "The bag, thank you. You may carry it in front of you, where I can see it."
+
+msgid "b11_study.11"
+msgstr "*There is a small pink flower in the window now, in a laboratory glass. A label hangs on it. \"Weed,\" it says.*"
+
+msgid "b11_study.12"
+msgstr "And now down there."
+
+msgid "b13_evening.1"
+msgstr "*It is late. In the back room eight of them are asleep in a row, under blankets that smell of soup. The ninth bed has not been slept in.*"
+
+msgid "b13_evening.2"
+msgstr "*He does not make a sound. He is good at that. He takes a purse out from under his coat. It is heavy. He has never spent any of it.*"
+
+msgid "b13_evening.3"
+msgstr "*Varek.*"
+
+msgid "b13_evening.4"
+msgstr "Three months. Which ships come in, which ships go out. Easy money. Never asked whose it was, did you? ...*Did* you?"
+
+msgid "b13_evening.5"
+msgstr "*There are the letters, folded small, from the man with the lantern. The last one says where to go, if ever he had something to say that would not wait. \"Glasswater. The workshop with no name.\"*"
+
+msgid "b13_evening.6"
+msgstr "Right. He can have it back."
+
+msgid "b13_evening.7"
+msgstr "*Glasswater, long after midnight. The floors are lit from below. There is no one about, or hardly anyone. Far out, at the end of the last pier, there is one red window.*"
+
+msgid "b13_evening.8"
+msgstr "Give the money back."
+
+msgid "b13_osei.1"
+msgstr "You look like a lad who's skipped supper. It's on the stove. No charge."
+
+msgid "b13_osei.2"
+msgstr "I've had supper."
+
+msgid "b13_osei.3"
+msgstr "Then you look like a lad who could do with two."
+
+msgid "b13_osei.4"
+msgstr "It'll still be warm when you come back. I'll see to it."
+
+msgid "b13_unit_nine.1"
+msgstr "Tea. In. Nine. Minutes."
+
+msgid "b13_unit_nine.2"
+msgstr "I haven't got nine minutes."
+
+msgid "b13_unit_nine.3"
+msgstr "...Tea. *Now*."
+
+msgid "b13_unit_nine.4"
+msgstr "*It has never done that before. The cup is much too full. It holds it out in both hands, and does not spill any.*"
+
+msgid "b13_unit_nine.5"
+msgstr "It. Was. No. Trouble."
+
+msgid "b13_abernathy.1"
+msgstr "Ah! You must be the... no, don't tell me... the *pilot*. That was *you*, coming in over the reef. I watched it all through the wrong end of my telescope. Beautiful. Tiny, but beautiful."
+
+msgid "b13_abernathy.2"
+msgstr "Take my other hat. It's cold by the water. I've been wondering for years what it was for."
+
+msgid "b13_abernathy.3"
+msgstr "I couldn't, sir. I might not... I'd forget to bring it back."
+
+msgid "b13_abernathy.4"
+msgstr "My dear boy, so would I."
+
+msgid "b13_pim.1"
+msgstr "Oh! Hello! Can't you sleep either? Nobody can sleep! It's *wonderful!* Somebody told me that you hold things steady. Jen said it. She never says that about *anybody*."
+
+msgid "b13_pim.2"
+msgstr "She said that?"
+
+msgid "b13_pim.3"
+msgstr "She said \"Corin has steady hands.\" And then she wrote it *down*."
+
+msgid "b13_pim.4"
+msgstr "She wrote it down with a *date*."
+
+msgid "b13_vesper.1"
+msgstr "You're up late. Mind yourself out there, one of my beacons has gone walking again. There's nobody on that pier."
+
+msgid "b13_vesper.2"
+msgstr "I like piers."
+
+msgid "b13_vesper.3"
+msgstr "Then take the lantern off the hook. You don't have to bring it back. It's only so that somebody can see you."
+
+msgid "b13_vesper.4"
+msgstr "Go on. I'll be up. I'm always up."
+
+msgid "b13_tinkerer.1"
+msgstr "Evening! Is that your ship, with the paddles? My little girl waved at it from the roof, and somebody waved back. She's told *everyone*."
+
+msgid "b13_tinkerer.2"
+msgstr "That was the dog."
+
+msgid "b13_tinkerer.3"
+msgstr "She'll like that even better."
+
+msgid "b13_study_shut.1"
+msgstr "*Jen's study. The doormat is straight. He steps over it.*"
+
+msgid "b13_purse.1"
+msgstr "*One red window, at the very end.*"
+
+msgid "b13_wrong_way.1"
+msgstr "No. It'll only be heavier tomorrow."
+
+msgid "b13_workshop.1"
+msgstr "*Dust. A cold stove. Hooks along the wall, with the shapes of tools behind them. Nobody has worked here since the spring.*"
+
+msgid "b13_workshop.2"
+msgstr "*On a crate stands a harbor beacon, the kind that says: here is the way in. It ought to be white. It is burning red, and it hums.*"
+
+msgid "b13_leave.1"
+msgstr "*He has the door handle in his hand already. The purse pulls at his belt.*"
+
+msgid "b13_beacon.1"
+msgstr "I don't know if you can hear me with this thing."
+
+msgid "b13_beacon.2"
+msgstr "I know who you are now. I know what they're for. I've *seen* them. The people. My... my friend's street."
+
+msgid "b13_beacon.3"
+msgstr "*The purse hits the floor. It breaks open, and the coins roll away in all directions, and lie down, one after the other.*"
+
+msgid "b13_beacon.4"
+msgstr "There. That's all of it. I never spent any."
+
+msgid "b13_beacon.5"
+msgstr "I'm done. Find someone else."
+
+msgid "b13_beacon.6"
+msgstr "*The beacon hums. It is not loud. It has a rise in it, and a fall, like somebody talking in the next room.*"
+
+msgid "b13_beacon.7"
+msgstr "How do you know that name?"
+
+msgid "b13_beacon.8"
+msgstr "*The light goes a little darker, and a little brighter. It takes its time.*"
+
+msgid "b13_beacon.9"
+msgstr "...He had a choice. He could have stayed."
+
+msgid "b13_beacon.10"
+msgstr "*It is a long time before anything else happens. The coins lie on the floor, and every one of them has a small red light in it.*"
+
+msgid "b13_beacon.11"
+msgstr "She was how old?"
+
+msgid "b13_jen.1"
+msgstr "*A door shuts, softly. He stands on the pier for a while with his hands empty.*"
+
+msgid "b13_jen.2"
+msgstr "*He goes back the way he came. There is no clinking any more.*"
+
+msgid "b13_jen.3"
+msgstr "..."
+
+msgid "b13_jen.4"
+msgstr "*Jen had come back for her notes. She has them under her arm. She is standing where the light from below does not reach, and she has seen him come out.*"
+
+msgid "b13_jen.5"
+msgstr "Corin?"
+
+msgid "b13_jen.6"
+msgstr "*She does not say it loudly enough.*"
+
+msgid "b13_jen.7"
+msgstr "Jen saw somebody come out of the farthest workshop. There is still a red light in it."
+
+msgid "b13_jen_window.1"
+msgstr "*The door is not locked. In Glasswater nobody locks a door that has nothing behind it.*"
+
+msgid "b13_jen_window.2"
+msgstr "That is one of Vesper's. It ought to be on a shelf."
+
+msgid "b13_jen_window.3"
+msgstr "*As she puts out her hand, it goes out. Not like a lamp that has burned down. Like somebody closing an eye.*"
+
+msgid "b13_jen_window.4"
+msgstr "*On the floor lie a great many coins.*"
+
+msgid "b13_jen_window.5"
+msgstr "I do not know what I have just seen."
+
+msgid "b13_jen_window.6"
+msgstr "...I should not say anything until I do."
+
+msgid "b13_jen_window.7"
+msgstr "*She writes it down, with the date. Then she looks at the page for a long time, and shuts the book.*"
+
+msgid "b13_morning.1"
+msgstr "Morning! Porridge, eggs, and an apology for the eggs. Somebody's washed up all my plates."
+
+msgid "b13_morning.2"
+msgstr "Couldn't sleep."
+
+msgid "b13_morning.3"
+msgstr "*Corin makes a joke about the porridge. It is a good one. Everybody laughs, and Jen, too, a moment after the others.*"
+
+msgid "b13_morning.4"
+msgstr "The wind's gone round! Can you hear it?"
+
+msgid "b13_morning.5"
+msgstr "The wind is good. The *Windrunner* is ready to go on, whenever you are."
+
+msgid "letter_royal_harbor.1"
+msgstr "\"Dear Papa Joss. Now there are nine of us. There's a prince, and he carried me by mistake. And there's a wizard, but she says she isn't, she's a scholar, that's a wizard with footnotes.\""
+
+msgid "letter_royal_harbor.2"
+msgstr "\"I asked her thirty-one whys, and she did *all* of them. Is it all right if I keep her?\""
+
+msgid "letter_royal_harbor.3"
+msgstr "I have no objection. You have spelled \"scholar\" with a K."
+
+msgid "letter_royal_harbor.4"
+msgstr "It's got *Kate* in it that way!"
+
+msgid "letter_royal_harbor.5"
+msgstr "*Down it goes. Jen has bought the stamp. It has the King on it, looking at something slightly to the left.*"
+
+msgid "post_box_harbor.1"
+msgstr "*The royal post. The motto on it says \"Sooner or later\".*"
+
+msgid "shanty_ask.1"
+msgstr "Ah. Levi. Everybody. How is the... weather?"
+
+msgid "shanty_ask.2"
+msgstr "*(I need a word with you. In the sitting room. Walk as if you were looking for a hat.)*"
+
+msgid "shanty_ask.3"
+msgstr "He's going to ask you for something, and I'm not to know. I'll be next door, not knowing."
+
+msgid "shanty_ask.4"
+msgstr "*The King is already on his way, very quietly, into a chair.*"
+
+msgid "shanty_ask.5"
+msgstr "Look for a hat"
+
+msgid "shanty_ask.6"
+msgstr "Another time"
+
+msgid "shanty_whisper.1"
+msgstr "*A sitting room, full to the ceiling. Behind a thin wall, with the door ajar, somebody turns a page.*"
+
+msgid "shanty_whisper.2"
+msgstr "There was a song. I used to sing it to your mother, when I still had the breath and she still had the patience. I had it put on a cylinder, once."
+
+msgid "shanty_whisper.3"
+msgstr "They took the cylinders to the museum when I couldn't read the labels any more. I should like to have it back. It's forty years, on Friday."
+
+msgid "shanty_whisper.4"
+msgstr "She mustn't hear a word of this."
+
+msgid "shanty_whisper.5"
+msgstr "*(through the wall)* I can't hear a word of this!"
+
+msgid "shanty_whisper.6"
+msgstr "...Good."
+
+msgid "shanty_whisper.7"
+msgstr "A *shanty!* A lost shanty! Father, I was *born* for this!"
+
+msgid "shanty_whisper.8"
+msgstr "There are twelve cylinders in the sound archive. I made the catalog. The labels say \"Speech\", from one to twelve."
+
+msgid "shanty_whisper.9"
+msgstr "I was told that they'd put it somewhere *safe*."
+
+msgid "shanty_whisper.10"
+msgstr "*(through the wall)* And tell them about the drones!"
+
+msgid "shanty_whisper.11"
+msgstr "The museum has drones. They haven't quite noticed that it's all over. They're guarding everything, from everybody. Poor Pell sleeps in the cloakroom."
+
+msgid "shanty_king_waits.1"
+msgstr "*(Have you got it?)*"
+
+msgid "shanty_king_waits.2"
+msgstr "Got what?"
+
+msgid "shanty_king_waits.3"
+msgstr "The weather, my dear."
+
+msgid "shanty_pell.1"
+msgstr "You're going *in* there? Bless you. Oh, bless you. Mind the ships in bottles. Mind the crowns. Mind the... mind *everything*, please."
+
+msgid "shanty_pell.2"
+msgstr "There are two glass cases in every gallery, right in the middle. They're four hundred years old. If somebody could move them *first*..."
+
+msgid "shanty_pell.3"
+msgstr "Somebody could."
+
+msgid "shanty_pell.4"
+msgstr "Let Levi carry the glass cases out of the way before you go near the drones. Every one that is saved is worth *50 marks* to the museum."
+
+msgid "shanty_pell.5"
+msgstr "Three galleries. Six cases. I can hear them *humming* in there."
+
+msgid "museum_carry.1"
+msgstr "*Levi puts his arms around four hundred years of glass, and breathes in, and carries it to the alcove like somebody else's baby.*"
+
+msgid "museum_carry.2"
+msgstr "You *can* be careful."
+
+msgid "museum_carry.3"
+msgstr "It's all I'm ever being."
+
+msgid "museum_carry.4"
+msgstr "*Levi carries the glass case to the alcove, on tiptoe. Nothing in it rattles.*"
+
+msgid "museum_drones_1.1"
+msgstr "*Two drones and a wisp of living glass turn round and round among ships in bottles. \"PLEASE DO NOT TOUCH,\" says one of them, and unfolds something sharp.*"
+
+msgid "museum_drones_1.2"
+msgstr "*There is a good deal of glass on the floor. A very small ship is lying on its side in the middle of it, with all sails set.*"
+
+msgid "museum_drones_2.1"
+msgstr "*\"THESE CROWNS ARE TOO SMALL FOR YOU,\" says a drone. It does not say it unkindly. Then it opens its shutters.*"
+
+msgid "museum_drones_3.1"
+msgstr "*Under the flying machines that did not, two machines are flying that do. \"THE MUSEUM IS CLOSED,\" they say. \"IT HAS ALWAYS BEEN CLOSED.\"*"
+
+msgid "museum_quiet.1"
+msgstr "*It is quiet in this gallery now. One can hear the others.*"
+
+msgid "museum_quiet.2"
+msgstr "*The last drone sinks to the floor and folds itself up, like a very tired umbrella. For the first time since spring one can hear the clocks.*"
+
+msgid "museum_quiet.3"
+msgstr "*At the back of the museum a door has come unlocked. Behind it somebody is making a speech. Several people are.*"
+
+msgid "shanty_archive.1"
+msgstr "Twelve cylinders, and they are all talking. They do that. Nobody has ever found out how to stop them."
+
+msgid "shanty_archive.2"
+msgstr "Then how do we find the right one?"
+
+msgid "shanty_archive.3"
+msgstr "One *listens*, Prince Levi. I realize that it will be a new experience."
+
+msgid "shanty_archive.4"
+msgstr "Eleven of the cylinders are speeches. Walk up close to each, listen, and take the one that is *singing*."
+
+msgid "cylinder_1.1"
+msgstr "*\"...and so, my lords, I come to the second part of my remarks upon the subject of* drains*...\"*"
+
+msgid "cylinder_2.1"
+msgstr "*\"...I shall be brief. In the year when my grandfather was born...\"*"
+
+msgid "cylinder_2.2"
+msgstr "That's *never* brief."
+
+msgid "cylinder_3.1"
+msgstr "*\"...herring. Herring, gentlemen! What would we be* without *herring?\"*"
+
+msgid "cylinder_4.1"
+msgstr "*\"...is this thing on? Is it... Hello? Tell me when it's... Oh. It's been on. Oh dear.\"*"
+
+msgid "cylinder_5.1"
+msgstr "*\"...I declare this bridge open. ...I declare this bridge* open*. ...Would somebody please open the bridge.\"*"
+
+msgid "cylinder_6.1"
+msgstr "*\"...both cities agree that the fare for a child, or a goose, shall be one half...\"*"
+
+msgid "cylinder_6.2"
+msgstr "Which half of the goose?"
+
+msgid "cylinder_7.1"
+msgstr "*\"...first, thanks. Second, further thanks. Third...\" It goes on like that.*"
+
+msgid "cylinder_8.1"
+msgstr "*\"...some will say that a hat is only a hat. To them I say...\"*"
+
+msgid "cylinder_8.2"
+msgstr "*Sophie has fallen asleep on her feet.*"
+
+msgid "cylinder_9.1"
+msgstr "*Behind the crackling a concertina breathes in. Then a voice begins to hum, young and a little hoarse, and quite close.*"
+
+msgid "cylinder_9.2"
+msgstr "That's my *father*."
+
+msgid "cylinder_9.3"
+msgstr "*He takes it off its stand with both hands.*"
+
+msgid "cylinder_9.4"
+msgstr "We ought to make sure that it works. Before we give it back. It would be... it would be *irresponsible* not to."
+
+msgid "cylinder_9.5"
+msgstr "Would it."
+
+msgid "cylinder_9.6"
+msgstr "In the garden. By the bandstand. It'll be evening soon. The acoustics are... There are *acoustics*."
+
+msgid "cylinder_9.7"
+msgstr "*(The official cheering club will be behind the hedge. Bring biscuits.)*"
+
+msgid "cylinder_9_gone.1"
+msgstr "*An empty stand. The label says \"Speech, nine\".*"
+
+msgid "cylinder_10.1"
+msgstr "*\"...and if there is anybody here who objects...\" A long silence. \"...Mother, please sit down.\"*"
+
+msgid "cylinder_11.1"
+msgstr "*\"...order! Order! I will have* order*...\" In the background somebody laughs. It sounds a good deal like the Queen.*"
+
+msgid "cylinder_12.1"
+msgstr "*\"...and in conclusion...\" It has been concluding for sixty years.*"
+
+msgid "shanty_sunset.1"
+msgstr "*The stones have turned the color of honey, and the sea has turned the color of the stones. The band has gone home for its supper. There is nobody here.*"
+
+msgid "shanty_sunset.2"
+msgstr "*There are seven people behind the hedge. Two of them are dogs.*"
+
+msgid "shanty_sunset.3"
+msgstr "So this is the garden. It's got... roses."
+
+msgid "shanty_sunset.4"
+msgstr "I had noticed the roses."
+
+msgid "shanty_sunset.5"
+msgstr "He used to sing it when he thought that I was asleep. I never knew that it had words."
+
+msgid "shanty_sunset.6"
+msgstr "*\"Leave a light on the water, love, leave a light on the stair...\"*"
+
+msgid "shanty_sunset.7"
+msgstr "*\"I don't know when I'm coming, love, but I'm coming from out there.\"*"
+
+msgid "shanty_sunset.8"
+msgstr "This cylinder is thirty-eight years old. It was played every day for twenty of them. The wax ought to be as smooth as a plate."
+
+msgid "shanty_sunset.9"
+msgstr "He was always very careful with..."
+
+msgid "shanty_sunset.10"
+msgstr "No. It isn't that. There is not one scratch on the voice. The labels have faded, and the horn has rusted through, and *that* has not changed at all."
+
+msgid "shanty_sunset.11"
+msgstr "A voice that has been given freely does not seem to wear out."
+
+msgid "shanty_sunset.12"
+msgstr "*She takes out her notebook, to write it down. Then she does not do it.*"
+
+msgid "shanty_sunset.13"
+msgstr "...Would you hum the chorus again? I should like to be sure of the interval."
+
+msgid "shanty_sunset.14"
+msgstr "*He hums it. He does not perform it, and he does not flex anything. He only hums, rather quietly, a little flat.*"
+
+msgid "shanty_sunset.15"
+msgstr "Yes. That was the interval."
+
+msgid "shanty_sunset.16"
+msgstr "*From the hedge comes the sound of somebody being sat on by a large dog, so that they do not cheer.*"
+
+msgid "garden_bench.1"
+msgstr "*A bench with a view of both cities at once. Two people have worn two hollows into it. They are close together.*"
+
+msgid "shanty_return.1"
+msgstr "*(You've got it. I can hear by the way you're standing. Quick! In there!)*"
+
+msgid "shanty_return.2"
+msgstr "I'll just go and look for a hat, then, shall I?"
+
+msgid "shanty_return.3"
+msgstr "Put it on. *Quietly*. The horn away from the wall."
+
+msgid "shanty_return.4"
+msgstr "*\"Leave a light on the water, love, leave a light on the stair...\"*"
+
+msgid "shanty_return.5"
+msgstr "Listen to him. All that breath. He hadn't a grey hair. He hadn't any *sense*."
+
+msgid "shanty_return.6"
+msgstr "*\"I don't know when I'm coming, love, but I'm coming from out there.\"*"
+
+msgid "shanty_return.7"
+msgstr "And now there's a second verse, and I've forgotten how it..."
+
+msgid "shanty_return.8"
+msgstr "*\"YOU SAID YOU'D BE HOME BY TUESDAY, LOVE! IT'S THURSDAY, AND IT'S LATE!\"*"
+
+msgid "shanty_return.9"
+msgstr "*\"I'VE EATEN UP YOUR SUPPER, LOVE! AND THEN I'VE WASHED THE PLATE!\"*"
+
+msgid "shanty_return.10"
+msgstr "*The wall is quite thin. A picture has fallen off it.*"
+
+msgid "shanty_return.11"
+msgstr "...She's known all along."
+
+msgid "shanty_return.12"
+msgstr "*(through the wall)* Forty years on Friday, Alaric! I can count!"
+
+msgid "shanty_return.13"
+msgstr "Come round here and sing it properly, then!"
+
+msgid "shanty_return.14"
+msgstr "*She comes round. She sits down on the arm of his chair. After that they are not really talking to anybody else.*"
+
+msgid "shanty_return.15"
+msgstr "Levi. On the shelf there, in the sugar bowl. It was my father's, and it's been too big for me for years. I think it'll fit you."
+
+msgid "shanty_return.16"
+msgstr "..."
+
+msgid "shanty_return.17"
+msgstr "It is a little large."
+
+msgid "shanty_return.18"
+msgstr "I'll grow."
+
+msgid "blueprint_offer.1"
+msgstr "It's fine! It's completely fine! It's locked in a *very* safe place!"
+
+msgid "blueprint_offer.2"
+msgstr "What is?"
+
+msgid "blueprint_offer.3"
+msgstr "My hover-cart. The prototype. And the only blueprint. And my *lunch*."
+
+msgid "blueprint_offer.4"
+msgstr "Pim. *Which* very safe place?"
+
+msgid "blueprint_offer.5"
+msgstr "...The test vault. It drove in by itself. I told it to wait outside, and I think it heard \"inside\". I'd said sorry to it only that *morning*."
+
+msgid "blueprint_offer.6"
+msgstr "The test vault has an old-world lock."
+
+msgid "blueprint_offer.7"
+msgstr "Yes! It's a very *good* one!"
+
+msgid "blueprint_offer.8"
+msgstr "I can read it. Whether it will *listen* is another matter. Where is the keypad?"
+
+msgid "blueprint_offer.9"
+msgstr "Next to the door! It sighs at people! I've been sighed at eleven times!"
+
+msgid "blueprint_pim_waits.1"
+msgstr "Has it sighed at you yet? Don't take it personally. I do. Do you need anything from the counter?"
+
+msgid "blueprint_pim_waits.2"
+msgstr "Let me see"
+
+msgid "blueprint_pim_waits.3"
+msgstr "Not now"
+
+msgid "blueprint_pim_waits.4"
+msgstr "It was egg. The lunch. It was egg on *Monday*."
+
+msgid "blueprint_keypad.1"
+msgstr "Eight signs, and each of them is only one half of something. One has to find the pairs. It is a rather sweet idea for a lock."
+
+msgid "blueprint_keypad.2"
+msgstr "It's a *matching game!*"
+
+msgid "blueprint_keypad.3"
+msgstr "It is a high-security old-world authentication procedure. ...Yes. It's a matching game."
+
+msgid "blueprint_keypad.4"
+msgstr "*The shutter of the test vault goes up. It stops halfway, thinks better of it, and begins to come down again.*"
+
+msgid "blueprint_keypad.5"
+msgstr "*The keypad sighs, in a general sort of way.*"
+
+msgid "keypad_other.1"
+msgstr "*A panel with eight signs. When one touches it, it sighs, as if it had been in the middle of something.*"
+
+msgid "keypad_other.2"
+msgstr "*All eight signs are lit. The keypad hums a little. It seems to have enjoyed the company.*"
+
+msgid "blueprint_door.1"
+msgstr "It's going *down* again! My *lunch!*"
+
+msgid "blueprint_door.2"
+msgstr "Pim. *Pim!* The door does not stay... She has gone in."
+
+msgid "blueprint_door.3"
+msgstr "I've got it."
+
+msgid "blueprint_door.4"
+msgstr "Good legs! *That's* how you do it! Want a hand?"
+
+msgid "blueprint_door.5"
+msgstr "There's only room for one. It's quite all right. You go in, and I'll just... be here."
+
+msgid "blueprint_door.6"
+msgstr "Is it heavy?"
+
+msgid "blueprint_door.7"
+msgstr "It's about as heavy as a pier."
+
+msgid "blueprint_door.8"
+msgstr "We'll be quick."
+
+msgid "blueprint_door.9"
+msgstr "Take your time. Mind your heads."
+
+msgid "blueprint_door.10"
+msgstr "Caelen holds the door. *Three* go in. The others wait with him, and hand him sandwiches."
+
+msgid "blueprint_inside.1"
+msgstr "*Iron walls, thick glass, scorch marks. A sign says \"Kindly do not explode in this area\". Under it, in pencil, somebody has written \"Sorry\".*"
+
+msgid "blueprint_held_door.1"
+msgstr "Still here."
+
+msgid "blueprint_held_door.2"
+msgstr "*Something with bread in it comes in past his elbow. \"Open wide,\" says Tessa's voice.*"
+
+msgid "blueprint_held_door.3"
+msgstr "No hurry. Really. It's a nice door, once you know it."
+
+msgid "blueprint_leave_early.1"
+msgstr "Is she with you? She's still in there. I can hear her saying sorry to something."
+
+msgid "blueprint_fight.1"
+msgstr "Nobody *move!* It's only doing its job! Its job is hitting things with a *door!*"
+
+msgid "blueprint_fight.2"
+msgstr "*Between Pim and the way out stands a brass sentry as broad as a wardrobe. It is holding up a shield, and two drones are holding up the sentry's opinion of itself.*"
+
+msgid "blueprint_fight.3"
+msgstr "*Every so often the shield comes up, and then nothing gets through at all. In between, it does.*"
+
+msgid "blueprint_fight.4"
+msgstr "You were *amazing!* Is anybody hurt? Not you. I mean the *bot*. I built his left knee."
+
+msgid "blueprint_fight.5"
+msgstr "The blueprint's here! And the cart's here! And the lunch is... The lunch has been here since *Monday*."
+
+msgid "blueprint_fight.6"
+msgstr "*It is best not to describe the lunch.*"
+
+msgid "blueprint_fight.7"
+msgstr "Oh! Your friend! He's still holding the *door!*"
+
+msgid "blueprint_done.1"
+msgstr "*Caelen is standing exactly where they left him. He has a crumb on his chin.*"
+
+msgid "blueprint_done.2"
+msgstr "Sorry! Excuse me! *Sorry!* I've got the blueprint, but the cart won't start, I've only got to..."
+
+msgid "blueprint_done.3"
+msgstr "Take your time."
+
+msgid "blueprint_done.4"
+msgstr "He's been holding that for the *whole fight*."
+
+msgid "blueprint_done.5"
+msgstr "It's only a door."
+
+msgid "blueprint_done.6"
+msgstr "It started! It *started!* I said please!"
+
+msgid "blueprint_done.7"
+msgstr "*He steps out from under it, and the shutter comes down behind him with a crash that wakes Dean Abernathy. Caelen says sorry to it.*"
+
+msgid "blueprint_done.8"
+msgstr "That's twice now."
+
+msgid "blueprint_done.9"
+msgstr "What is?"
+
+msgid "blueprint_done.10"
+msgstr "You. And something heavy."
+
+msgid "blueprint_done.11"
+msgstr "I'd like to do a light thing, one of these days. A tent, perhaps."
+
+msgid "blueprint_done.12"
+msgstr "Here! Take this! It's the spare thruster! It makes a thing go *up*, for about as long as you can say \"oh no\"!"
+
+msgid "blueprint_done.13"
+msgstr "On a *ship*. Up. A ship."
+
+msgid "blueprint_done.14"
+msgstr "...That'd get her over a sandbar. Dario would've sold his boots for that."
+
+msgid "blueprint_done.15"
+msgstr "The *Sky-Thruster* lets the Windrunner hop over dry sandbars. Wherever one lies in the way, there is now a way across."
+
+msgid "king_quiet.1"
+msgstr "..."
+
+msgid "king_quiet.2"
+msgstr "It's his hour. He'll be back by the next bell. Tell him something, if you like. He says that he can hear it, in there."
+
+msgid "king_quiet.3"
+msgstr "I'm home, Father. I'm only popping downstairs."
+
+msgid "king_faltering.1"
+msgstr "Careful where you sit, there's a good deal of ceiling about. Was that the Prince's step? He comes down on his heels, like his mother."
+
+msgid "king_faltering.2"
+msgstr "It's her hour just now. I've got her hand. She'll be *furious* when she finds out what she has missed."
+
+msgid "king_ready.1"
+msgstr "You'll be off, then. If you meet him... No. I'll have to say it to him myself. But if you *do* meet him, look at him properly. I don't think that anybody has, for a long time."
+
+msgid "king_ready.2"
+msgstr "And wear a scarf."
+
+msgid "king_relit.1"
+msgstr "I had them put a lamp in the harbor window. It isn't an order, you understand. It's only a lamp."
+
+msgid "king_relit.2"
+msgstr "He goes and looks at it every hour, to see whether it's still on."
+
+msgid "queen_quiet.1"
+msgstr "As you like."
+
+msgid "queen_quiet.2"
+msgstr "An hour ago she threw a ledger at a duke. I do so look forward to three o'clock."
+
+msgid "queen_faltering.1"
+msgstr "Good, somebody who can stand up straight. I have one hour, two roofs, a tram with eleven people in it and a husband who isn't in. Be quick."
+
+msgid "queen_faltering.2"
+msgstr "And *you* put something on that nose, Levi."
+
+msgid "queen_label.1"
+msgstr "*The Queen is standing on a stool, in front of the one empty frame, with a screwdriver between her teeth.*"
+
+msgid "queen_label.2"
+msgstr "There. That has been in my sewing box for seventeen years. Alaric took it down, and I took it out of the bin."
+
+msgid "queen_label.3"
+msgstr "*Four small brass screws hold a small brass plate.* Captain Varek, for courage*, it says.*"
+
+msgid "queen_label.4"
+msgstr "You're putting it *back?* After everything that he's..."
+
+msgid "queen_label.5"
+msgstr "He went into that water nine times. That was true then, and it's true now. What he did with it afterward goes on another plate."
+
+msgid "queen_label.6"
+msgstr "*Corin reads it, all four words. He reads it for longer than four words take.*"
+
+msgid "queen_shanty.1"
+msgstr "The band has learned it. They play it at breakfast. They play it at *funerals*. I've only myself to blame."
+
+msgid "queen_shanty.2"
+msgstr "*(He is humming.)*"
+
+msgid "queen_relit.1"
+msgstr "He writes that he \"manages quite well with his laundry\". I have seen the laundry. Jen, dear, you may read *that* one aloud."
+
+msgid "queen_relit.2"
+msgstr "*Mother.*"
+
+msgid "isolde_faltering.1"
+msgstr "Halt! State your... Oh, go up, everybody else does. It's never been *locked*. Do you know what it's like to guard a door that is never *locked?*"
+
+msgid "isolde_faltering.2"
+msgstr "Half of my men have stopped moving. I'd put them on report, but it's the best that they have ever stood."
+
+msgid "isolde_faltering.3"
+msgstr "I do not have a favorite cat. Her name is Marmalade."
+
+msgid "isolde_relit.1"
+msgstr "Men all awake and accounted for. First thing they did was slouch. I nearly wept."
+
+msgid "isolde_relit.2"
+msgstr "If you're going after that person, the Guard can't come. I asked. I asked *twice*. So take this with you instead: stand up straight, and don't lock anything."
+
+msgid "isolde_relit.3"
+msgstr "That's *very* good advice."
+
+msgid "isolde.1"
+msgstr "I do not have a favorite cat. Her name is Marmalade."
+
+msgid "isolde.2"
+msgstr "She has her own hook in the guardroom. For her *hat*."
+
+msgid "hugh.1"
+msgstr "Your Highness! Do tell me that it isn't true. A weed. Out of the *rubble*. To a lady of the court!"
+
+msgid "hugh.2"
+msgstr "It was the only one there was!"
+
+msgid "hugh.3"
+msgstr "Do you *know* what it means? \"I saw you first.\" One doesn't *say* that! One sends three lilies, and waits until spring!"
+
+msgid "hugh.4"
+msgstr "I thought it admirably clear."
+
+msgid "hugh.5"
+msgstr "...I shall order some weeds."
+
+msgid "hugh.6"
+msgstr "Flowers? Or something stronger? For the shy I translate free of charge."
+
+msgid "hugh.7"
+msgstr "Show me the stall"
+
+msgid "hugh.8"
+msgstr "What do the flowers say?"
+
+msgid "hugh.9"
+msgstr "Good-bye"
+
+msgid "hugh.10"
+msgstr "A white rose is \"sorry\". Two are \"no, really\". Lavender is \"you left your umbrella\". And a sunflower means \"good morning\", as loud as one can say it."
+
+msgid "hugh.11"
+msgstr "And if somebody gives you, say, a tide-lily?"
+
+msgid "hugh.12"
+msgstr "\"I would hold up a pier for you.\" It's rather specific. Nobody ever buys those."
+
+msgid "hugh.13"
+msgstr "*Caelen has suddenly become very interested in the price of moss.*"
+
+msgid "hugh_faltering.1"
+msgstr "Lamps or no lamps, a rose is a rose. One just has to stand a little closer. What may I wrap for you?"
+
+msgid "hugh_faltering.2"
+msgstr "Show me the stall"
+
+msgid "hugh_faltering.3"
+msgstr "Nothing, thank you"
+
+msgid "outfitter.1"
+msgstr "Royal Outfitters, since before there were royals. Something that keeps out the wind? Something that keeps out a *crab?*"
+
+msgid "outfitter.2"
+msgstr "Let me see"
+
+msgid "outfitter.3"
+msgstr "Only looking"
+
+msgid "outfitter.4"
+msgstr "Everybody is. That's what the mirror's for."
+
+msgid "resident_quiet.1"
+msgstr "Good day. As you like. Good day."
+
+msgid "resident_quiet.2"
+msgstr "*The basket on her arm is full of flowers. They have been in it for a while.*"
+
+msgid "resident_singing.1"
+msgstr "*\"...IT'S THURSDAY, AND IT'S LATE!\"* Oh, I do beg your pardon. It gets into one."
+
+msgid "resident.1"
+msgstr "And how is your mother?"
+
+msgid "resident.2"
+msgstr "She's at sea. We're going to fetch her."
+
+msgid "resident.3"
+msgstr "Then give her my best. I don't know her. But I'd like to have asked."
+
+msgid "resident.4"
+msgstr "Sixty-eight steps. I've gone up and down them every day of my life, and I've never once agreed with the thirty-first."
+
+msgid "guard_quiet.1"
+msgstr "..."
+
+msgid "guard_quiet.2"
+msgstr "*Sophie puts a paw on his boot, so that he knows that somebody is guarding him.*"
+
+msgid "guard.1"
+msgstr "Palace guard. Would you kindly mind the pillars. They've been told to stay up, but they're only stone."
+
+msgid "guard_city.1"
+msgstr "They tell me that I stood here for three weeks without blinking. My wife says that it's the longest she has ever seen me listen."
+
+msgid "band_shanty.1"
+msgstr "From the top! *\"Leave a light on the water, love...\"* It's got *two* verses, you know. We play them both. Six times a day."
+
+msgid "band.1"
+msgstr "We're a *little* flat, I know. We've been a little flat for two hundred years. If one of us went up now, he'd be all by himself."
+
+msgid "orla_faltering.1"
+msgstr "The Crossed Anchors. Bed's 150 marks, and breakfast's the truth. I cooked for the fleet for thirty years, so don't tell me that you're not hungry."
+
+msgid "orla_faltering.2"
+msgstr "Stay the night"
+
+msgid "orla_faltering.3"
+msgstr "What is the truth?"
+
+msgid "orla_faltering.4"
+msgstr "Not tonight"
+
+msgid "orla_faltering.5"
+msgstr "That everybody upstairs is worn out, that the lamps aren't coming back by themselves, and that you've got a button missing. Eat something."
+
+msgid "orla.1"
+msgstr "So he's told you. About time. Do you want a bed, or do you want breakfast?"
+
+msgid "orla.2"
+msgstr "A bed, please"
+
+msgid "orla.3"
+msgstr "You were there?"
+
+msgid "orla.4"
+msgstr "Neither, thank you"
+
+msgid "orla.5"
+msgstr "They'll tell you it was weather. It was weather and a choice. Eat your eggs."
+
+msgid "orla.6"
+msgstr "I cooked on his ship for six years. He knew the name of every ship's boy, and he took his coffee last. There wasn't one of us who wouldn't have gone over the side for him."
+
+msgid "orla.7"
+msgstr "That's what I can't get past. He could have had the lot of us, for ever, just by *asking*."
+
+msgid "orla.8"
+msgstr "*Corin has stopped eating.*"
+
+msgid "orla.9"
+msgstr "Two hundred and twelve plates I'd washed that week. I still count when I do the dishes."
+
+msgid "orla_other.1"
+msgstr "Lamps are on! Look at the state of this *floor*. It was so much cleaner in the dark."
+
+msgid "orla_bed.1"
+msgstr "That's 150 marks, dear, and you haven't got them. Sit down anyway. There's soup."
+
+msgid "orla_bed.2"
+msgstr "Morning. Your left boot was coming undone, so I did it up. Don't thank me, it was annoying."
+
+msgid "pell_before.1"
+msgstr "The museum's closed. The *drones* have closed it. They've decided that the safest thing for an exhibit is if nobody ever sees it again."
+
+msgid "pell_before.2"
+msgstr "I only popped out for a sandwich. That was in *April*."
+
+msgid "pell_quieted.1"
+msgstr "It's *quiet!* Oh, listen to that! You can hear the dust! Go through, go through. The sound archive is right at the back."
+
+msgid "pell.1"
+msgstr "I've changed the signs. They used to say \"Do not touch\". Now they say \"*Please* do not touch\". One has to begin somewhere."
+
+msgid "dock_hand.1"
+msgstr "That was *him*, wasn't it? All by himself in a rowing boat! A year ago he helped me carry eleven barrels and dropped one, and he paid for two."
+
+msgid "dock_hand_waiting.1"
+msgstr "Nothing's come in over that reef since the spring. We've painted all the bollards. We've painted all the bollards *again*."
+
+msgid "dock_hand_after.1"
+msgstr "There's a queue out there! A real one, with *shouting!* Oh, I have missed the shouting."
+
+msgid "the_thirty.1"
+msgstr "*There* he is! Three cheers for the Captain! We've come home on the ferry, sir, all thirty. We counted."
+
+msgid "the_thirty.2"
+msgstr "I lost your *ship*. I lost your bunks. I lost Big Agnes's accordion."
+
+msgid "the_thirty.3"
+msgstr "You rowed eleven miles with a cracked oar and sang the whole way, so that we could hear that you were still there. Then you couldn't hear us any more, and you *kept singing*."
+
+msgid "the_thirty.4"
+msgstr "We could hear you for nearly four of them, sir."
+
+msgid "the_thirty.5"
+msgstr "..."
+
+msgid "the_thirty.6"
+msgstr "Now. Who's going to let us buy him a drink?"
+
+msgid "the_thirty.7"
+msgstr "I believe that he would like a glass of milk."
+
+msgid "the_thirty_again.1"
+msgstr "He'll tell you it was a disaster. Ask him how many of us can still tell you so."
+
+msgid "pim_before.1"
+msgstr "Hello! Sorry about the dark. Sorry about the smell. The smell's new. Would you like to buy something? It's all *mostly* finished!"
+
+msgid "pim_before.2"
+msgstr "Let me see"
+
+msgid "pim_before.3"
+msgstr "Not just now"
+
+msgid "pim_after.1"
+msgstr "She's delivering *lunches* now! Mostly to the right domes! She did the Dean's roof twice, but I think that she just likes it up there."
+
+msgid "pim_after.2"
+msgstr "What's on the counter?"
+
+msgid "pim_after.3"
+msgstr "How is the shield-bot?"
+
+msgid "pim_after.4"
+msgstr "Good luck"
+
+msgid "pim_after.5"
+msgstr "He's doing really well. He holds the door for people now. I showed him how your friend does it."
+
+msgid "pim_after.6"
+msgstr "Oh. Well. It's mostly in the legs."
+
+msgid "pim.1"
+msgstr "Everything's *on!* I've got nineteen things running at once and only two of them are *mine!* Do you need anything?"
+
+msgid "pim.2"
+msgstr "Let me see"
+
+msgid "pim.3"
+msgstr "Not just now"
+
+msgid "abernathy.1"
+msgstr "Ah! You must be the... no, don't tell me... the lunch."
+
+msgid "abernathy.2"
+msgstr "This is the crew of the *Windrunner*, Dean."
+
+msgid "abernathy.3"
+msgstr "Is it? It doesn't look like egg."
+
+msgid "abernathy.4"
+msgstr "This hat is for thinking. And the other one is... I had it a moment ago. The reason, I mean. The hat's on my head."
+
+msgid "vesper_before.1"
+msgstr "Signals. I listen to things. There's somebody out there sending on the old harbor beacons, and it isn't the harbor."
+
+msgid "vesper_before.2"
+msgstr "I've caught six of them so far. Red ones. They don't say a word to me."
+
+msgid "vesper_ready.1"
+msgstr "One of my beacons has burned out. In the empty workshop, of all places. I've no idea how it got there. I've locked it up now."
+
+msgid "vesper_ready.2"
+msgstr "...Did it say anything?"
+
+msgid "vesper_ready.3"
+msgstr "Not to me."
+
+msgid "vesper.1"
+msgstr "We catch his beacons and shelve them. They don't talk to us. They're waiting for somebody in particular."
+
+msgid "vesper.2"
+msgstr "Who?"
+
+msgid "vesper.3"
+msgstr "If I knew that, I'd go and sit with them."
+
+msgid "unit_nine.1"
+msgstr "Tea. In. Nine. Minutes."
+
+msgid "unit_nine.2"
+msgstr "I'll time you!"
+
+msgid "unit_nine.3"
+msgstr "Eight. Minutes."
+
+msgid "unit_nine.4"
+msgstr "...Tea."
+
+msgid "unit_nine.5"
+msgstr "*It is the best cup of tea in the world. It is also the only one that anybody has ever stayed for.*"
+
+msgid "unit_nine.6"
+msgstr "Everybody feels rested."
+
+msgid "osei.1"
+msgstr "Welcome to the Warm Beaker. I'm the only person in Glasswater who sleeps, so I can recommend it. 150 marks, soup included."
+
+msgid "osei.2"
+msgstr "Stay the night"
+
+msgid "osei.3"
+msgstr "Not tonight"
+
+msgid "osei.4"
+msgstr "Then bring back a plate, if you see one. I started with sixty."
+
+msgid "osei_free_days.1"
+msgstr "Nine of you, and the wind's turning. Beds for everybody? The crown's paying, the Queen sent word."
+
+msgid "osei_free_days.2"
+msgstr "Sleep, and sail on in the morning"
+
+msgid "osei_free_days.3"
+msgstr "Only a nap, there's still something to do"
+
+msgid "osei_free_days.4"
+msgstr "Not yet"
+
+msgid "osei_free_days.5"
+msgstr "They'll be there. So will the soup."
+
+msgid "osei_free_days.6"
+msgstr "That's better. You had a drawing stuck to your cheek."
+
+msgid "osei_ready.1"
+msgstr "Sixty plates! *Sixty!* Somebody has brought back every single one, and washed them. In the middle of the night. Bed?"
+
+msgid "osei_ready.2"
+msgstr "Stay the night"
+
+msgid "osei_ready.3"
+msgstr "Not tonight"
+
+msgid "osei_bed.1"
+msgstr "Short of money? Take the couch. It's a good couch. People have *graduated* on it."
+
+msgid "osei_bed.2"
+msgstr "Morning. Or thereabouts. Nobody here is sure."
+
+msgid "researcher.1"
+msgstr "Can you hold this candle? No, closer. No, not to my *sleeve*."
+
+msgid "researcher_after.1"
+msgstr "It *worked!* Oh, dear. Now I don't know what to do with the rest of the week."
+
+msgid "student.1"
+msgstr "I'm not asleep. I'm resting my... the... Is it Thursday?"
+
+msgid "student_after.1"
+msgstr "I've finished my paper! It proves that nobody can work for ninety hours without a mistake. I found it this morning. The mistake."
+
 msgid "aqueduct_offer.1"
 msgstr "You've come a good long way. Four showers and a rainbow, I should say. We've had none of it."
 
@@ -3077,7 +4607,7 @@ msgid "b08_berth.39"
 msgstr "Sit down at the brazier to camp. It is free, everybody rests, and people talk more easily beside a fire."
 
 msgid "letter_brass_quay.1"
-msgstr "\"Dear Papa Joss. This is a city. That's when nobody has stopped building. There are *eleven* bridges and a parrot that's a robot, and nobody here has ever *seen* a fern.\""
+msgstr "\"Dear Papa Joss. This is a city. That's when nobody has stopped building. There are *eleven* bridges, and a parrot that's a robot. Nobody here has ever *seen* a fern.\""
 
 msgid "letter_brass_quay.2"
 msgstr "\"I showed a lady mine. She has put it in a glass and charges a mark to look at it.\""
@@ -6596,7 +8126,7 @@ msgid "camp_talk.23"
 msgstr "I keep thinking about it. If he'd said it. \"All ships, one harbor.\" One *word*, and they'd all be..."
 
 msgid "camp_talk.24"
-msgstr "Two hundred and twelve, yes. And the next time he would have been wrong, and there would have been nobody left who was used to deciding."
+msgstr "Two hundred and twelve, yes. And one day he would have been wrong. By then nobody would have been left who was used to deciding."
 
 msgid "camp_talk.25"
 msgstr "But two hundred and twelve, Jen."

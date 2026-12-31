@@ -12,6 +12,7 @@ shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
 shader_parameter/night = 0.0
+shader_parameter/dusk = 0.0
 
 [node name="RoyalMuseum" type="Node2D"]
 texture_filter = 1
@@ -3469,6 +3470,28 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
+[node name="archive_step" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(432, 304)
+script = ExtResource("4")
+id = "archive_step"
+kind = "trigger"
+area = Rect2i(26, 18, 2, 1)
+condition = "quest:sq_kings_lost_shanty=2"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="cylinder_9_art" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(528, 208)
@@ -3481,6 +3504,7 @@ script = ExtResource("4")
 id = "cylinder_9_art"
 kind = "stand"
 area = Rect2i(32, 12, 2, 1)
+condition = "!used:cylinder_taken"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

@@ -488,7 +488,20 @@ GLASSWATER: dict[str, list[str]] = {
     "board_green": ["#152b2f", "#23454a", "#2f5a5c", "#4a7b78", "#8fb3aa"],  # blackboards
 }
 _add(GLASSWATER)
-VAULT: dict[str, list[str]] = {}
+VAULT: dict[str, list[str]] = {
+    "vault_top": ["#080d1a", "#101828", "#1a2538", "#2a3a50", "#44596c"],  # the tops of the walls, and the dark around a room
+    "vault_shaft": ["#070c18", "#0c1424", "#131f36", "#1d3250", "#2f6480"],  # the old well shaft that nobody sees the bottom of
+    "vault_sea": ["#0f3f63", "#175a80", "#1f7396", "#3493ad", "#8fd8dc"],  # the lagoon outside the glass
+    "vault_plate": ["#3b4a5c", "#6d8290", "#8fa4ae", "#a9bcc2", "#d8e6e4"],
+    "well_cyan": ["#12486a", "#1f86b0", "#3fbfdc", "#8fecf6", "#ffffff"],
+    # The four signs of the terminals. Cyan is left for the core, and red for warnings.
+    "sign_sun": ["#5c3312", "#b8701c", "#f4b436", "#ffe27a", "#fff8d8"],
+    "sign_fish": ["#1d4a2a", "#3f8c3a", "#8ed64a", "#c9f27e", "#f6ffd8"],
+    "sign_star": ["#5a1a3c", "#b03a68", "#f47a9c", "#ffb4c4", "#fff0f0"],
+    "sign_moon": ["#2c2460", "#5f4fb8", "#a48cf4", "#d0c0ff", "#f8f4ff"],
+    "archive_wood": ["#2c2030", "#54403c", "#7a5c4a", "#9c7a5e", "#c4a482"],
+    "archive_rug": ["#141c3c", "#20305c", "#2e4680", "#5570a8", "#a8bce0"],
+}
 _add(VAULT)
 PALACE_ROOMS: dict[str, list[str]] = {
     "palace_dark": ["#1d1630", "#2a2036", "#46334c", "#66505c"],  # the tops of the walls, darker than any room

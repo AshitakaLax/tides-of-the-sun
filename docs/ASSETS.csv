@@ -632,7 +632,7 @@ tiles_crownhaven_atoll,tileset,assets/tiles/crownhaven_atoll.png,16x16,4,todo,"C
 tiles_crownhaven_atoll_interior,tileset,assets/tiles/crownhaven_atoll_interior.png,16x16,4,final,"Rooms on Crownhaven Atoll; normal, drained and cured",
 tiles_kingsreach,tileset,assets/tiles/kingsreach.png,16x16,4,final,"Buildings, signs and props of Kingsreach, for each of its story states",
 tiles_glasswater,tileset,assets/tiles/glasswater.png,16x16,4,final,"Buildings, signs and props of Glasswater, for each of its story states",
-tiles_causeway_vault,tileset,assets/tiles/causeway_vault.png,16x16,4,todo,The Causeway Vault; drained and cured,
+tiles_causeway_vault,tileset,assets/tiles/causeway_vault.png,16x16,4,final,The Causeway Vault; drained and cured,
 tiles_glasswater_interior,tileset,assets/tiles/glasswater_interior.png,16x16,4,final,"Rooms of Glasswater: study, inn, test vault and empty workshop",
 bg_crown_reef,battle_background,assets/backgrounds/crown_reef.png,640x240,4,todo,Battle background: Crown Reef,
 bg_causeway,battle_background,assets/backgrounds/causeway.png,640x240,4,todo,Battle background: The Causeway,

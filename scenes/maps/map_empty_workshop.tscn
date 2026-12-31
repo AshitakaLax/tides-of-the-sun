@@ -1,23 +1,25 @@
 [gd_scene format=4]
 
 [ext_resource type="Texture2D" path="res://assets/props/beacon.png" id="1"]
-[ext_resource type="Texture2D" path="res://assets/tiles/glasswater_interior.png" id="2"]
-[ext_resource type="TileSet" path="res://assets/tiles/glasswater_interior.tres" id="3"]
-[ext_resource type="Script" path="res://scripts/world/game_map.gd" id="4"]
-[ext_resource type="Script" path="res://scripts/world/map_thing.gd" id="5"]
-[ext_resource type="Shader" path="res://shaders/static_tide.gdshader" id="6"]
+[ext_resource type="Texture2D" path="res://assets/props/purse.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/tiles/glasswater_interior.png" id="3"]
+[ext_resource type="TileSet" path="res://assets/tiles/glasswater_interior.tres" id="4"]
+[ext_resource type="Script" path="res://scripts/world/game_map.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/world/map_thing.gd" id="6"]
+[ext_resource type="Shader" path="res://shaders/static_tide.gdshader" id="7"]
 
-[sub_resource type="ShaderMaterial" id="7"]
-shader = ExtResource("6")
+[sub_resource type="ShaderMaterial" id="8"]
+shader = ExtResource("7")
 shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
 shader_parameter/night = 0.0
+shader_parameter/dusk = 0.0
 
 [node name="EmptyWorkshop" type="Node2D"]
 texture_filter = 1
-material = SubResource("7")
-script = ExtResource("4")
+material = SubResource("8")
+script = ExtResource("5")
 id = "map_empty_workshop"
 music = "mus_crownhaven_glass"
 music_when = Dictionary[String, String]({
@@ -32,7 +34,7 @@ surround = Color(0.078431375, 0.15686275, 0.22745098, 1)
 [node name="Ground" type="TileMapLayer" parent="."]
 use_parent_material = true
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAACAAAAAAAAAAEAAAADAAAAAAAAAAEAAAAEAAAAAAAAAAEAAAAFAAAAAAAAAAEAAAAGAAAAAAAAAAEAAAAHAAAAAAAAAAEAAAAIAAAAAAAAAAEAAAAJAAAAAAAAAAEAAAAKAAAAAAAAAAEAAAALAAAAAAAAAAEAAAAMAAAAAAAAAAEAAAANAAAAAAAAAAEAAAAAAAEAAAAAAAEAAAABAAEAAAADAAIAAAACAAEAAAABAAIAAAADAAEAAAAAAAIAAAAEAAEAAAADAAIAAAAFAAEAAAABAAIAAAAGAAEAAAAAAAIAAAAHAAEAAAACAAIAAAAIAAEAAAACAAIAAAAJAAEAAAAAAAIAAAAKAAEAAAAAAAIAAAALAAEAAAACAAIAAAAMAAEAAAACAAIAAAANAAEAAAAAAAEAAAAAAAIAAAAMAAgAAAABAAIAAAAGAAIAAAACAAIAAAAGAAIAAAADAAIAAAAFAAIAAAAEAAIAAAAFAAIAAAAFAAIAAAAEAAIAAAAGAAIAAAAGAAIAAAAHAAIAAAAGAAIAAAAIAAIAAAAGAAIAAAAJAAIAAAAFAAIAAAAKAAIAAAAFAAIAAAALAAIAAAAGAAIAAAAMAAIAAAAEAAIAAAANAAIAAAAJAAgAAAAAAAMAAAAKAAgAAAABAAMAAAAKAAwAAAACAAMAAAAPAA0AAAADAAMAAAAPAA0AAAAEAAMAAAAPAA0AAAAFAAMAAAAPAA0AAAAGAAMAAAAPAA0AAAAHAAMAAAAPAA0AAAAIAAMAAAAPAA0AAAAJAAMAAAAPAA0AAAAKAAMAAAAPAA0AAAALAAMAAAAPAA0AAAAMAAMAAAAKAA0AAAANAAMAAAAMAAYAAAAAAAQAAAAKAAgAAAABAAQAAAAMAAwAAAACAAQAAAAAAAAAAAADAAQAAAACAAAAAAAEAAQAAAABAAAAAAAFAAQAAAADAAAAAAAGAAQAAAACAAAAAAAHAAQAAAADAAAAAAAIAAQAAAABAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAADAAAAAAALAAQAAAADAAAAAAAMAAQAAAAKAA4AAAANAAQAAAAMAAYAAAAAAAUAAAAKAAgAAAABAAUAAAAMAAwAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAABAAAAAAAFAAUAAAACAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAACAAAAAAAKAAUAAAADAAAAAAALAAUAAAADAAAAAAAMAAUAAAAKAA4AAAANAAUAAAAMAAYAAAAAAAYAAAAKAAgAAAABAAYAAAAMAAwAAAACAAYAAAACAAAAAAADAAYAAAABAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAABAAAAAAAHAAYAAAABAAAAAAAIAAYAAAADAAAAAAAJAAYAAAACAAAAAAAKAAYAAAADAAAAAAALAAYAAAABAAAAAAAMAAYAAAAKAA4AAAANAAYAAAAMAAYAAAAAAAcAAAAKAAgAAAABAAcAAAAMAAwAAAACAAcAAAADAAAAAAADAAcAAAADAAAAAAAEAAcAAAADAAAAAAAFAAcAAAACAAAAAAAGAAcAAAADAAAAAAAHAAcAAAACAAAAAAAIAAcAAAABAAAAAAAJAAcAAAABAAAAAAAKAAcAAAADAAAAAAALAAcAAAADAAAAAAAMAAcAAAAKAA4AAAANAAcAAAAMAAYAAAAAAAgAAAAKAAgAAAABAAgAAAAMAAwAAAACAAgAAAACAAAAAAADAAgAAAADAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAADAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAADAAAAAAALAAgAAAABAAAAAAAMAAgAAAAKAA4AAAANAAgAAAAMAAYAAAAAAAkAAAAKAAgAAAABAAkAAAAMAAwAAAACAAkAAAADAAAAAAADAAkAAAACAAAAAAAEAAkAAAABAAAAAAAFAAkAAAABAAAAAAAGAAkAAAADAAAAAAAHAAkAAAABAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAACAAAAAAAKAAkAAAABAAAAAAALAAkAAAADAAAAAAAMAAkAAAAKAA4AAAANAAkAAAAMAAYAAAAAAAoAAAAKAAgAAAABAAoAAAAEAAwAAAACAAoAAAAEAA4AAAADAAoAAAAEAA4AAAAEAAoAAAAEAA4AAAAFAAoAAAAEAA4AAAAGAAoAAAAEAA4AAAAHAAoAAAAEAA4AAAAIAAoAAAAEAA4AAAAJAAoAAAAEAA4AAAAKAAoAAAAHAA4AAAALAAoAAAAEAA4AAAAMAAoAAAACAA4AAAANAAoAAAAMAAYAAAAAAAsAAAANAAgAAAABAAsAAAAPAAcAAAACAAsAAAAPAAcAAAADAAsAAAAPAAcAAAAEAAsAAAAPAAcAAAAFAAsAAAAPAAcAAAAGAAsAAAAPAAcAAAAHAAsAAAAPAAcAAAAIAAsAAAAPAAcAAAAJAAsAAAAKAAcAAAAKAAsAAAAGAAwAAAALAAsAAAAKAAYAAAAMAAsAAAAPAAcAAAANAAsAAAABAAgAAAA=")
-tile_set = ExtResource("3")
+tile_set = ExtResource("4")
 
 [node name="Flat" type="Node2D" parent="."]
 use_parent_material = true
@@ -40,12 +42,12 @@ use_parent_material = true
 [node name="door_posts" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(168, 192)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-24, -16)
 region_enabled = true
 region_rect = Rect2(48, 592, 48, 16)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "door_posts"
 kind = "flat"
 area = Rect2i(9, 11, 3, 1)
@@ -67,12 +69,12 @@ corner = Vector2(48, 592)
 [node name="floor_mark" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(88, 144)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-24, -32)
 region_enabled = true
 region_rect = Rect2(0, 1312, 48, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "floor_mark"
 kind = "flat"
 area = Rect2i(4, 7, 3, 2)
@@ -94,12 +96,12 @@ corner = Vector2(0, 1312)
 [node name="dust_1" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(40, 112)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-24, -32)
 region_enabled = true
 region_rect = Rect2(128, 1280, 48, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "dust_1"
 kind = "flat"
 area = Rect2i(1, 5, 3, 2)
@@ -121,12 +123,12 @@ corner = Vector2(128, 1280)
 [node name="dust_2" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(128, 160)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-16, -16)
 region_enabled = true
 region_rect = Rect2(176, 1280, 32, 16)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "dust_2"
 kind = "flat"
 area = Rect2i(7, 9, 2, 1)
@@ -148,12 +150,12 @@ corner = Vector2(176, 1280)
 [node name="dust_4" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(112, 96)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-16, -16)
 region_enabled = true
 region_rect = Rect2(176, 1280, 32, 16)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "dust_4"
 kind = "flat"
 area = Rect2i(6, 5, 2, 1)
@@ -175,12 +177,12 @@ corner = Vector2(176, 1280)
 [node name="dust_5" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(192, 144)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-16, -16)
 region_enabled = true
 region_rect = Rect2(176, 1280, 32, 16)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "dust_5"
 kind = "flat"
 area = Rect2i(11, 8, 2, 1)
@@ -202,12 +204,12 @@ corner = Vector2(176, 1280)
 [node name="path_1" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(168, 176)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-8, -32)
 region_enabled = true
 region_rect = Rect2(208, 1280, 16, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "path_1"
 kind = "flat"
 area = Rect2i(10, 9, 1, 2)
@@ -229,12 +231,12 @@ corner = Vector2(208, 1280)
 [node name="path_2" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(168, 144)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-8, -32)
 region_enabled = true
 region_rect = Rect2(208, 1280, 16, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "path_2"
 kind = "flat"
 area = Rect2i(10, 7, 1, 2)
@@ -256,12 +258,12 @@ corner = Vector2(208, 1280)
 [node name="path_3" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(168, 112)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-8, -32)
 region_enabled = true
 region_rect = Rect2(208, 1280, 16, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "path_3"
 kind = "flat"
 area = Rect2i(10, 5, 1, 2)
@@ -283,12 +285,12 @@ corner = Vector2(208, 1280)
 [node name="web" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(24, 32)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-8, -16)
 region_enabled = true
 region_rect = Rect2(224, 1280, 16, 16)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "web"
 kind = "flat"
 area = Rect2i(1, 1, 1, 1)
@@ -310,12 +312,12 @@ corner = Vector2(224, 1280)
 [node name="hooks_art" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(80, 48)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-32, -32)
 region_enabled = true
 region_rect = Rect2(0, 1232, 64, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "hooks_art"
 kind = "flat"
 area = Rect2i(3, 1, 4, 2)
@@ -337,12 +339,12 @@ corner = Vector2(0, 1232)
 [node name="window_day" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(136, 48)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-24, -32)
 region_enabled = true
 region_rect = Rect2(0, 1280, 48, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "window_day"
 kind = "flat"
 area = Rect2i(7, 1, 3, 2)
@@ -364,12 +366,12 @@ corner = Vector2(0, 1280)
 
 [node name="window_night" type="Sprite2D" parent="Flat"]
 position = Vector2(136, 48)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-24, -32)
 region_enabled = true
 region_rect = Rect2(48, 1280, 48, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "window_night"
 kind = "flat"
 area = Rect2i(7, 1, 3, 2)
@@ -393,12 +395,12 @@ corner = Vector2(48, 1280)
 [node name="calendar_art" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(200, 48)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-8, -32)
 region_enabled = true
 region_rect = Rect2(144, 1232, 16, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "calendar_art"
 kind = "flat"
 area = Rect2i(12, 1, 1, 2)
@@ -420,12 +422,12 @@ corner = Vector2(144, 1232)
 [node name="crate_art" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(176, 80)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-16, -32)
 region_enabled = true
 region_rect = Rect2(96, 1280, 32, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "crate_art"
 kind = "flat"
 area = Rect2i(10, 3, 2, 2)
@@ -446,16 +448,16 @@ corner = Vector2(96, 1280)
 
 [node name="red_floor" type="Sprite2D" parent="Flat"]
 position = Vector2(176, 128)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-32, -48)
 region_enabled = true
 region_rect = Rect2(0, 1488, 64, 48)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "red_floor"
 kind = "flat"
 area = Rect2i(9, 5, 4, 3)
-condition = "red_night,!corin_met_varek"
+condition = "red_night,!used:beacon_dead"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -473,6 +475,34 @@ frames = 4
 states = PackedStringArray("red", "dying", "dark")
 corner = Vector2(0, 1488)
 
+[node name="purse_left" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(152, 112)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-8, -16)
+region_enabled = true
+region_rect = Rect2(0, 16, 16, 16)
+script = ExtResource("6")
+id = "purse_left"
+kind = "flat"
+area = Rect2i(9, 6, 1, 1)
+condition = "corin_met_varek,!starlight_open"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 4
+states = PackedStringArray("fly", "lie")
+
 [node name="Stands" type="Node2D" parent="."]
 y_sort_enabled = true
 use_parent_material = true
@@ -480,7 +510,7 @@ use_parent_material = true
 [node name="door" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(168, 176)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "door"
 kind = "spawn"
 area = Rect2i(10, 10, 1, 1)
@@ -502,7 +532,7 @@ states = PackedStringArray()
 [node name="out" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(168, 192)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "out"
 kind = "exit"
 area = Rect2i(10, 11, 1, 1)
@@ -525,7 +555,7 @@ states = PackedStringArray()
 [node name="tool_hooks" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(80, 48)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "tool_hooks"
 kind = "look"
 area = Rect2i(3, 2, 4, 1)
@@ -546,7 +576,7 @@ states = PackedStringArray()
 [node name="black_window" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(144, 48)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "black_window"
 kind = "look"
 area = Rect2i(8, 2, 2, 1)
@@ -567,7 +597,7 @@ states = PackedStringArray()
 [node name="calendar" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(200, 48)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "calendar"
 kind = "look"
 area = Rect2i(12, 2, 1, 1)
@@ -588,12 +618,12 @@ states = PackedStringArray()
 [node name="cold_stove" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(32, 80)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-16, -48)
 region_enabled = true
 region_rect = Rect2(64, 1232, 32, 48)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "cold_stove"
 kind = "prop"
 area = Rect2i(1, 4, 2, 1)
@@ -615,12 +645,12 @@ corner = Vector2(64, 1232)
 [node name="dry_plant" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(120, 64)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-8, -32)
 region_enabled = true
 region_rect = Rect2(160, 1232, 16, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "dry_plant"
 kind = "prop"
 area = Rect2i(7, 3, 1, 1)
@@ -642,12 +672,12 @@ corner = Vector2(160, 1232)
 [node name="bare_bench" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(40, 176)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-24, -32)
 region_enabled = true
 region_rect = Rect2(96, 1232, 48, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "bare_bench"
 kind = "prop"
 area = Rect2i(1, 10, 3, 1)
@@ -669,12 +699,12 @@ corner = Vector2(96, 1232)
 [node name="sheeted_chair" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(88, 160)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-8, -32)
 region_enabled = true
 region_rect = Rect2(176, 1232, 16, 32)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "sheeted_chair"
 kind = "prop"
 area = Rect2i(5, 9, 1, 1)
@@ -696,7 +726,7 @@ corner = Vector2(176, 1232)
 [node name="beacon_crate" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(176, 80)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "beacon_crate"
 kind = "prop"
 area = Rect2i(10, 3, 2, 2)
@@ -717,7 +747,7 @@ states = PackedStringArray()
 [node name="beacon" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(176, 80)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "beacon"
 kind = "look"
 area = Rect2i(10, 4, 2, 1)
@@ -743,11 +773,11 @@ centered = false
 offset = Vector2(-8, -24)
 region_enabled = true
 region_rect = Rect2(0, 24, 16, 24)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "beacon_red"
 kind = "stand"
 area = Rect2i(10, 3, 2, 1)
-condition = "red_night,!corin_met_varek"
+condition = "red_night,!used:beacon_dead"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -771,11 +801,11 @@ centered = false
 offset = Vector2(-8, -24)
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 24)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "beacon_dark"
 kind = "prop"
 area = Rect2i(10, 3, 2, 1)
-condition = "corin_met_varek"
+condition = "used:beacon_dead"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -793,16 +823,16 @@ states = PackedStringArray("dark", "red", "dying")
 
 [node name="beacon_glow" type="Sprite2D" parent="Stands"]
 position = Vector2(176, 64)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-24, -48)
 region_enabled = true
 region_rect = Rect2(0, 1344, 48, 48)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "beacon_glow"
 kind = "stand"
 area = Rect2i(10, 3, 2, 1)
-condition = "red_night,!corin_met_varek"
+condition = "red_night,!used:beacon_dead"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -823,11 +853,11 @@ corner = Vector2(0, 1344)
 [node name="beacon_hum" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(168, 80)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "beacon_hum"
 kind = "hum"
 area = Rect2i(10, 4, 1, 1)
-condition = "red_night,!corin_met_varek"
+condition = "red_night,!used:beacon_dead"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "beacon_hum",
@@ -845,12 +875,12 @@ states = PackedStringArray()
 [node name="ch_gw_03" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(200, 80)
-texture = ExtResource("2")
+texture = ExtResource("3")
 centered = false
 offset = Vector2(-8, -16)
 region_enabled = true
 region_rect = Rect2(0, 528, 16, 16)
-script = ExtResource("5")
+script = ExtResource("6")
 id = "ch_gw_03"
 kind = "chest"
 area = Rect2i(12, 4, 1, 1)

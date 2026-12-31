@@ -1,0 +1,127 @@
+// The Causeway Vault: the lift hall. story/islands/04_crownhaven_atoll.md section 9, room 1.
+// The stairs come down from the Causeway. Three locks hold the gate of the lift: a riddle, a weight, a small keyhole.
+family causeway_vault
+music mus_crownhaven
+
+ground
+WWWHHHWWWWWWWWWWWWWWWWWWW
+WWWHHHWWWWvvvvvWWWWWWWWWW
+WWWHHHWWWWvvvvvWWWWWWWWWW
+WWWHHHWWWWvvvvvWWWWWWWWWW
+WWWHHHWWWWgggggWWWWWWWWWW
+WWWHHHWWWWgggggWWWWWWWWWW
+WWWHHHWWWWgggggWWWWWWWWWW
+WWKKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKWW
+WWWWWWWKKKKKKKKKKKWWWWWWW
+WWWWWWWKKKKKKKKKKKWWWWWWW
+WWWWWWWKKKKKKKKKKKWWWWWWW
+WWWWWWWKKKKKKKKKKKWWWWWWW
+WWKKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKWW
+WWWKKKKKKKKKKKKKKKKKKKWWW
+WWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWW
+
+objects
+spawn from_causeway 4 8 down
+spawn from_ring 12 7 down
+exit to_causeway 3 3 3 1 map_causeway from_vault
+exit to_ring 11 5 3 1 map_vault_ring from_lift if=used:lock_riddle,used:lock_weight,used:lock_ribbon
+
+// The old lift. Its gate opens when all three lamps shine.
+flat shaft 10 0 5 5 lift_shaft
+flat platform 10 4 5 3 lift_platform
+prop lift_gate 10 6 5 1 lift_gate:shut if=!used:lock_riddle
+prop lift_gate 10 6 5 1 lift_gate:shut if=!used:lock_weight
+prop lift_gate 10 6 5 1 lift_gate:shut if=!used:lock_ribbon
+stand lift_gate_open 10 6 5 1 lift_gate:open if=used:lock_riddle,used:lock_weight,used:lock_ribbon
+stand lift_frame 9 6 7 1 lift_frame
+stand lamp_of_riddle 11 6 1 1 lock_lamp_riddle_light:shut if=!used:lock_riddle
+stand lamp_of_riddle 11 6 1 1 lock_lamp_riddle_light:open if=used:lock_riddle
+stand lamp_of_weight 12 6 1 1 lock_lamp_weight_light:shut if=!used:lock_weight
+stand lamp_of_weight 12 6 1 1 lock_lamp_weight_light:open if=used:lock_weight
+stand lamp_of_ribbon 13 6 1 1 lock_lamp_ribbon_light:shut if=!used:lock_ribbon
+stand lamp_of_ribbon 13 6 1 1 lock_lamp_ribbon_light:open if=used:lock_ribbon
+
+// The three locks, and a line in the floor from each to its lamp.
+stand riddle_face 6 6 3 1 riddle_face:shut if=!used:lock_riddle
+stand riddle_shine 6 6 3 1 riddle_face_light:shut if=!used:lock_riddle
+stand riddle_face 6 6 3 1 riddle_face:open if=used:lock_riddle
+stand riddle_shine 6 6 3 1 riddle_face_light:open if=used:lock_riddle
+look lock_riddle 6 6 3 1
+flat weight_plate 9 16 4 3 weight_plate:shut if=!used:lock_weight
+flat weight_plate 9 16 4 3 weight_plate:open if=used:lock_weight
+look lock_weight 9 16 4 3
+prop great_weight 4 18 3 1 great_weight if=!used:lock_weight
+prop great_weight 9 17 4 1 great_weight if=used:lock_weight
+stand ribbon_lock 16 6 2 1 ribbon_lock:shut if=!used:lock_ribbon
+stand ribbon_shine 16 6 2 1 ribbon_lock_light:shut if=!used:lock_ribbon
+stand ribbon_lock 16 6 2 1 ribbon_lock:open if=used:lock_ribbon
+stand ribbon_shine 16 6 2 1 ribbon_lock_light:open if=used:lock_ribbon
+look lock_ribbon 16 6 2 1
+flat line_dark_1 7 7 1 1 wire_dark_v if=!used:lock_riddle
+flat line_dark_2 7 8 1 1 wire_dark_ne if=!used:lock_riddle
+flat line_dark_3 8 8 1 1 wire_dark_h if=!used:lock_riddle
+flat line_dark_4 9 8 1 1 wire_dark_nw if=!used:lock_riddle
+flat line_dark_5 9 7 1 1 wire_dark_v if=!used:lock_riddle
+flat line_cyan_1 7 7 1 1 wire_cyan_v if=used:lock_riddle
+flat line_cyan_2 7 8 1 1 wire_cyan_ne if=used:lock_riddle
+flat line_cyan_3 8 8 1 1 wire_cyan_h if=used:lock_riddle
+flat line_cyan_4 9 8 1 1 wire_cyan_nw if=used:lock_riddle
+flat line_cyan_5 9 7 1 1 wire_cyan_v if=used:lock_riddle
+flat line_dark_6 11 12 1 4 wire_dark_tall if=!used:lock_weight
+flat line_dark_7 11 11 1 1 wire_dark_se if=!used:lock_weight
+flat line_dark_8 12 11 1 1 wire_dark_nw if=!used:lock_weight
+flat line_dark_9 12 7 1 4 wire_dark_tall if=!used:lock_weight
+flat line_cyan_6 11 12 1 4 wire_cyan_tall if=used:lock_weight
+flat line_cyan_7 11 11 1 1 wire_cyan_se if=used:lock_weight
+flat line_cyan_8 12 11 1 1 wire_cyan_nw if=used:lock_weight
+flat line_cyan_9 12 7 1 4 wire_cyan_tall if=used:lock_weight
+flat line_dark_10 17 7 1 1 wire_dark_v if=!used:lock_ribbon
+flat line_dark_11 17 8 1 1 wire_dark_nw if=!used:lock_ribbon
+flat line_dark_12 16 8 1 1 wire_dark_h if=!used:lock_ribbon
+flat line_dark_13 15 8 1 1 wire_dark_ne if=!used:lock_ribbon
+flat line_dark_14 15 7 1 1 wire_dark_v if=!used:lock_ribbon
+flat line_cyan_10 17 7 1 1 wire_cyan_v if=used:lock_ribbon
+flat line_cyan_11 17 8 1 1 wire_cyan_nw if=used:lock_ribbon
+flat line_cyan_12 16 8 1 1 wire_cyan_h if=used:lock_ribbon
+flat line_cyan_13 15 8 1 1 wire_cyan_ne if=used:lock_ribbon
+flat line_cyan_14 15 7 1 1 wire_cyan_v if=used:lock_ribbon
+
+fight enc_ch_03 20 9
+fight enc_ch_03 18 18
+
+// The hall.
+flat pane_sea_1 18 4 4 3 pane_sea
+stand pane_1 18 6 4 1 pane_4
+flat shine_1 18 7 4 3 sea_shine
+glide fish_1 21 4 1 1 fish_moon_left 18 4 7 5
+glide fish_2 18 5 1 1 fish_sun_right 21 5 9 8
+look small_window 18 6 4 1
+stand sleeper 2 14 5 1 sleeper
+stand sleeper_lamp 2 14 5 1 sleeper_light
+look sleeping_watchman 2 14 5 1
+prop map_of_the_ring 18 14 5 1 ring_map
+prop guard_bench 13 21 3 1 bench
+prop tool_trunk 20 21 2 1 trunk
+prop drip_bucket 3 20 1 1 bucket
+flat wet_1 4 20 2 1 puddle
+flat wet_2 14 12 1 1 puddle_b
+prop lamp_1 8 14 1 1 post_lamp:dark if=!core_crownhaven_awake
+prop lamp_1 8 14 1 1 post_lamp:lit if=core_crownhaven_awake
+stand lamp_1_shine 8 14 1 1 post_lamp_light if=core_crownhaven_awake
+prop lamp_2 16 14 1 1 post_lamp:dark if=!core_crownhaven_awake
+prop lamp_2 16 14 1 1 post_lamp:lit if=core_crownhaven_awake
+stand lamp_2_shine 16 14 1 1 post_lamp_light if=core_crownhaven_awake
+stand side_window_1 1 10 1 1 side_pane
+stand side_window_2 23 10 1 1 side_pane
+stand side_window_3 1 20 1 1 side_pane
+stand side_window_4 23 20 1 1 side_pane

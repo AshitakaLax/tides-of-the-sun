@@ -13,6 +13,7 @@ shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
 shader_parameter/night = 0.0
+shader_parameter/dusk = 0.0
 
 [node name="Glasswater" type="Node2D"]
 texture_filter = 1
@@ -1642,7 +1643,7 @@ script = ExtResource("5")
 id = "red_on_walk"
 kind = "flat"
 area = Rect2i(45, 23, 4, 2)
-condition = "red_night,!corin_met_varek"
+condition = "red_night,!used:beacon_dead"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1671,7 +1672,7 @@ script = ExtResource("5")
 id = "red_water_near"
 kind = "flat"
 area = Rect2i(45, 26, 4, 4)
-condition = "red_night,!corin_met_varek"
+condition = "red_night,!used:beacon_dead"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1700,7 +1701,7 @@ script = ExtResource("5")
 id = "red_water_middle"
 kind = "flat"
 area = Rect2i(45, 30, 4, 4)
-condition = "red_night,!corin_met_varek"
+condition = "red_night,!used:beacon_dead"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1729,7 +1730,7 @@ script = ExtResource("5")
 id = "red_water_far"
 kind = "flat"
 area = Rect2i(45, 34, 4, 4)
-condition = "red_night,!corin_met_varek"
+condition = "red_night,!used:beacon_dead"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -6019,7 +6020,7 @@ script = ExtResource("5")
 id = "red_light"
 kind = "look"
 area = Rect2i(43, 20, 1, 2)
-condition = "red_night,!corin_met_varek"
+condition = "red_night,!used:beacon_dead"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -7121,7 +7122,7 @@ script = ExtResource("5")
 id = "red_window"
 kind = "stand"
 area = Rect2i(46, 22, 2, 1)
-condition = "red_night,!corin_met_varek"
+condition = "red_night,!used:beacon_dead"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -7344,7 +7345,7 @@ script = ExtResource("5")
 id = "workshop_hum"
 kind = "hum"
 area = Rect2i(48, 22, 1, 1)
-condition = "red_night,!corin_met_varek"
+condition = "red_night,!used:beacon_dead"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "beacon_hum",

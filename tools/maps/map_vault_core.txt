@@ -1,0 +1,93 @@
+// The Causeway Vault: the Tide-Well. story/islands/04_crownhaven_atoll.md section 9, room 4.
+// Whoever comes in steps on boss_line in the neck of the room. Behind it there is room for the watchman and everybody.
+family causeway_vault
+music mus_crownhaven
+
+ground
+WWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWKKppppppppKKWWWWWWWW
+WWWWWWWWKppppppppppKWWWWWWWW
+WWWWKKKKppppppppppppKKKKWWWW
+WWWWKKKKppppppppppppKKKKWWWW
+WWWWKKKKppppppppppppKKKKWWWW
+WWKKKKKKKppppppppppKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKKKKWW
+WWKKKKKKKKKKKKKKKKKKKKKKKKWW
+WWWWKKKKKKKKKKKKKKKKKKKKWWWW
+WWWWKKKKKKKKKKKKKKKKKKKKWWWW
+WWWWWWWWWWWWKKKKWWWWWWWWWWWW
+WWWWWWWWWWWWKKKKWWWWWWWWWWWW
+WWWWWWWWWWWWKKKKWWWWWWWWWWWW
+WWWWWWWWWWWWKKKKWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWW
+
+objects
+spawn from_ring 13 18 up
+exit to_ring 12 20 4 1 map_vault_ring from_core
+trigger boss_line 12 17 4 1 if=!core_crownhaven_awake
+
+// The Tide-Well, and in its middle the core in its rings.
+flat hands_in_the_floor 10 11 8 5 seal
+flat shine_on_the_water 10 6 8 4 well_shine if=core_crownhaven_awake
+stand cradle 13 8 2 1 cradle:asleep if=!core_crownhaven_awake
+stand cradle 13 8 2 1 cradle:awake if=core_crownhaven_awake,!core_crownhaven_lent
+stand cradle 13 8 2 1 cradle:empty if=core_crownhaven_lent
+stand cradle_shine 13 8 2 1 cradle_light if=core_crownhaven_awake,!core_crownhaven_lent
+stand siphon 13 8 2 1 siphon:running if=!core_crownhaven_awake
+stand siphon 13 8 2 1 siphon:broken if=core_crownhaven_awake
+look siphon_mark 13 9 2 1
+look tide_well 9 9 3 1
+flat hose_1 16 8 1 1 hose_ne
+flat hose_2 17 8 3 1 hose
+flat hose_3 20 8 3 1 hose
+flat hose_4 23 8 3 1 hose
+
+// Shutters like eyelids. They open when the core wakes.
+stand eye_1 4 5 4 1 eye_window:shut if=!core_crownhaven_awake
+stand eye_1 4 5 4 1 eye_window:open if=core_crownhaven_awake
+stand eye_2 8 3 4 1 eye_window:shut if=!core_crownhaven_awake
+stand eye_2 8 3 4 1 eye_window:open if=core_crownhaven_awake
+stand eye_3 12 3 4 1 eye_window:shut if=!core_crownhaven_awake
+stand eye_3 12 3 4 1 eye_window:open if=core_crownhaven_awake
+stand eye_4 16 3 4 1 eye_window:shut if=!core_crownhaven_awake
+stand eye_4 16 3 4 1 eye_window:open if=core_crownhaven_awake
+stand eye_5 20 5 4 1 eye_window:shut if=!core_crownhaven_awake
+stand eye_5 20 5 4 1 eye_window:open if=core_crownhaven_awake
+flat shine_1 4 6 4 3 sea_shine if=core_crownhaven_awake
+flat shine_2 20 6 4 3 sea_shine if=core_crownhaven_awake
+look great_eyelid 4 5 4 1
+stand side_window_1 1 13 1 1 side_pane
+stand side_window_2 26 13 1 1 side_pane
+stand warning_1 3 7 1 1 warning_lamp:red if=!core_crownhaven_awake
+stand warning_1_shine 3 8 1 1 warning_light:red if=!core_crownhaven_awake
+stand warning_1 3 7 1 1 warning_lamp:calm if=core_crownhaven_awake
+stand warning_1_shine 3 8 1 1 warning_light:calm if=core_crownhaven_awake
+stand warning_2 24 7 1 1 warning_lamp:red if=!core_crownhaven_awake
+stand warning_2_shine 24 8 1 1 warning_light:red if=!core_crownhaven_awake
+stand warning_2 24 7 1 1 warning_lamp:calm if=core_crownhaven_awake
+stand warning_2_shine 24 8 1 1 warning_light:calm if=core_crownhaven_awake
+
+// Where the watchman of this room rests, and who used to sit beside it.
+// prop warden_at_rest 21 13 3 1 boss_warden_prime:resting if=core_crownhaven_awake
+prop tiny_stool 20 14 1 1 stool
+prop watch_bench 4 16 3 1 bench
+prop lamp_1 7 10 1 1 post_lamp:dark if=!core_crownhaven_awake
+prop lamp_1 7 10 1 1 post_lamp:lit if=core_crownhaven_awake
+stand lamp_1_shine 7 10 1 1 post_lamp_light if=core_crownhaven_awake
+prop lamp_2 20 10 1 1 post_lamp:dark if=!core_crownhaven_awake
+prop lamp_2 20 10 1 1 post_lamp:lit if=core_crownhaven_awake
+stand lamp_2_shine 20 10 1 1 post_lamp_light if=core_crownhaven_awake
+prop lamp_3 8 16 1 1 post_lamp:dark if=!core_crownhaven_awake
+prop lamp_3 8 16 1 1 post_lamp:lit if=core_crownhaven_awake
+stand lamp_3_shine 8 16 1 1 post_lamp_light if=core_crownhaven_awake
+prop lamp_4 19 16 1 1 post_lamp:dark if=!core_crownhaven_awake
+prop lamp_4 19 16 1 1 post_lamp:lit if=core_crownhaven_awake
+stand lamp_4_shine 19 16 1 1 post_lamp_light if=core_crownhaven_awake
+flat wet_1 5 12 2 1 puddle
+flat wet_2 22 11 1 1 puddle_b

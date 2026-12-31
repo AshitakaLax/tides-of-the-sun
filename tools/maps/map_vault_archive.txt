@@ -1,0 +1,77 @@
+// The Causeway Vault: the archive. story/islands/04_crownhaven_atoll.md section 9, room 3.
+// A quiet room with a lamp to rest at. The word for the round door of the Ring stands on code_terminal.
+family causeway_vault
+music mus_crownhaven
+
+ground
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+W___________________________WW
+W___________________________WW
+W___________rrrrr___________WW
+W___________rrrrr___________WW
+WWWWWWWWW___rrrrr___WWWWWWWWWW
+WWWWWWWWW___rrrrr___WWWWWWWWWW
+WWWWWWWWW___rrrrr___WWWWWWWWWW
+WWWWWWWWW___rrrrr___WWWWWWWWWW
+W___________rrrrr___________WW
+W___________rrrrr___________WW
+W___________rrrrr___________WW
+W___________rrrrr___________WW
+W___________rrrrr___________WW
+W___________________________WW
+WWWWWWWWWWWWW___WWWWWWWWWWWWWW
+WWWWWWWWWWWWW___WWWWWWWWWWWWWW
+WWWWWWWWWWWWW___WWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+
+objects
+spawn from_ring 14 20 up
+exit to_ring 13 23 3 1 map_vault_ring from_archive
+save archive_lamp 10 18 1 1 archive_lamp
+stand archive_lamp_shine 10 18 1 1 archive_lamp_light
+
+// The records of the fleet: two hundred and twelve names on one wall.
+stand names_wall 7 6 15 1 names_wall
+look fleet_records 7 6 15 1
+prop fresh_flowers 14 7 1 1 flower_jar
+prop petition 10 10 2 1 lectern
+
+// The terminal knows the word for the round door. The iron drawer opens for Jen.
+prop code_terminal 21 17 3 1 code_terminal
+stand code_screen 21 17 3 1 code_terminal_light
+prop decode_drawer 25 17 2 1 decode_drawer:shut if=!used:decode_drawer
+prop decode_drawer 25 17 2 1 decode_drawer:open if=used:decode_drawer
+chest ch_ch_04 27 17 if=used:decode_drawer
+
+fight enc_ch_06 4 8
+fight enc_ch_06 25 9
+fight enc_ch_06 17 13
+
+// Shelves, tables and lamps.
+stand shelf_1 1 6 4 1 shelf_b
+stand shelf_2 24 6 4 1 shelf_c
+stand shelf_3 1 14 4 1 shelf
+stand shelf_4 5 14 4 1 shelf_c
+stand shelf_5 20 14 4 1 shelf_b
+stand shelf_6 24 14 4 1 shelf
+prop rolling_ladder 5 7 1 1 shelf_ladder
+prop rolling_ladder 4 15 1 1 shelf_ladder
+stand wall_lamp_1 6 6 1 1 wall_lamp:lit
+stand wall_lamp_shine_1 6 6 1 1 wall_lamp_light
+stand wall_lamp_2 22 6 1 1 wall_lamp:lit
+stand wall_lamp_shine_2 22 6 1 1 wall_lamp_light
+prop card_index 1 16 3 1 card_cabinet
+prop book_cart 7 16 2 1 book_cart
+prop old_globe 1 20 2 1 sea_globe
+prop chair 5 17 1 1 reading_chair
+prop open_book 4 18 4 1 reading_table
+stand table_shine 4 18 4 1 reading_table_light
+prop chair 22 19 1 1 reading_chair
+prop cold_cup 21 20 4 1 reading_table_b
+stand table_shine_b 21 20 4 1 reading_table_b_light
