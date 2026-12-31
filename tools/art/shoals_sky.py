@@ -138,7 +138,7 @@ def shooting_star() -> np.ndarray:
 
 
 def lightning(frame: int) -> np.ndarray:
-    """Heat lightning, so far away that nobody hears it: for a moment the water in the south is warm."""
+    """Heat lightning, so far away that nobody hears it: for a moment the water in the south is pale."""
     w, h = 4 * T, 2 * T
     img = pixel.new(w, h)
     if frame == 3:
@@ -146,7 +146,8 @@ def lightning(frame: int) -> np.ndarray:
     yy, xx = np.mgrid[0:h, 0:w]
     far = ((xx + 0.5 - w / 2) / (w * 0.46)) ** 2 + ((yy + 0.5 - h) / (h * 0.9)) ** 2
     level = cloudy(w, h, 26, 3 + frame) * 0.7 + (0.42, 0.2, 0.32)[frame] - far * 0.8
-    for at, shade in ((0.22, SOUTH[1]), (0.36, SOUTH[2]), (0.5, SOUTH[3])):
+    cool = RAMP["star_violet"]  # by the time it has come this far, it is hardly warm any more
+    for at, shade in ((0.22, mix(cool[1], NIGHT_WATER, 0.6)), (0.4, mix(cool[2], NIGHT_WATER, 0.35)), (0.56, mix(cool[3], SOUTH[3], 0.4))):
         pixel.paint(img, broken(level, at, 0.06) & (far < 1), shade)
     return img
 

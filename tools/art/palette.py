@@ -590,9 +590,9 @@ _add(SHOALS_EFFECTS)
 FLATS: dict[str, list[str]] = {
     "flats_rock": ["#5c4f6b", "#9a8a9c", "#cbbcbd", "#e9dccf", "#fdf6ea"],  # old coral, worn smooth by the tide
     "mast_rust": ["#3a2024", "#74433a", "#a86a4c", "#d39a6c", "#f0cfa0"],  # on the iron of the relay towers
-    "glass_coral": ["#25345e", "#456a96", "#76a4bc", "#b2dad6", "#effff6"],  # the walls of the Glass Grotto
+    "glass_coral": ["#1a2350", "#304680", "#4d6fa2", "#84aeca", "#d6f2ee"],  # the walls of the Glass Grotto
     "grotto_top": ["#0b1430", "#131d3c", "#1b294c", "#283b68", "#40588e"],
-    "grotto_floor": ["#4a4a70", "#7b7f9e", "#a3a6b8", "#c6c6c6", "#ebe6d8"],
+    "grotto_floor": ["#262a56", "#3d4474", "#575f90", "#737bab", "#aeb0d2"],
     "grotto_pool": ["#0c2a4c", "#14476c", "#1f6a8c", "#45a3b0", "#c0f4e6"],
     "bottle_green": ["#123c34", "#2a7a56", "#57b886", "#a8ecbe", "#f0fff2"],
     "bottle_amber": ["#5a2d14", "#a9601f", "#e39a3c", "#ffd084", "#fff4d2"],

@@ -414,8 +414,8 @@ def add_to(page) -> None:
         page.thing("bottle" + ("_" + "abcde"[i] if i else ""), glint(kind, color))
     for i, color in enumerate(("bottle_green", "bottle_amber", "bottle_rose")):
         page.thing("bottle_afloat" + ("_" + "abc"[i] if i else ""), [[afloat(color, f) for f in FOUR]])
-    for i, colors in enumerate((("bottle_green", "bottle_amber", "bottle_rose"), ("bottle_blue", "bottle_violet", "bottle_green"), ("bottle_amber", "bottle_rose", "bottle_violet"))):
-        page.light("wall_light" + ("_" + "abc"[i] if i else ""), [[wall_light(4, colors, f, i + 1) for f in FOUR]])
+    names = [color[7:] for color in COLORS[:5]]
+    page.light("wall_light", [[wall_light(2, (color,), f, i + 1) for f in FOUR] for i, color in enumerate(COLORS[:5])], names)
     for i, color in enumerate(("bottle_green", "bottle_amber", "bottle_rose", "bottle_blue", "bottle_violet")):
         page.light("floor_light_" + color[7:], [[floor_light(3, 2, color, f, i) for f in FOUR]])
     page.light("light_shaft", [[shaft(f) for f in FOUR]])
