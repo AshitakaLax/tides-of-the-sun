@@ -1,0 +1,674 @@
+// b12. The Causeway Vault. story_canon.md Part 3, 04_crownhaven_atoll.md section 9, villages/kingsreach.md
+// and villages/glasswater.md section 8.
+
+// ----- The hatch ---------------------------------------------------------------------------
+
+event b12_hatch
+on look map_causeway vault_hatch
+if used:jen_packed,!used:vault_hatch
+  title b12
+  fade out 0.4
+  place jen 45 10 up
+  place levi 47 10 up
+  place ellie 43 10 up
+  place caelen 41 10 right
+  place tessa 43 11 up
+  place corin 48 9 left
+  place kate 46 11 up
+  place champ 40 9 right
+  place sophie 49 10 left
+  camera 45 13 0.1
+  fade in 0.4
+  say jen focused Stand back a little, please. Not because it is dangerous. Because you are in my light.
+  act jen spin_orrery 1.2
+  effect decode 45 8
+  sound decode
+  say - - *One after the other the signs begin to shine, all the way around. She reads them with one finger, the way other people read a menu.*
+  say jen neutral "This house is watched. Come in company, state your business, wipe your feet."
+  say corin crooked_grin It does not say "wipe your feet".
+  say jen hidden_smile Of course it doesn't. It says "Mind the lift".
+  sound vault_door
+  shake 0.8
+  use vault_hatch
+  say levi neutral All my life I've been driving over this thing. I thought that it was a *drain*.
+  tell *Decode*: Jen reads the signs of the old world. Lead her up to them and press *confirm*. She does it from the bench, too.
+  gather
+  camera_home 0.6
+
+// ----- 1. The Lift Hall --------------------------------------------------------------------
+
+event b12_lift_hall
+on enter map_vault_lift
+if !core_crownhaven_awake
+once
+  camera 12 10 2.0
+  say - - *It is cold down here, and very clean. Behind thick round windows hangs the lagoon, and a ray goes by, slowly, like a visitor who has seen it all before.*
+  say - - *There is a lift behind a gate, and above the gate there are three dark lamps.*
+  say jen neutral Three locks. One for the head, one for the back, and one for somebody very small. Whoever built this did not want it opened by one person.
+  say kate neutral Like the temple!
+  say jen raised_eyebrow ...Yes. *Exactly* like the temple. I would like to hear a great deal more about that temple.
+  camera_home 1.2
+
+event b12_lift_gate
+on look map_vault_lift lift_gate
+  say - - *The gate has no handle. It has three lamps, and it looks at you as if it had all night.*
+
+event b12_riddle
+on look map_vault_lift lock_riddle
+if !used:lock_riddle
+  say - - *A face of brass, with its eyes shut. As somebody comes close it opens one of them.*
+  sound decode
+  effect decode 7 6
+  say jen focused It's asking something. "I weigh nothing while two of you carry me. I am too heavy for one. What am I?"
+  label ask
+  ask jen neutral Suggestions?
+  option rope A long rope
+  option secret A secret
+  option bag Tessa's satchel
+  option leave Think about it a little longer
+  label rope
+  sound key_sigh
+  say jen neutral It says that a rope is heavy whoever carries it. It says it rather pointedly.
+  jump ask
+  label bag
+  sound key_sigh
+  say tessa proud It's *exactly* right for one. I've had practice.
+  say jen neutral It does not know what a satchel is. I believe that it is embarrassed.
+  jump ask
+  label secret
+  use lock_riddle
+  sound lever
+  say - - *The brass face shuts its eye again, and something behind it goes* clack*. The first lamp comes on.*
+  say kate neutral That's a *sad* riddle.
+  say corin neutral *Corin has wandered off to look at the fish.*
+  end
+  label leave
+
+event b12_riddle_done
+on look map_vault_lift lock_riddle
+  say - - *The brass face has gone back to sleep. It looks pleased.*
+
+event b12_weight
+on look map_vault_lift lock_weight
+if !used:lock_weight
+  say - - *An iron weight as big as a stove stands on the floor beside a plate with the outline of a stove on it.*
+  say sophie stern *Sophie puts her shoulder against it. It does not slide. It is not meant to slide.*
+  say levi big_grin Ah. No. That one's an *up*.
+  fade out 0.3
+  place levi 7 18 left
+  place sophie 7 20 left
+  place jen 10 20 left
+  place ellie 9 19 left
+  camera 8 22 0.1
+  fade in 0.3
+  sound stone_lift
+  with act levi lift_pillar 1.2
+  effect heavy_lift 5 17
+  fade out 0.3
+  use lock_weight
+  place levi 8 17 right
+  fade in 0.3
+  sound lever
+  shake 0.6
+  say - - *The plate goes down a finger's breadth. The second lamp comes on.*
+  say levi flexing_smirk "One for the back." That's *me*. I'm the *back*.
+  say sophie side_eye *Sophie looks at him from the side. There will be a rope, one of these days, with a dog at one end of it.*
+  gather
+  camera_home 0.4
+
+event b12_weight_done
+on look map_vault_lift lock_weight
+  say - - *The weight stands on its plate as if it had never been anywhere else.*
+
+event b12_ribbon
+on look map_vault_lift lock_ribbon
+if !used:lock_ribbon
+  say - - *High up in the wall there is a keyhole. A mouse could look through it, if it took off its hat.*
+  say tessa determined Oh, *that's* mine. Stand back! Ribbon Call! The *little* one, please!
+  act tessa ribbon_twirl 1.2
+  sound kitten
+  say - - *A kitten the size of a thimble, in a red bow, climbs up a ribbon of light and squeezes into the keyhole. For a time one sees only the bow. Then something in there says* click*.*
+  use lock_ribbon
+  sound lever
+  say - - *The third lamp comes on.*
+  say jen raised_eyebrow What *is* it? Technically?
+  say tessa huge_grin A wish! In a bow!
+  say jen neutral ...I shall write down "a wish in a bow", and leave the rest of the line free.
+
+event b12_ribbon_done
+on look map_vault_lift lock_ribbon
+  say - - *The keyhole is dark. Out of it hangs a tiny piece of red ribbon.*
+
+event b12_lift_down
+on leave map_vault_lift to_ring
+if !used:lift_rode
+  use lift_rode
+  sound old_lift
+  shake 1.4
+  say - - *The lift thinks it over. Then it goes down, with a groan, into cold blue light.*
+  say levi neutral Nine of us. And the dogs. What does it say on that sign?
+  say jen neutral "Six persons."
+  say caelen startled *Oh.*
+
+// ----- 2. The Ring -------------------------------------------------------------------------
+
+event b12_ring
+on enter map_vault_ring
+if !core_crownhaven_awake
+once
+  camera 24 36 2.0
+  sound alarm
+  say - - *"Good evening," says the wall, in signs. "You are trespassing. Kindly stand still until somebody comes."*
+  say tessa neutral Who's going to come?
+  say jen neutral Nobody. The last watch went off duty four hundred years ago. It has been doing its best ever since.
+  camera_home 1.4
+  say jen focused The doors work in pairs. Each of these desks holds one of them open and lets go of another. It is a very good way of making sure that nobody ever gets anywhere.
+  say ellie neutral But they won't shut on anybody?
+  say jen neutral It says here that they never have. I find that rather touching.
+
+event b12_ring_door_a1
+on look map_vault_ring door_a1
+  call b12_ring_door
+
+event b12_ring_door_a2
+on look map_vault_ring door_a2
+  call b12_ring_door
+
+event b12_ring_door_b1
+on look map_vault_ring door_b1
+  call b12_ring_door
+
+event b12_ring_door_b2
+on look map_vault_ring door_b2
+  call b12_ring_door
+
+event b12_ring_door_c1
+on look map_vault_ring door_c1
+  call b12_ring_door
+
+event b12_ring_door_c2
+on look map_vault_ring door_c2
+  call b12_ring_door
+
+event b12_ring_door_d1
+on look map_vault_ring door_d1
+  call b12_ring_door
+
+event b12_ring_door_d2
+on look map_vault_ring door_d2
+  call b12_ring_door
+
+event b12_ring_door
+on call
+  say - - *The door is shut. The lamp above it has the color of the desk that it listens to.*
+
+event b12_core_door
+on look map_vault_ring core_door
+if !used:archive_code
+  sound decode
+  say - - *A round door, as thick as it is high. In the middle there is one line of signs. It is a question.*
+  say jen focused "*By whose order do you come?*"
+  say levi flexing_smirk By order of the Prince of Crownhaven!
+  sound key_sigh
+  say levi flustered ...It *sighed* at me.
+  say jen neutral There is an answer. It was changed every evening. They will have written it down, people always write it down. There's an archive on this floor.
+
+event b12_core_door_opens
+on look map_vault_ring core_door
+if !used:core_door
+  say - - *"By whose order do you come?" asks the door.*
+  label ask
+  ask jen neutral What do we tell it?
+  option king By order of the King
+  option captain By order of the captain
+  option nobody Nobody's. We asked.
+  label king
+  sound key_sigh
+  say - - *The door has heard of kings.*
+  jump ask
+  label captain
+  sound key_sigh
+  say - - *The door waits to be told something that is true.*
+  jump ask
+  label nobody
+  wait 0.6
+  sound vault_door
+  shake 0.8
+  use core_door
+  say - - *The two leaves draw apart, without any hurry, like somebody who has been hoping to be asked.*
+  say ellie worried Behind there. Listen. It's *biting*.
+
+// ----- 3. The Archive ----------------------------------------------------------------------
+
+event b12_archive
+on enter map_vault_archive
+if !core_crownhaven_awake
+once
+  music -
+  camera 14 10 2.0
+  say - - *Shelves, up into the dark. Here every ship that ever sailed from the atoll has a drawer, and somebody has kept on putting papers into them until quite lately.*
+  say jen neutral The fleet records. The palace sends them down once a year. I asked twice to see them, and both times I was told that the damp had got in.
+  say - - *It is as dry as a biscuit in here.*
+  camera_home 1.2
+
+event b12_fleet_records
+on look map_vault_archive fleet_records
+if !varek_named
+  if used:records_read again
+  use records_read
+  say - - *One wall is all names. They are not cut in, they are written, by one hand, line after line. Above them stands a date eighteen years ago, and "The Night of Open Water".*
+  say levi neutral What's this? I've never... Nobody ever told me that there was a wall.
+  say jen regretful On the atoll they call it "the storm". They say that it was weather. When I ask how many, they begin to talk about the weather.
+  say - - *Caelen has started at the top. He is reading every one of them. It takes a long time, and nobody tells him to hurry.*
+  say caelen neutral Two hundred and twelve.
+  wait 1.0
+  say - - *Over the last two lines somebody has pasted a strip of paper. "Left out at his own request," it says.*
+  say kate neutral At *whose* request?
+  say levi sincere I was five. There was a night when nobody would tell me why all the bells were...
+  say - - *He does not finish. He takes his cap off, although he is not wearing one.*
+  end
+  label again
+  say - - *Two hundred and twelve names. The last two are covered with a strip of paper.*
+
+event b12_petition
+on look map_vault_archive petition
+if !varek_named
+  if used:petition_read again
+  use petition_read
+  say - - *One paper has a drawer to itself. It is addressed to the King.*
+  say jen focused "I ask for one order, for every ship and every sailor, so that there shall never be another night like it. I ask for nothing else." It is dated seventeen years ago.
+  say jen neutral And across it, in the King's hand: "No. My friend, no."
+  say tessa neutral Who's it from?
+  say jen neutral There isn't a name. There's a seal.
+  wait 0.8
+  say - - *A ship's wheel, with an eye in the middle. On the siphons the eye is struck out. Here it is still open.*
+  say ellie worried That's the mark.
+  say caelen resolute That's the mark on all of them.
+  say corin guarded *Corin says nothing. He has read the paper twice.*
+  end
+  label again
+  say - - *"I ask for one order, for every ship and every sailor." The wheel on the seal has an eye in it, and the eye is open.*
+
+event b12_code
+on look map_vault_archive code_terminal
+if !used:archive_code
+  sound decode
+  effect decode 22 17
+  say jen focused The watch book. Every evening somebody wrote down what the door would ask that night, and what one had to answer.
+  say jen neutral "By whose order do you come?" "The harbor's." "By whose order do you come?" "My grandmother's." They seem to have enjoyed themselves.
+  say kate eyes_shut_laugh I want to do *that* one!
+  say jen neutral And the last evening. The writing is very careful. "By whose order do you come?"
+  say jen tender "*Nobody's. We asked.*"
+  use archive_code
+  wait 0.6
+  say ellie neutral It's what they said in the temple. About the key.
+  tell Jen knows what to say to the round door in the Ring.
+
+event b12_code_again
+on look map_vault_archive code_terminal
+  say - - *The last line of the watch book: "By whose order do you come?" "Nobody's. We asked."*
+
+event b12_drawer
+on look map_vault_archive decode_drawer
+if !used:decode_drawer
+  sound decode
+  effect decode 26 17
+  say jen neutral A drawer without a label. In an archive. How very thoughtless. ...It says "Odds and ends".
+  sound door
+  use decode_drawer
+  say jen hidden_smile I shall say that I found it open.
+
+event b12_drawer_open
+on look map_vault_archive decode_drawer
+  say - - *The drawer for odds and ends is open.*
+
+event b12_archive_lamp
+on look map_vault_archive archive_lamp
+  sound save_bell
+  say - - *A reading lamp, still burning, beside a chair that has been sat in a great deal. It is a good place to stop for a moment.*
+  save
+
+// ----- 4. The Tide-Well --------------------------------------------------------------------
+
+event b12_well
+on enter map_vault_core
+if !core_crownhaven_awake
+once
+  camera 13 10 2.0
+  say - - *The well goes down farther than the light does. Above it hangs a drop of cyan glass as large as a house. An iron clamp has bitten into it from above.*
+  say ellie determined Four.
+  say levi angry That's been under the *road?* All this time? People have *picnics* on that road!
+  camera_home 1.0
+
+event b12_boss
+on step map_vault_core boss_line
+if !core_crownhaven_awake
+  if used:prime_seen again
+  use prime_seen
+  music -
+  fade out 0.3
+  place ellie 13 15 up
+  place levi 15 14 up
+  place jen 17 15 up
+  place caelen 14 15 up
+  place kate 16 16 up
+  place tessa 11 16 up
+  place corin 18 16 up
+  place champ 12 15 up
+  place sophie 10 15 up
+  camera 13 17 0.1
+  fade in 0.4
+  sound alarm
+  shake 0.8
+  place boss_warden_prime 13 12 down
+  say - - *What seemed to be a part of the wall opens its shutters, one after the other, like somebody waking up in a bad temper.*
+  say jen focused "WARDEN PRIME. THIS VAULT IS SAFE."
+  say ellie worried Safe from *what?* It's being *eaten!*
+  say jen focused "THIS VAULT IS SAFE FROM EVERYONE."
+  say jen neutral It means us. It means the engineers, too, and the King, and very probably itself. The clamp has told it to keep everybody out, and nobody has ever told it what for.
+  say caelen neutral It thinks that it's doing its job.
+  say jen neutral It *is* doing its job. That is what is so sad about it.
+  say levi big_grin When the shutters are blue, I hit it. Yes?
+  say jen neutral And when they are red, *I* do. If it marks somebody with its lamp, step in front of them.
+  say caelen gentle_smile I can do that.
+  label again
+  battle boss_warden_prime
+  use prime_beaten
+  fade out 0.4
+  place boss_warden_prime 22 13 down
+  act boss_warden_prime resting 0.1
+  place ellie 12 13 up
+  place caelen 11 12 right
+  place kate 16 13 up
+  place tessa 10 13 up
+  place corin 18 12 left
+  place champ 11 14 up
+  place sophie 9 12 right
+  place levi 13 11 up
+  place jen 17 11 right
+  camera 14 15 0.1
+  fade in 0.6
+  say jen neutral "THE VAULT IS... OPEN." "IS THAT... BETTER?"
+  say jen tender Yes. Much. You may stand down.
+  say - - *It folds its shutters, one after the other, very neatly. It has not had an evening off for four hundred years.*
+  say levi big_grin And now that *thing*. Is it an up, or is it an off?
+  say tessa determined It's an *OFF!*
+  act levi flex 0.8
+  camera 14 11 0.6
+  sound hit_heavy
+  shake 0.6
+  use siphon_crownhaven
+  say - - *It is an off. The clamp comes away with a noise like a tooth. Levi puts it down behind him without looking, and it goes through a grating.*
+  say levi flustered I'll pay for that. I think it's mine, anyway.
+  wait 0.6
+  say - - *The core hangs there, dark, a little askew. It is very quiet.*
+  say ellie neutral Somebody has to go first. It isn't... You don't take it. You just put your hand there, and let it know that you're here.
+  look ellie levi
+  say ellie bright_smile I think it's your turn. It's your home.
+  walk jen 14 11 60
+  walk jen 14 10 60
+  walk levi 13 10 60
+  look levi up
+  look jen up
+  say levi neutral After you.
+  say jen neutral It is your kingdom.
+  say levi neutral You're the one who told them. For *eight months*.
+  say jen neutral ...Together, then. On three. It is more precise.
+  say jen neutral One.
+  say levi neutral Two.
+  wait 0.8
+  say - - *Neither of them says three. There are two hands on the glass, and they are a little closer to one another than they need to be. Nobody moves theirs away.*
+  music mus_crownhaven
+  sound core_wake
+  with shake 1.2
+  effect core_crownhaven 13 6
+  flag core_crownhaven_awake
+  flag kindled_crownhaven
+  hide boss_warden_prime
+  drain 0 1.0
+  say - - *A light goes up like a held breath let out. It runs along the brass, up the shaft, through the road and out on both sides, and over their heads, a mile long, lamp after lamp after lamp comes on.*
+  say - - *From very far above one can hear a tram bell. And then somebody inside the tram, asking whether they are there yet.*
+  say levi speechless ...
+  say jen tender It is quite warm.
+  say levi speechless The... the core. Yes. Is. Warm.
+  say tessa huge_grin *(The meeting of the official cheering club is now open. All in favor?)*
+  say sophie big_grin *(Sophie is in favor.)*
+  tell Levi and Jen are *Kindled*. The Static has gone from Crownhaven.
+  camera 14 15 0.8
+  look jen down
+  look levi down
+  say jen focused One moment. Nobody move. I want to read something while it is still... Ellie, hold out your hand. Now Corin. Now the... hold out your *paw*, please.
+  walk jen 14 13 60
+  look jen left
+  act jen open_spellbook 1.2
+  say jen focused There. It is on all of you. It's on *me*. It was not there an hour ago.
+  say tessa neutral When our street went gray again, back home... Mama went, and I *didn't*. I never knew why.
+  say jen neutral Because you had your hand on a core when it woke. It has lit something in you, and no siphon can put it out again. The old word is *Kindled*.
+  flag kindling_understood
+  say levi neutral Then we go up, and we fetch the guard. A hundred of them. Two hundred! And we go after whoever...
+  say jen regretful And then two hundred more people will be standing still, Levi, wherever the Static finds them. It can't be an army.
+  wait 0.8
+  say jen neutral It can only be somebody who has been *here*. There are nine of us, if one counts the dogs.
+  say caelen gentle_smile One always counts the dogs.
+  say - - *Corin has gone down on one knee beside the broken clamp. He is looking at the plate on its side.*
+  say corin neutral You'll want to show somebody this. The mark. Somebody up there knows whose it is.
+  say levi sincere My father will.
+  gather
+  goto map_throne_room door dark
+  call b12_confession
+
+// ----- The King's confession ---------------------------------------------------------------
+
+event b12_confession
+on call
+  place king_alaric 13 6 down
+  place queen_seraphine 12 6 down
+  place ellie 13 9 up
+  place levi 15 8 up
+  place jen 17 8 up
+  place caelen 11 9 up
+  place tessa 12 10 up
+  place corin 19 10 up
+  place kate 14 9 up
+  place champ 10 10 up
+  place sophie 16 10 up
+  camera 14 11 0.1
+  music mus_crownhaven_stone
+  fade in 1.0
+  say - - *Every lamp in the throne room is burning, in broad daylight. Nobody has thought of putting them out.*
+  say queen_seraphine - ...a boiled *lobster*. I've been trying to get to the end of that since Tuesday.
+  say queen_seraphine - Both of us. At the same time. Look at him, Levi. He's got his spectacles on *straight*.
+  say king_alaric - Somebody put them straight. I remember a hand.
+  look king_alaric levi
+  say king_alaric - Now. What have you brought me? You're standing like a boy with something behind his back.
+  walk levi 14 7 50
+  say levi sincere It was on the siphon, Father. It's on all of them. On every island.
+  sound door
+  say - - *He gives him the iron plate. The King does not hold it up to his eyes. He runs his thumb over it. A wheel, and an eye, and then the deep cut that goes across.*
+  music -
+  wait 1.4
+  walk king_alaric 13 7 26
+  say - - *The King sits down. He does not go back to his chair for it. He sits down on the step, like an old man on a harbor wall, so that he has the children's eyes just in front of his.*
+  say king_alaric - Levi. When you were five there was a storm.
+  say levi sincere There's a wall. We saw it.
+  say king_alaric - Then you've been shown it by the wrong people. It should have been me. Come and sit. All of you. The dogs as well.
+  box bottom
+  picture open_water_night
+  music mus_theme_varek
+  say king_alaric - I had a captain. He was the best that we ever had. He was my friend, too. He could smell weather two days off.
+  say king_alaric - He came up those steps at a run, and he said: "There's a storm coming that nobody will believe. Order them in. All of them, the whole fleet, into one harbor. Tonight."
+  say king_alaric - I've never ordered a ship but my own. My grandfather made that law, so that no king could ever send other people's children to sea. I thought that it was a good law. I still do.
+  say king_alaric - So I didn't order it. I had it told to every ship, and I let each captain choose.
+  wait 1.0
+  say king_alaric - They chose. Some came in. Some went round the north side. Some thought that they could outrun it. They scattered, you see. Nobody had a light to steer by but his own.
+  say king_alaric - Two hundred and twelve.
+  wait 1.4
+  say king_alaric - He had people of his own on the water that night. He went back into it for them until there was nothing left to go back in with. He came out by himself.
+  picture -
+  box bottom
+  say kate neutral What was his name?
+  say - - *Nobody has said it in this room for seventeen years. The Queen puts her hand on the King's shoulder, and leaves it there.*
+  say king_alaric - Varek.
+  flag varek_named
+  wait 1.0
+  say king_alaric - A year after that he stood where you're standing. He asked me for one word. One order, for every ship and every sailor, for ever. So that there could never be another night like it.
+  say king_alaric - I said no. And he put his coat on that chair, and went.
+  say ellie worried And now he's putting everybody... He's putting them *out*. So that nobody can choose anything.
+  say king_alaric - He was right about the storm. He was wrong about what it taught him.
+  wait 1.0
+  say king_alaric - And I have never told him that I was sorry.
+  wait 1.6
+  say levi sincere You could have told *me*.
+  say king_alaric - Yes. I had a year of letters, and I thought every time, "Next time." I sent you to sea to find out what a prince is for. I ought to have begun with this.
+  say levi sincere ...What *is* he for?
+  say king_alaric - I don't know, my boy. I only know what it costs. I'd hoped that you would come back and tell me.
+  say - - *Corin is standing at the back, by a pillar. He is holding on to it with one hand, as if the floor had moved.*
+  say tessa neutral Corin? You've gone a funny color.
+  say corin guarded Too many stairs.
+  call b12_lent
+
+event b12_lent
+on call
+  wait 0.8
+  music mus_crownhaven_stone
+  say king_alaric - I can't order anybody to go after him. I've never been able to do that. You'll have noticed that it's a poor sort of throne.
+  say queen_seraphine - It's a kitchen chair, Alaric. We've talked about it.
+  say king_alaric - But one can ask. And one can lend a hand.
+  sound light_beam
+  say king_alaric - So I say it out loud, before witnesses. I, Alaric, *lend* the Tideglass Core of Crownhaven. To Ellie. To Champ, and to Sophie. To Tessa, to Corin, to Kate. To my son, and to the lady Jen, who told me so.
+  look king_alaric caelen
+  say king_alaric - And to the boy who sat with me when I wasn't here.
+  say levi neutral ...*Caelen?*
+  say caelen embarrassed It was only an hour, sir.
+  say king_alaric - It was the longest one I've had. I couldn't have said a word to you. But I knew all the time that somebody had my hand, and that he wasn't in a hurry.
+  say ellie neutral *The compass has turned warm. Ellie opens the lid.* Would you say something to it, please? It keeps voices.
+  music -
+  wait 0.8
+  say king_alaric - I let you all choose, and I would again. But this time I'll keep a light on.
+  flag voice_crownhaven
+  flag core_crownhaven_lent
+  effect moss_glow 13 8
+  give core_crownhaven
+  tell *Fourth First Voice.* The Hope Gauge has risen.
+  say jen focused May I see that? Closer. Don't shut it.
+  say jen focused It keeps voices. It points at whatever calls for help. It is brass, it is Tidewright work, and there is no north on it *anywhere*.
+  say jen neutral Kate. You told me about a mural. What did the first half do?
+  say kate neutral "A Needle that finds..."
+  wait 1.0
+  say kate amazed *"...and a Face that shelters!"*
+  say jen neutral This is not a compass. It never was. It is the *Needle*. It is half of the Sun-Key.
+  flag compass_is_needle
+  say ellie worried It's Mama's. She only... she left it on the kitchen table. With a *note*.
+  say tessa huge_grin And where's the *other* one? The *Face?*
+  say jen neutral Nobody knows. It would be round, I suppose, and rather plain. It has been lost for four hundred years. It might be hanging on somebody's wall.
+  say caelen neutral *Caelen shifts the shield on his back to a more comfortable place.* It must be *enormous*.
+  say queen_seraphine - And now everybody is going to eat something. That's not a request. I've an hour or two to make up for.
+  fade out 1.0
+  goto map_jens_study door dark
+  call b12_relay
+
+// ----- The relay ---------------------------------------------------------------------------
+
+event b12_relay
+on call
+  place jen 8 6 down
+  place ellie 6 7 up
+  place tessa 10 7 up
+  place kate 9 8 up
+  place caelen 5 6 right
+  place corin 12 7 left
+  place levi 11 6 left
+  place champ 4 8 right
+  place sophie 7 8 up
+  place relay_parts 8 4 down
+  night 0.5 0
+  camera 8 10 0.1
+  music mus_theme_jen
+  fade in 1.0
+  say - - *That night there is a light in Jen's study. There is a light in every dome in Glasswater, but only this one has nine people in it.*
+  say jen focused Four cores, and each of them does its own work and takes no notice of the others. It is like a very good orchestra without a conductor. I do not want to conduct them. I want them to *hear* one another.
+  say jen neutral Everybody hold something. Ellie, the ring. Kate, the lamp, higher. Tessa, whatever I drop. Sophie, please *be* a table.
+  act jen spin_orrery 1.4
+  sound decode
+  say sophie calm *Sophie is a table. She is very good at it.*
+  hide relay_parts
+  place relay_half 8 4 down
+  fade out 0.5
+  wait 0.4
+  fade in 0.5
+  say - - *One o'clock. Two o'clock. Kate has fallen asleep, and is still holding up the lamp.*
+  say levi neutral What do I hold?
+  say jen neutral The coffee.
+  say levi big_grin I can do *that*.
+  wait 0.6
+  say jen neutral Corin. You've steady hands. Hold this wire, and do not let it touch the other one.
+  say - - *Corin holds it. It is as thin as a hair. He does not let it shake.*
+  say corin neutral What happens to it if somebody just... takes it?
+  say jen neutral To the relay? Nothing. It goes to sleep. It's made of lent things, so it can only be lent. I could give it to you. You could give it to Caelen. But if anybody *took* it, he would be holding a very pretty paperweight.
+  say corin guarded ...That's good.
+  say caelen gentle_smile It's rather a nice way for a lock to be.
+  sound core_wake
+  effect decode 8 4
+  use relay_glow
+  hide relay_half
+  flag relay_built
+  say - - *A brass ring, small enough to hold in two hands. It hums. There is a green light in it, and a gold, an amber and a cyan one, and one place that is still dark.*
+  give core_relay
+  say tessa neutral What's that one for?
+  say jen neutral For the next one. I always leave room.
+  tell *The Tide-Core Relay.* All the cores aboard work as one now. On the *Party* page of the menu you choose which of them *leads*. Each has a gift of its own.
+  fade out 1.0
+  wait 0.4
+  goto map_kingsreach_harbor from_city dark
+  call b12_prow
+
+// ----- Sent out again ----------------------------------------------------------------------
+
+event b12_prow
+on call
+  rest
+  place ellie 11 10 right
+  place champ 10 11 right
+  place sophie 10 9 right
+  place caelen 12 11 right
+  place tessa 13 11 right
+  place corin 9 10 right
+  place kate 12 9 right
+  place jen 14 11 right
+  place levi 16 10 right
+  place king_alaric 19 10 left
+  place queen_seraphine 18 10 left
+  camera 14 14 0.1
+  music mus_crownhaven_stone
+  fade in 1.0
+  say - - *In the morning the whole of Kingsreach is standing on the quay, and it has brought its trumpet.*
+  sound core_wake
+  shake 1.0
+  flag ship_storm_prow
+  effect core_crownhaven 18 19
+  say - - *Out of the* Windrunner*'s bow grows a blade of blue glass, clear as a morning, longer than a cart. The water in front of it lies down flat, like a dog that knows somebody.*
+  say corin neutral ...He'd have *hated* the color. He'd have pretended to.
+  say ellie neutral Your brother?
+  say corin neutral He'd have sailed her straight into the nearest storm, just to see.
+  look levi queen_seraphine
+  say levi sincere Mother. Father. I know that I'm only just back. I lost your ship, and there's scaffolding, and I haven't even...
+  say queen_seraphine - Hold still. Your collar.
+  walk queen_seraphine 17 10 40
+  wait 0.8
+  say queen_seraphine - A year ago we sent you away, because we thought that you ought to learn something. I've regretted the wording ever since.
+  say king_alaric - This time we aren't sending you *away*, Levi. We're only sending you.
+  wait 0.8
+  say levi sincere You sent me out to find out who I am. I carry things. I'm good at it.
+  say king_alaric - It's a good outline.
+  act levi kneel 0.8
+  say queen_seraphine - Get up, you'll ruin the coat. And come home for your washing.
+  look queen_seraphine jen
+  say queen_seraphine - You'll see that he eats?
+  say jen neutral I shall see that he *stops*, ma'am.
+  beat b12
+  say corin neutral There's weather to the south. We ought to lie here for a day or two and wait for a wind that means it.
+  say ellie bright_smile Then we've got a day or two! Has anybody ever *had* a day or two?
+  tell Crownhaven is yours to explore, and trams run between the two cities. When you want to go on, take beds at *The Warm Beaker* in Glasswater.
+  gather
+  camera_home 0.6
+  use free_days

@@ -1193,6 +1193,32 @@ frames = 4
 states = PackedStringArray("red", "calm")
 corner = Vector2(16, 2288)
 
+[node name="warden_at_rest" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(360, 224)
+centered = false
+offset = Vector2(-24, -48)
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 48)
+script = ExtResource("4")
+id = "warden_at_rest"
+kind = "prop"
+area = Rect2i(21, 13, 3, 1)
+condition = "core_crownhaven_awake"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="tiny_stool" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(328, 240)

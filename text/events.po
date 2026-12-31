@@ -418,6 +418,729 @@ msgstr "*There is a small pink flower in the window now, in a laboratory glass. 
 msgid "b11_study.12"
 msgstr "And now down there."
 
+msgid "b12_hatch.1"
+msgstr "Stand back a little, please. Not because it is dangerous. Because you are in my light."
+
+msgid "b12_hatch.2"
+msgstr "*One after the other the signs begin to shine, all the way around. She reads them with one finger, the way other people read a menu.*"
+
+msgid "b12_hatch.3"
+msgstr "\"This house is watched. Come in company, state your business, wipe your feet.\""
+
+msgid "b12_hatch.4"
+msgstr "It does not say \"wipe your feet\"."
+
+msgid "b12_hatch.5"
+msgstr "Of course it doesn't. It says \"Mind the lift\"."
+
+msgid "b12_hatch.6"
+msgstr "All my life I've been driving over this thing. I thought that it was a *drain*."
+
+msgid "b12_hatch.7"
+msgstr "*Decode*: Jen reads the signs of the old world. Lead her up to them and press *confirm*. She does it from the bench, too."
+
+msgid "b12_lift_hall.1"
+msgstr "*It is cold down here, and very clean. Behind thick round windows hangs the lagoon, and a ray goes by, slowly, like a visitor who has seen it all before.*"
+
+msgid "b12_lift_hall.2"
+msgstr "*There is a lift behind a gate, and above the gate there are three dark lamps.*"
+
+msgid "b12_lift_hall.3"
+msgstr "Three locks. One for the head, one for the back, and one for somebody very small. Whoever built this did not want it opened by one person."
+
+msgid "b12_lift_hall.4"
+msgstr "Like the temple!"
+
+msgid "b12_lift_hall.5"
+msgstr "...Yes. *Exactly* like the temple. I would like to hear a great deal more about that temple."
+
+msgid "b12_lift_gate.1"
+msgstr "*The gate has no handle. It has three lamps, and it looks at you as if it had all night.*"
+
+msgid "b12_riddle.1"
+msgstr "*A face of brass, with its eyes shut. As somebody comes close it opens one of them.*"
+
+msgid "b12_riddle.2"
+msgstr "It's asking something. \"I weigh nothing while two of you carry me. I am too heavy for one. What am I?\""
+
+msgid "b12_riddle.3"
+msgstr "Suggestions?"
+
+msgid "b12_riddle.4"
+msgstr "A long rope"
+
+msgid "b12_riddle.5"
+msgstr "A secret"
+
+msgid "b12_riddle.6"
+msgstr "Tessa's satchel"
+
+msgid "b12_riddle.7"
+msgstr "Think about it a little longer"
+
+msgid "b12_riddle.8"
+msgstr "It says that a rope is heavy whoever carries it. It says it rather pointedly."
+
+msgid "b12_riddle.9"
+msgstr "It's *exactly* right for one. I've had practice."
+
+msgid "b12_riddle.10"
+msgstr "It does not know what a satchel is. I believe that it is embarrassed."
+
+msgid "b12_riddle.11"
+msgstr "*The brass face shuts its eye again, and something behind it goes* clack*. The first lamp comes on.*"
+
+msgid "b12_riddle.12"
+msgstr "That's a *sad* riddle."
+
+msgid "b12_riddle.13"
+msgstr "*Corin has wandered off to look at the fish.*"
+
+msgid "b12_riddle_done.1"
+msgstr "*The brass face has gone back to sleep. It looks pleased.*"
+
+msgid "b12_weight.1"
+msgstr "*An iron weight as big as a stove stands on the floor beside a plate with the outline of a stove on it.*"
+
+msgid "b12_weight.2"
+msgstr "*Sophie puts her shoulder against it. It does not slide. It is not meant to slide.*"
+
+msgid "b12_weight.3"
+msgstr "Ah. No. That one's an *up*."
+
+msgid "b12_weight.4"
+msgstr "*The plate goes down a finger's breadth. The second lamp comes on.*"
+
+msgid "b12_weight.5"
+msgstr "\"One for the back.\" That's *me*. I'm the *back*."
+
+msgid "b12_weight.6"
+msgstr "*Sophie looks at him from the side. There will be a rope, one of these days, with a dog at one end of it.*"
+
+msgid "b12_weight_done.1"
+msgstr "*The weight stands on its plate as if it had never been anywhere else.*"
+
+msgid "b12_ribbon.1"
+msgstr "*High up in the wall there is a keyhole. A mouse could look through it, if it took off its hat.*"
+
+msgid "b12_ribbon.2"
+msgstr "Oh, *that's* mine. Stand back! Ribbon Call! The *little* one, please!"
+
+msgid "b12_ribbon.3"
+msgstr "*A kitten the size of a thimble, in a red bow, climbs up a ribbon of light and squeezes into the keyhole. For a time one sees only the bow. Then something in there says* click*.*"
+
+msgid "b12_ribbon.4"
+msgstr "*The third lamp comes on.*"
+
+msgid "b12_ribbon.5"
+msgstr "What *is* it? Technically?"
+
+msgid "b12_ribbon.6"
+msgstr "A wish! In a bow!"
+
+msgid "b12_ribbon.7"
+msgstr "...I shall write down \"a wish in a bow\", and leave the rest of the line free."
+
+msgid "b12_ribbon_done.1"
+msgstr "*The keyhole is dark. Out of it hangs a tiny piece of red ribbon.*"
+
+msgid "b12_lift_down.1"
+msgstr "*The lift thinks it over. Then it goes down, with a groan, into cold blue light.*"
+
+msgid "b12_lift_down.2"
+msgstr "Nine of us. And the dogs. What does it say on that sign?"
+
+msgid "b12_lift_down.3"
+msgstr "\"Six persons.\""
+
+msgid "b12_lift_down.4"
+msgstr "*Oh.*"
+
+msgid "b12_ring.1"
+msgstr "*\"Good evening,\" says the wall, in signs. \"You are trespassing. Kindly stand still until somebody comes.\"*"
+
+msgid "b12_ring.2"
+msgstr "Who's going to come?"
+
+msgid "b12_ring.3"
+msgstr "Nobody. The last watch went off duty four hundred years ago. It has been doing its best ever since."
+
+msgid "b12_ring.4"
+msgstr "The doors work in pairs. Each of these desks holds one of them open and lets go of another. It is a very good way of making sure that nobody ever gets anywhere."
+
+msgid "b12_ring.5"
+msgstr "But they won't shut on anybody?"
+
+msgid "b12_ring.6"
+msgstr "It says here that they never have. I find that rather touching."
+
+msgid "b12_ring_door.1"
+msgstr "*The door is shut. The lamp above it has the color of the desk that it listens to.*"
+
+msgid "b12_core_door.1"
+msgstr "*A round door, as thick as it is high. In the middle there is one line of signs. It is a question.*"
+
+msgid "b12_core_door.2"
+msgstr "\"*By whose order do you come?*\""
+
+msgid "b12_core_door.3"
+msgstr "By order of the Prince of Crownhaven!"
+
+msgid "b12_core_door.4"
+msgstr "...It *sighed* at me."
+
+msgid "b12_core_door.5"
+msgstr "There is an answer. It was changed every evening. They will have written it down, people always write it down. There's an archive on this floor."
+
+msgid "b12_core_door_opens.1"
+msgstr "*\"By whose order do you come?\" asks the door.*"
+
+msgid "b12_core_door_opens.2"
+msgstr "What do we tell it?"
+
+msgid "b12_core_door_opens.3"
+msgstr "By order of the King"
+
+msgid "b12_core_door_opens.4"
+msgstr "By order of the captain"
+
+msgid "b12_core_door_opens.5"
+msgstr "Nobody's. We asked."
+
+msgid "b12_core_door_opens.6"
+msgstr "*The door has heard of kings.*"
+
+msgid "b12_core_door_opens.7"
+msgstr "*The door waits to be told something that is true.*"
+
+msgid "b12_core_door_opens.8"
+msgstr "*The two leaves draw apart, without any hurry, like somebody who has been hoping to be asked.*"
+
+msgid "b12_core_door_opens.9"
+msgstr "Behind there. Listen. It's *biting*."
+
+msgid "b12_archive.1"
+msgstr "*Shelves, up into the dark. Here every ship that ever sailed from the atoll has a drawer, and somebody has kept on putting papers into them until quite lately.*"
+
+msgid "b12_archive.2"
+msgstr "The fleet records. The palace sends them down once a year. I asked twice to see them, and both times I was told that the damp had got in."
+
+msgid "b12_archive.3"
+msgstr "*It is as dry as a biscuit in here.*"
+
+msgid "b12_fleet_records.1"
+msgstr "*One wall is all names. They are not cut in, they are written, by one hand, line after line. Above them stands a date eighteen years ago, and \"The Night of Open Water\".*"
+
+msgid "b12_fleet_records.2"
+msgstr "What's this? I've never... Nobody ever told me that there was a wall."
+
+msgid "b12_fleet_records.3"
+msgstr "On the atoll they call it \"the storm\". They say that it was weather. When I ask how many, they begin to talk about the weather."
+
+msgid "b12_fleet_records.4"
+msgstr "*Caelen has started at the top. He is reading every one of them. It takes a long time, and nobody tells him to hurry.*"
+
+msgid "b12_fleet_records.5"
+msgstr "Two hundred and twelve."
+
+msgid "b12_fleet_records.6"
+msgstr "*Over the last two lines somebody has pasted a strip of paper. \"Left out at his own request,\" it says.*"
+
+msgid "b12_fleet_records.7"
+msgstr "At *whose* request?"
+
+msgid "b12_fleet_records.8"
+msgstr "I was five. There was a night when nobody would tell me why all the bells were..."
+
+msgid "b12_fleet_records.9"
+msgstr "*He does not finish. He takes his cap off, although he is not wearing one.*"
+
+msgid "b12_fleet_records.10"
+msgstr "*Two hundred and twelve names. The last two are covered with a strip of paper.*"
+
+msgid "b12_petition.1"
+msgstr "*One paper has a drawer to itself. It is addressed to the King.*"
+
+msgid "b12_petition.2"
+msgstr "\"I ask for one order, for every ship and every sailor, so that there shall never be another night like it. I ask for nothing else.\" It is dated seventeen years ago."
+
+msgid "b12_petition.3"
+msgstr "And across it, in the King's hand: \"No. My friend, no.\""
+
+msgid "b12_petition.4"
+msgstr "Who's it from?"
+
+msgid "b12_petition.5"
+msgstr "There isn't a name. There's a seal."
+
+msgid "b12_petition.6"
+msgstr "*A ship's wheel, with an eye in the middle. On the siphons the eye is struck out. Here it is still open.*"
+
+msgid "b12_petition.7"
+msgstr "That's the mark."
+
+msgid "b12_petition.8"
+msgstr "That's the mark on all of them."
+
+msgid "b12_petition.9"
+msgstr "*Corin says nothing. He has read the paper twice.*"
+
+msgid "b12_petition.10"
+msgstr "*\"I ask for one order, for every ship and every sailor.\" The wheel on the seal has an eye in it, and the eye is open.*"
+
+msgid "b12_code.1"
+msgstr "The watch book. Every evening somebody wrote down what the door would ask that night, and what one had to answer."
+
+msgid "b12_code.2"
+msgstr "\"By whose order do you come?\" \"The harbor's.\" \"By whose order do you come?\" \"My grandmother's.\" They seem to have enjoyed themselves."
+
+msgid "b12_code.3"
+msgstr "I want to do *that* one!"
+
+msgid "b12_code.4"
+msgstr "And the last evening. The writing is very careful. \"By whose order do you come?\""
+
+msgid "b12_code.5"
+msgstr "\"*Nobody's. We asked.*\""
+
+msgid "b12_code.6"
+msgstr "It's what they said in the temple. About the key."
+
+msgid "b12_code.7"
+msgstr "Jen knows what to say to the round door in the Ring."
+
+msgid "b12_code_again.1"
+msgstr "*The last line of the watch book: \"By whose order do you come?\" \"Nobody's. We asked.\"*"
+
+msgid "b12_drawer.1"
+msgstr "A drawer without a label. In an archive. How very thoughtless. ...It says \"Odds and ends\"."
+
+msgid "b12_drawer.2"
+msgstr "I shall say that I found it open."
+
+msgid "b12_drawer_open.1"
+msgstr "*The drawer for odds and ends is open.*"
+
+msgid "b12_archive_lamp.1"
+msgstr "*A reading lamp, still burning, beside a chair that has been sat in a great deal. It is a good place to stop for a moment.*"
+
+msgid "b12_well.1"
+msgstr "*The well goes down farther than the light does. Above it hangs a drop of cyan glass as large as a house. An iron clamp has bitten into it from above.*"
+
+msgid "b12_well.2"
+msgstr "Four."
+
+msgid "b12_well.3"
+msgstr "That's been under the *road?* All this time? People have *picnics* on that road!"
+
+msgid "b12_boss.1"
+msgstr "*What seemed to be a part of the wall opens its shutters, one after the other, like somebody waking up in a bad temper.*"
+
+msgid "b12_boss.2"
+msgstr "\"WARDEN PRIME. THIS VAULT IS SAFE.\""
+
+msgid "b12_boss.3"
+msgstr "Safe from *what?* It's being *eaten!*"
+
+msgid "b12_boss.4"
+msgstr "\"THIS VAULT IS SAFE FROM EVERYONE.\""
+
+msgid "b12_boss.5"
+msgstr "It means us. It means the engineers, too, and the King, and very probably itself. The clamp has told it to keep everybody out, and nobody has ever told it what for."
+
+msgid "b12_boss.6"
+msgstr "It thinks that it's doing its job."
+
+msgid "b12_boss.7"
+msgstr "It *is* doing its job. That is what is so sad about it."
+
+msgid "b12_boss.8"
+msgstr "When the shutters are blue, I hit it. Yes?"
+
+msgid "b12_boss.9"
+msgstr "And when they are red, *I* do. If it marks somebody with its lamp, step in front of them."
+
+msgid "b12_boss.10"
+msgstr "I can do that."
+
+msgid "b12_boss.11"
+msgstr "\"THE VAULT IS... OPEN.\" \"IS THAT... BETTER?\""
+
+msgid "b12_boss.12"
+msgstr "Yes. Much. You may stand down."
+
+msgid "b12_boss.13"
+msgstr "*It folds its shutters, one after the other, very neatly. It has not had an evening off for four hundred years.*"
+
+msgid "b12_boss.14"
+msgstr "And now that *thing*. Is it an up, or is it an off?"
+
+msgid "b12_boss.15"
+msgstr "It's an *OFF!*"
+
+msgid "b12_boss.16"
+msgstr "*It is an off. The clamp comes away with a noise like a tooth. Levi puts it down behind him without looking, and it goes through a grating.*"
+
+msgid "b12_boss.17"
+msgstr "I'll pay for that. I think it's mine, anyway."
+
+msgid "b12_boss.18"
+msgstr "*The core hangs there, dark, a little askew. It is very quiet.*"
+
+msgid "b12_boss.19"
+msgstr "Somebody has to go first. It isn't... You don't take it. You just put your hand there, and let it know that you're here."
+
+msgid "b12_boss.20"
+msgstr "I think it's your turn. It's your home."
+
+msgid "b12_boss.21"
+msgstr "After you."
+
+msgid "b12_boss.22"
+msgstr "It is your kingdom."
+
+msgid "b12_boss.23"
+msgstr "You're the one who told them. For *eight months*."
+
+msgid "b12_boss.24"
+msgstr "...Together, then. On three. It is more precise."
+
+msgid "b12_boss.25"
+msgstr "One."
+
+msgid "b12_boss.26"
+msgstr "Two."
+
+msgid "b12_boss.27"
+msgstr "*Neither of them says three. There are two hands on the glass, and they are a little closer to one another than they need to be. Nobody moves theirs away.*"
+
+msgid "b12_boss.28"
+msgstr "*A light goes up like a held breath let out. It runs along the brass, up the shaft, through the road and out on both sides, and over their heads, a mile long, lamp after lamp after lamp comes on.*"
+
+msgid "b12_boss.29"
+msgstr "*From very far above one can hear a tram bell. And then somebody inside the tram, asking whether they are there yet.*"
+
+msgid "b12_boss.30"
+msgstr "..."
+
+msgid "b12_boss.31"
+msgstr "It is quite warm."
+
+msgid "b12_boss.32"
+msgstr "The... the core. Yes. Is. Warm."
+
+msgid "b12_boss.33"
+msgstr "*(The meeting of the official cheering club is now open. All in favor?)*"
+
+msgid "b12_boss.34"
+msgstr "*(Sophie is in favor.)*"
+
+msgid "b12_boss.35"
+msgstr "Levi and Jen are *Kindled*. The Static has gone from Crownhaven."
+
+msgid "b12_boss.36"
+msgstr "One moment. Nobody move. I want to read something while it is still... Ellie, hold out your hand. Now Corin. Now the... hold out your *paw*, please."
+
+msgid "b12_boss.37"
+msgstr "There. It is on all of you. It's on *me*. It was not there an hour ago."
+
+msgid "b12_boss.38"
+msgstr "When our street went gray again, back home... Mama went, and I *didn't*. I never knew why."
+
+msgid "b12_boss.39"
+msgstr "Because you had your hand on a core when it woke. It has lit something in you, and no siphon can put it out again. The old word is *Kindled*."
+
+msgid "b12_boss.40"
+msgstr "Then we go up, and we fetch the guard. A hundred of them. Two hundred! And we go after whoever..."
+
+msgid "b12_boss.41"
+msgstr "And then two hundred more people will be standing still, Levi, wherever the Static finds them. It can't be an army."
+
+msgid "b12_boss.42"
+msgstr "It can only be somebody who has been *here*. There are nine of us, if one counts the dogs."
+
+msgid "b12_boss.43"
+msgstr "One always counts the dogs."
+
+msgid "b12_boss.44"
+msgstr "*Corin has gone down on one knee beside the broken clamp. He is looking at the plate on its side.*"
+
+msgid "b12_boss.45"
+msgstr "You'll want to show somebody this. The mark. Somebody up there knows whose it is."
+
+msgid "b12_boss.46"
+msgstr "My father will."
+
+msgid "b12_confession.1"
+msgstr "*Every lamp in the throne room is burning, in broad daylight. Nobody has thought of putting them out.*"
+
+msgid "b12_confession.2"
+msgstr "...a boiled *lobster*. I've been trying to get to the end of that since Tuesday."
+
+msgid "b12_confession.3"
+msgstr "Both of us. At the same time. Look at him, Levi. He's got his spectacles on *straight*."
+
+msgid "b12_confession.4"
+msgstr "Somebody put them straight. I remember a hand."
+
+msgid "b12_confession.5"
+msgstr "Now. What have you brought me? You're standing like a boy with something behind his back."
+
+msgid "b12_confession.6"
+msgstr "It was on the siphon, Father. It's on all of them. On every island."
+
+msgid "b12_confession.7"
+msgstr "*He gives him the iron plate. The King does not hold it up to his eyes. He runs his thumb over it. A wheel, and an eye, and then the deep cut that goes across.*"
+
+msgid "b12_confession.8"
+msgstr "*The King sits down. He does not go back to his chair for it. He sits down on the step, like an old man on a harbor wall, so that he has the children's eyes just in front of his.*"
+
+msgid "b12_confession.9"
+msgstr "Levi. When you were five there was a storm."
+
+msgid "b12_confession.10"
+msgstr "There's a wall. We saw it."
+
+msgid "b12_confession.11"
+msgstr "Then you've been shown it by the wrong people. It should have been me. Come and sit. All of you. The dogs as well."
+
+msgid "b12_confession.12"
+msgstr "I had a captain. He was the best that we ever had. He was my friend, too. He could smell weather two days off."
+
+msgid "b12_confession.13"
+msgstr "He came up those steps at a run, and he said: \"There's a storm coming that nobody will believe. Order them in. All of them, the whole fleet, into one harbor. Tonight.\""
+
+msgid "b12_confession.14"
+msgstr "I've never ordered a ship but my own. My grandfather made that law, so that no king could ever send other people's children to sea. I thought that it was a good law. I still do."
+
+msgid "b12_confession.15"
+msgstr "So I didn't order it. I had it told to every ship, and I let each captain choose."
+
+msgid "b12_confession.16"
+msgstr "They chose. Some came in. Some went round the north side. Some thought that they could outrun it. They scattered, you see. Nobody had a light to steer by but his own."
+
+msgid "b12_confession.17"
+msgstr "Two hundred and twelve."
+
+msgid "b12_confession.18"
+msgstr "He had people of his own on the water that night. He went back into it for them until there was nothing left to go back in with. He came out by himself."
+
+msgid "b12_confession.19"
+msgstr "What was his name?"
+
+msgid "b12_confession.20"
+msgstr "*Nobody has said it in this room for seventeen years. The Queen puts her hand on the King's shoulder, and leaves it there.*"
+
+msgid "b12_confession.21"
+msgstr "Varek."
+
+msgid "b12_confession.22"
+msgstr "A year after that he stood where you're standing. He asked me for one word. One order, for every ship and every sailor, for ever. So that there could never be another night like it."
+
+msgid "b12_confession.23"
+msgstr "I said no. And he put his coat on that chair, and went."
+
+msgid "b12_confession.24"
+msgstr "And now he's putting everybody... He's putting them *out*. So that nobody can choose anything."
+
+msgid "b12_confession.25"
+msgstr "He was right about the storm. He was wrong about what it taught him."
+
+msgid "b12_confession.26"
+msgstr "And I have never told him that I was sorry."
+
+msgid "b12_confession.27"
+msgstr "You could have told *me*."
+
+msgid "b12_confession.28"
+msgstr "Yes. I had a year of letters, and I thought every time, \"Next time.\" I sent you to sea to find out what a prince is for. I ought to have begun with this."
+
+msgid "b12_confession.29"
+msgstr "...What *is* he for?"
+
+msgid "b12_confession.30"
+msgstr "I don't know, my boy. I only know what it costs. I'd hoped that you would come back and tell me."
+
+msgid "b12_confession.31"
+msgstr "*Corin is standing at the back, by a pillar. He is holding on to it with one hand, as if the floor had moved.*"
+
+msgid "b12_confession.32"
+msgstr "Corin? You've gone a funny color."
+
+msgid "b12_confession.33"
+msgstr "Too many stairs."
+
+msgid "b12_lent.1"
+msgstr "I can't order anybody to go after him. I've never been able to do that. You'll have noticed that it's a poor sort of throne."
+
+msgid "b12_lent.2"
+msgstr "It's a kitchen chair, Alaric. We've talked about it."
+
+msgid "b12_lent.3"
+msgstr "But one can ask. And one can lend a hand."
+
+msgid "b12_lent.4"
+msgstr "So I say it out loud, before witnesses. I, Alaric, *lend* the Tideglass Core of Crownhaven. To Ellie. To Champ, and to Sophie. To Tessa, to Corin, to Kate. To my son, and to the lady Jen, who told me so."
+
+msgid "b12_lent.5"
+msgstr "And to the boy who sat with me when I wasn't here."
+
+msgid "b12_lent.6"
+msgstr "...*Caelen?*"
+
+msgid "b12_lent.7"
+msgstr "It was only an hour, sir."
+
+msgid "b12_lent.8"
+msgstr "It was the longest one I've had. I couldn't have said a word to you. But I knew all the time that somebody had my hand, and that he wasn't in a hurry."
+
+msgid "b12_lent.9"
+msgstr "*The compass has turned warm. Ellie opens the lid.* Would you say something to it, please? It keeps voices."
+
+msgid "b12_lent.10"
+msgstr "I let you all choose, and I would again. But this time I'll keep a light on."
+
+msgid "b12_lent.11"
+msgstr "*Fourth First Voice.* The Hope Gauge has risen."
+
+msgid "b12_lent.12"
+msgstr "May I see that? Closer. Don't shut it."
+
+msgid "b12_lent.13"
+msgstr "It keeps voices. It points at whatever calls for help. It is brass, it is Tidewright work, and there is no north on it *anywhere*."
+
+msgid "b12_lent.14"
+msgstr "Kate. You told me about a mural. What did the first half do?"
+
+msgid "b12_lent.15"
+msgstr "\"A Needle that finds...\""
+
+msgid "b12_lent.16"
+msgstr "*\"...and a Face that shelters!\"*"
+
+msgid "b12_lent.17"
+msgstr "This is not a compass. It never was. It is the *Needle*. It is half of the Sun-Key."
+
+msgid "b12_lent.18"
+msgstr "It's Mama's. She only... she left it on the kitchen table. With a *note*."
+
+msgid "b12_lent.19"
+msgstr "And where's the *other* one? The *Face?*"
+
+msgid "b12_lent.20"
+msgstr "Nobody knows. It would be round, I suppose, and rather plain. It has been lost for four hundred years. It might be hanging on somebody's wall."
+
+msgid "b12_lent.21"
+msgstr "*Caelen shifts the shield on his back to a more comfortable place.* It must be *enormous*."
+
+msgid "b12_lent.22"
+msgstr "And now everybody is going to eat something. That's not a request. I've an hour or two to make up for."
+
+msgid "b12_relay.1"
+msgstr "*That night there is a light in Jen's study. There is a light in every dome in Glasswater, but only this one has nine people in it.*"
+
+msgid "b12_relay.2"
+msgstr "Four cores, and each of them does its own work and takes no notice of the others. It is like a very good orchestra without a conductor. I do not want to conduct them. I want them to *hear* one another."
+
+msgid "b12_relay.3"
+msgstr "Everybody hold something. Ellie, the ring. Kate, the lamp, higher. Tessa, whatever I drop. Sophie, please *be* a table."
+
+msgid "b12_relay.4"
+msgstr "*Sophie is a table. She is very good at it.*"
+
+msgid "b12_relay.5"
+msgstr "*One o'clock. Two o'clock. Kate has fallen asleep, and is still holding up the lamp.*"
+
+msgid "b12_relay.6"
+msgstr "What do I hold?"
+
+msgid "b12_relay.7"
+msgstr "The coffee."
+
+msgid "b12_relay.8"
+msgstr "I can do *that*."
+
+msgid "b12_relay.9"
+msgstr "Corin. You've steady hands. Hold this wire, and do not let it touch the other one."
+
+msgid "b12_relay.10"
+msgstr "*Corin holds it. It is as thin as a hair. He does not let it shake.*"
+
+msgid "b12_relay.11"
+msgstr "What happens to it if somebody just... takes it?"
+
+msgid "b12_relay.12"
+msgstr "To the relay? Nothing. It goes to sleep. It's made of lent things, so it can only be lent. I could give it to you. You could give it to Caelen. But if anybody *took* it, he would be holding a very pretty paperweight."
+
+msgid "b12_relay.13"
+msgstr "...That's good."
+
+msgid "b12_relay.14"
+msgstr "It's rather a nice way for a lock to be."
+
+msgid "b12_relay.15"
+msgstr "*A brass ring, small enough to hold in two hands. It hums. There is a green light in it, and a gold, an amber and a cyan one, and one place that is still dark.*"
+
+msgid "b12_relay.16"
+msgstr "What's that one for?"
+
+msgid "b12_relay.17"
+msgstr "For the next one. I always leave room."
+
+msgid "b12_relay.18"
+msgstr "*The Tide-Core Relay.* All the cores aboard work as one now. On the *Party* page of the menu you choose which of them *leads*. Each has a gift of its own."
+
+msgid "b12_prow.1"
+msgstr "*In the morning the whole of Kingsreach is standing on the quay, and it has brought its trumpet.*"
+
+msgid "b12_prow.2"
+msgstr "*Out of the* Windrunner*'s bow grows a blade of blue glass, clear as a morning, longer than a cart. The water in front of it lies down flat, like a dog that knows somebody.*"
+
+msgid "b12_prow.3"
+msgstr "...He'd have *hated* the color. He'd have pretended to."
+
+msgid "b12_prow.4"
+msgstr "Your brother?"
+
+msgid "b12_prow.5"
+msgstr "He'd have sailed her straight into the nearest storm, just to see."
+
+msgid "b12_prow.6"
+msgstr "Mother. Father. I know that I'm only just back. I lost your ship, and there's scaffolding, and I haven't even..."
+
+msgid "b12_prow.7"
+msgstr "Hold still. Your collar."
+
+msgid "b12_prow.8"
+msgstr "A year ago we sent you away, because we thought that you ought to learn something. I've regretted the wording ever since."
+
+msgid "b12_prow.9"
+msgstr "This time we aren't sending you *away*, Levi. We're only sending you."
+
+msgid "b12_prow.10"
+msgstr "You sent me out to find out who I am. I carry things. I'm good at it."
+
+msgid "b12_prow.11"
+msgstr "It's a good outline."
+
+msgid "b12_prow.12"
+msgstr "Get up, you'll ruin the coat. And come home for your washing."
+
+msgid "b12_prow.13"
+msgstr "You'll see that he eats?"
+
+msgid "b12_prow.14"
+msgstr "I shall see that he *stops*, ma'am."
+
+msgid "b12_prow.15"
+msgstr "There's weather to the south. We ought to lie here for a day or two and wait for a wind that means it."
+
+msgid "b12_prow.16"
+msgstr "Then we've got a day or two! Has anybody ever *had* a day or two?"
+
+msgid "b12_prow.17"
+msgstr "Crownhaven is yours to explore, and trams run between the two cities. When you want to go on, take beds at *The Warm Beaker* in Glasswater."
+
 msgid "b13_evening.1"
 msgstr "*It is late. In the back room eight of them are asleep in a row, under blankets that smell of soup. The ninth bed has not been slept in.*"
 

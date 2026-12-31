@@ -458,7 +458,14 @@ CROWNHAVEN_PEOPLE: dict[str, list[str]] = {
     "smoke": ["#4a4554", "#827c8a", "#b3aeb8", "#dcd9de"],
 }
 _add(CROWNHAVEN_PEOPLE)
-CROWNHAVEN_ENEMIES: dict[str, list[str]] = {}
+CROWNHAVEN_ENEMIES: dict[str, list[str]] = {
+    "warden_iron": ["#131733", "#27335e", "#3d4f80", "#6079ab", "#a9c1e4"],  # Warden Prime
+    "warden_far": ["#131733", "#1f284c", "#2f3d66", "#46598a", "#6c82b2"],
+    "shutter_blue": ["#11245c", "#1d56b4", "#2f88e6", "#82c8fb", "#e6f8ff"],
+    "shutter_red": ["#4c0f22", "#a3242c", "#e5483a", "#ff8f5e", "#ffe4c0"],
+    "stalker": ["#1f1c4c", "#3d4191", "#6170c4", "#9fb0ea", "#e2ecff"],  # the Reef-Stalker and what it carries
+    "stalker_rock": ["#3a3350", "#6a6078", "#958a96", "#bdb2b0", "#e2d8cc"],
+}
 _add(CROWNHAVEN_ENEMIES)
 CROWNHAVEN_EFFECTS: dict[str, list[str]] = {}
 _add(CROWNHAVEN_EFFECTS)

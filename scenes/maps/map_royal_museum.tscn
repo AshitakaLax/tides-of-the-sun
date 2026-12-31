@@ -1230,6 +1230,84 @@ corner = Vector2(0, 688)
 y_sort_enabled = true
 use_parent_material = true
 
+[node name="drones_1" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(104, 128)
+centered = false
+offset = Vector2(-12, -24)
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 24)
+script = ExtResource("4")
+id = "drones_1"
+kind = "prop"
+area = Rect2i(5, 6, 3, 2)
+condition = "quest:sq_kings_lost_shanty>=1,!used:museum_fight_1"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="drones_2" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(280, 160)
+centered = false
+offset = Vector2(-12, -24)
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 24)
+script = ExtResource("4")
+id = "drones_2"
+kind = "prop"
+area = Rect2i(16, 8, 3, 2)
+condition = "quest:sq_kings_lost_shanty>=1,!used:museum_fight_2"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="drones_3" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(408, 384)
+centered = false
+offset = Vector2(-12, -24)
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 24)
+script = ExtResource("4")
+id = "drones_3"
+kind = "prop"
+area = Rect2i(24, 22, 3, 2)
+condition = "quest:sq_kings_lost_shanty>=1,!used:museum_fight_3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="door" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(88, 464)

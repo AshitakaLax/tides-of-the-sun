@@ -132,8 +132,8 @@ flat lamp_6 13 13 1 2 vault_lamp:lit if=core_crownhaven_awake
 flat lamp_6_light 13 13 1 2 vault_lamp_light if=core_crownhaven_awake
 flat pad_4 14 13 3 2 padded_wall
 // The sentry stands between the cart and the way out.
-trigger cart_hall 14 18 1 6 if=quest:sq_rogue_blueprint>=2,!quest:sq_rogue_blueprint>=4
-// prop shield_bot 8 20 2 1 en_brass_sentry if=quest:sq_rogue_blueprint>=2,!quest:sq_rogue_blueprint>=4
+trigger cart_hall 16 17 1 7 if=quest:sq_rogue_blueprint>=2,!quest:sq_rogue_blueprint>=4
+prop shield_bot 8 20 2 1 en_brass_sentry if=quest:sq_rogue_blueprint>=2,!quest:sq_rogue_blueprint>=4
 chest ch_gw_02 8 12
 prop heavy_crate 8 14 2 1 heavy_crate if=!used:heavy_crate
 prop moved_crate 14 15 2 1 heavy_crate if=used:heavy_crate

@@ -74,7 +74,7 @@ stand warning_2 24 7 1 1 warning_lamp:calm if=core_crownhaven_awake
 stand warning_2_shine 24 8 1 1 warning_light:calm if=core_crownhaven_awake
 
 // Where the watchman of this room rests, and who used to sit beside it.
-// prop warden_at_rest 21 13 3 1 boss_warden_prime:resting if=core_crownhaven_awake
+prop warden_at_rest 21 13 3 1 boss_warden_prime:resting if=core_crownhaven_awake
 prop tiny_stool 20 14 1 1 stool
 prop watch_bench 4 16 3 1 bench
 prop lamp_1 7 10 1 1 post_lamp:dark if=!core_crownhaven_awake

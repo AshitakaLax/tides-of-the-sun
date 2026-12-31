@@ -4,10 +4,7 @@
 // archive (23 to 33, 3 to 16). Closed rooms lie in the dark. From step 1 on the gallery door is open: what waits
 // behind it has that condition too, because nobody can touch it earlier. In every gallery two display cases stand
 // where the drones are, and two carpets lie in alcoves where a case is safe.
-// Drones: switch these three lines on when assets/props/en_security_drone.png is there.
-// prop drones_1 5 6 3 2 en_security_drone if=quest:sq_kings_lost_shanty>=1,!used:museum_fight_1
-// prop drones_2 16 8 3 2 en_security_drone if=quest:sq_kings_lost_shanty>=1,!used:museum_fight_2
-// prop drones_3 24 22 3 2 en_security_drone if=quest:sq_kings_lost_shanty>=1,!used:museum_fight_3
+// The drones stand in the middle of each gallery until they have been fought.
 family crownhaven_atoll_interior
 music mus_crownhaven_stone
 
@@ -44,6 +41,9 @@ WKKKKKKKKKKWWWWWWWWWkkWWWWWWWkkWWWW
 WWWWWKKWWWWWWWWWWWWWWWWWWWWWWWWWWWW
 
 objects
+prop drones_1 5 6 3 2 en_security_drone if=quest:sq_kings_lost_shanty>=1,!used:museum_fight_1
+prop drones_2 16 8 3 2 en_security_drone if=quest:sq_kings_lost_shanty>=1,!used:museum_fight_2
+prop drones_3 24 22 3 2 en_security_drone if=quest:sq_kings_lost_shanty>=1,!used:museum_fight_3
 spawn door 5 28 up
 exit out 5 29 2 1 map_kingsreach from_museum
 
