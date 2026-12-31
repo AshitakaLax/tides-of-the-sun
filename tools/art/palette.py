@@ -581,7 +581,12 @@ _add(STARLIGHT)
 # Colors that belong to one group of the Shoals' pictures only.
 VAREK: dict[str, list[str]] = {}
 _add(VAREK)
-SHOALS_PEOPLE: dict[str, list[str]] = {}
+SHOALS_PEOPLE: dict[str, list[str]] = {
+    "diving_suit": ["#2f3a40", "#5c6b66", "#84958a", "#adbdae"],  # canvas and rubber, gone soft with salt
+    "scale_shell": ["#6e6684", "#b0a4b8", "#efe7e4", "#ffffff"],  # Coraline's scales of pearl shell
+    "abalone": ["#1c3a4a", "#2f6a70", "#4f9c94", "#93d3bd"],  # the inside of the shell, as a dress
+    "boat_cloak": ["#0d0f1d", "#1a1d32", "#282d48", "#434c6c"],  # the coats of the Ironbound
+}
 _add(SHOALS_PEOPLE)
 SHOALS_ENEMIES: dict[str, list[str]] = {}
 _add(SHOALS_ENEMIES)
