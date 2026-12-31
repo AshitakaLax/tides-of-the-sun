@@ -479,7 +479,16 @@ PALACE_ROOMS: dict[str, list[str]] = {
     "velvet": ["#4c1430", "#86234a", "#b83c5c", "#df7382"],
 }
 _add(PALACE_ROOMS)
-GLASS_ROOMS: dict[str, list[str]] = {}
+GLASS_ROOMS: dict[str, list[str]] = {
+    "glassroom_top": ["#0b1725", "#14283a", "#1f4354", "#3a7482", "#7fc0b8"],  # the dark round the rooms; shade is the map builder's color
+    "glassroom_wood": ["#6b5248", "#b39674", "#d9c29b", "#e9d8b6", "#f8eed6"],
+    "glassroom_tile": ["#566a78", "#a9bcc0", "#d3e0dd", "#e8f1ec", "#ffffff"],
+    "glassroom_panel": ["#53606e", "#b3bfc2", "#dce3de", "#eef3ec", "#ffffff"],
+    "glassroom_violet": ["#251c48", "#43367c", "#6553a4", "#9a87d2", "#dcd1f5"],  # the long panel of Jen's robe
+    "glassroom_pad": ["#5e463e", "#b08d68", "#d8b98c", "#eed8b0", "#fcf0d4"],
+    "glassroom_dust": ["#4c4a4e", "#807d7a", "#a6a29a", "#c4c0b4", "#dedbcf"],
+    "glassroom_water": ["#07121f", "#0d2031", "#143046", "#24506a", "#6fa6b4"],  # the lagoon at night, seen from inside
+}
 _add(GLASS_ROOMS)
 CROWNHAVEN_SCENERY: dict[str, list[str]] = {}
 _add(CROWNHAVEN_SCENERY)

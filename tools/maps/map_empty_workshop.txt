@@ -1,0 +1,58 @@
+// The Empty Workshop. story/islands/villages/glasswater.md sections 2, 7, 8 and 10, beat b13 of the canon.
+// Nobody has worked here since spring. Somebody walked in once, with a crate, and out again.
+// The beacon stands on the crate. `beacon_red`, `beacon_glow` and `red_floor` have the states red, dying and dark, so that a
+// scene can let the light go out. The crate lies flat because nobody can stand behind it.
+// `purse_left` is the purse on the floor. From b14 the chest holds it.
+family glasswater_interior
+music mus_crownhaven_glass
+music_when - red_night
+dark_when red_night
+
+ground
+BBBBBBBBBBBBBB
+BBBBBBBBBBBBBB
+BBBBBBBBBBBBBB
+B____________B
+B____________B
+B____________B
+B____________B
+B____________B
+B____________B
+B____________B
+B____________B
+BBBBBBBBBB_BBB
+
+objects
+spawn door 10 10 up
+exit out 10 11 1 1 map_glasswater from_workshop
+flat door_posts 9 11 3 1 door_posts
+flat floor_mark 4 7 3 2 floor_mark
+flat dust_1 1 5 3 2 dust_wide
+flat dust_2 7 9 2 1 dust_small
+flat dust_4 6 5 2 1 dust_small
+flat dust_5 11 8 2 1 dust_small
+flat path_1 10 9 1 2 dust_path
+flat path_2 10 7 1 2 dust_path
+flat path_3 10 5 1 2 dust_path
+flat web 1 1 1 1 cobweb
+flat hooks_art 3 1 4 2 tool_shadows
+look tool_hooks 3 2 4 1
+flat window_day 7 1 3 2 workshop_window if=!red_night
+flat window_night 7 1 3 2 workshop_window_night if=red_night
+look black_window 8 2 2 1
+flat calendar_art 12 1 1 2 spring_calendar
+look calendar 12 2 1 1
+prop cold_stove 1 4 2 1 cold_stove
+prop dry_plant 7 3 1 1 dry_plant
+prop bare_bench 1 10 3 1 bare_bench
+prop sheeted_chair 5 9 1 1 sheeted_chair
+flat crate_art 10 3 2 2 straw_crate
+prop beacon_crate 10 3 2 2 -
+look beacon 10 4 2 1
+stand beacon_red 10 3 2 1 beacon:red if=red_night,!corin_met_varek
+prop beacon_dark 10 3 2 1 beacon:dark if=corin_met_varek
+stand beacon_glow 10 3 2 1 beacon_light:red if=red_night,!corin_met_varek
+flat red_floor 9 5 4 3 red_floor:red if=red_night,!corin_met_varek
+hum beacon_hum 10 4 beacon_hum 6 if=red_night,!corin_met_varek
+// flat purse_left 9 6 1 1 purse:lie if=corin_met_varek,!starlight_open
+chest ch_gw_03 12 4 if=starlight_open
