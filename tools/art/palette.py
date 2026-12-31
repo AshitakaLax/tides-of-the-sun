@@ -579,7 +579,17 @@ _add(STARLIGHT)
 
 
 # Colors that belong to one group of the Shoals' pictures only.
-VAREK: dict[str, list[str]] = {}
+VAREK: dict[str, list[str]] = {
+    "varek_hair": ["#26242e", "#4b484f", "#78757a", "#a6a6ac", "#d9dbdf"],  # anchor: between shade and base
+    "varek_skin": ["#43201f", "#99624d", "#c9977a", "#e8c2a2"],  # anchor: base
+    "varek_coat": ["#0e0b13", "#1f1a20", "#332d35", "#544c57", "#7b7280"],  # anchor: shade. It hangs in the light of a night
+    "varek_lining": ["#2a0c16", "#4e141f", "#7c2229", "#a83a3a"],  # anchor: between shade and base
+    "varek_gold": ["#33211b", "#6f5029", "#a5813f", "#d8b968", "#f8e9ae"],  # anchor: base
+    "varek_plate": ["#1f181c", "#453c3b", "#6d625c", "#a09385", "#d8cbb4"],  # anchor: between shade and base
+    "varek_patch": ["#1f110f", "#36201a", "#543524", "#835b3e"],  # anchor: between shade and base
+    "varek_blade": ["#211f29", "#55525d", "#8c8b95", "#c8c9cf", "#ffffff"],
+    "varek_static": ["#5a0f26", "#b81f3e", "#ff4a5e", "#ffa0a4", "#fff0ea"],  # anchor: base
+}
 _add(VAREK)
 SHOALS_PEOPLE: dict[str, list[str]] = {
     "diving_suit": ["#2f3a40", "#5c6b66", "#84958a", "#adbdae"],  # canvas and rubber, gone soft with salt

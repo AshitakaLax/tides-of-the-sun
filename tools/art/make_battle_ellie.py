@@ -59,6 +59,7 @@ stts
 .ss.
 """
 F = Fighter(INK)
+NECK: list[str] = []  # what she wears on a cord from b14 on: see make_battle_ellie_charm.py
 
 
 def draw(p: Pose) -> np.ndarray:
@@ -106,12 +107,19 @@ def draw(p: Pose) -> np.ndarray:
     layers += near_arm
     layers.append(F.cloth(shawl, "cream", folds=[((cx - 4, cy + 3), (cx + 1, cy + 2)), ((cx + 2, cy + 4), (cx + 7, cy + 2)), ((cx - 2, cy), (cx + 2, cy + 1))], lit=1, dark=1))
     layers.append(F.grid(BROOCH, INK, cx + 0.5, cy))
+    if NECK:
+        layers += cord(cx, cy)
     layers.append(F.grid(head(HEAD, p.face), INK, head_x, head_y))
     if in_front:  # both hands on the staff, before the body
         layers += staff + [far_arm[-1], near_arm[-1]]
     out = pixel.stack(layers, palette.LINE_OF)
     pixel.over(out, F.dots(p.extra.get("sparks", [])))
     return out
+
+
+def cord(cx: float, cy: float) -> list[np.ndarray]:
+    """The cord around her neck and what hangs on it, on the side away from the compass."""
+    return [F.limb([(cx - 3.6, cy - 1), (cx - 2.4, cy + 2.4), (cx - 0.4, cy - 0.6)], [1.1, 1.1, 1.1], "leather", line=False, lit=0, dark=0), *(F.grid(rows, INK, cx - 4, cy + 2) for rows in NECK)]
 
 
 BLUEBIRD = """
@@ -179,6 +187,7 @@ def lying(breath: int) -> np.ndarray:
         F.cloth([(16, y - 3.4), (24.5, y - 3), (25, GROUND - 1), (16, GROUND)], "green", folds=[((18, y), (24, y + 1))], lights=[((17, y - 2), (23, y - 1.6))]),
         F.cloth([(12, y - 4), (17, y - 4.6), (20, y - 1), (18, GROUND), (12, GROUND + 0.5)], "cream", folds=[((14, y), (18, y + 1)), ((13, y + 3), (17, y + 3))]),
         F.grid(BROOCH, INK, 14, y),
+        *(F.grid(rows, INK, 10, y) for rows in NECK),
         F.grid(head(HEAD, "shut"), INK, 1, 30 + breath),
         F.limb([(13, 44), (8, 45.4)], [3.6, 3.2], "cream"),
         F.limb([(6.6, 45.6), (6.6, 45.6)], [3, 3], "skin"),
