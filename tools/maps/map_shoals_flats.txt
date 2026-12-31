@@ -1,6 +1,6 @@
 // The Star Flats: ankle-deep water that holds the whole sky. story/islands/05_starlight_shoals.md section 3.
 // The marked way leads from the pier in the south-west over the middle to the towers in the north; the grotto is in the east.
-// Two fords lead over the channels: one to the north-west, where nobody goes, and two to the bars in the south-east.
+// Three fords lead over the channels: one to the north-west and two to the sandbars in the south-east.
 family starlight_shoals
 music mus_starlight
 dark_when starry
