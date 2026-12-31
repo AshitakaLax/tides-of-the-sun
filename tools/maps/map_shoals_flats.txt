@@ -1,0 +1,388 @@
+// The Star Flats: ankle-deep water that holds the whole sky. story/islands/05_starlight_shoals.md section 3.
+// The marked way leads from the pier in the south-west over the middle to the towers in the north; the grotto is in the east.
+// Three fords lead over the channels: one to the north-west and two to the sandbars in the south-east.
+family starlight_shoals
+music mus_starlight
+dark_when starry
+glow_steps starry
+
+ground
+----------------------~~~~----------------------------~~~~~-
+----------------------~~~~---------------------------~~~~~~-
+-----------.....------~~~~---------------------------~~~~~~-
+-----------.....------~~~~---------------------------~~~~~~-
+-----------....-------~~~----------------------------~~~~~~-
+--------------------~~~~~-----.......----------------~~~~~~-
+-------------------~~~~~------.......-----------------~~~~~~
+------------------~~~~~--------.....-------------------~~~~~
+------------------~~~~~---------------------------....---~~~
+------------------~~~~~--------------------------.....----~~
+------------------~~~~---------------------------.....----~~
+------------------~~~--------------------------------------~
+------------------~~~---------------------------------------
+-----------------~~~----------------------------------------
+-----------------~~~----------------------------------------
+------------------------------------------------------------
+--........--------------------------------------------------
+--........--------------------------------------------------
+----.....-----~~~~------------------------------------------
+--------------~~~~------------------------------------.....-
+------------~~~~~~------------------------------------.....-
+--------~~~~~~~~~-------------------------------------.....-
+-----~~~~~~~~~~---------------------------......------------
+--~~~~~~~~~~~-----------------------------.......-----------
+~~~~~~~~~~~~----------------.........-----.......-----------
+~~~~~~~~~~~-----------------.........-----------------------
+~~----------------------------.....-------------------------
+-------------------------------------------------~~~~---~~~~
+---------------------~~~~-----------------------~~~~~--~~~~~
+--------------------~~~~~~~-------------~~~----~~~~~---~~~~~
+----------------~~~~~~~~~~~------------~~~~---~~~~~~---~~~~-
+---------------~~~~~~----------------~~~~~~---~~~~~---------
+---------------~~~~-------------~~~~~~~~~~~---~~----......--
+-----=====-----~~~--.....-----~~~~~~~~~----------.........--
+-----=====---------.......----~~~~~~~~-----------........---
+~~~~~=====---------.......--~~~~~~~~---...-------..---------
+~~~~~~===~~~~~~~-----------~~~~------.........--------------
+~~~~~~===~~~~~~~~~~~~~----~~~~~----...........--------------
+~~~~~~===~~~~~~~~~~~~~~~--~~~~-----...........--------------
+~~~~~~===~~~~~~~~~~~~~~~-~~~~-------...---------------------
+
+objects
+// The ways in and out. The first is the pier of Driftlight's outer rafts.
+spawn from_driftlight 7 36 up
+spawn from_towers 40 2 down
+spawn from_grotto 52 16 down
+exit to_driftlight 6 39 3 1 map_driftlight from_flats
+exit to_towers 39 0 4 1 map_shoals_towers from_flats
+exit to_grotto 52 14 2 1 map_glass_grotto from_flats if=quest:sq_messages_in_neon_bottles>=1
+// Driftlight's last rafts.
+prop raft_house 9 37 6 2 raft_house:dark
+stand raft_house_lit 9 37 6 2 raft_house_light if=starry,!corin_left
+prop pink_raft 1 37 5 2 raft_pink
+stand pink_raft_light 1 37 5 2 raft_pink_light if=starry,core_starlight_awake,!corin_left
+stand yellow_raft 53 4 5 1 raft_yellow
+stand yellow_raft_light 53 4 5 1 raft_yellow_light if=starry,!corin_left
+// The low back of coral. Before the lowest tide has been there, it is only a rock with sand in front of it.
+stand coral_arch 49 14 8 1 coral_arch
+prop arch_left 49 12 3 3 -
+prop arch_right 54 12 3 3 -
+prop arch_back 52 12 2 2 -
+prop grotto_sand 51 14 4 1 grotto_sand if=!quest:sq_messages_in_neon_bottles>=1
+stand arch_light 51 15 4 1 coral_arch_light if=quest:sq_messages_in_neon_bottles>=1
+// The first of the relay towers stands on the edge of the map, and all of it lies in the water.
+flat tower_legs 44 0 7 2 tower_legs_2
+prop tower_foot_left 44 2 3 1 tower_foot_left
+prop tower_foot_right 48 2 3 1 tower_foot_right
+flat tower_image 45 3 5 11 tower_mirror
+flat tower_image_light 46 11 3 3 tower_mirror_light if=starry,!corin_left
+look tower_in_the_water 46 10 3 2
+// The sky under the feet: a wide place without anything on it. The scene of the zip-line quest ends here.
+look sky_stage 26 13 14 8
+flat milky_way_1 16 23 7 5 milky_way if=starry
+flat milky_way_2 21 21 7 5 milky_way_b if=starry
+flat milky_way_3 26 19 7 5 milky_way_c if=starry
+flat milky_way_4 31 17 7 5 milky_way if=starry
+flat milky_way_5 36 15 7 5 milky_way_b if=starry
+flat milky_way_6 41 13 7 5 milky_way_c if=starry
+flat moon 28 13 4 5 moon_mirror if=starry
+look moon_in_the_water 29 15 2 2 if=starry
+glide falling_star 36 14 2 1 shooting_star 29 19 1 13 if=starry
+glide falling_star_2 14 8 2 1 shooting_star 7 13 1 19 if=starry
+glide far_lightning 49 38 4 2 heat_lightning 49 38 1 11 if=starry
+// The marked way: lanterns, and ropes on stakes.
+prop way_lantern_1 5 33 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_1_bare 5 33 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_1_light 5 33 1 1 lantern_light:gold if=starry,!corin_left
+prop way_lantern_2 9 33 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_2_bare 9 33 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_2_light 9 33 1 1 lantern_light:gold if=starry,!corin_left
+prop way_lantern_3 8 29 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_3_bare 8 29 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_3_light 8 29 1 1 lantern_light:pink if=starry,!corin_left
+flat way_lantern_3_shine 8 30 1 2 lantern_shine:pink if=starry,!corin_left
+prop way_lantern_4 14 28 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_4_bare 14 28 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_4_light 14 28 1 1 lantern_light:gold if=starry,!corin_left
+flat way_lantern_4_shine 14 29 1 2 lantern_shine:gold if=starry,!corin_left
+prop way_lantern_5 19 26 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_5_bare 19 26 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_5_light 19 26 1 1 lantern_light:violet if=starry,!corin_left
+flat way_lantern_5_shine 19 27 1 2 lantern_shine:violet if=starry,!corin_left
+prop way_lantern_6 24 23 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_6_bare 24 23 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_6_light 24 23 1 1 lantern_light:gold if=starry,!corin_left
+flat way_lantern_6_shine 24 24 1 2 lantern_shine:gold if=starry,!corin_left
+prop way_lantern_7 24 13 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_7_bare 24 13 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_7_light 24 13 1 1 lantern_light:pink if=starry,!corin_left
+flat way_lantern_7_shine 24 14 1 2 lantern_shine:pink if=starry,!corin_left
+prop way_lantern_8 41 21 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_8_bare 41 21 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_8_light 41 21 1 1 lantern_light:gold if=starry,!corin_left
+flat way_lantern_8_shine 41 22 1 2 lantern_shine:gold if=starry,!corin_left
+prop way_lantern_9 47 19 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_9_bare 47 19 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_9_light 47 19 1 1 lantern_light:green if=starry,!corin_left
+flat way_lantern_9_shine 47 20 1 2 lantern_shine:green if=starry,!corin_left
+prop way_lantern_10 57 16 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_10_bare 57 16 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_10_light 57 16 1 1 lantern_light:gold if=starry,!corin_left
+flat way_lantern_10_shine 57 17 1 2 lantern_shine:gold if=starry,!corin_left
+prop way_lantern_11 39 11 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_11_bare 39 11 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_11_light 39 11 1 1 lantern_light:gold if=starry,!corin_left
+flat way_lantern_11_shine 39 12 1 2 lantern_shine:gold if=starry,!corin_left
+prop way_lantern_12 36 8 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_12_bare 36 8 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_12_light 36 8 1 1 lantern_light:violet if=starry,!corin_left
+flat way_lantern_12_shine 36 9 1 2 lantern_shine:violet if=starry,!corin_left
+prop way_lantern_13 42 5 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_13_bare 42 5 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_13_light 42 5 1 1 lantern_light:pink if=starry,!corin_left
+flat way_lantern_13_shine 42 6 1 2 lantern_shine:pink if=starry,!corin_left
+prop way_lantern_14 37 2 1 1 lantern_pole:dark if=!corin_left
+prop way_lantern_14_bare 37 2 1 1 lantern_pole:bare if=corin_left
+stand way_lantern_14_light 37 2 1 1 lantern_light:gold if=starry,!corin_left
+flat way_lantern_14_shine 37 3 1 2 lantern_shine:gold if=starry,!corin_left
+prop ropes_1 9 30 3 1 way_rope:single if=!corin_left
+prop ropes_1_double 9 30 3 1 way_rope:double if=corin_left
+prop ropes_2 15 25 3 1 way_rope:single if=!corin_left
+prop ropes_2_double 15 25 3 1 way_rope:double if=corin_left
+prop ropes_3 20 24 3 1 way_rope:single if=!corin_left
+prop ropes_3_double 20 24 3 1 way_rope:double if=corin_left
+prop ropes_4 42 19 3 1 way_rope:single if=!corin_left
+prop ropes_4_double 42 19 3 1 way_rope:double if=corin_left
+prop ropes_5 39 9 3 1 way_rope:single if=!corin_left
+prop ropes_5_double 39 9 3 1 way_rope:double if=corin_left
+prop ropes_6 36 4 3 1 way_rope:single if=!corin_left
+prop ropes_6_double 36 4 3 1 way_rope:double if=corin_left
+// What people have left out here.
+prop towel_post 12 32 2 1 towel_post
+prop tea_table 42 25 4 1 tea_table
+prop swing_left 48 24 1 1 -
+prop swing 49 24 2 1 swing
+prop swing_right 51 24 1 1 -
+prop stranded_raft 50 34 5 1 stranded_raft
+flat starfish_sign 36 36 5 3 starfish_sign
+look starfish_sign 37 36 3 2
+prop lost_lantern 43 37 2 1 lost_lantern
+prop driftwood 30 25 3 1 driftwood
+prop driftwood_2 22 34 2 1 driftwood_b
+prop driftwood_3 6 17 3 1 driftwood
+prop floats 1 29 3 1 net_floats
+prop floats_2 30 32 3 1 net_floats
+prop giant_clam 55 23 3 1 giant_clam
+stand giant_clam_light 55 23 3 1 pearl_light if=starry,core_starlight_awake
+prop sleeping_egrets 30 9 1 1 egret:asleep if=!core_starlight_awake
+prop sleeping_egrets_awake 30 9 1 1 egret:awake if=core_starlight_awake
+prop sleeping_egrets_2 32 10 1 1 egret:asleep if=!core_starlight_awake
+prop sleeping_egrets_2_awake 32 10 1 1 egret:awake if=core_starlight_awake
+prop sleeping_egrets_3 29 11 1 1 egret:asleep if=!core_starlight_awake
+prop sleeping_egrets_3_awake 29 11 1 1 egret:awake if=core_starlight_awake
+// Coral on the edges of the channels.
+prop coral_1 13 17 3 1 coral_bank_b
+stand coral_1_light 13 17 3 1 coral_bank_b_light if=starry,core_starlight_awake,!corin_left
+prop coral_2 20 14 3 1 coral_bank_b
+stand coral_2_light 20 14 3 1 coral_bank_b_light if=starry,core_starlight_awake,!corin_left
+prop coral_3 40 28 3 1 coral_bank_b
+stand coral_3_light 40 28 3 1 coral_bank_b_light if=starry,core_starlight_awake,!corin_left
+prop coral_4 46 27 4 1 coral_bank_c
+stand coral_4_light 46 27 4 1 coral_bank_c_light if=starry,core_starlight_awake,!corin_left
+prop coral_5 25 6 4 1 coral_bank
+stand coral_5_light 25 6 4 1 coral_bank_light if=starry,core_starlight_awake,!corin_left
+prop coral_6 57 12 3 1 coral_bank_b
+stand coral_6_light 57 12 3 1 coral_bank_b_light if=starry,core_starlight_awake,!corin_left
+prop coral_7 2 27 4 1 coral_bank_c
+stand coral_7_light 2 27 4 1 coral_bank_c_light if=starry,core_starlight_awake,!corin_left
+prop coral_8 22 28 3 1 coral_bank_b
+stand coral_8_light 22 28 3 1 coral_bank_b_light if=starry,core_starlight_awake,!corin_left
+prop coral_9 33 30 4 1 coral_bank_c
+stand coral_9_light 33 30 4 1 coral_bank_c_light if=starry,core_starlight_awake,!corin_left
+prop coral_10 1 11 4 1 coral_bank_c
+stand coral_10_light 1 11 4 1 coral_bank_c_light if=starry,core_starlight_awake,!corin_left
+prop coral_11 12 13 3 1 coral_bank_b
+stand coral_11_light 12 13 3 1 coral_bank_b_light if=starry,core_starlight_awake,!corin_left
+prop coral_12 51 26 3 1 coral_bank_b
+stand coral_12_light 51 26 3 1 coral_bank_b_light if=starry,core_starlight_awake,!corin_left
+prop coral_13 17 34 4 1 coral_bank_c
+stand coral_13_light 17 34 4 1 coral_bank_c_light if=starry,core_starlight_awake,!corin_left
+prop coral_14 56 37 3 1 coral_bank_b
+stand coral_14_light 56 37 3 1 coral_bank_b_light if=starry,core_starlight_awake,!corin_left
+// Enemies and wild places. All of them leave room to walk around.
+fight enc_ss_01 18 24
+fight enc_ss_01 43 9
+fight enc_ss_01 47 21
+fight enc_ss_01 47 35
+ambush western_shallows 0 2 17 17 enc_ss_01
+ambush southern_bars 30 31 28 8 enc_ss_01
+// In the north-west lies a place that does not glow. Nothing else marks it.
+dull dark_water_1 6 3 5 1
+dull dark_water_2 5 4 7 1
+dull dark_water_3 4 5 9 4
+dull dark_water_4 5 9 7 1
+dull dark_water_5 6 10 5 1
+dull dark_water_6 10 11 3 1
+dull dark_water_7 11 12 3 2
+dull dark_water_8 13 14 2 1
+chest ch_ss_01 8 6 if=starry
+// While the core sleeps, the south leaves no light.
+dull sleeping_south 0 27 60 13 if=!core_starlight_awake
+// Coral and shells.
+prop reef_1 1 22 1 1 coral_b
+prop reef_2 52 6 1 1 coral_c
+prop reef_3 26 3 1 1 coral_d
+prop reef_4 33 36 1 1 coral_f
+prop reef_5 31 36 1 1 coral_e
+prop reef_6 20 36 1 1 coral_e
+prop reef_7 38 29 1 1 coral_c
+prop reef_8 1 23 1 1 coral_g
+prop reef_9 25 28 1 1 coral_g
+prop reef_10 35 36 1 1 coral_e
+prop reef_11 19 32 1 1 coral_h
+prop reef_12 38 35 1 1 coral
+prop reef_13 18 6 1 1 coral_b
+prop reef_14 19 29 1 1 coral_c
+prop reef_15 8 26 1 1 coral_c
+prop reef_16 6 21 1 1 coral_h
+prop reef_17 41 33 1 1 coral_e
+prop reef_18 17 8 1 1 coral_e
+prop reef_19 21 4 1 1 coral
+prop reef_20 54 27 1 1 coral_h
+prop reef_21 20 4 1 1 coral
+prop reef_22 9 20 1 1 coral_h
+prop reef_23 25 36 1 1 coral
+prop reef_24 15 34 1 1 coral_g
+prop reef_25 15 30 1 1 coral_g
+prop reef_26 53 27 1 1 coral
+prop reef_27 31 31 1 1 coral_b
+prop reef_28 33 31 1 1 coral_g
+prop reef_29 24 38 1 1 coral
+prop reef_30 19 5 1 1 coral
+prop reef_31 14 31 1 1 coral_b
+prop reef_32 52 5 1 1 coral_c
+prop reef_33 5 21 1 1 coral_d
+prop reef_34 22 10 1 1 coral_f
+flat star_fish_1 58 21 1 1 starfish
+flat star_fish_2 9 17 1 1 starfish_b
+flat star_fish_3 24 33 1 1 starfish_c
+flat star_fish_4 33 5 1 1 shells
+flat star_fish_5 57 21 1 1 shells
+flat star_fish_6 5 17 1 1 starfish
+flat star_fish_7 5 18 1 1 starfish_b
+flat star_fish_8 35 37 1 1 starfish_c
+flat star_fish_9 46 24 1 1 shells
+flat star_fish_10 15 2 1 1 shells
+flat star_fish_11 19 35 1 1 starfish
+flat star_fish_12 35 7 1 1 starfish_b
+// Stars, moon and glow lie in the water at night, clouds by day.
+flat stars_1 26 7 4 3 star_mirror_1 if=starry
+flat stars_2 2 4 4 4 star_mirror_3 if=starry
+flat stars_3 26 26 4 3 star_mirror_2 if=starry
+flat stars_4 43 32 3 3 star_mirror_4 if=starry
+flat stars_5 2 13 4 3 star_mirror_1 if=starry
+flat stars_6 8 12 4 4 star_mirror_3 if=starry
+flat stars_7 10 5 4 3 star_mirror_2 if=starry
+flat stars_8 38 21 3 3 star_mirror_4 if=starry
+flat stars_9 0 31 4 3 star_mirror_1 if=starry
+flat stars_10 31 0 4 4 star_mirror_3 if=starry
+flat stars_11 32 12 4 3 star_mirror_2 if=starry
+flat stars_12 25 10 3 3 star_mirror_4 if=starry
+flat stars_13 13 8 4 3 star_mirror_1 if=starry
+flat stars_14 52 35 4 4 star_mirror_3 if=starry
+flat stars_15 6 0 4 3 star_mirror_2 if=starry
+flat stars_16 43 28 3 3 star_mirror_4 if=starry
+flat stars_17 19 16 4 3 star_mirror_1 if=starry
+flat stars_18 0 0 4 4 star_mirror_3 if=starry
+flat stars_19 25 31 4 3 star_mirror_2 if=starry
+flat stars_20 49 16 3 3 star_mirror_4 if=starry
+flat stars_21 7 9 4 3 star_mirror_1 if=starry
+flat stars_22 17 0 4 4 star_mirror_3 if=starry
+flat stars_23 24 16 4 3 star_mirror_2 if=starry
+flat stars_24 51 21 3 3 star_mirror_4 if=starry
+flat stars_25 46 36 4 3 star_mirror_1 if=starry
+flat stars_26 0 18 4 4 star_mirror_3 if=starry
+flat stars_27 4 28 4 3 star_mirror_2 if=starry
+flat stars_28 25 13 3 3 star_mirror_4 if=starry
+flat stars_29 41 10 4 3 star_mirror_1 if=starry
+flat stars_30 27 0 4 4 star_mirror_3 if=starry
+flat stars_31 37 5 4 3 star_mirror_2 if=starry
+flat stars_32 56 24 3 3 star_mirror_4 if=starry
+flat stars_33 38 24 4 3 star_mirror_1 if=starry
+flat glow_1 56 38 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_2 54 17 3 2 plankton_b if=starry,!corin_left
+flat glow_3 18 19 2 2 plankton_c if=starry,core_starlight_awake
+flat glow_4 41 1 2 2 plankton_c if=starry,!corin_left
+flat glow_5 15 28 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_6 14 6 3 2 plankton_b if=starry
+flat glow_7 11 0 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_8 51 2 2 2 plankton_c if=starry,!corin_left
+flat glow_9 28 12 4 1 plankton if=starry,core_starlight_awake
+flat glow_10 43 26 3 2 plankton_b if=starry,core_starlight_awake,!corin_left
+flat glow_11 54 25 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_12 45 18 2 2 plankton_c if=starry
+flat glow_13 51 7 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_14 18 21 3 2 plankton_b if=starry,!corin_left
+flat glow_15 13 14 2 2 plankton_c if=starry,core_starlight_awake
+flat glow_16 58 31 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_17 38 0 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_18 22 36 3 2 plankton_b if=starry,core_starlight_awake
+flat glow_19 23 9 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_20 58 33 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_21 48 19 4 1 plankton if=starry,core_starlight_awake
+flat glow_22 2 8 3 2 plankton_b if=starry,!corin_left
+flat glow_23 9 3 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_24 17 35 2 2 plankton_c if=starry,core_starlight_awake
+flat glow_25 28 29 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_26 33 8 3 2 plankton_b if=starry,!corin_left
+flat glow_27 5 8 2 2 plankton_c if=starry,core_starlight_awake
+flat glow_28 15 4 2 2 plankton_c if=starry,!corin_left
+flat glow_29 30 11 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_30 34 27 3 2 plankton_b if=starry,core_starlight_awake
+flat glow_31 12 27 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_32 39 3 2 2 plankton_c if=starry,!corin_left
+flat glow_33 8 19 4 1 plankton if=starry,core_starlight_awake
+flat glow_34 52 30 3 2 plankton_b if=starry,core_starlight_awake,!corin_left
+flat glow_35 23 7 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_36 17 15 2 2 plankton_c if=starry
+flat glow_37 20 32 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_38 32 37 3 2 plankton_b if=starry,core_starlight_awake,!corin_left
+flat glow_39 6 26 2 2 plankton_c if=starry,core_starlight_awake
+flat glow_40 50 38 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat floating_1 44 8 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_2 23 14 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_3 15 31 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_4 24 3 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_5 23 2 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
+flat floating_6 41 30 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_7 20 29 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_8 11 31 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_9 15 35 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_10 13 24 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
+flat floating_11 12 20 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_12 18 11 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_13 17 17 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_14 22 0 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_15 35 1 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
+flat floating_16 59 13 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_17 20 9 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_18 25 37 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_19 37 26 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_20 32 30 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
+flat floating_21 15 19 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_22 23 0 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_23 57 34 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_24 4 24 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_25 59 25 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
+flat floating_26 4 31 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat clouds_1 3 6 6 3 cloud_mirror if=!starry
+flat clouds_2 1 0 5 2 cloud_mirror_b if=!starry
+flat clouds_3 53 24 6 3 cloud_mirror if=!starry
+flat clouds_4 36 3 5 2 cloud_mirror_b if=!starry
+flat clouds_5 39 10 6 3 cloud_mirror if=!starry
+flat clouds_6 6 2 5 2 cloud_mirror_b if=!starry
+flat clouds_7 11 26 6 3 cloud_mirror if=!starry
+flat clouds_8 41 14 5 2 cloud_mirror_b if=!starry
+flat clouds_9 42 1 6 3 cloud_mirror if=!starry
+flat clouds_10 45 25 5 2 cloud_mirror_b if=!starry
+flat clouds_11 25 10 6 3 cloud_mirror if=!starry

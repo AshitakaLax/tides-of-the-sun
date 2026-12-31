@@ -624,7 +624,20 @@ SHOALS_EFFECTS: dict[str, list[str]] = {  # what cut glass makes of white light
     "prism_violet": ["#4b4488", "#7d74d2", "#b3a8f6", "#e0dbff", "#ffffff"],
 }
 _add(SHOALS_EFFECTS)
-FLATS: dict[str, list[str]] = {}
+FLATS: dict[str, list[str]] = {
+    "flats_rock": ["#5c4f6b", "#9a8a9c", "#cbbcbd", "#e9dccf", "#fdf6ea"],  # old coral, worn smooth by the tide
+    "mast_rust": ["#3a2024", "#74433a", "#a86a4c", "#d39a6c", "#f0cfa0"],  # on the iron of the relay towers
+    "glass_coral": ["#1a2350", "#304680", "#4d6fa2", "#84aeca", "#d6f2ee"],  # the walls of the Glass Grotto
+    "grotto_top": ["#0b1430", "#131d3c", "#1b294c", "#283b68", "#40588e"],
+    "grotto_floor": ["#262a56", "#3d4474", "#575f90", "#737bab", "#aeb0d2"],
+    "grotto_pool": ["#0c2a4c", "#14476c", "#1f6a8c", "#45a3b0", "#c0f4e6"],
+    "bottle_green": ["#123c34", "#2a7a56", "#57b886", "#a8ecbe", "#f0fff2"],
+    "bottle_amber": ["#5a2d14", "#a9601f", "#e39a3c", "#ffd084", "#fff4d2"],
+    "bottle_blue": ["#16265f", "#2b50b0", "#5589e6", "#a6cdfc", "#f0f8ff"],
+    "bottle_rose": ["#5e2550", "#b05490", "#e68cbc", "#ffc6de", "#fff2f8"],
+    "bottle_violet": ["#35265e", "#6b4fb0", "#9f85e0", "#d2c2fa", "#f8f4ff"],
+    "bottle_clear": ["#4a6a78", "#86aeb8", "#bcdcdc", "#e2f6f0", "#ffffff"],
+}
 _add(FLATS)
 DRIFTLIGHT: dict[str, list[str]] = {}
 _add(DRIFTLIGHT)
