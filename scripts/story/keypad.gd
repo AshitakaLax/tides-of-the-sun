@@ -6,7 +6,7 @@ extends PanelContainer
 
 signal over(right: bool)
 
-const SHEET := "res://assets/ui/keypad.png"
+const SHEET := preload("res://assets/ui/keypad.png")
 const KEY: int = 24
 const KEYS: int = 8
 ## Rows of the sheet: what the key looks like, and then one row for each sign.
@@ -89,11 +89,10 @@ func _look_like(i: int, look: int) -> void:
 
 
 func _draw_key(key: Button, i: int) -> void:
-	var sheet := load(SHEET) as Texture2D
 	var at := Rect2(((key.size - Vector2(KEY, KEY)) / 2.0).round(), Vector2(KEY, KEY))
 	var lit := 0 if _looks[i] == PLAIN else 1
-	key.draw_texture_rect_region(sheet, at, Rect2(0, _looks[i] * KEY, KEY, KEY))
-	key.draw_texture_rect_region(sheet, at, Rect2(lit * KEY, (FIRST_SIGN + (_signs[i] as int)) * KEY, KEY, KEY))
+	key.draw_texture_rect_region(SHEET, at, Rect2(0, _looks[i] * KEY, KEY, KEY))
+	key.draw_texture_rect_region(SHEET, at, Rect2(lit * KEY, (FIRST_SIGN + (_signs[i] as int)) * KEY, KEY, KEY))
 
 
 func _unhandled_input(event: InputEvent) -> void:

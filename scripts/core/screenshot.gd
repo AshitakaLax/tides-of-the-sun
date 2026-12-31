@@ -41,7 +41,7 @@ func _open(screen: String) -> void:
 			card.show_beat(_option("beat") if _option("beat") != "" else "b01")
 		"race":
 			await _open_race()
-		"menu", "shop", "save", "chart", "bells", "sailing":
+		"menu", "shop", "save", "chart", "bells", "keypad", "sailing":
 			await _open_map()
 			await _open_overlay(screen)
 		"battle":
@@ -79,11 +79,13 @@ func _live_beats() -> void:
 
 
 ## `--page=gear` shows that page of the menu, `--press=5` presses its sixth button, and `--shop=<id>`
-## shows a shop.
+## shows a shop. `--bag=core_relay,core_verbena` puts more into the bag.
 func _open_overlay(screen: String) -> void:
 	var world := _main.find_child("WorldScreen", true, false) as WorldScreen
 	GameSession.bag.earn(240)
 	for id: String in ["it_mango", "it_mango", "it_coconut_water", "it_aloe_salve", "copper_band"]:
+		GameSession.bag.add(id)
+	for id: String in _option("bag").split(",", false):
 		GameSession.bag.add(id)
 	GameSession.party.members[0].hp = 21
 	match screen:
@@ -113,6 +115,12 @@ func _open_overlay(screen: String) -> void:
 				(world.overlay.get_child(0) as ChartScreen)._show(_option("press"))
 		"bells":
 			world.play_bells("213")
+		"keypad":
+			world.open_keypad()
+			var pad := world.overlay.get_child(0) as Keypad
+			pad.press(5)
+			pad.press(pad.partner_of(5))
+			pad.press(0 if pad.partner_of(5) != 0 else 1)
 		"sailing":
 			var sailing := WorldScreen.SAILING.instantiate() as SailingScreen
 			world.overlay.add_child(sailing)
@@ -125,7 +133,9 @@ func _open_overlay(screen: String) -> void:
 
 ## `--shot=battle --fight=enc_vc_05 --background=sea_cave_mouth --party=ellie,champ --wait=6`
 ## `--show=` opens the `ability` or `item` list, or the window after a `won` or `lost` battle.
-## `--level=9` raises everybody, and `--sync=dog_pile` lets them play that Sea-Sync again and again.
+## `--level=9` raises everybody, and `--sync=dog_pile` lets them play that Sea-Sync again and again, as
+## `--use=anchor_drop` does with an ability; `--wait` then counts from its picture. `--worn=45` leaves the
+## enemies so many percent of their HP.
 func _open_battle() -> void:
 	_live_beats()
 	for one: PartyMember in GameSession.party.members:
@@ -140,6 +150,12 @@ func _open_battle() -> void:
 				var all := Content.sea_sync(_option("sync")).target == "all_allies"
 				return BattleCommand.make("sync", who, [rules.standing(rules.party if all else rules.enemies)[0]], _option("sync"))
 			return BattleCommand.make("defend", who)
+	if _option("use") != "":
+		battle.strategy = func(rules: Battle, who: Fighter) -> BattleCommand:
+			if not who.abilities.has(_option("use")):
+				return BattleCommand.make("defend", who)
+			var ours := ["all_allies", "one_ally", "self"].has(Content.ability(_option("use")).target)
+			return BattleCommand.make("ability", who, [who if ours else rules.standing(rules.enemies)[0]] as Array[Fighter], _option("use"))
 	var groups: Array[EnemyGroup] = []
 	if Content.has("encounters", _option("fight")):
 		groups = Content.encounter(_option("fight")).groups
@@ -148,11 +164,18 @@ func _open_battle() -> void:
 		group.enemy = _option("fight")
 		groups.append(group)
 	battle.start(groups, {"background": _option("background")})
+	if _option("worn") != "":
+		for one: Fighter in battle.battle.enemies:
+			one.hp = roundi(one.stats["max_hp"] * _option("worn").to_float() / 100.0)
 	match _option("show"):
 		"won":
 			battle._summary.show_reward({"xp": 46, "marks": 24, "drops": {"it_mango": 1}, "leveled": PackedStringArray(["champ", "caelen"])})
 		"lost":
 			battle._summary.ask_again()
+	var played := "res://assets/effects/%s.png" % (_option("use") + _option("sync"))
+	while _option("use") + _option("sync") != "" and not battle.find_children("*", "EffectSprite", true, false).any(
+			func(one: Node) -> bool: return (one as EffectSprite).texture != null and (one as EffectSprite).texture.resource_path == played):
+		await _main.get_tree().process_frame
 	await _main.get_tree().create_timer(_option("wait").to_float()).timeout
 	if ["ability", "item"].has(_option("show")):
 		battle._menu._on_command(_option("show"))
