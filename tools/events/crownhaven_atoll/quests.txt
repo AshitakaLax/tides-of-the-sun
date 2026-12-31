@@ -637,3 +637,49 @@ on call
   gather
   camera_home 0.6
   hide hover_cart
+
+// ----- A bottle that smells of tar: quests of the Starlight Shoals ----------------------------
+
+event bottle_orla
+on talk npc_dame_orla
+if quest:sq_messages_in_neon_bottles=4
+  say npc_dame_orla - Sit. Eggs in two minutes. What's the dog got?
+  say - - *It is a bottle, sealed with tar. She stops with the pan in the air. She knows the way in which that has been done. She taught it to somebody.*
+  say npc_dame_orla - ...Pip.
+  wait 0.8
+  say npc_dame_orla - Pip from the foretop. Ears like a sugar bowl. One morning there's a bunk with nobody in it, and nobody tells the cook anything. And a week later there's that night, and I'm counting plates. Two hundred and twelve. I never had a list. I only ever thought: and Pip.
+  say ellie neutral Read it. Please.
+  music -
+  wait 1.4
+  say - - *She reads it standing up. After that she turns off the stove. Nobody in Kingsreach has ever seen her do that before noon.*
+  say npc_dame_orla - He *asked*. I'd told him to. I'd said, "Go in there, boy, he won't bite." And he did, and the Captain *signed* it.
+  say npc_dame_orla - "A ship's no better than what it comes home to." That's him. That's how he used to talk.
+  wait 1.0
+  say levi sincere So Pip wasn't...
+  sound door
+  place villager_o-9 8 11 up
+  say villager_o-9 - Morning, Dame Orla! Two for you, and the fish bill. Is there coffee?
+  wait 1.2
+  look npc_dame_orla down
+  say - - *It is the postman. He has come every morning for eighteen years. He drinks his coffee standing up, and he never takes his cap off.*
+  say npc_dame_orla - Take off your cap.
+  say villager_o-9 - What? No, I'm quite...
+  say npc_dame_orla - *Cap*.
+  wait 0.8
+  say - - *He takes it off. They are remarkable ears.*
+  wait 0.8
+  say villager_o-9 - ...I thought you were cross. I never said goodbye. I thought, she's cross, so I'll just bring the letters, and see. And then it was eighteen years.
+  say npc_dame_orla - I *am* cross! I'm so cross that I can't... Come here. Come *here*, you daft boy, sit down, you're having *eggs*.
+  wait 0.6
+  say - - *On the top shelf, behind the good plates, there is a mug with a P on it. It is quite clean. Somebody has washed it with the others every week.*
+  hide villager_o-9
+  quest sq_messages_in_neon_bottles 5
+  music mus_crownhaven_stone
+  tell All three letters have arrived. *Nan Pelican* in Driftlight would like to know.
+
+event orla_after_bottle
+on talk npc_dame_orla
+if quest:sq_messages_in_neon_bottles>=5,!used:orla_told
+  use orla_told
+  say npc_dame_orla - He comes in and sits *down* now. I've eighteen years of breakfasts to get into him. Your lot may have what's left over.
+

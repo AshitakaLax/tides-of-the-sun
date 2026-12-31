@@ -3,6 +3,8 @@ extends Node2D
 ## The body of one fighter on the battle screen. Its position is between its feet.
 
 const FRAME_SECONDS: float = 0.14
+## Wings as wide as a square beat slowly.
+const SLOWER: Dictionary[String, float] = {"boss_gloam_ray": 0.22}
 const HERO_ROWS: PackedStringArray = ["idle", "ready", "attack", "cast", "hurt", "defend", "low", "fallen", "victory"]
 const ENEMY_ROWS: PackedStringArray = ["idle", "attack", "hurt", "defeat"]
 const SHADOWS := preload("res://assets/ui/battle_shadow.png")
@@ -78,7 +80,7 @@ func _process(delta: float) -> void:
 		return
 	var row := maxi(0, _rows.find(_pose)) + phase * ENEMY_ROWS.size()
 	var count := _frames_in(row)
-	var column := int(_time / FRAME_SECONDS)
+	var column := int(_time / SLOWER.get(fighter.id, FRAME_SECONDS))
 	column = mini(column, count - 1) if _held else column % count
 	_sprite.region_rect = Rect2(Vector2(column, row) * Vector2(_frame), _frame)
 

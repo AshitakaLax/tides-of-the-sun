@@ -305,3 +305,40 @@ if quest:sq_clockwork_parrot_chorus=4,corin_left
   gather
   camera_home 0.6
 
+// ----- A bottle that smells of marigold: quests of the Starlight Shoals -----------------------
+
+event bottle_hanna
+on talk npc_widow_teague
+if quest:sq_messages_in_neon_bottles=2
+  say npc_widow_teague - Ferry office. If it's about the boats, they're on time, and I'm as surprised as you are.
+  say champ proud *Champ puts his front paws on the counter, and sets down a bottle, very gently.*
+  say npc_widow_teague - What's this? Post? It's *wet*.
+  say ellie neutral It's for the lady with the other half of the blanket. We think that it's for you.
+  music -
+  wait 0.8
+  say - - *Hanna Teague takes off her spectacles, and puts them on again. She unfolds the sheet. It does not take her long to read it. She does not stop, though.*
+  wait 1.6
+  say npc_widow_teague - He folded it. That blanket. He must have been frozen through, and he folded it with the corners in.
+  wait 0.8
+  say tessa neutral It isn't signed.
+  say npc_widow_teague - No, love. It doesn't need to be. I have a harbor form with that handwriting on it. "Reason for visit: none."
+  if corin_left gone
+  wait 0.8
+  say corin guarded *Corin has been standing outside on the quay the whole time. He is looking very hard at a rope.*
+  say npc_widow_teague - *(She does not wave to him. She only moves the lamp on the counter, so that it stands in the window.)*
+  jump over
+  label gone
+  wait 0.8
+  say - - *It takes a moment before anybody understands. Then they all do, one after the other.*
+  say tessa teary ...It's *his*. He was the *boy*.
+  say kate thoughtful He wrote it, and then he threw it in the sea.
+  say caelen neutral He wanted somebody to find it, though. Or he wouldn't have used a bottle.
+  wait 1.0
+  say npc_widow_teague - Where is he?
+  say ellie worried We don't know. We're going to go and get him.
+  say npc_widow_teague - Then you can tell him that it got here. *(She moves the lamp on the counter, so that it stands in the window.)*
+  label over
+  quest sq_messages_in_neon_bottles 3
+  music mus_port_brass
+  say - - *Champ looks satisfied, and picks up the next bottle. This one smells of cocoa.*
+

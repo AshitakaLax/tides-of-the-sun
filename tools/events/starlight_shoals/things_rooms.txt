@@ -1,0 +1,295 @@
+// Things to look at in the four rooms of the Shoals.
+
+// ----- The Lantern House --------------------------------------------------------------------
+
+event lantern_names_wall
+on look map_lantern_house names_wall
+  if used:names_wall_seen again
+  use names_wall_seen
+  say - - *Thousands of paper labels, one over the other, like leaves on a wall. Each of them has gone up once, and somebody has found it afterward and brought it back.*
+  say ellie neutral She keeps them. She keeps *all* of them.
+  end
+  label again
+  say - - *"Grandpa Fenwick." "The man in the green boat." "Bibi (cat)." "My brother, if he wants to." It would take a year to read them all. There is a stool, in case somebody would like to begin.*
+
+event lantern_old_label
+on look map_lantern_house old_label
+  say - - *One very old label, right at the edge.* Ilse and Mara*, it says, in a careful, upright hand. It has been hung up perfectly straight.*
+
+event lantern_stern_window
+on look map_lantern_house stern_window
+  if corin_left dark
+  if starry night
+  say - - *The stern window of some large old ship. It has been looking at where it has been for a hundred years, and it seems to like it.*
+  end
+  label night
+  say - - *Through the panes one can see the Eye, and all the little lights around it. The glass is a bit wavy. It suits them.*
+  end
+  label dark
+  say - - *There are no lights on the ring. High up, where there ought to be only stars, there is one that is moving.*
+
+event lantern_blank
+on look map_lantern_house blank_one
+  say - - *A lantern without a name. A small sign is leaning against it: "NOT unfinished. Please do not help."*
+
+event lantern_kept
+on look map_lantern_house kept_lantern
+  say - - *One lantern has not been folded. It stands by itself on the end of the table, ready to go up. The name on it has been written very large, so that it can be read from a long way off.* Corin*, it says.*
+  if used:kept_lantern_seen again
+  use kept_lantern_seen
+  wait 0.8
+  say tessa neutral *Tessa puts it straight. It was straight already.*
+  label again
+
+event lantern_table_before
+on look map_lantern_house name_table
+if !core_starlight_lent
+  say - - *A long table with brushes, ink and nine small stools. It has been laid for a festival. A cat has been here, or possibly a tern.*
+
+event lantern_table_after
+on look map_lantern_house name_table
+  say - - *The brushes have been washed. Nobody has moved the stools. There are nine of them.*
+
+event lantern_bamboo
+on look map_lantern_house bamboo
+  say - - *Bamboo, split as thin as straw. One has to ask it to bend. Isaura says that it always says yes, if one asks slowly.*
+
+event lantern_frames
+on look map_lantern_house frames
+  say - - *Lantern frames, dozens of them, one inside the other. They weigh nothing. It is like looking at a pile of outlines.*
+
+event lantern_kettle
+on look map_lantern_house kettle_stove
+  say - - *Glue in the left pot and tea in the right. There is a ribbon around the handle of one of them. Nobody remembers which one that was supposed to mean.*
+
+event lantern_silly
+on look map_lantern_house silly_lanterns
+  say - - *A shelf at the back that visitors are not shown. A lantern in the shape of a fish. A lantern in the shape of a sausage. A lantern with two legs and a worried face.*
+  say isaura - One can't be solemn for *forty years*.
+
+event lantern_tern
+on look map_lantern_house tern_nest
+  say - - *A tern is sitting on three eggs, in a jar of the very best brushes. She looks like somebody who has signed a lease.*
+
+event lantern_paper
+on look map_lantern_house paper_rack
+  say - - *Paper, pink and gold, still a little damp. When one breathes on it, it breathes back.*
+
+event lantern_drying
+on look map_lantern_house drying_paper
+  say - - *Sheets of paper hang here to dry. One of them is missing. Through the gap one can see something with a lid.*
+
+event lantern_rolls
+on look map_lantern_house paper_rolls
+  say - - *Paper made from reeds and old sails. There are still a few letters on it, here and there. Somebody's boat was called "...ELLA".*
+
+event lantern_folded
+on look map_lantern_house folded_lanterns
+  say - - *Lanterns, folded flat, in neat piles. A slip of paper lies on top of each: "Ready." "Ready." "Ready."*
+
+// ----- The Easy Mooring ---------------------------------------------------------------------
+
+event mooring_keys
+on look map_raft_inn key_rack
+  say - - *Nine hooks, and nine keys. There are no doors. The keys are only there because an inn has keys.*
+
+event mooring_timetable
+on look map_raft_inn timetable
+  say - - *The timetable of the ferry that this used to be. "Departs: when full. Arrives: usually." The last entry is from sixty years ago. "Tied up for the night," it says.*
+
+event mooring_name
+on look map_raft_inn name_board
+  say - - *"EASY". The rest of the name went overboard in a storm. The village found it again a week later, tied up at another raft.*
+
+event mooring_window
+on look map_raft_inn ferry_window
+  if corin_left dark
+  say - - *A long ferry window. The village goes up and down in it, very slowly, as if it were breathing in its sleep.*
+  end
+  label dark
+  say - - *A large lamp stands on the window sill. It is turned toward the south.*
+
+event mooring_book
+on look map_raft_inn guest_book
+  say - - *"Slept like a log. Woke up on the other side of the room." "Recommend the bed. Do not recommend the rice." "WAS SICK. NOT THE BOY'S FAULT."*
+
+event mooring_rules
+on look map_raft_inn rules_board
+  say - - *"RULES, for Tomkin, from your aunt. One: Do not cook. Two: Be polite. Three: Do NOT cook. Four: If you have cooked, open a window."*
+  say - - *The window is open.*
+
+event mooring_rice
+on look map_raft_inn burned_rice
+  if used:rice_seen again
+  use rice_seen
+  say npc_tomkin - That's a... It's a *local dish!*
+  say caelen gentle_smile *Caelen tries a spoonful. It makes a noise.* It's very... firm. May I have some more?
+  say npc_tomkin - ...*More?*
+  end
+  label again
+  say - - *Rice, once. It has become part of the pot. It has possibly become part of the stove.*
+
+event mooring_beds
+on look map_raft_inn bed_1
+  call mooring_bed
+
+event mooring_beds_2
+on look map_raft_inn bed_2
+  call mooring_bed
+
+event mooring_beds_3
+on look map_raft_inn bed_3
+  call mooring_bed
+
+event mooring_bed
+on call
+  say - - *A bed on four ropes. When one lies down the ceiling begins to swing, and after a while one has forgotten which of the two it is.*
+
+event mooring_sleeper
+on look map_raft_inn sleeper
+  say - - *Somebody is asleep in here, with a hat over their face. They have been asleep since Tuesday. They have paid until Friday.*
+
+event mooring_bags
+on look map_raft_inn sea_bags
+  say - - *Sea bags. Each has a label with a name on it, and underneath it: "pulled out by..." and a second name.*
+
+event mooring_bench
+on look map_raft_inn ferry_bench
+  say - - *A ferry bench. "Kindly give up your seat to anybody who is wet."*
+
+event mooring_telegraph
+on look map_raft_inn telegraph
+  say - - *The engine telegraph of the old ferry. It stands at "SLOW". Somebody has scratched out "FULL AHEAD" and written "BREAKFAST".*
+
+event mooring_bucket
+on look map_raft_inn bucket
+  say - - *A bucket of water, beside the stove. Tomkin is not a fool.*
+
+// ----- The Tide Market ----------------------------------------------------------------------
+
+event market_mast
+on look map_tide_market mast
+  say - - *One mast holds up the whole market. When the wind turns, the shops swap sides. The customers are used to it.*
+
+event market_helmets
+on look map_tide_market helmets
+  say - - *Helmets made of nautilus, limpet and one very surprised crab. The crab has moved out. It left a note.*
+
+event market_tally
+on look map_tide_market tally_board
+  if used:arm_wrestled lost
+  say - - *"ARM. CORALINE: 212..." No. It is a 3. "CORALINE: 312. EVERYBODY ELSE: 0."*
+  end
+  label lost
+  say - - *"CORALINE: 314. EVERYBODY ELSE: 0." Beside it, very small: "Prince: nearly."*
+  say levi sincere *Nearly!* She wrote *nearly!*
+
+event market_sunguard
+on look map_tide_market sunguard
+  say caelen neutral *A shield like half of a sunrise. Caelen admires it, with his hands behind his back.* I couldn't. I'd worry about scratching it.
+
+event market_plate
+on look map_tide_market lagoon_plate
+  say - - *Armor of giant clam, polished until it is as green as the lagoon. One can hear the sea in it. One can hear it in every part of it.*
+
+event market_pearlweave
+on look map_tide_market pearlweave
+  say - - *A coat of mother-of-pearl, sewn scale by scale. "Do NOT iron," says the ticket.*
+
+event market_clam
+on look map_tide_market giant_clam
+  say kate thoughtful *Kate knocks. After a while, something knocks back.*
+
+event market_scale
+on look map_tide_market market_scale
+  say - - *A brass scale. In one pan there are mangoes, and in the other there is a brick with "HONEST" painted on it.*
+
+event market_baskets
+on look map_tide_market baskets
+  say sophie big_grin *Sophie is only looking at the mangoes. She is looking at them from the inside of the basket.*
+
+event market_melons
+on look map_tide_market melons
+  say - - *Melons from Verbena Cay. Each of them has been kissed by somebody. It says so on the crate: "WITH LOVE, GRAN O."*
+  say ellie joyful_tears That's her *handwriting!*
+
+event market_fish
+on look map_tide_market dried_fish
+  say - - *Dried fish on a line, with clothespins. Third from the left somebody has hung up a sock.*
+
+event market_bowls
+on look map_tide_market bowls
+  say - - *Bowls made of coconut shell, for people who have been in the water. They are not for sale. They are only for being warm.*
+
+event market_floats
+on look map_tide_market net_floats
+  say - - *Floats of green glass. If one looks through one of them, the whole market is under water. Everybody in it seems to be enjoying it.*
+
+// ----- The Riggers' Loft --------------------------------------------------------------------
+
+event loft_knots
+on look map_riggers_loft knot_wall
+  if quest:sq_zip_line_showdown>=5 tessa
+  say - - *Sixty knots on a board, and under each of them its name. "Bowline." "Sheet bend." "Widow's Patience." "Don't."*
+  end
+  label tessa
+  say - - *Sixty-one knots on a board. The newest one is upside down. "The Tessa," says the label. "Shouldn't hold. Does."*
+
+event loft_drawers
+on look map_riggers_loft tag_drawers
+  say - - *Drawers full of tags, sorted by year. Every knot in Skein, who tied it, and who looked it over. There is not one with only one name on it.*
+  say jen tender What a *very* good system. I wonder why I have never had anybody check mine.
+
+event loft_window
+on look map_riggers_loft sky_window
+  if corin_left dark
+  say - - *There is a good deal of sky in it. Now and then somebody goes by on a line, upright, with a shopping bag.*
+  end
+  label dark
+  say - - *Two people sit out there on the rail, back to back. One is looking at the horizon, and the other is looking at the first.*
+
+event loft_pulleys
+on look map_riggers_loft pulleys
+  say - - *Pulleys, large and small, all of them orange. "So that you can see what is about to hit you."*
+
+event loft_hatch
+on look map_riggers_loft floor_hatch
+  if used:hatch_looked again
+  use hatch_looked
+  say levi speechless That's a... There's nothing *under* there. There's just... *far*.
+  say tessa huge_grin It's for *shopping!* You let down a basket!
+  end
+  label again
+  say - - *A hatch in the floor, and below it a great deal of evening, and then the sea. A basket hangs beside it. "Down: money. Up: fish."*
+
+event loft_spare
+on look map_riggers_loft spare_pulleys
+  say - - *Spare wheels. Each of them has been turned by hand before it was put away. One can tell. They still smell of grease and of being taken seriously.*
+
+event loft_drums
+on look map_riggers_loft rope_drums
+  say - - *Rope, by the mile. Tarred, plain, yellow and blue. Nobody has touched the blue.*
+
+event loft_test
+on look map_riggers_loft test_line
+  say - - *A short line, for practicing knots. There are four small ones at the end of it, one beside the other, each a bit better than the last. "KIP, AGE 6."*
+
+event loft_coils
+on look map_riggers_loft rope_coils
+  say - - *Every coil goes the same way round. One goes the other way. Below it hangs a tag: "I KNOW. J.M."*
+
+event loft_tools
+on look map_riggers_loft tool_board
+  say - - *Every tool has its outline painted behind it. One outline is empty. It is in the shape of a teapot.*
+
+event loft_dummy
+on look map_riggers_loft dog_dummy
+  say champ head_tilt *A wooden dog in a harness. Champ says hello to it. It does not answer. Champ thinks that it is shy.*
+
+event loft_gloves
+on look map_riggers_loft glove_stand
+  say sophie calm *Gauntlets of red coral, large enough for a bear. Sophie puts her nose into one of them, and leaves it there.*
+
+event loft_bell
+on look map_riggers_loft bell_cushion
+  say - - *A silver bell on a cushion. "For the ankle. So that they can hear you leaving, and hear you coming back."*
