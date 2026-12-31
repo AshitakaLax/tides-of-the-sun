@@ -26,10 +26,13 @@ const SURROUND: Dictionary[String, Color] = {
 	"crownhaven_atoll": Color("#17587F"), "kingsreach": Color("#17587F"), "glasswater": Color("#17587F"),
 	"causeway_vault": Color("#101828"), "crownhaven_atoll_interior": Color("#2A2036"),
 	"glasswater_interior": Color("#14283A"),
+	"starlight_shoals": Color("#143B6B"), "driftlight": Color("#143B6B"), "skein": Color("#143B6B"),
+	"prism_deep": Color("#0A1A3D"), "starlight_shoals_interior": Color("#2B2238"), "treasure_cays": Color("#17597C"),
 }
 ## Under the open sky the ground goes on past the edge of a map that is narrower than the widest
 ## display, so nobody sees where it ends. It is only drawn: nobody can go there.
-const OUTDOORS: PackedStringArray = ["verbena_cay", "port_brass", "mistwood_isle"]
+const OUTDOORS: PackedStringArray = ["verbena_cay", "port_brass", "mistwood_isle", "starlight_shoals", "driftlight",
+		"skein", "treasure_cays"]
 const WIDEST: int = 40
 const FOOTING: Dictionary[String, String] = {
 	"sand": "s", "grass": "g", "road": "g", "cliff_top": "g", "pier": "w", "floor": "w", "rug": "w",

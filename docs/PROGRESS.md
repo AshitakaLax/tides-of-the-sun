@@ -448,6 +448,24 @@ same shanty once the palace band has learned it.
 
 ## Milestone 5: Starlight Shoals
 
+Status: in progress on branch `milestone-5-starlight-shoals`.
+
+### Plan
+
+As before, art, maps and audio run beside the code, one lane each, and meet it through `docs/ASSET_LAYOUT.md`,
+`tools/maps/map_text.gd` and the list of assets. Each part leaves the game working.
+
+1. **Formats**: breath under water with vents, one-way zip-lines, steps that glow, the condition `starry`; colors, extra
+   assets and the layout of their files; tests that no diver is far from air and no line leaves anybody behind.
+2. **Engine**: thirteen abilities and two Sea-Syncs; the five enemies, the Gloam Ray and the first meeting with
+   Varek; Corin gone from everywhere; one core at a time from b16; the ride along the lines, the path in the
+   sky and the name on a lantern; the two near cays on the chart.
+3. **Lanes**: flats and grotto, Driftlight, Skein, Prism Deep, rooms and cays, scenery, Varek and the charm, enemies,
+   effects, people, audio.
+4. **Story**: b14, b15, b16, both quests, everybody's lines before and after, return visits, letters, journal.
+5. **Play it**: scripted playthroughs with and without the quests, saves of milestone 4, balance at the levels people
+   really arrive with, screenshots of every place and scene in both sizes, documents, pull request.
+
 ### Story beats
 
 - [ ] `b14` Stars on the Bow

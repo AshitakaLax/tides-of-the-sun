@@ -36,6 +36,7 @@ extends RefCounted
 ## `vent` gives it back, and so must the diving bell, with a vent beside it.
 ## `glow_steps` says when every step leaves a ring of light, except on a `dull` place.
 ## The track `-` in `music_when` is silence.
+## An exit to `world_chart` goes back aboard the ship: the cays have no other way.
 
 ## Ground character to [name, can be walked on].
 const GROUND: Dictionary[String, Array] = {

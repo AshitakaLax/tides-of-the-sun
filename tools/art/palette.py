@@ -552,3 +552,50 @@ GLASS_ROOMS: dict[str, list[str]] = {
 _add(GLASS_ROOMS)
 CROWNHAVEN_SCENERY: dict[str, list[str]] = {}
 _add(CROWNHAVEN_SCENERY)
+
+
+# The Starlight Shoals: every outdoor family, the grotto and Prism Deep use these.
+STARLIGHT: dict[str, list[str]] = {
+    "star_shallow": ["#2f94a6", "#5cc3c9", "#8fe6dc", "#c3f5e9", "#f4fffa"],  # anchor: base
+    "star_lagoon": ["#17597c", "#2587a0", "#38b2c4", "#74d3d3", "#c9f4ea"],  # anchor: base
+    "star_deep": ["#0a1a3d", "#0f2a54", "#143b6b", "#255d92", "#5a95bd"],  # anchor: base
+    "star_sand": ["#a88f8a", "#dcc4a6", "#fbf1d9", "#fffaee", "#ffffff"],  # anchor: base
+    "star_driftwood": ["#4d3c3c", "#7b6455", "#a88f74", "#ccb797", "#ebdfc4"],  # anchor: base
+    "star_sail_pink": ["#7a4a5e", "#bd7f8a", "#e3abaa", "#f5d0c6", "#fff0e6"],  # sun-faded sailcloth
+    "star_sail_yellow": ["#7d5f3a", "#c29c55", "#e8cb80", "#f7e6af", "#fffbe0"],
+    "star_lantern": ["#8a4a24", "#d98c3c", "#ffd37a", "#ffeab4", "#fffbe8"],  # anchor: base
+    "star_violet": ["#332f6b", "#6a62b8", "#a9a2f0", "#cfcafb", "#f3f1ff"],  # anchor: base
+    "star_glow": ["#1a6f84", "#38b2c4", "#8fe6dc", "#d2fff0", "#ffffff"],  # plankton under a step
+    "varek_red": ["#3d0b1c", "#841a2a", "#d42a3c", "#ff6a6a", "#ffc4b4"],  # anchor: base
+    "tarred_rope": ["#241c1a", "#3e312a", "#5b4a3a", "#84705a", "#b09b7e"],  # anchor: base
+    "pulley_red": ["#5a1a1e", "#a03330", "#e0523f", "#f58a68", "#ffc9a4"],  # anchor: base
+    "pearl_shell": ["#8a8296", "#c2b9c2", "#f3ede6", "#fbf8f4", "#ffffff"],  # anchor: base
+    "high_sky": ["#2f6d9e", "#54a0cc", "#7cc8f2", "#b4e2fb", "#e8f8ff"],  # anchor: base
+    "relay_iron": ["#1c2436", "#384760", "#5d6f86", "#8d9eae", "#c6d1d6"],  # the masts of the old world
+    "star_coral": ["#5e2744", "#a8486a", "#e07a8c", "#f7b0a8", "#ffe2d2"],
+    "south_light": ["#3a2c4e", "#6d4560", "#b06a6c", "#e8a67c", "#ffe0aa"],  # heat lightning on the southern horizon
+}
+_add(STARLIGHT)
+
+
+# Colors that belong to one group of the Shoals' pictures only.
+VAREK: dict[str, list[str]] = {}
+_add(VAREK)
+SHOALS_PEOPLE: dict[str, list[str]] = {}
+_add(SHOALS_PEOPLE)
+SHOALS_ENEMIES: dict[str, list[str]] = {}
+_add(SHOALS_ENEMIES)
+SHOALS_EFFECTS: dict[str, list[str]] = {}
+_add(SHOALS_EFFECTS)
+FLATS: dict[str, list[str]] = {}
+_add(FLATS)
+DRIFTLIGHT: dict[str, list[str]] = {}
+_add(DRIFTLIGHT)
+SKEIN: dict[str, list[str]] = {}
+_add(SKEIN)
+PRISM: dict[str, list[str]] = {}
+_add(PRISM)
+SHOALS_ROOMS: dict[str, list[str]] = {}
+_add(SHOALS_ROOMS)
+SHOALS_SCENERY: dict[str, list[str]] = {}
+_add(SHOALS_SCENERY)

@@ -58,6 +58,10 @@ SCENE_PEOPLE = {"dario": (5, "Corin's brother, in the telling of b14"), "remy": 
                 "villager_q": (4, "Resident of Kingsreach who counts the steps, with a shopping basket of flowers"),
                 "villager_r": (4, "Researcher of Glasswater with goggles and smoking hair"),
                 "villager_s": (4, "Student of Glasswater, asleep on her feet with a cup of cold coffee"),
+                "villager_t": (5, "Raft dweller of Driftlight with a towel over the shoulder and a hot drink"),
+                "villager_u": (5, "Child of Driftlight with a paper lantern on a stick"),
+                "villager_v": (5, "Rigger of Skein with a pulley and a coil on the belt"),
+                "villager_w": (5, "Keeper of the Tide Market under a wide hat of woven reed"),
                 "raptor_biscuit": (3, "Kate's baby raptor, teal"), "raptor_crumb": (3, "Baby raptor, sandy"),
                 "raptor_toast": (3, "Baby raptor, reddish brown"),
                 "dino_professor": (3, "Kate's baby triceratops, blue-grey"),
@@ -91,8 +95,14 @@ PROPS = [("stranded_seabird", 1, "The bird of b01, caught in the grey water, the
          ("beacon", 4, "One of Varek's beacons: dark, burning red, and going out"),
          ("phonograph", 4, "The King's phonograph, still and playing"),
          ("purse", 4, "Corin's purse: thrown, and lying on the floor"),
-         ("diving_bell", 5, "Brass diving bell and its winch"),
+         ("diving_bell", 5, "Brass diving bell: hanging open, closed with its lamp lit, and standing on the sea floor"),
+         ("bell_winch", 5, "The winch of the diving bell on its raft, still and turning"),
          ("iron_vow", 5, "Varek's flagship"),
+         ("neon_bottle", 5, "A bottle with a message: under sand, and glowing in the colors of marigold, cocoa and tar"),
+         ("sky_lantern", 5, "A paper lantern in the air: five festival colors, the blank one, and red"),
+         ("gull", 5, "A gull in the way of a zip-line, far, nearer and near"),
+         ("zip_rider", 5, "Tessa on a pulley, seen from behind: straight, leaning, grabbing the hook, bumped"),
+         ("guide_birds", 5, "Seabirds that lead the lanterns, seen from below"),
          ("magma_gecko", 7, "Hiding, and asleep on a boot"),
          ("golden_memories", 7, "Three golden shapes, and the scenes they show"),
          ("magma_gate", 7, "A gate of the citadel, shut, cracked and broken")]
@@ -117,6 +127,7 @@ BOSS_PARTS = [("miniboss_magpie_awning", 2, "An awning the Magpie lands on: whol
               ("boss_crane_colossus_hook", 2, "The crane's hook: hanging, reaching, holding somebody, hurt"),
               ("boss_rootbound_idol_left_arm", 3, "The Idol's root arm nearer to the player: ready, striking, fallen, growing"),
               ("boss_rootbound_idol_right_arm", 3, "The Idol's root arm farther away, the same states"),
+              ("boss_gloam_ray_shadow", 5, "The shadow of the Gloam Ray on whoever it will strike"),
               ("boss_crane_colossus_cargo", 2, "What the winch drops: crate, barrel and anchor, falling and broken")]
 
 PICTURES = [("port_brass_in_sight", 1, "Port Brass from the sea, where the fog opens at the end of b05"),
@@ -126,7 +137,12 @@ PICTURES = [("port_brass_in_sight", 1, "Port Brass from the sea, where the fog o
             ("ignis_smudge", 3, "Mount Ignis as a smudge on the horizon, from the top step of the temple"),
             ("crownhaven_in_sight", 4, "Both cities and the Causeway from the sea, on arrival in b11"),
             ("open_water_night", 4, "The Night of Open Water, as the King tells it"),
+            ("shoals_in_sight", 5, "The Starlight Shoals at dusk from the bow, on the fifth evening of b14"),
+            ("marigold_pier", 5, "A boy alone on the pier of Brass Quay before dawn, as Corin tells it in b14"),
             ("lantern_night", 5, "Driftlight on Lantern Night, before and after the red light"),
+            ("lantern_night_red", 5, "The same picture after the red light"),
+            ("zip_ride", 5, "Towers, sea and sky far below a zip-line"),
+            ("sky_path", 5, "The night sky over the Shoals into which Ellie draws a path"),
             ("pillar_of_light", 6, "Caelen holds the Tide-Lock open"),
             ("caldera", 8, "The Heart of the Caldera and the Tide-Engine"),
             ("ending_open_tide", 8, "Ending, hope 50 to 69"), ("ending_bright_tide", 8, "Ending, hope 70 to 89"),
@@ -176,7 +192,8 @@ SOUNDS = [(1, "menu_move menu_confirm menu_cancel menu_error text_tick save_bell
               "basket_lift raptor munch throw idol_palm kazoo crickets"),
           (4, "glass_hum shutter vault_door beacon_hum pillar_fall stone_lift decode key_press key_sigh old_lift "
               "purse_step purse_fall speech shanty_far lapping applause meow alarm thruster"),
-          (5, "diving_bell lantern_rise varek_null relay"),
+          (5, "diving_bell lantern_rise varek_null relay vent_breath air_low air_gone zip_ride zip_hook gull beam_out "
+              "kettle wind_chimes static_wall"),
           (6, "thunder lock_groan catwalk hold_breath"),
           (7, "ash_wind lava anvil magma_gate"),
           (8, "engine voices key_release watch_ticking")]
@@ -339,6 +356,7 @@ def rows() -> list[dict[str, object]]:
     for name, (milestone, what) in WEATHER.items():
         add(f"fx_{name}", "effect", f"assets/effects/{name}.png", "", milestone, what)
     add("fx_static_tide", "effect", "assets/effects/static_tide.png", "", 1, "The Static Tide creeping over land and sea")
+    add("fx_static_wall", "effect", "assets/effects/static_wall.png", "", 5, "The wall of Static behind which Varek and Corin are gone")
     for core in data["cores"]:
         add(f"fx_{core['id']}", "effect", f"assets/effects/{core['id']}.png", "", when[core["id"]],
             f"The core of {core['place'].replace('_', ' ')} wakes")
