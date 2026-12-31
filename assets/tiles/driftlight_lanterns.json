@@ -1,0 +1,30 @@
+{
+ "tiles": {
+
+ },
+ "edges": {
+
+ },
+ "objects": {
+  "lantern_string": {"at": [10, 15], "size": [6, 2], "states": ["flat", "gold", "pastel", "red", "taken_in"]},
+  "lantern_string_glow": {"at": [0, 98], "size": [6, 2], "frames": 2, "states": ["weak", "gold", "pastel", "red"], "glow": true},
+  "lantern_eaves": {"at": [0, 57], "size": [3, 2], "states": ["flat", "gold", "pastel", "red", "taken_in"]},
+  "lantern_eaves_glow": {"at": [0, 90], "size": [3, 2], "frames": 4, "states": ["weak", "gold", "pastel", "red"], "glow": true},
+  "lantern_pole": {"at": [8, 0], "size": [2, 4], "states": ["flat", "gold", "pastel", "red", "taken_in"]},
+  "lantern_pole_glow": {"at": [0, 41], "size": [2, 4], "frames": 4, "states": ["weak", "gold", "pastel", "red"], "glow": true},
+  "lantern_tree": {"at": [0, 0], "size": [4, 5], "states": ["flat", "gold", "pastel", "red", "taken_in"]},
+  "lantern_tree_glow": {"at": [0, 25], "size": [4, 4], "frames": 4, "states": ["weak", "gold", "pastel", "red"], "glow": true},
+  "dock_lamp": {"at": [4, 0], "size": [2, 5], "states": ["flat", "gold", "red", "taken_in"]},
+  "dock_lamp_glow": {"at": [8, 41], "size": [2, 5], "frames": 4, "states": ["weak", "gold", "red"], "glow": true},
+  "dock_lamp_right": {"at": [6, 0], "size": [2, 5], "states": ["flat", "gold", "red", "taken_in"]},
+  "dock_lamp_right_glow": {"at": [8, 56], "size": [2, 5], "frames": 4, "states": ["weak", "gold", "red"], "glow": true},
+  "dock_light": {"at": [10, 0], "size": [5, 5], "states": ["weak", "gold", "red"], "glow": true},
+  "light_pool": {"at": [3, 57], "size": [5, 3], "states": ["weak", "gold", "red"], "glow": true},
+  "lamp_shine": {"at": [0, 106], "size": [2, 2], "frames": 4, "states": ["weak", "gold", "red"], "glow": true},
+  "blank_lantern": {"at": [4, 20], "size": [2, 4]},
+  "blank_lantern_light": {"at": [0, 67], "size": [2, 3], "frames": 4, "glow": true},
+  "water_lanterns": {"at": [0, 71], "size": [4, 2], "frames": 4, "states": ["weak", "gold", "pastel", "cool", "red"], "glow": true},
+  "stars_on_water": {"at": [0, 81], "size": [4, 3], "frames": 4, "states": ["one", "two", "three"], "glow": true},
+  "plankton": {"at": [0, 112], "size": [4, 2], "frames": 4, "glow": true}
+ }
+}

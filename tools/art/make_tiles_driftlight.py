@@ -3,11 +3,14 @@
 Lanterns are what the village is about. A lantern object has the states `flat` (folded, not up yet), `gold` and
 `pastel` (paper by day), `red`, and `taken_in`. What shines is an object of its own (`"glow": true`) that a map lays
 over it at night: `lantern_string` and `lantern_string_glow:gold`. Nothing here is red but the lanterns of one night.
+There are so many of them that they have a sheet of their own, `driftlight_lanterns`: a phone may refuse a picture
+that is taller than 4096 pixels.
 """
 
 from __future__ import annotations
 
 import driftlight_ground as under
+import driftlight_lanterns as light
 from city_sheet import CityPage
 
 
@@ -44,12 +47,42 @@ def on_the_rafts(page: CityPage) -> None:
     page.thing("second_rope_down", under.second_rope(False))
 
 
-def build() -> CityPage:
-    page = CityPage()
-    grounds(page)
-    on_the_rafts(page)
-    return page
+PAPER = ["flat", "gold", "pastel", "red", "taken_in"]
+LIGHTS = ["weak", "gold", "pastel", "red"]
+
+
+def lanterns(page: CityPage) -> None:
+    """Every lantern stands on the sheet twice: as paper in all its states, and as light alone."""
+    for name, columns, beats in (("lantern_string", 6, 2), ("lantern_eaves", 3, 4)):
+        page.thing(name, [[light.string(columns, s)] for s in PAPER], PAPER)
+        page.light(name + "_glow", [[light.string(columns, s, b * 4 // beats) for b in range(beats)] for s in LIGHTS], LIGHTS)
+    for name, paint in (("lantern_pole", light.pole), ("lantern_tree", light.tree)):
+        page.thing(name, [[paint(s)] for s in PAPER], PAPER)
+        page.light(name + "_glow", [[paint(s, b) for b in range(4)] for s in LIGHTS], LIGHTS)
+    dock = [s for s in PAPER if s != "pastel"]
+    shine = [s for s in LIGHTS if s != "pastel"]
+    for name, right in (("dock_lamp", False), ("dock_lamp_right", True)):
+        page.thing(name, [[light.dock_lamp(right, s)] for s in dock], dock)
+        page.light(name + "_glow", [[light.dock_lamp(right, s, b) for b in range(4)] for s in shine], shine)
+    page.light("dock_light", [[light.dock_light(s)] for s in shine], shine)
+    page.light("light_pool", [[light.pool_of_light(s)] for s in shine], shine)
+    page.light("lamp_shine", [[light.shine_on_water(s, f) for f in range(4)] for s in shine], shine)
+    page.thing("blank_lantern", light.blank(False))
+    page.light("blank_lantern_light", [[light.blank(True, f) for f in range(4)]])
+    floats = ["weak", "gold", "pastel", "cool", "red"]
+    page.light("water_lanterns", [[light.afloat(s, f) for f in range(4)] for s in floats], floats)
+    page.light("stars_on_water", [[light.stars_on_water(k, f) for f in range(4)] for k in range(3)], ["one", "two", "three"])
+    page.light("plankton", [[light.plankton(f) for f in range(4)]])
+
+
+def build() -> dict[str, CityPage]:
+    pages = {"driftlight": CityPage(), "driftlight_lanterns": CityPage()}
+    grounds(pages["driftlight"])
+    on_the_rafts(pages["driftlight"])
+    lanterns(pages["driftlight_lanterns"])
+    return pages
 
 
 if __name__ == "__main__":
-    build().save("driftlight")
+    for family, sheet in build().items():
+        sheet.save(family)
