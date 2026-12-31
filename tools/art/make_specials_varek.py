@@ -1,8 +1,8 @@
 """Admiral Varek's special animations on the map: 32x40. He stands to the left of whoever he talks to, so all of them
 face RIGHT, unlike those of the crew. The last frame of each stays on the screen.
 
-Coordinates are those of his 24x32 map frame, which lies at (4, 8) of the 32x40 frame. In `hold_out_hand` the palm ends
-at the right edge of the frame, 14 pixels above the ground: there Corin's `take_vareks_hand` meets it.
+Coordinates are those of his 24x32 map frame, which lies at (4, 8) of the 32x40 frame. In `hold_out_hand` the arm lies
+11 pixels above the ground, as the gauntlet does in Corin's `take_vareks_hand`.
 """
 
 from __future__ import annotations
@@ -189,9 +189,9 @@ def hold_out_hand() -> list[np.ndarray]:
     """He offers his open gauntlet, politely, and waits. While he waits the red light is almost out."""
     return [
         varek(lights=REST),
-        varek(near=arm((12, 13), (13, 18), (18, 18), palm="open")),
-        varek(near=arm((12, 13), (16, 18), (22, 17), palm="open"), head=(1, 0), trail=1, lean_by=0.03),
-        varek(near=arm((12, 13), (16, 18), (23, 17), palm="open"), head=(1, 1), trail=1, lean_by=0.03),
+        varek(near=arm((12, 13), (12, 18), (17, 20.4), palm="open")),
+        varek(near=arm((12, 13), (14, 18), (20.4, 20.4), palm="open"), head=(1, 0), trail=1, lean_by=0.03),
+        varek(near=arm((12, 13), (15, 18.4), (22.4, 20.4), palm="open"), head=(1, 1), trail=1, lean_by=0.03),
     ]
 
 
