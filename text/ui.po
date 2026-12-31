@@ -823,6 +823,21 @@ msgstr "The ship lies here."
 msgid "chart.sail"
 msgstr "Set sail for this island?"
 
+msgid "chart.lacks"
+msgstr "Only one core works at a time now, and that way needs the {part}."
+
+msgid "chart.ship_paddle_engine"
+msgstr "Paddle Engine"
+
+msgid "chart.ship_reef_keel"
+msgstr "Reef Keel"
+
+msgid "chart.ship_storm_prow"
+msgstr "Storm Prow"
+
+msgid "chart.ship_glider_sails"
+msgstr "Glider Sails"
+
 msgid "chart.later"
 msgstr "The story goes on there in the next version of the game."
 
@@ -853,6 +868,18 @@ msgstr "{time} seconds!"
 msgid "keypad.hint"
 msgstr "Each key shows half a picture. Press the two halves!"
 
+msgid "ride.how"
+msgstr "Lean left and right, past the gulls. At the end, grab the hook!"
+
+msgid "ride.grab"
+msgstr "The hook! Press now!"
+
+msgid "ride.done"
+msgstr "Got it!"
+
+msgid "sky.how"
+msgstr "Draw a path in the sky. The lanterns will follow it."
+
 msgid "keypad.right"
 msgstr "They light up, and stay lit."
 
@@ -876,6 +903,9 @@ msgstr "Amber: enemies leave something behind more often."
 
 msgid "relay.core_crownhaven"
 msgstr "Tideglass: everybody is ready sooner when a battle begins."
+
+msgid "relay.core_starlight"
+msgstr "Pearl: everybody gets back a little MP after each battle that you win."
 
 msgid "key.tide_compass"
 msgstr "Mama's compass. The needle points to whatever is calling for help."

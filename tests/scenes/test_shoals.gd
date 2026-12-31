@@ -63,3 +63,33 @@ func test_steps_glow_at_night() -> void:
 
 func _somewhere() -> WorldScreen:
 	return await _world()
+
+
+## On a phone the stick is the only way to steer, so it has to lie above the picture.
+func test_steering_by_touch() -> void:
+	var world := await _world("map_lantern_cove", "start")
+	var before := world._touch.get_index()
+	world._touch.show()
+	var screen := Control.new()
+	screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	await world._open_steered(screen)
+	var finger := InputEventScreenTouch.new()
+	finger.position = Vector2(80, 160)
+	finger.pressed = true
+	Input.parse_input_event(finger)
+	Input.flush_buffered_events()
+	await tree.process_frame
+	var drag := InputEventScreenDrag.new()
+	drag.position = Vector2(50, 160)
+	Input.parse_input_event(drag)
+	Input.flush_buffered_events()
+	await tree.process_frame
+	check(Input.get_axis("move_left", "move_right") < -0.5, "the thumb leans left")
+	finger = finger.duplicate() as InputEventScreenTouch
+	finger.pressed = false
+	Input.parse_input_event(finger)
+	Input.flush_buffered_events()
+	await tree.process_frame
+	equal(Input.get_axis("move_left", "move_right"), 0.0, "and lets go")
+	await world._close_steered(screen)
+	equal(world._touch.get_index(), before, "afterwards the stick is where it was")

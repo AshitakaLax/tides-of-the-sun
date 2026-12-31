@@ -41,7 +41,7 @@ func _open(screen: String) -> void:
 			card.show_beat(_option("beat") if _option("beat") != "" else "b01")
 		"race":
 			await _open_race()
-		"menu", "shop", "save", "chart", "bells", "keypad", "sailing":
+		"menu", "shop", "save", "chart", "bells", "keypad", "sailing", "ride", "sky":
 			await _open_map()
 			await _open_overlay(screen)
 		"battle":
@@ -128,6 +128,15 @@ func _open_overlay(screen: String) -> void:
 			var sailing := WorldScreen.SAILING.instantiate() as SailingScreen
 			world.overlay.add_child(sailing)
 			sailing.sail(world.map.is_dark())
+		# `--shot=ride --press=2 --wait=5`: that line after so many seconds of leaning left. `--shot=sky --wait=6`.
+		"ride", "sky":
+			if screen == "ride":
+				world.ride_the_line(maxi(1, _option("press").to_int()))
+			else:
+				world.draw_in_the_sky()
+			await _main.get_tree().create_timer(0.8).timeout
+			Input.action_press("move_left" if screen == "ride" else "move_up", 1.0)
+			await _main.get_tree().create_timer(_option("wait").to_float()).timeout
 		"save":
 			for slot: String in ["slot_1", "slot_3"]:
 				GameSession.save(slot)

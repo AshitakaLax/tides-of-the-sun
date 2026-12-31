@@ -544,6 +544,9 @@ func _send_back(cell: Vector2i) -> void:
 	await play_event("trap " + map.id)
 
 
+## The way back to a ship that lies beside a small island.
+const ABOARD: PackedStringArray = ["map_windrunner_deck", "from_berth"]
+
 ## The way out, unless the story has something to say first. Such an event ends the trip.
 func _leave(exit: MapThing) -> void:
 	if has_event("leave %s %s" % [map.id, exit.id]):
@@ -563,6 +566,9 @@ func _leave(exit: MapThing) -> void:
 			gather(leader().position, leader().facing)
 			_on_exit = false
 		unlock()
+		return
+	if exit.to_map == "world_chart":
+		enter(ABOARD[0], ABOARD[1])
 		return
 	if Content.map(exit.to_map).kind == "interior" or Content.map(map.id).kind == "interior":
 		Sound.play("door")
@@ -1038,14 +1044,13 @@ func open_shop(shop: String) -> void:
 
 ## Out through the fog in the skiff. Afterward the party is back on the map it left.
 func sail() -> void:
-	await curtain(1.0, 0.5)
 	var voyage := VOYAGE.instantiate() as VoyageScreen
-	overlay.add_child(voyage)
 	voyage.hurry = player.hurry
-	await curtain(0.0, 0.5)
+	await _open_steered(voyage)
 	await voyage.sail(self)
 	await curtain(1.0, 0.8)
 	voyage.queue_free()
+	move_child(_touch, overlay.get_index())
 
 
 ## Where the Windrunner lies: the dial `ship_at` counts the islands of the chart, and 0 is Port Brass,
@@ -1087,6 +1092,43 @@ func run_race() -> void:
 	race.queue_free()
 	GameSession.dials["race_seconds"] = ceili(result[0])
 	GameSession.dials["race_parcels"] = result[1]
+	await curtain(0.0, 0.4)
+
+
+## Tessa rides line 1, 2 or 3 of Tower Row. True when she has the hook. The dial `zip_bumps` counts the gulls.
+func ride_the_line(line: int) -> bool:
+	var ride := (load("res://scenes/race/zip_screen.tscn") as PackedScene).instantiate() as ZipScreen
+	ride.hurry = player.hurry
+	await _open_steered(ride)
+	ride.ride(line)
+	var result: Array = await ride.over
+	GameSession.dials["zip_bumps"] = GameSession.dials.get("zip_bumps", 0) + result[1]
+	await _close_steered(ride)
+	return result[0]
+
+
+## Ellie's birds draw a path, and the lanterns follow.
+func draw_in_the_sky() -> void:
+	var sky := (load("res://scenes/race/sky_screen.tscn") as PackedScene).instantiate() as SkyScreen
+	sky.hurry = player.hurry
+	await _open_steered(sky)
+	await sky.over
+	await _close_steered(sky)
+
+
+## A screen in which the player steers: the stick and the buttons lie on top of it.
+func _open_steered(screen: Control) -> void:
+	await curtain(1.0, 0.4)
+	screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(screen)
+	move_child(_touch, overlay.get_index())
+	await curtain(0.0, 0.4)
+
+
+func _close_steered(screen: Control) -> void:
+	await curtain(1.0, 0.4)
+	screen.queue_free()
+	move_child(_touch, overlay.get_index())
 	await curtain(0.0, 0.4)
 
 

@@ -19,6 +19,10 @@ static func of(boss: Fighter) -> BossScript:
 			return RootboundIdol.new()
 		"boss_warden_prime":
 			return WardenPrime.new()
+		"boss_gloam_ray":
+			return GloamRay.new()
+		"scripted_varek_first_meeting":
+			return VarekOnTheDock.new()
 	return null
 
 
@@ -72,6 +76,16 @@ func damage_taken(_who: Fighter) -> float:
 ## Multiplies every blow that somebody of the party takes.
 func damage_dealt(_to: Fighter) -> float:
 	return 1.0
+
+
+## Percent of the party's blows and spells that miss because of it. What cannot miss still hits, and so does light.
+func blinds() -> int:
+	return 0
+
+
+## Somebody of the party has used light.
+func after_light(_battle: Battle, _events: Array[BattleEvent]) -> void:
+	pass
 
 
 ## What the screen says to a blow that the boss takes lightly.

@@ -39,6 +39,11 @@ static func music(id: String) -> void:
 	_music.play.call_deferred()
 
 
+## Nothing at all is heard until it is taken back. What plays goes on, silently.
+static func hush(on: bool) -> void:
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), on)
+
+
 static func playing() -> String:
 	return _playing
 

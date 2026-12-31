@@ -48,6 +48,10 @@ const KNOWN: Dictionary[String, Array] = {
 	"sound": ["sound"], "music": ["music"],
 	# The game
 	"flag": ["flag"], "beat": ["beat"], "use": ["name"], "join": ["who"],
+	# Somebody leaves the party. What they were wearing goes back into the bag, except what they began with.
+	"leave": ["who"],
+	# No sound at all for so many seconds.
+	"hush": ["seconds"],
 	# Brings people from the bench among the four who fight: `front caelen,corin`.
 	"front": ["who"],
 	"turn": ["dial", "value"],
@@ -79,6 +83,10 @@ const KNOWN: Dictionary[String, Array] = {
 	"fetch": ["who", "raptor", "col", "row", "reach", "label"],
 	# A bird sings notes 1 to 3, as in `notes 213`, and the player plays them back, or gives up.
 	"notes": ["tune", "label"],
+	# Tessa rides line 1, 2 or 3 of Tower Row and strings a wire. The label is for a player who gives up.
+	"ride": ["line", "label"],
+	# Ellie draws a path into the night sky, and birds and lanterns follow it.
+	"sky": [],
 	# The lock of the test vault. The label is for a player who gives up.
 	"keypad": ["label"],
 	"rest": [], "tea": ["hp"], "respawn": [],

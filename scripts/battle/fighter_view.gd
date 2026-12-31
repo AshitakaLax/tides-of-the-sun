@@ -43,7 +43,11 @@ func _init(who: Fighter = null) -> void:
 
 
 func _ready() -> void:
-	if fighter.is_enemy:
+	if fighter.id.contains("varek"):
+		# He fights with the picture of a character, but has no business on the party's side.
+		_sprite.texture = CastArt.battle("varek")
+		_frame = CastArt.battle_frame("varek")
+	elif fighter.is_enemy:
 		var path := "res://assets/enemies/%s.png" % fighter.id
 		_sprite.texture = load(path) as Texture2D
 		var note := SheetInfo.of(path, Vector2i(_sprite.texture.get_width() / 4, _sprite.texture.get_height() / 4))
@@ -128,7 +132,9 @@ func show_rest() -> void:
 		pose(fighter.look)
 		visible = not fighter.gone
 		return
-	if fighter.held_by != null:
+	if fighter.id.contains("varek"):
+		pose("idle")
+	elif fighter.held_by != null:
 		pose("hurt", true)
 	elif fighter.is_down():
 		pose("defeat" if fighter.is_enemy else "fallen", true)
@@ -233,6 +239,8 @@ func _show_statuses() -> void:
 		icon.queue_free()
 	var names := fighter.statuses.keys()
 	if fighter.shield > 0 and not names.has("shielded"):
+		names.append("shielded")
+	if fighter.refracts:
 		names.append("shielded")
 	for ability: String in fighter.boosts:
 		var arrow := "drop" if AbilityEffects.lowers(ability) else "boost"

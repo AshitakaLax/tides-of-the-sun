@@ -12,7 +12,7 @@ const DOG_PILE := "res://assets/characters/%s/special_join_dog_pile.png"
 const IN_THE_EFFECT: Dictionary = {"zoomies": ["tessa", "champ"], "dino_stampede": ["sophie"]}
 ## Whoever is called has a voice of their own.
 const CRIES: Dictionary[String, String] = {"dino_call_raptor": "raptor", "dino_call_triceratops": "dino_roar", "dino_stampede": "dino_roar",
-		"dino_call_trex": "dino_roar"}
+		"dino_call_trex": "dino_roar", "dino_call_pteranodon": "raptor", "deep_time": "dino_roar", "wild_call_manta": "water_splash"}
 ## Several blows on one enemy, each with the effect.
 const BLOW_BY_BLOW: PackedStringArray = ["gauntlet_rush"]
 ## Frames of an effect that stay longer than the others: number of the frame to seconds.
@@ -35,10 +35,17 @@ const WEAK := Color("#FFC764")
 const SPARED := Color("#A9B4C8")
 ## Status effects shown over a fighter while the battle tells about them.
 const NOTES: Dictionary[String, String] = {"weak": "battle.weak", "resisted": "battle.resisted", "shielded": "battle.shielded",
-		"high_up": "battle.high_up"}
+		"high_up": "battle.high_up", "unmoved": "battle.unmoved"}
 ## What one hears when a boss changes.
 const CHANGES: Dictionary[String, String] = {"palm_up": "idol_palm", "wraps": "vines", "arm_back": "vines", "arms_back": "vines",
-		"turns_red": "shutter", "turns_blue": "shutter", "calls": "alarm"}
+		"turns_red": "shutter", "turns_blue": "shutter", "calls": "alarm", "phase_3": "", "light": "light_beam"}
+## The room behind the fighters while a boss has put out the lights.
+const LIGHTS_OUT := Color(0.2, 0.22, 0.34)
+## Where the false ones of a mirage stand, seen from the real one.
+const MIRAGES: Array[Vector2] = [Vector2(34, -10), Vector2(-26, 12), Vector2(30, 14), Vector2(-30, -8)]
+const SHADOW := "res://assets/enemies/boss_gloam_ray_shadow.png"
+## Seconds without any sound when Varek takes what the party has learned.
+const SILENCE: float = 0.5
 
 @onready var _field: Node2D = $Field
 @onready var _picture: Sprite2D = $Field/Picture
@@ -64,6 +71,8 @@ var _asked: Fighter
 ## An ability whose blows land here and there: its effect is shown with each of them.
 var _each_blow: String = ""
 var _tries: int = 0
+## What the Gloam Ray throws on whoever it will strike.
+var _shadow := Sprite2D.new()
 
 
 func _ready() -> void:
@@ -72,6 +81,11 @@ func _ready() -> void:
 	_banner.hide()
 	_summary.hide()
 	_aim.hide()
+	if ResourceLoader.exists(SHADOW):
+		_shadow.texture = load(SHADOW) as Texture2D
+	_shadow.hide()
+	_field.add_child(_shadow)
+	_field.move_child(_shadow, _picture.get_index() + 1)
 	set_process(false)
 
 
@@ -90,6 +104,7 @@ func start(groups: Array[EnemyGroup], how: Dictionary) -> void:
 	_views.clear()
 	for row: Node in _rows.get_children():
 		row.queue_free()
+	_picture.modulate = Color.WHITE
 	var foes := battle.enemies.filter(func(one: Fighter) -> bool: return not one.is_part)
 	var spots: Array = ENEMY_SPOTS[mini(foes.size(), 5)]
 	for i: int in foes.size():
@@ -244,6 +259,11 @@ func _show_act(event: BattleEvent, actors: Array[FighterView]) -> void:
 	await actor.play("cast" if casts and not event.who.is_enemy else "attack", 0.3)
 	if event.id == "cargo":
 		await _drop_cargo()
+	if event.id == "waits":
+		return
+	if event.who.id.contains("varek") and Content.has("abilities", event.id):
+		await _show_varek(event)
+		return
 	if event.target != null and event.note == "ability":
 		if Content.ability(event.id).target == "random_enemies" or BLOW_BY_BLOW.has(event.id):
 			_each_blow = event.id
@@ -279,6 +299,45 @@ func _show_sync(event: BattleEvent, actors: Array[FighterView]) -> void:
 		await _show_effect(event.id, event.target, Content.sea_sync(event.id).target, "")
 	for actor: FighterView in actors:
 		actor.modulate.a = 1.0
+
+
+## Rings of runes close over the party, and then there is no sound at all for a moment. Or his harpoon.
+func _show_varek(event: BattleEvent) -> void:
+	if event.id == "null_decree":
+		_say("battle.null_decree")
+		Sound.play("varek_null")
+		await _pause(0.4)
+		Sound.hush(true)
+		await _show_effect(event.id, battle.standing(battle.party)[0], "all_enemies", "")
+		await _pause(SILENCE)
+		Sound.hush(false)
+	else:
+		await _show_effect(event.id, event.target, "one_enemy", "physical")
+
+
+## The false ones step out of the real one, and all of them change places, so that nobody knows which is which.
+func _show_mirage(who: Fighter) -> void:
+	var own := _views[who]
+	var spots: Array[Vector2] = [own.home]
+	var bodies: Array[FighterView] = [own]
+	for copy: Fighter in battle.enemies:
+		if copy.copy_of == who and not copy.is_down() and not _views.has(copy):
+			_add_view(copy, own.home)
+			bodies.append(_views[copy])
+	for spot: Vector2 in MIRAGES:
+		var there := own.home + spot
+		if spots.size() < bodies.size() and there.x > 20.0 and there.x < 150.0:
+			spots.append(there)
+	while spots.size() < bodies.size():
+		spots.append(own.home + Vector2(18 * spots.size(), 0))
+	spots.shuffle()
+	Sound.play("light_beam")
+	await _show_effect(who.id, who, "one_enemy", "")
+	for i: int in bodies.size():
+		bodies[i].home = spots[i]
+		bodies[i].step_to(spots[i], 0.3)
+		bodies[i].show_rest()
+	await _pause(0.35)
 
 
 ## Crates, a barrel and an anchor, one for each who stands there.
@@ -332,6 +391,22 @@ func _show_event(event: BattleEvent, at_once: bool = false) -> void:
 			Sound.play("heal")
 			view.show_text(str(event.amount), HEAL)
 			await _pause(0.05 if at_once else 0.3)
+		"mirage":
+			await _show_mirage(event.who)
+		"mirage_gone":
+			view.show_text(tr("battle.mirage_gone"), SPARED)
+			await _pause(0.2)
+			await view.vanish()
+		"refracts", "shield_gone", "vow", "drag":
+			Sound.play({"refracts": "light_beam", "shield_gone": "hit_critical", "vow": "status_shielded", "drag": "crane_hook"}[event.kind] as String)
+			view.show_rest()
+			view.show_text(tr("battle." + event.kind), WEAK if event.target.is_enemy == (event.kind == "shield_gone") else SPARED)
+			await _pause(0.4)
+		"refracted":
+			_views[event.who].pose("attack", true)
+			_views[event.who].show_text(tr("battle.refracted"), WEAK)
+			if not hurry:
+				await _show_effect(event.who.id, event.who, "one_enemy", "light")
 		"mp":
 			Sound.play("heal")
 			view.show_text(tr("battle.mp").format({"count": event.amount}), Color("#8FC8FF"))
@@ -440,8 +515,9 @@ func _show_event(event: BattleEvent, at_once: bool = false) -> void:
 			view.show_text(tr("status." + event.id), SPARED)
 			await _pause(0.4)
 		"phase":
-			if CHANGES.has(event.id):
+			if CHANGES.get(event.id, "") != "":
 				Sound.play(CHANGES[event.id])
+			_picture.create_tween().tween_property(_picture, "modulate", LIGHTS_OUT if battle.lights_are_out() else Color.WHITE, 0.01 if hurry else 0.5)
 			_say("battle.%s.%s" % [event.who.id, event.id], {"name": event.target.display_name if event.target != null else ""})
 			await _views[event.who].turn_to(battle.boss_look())
 			await _pause(1.0)
@@ -568,6 +644,9 @@ func _show_effect(id: String, target: Fighter, target_kind: String, element: Str
 func _show_aim() -> void:
 	var aimed := battle.boss_aim()
 	_aim.visible = aimed != null and not aimed.is_down()
+	_shadow.visible = _aim.visible and battle.enemies.any(func(one: Fighter) -> bool: return one.id == "boss_gloam_ray")
+	if _shadow.visible:
+		_shadow.position = _views[aimed].position + Vector2(0, 2)
 	if _aim.visible:
 		var bob := 1.0 if Time.get_ticks_msec() % 600 < 300 else 0.0
 		_aim.position = _views[aimed].position + Vector2(0, _views[aimed].top() - 8 - bob)
@@ -585,6 +664,7 @@ func _finish() -> void:
 	set_process(false)
 	_menu.close()
 	_aim.hide()
+	_shadow.hide()
 	_count.hide()
 	_sync.hide()
 	match battle.result:
@@ -594,6 +674,9 @@ func _finish() -> void:
 		"escaped":
 			battle.finish(GameSession.party)
 			ended.emit("escaped")
+		"over":
+			battle.finish(GameSession.party)
+			ended.emit("over")
 		"lost":
 			Sound.music("mus_defeat")
 			if hurry:

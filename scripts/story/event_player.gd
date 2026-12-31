@@ -61,6 +61,9 @@ func play(event: StoryEvent) -> void:
 			"notes":
 				if not await world.play_bells(step[1]):
 					at = _label(event, step[2])
+			"ride":
+				if not await world.ride_the_line(step[1].to_int()):
+					at = _label(event, step[2])
 			"keypad":
 				if not await world.open_keypad():
 					at = _label(event, step[1])
@@ -218,6 +221,15 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"join":
 			GameSession.party.join(step[1])
 			Sound.play("level_up")
+		"leave":
+			GameSession.party_loses(step[1])
+			world.gather(world.leader().position, world.leader().facing)
+		"hush":
+			Sound.hush(true)
+			await _wait(step[1].to_float())
+			Sound.hush(false)
+		"sky":
+			await world.draw_in_the_sky()
 		"front":
 			for who: String in step[1].split(","):
 				GameSession.party.call_up(who, step[1].split(","))
@@ -390,11 +402,15 @@ func _act(who: String, animation: String, seconds: float) -> void:
 		walker.set_state(animation)
 		await _wait(seconds)
 		return
-	var row := Content.character(who).special_animations.find(animation)
+	var name := CastArt.kind_of(who)
+	var row := CastArt.special_row(name, animation)
+	var sheet := CastArt.special(name, animation)
+	var frame := CastArt.special_frame(name, animation)
+	var count := CastArt.special_frames(name, row, animation)
 	if hurry:
-		walker.strike(CastArt.special(who), CastArt.special_frame(who), row, CastArt.special_frames(who, row) - 1)
+		walker.strike(sheet, frame, row, count - 1)
 		return
-	await walker.play(CastArt.special(who), CastArt.special_frame(who), row, CastArt.special_frames(who, row), seconds)
+	await walker.play(sheet, frame, row, count, seconds)
 
 
 ## People of the map go back to where they belong after a scene moved them.

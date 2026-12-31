@@ -171,6 +171,7 @@ INTERFACE = [("logo", 0, "260x63", "Title lettering with the sun emblem", "asset
              ("sync_gauge", 2, "", "Sea-Sync prompt and gauge", ""),
              ("sea_chart", 2, "640x240", "Sea chart of the seven islands, revealed island by island", ""),
              ("sea_chart_islands", 2, "64x48", "Islands of the sea chart: hidden, known and chosen", ""),
+             ("sea_chart_cays", 5, "", "The four treasure cays of the sea chart: known and chosen", ""),
              ("held_button", 6, "", "The held button of b20", ""),
              ("set_meter", 8, "", "Set meter of the final battle", "")]
 

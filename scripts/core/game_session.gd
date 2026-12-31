@@ -66,6 +66,16 @@ func can_start(beat: BeatDef) -> bool:
 	return not has_flag(beat.sets[0])
 
 
+## Somebody walks out of the party. What they wore stays with the others, except what they came with.
+func party_loses(id: String) -> void:
+	var one := party.leave(id)
+	if one == null:
+		return
+	for slot: String in one.gear:
+		if not one.def().starting_gear.has(one.gear[slot]):
+			bag.add(one.gear[slot])
+
+
 ## Points on the Hope Gauge: ten for each First Voice, and each finished quest's own.
 func hope() -> int:
 	var total := 0
