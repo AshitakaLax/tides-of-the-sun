@@ -59,6 +59,19 @@ var withered: bool = false
 var worn: PackedStringArray = []
 ## Multiplies the speed: a boss in a hurry.
 var pace: float = 1.0
+## How fast the bar fills until the next turn, and after the action that is going on now.
+var bar: float = 1.0
+var next_bar: float = 1.0
+## The next spell costs nothing.
+var free_spell: bool = false
+## Jen has read it: the player sees its HP and what it is weak to.
+var known: bool = false
+## A drone has scanned it: the next blow cannot miss.
+var scanned: bool = false
+## Who takes the next hit in its place.
+var guarded_by: Fighter
+## A boss has called it, to this place, counted from 1. It leaves when the boss falls.
+var called: int = 0
 
 var member: PartyMember
 var enemy: EnemyDef
@@ -87,6 +100,7 @@ static func from_member(who: PartyMember, has_flag: Callable) -> Fighter:
 			one.wards[element] = one.wards.get(element, 0) + piece.resist[element]
 	for ability: String in one.abilities:
 		one.evasion += AbilityEffects.of(ability).get("evasion", 0) as int
+		one.free_spell = one.free_spell or AbilityEffects.of(ability).has("free_first")
 	return one
 
 
@@ -157,7 +171,22 @@ func dodges() -> int:
 
 ## Attack strength or magic as it is now.
 func force(stat_name: String) -> int:
-	return roundi(stats[stat_name] * (100 + boosted(stat_name)) / 100.0)
+	var more := boosted(stat_name)
+	for ability: String in abilities:
+		var effect := AbilityEffects.of(ability)
+		if effect.has("adds") and hp_percent() < effect["below"]:
+			more += (effect["adds"] as Dictionary).get(stat_name, 0) as int
+	return roundi(stats[stat_name] * (100 + more) / 100.0)
+
+
+## The MP that an ability takes from this fighter now.
+func cost(ability: AbilityDef) -> int:
+	return 0 if free_spell else ability.mp
+
+
+## Whether enemies who mean one person go for this one.
+func draws() -> bool:
+	return boosted("draws") > 0
 
 
 func hp_percent() -> float:
@@ -172,9 +201,9 @@ func speed() -> float:
 		value *= Balance.HASTE
 	if is_boss:
 		value *= Balance.BOSS_PACE
-	return value * pace
+	return value * pace * bar
 
 
 func guard(stat_name: String) -> int:
-	var value := stats[stat_name]
-	return roundi(value * Balance.GUARD_BREAK) if stat_name == "defense" and has_status("guard_break") else value
+	var value := stats[stat_name] * (100 + boosted(stat_name)) / 100.0
+	return roundi(value * Balance.GUARD_BREAK if stat_name == "defense" and has_status("guard_break") else value)

@@ -94,3 +94,4 @@ flat new_flowers_6 7 44 1 1 flowers if=sq_missing_bone_cracker_done
 fight enc_vc_03 14 13 if=static_seen
 fight enc_vc_03 15 35 if=static_seen
 fight enc_vc_03 8 4 if=static_seen
+ambush hill_wind 1 1 28 42 enc_vc_03 if=static_seen

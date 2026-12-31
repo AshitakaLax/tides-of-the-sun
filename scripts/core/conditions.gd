@@ -12,6 +12,7 @@ extends RefCounted
 ##     marks:10   map:map_old_mill         at least that much money, standing on that map
 ##     dial:canal_water=1                  a lever or valve stands there; `>=` means at least
 ##     night                               a neon night in Brass Quay, or a scene that plays at night
+##     red_night                           the night of b13 in Glasswater, from bed until Jen has seen Corin
 ##     by_scene                            never: a scene brings it into play itself
 
 
@@ -37,7 +38,7 @@ static func problems(list: String) -> PackedStringArray:
 		var known := false
 		match word.get_slice(":", 0) if word.contains(":") else "":
 			"":
-				known = ["by_scene", "night", "split"].has(word) or Content.index().flags.has(word)
+				known = ["by_scene", "night", "red_night", "split"].has(word) or Content.index().flags.has(word)
 			"dial":
 				known = name.contains("=") and name.get_slice("=", 1).is_valid_int()
 			"used":
@@ -62,6 +63,8 @@ static func _is_true(word: String) -> bool:
 		return false
 	if word == "split":
 		return GameSession.party.is_split()
+	if word == "red_night":
+		return GameSession.used.has("red_lantern") and not GameSession.has_flag("jen_saw_corin")
 	if word == "night":
 		if GameSession.scene_night != null:
 			return GameSession.scene_night > 0.5

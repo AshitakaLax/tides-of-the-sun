@@ -16,6 +16,14 @@ extends RefCounted
 ##     cures                   statuses it ends
 ##     self_status             a status for the user, whatever the ability does to others
 ##     greets                  percent of battles in which one normal enemy skips its first turn
+##     draws, taken            also in `boost`: enemies who mean one person go for the target; percent more damage it takes
+##     hurts                   a boost that is meant to hurt
+##     counter                 while the boost lasts, whoever misses the target is struck back
+##     sure                    cannot miss
+##     next_bar                how fast the user's bar fills afterward, compared with usual
+##     reads                   shows the target's HP and what it is weak to
+##     below, adds             passive: percent added to a stat below this percent of HP
+##     free_first              passive: the first spell of a battle costs nothing
 
 const HOBBLES: Array[String] = ["stun", "slow"]
 const EVERY_STATUS: Array[String] = ["stun", "slow", "guard_break", "blind", "sleep", "bound"]
@@ -51,6 +59,20 @@ const TABLE: Dictionary[String, Dictionary] = {
 	"hi_there": {"greets": 10},
 	"dino_call_raptor": {"self_status": {"status": "haste", "turns": 1}},
 	"dino_call_triceratops": {"shield": 1.0},
+	"brindle_blur": {"boost": {"evasion": 40}, "turns": 3, "counter": true},
+	"iron_hide": {"boost": {"defense": 60}, "turns": 3},
+	"over_here": {"boost": {"draws": 1}, "turns": 2},
+	"cartwheel_combo": {"hits": 5},
+	"rigging_drop": {"sure": true},
+	"dino_call_trex": {"status": "stun", "chance": 50, "turns": 1},
+	"royal_frame": {"below": 25, "adds": {"strength": 30}},
+	"anchor_drop": {"next_bar": 0.5},
+	"gauntlet_rush": {"hits": 3},
+	"show_off": {"boost": {"draws": 1, "strength": 25}, "turns": 2},
+	"second_reading": {"free_first": true},
+	"slow_hour": {"status": "slow", "chance": 60},
+	"quicken": {"status": "haste", "turns": 4},
+	"read_weakness": {"reads": true, "boost": {"taken": 20}, "turns": 3, "hurts": true},
 }
 
 
@@ -65,4 +87,4 @@ static func of(ability: String) -> Dictionary:
 
 ## Whether what it changes is meant to hurt.
 static func lowers(ability: String) -> bool:
-	return (of(ability).get("boost", {}) as Dictionary).values().any(func(by: Variant) -> bool: return by is int and by < 0)
+	return of(ability).get("hurts", false) or (of(ability).get("boost", {}) as Dictionary).values().any(func(by: Variant) -> bool: return by is int and by < 0)

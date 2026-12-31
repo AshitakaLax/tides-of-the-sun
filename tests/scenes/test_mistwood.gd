@@ -158,6 +158,8 @@ func test_nobody_walks_during_the_step_back() -> void:
 	world.leader().position = GameMap.point_of(exit.area.position + Vector2i(1, 0))
 	world._leave(exit)
 	await _until(func() -> bool: return world.dialogue.visible)
+	# From here on in the time of a real game: whoever is in a hurry steps back at once.
+	world.player.hurry = false
 	world.dialogue.advance()
 	await _until(func() -> bool: return not world.dialogue.visible)
 	await tree.process_frame

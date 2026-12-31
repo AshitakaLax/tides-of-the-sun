@@ -78,7 +78,19 @@ One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
 | `high_ceiba` | grass, road, cobble, paving, terrace, stairs, thicket, pit (the cloud below the ridge), deep, shallow, canal, canal_rim |
 | `temple_of_two_hands` | paving, trap_tile, grass, wall, stairs, ladder, deep, shallow, pit, pool, thicket, cliff, cliff_top |
 | `mistwood_isle_interior` | floor, rug, wall, ladder, stairs, paving, terrace, deck, brick_wall: looks of rooms, see below |
+| `crownhaven_atoll` | deep, shallow, sand, grass, paving (the Causeway's white stone), pier (wading planks), cliff (reef rock), cliff_top, stairs, thicket, pit (between the arches of the bridge), canal_rim (its parapet) |
+| `kingsreach` | deep, shallow, grass, road, cobble, paving, terrace (the walls of the four terraces), stairs, pier, thicket (hedges and bougainvillea) |
+| `glasswater` | deep, shallow, paving (white walkways), floor (glass, lit from below at night), pier (covered walks), stairs, terrace, grass |
+| `causeway_vault` | floor, paving, grating, wall, stairs, ladder, pit, deep (lagoon behind windows), pool, rug |
+| `crownhaven_atoll_interior` | floor, paving, cobble, rug, stairs, wall, terrace, brick_wall: looks of rooms, see below |
+| `glasswater_interior` | floor, paving, grating, rug, stairs, wall, terrace, brick_wall, pit: looks of rooms, see below |
 
+- In `crownhaven_atoll_interior`: `wall` is honey stone with blue banners (throne room, museum), `terrace` the
+  papered walls people live between, `brick_wall` whitewash over old ship's timber (the inn); `paving` is
+  marble, `floor` parquet, `cobble` flagstones.
+- In `glasswater_interior`: `wall` is green glass between brass ribs, `terrace` white panels full of chalk,
+  `brick_wall` the iron of the test vault; `floor` is pale wood, `paving` white tiles, `grating` the vault's.
+- The four families of Crownhaven outdoors and in the vault use the same ramps of `palette.py` (`CROWNHAVEN`).
 - In `mistwood_isle_interior`: `wall` is woven reed over posts, `terrace` the carved stone of High Ceiba,
   `brick_wall` the inside of a living tree; `floor` is split bamboo, `paving` worn stone, `deck` tree wood.
 - The four outdoor families of Mistwood use the same ramps of `palette.py` (`MISTWOOD`), so that a player
@@ -86,7 +98,8 @@ One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
 - In `port_brass_interior` a ground name means one look of a room. Walls: `wall` coral plaster, `terrace`
   cream, `cliff` mint, `brick_wall` the bare tower, `cave_wall` the inside of a hull. Floors: `floor`
   parquet, `paving` glazed tiles, `cobble` flagstones, `deck` old ship's boards.
-- `gullrest` has objects only and stands on the ground of `port_brass`.
+- `gullrest` has objects only and stands on the ground of `port_brass`; so has `crownhaven_causeway`, on that
+  of `crownhaven_atoll`.
 - A map may name several families. The first gives the ground, and objects come from the first family
   that has them, then from `props/`.
 - `terrace` and `brick_wall` are walls like `cliff` and `wall`: a face of two tiles under a top.
@@ -95,7 +108,8 @@ One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
 
 ## Things that move or have parts
 
-Each has a `.json` with `frame` and, where it has more than one row, `states`.
+Each has a `.json` with `frame` and, where it has more than one row, `states`. On a map every column of a row
+is shown in turn, so a row with fewer pictures than the sheet has columns repeats them.
 
 | file | frame | rows |
 |---|---|---|
@@ -117,12 +131,26 @@ Each has a `.json` with `frame` and, where it has more than one row, `states`.
 | `enemies/boss_rootbound_idol` | 128x112 | five looks of four rows (idle, attack, hurt, defeat): with its arms, wrapped in vines, without them, open palm raised, bowed with its guard down |
 | `enemies/boss_rootbound_idol_left_arm`, `_right_arm` | 64x96 | idle, attack, fallen, growing |
 | `enemies/field_boss_rootbound_idol` | 48x48 | idle, freed: before the fight, and in flower after it |
+| `props/levis_rowboat` | 48x32 | rowing (Levi at the oars, 4 frames), empty (moored); facing left |
+| `props/throne_pillar` | 64x96 | whole, cracked, falling (4 frames), caught (leaning, over somebody who holds it), down |
+| `props/hover_cart` | 48x40 | parked, flying, lunch (with a stack of lunch boxes) |
+| `props/windrunner_prow` | 192x144 | one: a cyan crystal prow, laid over the ship in her berth |
+| `props/post_box` | 16x24 | one: brass and red, with a sun over the slot |
+| `props/marmalade` | 16x16 | sit, sleep, walk, wash; facing left |
+| `props/core_relay` | 24x24 | parts, half, running |
+| `props/beacon` | 16x24 | dark, red, dying (4 frames, once) |
+| `props/phonograph` | 24x24 | still, playing |
+| `props/purse` | 16x16 | fly, lie |
+| `ui/keypad` | 24x24 | plain, chosen, matched: the key; then eight rows of one symbol each, dark and lit. Symbols 1 and 2 are two halves of one picture, as are 3 and 4, 5 and 6, 7 and 8 |
+| `enemies/boss_warden_prime` | 128x112 | two looks of four rows (idle, attack, hurt, defeat): blue shutters, red shutters; then one row `turn` for the change from one to the other |
+| `enemies/field_boss_warden_prime` | 48x48 | idle, resting: before the fight, and shut down after it |
 
 `people/raptor_*` and `people/dino_professor` are laid out like villagers, in 24x24: they walk.
 
 Weather lies over the map: `effects/weather_mist` 256x128 and `weather_rain` 128x128 repeat in both
 directions, `weather_splash` has 4 frames of 16x16, `weather_sun` is 320x240, `weather_cloud` has three
-wisps of 96x16 below one another. They are drawn in one to three flat, fully opaque shades with hard edges. The game
+wisps of 96x16 below one another, `weather_petals` six frames of 8x8 in three rows, one for each color of petal
+(a petal is drawn at full strength). They are drawn in one to three flat, fully opaque shades with hard edges. The game
 lays each over the map with one even transparency, as old consoles did.
 
 The Magpie has one phase and four rows. The Crane Colossus has three phases and twelve rows.

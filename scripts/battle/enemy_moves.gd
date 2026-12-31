@@ -7,7 +7,9 @@ const EVERY: int = 3
 
 ## What a row may have: `power`, `status` with `chance` and `turns`, `steal`, `flees`, `repeats`, `shove` (the
 ## target is last in line now), `regrows` (percent healed each turn unless fire or wind has hit it) and
-## `discharge` (power of a shock for everybody when a blow with the hand fells it).
+## `discharge` (power of a shock for everybody when a blow with the hand fells it), `all` (hits everybody),
+## `scans` (the next blow at the target cannot miss), `guards` (takes the next hit for a friend), `drains` (MP) and
+## `shield` (strength x this much damage, for itself).
 const TABLE: Dictionary[String, Dictionary] = {
 	"en_tide_slime": {"power": 100, "status": "slow", "chance": 20},
 	"en_stray_crab_bot": {"power": 120},
@@ -23,17 +25,37 @@ const TABLE: Dictionary[String, Dictionary] = {
 	"en_dart_frog": {"power": 100, "status": "sleep", "chance": 30, "turns": 2},
 	"en_cable_snake": {"power": 100, "status": "stun", "chance": 25, "turns": 1},
 	"en_stone_attendant": {"power": 100, "shove": true},
+	"en_security_drone": {"power": 0, "scans": true},
+	"en_reef_stalker": {"power": 0, "guards": true},
+	"en_brass_sentry": {"power": 100, "status": "stun", "chance": 25, "turns": 1},
+	"en_glass_wisp": {"power": 50, "status": "blind", "chance": 30, "all": true},
+	"en_siphon_tick": {"power": 60, "drains": 15},
+	"shield_bot": {"power": 0, "shield": 1.6},
 }
+## The shield-bot of story/islands/villages/glasswater.md section 9 is a Brass Sentry of this level.
+const SHIELD_BOT_LEVEL: int = 23
+
+
+static func move_of(who: Fighter) -> String:
+	return "shield_bot" if who.id == "en_brass_sentry" and who.level == SHIELD_BOT_LEVEL else who.id
 
 
 static func choose(battle: Battle, who: Fighter) -> BattleCommand:
 	var target := battle.pick(battle.standing(battle.party))
-	var row: Dictionary = TABLE.get(who.id, {})
+	var row: Dictionary = TABLE.get(move_of(who), {})
 	if row.has("flees") and who.stolen > 0:
 		return BattleCommand.make("flee", who)
 	if (row.has("power") or row.has("repeats")) and (who.turns_taken + 1) % EVERY == 0:
+		if row.has("guards"):
+			var friends := battle.standing(battle.enemies).filter(func(one: Fighter) -> bool:
+				return one != who and one.guarded_by == null)
+			if friends.is_empty():
+				return BattleCommand.make("attack", who, [target])
+			target = battle.pick(friends)
+		if row.has("shield"):
+			return BattleCommand.make("move", who, [], move_of(who))
 		if not row.has("repeats"):
-			return BattleCommand.make("move", who, [target], who.id)
+			return BattleCommand.make("move", who, [target], move_of(who))
 		if battle.last_move != "":
 			return BattleCommand.make("repeat", who, [target], battle.last_move)
 	return BattleCommand.make("attack", who, [target])

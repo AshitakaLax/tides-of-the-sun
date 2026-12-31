@@ -14,6 +14,7 @@ const CHART := preload("res://scenes/ship/chart_screen.tscn")
 const SAILING := preload("res://scenes/ship/sailing_screen.tscn")
 const RACE := preload("res://scenes/race/race_screen.tscn")
 const BELLS := preload("res://scenes/ui/bell_pad.tscn")
+const KEYPAD := preload("res://scenes/ui/keypad.tscn")
 const PICTURES := "res://assets/story/%s.png"
 const RUN_SPEED: float = 120.0
 ## Half of the box around the feet that has to fit between solid cells.
@@ -21,9 +22,18 @@ const FOOT := Vector2(5, 3)
 const FOLLOW_STEPS: int = 9
 const SMELL_CELLS: int = 9
 ## What a lever sounds like, by the first word of its dial.
-const TURNS: Dictionary[String, String] = {"wheel": "water_wheel", "mirror": "mirror_turn"}
+const TURNS: Dictionary[String, String] = {"wheel": "water_wheel", "mirror": "mirror_turn", "ring": "vault_door"}
 const TALKABLE: PackedStringArray = ["person", "chest", "prop", "look", "save", "lever", "vault"]
 const TALK_THROUGH: PackedStringArray = ["counter"]
+## Whoever stands behind a counter answers this many cells to each side, even when the counter itself has a text.
+const KEEPER_REACH: int = 1
+## Nobody has to stand exactly in front of a thing. This many pixels lie between Ellie's feet and what she can
+## still reach: ahead of her and to her sides, and behind her back. One free cell in between is 24.
+const REACH: float = 25.0
+const REACH_BEHIND: float = 12.0
+## What makes a thing seem farther away than it is, when several are near: it is not ahead, or only scenery.
+const NOT_AHEAD: float = 8.0
+const SCENERY: float = 8.5
 ## How much color the Static has taken, by map or by island: a condition and a share. The first that
 ## fits counts. The Undertow is dark enough by itself.
 const STATIC: Dictionary[String, Array] = {
@@ -37,6 +47,11 @@ const STATIC: Dictionary[String, Array] = {
 	"mistwood_isle": [["!core_mistwood_awake", 0.12]],
 	"fernhollow": [["!core_mistwood_awake", 0.4]],
 	"map_joss_house": [["!core_mistwood_awake", 0.1]],
+	# Crownhaven goes dark district by district. The vault is dark enough by itself.
+	"map_throne_room": [["!core_crownhaven_awake", 0.4]],
+	"map_kingsreach": [["!core_crownhaven_awake", 0.36]],
+	"map_vault_lift": [["", 0.0]], "map_vault_ring": [["", 0.0]], "map_vault_archive": [["", 0.0]], "map_vault_core": [["", 0.0]],
+	"crownhaven_atoll": [["!core_crownhaven_awake", 0.15]],
 }
 const STATIC_DRAIN: float = 0.6
 ## From here on people are Quieted and the music is the slow one.
@@ -54,6 +69,7 @@ const INDOORS: PackedStringArray = ["interior", "dungeon", "boss room"]
 const BOX_HEIGHT: float = 124.0
 ## What people look like at night. The map is darkened by its shader.
 const NIGHT_TINT := Color(0.5, 0.55, 0.84)
+const DUSK_TINT := Color(1.0, 0.82, 0.7)
 
 @onready var view: Node2D = $View
 @onready var dialogue: DialogueBox = $Dialogue
@@ -79,6 +95,8 @@ var scene_drain: Variant = null
 var box_at_top: bool = false
 ## How much of the color is missing on the screen right now.
 var drain_shown: float = 0.0
+## How much of the light of an evening is on the screen right now.
+var dusk_shown: float = 0.0
 ## The tint that the party has now.
 var _night := Color.WHITE
 ## The scripted player's way of fighting. The game leaves it empty and asks the player.
@@ -93,6 +111,7 @@ var _scent := ScentTrail.new()
 var _hums := Hums.new()
 var _weather := Weather.new()
 var _herd := Herd.new()
+var _ambush := Ambush.new()
 var _picture := TextureRect.new()
 ## The wheel that is carrying Ellie, and where everybody stood when it began to turn.
 var _ride: GearWheel
@@ -131,6 +150,8 @@ func _process(delta: float) -> void:
 		# Whoever stands still and waits for the last raptor need not take another step.
 		if _herd.follow(self, delta) and not is_busy():
 			_touch_trigger(leader().cell())
+		if not player.hurry:
+			_lurk(delta)
 	_hums.listen(self)
 	_place_camera()
 	_weather.blow(self, delta)
@@ -220,6 +241,8 @@ func refresh() -> void:
 	var music := map.special_music()
 	if music == "":
 		music = QUIET_MUSIC.get(map.music, map.music) if is_drained() else map.music
+	if music == "-":
+		music = ""
 	Sound.music(scene_music if scene_music != null else music)
 
 
@@ -305,11 +328,22 @@ func set_night(amount: float) -> void:
 	# A little lighter for the party, so that one finds it at once.
 	_night = Color.WHITE.lerp(NIGHT_TINT, amount * 0.6)
 	(map.material as ShaderMaterial).set_shader_parameter("night", amount)
+	_tint_people(_night, Color.WHITE.lerp(NIGHT_TINT, amount))
+
+
+func set_dusk(amount: float) -> void:
+	dusk_shown = amount
+	(map.material as ShaderMaterial).set_shader_parameter("dusk", amount)
+	_night = Color.WHITE.lerp(DUSK_TINT, amount)
+	_tint_people(_night, _night)
+
+
+func _tint_people(ours: Color, others: Color) -> void:
 	for walker: Walker in party + player.guests():
-		walker.modulate = _night
+		walker.modulate = ours
 	for thing: MapThing in map.things:
 		if thing.walker != null:
-			thing.walker.modulate = Color.WHITE.lerp(NIGHT_TINT, amount)
+			thing.walker.modulate = others
 
 
 # --- Walking -------------------------------------------------------------------------------
@@ -405,7 +439,13 @@ func move(by: Vector2) -> void:
 	if _step > 22.0:
 		_step = 0.0
 		Sound.play(STEP_SOUNDS.get(map.footing_at(walker.cell()), "step_stone"))
+		for sound: String in map.footsteps:
+			if Conditions.met(map.footsteps[sound]):
+				Sound.play(sound)
 	_arrive(walker.cell())
+	# For whoever is in a hurry no time goes by, so the way counts as the time that it would take.
+	if player.hurry:
+		_lurk(moved.length() / Walker.WALK_SPEED)
 
 
 ## One axis at a time. Walking straight at a corner slips around it.
@@ -501,7 +541,10 @@ func _leave(exit: MapThing) -> void:
 		# One step back, so that Ellie does not stand in the doorway.
 		var back := -Vector2(Walker.DIRECTIONS[leader().facing]) * GameMap.TILE
 		if _fits(leader().position + back):
-			await leader().walk_to(leader().position + back)
+			if player.hurry:
+				leader().position += back
+			else:
+				await leader().walk_to(leader().position + back)
 			gather(leader().position, leader().facing)
 			_on_exit = false
 		unlock()
@@ -606,6 +649,10 @@ func _vault(thing: MapThing) -> void:
 	lock()
 	var goal := GameMap.point_of(Vector2i(thing.numbers["to_col"], thing.numbers["to_row"]))
 	await play_event("look %s %s" % [map.id, thing.id])
+	if thing.words["who"] == "ship":
+		await _hop(goal)
+		unlock()
+		return
 	var tessa := player.find("tessa")
 	var on_bench := tessa == null
 	if on_bench:
@@ -629,6 +676,19 @@ func _vault(thing: MapThing) -> void:
 	unlock()
 
 
+## Over dry sand with the sky-thruster: the ship jumps, and so do all the plates in the galley.
+func _hop(goal: Vector2) -> void:
+	Sound.play("thruster")
+	if not player.hurry:
+		shake = 2.0
+		await get_tree().create_timer(0.6).timeout
+		shake = 0.0
+	await curtain(1.0, 0.3)
+	gather(goal, leader().facing)
+	_place_camera()
+	await curtain(0.0, 0.4)
+
+
 func _tessa_alone(cell: Vector2i) -> void:
 	for step: Vector2i in Walker.DIRECTIONS.values():
 		var thing := map.thing_at(cell + step, ["lever", "chest", "look"])
@@ -643,11 +703,13 @@ func _tessa_alone(cell: Vector2i) -> void:
 # --- People and things ---------------------------------------------------------------------
 
 
-## The confirm key: whatever is in front of Ellie, or under her feet.
+## The confirm key: whatever is in front of Ellie, under her feet, or close enough.
 func interact() -> void:
 	var thing := in_front()
 	if thing == null:
 		return
+	if _edge_of(thing) != leader().position:
+		leader().look_at_point(_edge_of(thing))
 	if thing.kind == "chest":
 		await play_event("look %s %s" % [map.id, thing.id])
 		await open_chest(thing.id)
@@ -668,19 +730,79 @@ func interact() -> void:
 		await play_event("look %s %s" % [map.id, thing.id])
 
 
-## What the confirm key would use now, or null.
+## What the confirm key would use now, or null: what is right in front of Ellie, or else under her feet, or else
+## the nearest thing around her.
 func in_front() -> MapThing:
 	var way := Vector2(Walker.DIRECTIONS[leader().facing])
 	var cell := GameMap.cell_of(leader().position + way * 13.0)
 	for step: int in 2:
 		var useful := map.things_at(cell, TALKABLE).filter(_does_something)
+		var keeper := _keeper_behind(cell, way) if _is_counter(cell) else null
+		if keeper != null and (useful.is_empty() or _aside(keeper, way) <= KEEPER_REACH):
+			return keeper
 		if not useful.is_empty():
 			return useful[0]
-		if not map.things_at(cell, TALKABLE).any(func(thing: MapThing) -> bool: return TALK_THROUGH.has(thing.id)):
+		if not _is_counter(cell):
 			break
 		cell += Walker.DIRECTIONS[leader().facing]
 	var under := map.things_at(leader().cell(), ["look", "vault"]).filter(_does_something)
-	return under[0] if not under.is_empty() else null
+	return under[0] if not under.is_empty() else _nearest(way)
+
+
+## Whoever stands behind the counter at this cell, seen from Ellie, or null.
+func _keeper_behind(cell: Vector2i, way: Vector2) -> MapThing:
+	var counter: MapThing = map.things_at(cell, TALKABLE).filter(func(thing: MapThing) -> bool: return TALK_THROUGH.has(thing.id))[0]
+	var beyond := Rect2i(counter.area.position + Vector2i(way), counter.area.size)
+	var best: MapThing = null
+	for thing: MapThing in map.things:
+		if thing.kind == "person" and thing.present and beyond.intersects(thing.area) and not counter.area.intersects(thing.area) and _does_something(thing):
+			if best == null or _aside(thing, way) < _aside(best, way):
+				best = thing
+	return best
+
+
+## How many cells somebody stands to the left or right of where Ellie is looking.
+func _aside(thing: MapThing, way: Vector2) -> int:
+	var to := Vector2(thing.area.position - leader().cell())
+	return absi(roundi(to.dot(way.orthogonal())))
+
+
+func _nearest(way: Vector2) -> MapThing:
+	var feet := leader().position
+	var best: MapThing = null
+	var least := INF
+	for thing: MapThing in map.things:
+		if not thing.present or not TALKABLE.has(thing.kind):
+			continue
+		var to := _edge_of(thing) - feet
+		var ahead := to.dot(way)
+		if to.length() > (REACH if ahead >= -1.0 else REACH_BEHIND):
+			continue
+		var far := to.length() + (0.0 if ahead > to.length() * 0.7 else NOT_AHEAD) + (SCENERY if ["look", "prop"].has(thing.kind) else 0.0)
+		if far < least and _does_something(thing) and _is_open_way(feet, thing):
+			least = far
+			best = thing
+	return best
+
+
+## The point of a thing that is closest to Ellie's feet.
+func _edge_of(thing: MapThing) -> Vector2:
+	var area := Rect2(thing.area.position * GameMap.TILE, thing.area.size * GameMap.TILE)
+	return leader().position.clamp(area.position, area.end)
+
+
+## Nobody talks through a wall or over a cliff, only over a counter.
+func _is_open_way(from: Vector2, thing: MapThing) -> bool:
+	var to := _edge_of(thing)
+	for i: int in range(1, 8):
+		var cell := GameMap.cell_of(from.lerp(to, i / 8.0))
+		if not thing.area.has_point(cell) and not map.is_free(cell) and not _is_counter(cell):
+			return false
+	return true
+
+
+func _is_counter(cell: Vector2i) -> bool:
+	return map.things_at(cell, TALKABLE).any(func(thing: MapThing) -> bool: return TALK_THROUGH.has(thing.id))
 
 
 func has_event(on: String) -> bool:
@@ -741,6 +863,25 @@ func _meet(thing: MapThing) -> void:
 	unlock()
 
 
+## Time goes by in a wild place, and perhaps somebody has waited for it.
+func _lurk(seconds: float) -> void:
+	if is_busy() or is_riding() or _on_exit:
+		return
+	var encounter := _ambush.wait(map, leader().cell(), seconds)
+	if encounter != "":
+		_jump_out(encounter)
+
+
+## An attack without a warning, or nearly: Champ hears it first.
+func _jump_out(encounter: String) -> void:
+	lock()
+	if GameSession.party.active().any(func(one: PartyMember) -> bool: return one.id == "champ"):
+		Sound.play("champ_bark")
+	await player.emote(leader().id, "surprise")
+	await fight(Content.encounter(encounter).groups, {})
+	unlock()
+
+
 ## Opens a battle on top of the map and returns how it ended.
 func fight(groups: Array[EnemyGroup], how: Dictionary) -> String:
 	var screen := BATTLE.instantiate() as BattleScreen
@@ -753,6 +894,7 @@ func fight(groups: Array[EnemyGroup], how: Dictionary) -> String:
 	screen.start(groups, how)
 	await curtain(0.0, 0.2)
 	var result: String = await screen.ended
+	_ambush.rest()
 	await curtain(1.0, 0.3)
 	screen.queue_free()
 	refresh()
@@ -908,6 +1050,15 @@ func play_bells(tune: String) -> bool:
 	for note: String in tune:
 		notes.append(note.to_int())
 	var right: bool = await pad.play(notes)
+	pad.queue_free()
+	return right
+
+
+## True when the player put all four pictures together.
+func open_keypad() -> bool:
+	var pad := KEYPAD.instantiate() as Keypad
+	overlay.add_child(pad)
+	var right: bool = await pad.solve()
 	pad.queue_free()
 	return right
 

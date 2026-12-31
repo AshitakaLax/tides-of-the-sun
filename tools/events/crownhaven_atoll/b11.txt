@@ -1,0 +1,403 @@
+// b11. The Prince Comes Home. story_canon.md Part 3, 04_crownhaven_atoll.md, villages/kingsreach.md and
+// villages/glasswater.md section 8.
+
+// ----- Royal Harbor ------------------------------------------------------------------------
+
+event b11_arrival
+on enter map_kingsreach_harbor
+if !crownhaven_reached
+once
+  title b11
+  camera 14 9 1.8
+  say - - *Honey-colored stone, red roofs, blue banners, and flowers hanging over every wall like washing. A stair goes up through the middle of it all, to a palace.*
+  say tessa huge_grin It's got a *front door!* The *palace* has! It's just standing *open!*
+  say corin neutral It's always open. No lock on it. They're very proud of that.
+  say ellie worried Half of the lamps are out. And look at the guards. There's one on every stair, and not one of them is moving.
+  say sophie soft_eyes *Sophie watches the nearest guard for a while. Then she sits down next to him, so that there are two of them.*
+  camera_home 1.2
+  music -
+  say champ alert_ears *Champ's ears go up. He looks at the water. Somebody out there is singing.*
+  fade out 0.4
+  place ellie 10 10 right
+  place caelen 9 11 right
+  place kate 9 9 right
+  place champ 8 10 right
+  place sophie 16 11 left
+  place tessa 15 9 left
+  place corin 17 10 left
+  place levis_rowboat 47 14 left
+  act levis_rowboat rowing 0.1
+  camera 38 16 0.1
+  fade in 0.4
+  music mus_theme_levi
+  with walk levis_rowboat 33 14 40
+  say levi big_grin "Oh, the sea is wide and the sea is blue..."
+  say levi flexing_smirk "...and the sea is wet, and *I* am too!"
+  say kate eyes_shut_laugh He rhymed "blue" with "too"! That's a *real* one!
+  say corin crooked_grin Does he know that he's got a whole crab in his hair?
+  with camera 16 15 3.4
+  walk levis_rowboat 15 14 70
+  sound step_water
+  hide levis_rowboat
+  flag crownhaven_reached
+  place levi 13 13 up
+  wait 0.4
+  walk levi 13 10 70
+  look levi ellie
+  look party levi
+  say - - *He is very large, very sunburned, and somebody has patched his coat with a piece of sail. He sets down an anchor as if it were a walking stick.*
+  say levi big_grin Prince Levi of Crownhaven, at your service, and, I'm told, slightly in your way.
+  say tessa huge_grin A *PRINCE!*
+  say levi neutral The one and only. My parents stopped after me. They said that they'd got the idea.
+  say levi flexing_smirk Is that your ship? She came over the *reef*. Nothing comes over that reef! Here, give me those bags. All of them. And the small one with the spots.
+  say kate amazed I'm not a *bag!*
+  say levi big_grin My mistake! You're beautifully packed.
+  emote caelen dots
+  say caelen neutral You've rowed all this way by yourself, sir?
+  say levi neutral Only the last eleven miles.
+  wait 0.6
+  say villager_o - It's *him!* It's the Prince! Three cheers! He's come *home!*
+  sound applause
+  say - - *All along the quay people wave their caps. He waves back with both arms. When he turns round again, he looks as though he would rather they had not.*
+  say levi sincere I had a ship. A year ago. They gave me a ship and thirty sailors, and a band played.
+  say ellie worried What happened?
+  say levi sincere Reef-stalkers, off the south shelf. They took the keel out of her. I got the crew ashore on Little Tern, every one of them, and somebody had to go for help. So.
+  say ellie neutral All thirty?
+  say levi neutral I counted them. I counted them *twice*. Thirty.
+  say - - *Ellie looks at Corin, and Corin looks at the water. "All thirty," he says, to nobody.*
+  say levi big_grin Well! There's a King up there who's owed an explanation. You look like people who want to see a King. Everybody who comes here with a dog that size wants to see a King.
+  say ellie determined There's a machine down under your island. It's drinking the light. We've found three of them.
+  say levi neutral ...Then you'd better come up right behind me. It's sixty-eight steps. Mind the eighth one, it's got a dip in it.
+  walk levi 13 7 90
+  hide levi
+  music mus_crownhaven_stone
+  use levi_landed
+  say corin crooked_grin He took the bags. He actually took *all* the bags.
+  say caelen neutral *Caelen looks at his empty hands. It is not a feeling that he knows.*
+  gather
+  camera_home 0.6
+
+// ----- The city, half dark -----------------------------------------------------------------
+
+event b11_city
+on enter map_kingsreach
+if !levi_joined
+once
+  camera 27 14 2.4
+  say - - *The grand stair climbs through four terraces. On two of them the crystal lamps are dark. Somebody has put a candle on every step, and somebody else is going up and down with a bucket, in case.*
+  camera_home 1.6
+  say tessa neutral Sixty-eight steps. Who builds *sixty-eight* steps and no slide?
+  say ellie determined The palace is at the top. Come on.
+
+// ----- The throne room ---------------------------------------------------------------------
+
+event b11_throne
+on enter map_throne_room
+if !levi_joined
+once
+  music -
+  fade out 0.3
+  place levi 14 8 up
+  place ellie 12 9 up
+  place champ 11 10 up
+  place caelen 13 10 up
+  place tessa 15 10 up
+  place corin 16 10 up
+  place kate 16 9 up
+  place sophie 10 9 up
+  turn royal_hour 2
+  camera 14 11 0.1
+  fade in 0.6
+  music mus_crownhaven_stone
+  say - - *There are no thrones in the throne room. There are two plain wooden chairs, close enough together to hold hands.*
+  say king_alaric - Is that my boy? Come closer, I only see the outline.
+  say king_alaric - It's a *good* outline.
+  walk levi 14 7 40
+  act levi kneel 0.8
+  say levi sincere I lost her, Father. The *Seraphine*. I lost your ship.
+  say queen_seraphine - You lost a ship. I've lost four. Sit down, eat something.
+  say king_alaric - And the thirty?
+  say levi sincere Ashore. All of them. There's a ferry gone out for them, I asked at the...
+  say king_alaric - Then what was it that you came to be sorry for?
+  wait 1.0
+  say - - *Levi opens his mouth. He has rowed eleven miles with a speech ready, and now there does not seem to be a place to put it.*
+  say queen_seraphine - He has his whole face burned off, Alaric. He looks like a boiled...
+  wait 1.0
+  drain 0.6 1.4
+  music -
+  turn royal_hour 0
+  say - - *The Queen stops. It is not as if she had been interrupted. It is as if there had been nothing more to say, ever.*
+  say levi flustered ...Like a boiled what? Mother?
+  say queen_seraphine - As you like.
+  drain 0.15 1.0
+  say king_alaric - Ah. It's her hour, then. It'll be mine by four o'clock. We take turns. It's quite fair.
+  say king_alaric - Come here, my dear. I have your hand. I'm just on this side of it.
+  say levi angry *How long?*
+  say king_alaric - Since the spring. We didn't write it to you. Your mother said that you'd only turn the ship round.
+  say levi angry Of *course* I'd have turned the...
+  camera 8 19 1.0
+  shake 0.8
+  sound pillar_fall
+  say - - *Something groans, high up in the stone. The crystal lamps go out, all of them at once, and come on again half as bright.*
+  say ellie determined It's the core. The whole island's leaning on it! *Everybody away from the...*
+  act throne_pillar falling 0.5
+  shake 0.6
+  walk levi 7 17 190
+  act levi lift_pillar 0.2
+  act throne_pillar caught 0.6
+  sound hit_heavy
+  shake 0.4
+  wait 0.8
+  say - - *Nobody has time to be frightened. There is a pillar as thick as an oak. It was falling. It has stopped, because a man is standing under it with his arms up.*
+  say levi angry Is everybody... out? I'd like... everybody... to be *out*...
+  with walk ellie 14 18 60
+  with walk tessa 14 16 60
+  with walk corin 15 17 60
+  with walk kate 13 15 60
+  with walk caelen 12 15 60
+  camera 8 20 1.0
+  look party levi
+  wait 0.6
+  say - - *Below the pillar there is a small table, with a lamp on it, and at the table somebody is writing.*
+  place jen 5 17 left
+  act jen write_note 1.4
+  say jen focused "...and will therefore fail at the third pillar from the east, on or about..." Hm. "On or about *now*."
+  wait 0.8
+  say - - *She puts a full stop. She blots it. Then she picks up her lamp, her staff and her book, and walks out from under eleven tons of marble without hurrying at all.*
+  walk jen 5 19 34
+  walk jen 9 19 34
+  look jen up
+  say jen neutral Thank you. You may put it down. *Left* of the rug, please, it's three hundred years old.
+  sound stone_lift
+  shake 0.5
+  act throne_pillar down 0.6
+  walk levi 11 17 60
+  walk levi 11 19 60
+  look levi left
+  camera 10 21 0.8
+  drain 0 0.8
+  music mus_theme_jen
+  look levi jen
+  emote levi heart
+  say levi speechless ...
+  say - - *The Prince of Crownhaven has just forgotten every word he knows. There were quite a lot of them, and one can see them go.*
+  say corin crooked_grin Oh, *no*. Oh, that's *wonderful*.
+  say tessa huge_grin *Ssssh!* Nobody move! Nobody *breathe!*
+  say - - *He looks at the floor. In the rubble a small pink flower has been growing in a crack, for longer than anybody noticed. He picks it up. He holds it out.*
+  act levi offer_flower 1.6
+  say levi flustered Prince. I'm. Levi. That's a. For you. It was on the floor.
+  say - - *In Kingsreach, where flowers are used as letters, this one means* I saw you first.
+  look jen down
+  say jen neutral Prince Levi.
+  say - - *She does not look up. She is writing the date.*
+  say jen raised_eyebrow You rhymed "anchor" with "anchor" in your letter of the third of June.
+  wait 1.2
+  say levi speechless You've... read...
+  say jen neutral All of them. Aloud. Your father's eyes are weak, and the post is part of my duties. There were forty-one.
+  say levi flustered Even the one with the... the *whale* song?
+  say jen hidden_smile I did the voices.
+  act jen hide_smile_behind_book 1.2
+  say jen neutral *Jen* is the name. Adviser to the throne. And this is a weed. I'm keeping it.
+  emote levi heart
+  say king_alaric - She reads them beautifully. The harbor-master comes in specially.
+  say kate amazed Are you a *wizard?*
+  say jen neutral I am a scholar. It's the same thing, with footnotes.
+  call b11_plan
+
+event b11_plan
+on call
+  fade out 0.4
+  place levi 13 8 up
+  place jen 15 8 left
+  place ellie 12 9 right
+  place caelen 11 10 right
+  place tessa 15 10 up
+  place corin 17 10 left
+  place kate 16 9 left
+  place champ 10 9 right
+  place sophie 9 10 right
+  camera 14 11 0.1
+  music mus_crownhaven_stone
+  fade in 0.6
+  look jen ellie
+  say jen focused I have warned this court for eight months that the core is being drained. It lies in a vault under the Causeway. It takes somebody who can read the locks, and somebody who can lift them.
+  say jen neutral This morning I had one half of one of those. Now I appear to have all of it. I dislike coincidences. I am prepared to make an exception.
+  say ellie neutral It's a siphon. We've broken three of them. There's a clamp on the core, and it bites, and... there's always something guarding it.
+  say caelen neutral And after that everybody wakes up. Everybody has, so far.
+  say levi sincere *Everybody?*
+  say caelen gentle_smile It was my foster-gran, the first time. She told me that I hadn't eaten.
+  look levi queen_seraphine
+  wait 0.8
+  say levi sincere Then I'm coming. I can't read a lock. I can't steer, either, as it turns out. But if there's a door down there that's too heavy, I'd like it to be me.
+  say queen_seraphine - As you like.
+  say levi sincere ...She'd have said that anyway. She'd have said it *louder*.
+  join levi
+  tell *Levi* has joined the crew. His *Heavy Lift* raises what even Sophie cannot push.
+  say jen neutral And I shall come, because the locks are four hundred years old. None of you would close them properly behind you.
+  join jen
+  tell *Jen* has joined the crew. She *decodes* the signs of the old world.
+  flag levi_joined
+  flag jen_joined
+  say jen neutral I need one bag from my study in Glasswater, and it's on the way. Along the Causeway. It's a mile. I shall need nobody's arm.
+  say levi flexing_smirk I have *two!*
+  say jen raised_eyebrow So I had read.
+  use throne_scene_done
+  call b11_blank_hour
+
+event b11_blank_hour
+on call
+  fade out 0.8
+  turn royal_hour 1
+  hide queen_seraphine
+  place caelen 12 7 right
+  hide ellie
+  hide champ
+  hide sophie
+  hide tessa
+  hide corin
+  hide kate
+  hide levi
+  hide jen
+  camera 13 11 0.1
+  drain 0.4 0.1
+  music -
+  fade in 1.0
+  say - - *The others are packing. It is four o'clock. The Queen has woken up in the middle of a word and gone to shout at somebody about scaffolding, and now it is the King's hour.*
+  say king_alaric - ...
+  say - - *Caelen was only bringing up the bags. He looks at the old man on the chair, with his spectacles crooked and his hands open. He puts the bags down.*
+  say caelen neutral I'll just sit here, sir. If it's all the same to you. You don't have to say anything.
+  say - - *He takes one of the hands, and holds it. He straightens the spectacles. He talks a little, about bread, and about a bell at home that is always two minutes late.*
+  fade out 0.8
+  wait 0.4
+  fade in 0.8
+  drain 0 1.2
+  say king_alaric - ...two minutes? I'd have it seen to.
+  say caelen startled Oh! No, we like it, sir. It gives everybody two minutes.
+  say king_alaric - Were you here all the time?
+  say caelen embarrassed I didn't want you to wake up by yourself. It seemed a bit of a lonely way to do it.
+  wait 1.0
+  say - - *The King does not see much. He looks at Caelen's outline for a long while, as if he meant to remember it.*
+  use king_hour
+  fade out 0.6
+  turn royal_hour 0
+  gather
+  goto map_throne_room from_rooms dark
+  music mus_crownhaven_stone
+  front levi,jen
+  fade in 0.6
+  tell *Levi* and *Jen* walk in front now. On the *Party* page of the menu you choose who does.
+  tell The guard on the third terrace has let the way to the *Causeway* go. Glasswater lies at its other end.
+
+// ----- The Causeway ------------------------------------------------------------------------
+
+event b11_causeway
+on enter map_causeway
+if !used:causeway_pillar
+once
+  camera 33 8 2.4
+  say - - *White arches, a mile of them, straight across the bluest water in the world. A tram has stopped halfway over, and does not go anywhere. Somebody is asleep in it.*
+  say levi big_grin The Causeway! I learned to walk on it! I learned to *fall* on it!
+  say jen neutral It was built four hundred years ago, for carriages. Since then the two cities have agreed about it on one occasion. That was a Thursday.
+  camera_home 1.4
+
+event b11_pillar
+on look map_causeway causeway_pillar
+if levi_joined,!used:causeway_pillar
+  call b11_lift
+
+event b11_lift
+on call
+  if party:levi here
+  say - - *A pillar has come down right across the road. It would take a prince to move it.*
+  label here
+  say tessa pouting Well, that's *that*. That's a whole *pillar*.
+  say levi big_grin Excuse me. Mind your toes!
+  say caelen neutral Sophie and I could take the other...
+  say levi neutral Little brother, watch. It isn't the arms. Everybody thinks it's the arms. It's the *legs*. You don't pick it up. You stand up, and it happens to be on you.
+  fade out 0.4
+  place levi 20 8 right
+  place jen 17 9 right
+  place ellie 16 8 right
+  place caelen 18 7 right
+  place tessa 16 10 right
+  place corin 15 9 right
+  place kate 18 10 right
+  place champ 14 10 right
+  place sophie 15 7 right
+  camera 20 11 0.1
+  fade in 0.4
+  effect heavy_lift 22 8
+  act levi lift_pillar 1.8
+  sound stone_lift
+  with shake 1.0
+  use causeway_pillar
+  wait 0.4
+  say - - *It goes up slowly, and then it stands. It has not stood for thirty years. A gull lands on top of it at once, as if it had been waiting for this.*
+  look levi jen
+  say levi flexing_smirk Did you see that? Jen, did you *see* that?
+  say jen neutral I was looking at the tram.
+  say - - *She was not looking at the tram.*
+  tell *Heavy Lift*: Levi raises pillars, gates and boulders that nobody else can move. Walk up to them and press *confirm*.
+  gather
+  camera_home 0.6
+
+event b11_hatch_first
+on look map_causeway vault_hatch
+if !used:jen_packed
+  say - - *A round door of brass and stone lies in the middle of the pier, wider than a cart. Old signs run around its edge.*
+  say jen focused This is it. "Go down only in company." It's a sensible door. I want my notes before I say another word to it.
+  tell Jen's study is in *Glasswater*, at the east end of the Causeway.
+
+// ----- Glasswater --------------------------------------------------------------------------
+
+event b11_glasswater
+on enter map_glasswater
+if !used:jen_packed
+once
+  camera 25 24 2.4
+  say - - *Domes of green glass stand over the water on short legs. Half of them are dark. In the other half people are working by the light of any lamp that they could find, and one of them is on fire. There is applause.*
+  sound applause
+  say kate amazed They *clapped!* He set fire to his own *hat* and they *clapped!*
+  say jen neutral It failed in a new way. That is worth clapping for. If there is smoke, there is also cake.
+  camera_home 1.4
+  say jen neutral My study is the quiet one. You'll know it. It has a doormat, and the doormat is straight.
+
+event b11_study
+on enter map_jens_study
+if !used:jen_packed
+once
+  music mus_theme_jen
+  fade out 0.3
+  place jen 8 6 up
+  place ellie 5 8 up
+  place levi 11 7 left
+  place tessa 4 7 right
+  place corin 12 9 left
+  place caelen 7 8 up
+  place kate 10 8 up
+  place champ 3 8 right
+  place sophie 6 9 up
+  camera 8 10 0.1
+  fade in 0.6
+  say - - *Every book stands exactly at the edge of its shelf. The pencils lie in order of length. The bed has not been slept in for some time.*
+  say tessa neutral It's so *tidy*. I'm afraid to have elbows.
+  say - - *There is one drawer that does not close. It is full to the top, and something is sticking out of it.*
+  say kate neutral What's in *that* one?
+  say jen neutral Correspondence.
+  walk jen 11 5 60
+  look jen up
+  use jen_is_packing
+  say - - *Jen packs one bag. It takes her four minutes, and nothing in it rattles. Then she stands at the drawer, with her back to everybody.*
+  wait 1.0
+  say - - *She takes out one letter. She does not need to look for it. She looks at it, puts it between two pages of her spellbook, and shuts the book.*
+  say - - *The date on it was the third of June.*
+  act jen hide_smile_behind_book 1.2
+  say levi neutral Anything heavy? I could carry something heavy. I could carry the *desk*.
+  say jen hidden_smile The bag, thank you. You may carry it in front of you, where I can see it.
+  use jen_packed
+  say - - *There is a small pink flower in the window now, in a laboratory glass. A label hangs on it. "Weed," it says.*
+  beat b11
+  say ellie determined And now down there.
+  gather
+  camera_home 0.6
+  music mus_crownhaven_glass

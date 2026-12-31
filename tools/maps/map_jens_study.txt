@@ -1,0 +1,64 @@
+// Jen's Study. story/islands/villages/glasswater.md sections 2, 8 and 10, story/characters/jen.md sections 3 and 5.
+// Everything stands at right angles, except what hangs out of one drawer.
+// The relay is built on the table. The rug and the floor round it stay free: b11 and b12 bring nine people and two dogs.
+// The table lies flat (nobody can stand behind it), so that the relay may stand on its upper half.
+family glasswater_interior
+music mus_crownhaven_glass
+
+ground
+WWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWW
+W______________W
+W______________W
+W______________W
+W____rrrrrrr___W
+W____rrrrrrr___W
+W____rrrrrrr___W
+W____rrrrrrr___W
+W____rrrrrrr___W
+W______________W
+W______________W
+WWWWWWWW_WWWWWWW
+
+objects
+spawn door 8 12 up
+exit out 8 13 1 1 map_glasswater from_study
+flat door_glow 7 11 3 2 door_light if=!night
+flat doormat 8 13 1 1 doormat
+flat door_posts 7 13 3 1 door_posts
+flat shelf_1 1 1 4 2 book_wall_a
+look book_wall 1 2 4 1
+prop tide_clock 5 3 1 1 tide_clock
+flat lamp_1 6 1 1 2 globe_lamp:dark if=!core_crownhaven_awake
+flat lamp_1 6 1 1 2 globe_lamp:lit if=core_crownhaven_awake
+flat lamp_1_light 6 1 1 2 globe_lamp_light if=core_crownhaven_awake
+flat window_day 7 1 3 2 study_window if=!night
+flat window_night 7 1 3 2 study_window_night if=night
+look study_window 7 2 2 1
+// She puts it in a glass when she packs.
+flat weed_art 9 1 1 2 weed if=used:jen_packed
+look weed 9 2 1 1 if=used:jen_packed
+flat lamp_2 10 1 1 2 globe_lamp:dark if=!core_crownhaven_awake
+flat lamp_2 10 1 1 2 globe_lamp:lit if=core_crownhaven_awake
+flat lamp_2_light 10 1 1 2 globe_lamp_light if=core_crownhaven_awake
+flat shelf_2 11 1 4 2 book_wall_b
+look book_wall_2 11 2 4 1
+flat work_table_art 7 4 3 2 work_table
+prop work_table 7 4 3 2 -
+// b12 builds the relay here: parts, half and done are shown by the scene, one after the other.
+// `relay_light` goes with `relay_done` and shines at night.
+stand relay_parts 8 4 1 1 core_relay:parts if=used:relay_parts,!used:relay_half
+stand relay_half 8 4 1 1 core_relay:half if=used:relay_half,!relay_built
+stand relay_done 8 4 1 1 core_relay:running if=relay_built,!item:core_relay
+stand relay_light 8 4 1 1 relay_light if=relay_built
+prop orrery 1 6 2 1 orrery
+prop globe 3 4 2 1 globe_stand
+prop untidy_drawer 11 4 2 1 untidy_drawers
+prop bed 13 5 2 2 made_bed
+prop glyph_case 13 8 2 1 glyph_case
+prop cold_coffee 1 12 3 1 cup_sideboard
+prop map_easel 5 12 2 1 map_easel
+prop writing_desk 12 12 3 1 writing_desk
+stand desk_lamp 13 12 2 1 oil_lamp_light
+stand travel_bag 12 6 1 1 travel_bag:open if=used:jen_is_packing,!used:jen_packed

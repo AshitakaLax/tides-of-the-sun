@@ -114,10 +114,10 @@ func _open_list(ids: PackedStringArray, kind: String, syncs: PackedStringArray =
 	for id: String in ids:
 		var ability := Content.ability(id) if kind == "ability" else null
 		var name := ability.display_name if ability != null else Content.item(id).display_name
-		var number := str(ability.mp) if ability != null else "×%d" % _screen.battle.items[id]
+		var number := str(_who.cost(ability)) if ability != null else "×%d" % _screen.battle.items[id]
 		var icon := "res://assets/icons/elements/%s.png" % ability.element if ability != null else \
 				"res://assets/icons/items/%s.png" % id
-		var usable := ability == null or (_who.mp >= ability.mp and not _who.has_status("bound"))
+		var usable := ability == null or (_who.mp >= _who.cost(ability) and not _who.has_status("bound"))
 		var entry := ListButton.make(name, number, load(icon) as Texture2D, usable)
 		entry.focus_entered.connect(func() -> void:
 			_about.text = ListButton.sentence(ability.effect_text if ability != null else Content.item(id).effect_text))
@@ -204,6 +204,7 @@ func _point(index: int) -> void:
 		view.get_parent().add_child(pointer)
 		_pointers.append(pointer)
 	_hint.text = tr("battle.everyone") if _all and _possible.size() > 1 else _possible[_index].display_name
+	_screen.point_out(null if _all else _possible[_index])
 	_hint.show()
 	Sound.play("menu_move")
 
@@ -254,3 +255,5 @@ func _stop_aiming() -> void:
 	if is_node_ready():
 		_catcher.hide()
 		_hint.hide()
+	if _screen != null:
+		_screen.point_out(null)

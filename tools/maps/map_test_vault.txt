@@ -1,0 +1,149 @@
+// The Test Vault. story/islands/villages/glasswater.md sections 2, 6 and 9: sq_rogue_blueprint.
+// One comes in at the top left, under a shutter that wants to fall. Caelen stands at 6 3 and holds it. The way goes right
+// along the sled track, down past the window with the egg, round the drop shaft and left into the great test floor.
+// `vault_shutter` has the states half, held, shut and open. After the quest a post holds it, with his name on a ribbon.
+// Behind the cart is a crate that Levi can push aside, and behind that a chest.
+family glasswater_interior
+music mus_crownhaven_glass
+
+ground
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGgggGGGGGGGGGGGGGGGGGGGGGG
+GGGGGgggGGGGGGGGGGGGGGGGGGGGGG
+GgggggggggGggggggggggggggggggG
+GgggggggggGggggggggggggggggggG
+GgggggggggGggggggggggggggggggG
+GggggggggggggggggggggggggggggG
+GggggggggggggggggggggggggggggG
+GGGGGGGGGGGGGGGGGGGGGGGGGGgggG
+GGGGGGGGGGGGGGGGGGGGGGGGGGgggG
+GGGGGGGGGGGGGGGGGGGGGGGGGGgggG
+GGGGGGGGggGGGGGGGGgggggggggggG
+GGGGGGGGggGGGGGGGGgggggggggggG
+GGGGGGGGggGGGGGGGGgggggggggggG
+GggggggggggggggggGgggGGGGGGGGG
+GggggggggggggggggGgggGGGGGGGGG
+GggggggggggggggggGgggGGGGGGGGG
+GggggggggggggggggGgggggggggggG
+GggggggggggggggggGgggggggggggG
+GgggggggggggggggggggggvvvvvggG
+GgggggggggggggggggggggvvvvvggG
+GgggggggggggggggggggggvvvvvggG
+GggggggggggggggggGgggggggggggG
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+
+objects
+spawn door 6 4 down
+exit out 5 2 3 1 map_glasswater from_test_vault
+flat vault_door 4 2 5 2 vault_door
+stand vault_shutter 4 3 5 1 vault_shutter:half if=!sq_rogue_blueprint_done
+stand vault_shutter 4 3 5 1 vault_shutter:open if=sq_rogue_blueprint_done
+prop door_jack 5 3 1 1 door_jack if=sq_rogue_blueprint_done
+look held_door 6 3 1 1
+flat helmet_rack_art 1 2 3 2 helmet_rack
+look helmet_rack 1 3 3 1
+flat keypad_art 9 2 1 2 vault_keypad:waiting if=!quest:sq_rogue_blueprint>=3
+flat keypad_art 9 2 1 2 vault_keypad:done if=quest:sq_rogue_blueprint>=3
+look keypad 9 3 1 1
+flat scorch_1 3 5 2 2 scorch_ring
+flat arrow_1 9 7 1 1 floor_arrow:right
+prop fire_buckets 1 8 2 1 fire_buckets
+
+// The sled track, behind glass. What hangs behind the glass is looked at through it: `sign_bang`, `target` and
+// `test_track` are panes of the fence.
+flat sign_1 11 2 3 2 sign_bang
+flat lamp_1 14 2 1 2 vault_lamp:dark if=!core_crownhaven_awake
+flat lamp_1 14 2 1 2 vault_lamp:lit if=core_crownhaven_awake
+flat lamp_1_light 14 2 1 2 vault_lamp_light if=core_crownhaven_awake
+flat pad_1 15 2 3 2 padded_wall
+flat pad_2 18 2 3 2 padded_wall
+flat lamp_2 21 2 1 2 vault_lamp:dark if=!core_crownhaven_awake
+flat lamp_2 21 2 1 2 vault_lamp:lit if=core_crownhaven_awake
+flat lamp_2_light 21 2 1 2 vault_lamp_light if=core_crownhaven_awake
+flat target_1 22 2 2 2 target
+flat pad_3 24 2 3 2 padded_wall
+flat sign_2 27 2 2 2 sign_almost
+flat track_1 11 5 4 1 track
+flat track_2 15 5 4 1 track
+flat track_3 19 5 4 1 track
+flat track_4 23 5 4 1 track
+flat track_5 25 5 4 1 track
+glide test_sled 11 5 2 1 test_sled 27 5 3 5 if=core_crownhaven_awake
+stand test_sled_stuck 17 5 2 1 test_sled if=!core_crownhaven_awake
+stand track_house_1 11 5 2 1 track_house
+stand track_house_2 27 5 2 1 track_house
+prop sign_bang 11 6 3 1 glass_fence
+prop fence_2 14 6 3 1 glass_fence
+prop test_track 17 6 3 1 glass_fence
+prop fence_4 20 6 3 1 glass_fence
+prop target 23 6 3 1 glass_fence
+prop fence_6 26 6 3 1 glass_fence
+flat arrow_2 15 7 1 1 floor_arrow:right
+flat arrow_3 21 7 1 1 floor_arrow:right
+flat scorch_2 17 7 2 2 scorch_teapot
+flat arrow_4 27 9 1 1 floor_arrow:down
+
+// The room of the plates. They fly from left to right.
+flat lamp_3 18 10 1 2 vault_lamp:dark if=!core_crownhaven_awake
+flat lamp_3 18 10 1 2 vault_lamp:lit if=core_crownhaven_awake
+flat lamp_3_light 18 10 1 2 vault_lamp_light if=core_crownhaven_awake
+flat window_art 19 10 4 2 blast_window
+look egg_window 19 11 4 1
+flat sign_3 23 10 2 2 sign_duck
+look sign_duck 23 11 2 1
+prop plate_launcher 18 13 2 1 plate_launcher
+prop dummy 28 13 1 1 dummy
+flat shards_1 26 13 2 1 shards
+flat shards_2 25 14 2 1 shards
+flat arrow_5 24 12 1 1 floor_arrow:left
+prop parts_bench 22 14 3 1 parts_bench
+flat arrow_6 20 15 1 1 floor_arrow:down
+
+// The drop shaft.
+flat lamp_4 21 16 1 2 vault_lamp:dark if=!core_crownhaven_awake
+flat lamp_4 21 16 1 2 vault_lamp:lit if=core_crownhaven_awake
+flat lamp_4_light 21 16 1 2 vault_lamp_light if=core_crownhaven_awake
+flat gauges_art 22 16 3 2 gauge_panel:dark if=!core_crownhaven_awake
+flat gauges_art 22 16 3 2 gauge_panel:lit if=core_crownhaven_awake
+look gauges 22 17 3 1
+flat fan 26 16 2 2 fan_wall:still if=!core_crownhaven_awake
+flat fan 26 16 2 2 fan_wall:turning if=core_crownhaven_awake
+flat shaft_bed 22 21 5 2 shaft_bed
+look drop_shaft 23 20 4 1
+prop egg_crane 21 21 1 1 -
+stand egg_crane_art 21 21 3 1 egg_crane
+prop oil_drum_1 28 18 1 1 oil_drum
+prop sorry_cake 27 23 2 1 sorry_cake
+flat arrow_7 17 21 1 1 floor_arrow:left
+
+// The great test floor.
+flat lamp_5 1 13 1 2 vault_lamp:dark if=!core_crownhaven_awake
+flat lamp_5 1 13 1 2 vault_lamp:lit if=core_crownhaven_awake
+flat lamp_5_light 1 13 1 2 vault_lamp_light if=core_crownhaven_awake
+flat dent_art 2 13 3 2 padded_dent
+look padded_dent 2 14 3 1
+flat sign_4 5 13 3 2 sign_sorry
+look sign_sorry 5 14 3 1
+flat day_counter_art 10 13 3 2 day_counter
+look day_counter 10 14 3 1
+flat lamp_6 13 13 1 2 vault_lamp:dark if=!core_crownhaven_awake
+flat lamp_6 13 13 1 2 vault_lamp:lit if=core_crownhaven_awake
+flat lamp_6_light 13 13 1 2 vault_lamp_light if=core_crownhaven_awake
+flat pad_4 14 13 3 2 padded_wall
+// The sentry stands between the cart and the way out.
+trigger cart_hall 16 17 1 7 if=quest:sq_rogue_blueprint>=2,!quest:sq_rogue_blueprint>=4
+prop shield_bot 8 20 2 1 en_brass_sentry if=quest:sq_rogue_blueprint>=2,!quest:sq_rogue_blueprint>=4
+chest ch_gw_02 8 12
+prop heavy_crate 8 14 2 1 heavy_crate if=!used:heavy_crate
+prop moved_crate 14 15 2 1 heavy_crate if=used:heavy_crate
+flat cart_bay 6 15 6 3 cart_bay
+prop hover_cart_parked 7 17 4 1 hover_cart:parked if=!sq_rogue_blueprint_done
+prop lunch_box 11 17 1 1 lunch_box if=!sq_rogue_blueprint_done
+prop blueprint 6 17 1 1 blueprint_roll if=!sq_rogue_blueprint_done
+flat floor_seal 6 18 6 5 floor_seal
+flat scorch_3 12 18 3 3 scorch_star
+flat scorch_4 2 20 2 2 scorch_ring
+prop dummy_2 16 16 1 1 dummy
+prop oil_drum_2 1 16 1 1 oil_drum
+prop oil_drum_3 2 16 1 1 oil_drum

@@ -18,7 +18,8 @@ import numpy as np
 import dsp
 import synth
 from dsp import RATE
-from score import pitch
+from motifs import KINGS_REFRAIN
+from score import pitch, tune
 from synth import decaying, noise, rise, seeded, times
 
 
@@ -1183,6 +1184,289 @@ def idol_palm() -> np.ndarray:
                (0, 0.12 * burst(0.16, 520, 0.9, 0.035, "stone palm")))
 
 
+# --- Crownhaven Atoll: things that hum, and grow louder as one comes closer ----------------
+# The game starts them again every 1.1 s, so each one swells and is over before that.
+
+def glass_hum() -> np.ndarray:
+    """A glass dome sings to itself, as a rim does under a wet finger. In E flat, like the music of the island."""
+    n = size(1.06)
+    t, out = times(n), np.zeros(n)
+    for i, (note, level) in enumerate((("Eb4", 0.55), ("Bb4", 0.8), ("Eb5", 1.0), ("F5", 0.3), ("Bb5", 0.28), ("Eb6", 0.1))):
+        for side in (-1, 1):  # two rims that are almost the same
+            out += level * np.sin(2 * np.pi * (hz(note) + side * (0.9 + 0.2 * i)) * t + i * side)
+    return out * curve(n, 0, 0.75, 1, 0.8, 0) * (1 + 0.1 * np.sin(2 * np.pi * 5.6 * t))
+
+
+def beacon_hum() -> np.ndarray:
+    """An old machine waits, and has waited for a long time. Its two tones do not quite agree."""
+    n = size(1.04)
+    t = times(n)
+    sag = 1 - 0.018 * np.linspace(0, 1, n) ** 2  # it loses heart towards the end of each breath
+    tone = np.zeros(n)
+    for f, level in ((hz("D3"), 0.8), (hz("D3") * 1.012, 0.65), (hz("D4"), 0.5), (hz("Eb4"), 0.35), (hz("A3"), 0.45)):
+        turn = angle(f * sag)
+        tone += level * sum(np.sin(k * turn + k) / k ** 0.8 / (1 + (k * f / 1500) ** 2) for k in range(1, 14))
+    wires = noise(n, dsp.band(1500, 6), seed="beacon wires") * (0.5 + 0.5 * np.sin(2 * np.pi * 13 * t))
+    relay = [(at, 0.13 * _iron(1750, 0.05, 0.007)) for at in (0.3, 0.72)]
+    return mix((0, (dsp.shaped(tone, dsp.peak(520, 0.9, 6)) + 0.35 * wires) * curve(n, 0, 0.8, 1, 0.85, 0)), *relay)
+
+
+def lapping() -> np.ndarray:
+    """Small waves put their hands on a pier, one after another, at night."""
+    n = size(1.05)
+    out = [(0, 0.5 * noise(n, dsp.band(420, 0.7), dsp.low(1500), seed="night water") * curve(n, 0.1, 0.5, 0.3, 0.5, 0))]
+    for i, (at, seconds, f, level) in enumerate(((0.0, 0.42, 520, 1.0), (0.37, 0.3, 700, 0.55), (0.62, 0.4, 450, 0.8))):
+        m = size(seconds)
+        out.append((at, level * sweep(m, f, f * 1.9, f * 1.2, width=1.0, seed=f"lap {i}") * hump(m, 0.3)))
+    rng = seeded("under the pier")
+    for i in range(6):
+        m, f = size(rng.uniform(0.045, 0.08)), rng.uniform(330, 640)
+        out.append((0.1 + 0.14 * i + rng.uniform(0, 0.05), rng.uniform(0.3, 0.7) * glide(m, f, f * 1.5) * hump(m, 0.25)))
+    return mix(*out)
+
+
+def speech() -> np.ndarray:
+    """A man makes a speech on an old cylinder. One gets the tone of it and no word. It is as dull as it sounds."""
+    n = size(1.04)
+    out = np.zeros(n)
+    vowels = (((520, 2.5, 1), (1150, 4, 0.6)), ((410, 2.5, 1), (1750, 4, 0.4)), ((610, 2.5, 1), (1050, 4, 0.7)),
+              ((380, 2.5, 1), (880, 4, 0.6)), ((490, 2.5, 1), (1350, 4, 0.5)))
+    line = curve(n, 122, 118, 120, 113, 115, 104, 96)
+    syllables = ((0.0, 0.17, 0.8), (0.18, 0.31, 0.6), (0.33, 0.55, 1.0), (0.57, 0.7, 0.6), (0.72, 1.02, 0.85))
+    for i, (start, end, strength) in enumerate(syllables):
+        voice = _throat(line, 0.08, (*vowels[i], (2500, 5, 0.25)), 0.08, "minister")
+        a, b = size(start), size(end)
+        word = np.zeros(n)
+        word[a:b] = hump(b - a, 0.35) ** 0.6
+        out += strength * voice * word
+    wax = synth.wax(n, 3, "speech")
+    return synth.through_horn(out) + 0.012 * wax / np.sqrt((wax ** 2).mean()) * np.minimum(1, 8 * hump(n))
+
+
+def shanty_far() -> np.ndarray:
+    """The first three notes of the refrain of the King's shanty, from the horn of a phonograph in another room."""
+    notes = tune(KINGS_REFRAIN, 3).notes[:3]
+    n, parts = size(1.04), []
+    for note, at, seconds in zip(notes, (0.0, 0.27, 0.68), (0.27, 0.41, 0.33)):
+        m = size(seconds + 0.02)
+        for voice, up, level in (("hum", -15, 1.0), ("concertina", -3, 0.35)):  # A major, as on the cylinder
+            sound = synth.VOICES[voice].make(440 * 2 ** ((note.pitch + up - 69) / 12), m, 1.0)
+            parts.append((at, level * sound / np.abs(sound).max() * np.minimum(1, (m - np.arange(m)) / size(0.05))))
+    song = np.zeros(n)
+    laid = mix(*parts)[:n]
+    song[:len(laid)] = laid
+    wax = synth.wax(n, 3, "shanty")
+    return synth.through_horn(song) + 0.012 * wax / np.sqrt((wax ** 2).mean()) * np.minimum(1, 8 * hump(n))
+
+
+# --- Crownhaven Atoll: old machines and old stone -----------------------------------------
+
+def _plate(low: float, level: float, seed: str) -> np.ndarray:
+    """A plate as big as a door falls onto the one before it."""
+    return level * mix((0, thump(0.35, low * 1.5, low * 0.7, 0.07, 0.8)), (0, 0.6 * _iron(low * 2.7, 0.5, 0.11)),
+                       (0, 0.35 * _iron(low * 6.1, 0.3, 0.05)), (0, 0.7 * burst(0.12, 1500, 0.8, 0.018, seed)))
+
+
+def shutter() -> np.ndarray:
+    """Metal eyelids, as thick as an arm. Three plates fold over, and the window has closed its eye."""
+    n = size(0.72)
+    slide = sweep(n, 700, 1500, 1100, width=1.4, seed="shutter slides") * curve(n, 0.3, 1, 0.8, 0.9, 0.2)
+    scrape = creak(n, 60, 130, "shutter") * curve(n, 0.2, 0.8, 1, 0.6)
+    return mix((0, 0.55 * slide), (0, 0.35 * scrape), (0.04, _plate(210, 0.5, "lid 1")), (0.31, _plate(180, 0.65, "lid 2")),
+               (0.7, _plate(135, 1.15, "lid 3")), (0.79, 0.2 * _iron(980, 0.12, 0.025)))
+
+
+def vault_door() -> np.ndarray:
+    """The air goes out of the seal, two leaves run apart, and each knocks softly on its side of the wall."""
+    n, m = size(0.34), size(0.95)
+    hiss = noise(n, dsp.band(4200, 0.7), dsp.high(1400), seed="seal") * curve(n, 1, 0.7, 0.3, 0) * rise(n, 0.004)
+    run = np.tanh(1.6 * (glide(m, 88, 132, 140, 104) + 0.6 * glide(m, 177, 266, 281, 209) + 0.3 * glide(m, 531, 798, 843, 627)))
+    rails = sweep(m, 900, 1700, 1900, 1200, width=1.2, seed="leaves") * curve(m, 0, 0.8, 1, 0.8, 0.1)
+    second = size(0.2)
+    return mix((0, 1.1 * hiss), (0, 0.3 * thump(0.12, 240, 150, 0.025)),
+               (0.16, 0.32 * dsp.shaped(run, dsp.low(1500)) * curve(m, 0, 0.9, 1, 0.8, 0)),
+               (0.16, 0.75 * rails), (1.1, thump(0.3, 170, 88, 0.06, 0.8)), (1.14, 0.7 * thump(0.3, 185, 96, 0.06, 0.8)),
+               (1.1, 0.2 * _iron(520, 0.3, 0.06)),
+               (1.13, 0.3 * noise(second, dsp.band(3600, 0.9), seed="leaves rest") * hump(second, 0.2)))
+
+
+def old_lift() -> np.ndarray:
+    """It has not moved for a very long time. Chains, a counterweight, a groan, and a bell that is still polite."""
+    chain, at, rng = [], 0.12, seeded("lift chain")
+    for i in range(27):
+        chain.append((at, rng.uniform(0.35, 0.8) * curve(27, 0.3, 1, 1, 0.8, 0.4)[i] * _iron(rng.uniform(1050, 1900), 0.09, 0.016)))
+        at += 0.071 + 0.012 * np.cos(i * 0.9)
+    n, m = size(1.25), size(1.9)
+    groan = np.tanh(2 * (glide(n, 92, 118, 150, 132, 84) + 0.7 * glide(n, 139, 178, 226, 199, 127)))
+    groan = dsp.shaped(groan, dsp.high(150), dsp.band(520, 0.7), dsp.low(1800)) * curve(n, 0, 0.8, 1, 0.8, 0)
+    wood = creak(n, 14, 30, "lift floor") * curve(n, 0.3, 1, 0.6, 0.8, 0)
+    shaft = ring_noise(m, dsp.band(230, 0.7), seed="shaft") * curve(m, 0, 0.7, 1, 0.8, 0)
+    return mix((0, 0.8 * _tooth(150, 1.0)), (0.05, 0.13 * shaft), *chain, (0.35, 0.85 * groan), (0.4, 0.35 * wood),
+               (1.72, 0.8 * thump(0.4, 120, 62, 0.11, 0.9)), (1.72, 0.45 * _iron(330, 0.4, 0.1)),
+               (1.72, 0.5 * burst(0.2, 700, 0.8, 0.04, "weight")),
+               (1.98, 0.55 * _bell("A5", 0.75, 0.7)))
+
+
+def alarm() -> np.ndarray:
+    """Two round tones of the old world. It would like to point out, with respect, that you should not be here."""
+    parts = []
+    for at, note, seconds in ((0.0, "A5", 0.42), (0.36, "F#5", 0.75)):
+        n = size(seconds)
+        t = times(n)
+        tone = sum(g * np.sin(2 * np.pi * k * hz(note) * t + k) for k, g in ((1, 1), (2, 0.35), (3, 0.22), (5, 0.06)))
+        parts += [(at, 0.8 * tone * rise(n, 0.012) * fall(n, seconds * 0.45) * closing(n) * (1 + 0.12 * np.sin(2 * np.pi * 8 * t))),
+                  (at, 0.35 * strike("glass_bell", note, seconds))]
+    return mix(*parts)
+
+
+def pillar_fall() -> np.ndarray:
+    """A crack runs through old stone, the pillar comes down, and somebody catches it."""
+    def snap(level: float, low: float, seed: str) -> np.ndarray:
+        return level * mix((0, burst(0.12, 1900, 0.6, 0.014, seed)), (0, 0.8 * burst(0.2, 620, 0.8, 0.03, seed + " deep")),
+                           (0, 0.5 * thump(0.15, low * 1.6, low, 0.03)))
+    rng = seeded("cracks")
+    moments = ((0.0, 0.7), (0.13, 0.35), (0.21, 0.5), (0.36, 0.9), (0.43, 0.4))
+    cracks = [(at, snap(level, 210 - 60 * at, f"crack {i}")) for i, (at, level) in enumerate(moments)]
+    n, m = size(0.62), size(0.9)
+    drop = sweep(n, 260, 420, 760, width=0.8, seed="pillar air") * curve(n, 0, 0.3, 1, 0.7)
+    grind = ring_noise(n, dsp.band(330, 0.8), dsp.low(1400), seed="pillar grinds") * curve(n, 0.4, 1, 0.8, 0.4)
+    rubble = grains(m, 80, 500, 2600, 0.005, "rubble") * curve(m, 1, 0.6, 0.25, 0.1, 0)
+    pebbles = [(1.25 + 0.75 * rng.random(), rng.uniform(0.12, 0.3) * step_stone()) for _ in range(7)]
+    caught = [(1.0, 1.9 * thump(0.7, 135, 52, 0.17, 1.0)), (1.0, 1.4 * burst(0.3, 520, 0.6, 0.06, "caught")),
+              (1.005, 0.8 * _iron(262, 1.1, 0.34)), (1.005, 0.4 * _iron(701, 0.8, 0.2))]  # two gauntlets, one of bronze
+    return mix(*cracks, (0.4, 0.5 * drop), (0.4, 0.13 * grind), *caught, (1.02, 0.55 * rubble), *pebbles)
+
+
+def stone_lift() -> np.ndarray:
+    """A very heavy thing leaves the ground. First it does not want to, and then it has to."""
+    n = size(1.7)
+    rough = np.abs(dsp.shaped(seeded("lift grind", n).standard_normal(n), dsp.low(28)))
+    grit = sum(g * noise(n, dsp.band(f, q), seed=f"lift {f}") for f, q, g in ((210, 0.9, 1), (480, 1.0, 0.8), (1250, 1.0, 0.3)))
+    grit = grit / grit.std() * (0.2 + 0.8 * rough / rough.max()) * curve(n, 0.7, 1, 0.85, 0.7, 0.45, 0)
+    strain = np.tanh(2 * (glide(n, 52, 56, 66, 84, 98) + 0.7 * glide(n, 104, 113, 132, 168, 196)
+                          + 0.4 * glide(n, 312, 338, 396, 504, 588)))
+    strain = dsp.shaped(strain, dsp.low(1300)) * curve(n, 0, 0.7, 1, 0.8, 0)
+    sand = grains(n, 90, 1500, 5000, 0.003, "sand falls") * curve(n, 0, 0.1, 0.5, 1, 0.6, 0)
+    return mix((0, 0.8 * thump(0.25, 150, 70, 0.05, 0.8)), (0, 0.5 * grit), (0, 0.3 * strain), (0, 0.22 * sand),
+               (0.55, 0.45 * burst(0.15, 760, 0.8, 0.03, "comes free")), (1.62, 0.35 * thump(0.25, 120, 78, 0.06, 0.7)))
+
+
+def decode() -> np.ndarray:
+    """One sign lights up, and then the next. The last one was the hard one."""
+    parts = []
+    for i, (note, level) in enumerate((("D5", 0.6), ("A5", 0.65), ("E6", 0.7), ("B5", 0.7), ("F#6", 0.8), ("A6", 1.0))):
+        at = 0.115 * i + (0.07 if i == 5 else 0)
+        n = size(0.5)
+        glow = np.sin(2 * np.pi * hz(note) * times(n)) * hump(n, 0.15) * fall(n, 0.2)
+        parts += [(at, level * strike("glass_bell", note, 0.75)), (at, 0.25 * level * glow)]
+    n = size(0.8)
+    return mix(*parts, (0, 0.05 * noise(n, dsp.band(6500, 1.0), seed="signs") * hump(n, 0.7)))
+
+
+def key_press() -> np.ndarray:
+    # A stone key goes down a finger's breadth and lights up
+    return mix((0, 0.8 * thump(0.07, 330, 230, 0.012)), (0, 0.4 * burst(0.04, 2100, 1.2, 0.005, "key")),
+               (0.008, 0.5 * strike("glass_bell", "A5", 0.2)))
+
+
+def key_sigh() -> np.ndarray:
+    """The keypad had hoped for better. It breathes out like somebody who was going to say something."""
+    n = size(0.95)
+    line = curve(n, 330, 352, 318, 262, 214, 186) * (1 + 0.008 * np.sin(2 * np.pi * 5 * times(n)))
+    open_mouth = _throat(line, 0.03, ((640, 2.0, 1), (1080, 3, 0.6), (2600, 4, 0.2)), 0.5, "sigh")
+    closed = _throat(line, 0.03, ((380, 2.0, 1), (820, 3, 0.4), (2300, 4, 0.1)), 0.5, "sigh")
+    shut = np.linspace(0, 1, n)
+    voice = (open_mouth * (1 - shut) + closed * shut) * curve(n, 0, 0.9, 1, 0.65, 0.3, 0.1, 0)
+    air = sweep(n, 2200, 1600, 1000, 700, width=0.8, seed="sigh air") * curve(n, 0.1, 0.8, 1, 0.6, 0.3, 0)
+    glass = glide(n, 660, 704, 636, 524, 428, 372) * curve(n, 0, 0.8, 0.8, 0.4, 0.1, 0)
+    return voice + 0.55 * air + 0.16 * glass
+
+
+def thruster() -> np.ndarray:
+    """The ship hops over a sandbar: it coughs, it goes, and it comes down again with its whole belly."""
+    def cough(level: float, seed: str) -> np.ndarray:
+        return level * mix((0, thump(0.16, 230, 110, 0.035, 0.7)), (0, 0.9 * burst(0.16, 760, 0.7, 0.035, seed)),
+                           (0.01, 0.3 * burst(0.2, 3400, 0.8, 0.05, seed + " steam")))
+    n, m = size(1.05), size(1.0)
+    jet = sweep(n, 420, 1500, 2600, 1700, 700, width=0.7, seed="jet") * curve(n, 0.2, 1, 0.9, 0.5, 0)
+    whine = (glide(n, 210, 560, 820, 700, 420) + 0.4 * glide(n, 424, 1125, 1650, 1408, 842)) * curve(n, 0.1, 0.9, 1, 0.5, 0)
+    wash = sweep(m, 420, 1400, 1100, 800, width=0.6, seed="belly") * rise(m, 0.004) * curve(m, 1, 0.85, 0.45, 0.2, 0.06, 0)
+    drops = [(1.68 + 0.09 * i, (0.4 - 0.04 * i) * strike("drip", note, 0.12))
+             for i, note in enumerate(("A4", "D5", "F#4", "A5", "E5", "D5"))]
+    return mix((0, cough(0.7, "cough 1")), (0.17, cough(0.5, "cough 2")), (0.33, 0.6 * thump(0.35, 150, 64, 0.09, 0.8)),
+               (0.33, 1.1 * jet),
+               (0.33, 0.2 * whine), (1.36, 1.2 * wash), (1.36, 1.1 * thump(0.4, 165, 58, 0.1, 0.7)), *drops)
+
+
+# --- Crownhaven Atoll: coins, hands and a cat ---------------------------------------------
+
+def _clink(freq: float, strength: float, seconds: float = 0.12) -> np.ndarray:
+    """A coin touches another coin."""
+    n = size(seconds)
+    disc = decaying(freq, n, [(1, 1, 0.055), (1.007, 0.5, 0.05), (1.62, 0.55, 0.03), (2.41, 0.25, 0.018)])
+    return strength * disc * rise(n, 0.0006) * closing(n)
+
+
+def purse_step() -> np.ndarray:
+    """A quiet step, and the coins at his side answer it. Leather keeps them from ringing."""
+    boot = mix((0, 0.8 * thump(0.12, 170, 112, 0.022)), (0, 0.35 * burst(0.08, 900, 0.8, 0.012, "quiet sole")))
+    coins = [(at, _clink(f, level, 0.09))
+             for at, f, level in ((0.045, 2450, 0.34), (0.062, 3020, 0.22), (0.105, 2720, 0.16), (0.15, 3300, 0.07))]
+    return mix((0, boot), *coins, (0.04, 0.1 * grains(size(0.13), 9, 2300, 4600, 0.004, "purse") * hump(size(0.13), 0.3)))
+
+
+def purse_fall() -> np.ndarray:
+    """A purse is thrown on the floorboards and bursts open. The coins run away, and one takes its time to lie down."""
+    rng, coins = seeded("purse fall"), []
+    for i in range(15):
+        at, gap, level, f = 0.02 + 0.1 * rng.random(), rng.uniform(0.09, 0.2), rng.uniform(0.35, 0.75), rng.uniform(2200, 3500)
+        while level > 0.05 and at < 1.2:  # every coin jumps until it is tired
+            coins.append((at, mix((0, _clink(f, level)), (0, 0.5 * level * burst(0.04, 1200, 1, 0.005, "board")))))
+            at, gap, level = at + gap, gap * rng.uniform(0.58, 0.72), level * rng.uniform(0.5, 0.68)
+    n = size(1.45)
+    # The last one rolls in a curve, tips over, and rattles faster and faster until it lies still
+    rate = curve(n, 7, 8, 11, 17, 34, 62)
+    beats = np.flatnonzero(np.diff(np.floor(np.cumsum(rate) / RATE), prepend=0.0))
+    spin = [(at / RATE, (0.24 - 0.17 * at / n) * _clink(2620 - 260 * at / n, 1.0, 0.07)) for at in beats]
+    rolling = ring_noise(n, dsp.band(1900, 3), seed="coin rolls") * curve(n, 0.2, 1, 0.8, 0.4, 0.2, 0) * 0.035
+    return mix((0, thump(0.3, 180, 92, 0.05, 0.9)), (0, 0.8 * burst(0.15, 850, 0.8, 0.025, "purse lands")), (0, 0.4 * step_wood()),
+               *coins, (0.42, rolling), *[(0.42 + at, sound) for at, sound in spin])
+
+
+def applause() -> np.ndarray:
+    """It did not work! A dozen people are delighted. One begins, the others fall in, and somebody says "ah"."""
+    rng, parts = seeded("applause"), []
+    for i in range(12):
+        at, end = (0.0 if i == 0 else rng.uniform(0.12, 0.4)), rng.uniform(1.5, 1.95)
+        gap, f, level = rng.uniform(0.16, 0.235), rng.uniform(950, 1900), rng.uniform(0.45, 1.0)
+        hand = mix((0, burst(0.06, f, 1.1, 0.009, f"palm {i}")), (0, 0.3 * thump(0.05, f * 0.32, f * 0.24, 0.009)))
+        while at < end:
+            tired = 1 - 0.55 * max(at - 1.0, 0)
+            parts.append((at, level * tired * rng.uniform(0.75, 1.1) * hand))
+            at += gap * rng.uniform(0.93, 1.07)
+    n = size(0.75)
+    for base, level, late in ((170, 0.35, 0.3), (245, 0.28, 0.36)):
+        voice = _throat(curve(n, base, base * 1.22, base * 1.12, base * 0.86), 0.15,
+                        ((690, 2.5, 1), (1150, 3, 0.7), (2500, 5, 0.25)), 0.25, f"ah {base}")
+        parts.append((late, level * voice * curve(n, 0, 1, 0.8, 0.4, 0)))
+    return mix(*parts)
+
+
+def meow() -> np.ndarray:
+    """Marmalade is large, orange and has not been fed for at least an hour."""
+    m, n = size(0.13), size(0.62)
+    purr = _throat(curve(m, 300, 340, 400), 0.4, ((520, 2, 1), (1200, 3, 0.4)), 0.1, "marmalade") \
+        * (0.55 + 0.45 * np.sin(2 * np.pi * 27 * times(m)))
+    line = curve(n, 400, 560, 640, 615, 560, 470, 360) * (1 + 0.012 * np.sin(2 * np.pi * 7 * times(n)))
+    narrow = _throat(line, 0.12, ((480, 2, 1), (1900, 3, 0.45), (2700, 4, 0.3)), 0.06, "marmalade")
+    wide = _throat(line, 0.12, ((980, 2.2, 1), (1650, 3, 0.8), (3100, 4, 0.35)), 0.09, "marmalade")
+    round_ = _throat(line, 0.12, ((520, 2.2, 1), (900, 3, 0.7), (2500, 4, 0.12)), 0.06, "marmalade")
+    x = np.linspace(0, 1, n)
+    a, c = np.clip(1 - x / 0.3, 0, 1), np.clip((x - 0.5) / 0.4, 0, 1)
+    voice = narrow * a + wide * (1 - a) * (1 - c) + round_ * c
+    return mix((0, 0.45 * purr * hump(m, 0.6)), (0.1, voice * curve(n, 0, 0.8, 1, 0.95, 0.75, 0.45, 0)))
+
+
 # --- list ---------------------------------------------------------------------------------
 
 SOUNDS: tuple[Callable[[], np.ndarray], ...] = (
@@ -1197,7 +1481,9 @@ SOUNDS: tuple[Callable[[], np.ndarray], ...] = (
     kitten, parrot, note_1, note_2, note_3, awning_bounce, awning_tear, parcel, stamp, crane_hook, cargo, cheer,
     race_tick, fountain, vault,
     rain, crickets, frogs, kids_cheer, dino_roar, raptor, munch, kazoo, vines, dust_puff, water_wheel, mirror_turn,
-    light_beam, pod_open, basket_lift, throw, idol_palm)
+    light_beam, pod_open, basket_lift, throw, idol_palm,
+    glass_hum, beacon_hum, lapping, speech, shanty_far, shutter, vault_door, old_lift, alarm, pillar_fall, stone_lift,
+    decode, key_press, key_sigh, purse_step, purse_fall, applause, meow, thruster)
 
 LOOPS = {"dogs_snore", "water_drip", "surf", "wind", "windmill", "static_hum", "rain", "crickets"}
 
@@ -1215,7 +1501,10 @@ QUIETER = {"text_tick": -26.0, "menu_move": -20.0, "menu_cancel": -17.0, "menu_c
            "cheer": -16.0,
            "rain": -26.0, "crickets": -29.0, "frogs": -19.0, "kids_cheer": -16.0, "raptor": -18.0, "munch": -18.0,
            "kazoo": -16.0, "vines": -17.0, "dust_puff": -16.0, "water_wheel": -17.0, "mirror_turn": -16.0,
-           "light_beam": -17.0, "pod_open": -16.0, "basket_lift": -17.0, "throw": -18.0, "idol_palm": -16.0}
+           "light_beam": -17.0, "pod_open": -16.0, "basket_lift": -17.0, "throw": -18.0, "idol_palm": -16.0,
+           "glass_hum": -22.0, "beacon_hum": -20.0, "lapping": -23.0, "speech": -20.0, "shanty_far": -19.0,
+           "shutter": -16.0, "vault_door": -17.0, "old_lift": -16.0, "alarm": -18.0, "decode": -17.0, "key_press": -20.0,
+           "key_sigh": -18.0, "purse_step": -26.0, "purse_fall": -16.0, "applause": -17.0, "meow": -17.0}
 
 
 def target(name: str) -> float:

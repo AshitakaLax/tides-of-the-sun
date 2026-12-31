@@ -9,6 +9,8 @@ islands to wake the voices that hold back the Static Tide.
 
 ![Kate says goodbye to three small raptors](docs/screenshots/m3_raptors_2400x1080.png)
 
+![The reef before Crownhaven](docs/screenshots/m4_reef_2400x1080.png)
+
 The game is in development. [docs/PROGRESS.md](docs/PROGRESS.md) shows what is playable, and
 [docs/android_build.md](docs/android_build.md) explains how to install a build.
 

@@ -12,6 +12,7 @@ shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
 shader_parameter/night = 0.0
+shader_parameter/dusk = 0.0
 
 [node name="TempleHall" type="Node2D"]
 texture_filter = 1

@@ -8,6 +8,8 @@ extends Node
 const STEP: float = 8.0
 const STEPS: int = 12
 const PATIENCE: int = 3000
+## Some things take a moment by the clock, and a fast machine has shown 3000 frames before it is over.
+const PATIENCE_SECONDS: float = 10.0
 const HERD_SECONDS: float = 300.0
 
 var world: WorldScreen
@@ -47,7 +49,9 @@ func begin() -> void:
 	world.dialogue.instant = true
 	world.strategy = func(battle: Battle, who: Fighter) -> BattleCommand:
 		return SimpleStrategy.choose(battle, who)
-	world.left_for_title.connect(func() -> void: problems.append("the party gave up"))
+	world.left_for_title.connect(func() -> void:
+		problems.append("%s %s: the party gave up in battle %d" % [world.map.id, world.leader().cell(), fights])
+		_trace(problems[-1]))
 	world.begin()
 	await idle()
 
@@ -70,6 +74,7 @@ func _process(_delta: float) -> void:
 		if screen is BattleScreen and screen != _battle:
 			_battle = screen as BattleScreen
 			fights += 1
+			_trace("battle %d" % fights)
 		elif screen is ShopScreen and not screen.is_queued_for_deletion():
 			_shop(screen as ShopScreen)
 		elif screen is SaveScreen and not screen.is_queued_for_deletion():
@@ -80,6 +85,10 @@ func _process(_delta: float) -> void:
 			RacePlayer.new((screen as RaceScreen).run).finish()
 		elif screen is BellPad and not screen.is_queued_for_deletion():
 			(screen as BellPad).over.emit(true)
+		elif screen is Keypad and not screen.is_queued_for_deletion():
+			for i: int in Keypad.KEYS:
+				(screen as Keypad).press(i)
+				(screen as Keypad).press((screen as Keypad).partner_of(i))
 		elif screen is TeamScreen and not screen.is_queued_for_deletion():
 			(screen as TeamScreen).chosen.emit((screen as TeamScreen).suggestion())
 
@@ -87,7 +96,10 @@ func _process(_delta: float) -> void:
 ## Waits until the player could walk again.
 func idle() -> void:
 	var quiet := 0
-	for i: int in PATIENCE:
+	var frames := 0
+	var since := Time.get_ticks_msec()
+	while frames < PATIENCE or Time.get_ticks_msec() - since < PATIENCE_SECONDS * 1000.0:
+		frames += 1
 		await get_tree().process_frame
 		quiet = quiet + 1 if not world.is_busy() and world.overlay.get_child_count() == 0 else 0
 		if quiet >= 3:
@@ -106,6 +118,7 @@ func go(cell: Vector2i) -> void:
 			break
 		if world.is_busy():
 			await idle()
+			eat()
 			continue
 		var way := world.map.path(world.leader().cell(), cell)
 		if way.is_empty():
@@ -163,21 +176,22 @@ func fight_all(most: int = 0) -> void:
 		if thing.kind != "fight" or not thing.present or stuck or world.map != here:
 			continue
 		if most > 0:
-			_eat()
+			eat()
 			if fights - first >= most or GameSession.party.active().any(func(one: PartyMember) -> bool: return one.hp * 2 < one.stat("max_hp")):
 				return
 		var cell := GameMap.cell_of(thing.position)
 		if not here.path(world.leader().cell(), cell).is_empty():
 			_trace("fight " + thing.id)
-			_eat()
+			eat()
 			await go(cell)
 
 
 ## Whoever is badly hurt eats a mango before the next fight.
-func _eat() -> void:
+func eat() -> void:
 	for member: PartyMember in GameSession.party.members:
-		while member.hp * 2 < member.stat("max_hp") and GameSession.bag.use("it_mango", [member]):
-			pass
+		for fruit: String in ["it_golden_mango", "it_mango"]:
+			while member.hp * 2 < member.stat("max_hp") and GameSession.bag.use(fruit, [member]):
+				pass
 
 
 ## Walks somewhere with the baby raptors: a few steps, a rest until all three are close, and on.

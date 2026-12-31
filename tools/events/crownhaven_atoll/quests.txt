@@ -1,0 +1,634 @@
+// The quests of Crownhaven Atoll. A number in `quest <id> <n>` is how many steps are done.
+
+// ===== The King's Lost Shanty. villages/kingsreach.md section 9 ============================
+
+// ----- 1. A whisper ------------------------------------------------------------------------
+
+event shanty_ask
+on talk king_alaric
+if core_crownhaven_lent,ship_storm_prow,!quest:sq_kings_lost_shanty>=0
+  say king_alaric - Ah. Levi. Everybody. How is the... weather?
+  look king_alaric queen_seraphine
+  say king_alaric - *(I need a word with you. In the sitting room. Walk as if you were looking for a hat.)*
+  say queen_seraphine - He's going to ask you for something, and I'm not to know. I'll be next door, not knowing.
+  ask - - *The King is already on his way, very quietly, into a chair.*
+  option go Look for a hat
+  option later Another time
+  label later
+  end
+  label go
+  goto map_royal_rooms door dark
+  call shanty_whisper
+
+event shanty_whisper
+on call
+  place king_alaric-2 9 9 down
+  place queen_seraphine-2 16 10 down
+  place levi 10 10 left
+  place jen 12 10 left
+  place ellie 8 11 up
+  place kate 9 11 up
+  place caelen 7 10 right
+  place tessa 10 11 up
+  place corin 12 11 left
+  place champ 7 12 up
+  place sophie 11 12 up
+  camera 10 14 0.1
+  music mus_crownhaven_stone
+  fade in 0.8
+  say - - *A sitting room, full to the ceiling. Behind a thin wall, with the door ajar, somebody turns a page.*
+  say king_alaric-2 - There was a song. I used to sing it to your mother, when I still had the breath and she still had the patience. I had it put on a cylinder, once.
+  say king_alaric-2 - They took the cylinders to the museum when I couldn't read the labels any more. I should like to have it back. It's forty years, on Friday.
+  say king_alaric-2 - She mustn't hear a word of this.
+  say queen_seraphine-2 - *(through the wall)* I can't hear a word of this!
+  wait 0.8
+  say king_alaric-2 - ...Good.
+  quest sq_kings_lost_shanty 0
+  say levi big_grin A *shanty!* A lost shanty! Father, I was *born* for this!
+  say jen neutral There are twelve cylinders in the sound archive. I made the catalog. The labels say "Speech", from one to twelve.
+  say king_alaric-2 - I was told that they'd put it somewhere *safe*.
+  say queen_seraphine-2 - *(through the wall)* And tell them about the drones!
+  say king_alaric-2 - The museum has drones. They haven't quite noticed that it's all over. They're guarding everything, from everybody. Poor Pell sleeps in the cloakroom.
+  quest sq_kings_lost_shanty 1
+  gather
+  camera_home 0.6
+
+event shanty_king_waits
+on talk king_alaric
+if quest:sq_kings_lost_shanty>=1,!quest:sq_kings_lost_shanty>=4
+  say king_alaric - *(Have you got it?)*
+  say queen_seraphine - Got what?
+  say king_alaric - The weather, my dear.
+
+// ----- 2. The drones -----------------------------------------------------------------------
+
+event shanty_pell
+on talk npc_curator_pell
+if quest:sq_kings_lost_shanty=1
+  if used:pell_told again
+  use pell_told
+  say npc_curator_pell - You're going *in* there? Bless you. Oh, bless you. Mind the ships in bottles. Mind the crowns. Mind the... mind *everything*, please.
+  say npc_curator_pell - There are two glass cases in every gallery, right in the middle. They're four hundred years old. If somebody could move them *first*...
+  say levi flexing_smirk Somebody could.
+  tell Let Levi carry the glass cases out of the way before you go near the drones. Every one that is saved is worth *50 marks* to the museum.
+  end
+  label again
+  say npc_curator_pell - Three galleries. Six cases. I can hear them *humming* in there.
+
+event museum_case_1a
+on look map_royal_museum case_1a
+if !used:museum_fight_1
+  use case_1a_safe
+  call museum_carry
+
+event museum_case_1b
+on look map_royal_museum case_1b
+if !used:museum_fight_1
+  use case_1b_safe
+  call museum_carry
+
+event museum_case_2a
+on look map_royal_museum case_2a
+if !used:museum_fight_2
+  use case_2a_safe
+  call museum_carry
+
+event museum_case_2b
+on look map_royal_museum case_2b
+if !used:museum_fight_2
+  use case_2b_safe
+  call museum_carry
+
+event museum_case_3a
+on look map_royal_museum case_3a
+if !used:museum_fight_3
+  use case_3a_safe
+  call museum_carry
+
+event museum_case_3b
+on look map_royal_museum case_3b
+if !used:museum_fight_3
+  use case_3b_safe
+  call museum_carry
+
+event museum_carry
+on call
+  sound stone_lift
+  if used:carried_once short
+  use carried_once
+  say levi neutral *Levi puts his arms around four hundred years of glass, and breathes in. He carries it to the alcove like somebody else's baby.*
+  say jen raised_eyebrow You *can* be careful.
+  say levi flustered It's all I'm ever being.
+  end
+  label short
+  say - - *Levi carries the glass case to the alcove, on tiptoe. Nothing in it rattles.*
+
+event museum_drones_1
+on look map_royal_museum drones_1
+  say - - *Two drones and a wisp of living glass turn round and round among ships in bottles. "PLEASE DO NOT TOUCH," says one of them, and unfolds something sharp.*
+  battle quest:sq_kings_lost_shanty=2
+  use museum_fight_1
+  if used:case_1a_safe a
+  use case_1a_lost
+  label a
+  if used:case_1b_safe b
+  use case_1b_lost
+  label b
+  if used:case_1a_lost,used:case_1b_lost broken
+  call museum_quiet
+  end
+  label broken
+  call museum_quiet
+  say - - *There is a good deal of glass on the floor. A very small ship is lying on its side in the middle of it, with all sails set.*
+
+event museum_drones_2
+on look map_royal_museum drones_2
+  say - - *"THESE CROWNS ARE TOO SMALL FOR YOU," says a drone. It does not say it unkindly. Then it opens its shutters.*
+  battle quest:sq_kings_lost_shanty=2
+  use museum_fight_2
+  if used:case_2a_safe a
+  use case_2a_lost
+  label a
+  if used:case_2b_safe b
+  use case_2b_lost
+  label b
+  call museum_quiet
+
+event museum_drones_3
+on look map_royal_museum drones_3
+  say - - *Under the flying machines that did not, two machines are flying that do. "THE MUSEUM IS CLOSED," they say. "IT HAS ALWAYS BEEN CLOSED."*
+  battle quest:sq_kings_lost_shanty=2
+  use museum_fight_3
+  if used:case_3a_safe a
+  use case_3a_lost
+  label a
+  if used:case_3b_safe b
+  use case_3b_lost
+  label b
+  call museum_quiet
+
+event museum_quiet
+on call
+  if used:museum_fight_1,used:museum_fight_2,used:museum_fight_3 all
+  say - - *It is quiet in this gallery now. One can hear the others.*
+  end
+  label all
+  say - - *The last drone sinks to the floor and folds itself up, like a very tired umbrella. For the first time since spring one can hear the clocks.*
+  quest sq_kings_lost_shanty 2
+  sound door
+  say - - *At the back of the museum a door has come unlocked. Behind it somebody is making a speech. Several people are.*
+
+// ----- 3. Twelve cylinders -----------------------------------------------------------------
+
+event shanty_archive
+on step map_royal_museum archive_step
+if quest:sq_kings_lost_shanty=2,!used:archive_heard
+  use archive_heard
+  say jen neutral Twelve cylinders, and they are all talking. They do that. Nobody has ever found out how to stop them.
+  say levi neutral Then how do we find the right one?
+  say jen hidden_smile One *listens*, Prince Levi. I realize that it will be a new experience.
+  tell Eleven of the cylinders are speeches. Walk up close to each, listen, and take the one that is *singing*.
+
+event cylinder_1
+on look map_royal_museum cylinder_1
+  sound speech
+  say - - *"...and so, my lords, I come to the second part of my remarks upon the subject of* drains*..."*
+
+event cylinder_2
+on look map_royal_museum cylinder_2
+  sound speech
+  say - - *"...I shall be brief. In the year when my grandfather was born..."*
+  say tessa pouting That's *never* brief.
+
+event cylinder_3
+on look map_royal_museum cylinder_3
+  sound speech
+  say - - *"...herring. Herring, gentlemen! What would we be* without *herring?"*
+
+event cylinder_4
+on look map_royal_museum cylinder_4
+  sound speech
+  say - - *"...is this thing on? Is it... Hello? Tell me when it's... Oh. It's been on. Oh dear."*
+
+event cylinder_5
+on look map_royal_museum cylinder_5
+  sound speech
+  say - - *"...I declare this bridge open. ...I declare this bridge* open*. ...Would somebody please open the bridge."*
+
+event cylinder_6
+on look map_royal_museum cylinder_6
+  sound speech
+  say - - *"...both cities agree that the fare for a child, or a goose, shall be one half..."*
+  say corin crooked_grin Which half of the goose?
+
+event cylinder_7
+on look map_royal_museum cylinder_7
+  sound speech
+  say - - *"...first, thanks. Second, further thanks. Third..." It goes on like that.*
+
+event cylinder_8
+on look map_royal_museum cylinder_8
+  sound speech
+  say - - *"...some will say that a hat is only a hat. To them I say..."*
+  say sophie asleep *Sophie has fallen asleep on her feet.*
+
+event cylinder_9
+on look map_royal_museum cylinder_9
+if quest:sq_kings_lost_shanty=2
+  music mus_kings_shanty
+  say - - *Behind the crackling a concertina breathes in. Then a voice begins to hum, young and a little hoarse, and quite close.*
+  wait 1.2
+  say levi sincere That's my *father*.
+  say - - *He takes it off its stand with both hands.*
+  use cylinder_taken
+  quest sq_kings_lost_shanty 3
+  music mus_crownhaven_stone
+  say levi neutral We ought to make sure that it works. Before we give it back. It would be... it would be *irresponsible* not to.
+  say jen raised_eyebrow Would it.
+  say levi flustered In the garden. By the bandstand. It'll be evening soon. The acoustics are... There are *acoustics*.
+  say tessa huge_grin *(The official cheering club will be behind the hedge. Bring biscuits.)*
+
+event cylinder_9_gone
+on look map_royal_museum cylinder_9
+  say - - *An empty stand. The label says "Speech, nine".*
+
+event cylinder_10
+on look map_royal_museum cylinder_10
+  sound speech
+  say - - *"...and if there is anybody here who objects..." A long silence. "...Mother, please sit down."*
+
+event cylinder_11
+on look map_royal_museum cylinder_11
+  sound speech
+  say - - *"...order! Order! I will have* order*..." In the background somebody laughs. It sounds a good deal like the Queen.*
+
+event cylinder_12
+on look map_royal_museum cylinder_12
+  sound speech
+  say - - *"...and in conclusion..." It has been concluding for sixty years.*
+
+// ----- 4. Sunset ---------------------------------------------------------------------------
+
+event shanty_sunset
+on look map_kingsreach garden_bench
+if quest:sq_kings_lost_shanty=3
+  fade out 0.8
+  music -
+  dusk 1 0
+  place phonograph 47 7 down
+  act phonograph still 0.1
+  place levi 45 9 right
+  place jen 49 9 left
+  place tessa 42 4 down
+  place kate 43 4 down
+  place ellie 44 4 down
+  place caelen 45 4 down
+  place corin 50 4 down
+  place sophie 51 4 down
+  place champ 53 4 left
+  camera 47 9 0.1
+  fade in 1.4
+  say - - *The stones have turned the color of honey, and the sea has turned the color of the stones. The band has gone home for its supper. There is nobody here.*
+  say - - *There are seven people behind the hedge. Two of them are dogs.*
+  say levi neutral So this is the garden. It's got... roses.
+  say jen neutral I had noticed the roses.
+  act phonograph playing 0.1
+  music mus_kings_shanty
+  say levi sincere He used to sing it when he thought that I was asleep. I never knew that it had words.
+  wait 0.8
+  say - - *"Leave a light on the water, love, leave a light on the stair..."*
+  say - - *"I don't know when I'm coming, love, but I'm coming from out there."*
+  wait 1.6
+  say jen tender This cylinder is thirty-eight years old. It was played every day for twenty of them. The wax ought to be as smooth as a plate.
+  say levi neutral He was always very careful with...
+  say jen neutral No. It isn't that. There is not one scratch on the voice. The labels have faded, and the horn has rusted through, and *that* has not changed at all.
+  say jen tender A voice that has been given freely does not seem to wear out.
+  wait 1.2
+  say - - *She takes out her notebook, to write it down. Then she does not do it.*
+  say jen neutral ...Would you hum the chorus again? I should like to be sure of the interval.
+  walk levi 47 9 40
+  walk jen 48 9 40
+  look jen left
+  say levi sincere *He hums it. He does not perform it, and he does not flex anything. He only hums, rather quietly, a little flat.*
+  act jen hand_squeeze 0.1
+  wait 1.4
+  say jen tender Yes. That was the interval.
+  wait 1.0
+  say - - *From the hedge comes the sound of somebody being sat on by a large dog, so that they do not cheer.*
+  quest sq_kings_lost_shanty 4
+  fade out 1.0
+  dusk 0 0
+  gather
+  music mus_crownhaven_stone
+  camera_home 0.1
+  fade in 0.8
+
+event garden_bench
+on look map_kingsreach garden_bench
+  say - - *A bench with a view of both cities at once. Two people have worn two hollows into it. They are close together.*
+
+// ----- 5. The second verse -----------------------------------------------------------------
+
+event shanty_return
+on talk king_alaric
+if quest:sq_kings_lost_shanty=4
+  say king_alaric - *(You've got it. I can hear by the way you're standing. Quick! In there!)*
+  say queen_seraphine - I'll just go and look for a hat, then, shall I?
+  goto map_royal_rooms door dark
+  place king_alaric-2 9 9 down
+  place queen_seraphine-2 16 10 down
+  place levi 10 10 left
+  place jen 12 10 left
+  place ellie 8 11 up
+  place kate 9 11 up
+  place caelen 7 10 right
+  place tessa 10 11 up
+  place corin 12 11 left
+  place champ 7 12 up
+  place sophie 11 12 up
+  camera 10 14 0.1
+  music -
+  fade in 0.8
+  say king_alaric-2 - Put it on. *Quietly*. The horn away from the wall.
+  act phonograph playing 0.1
+  music mus_kings_shanty
+  say - - *"Leave a light on the water, love, leave a light on the stair..."*
+  say king_alaric-2 - Listen to him. All that breath. He hadn't a grey hair. He hadn't any *sense*.
+  say - - *"I don't know when I'm coming, love, but I'm coming from out there."*
+  wait 1.0
+  say king_alaric-2 - And now there's a second verse, and I've forgotten how it...
+  look levi queen_seraphine-2
+  say queen_seraphine-2 - *"YOU SAID YOU'D BE HOME BY TUESDAY, LOVE! IT'S THURSDAY, AND IT'S LATE!"*
+  wait 0.6
+  say queen_seraphine-2 - *"I'VE EATEN UP YOUR SUPPER, LOVE! AND THEN I'VE WASHED THE PLATE!"*
+  wait 1.2
+  say - - *The wall is quite thin. A picture has fallen off it.*
+  say king_alaric-2 - ...She's known all along.
+  say queen_seraphine-2 - *(through the wall)* Forty years on Friday, Alaric! I can count!
+  say king_alaric-2 - Come round here and sing it properly, then!
+  walk queen_seraphine-2 16 8 60
+  walk queen_seraphine-2 13 8 60
+  walk queen_seraphine-2 10 9 60
+  say - - *She comes round. She sits down on the arm of his chair. After that they are not really talking to anybody else.*
+  say king_alaric-2 - Levi. On the shelf there, in the sugar bowl. It was my father's, and it's been too big for me for years. I think it'll fit you.
+  if used:case_1a_safe a
+  jump a_done
+  label a
+  earn 50
+  label a_done
+  if used:case_1b_safe b
+  jump b_done
+  label b
+  earn 50
+  label b_done
+  if used:case_2a_safe c
+  jump c_done
+  label c
+  earn 50
+  label c_done
+  if used:case_2b_safe d
+  jump d_done
+  label d
+  earn 50
+  label d_done
+  if used:case_3a_safe e
+  jump e_done
+  label e
+  earn 50
+  label e_done
+  if used:case_3b_safe f
+  jump f_done
+  label f
+  earn 50
+  label f_done
+  quest sq_kings_lost_shanty 5
+  say levi speechless ...
+  say jen hidden_smile It is a little large.
+  say levi sincere I'll grow.
+  gather
+  camera_home 0.6
+  music mus_crownhaven_stone
+
+// ===== The Rogue Blueprint. villages/glasswater.md section 9 ===============================
+
+// ----- 1. Completely fine ------------------------------------------------------------------
+
+event blueprint_offer
+on talk npc_pim_hartley
+if core_crownhaven_lent,ship_storm_prow,!red_night,!quest:sq_rogue_blueprint>=0
+  say npc_pim_hartley - It's fine! It's completely fine! It's locked in a *very* safe place!
+  say ellie neutral What is?
+  say npc_pim_hartley - My hover-cart. The prototype. And the only blueprint. And my *lunch*.
+  say jen raised_eyebrow Pim. *Which* very safe place?
+  say npc_pim_hartley - ...The test vault. It drove in by itself. I told it to wait outside, and I think it heard "inside". I'd said sorry to it only that *morning*.
+  say jen neutral The test vault has an old-world lock.
+  say npc_pim_hartley - Yes! It's a very *good* one!
+  quest sq_rogue_blueprint 0
+  say jen neutral I can read it. Whether it will *listen* is another matter. Where is the keypad?
+  say npc_pim_hartley - Next to the door! It sighs at people! I've been sighed at eleven times!
+  quest sq_rogue_blueprint 1
+
+event blueprint_pim_waits
+on talk npc_pim_hartley
+if quest:sq_rogue_blueprint=1
+  ask npc_pim_hartley - Has it sighed at you yet? Don't take it personally. I do. Do you need anything from the counter?
+  option buy Let me see
+  option talk Not now
+  label talk
+  say npc_pim_hartley - It was egg. The lunch. It was egg on *Monday*.
+  end
+  label buy
+  shop shop_glasswater_pims_counter
+
+// ----- 2. The keypad -----------------------------------------------------------------------
+
+event blueprint_keypad
+on look map_glasswater keypad
+if quest:sq_rogue_blueprint=1
+  if used:keypad_seen again
+  use keypad_seen
+  say jen focused Eight signs, and each of them is only one half of something. One has to find the pairs. It is a rather sweet idea for a lock.
+  say kate eyes_shut_laugh It's a *matching game!*
+  say jen neutral It is a high-security old-world authentication procedure. ...Yes. It's a matching game.
+  label again
+  keypad gave_up
+  use vault_unlocked
+  sound vault_door
+  shake 0.4
+  say - - *The shutter of the test vault goes up. It stops halfway, thinks better of it, and begins to come down again.*
+  call blueprint_door
+  end
+  label gave_up
+  say - - *The keypad sighs, in a general sort of way.*
+
+event keypad_other
+on look map_glasswater keypad
+  if quest:sq_rogue_blueprint>=2 open
+  say - - *A panel with eight signs. When one touches it, it sighs, as if it had been in the middle of something.*
+  end
+  label open
+  say - - *All eight signs are lit. The keypad hums a little. It seems to have enjoyed the company.*
+
+// ----- 3. Caelen holds the door ------------------------------------------------------------
+
+event blueprint_door
+on call
+  fade out 0.3
+  place npc_pim_hartley 37 11 up
+  place caelen 39 11 up
+  place jen 40 11 up
+  place ellie 36 11 up
+  place levi 41 12 up
+  place tessa 36 12 up
+  place kate 38 12 up
+  place corin 39 12 up
+  place champ 35 12 up
+  place sophie 42 11 up
+  camera 38 13 0.1
+  fade in 0.3
+  say npc_pim_hartley - It's going *down* again! My *lunch!*
+  walk npc_pim_hartley 38 10 130
+  hide npc_pim_hartley
+  say jen neutral Pim. *Pim!* The door does not stay... She has gone in.
+  walk caelen 38 10 120
+  act caelen hold_beam 1.0
+  sound hit_heavy
+  shake 0.3
+  say caelen neutral I've got it.
+  wait 0.8
+  say levi big_grin Good legs! *That's* how you do it! Want a hand?
+  say caelen neutral There's only room for one. It's quite all right. You go in, and I'll just... be here.
+  say ellie worried Is it heavy?
+  say caelen gentle_smile It's about as heavy as a pier.
+  wait 1.0
+  say ellie bright_smile We'll be quick.
+  say caelen neutral Take your time. Mind your heads.
+  quest sq_rogue_blueprint 2
+  tell Caelen holds the door. *Three* go in. The others wait with him, and hand him sandwiches.
+  hold caelen map_glasswater from_test_vault
+  goto map_test_vault door
+
+event blueprint_inside
+on enter map_test_vault
+if quest:sq_rogue_blueprint=2
+once
+  camera 20 8 1.8
+  say - - *Iron walls, thick glass, scorch marks. A sign says "Kindly do not explode in this area". Under it, in pencil, somebody has written "Sorry".*
+  camera_home 1.2
+
+event blueprint_held_door
+on look map_test_vault held_door
+if quest:sq_rogue_blueprint>=2,!quest:sq_rogue_blueprint>=4
+  if used:door_talk again
+  use door_talk
+  say caelen neutral Still here.
+  say - - *Something with bread in it comes in past his elbow. "Open wide," says Tessa's voice.*
+  end
+  label again
+  say caelen neutral No hurry. Really. It's a nice door, once you know it.
+
+event blueprint_leave_early
+on leave map_test_vault out
+if quest:sq_rogue_blueprint>=2,!quest:sq_rogue_blueprint>=4
+  say caelen neutral Is she with you? She's still in there. I can hear her saying sorry to something.
+
+// ----- 4. The shield-bot -------------------------------------------------------------------
+
+event blueprint_cart
+on step map_test_vault cart_hall
+if quest:sq_rogue_blueprint=2
+  quest sq_rogue_blueprint 3
+  call blueprint_fight
+
+event blueprint_fight_again
+on step map_test_vault cart_hall
+if quest:sq_rogue_blueprint=3
+  call blueprint_fight
+
+event blueprint_fight
+on call
+  if used:bot_seen again
+  use bot_seen
+  camera 9 20 1.0
+  say npc_pim_hartley - Nobody *move!* It's only doing its job! Its job is hitting things with a *door!*
+  say - - *Between Pim and the way out stands a brass sentry as broad as a wardrobe. It is holding up a shield, and two drones are holding up the sentry's opinion of itself.*
+  say - - *Every so often the shield comes up, and then nothing gets through at all. In between, it does.*
+  camera_home 0.6
+  label again
+  battle quest:sq_rogue_blueprint=4
+  use bot_beaten
+  quest sq_rogue_blueprint 4
+  fade out 0.3
+  place npc_pim_hartley-3 9 19 down
+  camera 9 23 0.1
+  fade in 0.3
+  say npc_pim_hartley-3 - You were *amazing!* Is anybody hurt? Not you. I mean the *bot*. I built his left knee.
+  say npc_pim_hartley-3 - The blueprint's here! And the cart's here! And the lunch is... The lunch has been here since *Monday*.
+  say - - *It is best not to describe the lunch.*
+  say npc_pim_hartley-3 - Oh! Your friend! He's still holding the *door!*
+  gather
+  camera_home 0.4
+
+// ----- 5. Take your time -------------------------------------------------------------------
+
+event blueprint_out
+on look map_test_vault held_door
+if quest:sq_rogue_blueprint=4
+  call blueprint_done
+
+event blueprint_out_door
+on leave map_test_vault out
+if quest:sq_rogue_blueprint=4
+  call blueprint_done
+
+event blueprint_done
+on call
+  fade out 0.4
+  unite
+  goto map_glasswater from_test_vault dark
+  place caelen 38 10 down
+  place ellie 36 11 right
+  place levi 41 12 up
+  place jen 40 11 left
+  place tessa 36 12 up
+  place kate 38 12 up
+  place corin 39 12 up
+  place champ 35 12 right
+  place sophie 42 11 left
+  camera 38 14 0.1
+  fade in 0.6
+  act caelen hold_beam 0.6
+  say - - *Caelen is standing exactly where they left him. He has a crumb on his chin.*
+  place npc_pim_hartley-3 38 11 down
+  walk npc_pim_hartley-3 37 12 90
+  say npc_pim_hartley-3 - Sorry! Excuse me! *Sorry!* I've got the blueprint, but the cart won't start, I've only got to...
+  say caelen gentle_smile Take your time.
+  wait 1.0
+  say levi sincere He's been holding that for the *whole fight*.
+  say caelen embarrassed It's only a door.
+  place hover_cart 39 11 down
+  act hover_cart flying 0.1
+  sound thruster
+  walk hover_cart 43 13 120
+  say npc_pim_hartley-3 - It started! It *started!* I said please!
+  walk caelen 38 11 60
+  turn test_shutter 1
+  sound pillar_fall
+  shake 0.5
+  say - - *He steps out from under it, and the shutter comes down behind him with a crash that wakes Dean Abernathy. Caelen says sorry to it.*
+  say ellie bright_smile That's twice now.
+  say caelen neutral What is?
+  say ellie blushing You. And something heavy.
+  say caelen gentle_smile I'd like to do a light thing, one of these days. A tent, perhaps.
+  say npc_pim_hartley-3 - Here! Take this! It's the spare thruster! It makes a thing go *up*, for about as long as you can say "oh no"!
+  quest sq_rogue_blueprint 5
+  say corin crooked_grin On a *ship*. Up. A ship.
+  wait 0.6
+  say corin neutral ...That'd get her over a sandbar. Dario would've sold his boots for that.
+  turn test_shutter 0
+  sound shutter
+  say jen neutral There is a button here for the shutter. It is labeled "Up".
+  tell The *Sky-Thruster* lets the Windrunner hop over dry sandbars. Wherever one lies in the way, there is now a way across.
+  gather
+  camera_home 0.6
+  hide hover_cart

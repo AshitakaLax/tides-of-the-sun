@@ -3,6 +3,8 @@ extends Node2D
 ## A map while it is being played. The scenes in scenes/maps are made by tools/maps/build_maps.gd.
 
 const TILE: int = 16
+## A way goes this many cells around before it leads through an exit.
+const DOOR_WEIGHT: float = 20.0
 const SOLID: PackedStringArray = ["person", "chest", "prop", "save", "lever"]
 
 @export var id: String = ""
@@ -18,6 +20,8 @@ const SOLID: PackedStringArray = ["person", "chest", "prop", "save", "lever"]
 @export var traps_when: String = ""
 ## Kind of weather to the conditions under which it is seen.
 @export var weather: Dictionary[String, String] = {}
+## A sound that every step makes besides its own to the conditions under which it does.
+@export var footsteps: Dictionary[String, String] = {}
 @export var cells: Vector2i
 ## One byte for each cell, row by row: 1 where the ground alone can be walked on.
 @export var open_ground: PackedByteArray
@@ -63,9 +67,17 @@ func refresh() -> void:
 		for x: int in cells.x:
 			var cell := Vector2i(x, y)
 			_way.set_point_solid(cell, not is_free(cell, true) or is_trap(cell))
+			_way.set_point_weight_scale(cell, 1.0)
+	for thing: MapThing in things:
+		if thing.kind == "exit" and thing.present:
+			for y: int in range(thing.area.position.y, thing.area.end.y):
+				for x: int in range(thing.area.position.x, thing.area.end.x):
+					if inside(Vector2i(x, y)):
+						_way.set_point_weight_scale(Vector2i(x, y), DOOR_WEIGHT)
 
 
-## The track of this place at this point of the story, or an empty text when it has its usual one.
+## The track of this place at this point of the story, or an empty text when it has its usual one. `-` is
+## silence.
 func special_music() -> String:
 	for condition: String in music_when:
 		if Conditions.met(condition):
@@ -150,7 +162,8 @@ func spawn_point(spawn: String) -> MapThing:
 	return things.filter(func(one: MapThing) -> bool: return one.kind == "spawn")[0]
 
 
-## The cells from one place to another, without the first and around the traps. Empty when there is no way.
+## The cells from one place to another, without the first, around the traps, and past the doors of others.
+## Empty when there is no way.
 func path(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 	if not inside(from) or not inside(to):
 		return []

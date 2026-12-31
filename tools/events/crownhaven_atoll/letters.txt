@@ -1,0 +1,16 @@
+
+// ----- Kate's letter home ------------------------------------------------------------------
+
+event letter_royal_harbor
+on look map_kingsreach_harbor post_box
+if jen_joined,!used:letter_royal_harbor
+  say kate thoughtful "Dear Papa Joss. Now there are nine of us. There's a prince, and he carried me by mistake. And there's a wizard, but she says she isn't, she's a scholar, that's a wizard with footnotes."
+  say kate neutral "I asked her thirty-one whys, and she did *all* of them. Is it all right if I keep her?"
+  say jen hidden_smile I have no objection. You have spelled "scholar" with a K.
+  say kate eyes_shut_laugh It's got *Kate* in it that way!
+  use letter_royal_harbor
+  say - - *Down it goes. Jen has bought the stamp. It has the King on it, looking at something slightly to the left.*
+
+event post_box_harbor
+on look map_kingsreach_harbor post_box
+  say - - *The royal post. The motto on it says "Sooner or later".*

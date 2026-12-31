@@ -68,6 +68,12 @@ class Part:
         """Lets no note ring longer than `most` beats."""
         return Part(tuple(replace(n, length=min(n.length, Fraction(most))) for n in self.notes), self.length)
 
+    def after(self, beats: int) -> Part:
+        """What is left when the first `beats` beats are cut away."""
+        left = [n for n in self.notes if n.start + n.length > beats]
+        return Part(tuple(replace(n, start=max(n.start, Fraction(beats)) - beats,
+                                  length=n.start + n.length - max(n.start, Fraction(beats))) for n in left), self.length - beats)
+
     def accents(self, grid: str, step: str = "1/2", strong: float = 1.3, weak: float = 0.8) -> Part:
         """Notes on an `x` of the repeating grid play louder, the others softer."""
         signs = grid.replace(" ", "")
@@ -212,6 +218,11 @@ class Channel:
     pan: float = 0.0  # -1 left, 1 right
     echo: float = 0.3
     melodic: bool = False  # the harmony check looks closely at these
+    # A real player: how many cents flat or sharp, how many cents a note may miss that by, and how many
+    # seconds it may come late. All 0 for a player who is exact.
+    cents: float = 0.0
+    wander: float = 0.0
+    loose: float = 0.0
 
 
 @dataclass
@@ -227,6 +238,7 @@ class Song:
     echo_time: float = 0.21
     room: float = 0.0  # seconds a room rings on; 0 plays without one
     loops: bool = True
+    cylinder: bool = False  # heard from an old wax cylinder, through a small horn
     exceptions: tuple[tuple[int, str, str], ...] = ()  # bar, channel, reason
     notes: dict[str, list[Note]] = field(default_factory=dict)
     harmony: list[Chord] = field(default_factory=list)

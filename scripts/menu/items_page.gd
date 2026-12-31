@@ -18,7 +18,7 @@ func build() -> void:
 		if GameSession.bag.count_of(id) > 0:
 			_add(rows, id, "items", Content.item(id).effect_text, about)
 	for id: String in GameSession.bag.key_items:
-		_add(rows, id, "key_items", Content.key_item(id).effect_text, about)
+		_add(rows, id, "key_items", tr("key." + id), about)
 	if rows.get_child_count() == 0:
 		rows.add_child(label(tr("menu.empty"), DIM))
 	about.custom_minimum_size.y = 26

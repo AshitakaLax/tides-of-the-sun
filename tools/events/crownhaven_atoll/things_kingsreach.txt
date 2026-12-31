@@ -1,0 +1,852 @@
+// Signs, furniture and small discoveries in Kingsreach and on the Crown Reef. Levi and Jen speak only where
+// somebody checks that they are there: the city can be seen before they join.
+
+// ----- The Royal Harbor --------------------------------------------------------------------
+
+event harbor_late_ships
+on look map_kingsreach_harbor late_ships
+if !core_crownhaven_awake
+  say - - *A board for ships. Under "Expected" there are eleven names. Under "Arrived" somebody has written "not yet" eleven times.*
+
+event harbor_late_ships_after
+on look map_kingsreach_harbor late_ships
+  say - - *The board of ships. "Arrived", "arrived", "arrived", and once "arrived, twice, do not ask".*
+
+event harbor_blue_sail
+on look map_kingsreach_harbor blue_sail
+if party:levi
+  say - - *A royal blue sail is spread out to be mended. It is for the Prince's next ship.*
+  say levi sincere My *next* one. They've already started on my next one.
+  say corin neutral That's what sails are for. You lose one, somebody sews another.
+
+event harbor_blue_sail_before
+on look map_kingsreach_harbor blue_sail
+  say - - *A royal blue sail, as large as a house, and one needle in the middle of it. Nobody knows whether there will be a ship.*
+
+event harbor_missing_flag
+on look map_kingsreach_harbor missing_flag
+if !levi_joined
+  say - - *Every ship of the atoll has a flag on this mast. One line is empty. It is clean, and somebody has oiled the pulley.*
+
+event harbor_missing_flag_after
+on look map_kingsreach_harbor missing_flag
+  say - - *On the line that was empty a pair of dry socks is flying now. Levi says that they are not his. They have crowns on.*
+
+event harbor_crane
+on look map_kingsreach_harbor crane
+if party:levi
+  say - - *The harbor crane is worked by two people in a wheel. Today there is one of them, and one man with an opinion.*
+  say levi big_grin I used to do this in the holidays!
+  say - - *The man with the opinion has gone rather quiet.*
+
+event harbor_crane_before
+on look map_kingsreach_harbor crane
+  say - - *The harbor crane is worked by two people in a wheel. Today there is one of them, and one man with an opinion.*
+
+event harbor_nets
+on look map_kingsreach_harbor net_rack
+  say - - *Nets, hung up to dry. A gull walks up and down below them, counting the fish that are not there.*
+
+event harbor_pots
+on look map_kingsreach_harbor lobster_pots
+  say - - *Lobster pots. In one of them sits a lobster who could easily get out. It has furnished the place.*
+
+event harbor_fish_board
+on look map_kingsreach_harbor fish_board
+  say - - *"Today's catch." Below it there is a drawing of a boot, with the price.*
+
+event harbor_baskets
+on look map_kingsreach_harbor fish_baskets
+  say sophie big_grin *Sophie has looked into all four baskets, one after the other. Now she looks as if she had not.*
+
+event harbor_anchor
+on look map_kingsreach_harbor anchor
+  say - - *The anchor of the first ship that ever stayed. A brass plate says, "She was only going to take on water."*
+
+event harbor_bench
+on look map_kingsreach_harbor bench
+  say - - *"Reserved for people who are waiting for somebody," says the bench. It is worn smooth.*
+
+event harbor_ropes
+on look map_kingsreach_harbor rope_1
+  say corin crooked_grin Look at that. Coiled to the *left*, every one. You could eat off this harbor. It makes me nervous.
+
+event harbor_gangway
+on look map_kingsreach_harbor gangway
+  ask - - *The gangway of the Windrunner. It bounces a little, like somebody who is glad to see one.*
+  option aboard Go aboard
+  option stay Stay ashore
+  label aboard
+  sound step_wood
+  goto map_windrunner_deck from_berth
+  end
+  label stay
+
+event harbor_empty_berth
+on look map_kingsreach_harbor empty_berth
+if !varek_named
+  say - - *A berth between four posts, and nothing in it but clean water. In the whole crowded harbor nobody has tied up here.*
+
+event harbor_empty_berth_after
+on look map_kingsreach_harbor empty_berth
+  say - - *The berth is empty. Now one knows who used to lie here, and that somebody has swept it every week for seventeen years.*
+
+event harbor_berth_board
+on look map_kingsreach_harbor berth_board
+if !varek_named
+  say - - *A board with the name of a ship, the* Far Light*. The paint has been kept fresh, and there is a new flower stuck behind it.*
+  say ellie neutral Somebody's waiting for her.
+
+event harbor_berth_board_after
+on look map_kingsreach_harbor berth_board
+  say - - *The* Far Light*. That was his ship. Today's flower is a blue one, and it is still wet.*
+  say caelen neutral The King can't get down those steps any more. So somebody else must bring them.
+  say ellie neutral Or somebody carries him.
+
+event harbor_berth_smell
+on step map_kingsreach_harbor berth_smell
+once
+  act champ sniff_trail 1.0
+  say champ alert_ears *Champ stops at the edge of the empty berth and puts his nose over it. Something is down there that is not water.*
+  use berth_scent
+  say - - *Below the edge there is a ledge that one only sees when somebody points at it with his whole dog.*
+
+event harbor_landing_stair
+on look map_kingsreach_harbor landing_stair
+  say - - *The stair where he came ashore. Somebody has already painted "HERE" on it.*
+
+event harbor_rowboat
+on look map_kingsreach_harbor levis_rowboat
+  say - - *One rowboat, one cracked oar, and a bench with a hollow in it. She carried him for eleven miles. She is called* Mind Your Head*.*
+
+event harbor_gate
+on look map_kingsreach_harbor reef_gate
+  say - - *A little gate in front of the way to the reef. "Closed until further notice. We are sorry. There is a crab."*
+
+// ----- The city ----------------------------------------------------------------------------
+
+event city_palace_door
+on look map_kingsreach palace_door
+  say - - *The door of the palace has no lock. In two hundred years nobody has asked for one.*
+
+event city_nose
+on look map_kingsreach worn_nose
+  say - - *A king of stone. He has gone dark with the weather, all but his nose. It brings luck, and it shines like a doorknob.*
+
+event city_statue_queen
+on look map_kingsreach statue_queen
+  say - - *A queen of stone, with a ledger. Nobody has ever dared to touch *her* nose.*
+
+event city_bandstand
+on look map_kingsreach bandstand
+if !core_crownhaven_awake
+  say - - *The bandstand. The notes on the stands have been open at the same page for a long time.*
+
+event city_bandstand_after
+on look map_kingsreach bandstand
+  say - - *The bandstand. On the first page of the music somebody has written, "All together this time."*
+
+event city_fountain
+on look map_kingsreach fountain
+  say - - *A brass fish with a crown on. It looks surprised, and it has been spitting for a hundred years.*
+
+event city_topiary
+on look map_kingsreach topiary_anchor
+  say - - *A bush, cut in the shape of an anchor. It has a ribbon round it. Second prize.*
+
+event city_sundial
+on look map_kingsreach sundial
+  say - - *The sundial has been an hour late ever since the museum got its dome. The city sets its lunch by it.*
+
+event city_crest_bed
+on look map_kingsreach crest_bed
+  say - - *The crowned anchor of Crownhaven, in blue and yellow flowers. A bee is working on the left fluke.*
+
+event city_petition_desk
+on look map_kingsreach petition_desk
+if !core_crownhaven_awake
+  say - - *Petitions, in a neat pile. "I ask for nothing," says the top one. So does the next.*
+
+event city_petition_desk_after
+on look map_kingsreach petition_desk
+  say - - *Petitions. "The bell rings too early." "The bell rings too late." They have been pinned together, with love.*
+
+event city_museum
+on look map_kingsreach museum
+  say - - *The Royal Museum. "Open," says the sign, and below it, in smaller letters, "in principle".*
+
+event city_counter
+on look map_kingsreach counter
+  say - - *Ribbon, scissors, and a bunch of tulips on its own at the end. "Not for sale," says its label. "We are not speaking."*
+
+event city_flower_board
+on look map_kingsreach flower_board
+  say - - *"Rose: I love you. Lily: I am sorry. Thistle: I am not sorry. Fern:" The last line has been crossed out, twice.*
+
+event city_flower_cart
+on look map_kingsreach flower_cart
+  say kate neutral *Kate has read every label on the cart aloud, quite slowly. The flowers ought to know their names.*
+
+event city_cuirass
+on look map_kingsreach cuirass
+  say - - *A cuirass in the window. It has been polished so often that it is a size smaller than it was.*
+
+event city_chess
+on look map_kingsreach chess_table
+if !core_crownhaven_awake
+  say - - *A game of chess, three weeks old. Neither side has moved. Neither side has minded.*
+
+event city_chess_after
+on look map_kingsreach chess_table
+  say - - *The game goes on. White is losing, slowly, and has ordered another coffee.*
+
+event city_sailor
+on look map_kingsreach statue_sailor
+  say - - *A sailor of stone, one hand above his eyes. "To everybody who looked out for us," it says. He faces the city, and not the sea.*
+
+event city_notices
+on look map_kingsreach notice_pillar
+if !core_crownhaven_awake
+  say - - *Notices, pasted over notices. The newest one says, "Nothing is happening." It has been signed.*
+
+event city_notices_after
+on look map_kingsreach notice_pillar
+  say - - *"Lost: one parrot." "Found: one parrot." "Lost again." "Would the parrot please make up its mind."*
+
+event city_inn_sign
+on look map_kingsreach inn_sign
+  say - - *Two crossed anchors. The house has been burned, flooded and rebuilt around them, and nobody has ever dared to take them down.*
+
+event city_chandlery
+on look map_kingsreach chandlery
+  say - - *Rope, tar, lamps, and a parrot. "The parrot is not for sale," says a sign. "The parrot wrote this," says another one.*
+
+event city_donkey
+on look map_kingsreach donkey
+  say - - *The donkey owns the ground floor. He has the papers. That is why the front door is on the first.*
+
+event city_cat_dishes
+on look map_kingsreach cat_dishes
+  say - - *Three dishes and a saucer. Officially they belong to nobody. They are washed every day by a hand in a white glove.*
+
+event city_candles
+on look map_kingsreach candles
+  say - - *Candles, all the way up the stair. They are the good ones. Every house has lent its own.*
+
+event city_buckets
+on look map_kingsreach buckets_a
+  say - - *A bucket stands below a pipe that used to go uphill. When it is full, somebody carries it up.*
+
+event city_marmalade
+on look map_kingsreach marmalade
+if !core_crownhaven_awake
+  say - - *A large orange cat is washing. She is the only one in the city who has not changed at all.*
+  say champ worried *Champ sits down, and looks the other way. He has manners.*
+
+event city_marmalade_after
+on look map_kingsreach marmalade
+  say - - *Marmalade is asleep. She had a busy three weeks. She slept through all of them.*
+
+event city_garden_gate
+on look map_kingsreach cafe_1
+  say - - *A table, two chairs, and a bill from the spring. Somebody has paid it, and has left a biscuit.*
+
+event city_save
+on look map_kingsreach stair_step
+  say - - *The eighth step is a little wider than the others. Everybody sits down on it once. Then they say that they were not tired.*
+  save
+
+// ----- The trams ---------------------------------------------------------------------------
+
+event tram_kingsreach_stuck
+on look map_kingsreach tram_stop
+if !core_crownhaven_lent
+  say - - *The clock of the tram stop is right. The timetable is not. The fare has been crossed out nine times.*
+
+event tram_kingsreach
+on look map_kingsreach tram_stop
+  ask - - *The tram hums, a hand's breadth above its rail. "Glasswater, please," says a lady to it. It has no driver. She is only being polite.*
+  option go Ride to Glasswater
+  option stay Stay in Kingsreach
+  label go
+  sound tram
+  goto map_glasswater from_tram
+  end
+  label stay
+
+event tram_glasswater_stuck
+on look map_glasswater tram_stop
+if !core_crownhaven_lent
+  say - - *A timetable. It has been corrected twice, in two colors, by two people who do not agree about Tuesdays.*
+
+event tram_glasswater_night
+on look map_glasswater tram_stop
+if red_night
+  say - - *The last tram has gone. "The next one," says the board, "is tomorrow's first. We think that this is rather elegant."*
+
+event tram_glasswater
+on look map_glasswater tram_stop
+  ask - - *The tram hums, a hand's breadth above its rail. Somebody has written "WHY DOES IT?" on its door in chalk, and somebody else, "BECAUSE."*
+  option go Ride to Kingsreach
+  option stay Stay in Glasswater
+  label go
+  sound tram
+  goto map_kingsreach from_tram
+  end
+  label stay
+
+event tram_bench
+on look map_glasswater tram_bench
+  say - - *A bench below a glass roof. On it lie one glove, three pencils and somebody's thesis. Everybody has always been about to come back for them.*
+  save
+
+// ----- The throne room ---------------------------------------------------------------------
+
+event throne_chairs
+on look map_throne_room chairs
+  say - - *Two kitchen chairs. One of them has a cushion. "We had thrones," the Queen says when people ask. "One couldn't sit on them."*
+
+event throne_petitions
+on look map_throne_room petitions
+  say - - *Petitions, by the pound. Between two of them somebody has pressed a flower.*
+
+event throne_rooms_door
+on look map_throne_room rooms_door
+  say - - *The door to the family's own rooms. "Knock," it says. "No, louder. He is reading."*
+
+event throne_portrait_king
+on look map_throne_room portrait_king
+  say - - *A king with a very long white beard. The painter has put a mouse into it. The King found out only at the unveiling.*
+
+event throne_portrait_admiral
+on look map_throne_room portrait_admiral
+  say - - *An admiral and a parrot. The plate gives the parrot's rank as well. It was higher.*
+
+event throne_portrait_boy
+on look map_throne_room portrait_boy
+  say - - *A boy of six, and a crown that has come to rest on his ears. "He grew," says the plate.*
+
+event throne_portrait_digger
+on look map_throne_room portrait_digger
+  say - - *A queen with a spade over her shoulder. She dug the harbor. Not *had* it dug. Dug it.*
+
+event throne_frame_gap
+on look map_throne_room frame_gap
+if !used:queens_label
+  say - - *A lighter place on the wall, as large as a portrait. The nail is still there. The label below it has been turned round.*
+
+event throne_frame_label
+on look map_throne_room frame_label
+  say - - *The empty place on the wall has a label again, in the Queen's writing. "Captain Varek, for courage."*
+
+event throne_core
+on look map_throne_room core_stand_empty
+if core_crownhaven_lent
+  say - - *An iron stand. A card leans on it, in a shaky hand. "Lent," it says. "Not lost."*
+
+event throne_core_before
+on look map_throne_room core_stand_empty
+  say - - *An iron stand with nothing on it. Everything else in the room has been arranged so that one does not notice.*
+
+event throne_pillar_cracked
+on look map_throne_room throne_pillar
+if !levi_joined
+  say - - *A pillar with a crack in it. A chalk line shows how long the crack was last week, and another one how long it is now.*
+  say caelen neutral I think that we ought to talk quietly near this one.
+
+event throne_pillar_down
+on look map_throne_room throne_pillar
+if !core_crownhaven_lent
+  say - - *It is a good deal easier to dust like this.*
+
+event throne_pillar_braced
+on look map_throne_room throne_pillar
+  say - - *The pillar stands again, inside a corset of beams. Somebody has drawn round a pair of hands on it. The hands are very large.*
+
+event throne_writing_table
+on look map_throne_room writing_table
+if party:jen
+  say - - *Eight months of writing. "To His Majesty, for the ninth time."*
+  say jen neutral I shall leave that one here. It is a good letter. It only took a pillar to get it read.
+
+event throne_writing_table_before
+on look map_throne_room writing_table
+  say - - *A small table at the side, full of papers, all of them in the same narrow hand. "To His Majesty, for the ninth time," says the first.*
+
+event throne_urns
+on look map_throne_room urns
+  say - - *An urn as tall as Ellie. It is full of umbrellas, and of one fishing rod.*
+
+event throne_lamps
+on look map_throne_room stand_lamps
+if !core_crownhaven_awake
+  say - - *A crystal lamp without any light. Somebody has hung a storm lantern on it, and then another one.*
+
+event throne_lamps_after
+on look map_throne_room stand_lamps
+  say - - *The crystal lamp hums a little. If one stands close to it, one would like to hum too.*
+
+event throne_bench
+on look map_throne_room marble_bench
+  say - - *A marble bench for ambassadors. It is ice cold. It was the old King's idea, and the visits have been shorter ever since.*
+
+event throne_turns
+on look map_throne_room turns_board
+  say - - *A blackboard. "Mornings: he. Afternoons: I. If both of us stop, ring the bell and stand on a chair." It is the Queen's writing.*
+
+event throne_bucket
+on look map_throne_room leak_bucket
+if party:levi
+  say - - *A bucket stands below a hole in the roof. On it somebody has painted PRINCE. That is only the maker's name, but Levi has been looking at it for some time.*
+
+event throne_bucket_before
+on look map_throne_room leak_bucket
+  say - - *A bucket stands below a hole in the roof. A drop falls into it. It is rather a grand sound, in here.*
+
+event throne_trees
+on look map_throne_room bay_trees
+  say - - *A bay tree in a tub, cut round. The kitchen has been at it from the back.*
+
+event throne_hats
+on look map_throne_room hat_stand
+  say - - *Hats. One is a crown. It has been hung up by somebody who came home and was tired.*
+
+event throne_clock
+on look map_throne_room tall_clock
+if !core_crownhaven_awake
+  say - - *The tall clock is going. It is almost the only thing here that is.*
+
+event throne_clock_after
+on look map_throne_room tall_clock
+  say - - *The tall clock strikes, and then it strikes again, because that was so nice.*
+
+// ----- The royal rooms ---------------------------------------------------------------------
+
+event rooms_letters
+on look map_royal_rooms letters
+  say - - *A year of letters, in a blue ribbon. Each of them has been opened very carefully. The bundle for June lies on top, untied.*
+
+event rooms_window
+on look map_royal_rooms window
+  say - - *The bougainvillea has come in at the window. It was asked to leave, and it was then given a string to climb on.*
+
+event rooms_family
+on look map_royal_rooms family_portrait
+if party:levi
+  say - - *The royal family, in their best clothes. The smallest one is flexing.*
+  say levi flustered I was *four*.
+  say tessa huge_grin You were *ready*.
+
+event rooms_family_before
+on look map_royal_rooms family_portrait
+  say - - *The royal family, in their best clothes. The smallest one is flexing.*
+
+event rooms_spectacles
+on look map_royal_rooms spectacles
+  say - - *Seven hooks for seven pairs of spectacles. One pair is here. The other six are where he last put them down.*
+
+event rooms_toy_boat
+on look map_royal_rooms toy_boat
+if party:levi
+  say - - *A toy boat. On its bow it says LEVI, with the L the wrong way round.*
+  say jen hidden_smile "Jevi." How very distinguished.
+  say levi flustered The *paint* slipped.
+
+event rooms_toy_boat_before
+on look map_royal_rooms toy_boat
+  say - - *A toy boat. On its bow somebody has painted a name, with one letter the wrong way round. It has been dusted this morning.*
+
+event rooms_ledger
+on look map_royal_rooms ledger_desk
+  say - - *The Queen's ledger. "Repairs to the roof: 400. Repairs to the pillar: 900. Boiled lobster: priceless."*
+
+event rooms_lamp
+on look map_royal_rooms reading_lamp
+  say - - *A reading lamp. Its string has a knot in it, so that one can find it without one's spectacles.*
+
+event rooms_books
+on look map_royal_rooms book_pile
+  say - - *Books, as high as one can reach from a chair. The bookmarks are petitions.*
+
+event rooms_his_chair
+on look map_royal_rooms armchair_his
+  say - - *His armchair. It leans a little to the left, to where hers used to stand.*
+
+event rooms_her_chair
+on look map_royal_rooms armchair_hers
+  say - - *Her armchair. The cushion says "Later". She embroidered it herself, on a bad day.*
+
+event rooms_queens_chair
+on look map_royal_rooms queens_chair
+  say - - *A chair, close to a very thin wall. It is an excellent place for not hearing things.*
+
+event rooms_footstool
+on look map_royal_rooms footstool
+  say sophie calm *Sophie looks at the footstool, and the footstool looks a little like Sophie. They agree to say no more about it.*
+
+event rooms_knitting
+on look map_royal_rooms knitting
+  say - - *Somebody is knitting a scarf. It has been getting longer for a year. It would go round a prince about six times.*
+
+event rooms_hearth
+on look map_royal_rooms hearth
+  say - - *A small fire. On the mantelpiece stand two mugs, "HIS" and "ALSO HIS, BUT I USE IT".*
+
+event rooms_phonograph
+on look map_royal_rooms phonograph
+if sq_kings_lost_shanty_done
+  say - - *The phonograph with the ninth cylinder on it. The needle has been changed. Next to it stands a bowl without any sugar in it.*
+
+event rooms_phonograph_before
+on look map_royal_rooms phonograph
+  say - - *A phonograph with a rusty horn. There is nothing on it. All the same it is dusted every day.*
+
+event rooms_tea
+on look map_royal_rooms tea
+  say - - *Tea for two. One of the cups has been waiting longer than the other one.*
+
+event rooms_clock
+on look map_royal_rooms tall_clock
+  say - - *A clock with a moon on it. The moon is smiling, a little crookedly. A prince once mended it.*
+
+event rooms_flowers
+on look map_royal_rooms flowers
+  say - - *Fresh flowers, from Hugh's. On the card it says, "For forty years. I know that it's on Friday. Everybody knows."*
+
+event rooms_map
+on look map_royal_rooms voyage_map
+if party:levi
+  say - - *A map with pins in it, one for every letter, and a red thread from pin to pin. Beside the last pin stands a question mark.*
+  say levi sincere That's my year. That's... all of it. They had it on the *wall*.
+
+event rooms_map_before
+on look map_royal_rooms voyage_map
+  say - - *A map with pins in it, and a red thread from pin to pin, across half the archipelago. Beside the last pin stands a question mark.*
+
+// ----- The Royal Museum --------------------------------------------------------------------
+
+event museum_gallery_door
+on look map_royal_museum gallery_door
+  say - - *The door to the galleries is locked. Behind it something is going round and round. "PLEASE DO NOT TOUCH," it says, on every round.*
+
+event museum_archive_door
+on look map_royal_museum archive_door
+  say - - *The sound archive is locked. "It will open when everybody has calmed down," says a sign. It means the drones.*
+
+event museum_tapestry
+on look map_royal_museum tapestry
+  say - - *A tapestry. A man brings a stone, a woman brings a lens, and between them stands a fish, who is worried.*
+  say - - *"The founding of the two cities," says the plate. "The fish was there as well."*
+
+event museum_largest
+on look map_royal_museum largest_display
+if party:levi
+  if used:largest_seen lift
+  use largest_seen
+  say - - *The largest display of the museum: a bath tub, rigged as a ship. King Alaric the Second crossed the lagoon in it. It was a bet.*
+  say - - *Behind it something glints.*
+  label lift
+  ask levi neutral It's only a bath. I could just... put it over there. For a moment.
+  option yes Go on
+  option no Better not
+  label yes
+  effect heavy_lift 9 16
+  sound stone_lift
+  shake 0.4
+  fade out 0.3
+  use largest_display
+  fade in 0.3
+  say - - *He puts it down on the other side of the hall. It rocks a little. For a moment it is at sea again.*
+  end
+  label no
+
+event museum_largest_before
+on look map_royal_museum largest_display
+  say - - *The largest display of the museum: a bath tub, rigged as a ship. King Alaric the Second crossed the lagoon in it. It was a bet.*
+
+event museum_largest_moved
+on look map_royal_museum largest_display_moved
+  say - - *The bath tub has a much better light here. Pell has already changed the plan of the museum.*
+
+event museum_counter
+on look map_royal_museum counter
+  say - - *"One mark, or a good reason." Most of the visitors seem to have had a good reason.*
+
+event museum_guest_book
+on look map_royal_museum guest_book
+  say - - *The guest book. "Very old. Very good. The bath was the best." It is signed "Seraphine R., aged nine."*
+
+event museum_postcards
+on look map_royal_museum postcards
+  say - - *Postcards of the museum, of the museum by night, and of Pell, who did not know that he was being painted.*
+
+event museum_bench
+on look map_royal_museum marble_bench
+  say - - *A bench. "Not an exhibit," says a sign. Another sign has been added below: "Any more."*
+
+event museum_staff_only
+on look map_royal_museum staff_only
+  say - - *"STAFF ONLY." There are two pairs of slippers behind it, and a pillow.*
+
+event museum_bottle_giant
+on look map_royal_museum bottle_giant
+  say - - *A ship in a bottle. The bottle is as large as a cow. The ship inside it is called* How*.*
+
+event museum_bottles
+on look map_royal_museum bottles
+  say - - *Forty years of evenings, in forty bottles. The first ships are a little crooked. The last one has a sailor on it who is building a ship in a bottle.*
+
+event museum_bottle_plan
+on look map_royal_museum bottle_plan
+  say - - *"How to get a ship into a bottle, in four steps." Step three is only a drawing of a man with his head in his hands.*
+
+event museum_crown_chart
+on look map_royal_museum crown_chart
+  say - - *A chart of the heads of all the kings, with their sizes. They have grown smaller. "The crowns," somebody has noted, "have not."*
+
+event museum_old_thrones
+on look map_royal_museum old_thrones
+  say - - *The two old thrones, all gold. A card says, "Please sit down, if you must. You will see what we mean."*
+
+event museum_busts
+on look map_royal_museum busts
+  say - - *Three marble heads, with crowns that do not fit. One crown is on top, one on an ear, and one on the nose. It is the nose that looks most like a king.*
+
+event museum_flyer_plan
+on look map_royal_museum flyer_plan
+  say - - *The plan of a flying machine. It has everything: wings, a propeller, a seat, and an arrow that says "up".*
+
+event museum_flyer_kite
+on look map_royal_museum flyer_kite
+  say - - *A kite as wide as a sail. One shoe hangs on its tail. The other one was never found.*
+
+event museum_flyer_wings
+on look map_royal_museum flyer_wings
+  say - - *A pair of wings made of sailcloth. "Has flown once," says the plate, and then, because this is an honest museum, "down".*
+
+event museum_flyer_chair
+on look map_royal_museum flyer_chair
+  say - - *An armchair with five umbrellas. "The inventor was not hurt," says the plate. "The greenhouse was."*
+
+event museum_safe
+on look map_royal_museum case_1a_safe
+  say - - *A little glass ship, four hundred years old. It is standing safe and sound on its red cloth. It does not know how close that was.*
+
+event museum_shelves
+on look map_royal_museum archive_shelves
+  say - - *Hundreds of cylinders, each in a cardboard tube. "Speech." "Speech." "Speech." "Weather, with speech."*
+
+event museum_listening_chair
+on look map_royal_museum listening_chair
+  say - - *A chair with brass horns at the height of the ears. In the seat there is a hollow of the size of a queen.*
+
+event museum_index
+on look map_royal_museum index_drawers
+if party:jen
+  say jen neutral My catalog. I was sixteen. I would sort it quite differently today. By *color*.
+
+event museum_index_other
+on look map_royal_museum index_drawers
+  say - - *Little drawers, full of cards. All of them say "Speech".*
+
+// ----- The Crossed Anchors -----------------------------------------------------------------
+
+event inn_pans
+on look map_anchor_inn pans
+  say - - *Pans, from very large to very small. Each has a name under it, like a ship. The largest is called* Consequences*.*
+
+event inn_anchors
+on look map_anchor_inn crossed_anchors
+  say - - *The two anchors go right through the wall, and out again on the other side. The inn was built around them.*
+
+event inn_ships
+on look map_anchor_inn ship_names
+  say - - *Four names, burned into the wood:* Tern, Old Kit, Marigold, Lark*. A little lamp is lit below each of them.*
+  say - - *Dame Orla cooked on all four. She lights them every evening, before she lights the stove.*
+
+event inn_bell
+on look map_anchor_inn bell
+  say - - *A ship's bell. "Ring for breakfast," it says. "Ring twice for the truth."*
+
+event inn_truth
+on look map_anchor_inn truth_board
+  say - - *The menu. EGGS. TOAST. TRUTH. There is a tick beside each of them, every day. It is a set breakfast.*
+
+event inn_coats
+on look map_anchor_inn coats
+  say - - *Coats, left behind by people who sailed when it was warm. One of them belongs to a child. It has been let out twice, just in case.*
+
+event inn_stove
+on look map_anchor_inn stove
+  say - - *A stove that came from a ship. When the pot boils it leans to one side, out of habit.*
+
+event inn_counter
+on look map_anchor_inn counter
+  say - - *The counter is a hatch cover. If one bends down, one can still read NOT TO BE OPENED AT SEA.*
+
+event inn_beds
+on look map_anchor_inn beds
+  say - - *Berths, one above the other. The upper one has a net, for people who still dream that there are waves.*
+
+event inn_sea_chest
+on look map_anchor_inn sea_chest
+  say - - *A sea chest without a lock. "If you need it, take it," says a note. "If you have two, leave one."*
+
+event inn_breakfast
+on look map_anchor_inn breakfast
+  say - - *A breakfast for four. Somebody has eaten the toast and left the truth.*
+
+event inn_stools
+on look map_anchor_inn stools
+  say - - *Stools, screwed to the floor. This is an inn on dry land. Nobody has dared to ask.*
+
+event inn_flowers
+on look map_anchor_inn flowers
+  say - - *Flowers in a frying pan. Dame Orla does not see what is funny about it.*
+
+// ----- The Royal Outfitters ----------------------------------------------------------------
+
+event outfitters_plumes
+on look map_royal_outfitters plumes
+  say - - *Plumes for helmets, in every color. The magenta ones have sold best. Nobody in the guard admits to having chosen them.*
+
+event outfitters_ribbons
+on look map_royal_outfitters ribbons
+  say - - *Ribbons, and among them, on a hook of its own, one breastplate. It has a bow on it. It looks happy there.*
+
+event outfitters_hooks
+on look map_royal_outfitters hooks
+  say - - *Boat hooks, with bows on. "Gift service," says a card.*
+
+event outfitters_banner
+on look map_royal_outfitters banner
+  say - - *"By appointment to the Prince." Below it there is a very small sign: "He has not been in."*
+
+event outfitters_counter
+on look map_royal_outfitters counter
+  say - - *Measuring tape, chalk, pins, and a small hammer for the difficult customers. It is for their armor. Probably.*
+
+event outfitters_armor
+on look map_royal_outfitters armor
+  say - - *A suit of armor with a scarf. "It was cold in the window," says the ticket.*
+
+event outfitters_table
+on look map_royal_outfitters tailor_table
+  say - - *A coat for a very broad person, half finished. The pattern is marked "PRINCE, AGAIN".*
+
+event outfitters_dog
+on look map_royal_outfitters dog_mannequin
+  say - - *A dog made of wood, in a cape. Champ has said hello to it twice. He is worried about it.*
+
+event outfitters_mirror
+on look map_royal_outfitters mirror
+  say - - *A tall mirror. It is a kind one. Everybody in it stands up a little straighter.*
+
+event outfitters_screen
+on look map_royal_outfitters changing_screen
+  say - - *A folding screen. Below it one can see two iron feet. They have been standing there for some time, and they would like a larger size.*
+
+// ----- The Crown Reef ----------------------------------------------------------------------
+
+event reef_shoes
+on look map_crown_reef two_pairs_of_shoes
+  say - - *Two pairs of shoes stand on the last step, one large and one small. The people who belong to them cannot be far away.*
+
+event reef_sign
+on look map_crown_reef reef_sign
+  say - - *"Crown Reef. Blue flags lead out, pink flags lead you astray. Please do not tease the stalkers. They were here first."*
+
+event reef_clam
+on look map_crown_reef giant_clam
+  say - - *A giant clam. It opens a little, looks at everybody, and shuts again. It was in the middle of something.*
+
+event reef_anemone
+on look map_crown_reef anemone_1
+  say tessa neutral It's *waving*. That's not a plant, that's a *hello!*
+
+event reef_brain
+on look map_crown_reef brain_1
+  say kate neutral That's brain coral. It takes a hundred years to get this big, and it hasn't had one idea yet.
+
+event reef_lamp
+on look map_crown_reef sea_lamp
+  say - - *A lamp on a pole in the sea, so that nobody loses the way home. It is dark.*
+
+event reef_lamp_lit
+on look map_crown_reef sea_lamp_lit
+  say - - *The lamp in the sea is burning again. Every fish in the neighborhood has come, and is standing in the light as if there were music.*
+
+event reef_rain_pool
+on look map_crown_reef rain_pool
+  say - - *A pool in a rock, with a reef of its own in it: one coral, one shrimp, and one fish who thinks that it is large.*
+
+event reef_buoy
+on look map_crown_reef bell_buoy_look
+  say - - *A buoy with a bell on it. It rings whenever it likes. It seems to like it a good deal.*
+
+event reef_parasol
+on look map_crown_reef parasol
+  say - - *A parasol, a blanket, and a book, open and face down. "The Last Voyage of Lord Peregrine." Somebody wants to know how it ends.*
+
+event reef_sandcastle
+on look map_crown_reef sandcastle
+if party:levi
+  say - - *A sandcastle, with four towers and a very good moat.*
+  say levi flustered I had some time. After the wreck. I had a whole *evening*.
+
+event reef_sandcastle_before
+on look map_crown_reef sandcastle
+  say - - *A sandcastle, with four towers and a very good moat.*
+
+event reef_blue_hole
+on look map_crown_reef blue_hole
+  say - - *Here the reef stops, and there is only blue. Far down a ray goes round and round, as slowly as a clock.*
+  say ellie neutral It doesn't look deep. It looks *open*.
+
+event reef_big_anchor
+on look map_crown_reef big_anchor
+  say - - *An anchor, taller than Caelen. A coral has started on one arm. It is making it into a very good chair.*
+
+event reef_wreck_ribs
+on look map_crown_reef wreck_ribs
+  say - - *The ribs of a ship. Small striped fish go in and out between them as if there had always been a door there.*
+
+event reef_wreck_bow
+on look map_crown_reef wreck_bow
+  say - - *The bow of the* Seraphine*. The reef-stalkers took her for a very large rival. She broke in two so slowly that all thirty found their shoes.*
+  say levi sincere My mother says that it's bad luck to name a ship after somebody who's always right.
+
+event reef_wreck_stern
+on look map_crown_reef wreck_stern
+  say - - *The stern, with the Prince's cabin. There is still a mug on the shelf. It has not moved.*
+  say corin neutral She was a good ship. She got everybody off. You can't ask more of one.
+
+event reef_wreck_mast
+on look map_crown_reef wreck_mast
+  say - - *The mast leans on nothing in particular. On the top of it lives a gull, who has the best address on the reef.*
+
+event reef_torn_sail
+on look map_crown_reef torn_sail
+  say - - *A royal blue sail, with the crowned anchor on it. It is torn from one side to the other. The wind still tries it on.*
+
+event reef_ship_wheel
+on look map_crown_reef ship_wheel
+  say levi sincere I held on to this for as long as there was anything to steer. After that I held on to it for a bit longer.
+  say caelen neutral That's usually the part that counts.
+
+event reef_knots
+on look map_crown_reef thirty_knots
+  say - - *A long rope, laid out on the sand. It has thirty knots in it.*
+  say levi sincere I counted them ashore. In the dark, by hand. One knot for each. I did it twice.
+  say - - *Nobody says anything. Sophie leans on him, with all of her weight.*
+
+event reef_sea_chest
+on look map_crown_reef ch_ch_01
+if party:levi
+  say - - *A sea chest with the royal arms, washed in between the two halves of the ship.*
+  say levi neutral That's the crew's pay. I've been worrying about it for weeks. Let *me*. I'd like to carry this one.
+  effect heavy_lift 41 33
+  sound stone_lift
+  open ch_ch_01
+  say levi big_grin The palace paid them long ago. My mother would've sold the roof first. So it's ours. For soup.
+  say jen neutral Most of our budget seems to be soup.

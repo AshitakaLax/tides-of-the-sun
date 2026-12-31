@@ -76,6 +76,24 @@ msgstr "Keeper with a broom"
 msgid "speaker.villager_m"
 msgstr "Gardener"
 
+msgid "speaker.villager_n"
+msgstr "Palace guard"
+
+msgid "speaker.villager_o"
+msgstr "Boat hand"
+
+msgid "speaker.villager_p"
+msgstr "Tuba player"
+
+msgid "speaker.villager_q"
+msgstr "Lady with a basket"
+
+msgid "speaker.villager_r"
+msgstr "Researcher"
+
+msgid "speaker.villager_s"
+msgstr "Tinkerer"
+
 msgid "speaker.raptor_mother"
 msgstr "Mother"
 
@@ -312,6 +330,102 @@ msgstr "After you!"
 
 msgid "battle.burst"
 msgstr "{name}!"
+
+msgid "battle.boost.brindle_blur"
+msgstr "A brindle blur!"
+
+msgid "battle.boost.iron_hide"
+msgstr "Defense up!"
+
+msgid "battle.boost.over_here"
+msgstr "Over here!"
+
+msgid "battle.boost.show_off"
+msgstr "Look at me!"
+
+msgid "battle.boost.read_weakness"
+msgstr "Found it!"
+
+msgid "battle.counter"
+msgstr "Too slow!"
+
+msgid "battle.scanned"
+msgstr "Scanned!"
+
+msgid "battle.guarded"
+msgstr "Guarded"
+
+msgid "battle.drain"
+msgstr "-{count} MP"
+
+msgid "battle.known"
+msgstr "{name}: {hp} HP. Weak to {weak}."
+
+msgid "battle.known_no_weakness"
+msgstr "{name}: {hp} HP. No weakness."
+
+msgid "battle.move.shield_bot"
+msgstr "Shield Up"
+
+msgid "battle.boss_warden_prime.lamp"
+msgstr "Searchlight"
+
+msgid "battle.boss_warden_prime.sweep"
+msgstr "Clear the Area"
+
+msgid "battle.boss_warden_prime.mark"
+msgstr "Identify"
+
+msgid "battle.boss_warden_prime.beam"
+msgstr "Remove Intruder"
+
+msgid "battle.boss_warden_prime.call"
+msgstr "Request Assistance"
+
+msgid "battle.boss_warden_prime.marks"
+msgstr "INTRUDER: {name}. For your safety, hold still."
+
+msgid "battle.boss_warden_prime.loses_sight"
+msgstr "The lamp loses sight of {name}."
+
+msgid "battle.boss_warden_prime.phase_2"
+msgstr "The shutters flare red. Light gets in now, and blows slide off."
+
+msgid "battle.boss_warden_prime.phase_3"
+msgstr "The shutters clap shut and open. They will keep changing!"
+
+msgid "battle.boss_warden_prime.turns_red"
+msgstr "Red shutters: light gets in!"
+
+msgid "battle.boss_warden_prime.turns_blue"
+msgstr "Blue shutters: hit it hard!"
+
+msgid "battle.boss_warden_prime.calls"
+msgstr "ASSISTANCE REQUIRED. PLEASE REMAIN CALM."
+
+msgid "element.physical"
+msgstr "blows"
+
+msgid "element.water"
+msgstr "water"
+
+msgid "element.nature"
+msgstr "nature"
+
+msgid "element.wind"
+msgstr "wind"
+
+msgid "element.light"
+msgstr "light"
+
+msgid "element.static"
+msgstr "static"
+
+msgid "element.time"
+msgstr "time"
+
+msgid "element.fire"
+msgstr "fire"
 
 msgid "level.learned"
 msgstr "{name} learned {ability}!"
@@ -655,6 +769,54 @@ msgstr "Walk the raptors home to the Mossy Valley. Do not run, or they wander of
 msgid "goal.sq_dino_sitting_duty.4"
 msgstr "Somebody large is standing behind you in the Mossy Valley. Say hello."
 
+msgid "goal.before.b13"
+msgstr "The wind is not good yet. Look around in Kingsreach and Glasswater, and take beds at The Warm Beaker when you want to sail on."
+
+msgid "goal.sq_kings_lost_shanty.0"
+msgstr "The King has something to whisper to you, in the Royal Rooms."
+
+msgid "goal.sq_kings_lost_shanty.1"
+msgstr "Quiet the drones in the three galleries of the Royal Museum. Levi can carry the glass cases out of the way first."
+
+msgid "goal.sq_kings_lost_shanty.2"
+msgstr "Find the King's cylinder among the twelve in the sound archive. Stand close and listen: eleven of them are speeches."
+
+msgid "goal.sq_kings_lost_shanty.3"
+msgstr "It is nearly evening. Levi wants to show Jen something in the palace garden, by the bandstand."
+
+msgid "goal.sq_kings_lost_shanty.4"
+msgstr "Take the cylinder back to the King in the Royal Rooms. Quietly."
+
+msgid "goal.sq_rogue_blueprint.0"
+msgstr "Something is completely fine at Pim's Counter in Glasswater. Ask Pim about it."
+
+msgid "goal.sq_rogue_blueprint.1"
+msgstr "Let Jen look at the keypad of the test vault in Glasswater. Each sign is one half of a picture."
+
+msgid "goal.sq_rogue_blueprint.2"
+msgstr "Caelen is holding the door of the test vault. Find the hover-cart at the far end of it."
+
+msgid "goal.sq_rogue_blueprint.3"
+msgstr "Something in the test vault is guarding the hover-cart."
+
+msgid "goal.sq_rogue_blueprint.4"
+msgstr "Go back to Caelen at the door of the test vault. He is still holding it."
+
+msgid "goal.sq_tangled_aqueduct.0"
+msgstr "The gardens of High Ceiba are thirsty. Hear what Ilan has to say."
+
+msgid "goal.sq_tangled_aqueduct.1"
+msgstr "Clear the four junctions of the Old Waterworks. The wheel that twitches is the next one."
+
+msgid "goal.sq_tangled_aqueduct.2"
+msgstr "Something in the Old Waterworks does not want to be untangled."
+
+msgid "goal.sq_tangled_aqueduct.3"
+msgstr "A boulder is stuck in the sluice gate of the Old Waterworks. Perhaps Levi will notice it."
+
+msgid "goal.sq_tangled_aqueduct.4"
+msgstr "Tell Ilan that the water is coming."
+
 msgid "chart.here"
 msgstr "The ship lies here."
 
@@ -687,3 +849,66 @@ msgstr "Quillon's bag tore! Press to send a critter after each parcel."
 
 msgid "race.time"
 msgstr "{time} seconds!"
+
+msgid "keypad.hint"
+msgstr "Each key shows half a picture. Press the two halves!"
+
+msgid "keypad.right"
+msgstr "They light up, and stay lit."
+
+msgid "keypad.wrong"
+msgstr "The keypad sighs, disappointed."
+
+msgid "relay.leads"
+msgstr "{core} leads"
+
+msgid "relay.change"
+msgstr "Next core"
+
+msgid "relay.core_verbena"
+msgstr "Seedlight: everybody heals a little after each battle that you win."
+
+msgid "relay.core_port_brass"
+msgstr "Bellmetal: battles bring 15% more marks."
+
+msgid "relay.core_mistwood"
+msgstr "Amber: enemies leave something behind more often."
+
+msgid "relay.core_crownhaven"
+msgstr "Tideglass: everybody is ready sooner when a battle begins."
+
+msgid "key.tide_compass"
+msgstr "Mama's compass. The needle points to whatever is calling for help."
+
+msgid "key.compass_chain"
+msgstr "Corin had one too many. It fits as if it had been made for this compass."
+
+msgid "key.amber_focus"
+msgstr "Amber remembers living things. This piece remembers Kate's dinosaurs."
+
+msgid "key.harmonic_tuner"
+msgstr "Professor Chime's tuning fork. Tessa learned the Ribbon Tempest with it."
+
+msgid "key.emerald_seed"
+msgstr "A seed from High Ceiba, as green as glass. Ellie learned the Emerald Bloom with it."
+
+msgid "key.sky_thruster_part"
+msgstr "Pim's spare thruster. With it the Windrunner hops over dry sandbars."
+
+msgid "key.core_verbena"
+msgstr "The light of Verbena Cay. Lent by Lantern Cove. It is as warm as a hand."
+
+msgid "key.core_port_brass"
+msgstr "The light of Port Brass. Lent by the city. Close to your ear it rings."
+
+msgid "key.core_mistwood"
+msgstr "The light of Mistwood Isle. Lent by its keepers. Something golden sleeps in it."
+
+msgid "key.core_crownhaven"
+msgstr "The light of Crownhaven. Lent by the King, out loud and before witnesses."
+
+msgid "key.core_relay"
+msgstr "Jen's brass ring. All the lent cores work together in it. The Party page says which one leads."
+
+msgid "key.sun_shield"
+msgstr "Round, plain and a little dented. Bastian gave it to Caelen."

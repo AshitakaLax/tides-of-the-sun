@@ -1,10 +1,10 @@
 class_name Weather
 extends Control
-## Mist, sunbeams, showers and low clouds over a map. Which of them a place has, and when, stands in the
+## Mist, sunbeams, showers, low clouds and petals over a map. Which of them a place has, and when, stands in the
 ## `weather` lines of its map text. Every layer is one picture at one even strength, as on old consoles.
 
 const FADE_SECONDS: float = 2.0
-const STRENGTH: Dictionary[String, float] = {"mist": 0.32, "sun": 0.2, "showers": 0.55, "cloud": 0.75}
+const STRENGTH: Dictionary[String, float] = {"mist": 0.32, "sun": 0.2, "showers": 0.55, "cloud": 0.75, "petals": 1.0}
 ## Warm rain comes and goes: seconds of it, and then as many without.
 const SHOWER_SECONDS: float = 60.0
 const MIST := preload("res://assets/effects/weather_mist.png")
@@ -20,12 +20,19 @@ const WISPS_PER_SCREEN: int = 3
 const DRIFT := Vector2(7.0, 2.0)
 const FALL := Vector2(-80.0, 240.0)
 const CLOUD_DRIFT: float = 5.0
+## Petals on the wind: six pictures of a turning petal in a row, one row for each color.
+const PETALS := "res://assets/effects/weather_petals.png"
+const PETAL: int = 8
+const PETAL_KINDS: int = 3
+const PETALS_IN_AIR: int = 14
+const WIND := Vector2(46.0, 13.0)
 
 ## Kind to how strongly it is seen now, from 0 to 1.
 var _shown: Dictionary[String, float] = {}
 var _time: float = 0.0
 var _wisps: Array[Sprite2D] = []
 var _rain := AudioStreamPlayer.new()
+var _petals: Texture2D
 var _corner := Vector2.ZERO
 ## The map without the dark around its rooms, in pixels.
 var _places: Array[Rect2] = []
@@ -48,6 +55,8 @@ func look_up(world: WorldScreen) -> void:
 	_shown.clear()
 	material = world.map.material
 	_places = _find_places(world.map)
+	if world.map.weather.has("petals") and _petals == null:
+		_petals = load(PETALS) as Texture2D
 	for kind: String in world.map.weather:
 		_shown[kind] = 1.0 if _is_on(world.map, kind) else 0.0
 	if world.map.weather.has("cloud"):
@@ -117,6 +126,18 @@ func _draw() -> void:
 			var on_screen := (place - _corner).posmodv(Vector2(640, 240)).floor()
 			draw_texture_rect_region(SPLASH, Rect2(on_screen, Vector2(SPLASH_SIZE, SPLASH_SIZE)),
 					Rect2((life % 4) * SPLASH_SIZE, 0, SPLASH_SIZE, SPLASH_SIZE), tint)
+
+
+	if _part("petals") > 0.0:
+		for i: int in PETALS_IN_AIR:
+			# Each has a pace and a swing of its own, and comes in again on the other side.
+			var pace := 0.7 + _scatter(i * 13, 60) / 100.0
+			var place := Vector2(_scatter(i * 31, 704), _scatter(i * 17 + 5, 272)) + WIND * pace * _time
+			place.y += sin(_time * 1.7 * pace + i) * 9.0
+			var on_screen := (place - _corner).posmodv(size + Vector2(64, 32)) - Vector2(32, 16)
+			var turn := int(_time * 7.0 * pace + i) % 6
+			draw_texture_rect_region(_petals, Rect2(on_screen.floor(), Vector2(PETAL, PETAL)),
+					Rect2(turn * PETAL, (i % PETAL_KINDS) * PETAL, PETAL, PETAL), Color(1, 1, 1, _part("petals")))
 
 
 func _part(kind: String) -> float:

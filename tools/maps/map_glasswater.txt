@@ -1,0 +1,352 @@
+family glasswater
+music mus_crownhaven_glass
+music_when - red_night
+dark_when red_night
+// Switch this on when the sound is there:
+footsteps purse_step red_night,!corin_met_varek
+
+ground
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~--~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~----~~~~~~~~~~~~~~~~~~~~~---~
+~~~~~~~~~~~~~~~~~~~~~~~~~~-C-~~~~~~~~~~~~~~~~~~~~~----~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~--C--~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~---~~
+~~~~~~~~~~~~~KKKKKKK~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~KKKKKKK~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~KKKKKKK~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~KKKKKKKKKKKKKKKKKK~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~KKKKKKKKKKKKKKKKKK~~~~~~~~~~~~KKKKKKKKKKKK~~~~~~~~~~~
+~~BBBBBBBBBBBBBBBHHH~~~~~~~~~~~~KKKK___KKKKK~~~~~~~~~~~
+~~BBBBBBBBBBBBBBBHHH~~~~~~~~~~~~KKKKKKKKKKKK~~~~~~~~~~~
+~~BBBBBBBBBBBBBBBHHH~KKKKKKKKKK~===~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~KKK~KKK___KKKK~===~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~KKKKKKKKKKKKKK~===~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~KKKKKKKKKKKKKK~===~~~~~~~~~~~~~~~~~~~~
+KKKKKKKK~~~~KKKKKKKKKKKKKKKKKKKK===~~~~~~~~~~~~~~~~~~~~
+KKKKKKKK~~~~KKKKKKKKKKKKKKKKKKKKKKK~~~~~~~~~~~~~~~~~~~~
+KKKKKKKK~~~~KKKKKKKKK_________KKKKK~~~~~~~~~~~~~~~~~~~~
+KKKKKKKKKKKKKKKKKKKKK_~~~~~~~_KKKKKKKKKKKKKK~~~~~~~~~~~
+KKK___KKK___KKKKKK__K_~~~~~~~_K__KKKKKKKKKKK~~~~~~~~~~~
+KKKKKKKKKKKKKKKKKK__K_~~~~~~~_K__K~~~~~~~~~~~~~~~~~~~~~
+KKKKKKKKKKKKKKKKKKKKK_~~~~~~~_KKKK~~~~~~~~~~~KKKKKKKK~~
+~~~~~~~~~~===~~~~KKKK_~~~~~~~_KKKKKKKK~~~--~~KKKKKKKK~~
+~~~~--~~~~===~~~~KKKK_________KKKKKKKK~~----~KKKKKKKK~~
+~~-----~~~===~~~KKKKKKKKKKKKKKKKKKKK_K~--C-~~~~~~KKK~~~
+~~-C----~~===~~~KKKKKKKKKKKKKKKKKKKKKK~~--~~~~~~~KKK~~~
+~~~----~~~===~~~KKKKKKKK___KKKKKKKKKKK~~~~~~~~~~~K_K~~~
+~~~~~~~~~~===~~~~KKKKKKKKKKKKKKK~~~~~~~~~~~~~~~~~KKK~~~
+~~~~~~~~~~===~~~~~~KKKKKKKKKKK~~~~~~KKKKKKKK~~~~~KKK~~~
+~~~~~~~~~~===~~~~~~~~KKKKKKKKK~~~~~~KKKKKKKK~~~~~KKK~~~
+~~~~~~~~~~===~~~~~~~~~~~~~~===~~~~~~KKKKKKKK~~~~~K_K~~~
+~~~~~~~~~~===~~~~~~~~~~~~~~===~~~~~~KKKKKKKK~~~~~KKK~~~
+~~KKKKKKKKKKKKK~~~~~~~~~~~~=========KKKKKKKK~~~~~KKK~~~
+~~K,,KK___KKKKK~~~~~~~~~~~~=========KK___KKK~~~~~K_K~~~
+~~K,,KKKKKKKKKK~~~~~~~~~~~~=========KKKKKKKK~~~~~KKK~~~
+~~KKKKKKKKKKKKK~~~~~~~~~~~~===~~~~~~KKKKKKKK~~~~~KKK~~~
+~~~~~~~~~~~~~KKKKKKKKKKKKKKKKKK~~~~~~~~~~KKK~~~~~K_K~~~
+~~~~~~~~~~~~~KKK___KKK___KKKKKK~~~~~~~~~~K_K~~~~~KKK~~~
+~~~~---~~~~~~KKKKKKKKKKKKKKKKKK~~~~~~~~~~KKKKKKKKKKK~~~
+~~--C----~~~~KKKKKKKKKKKKKKKKKK~~~~~~~~~~KKKK_KKKK_K~~~
+~~~------~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~KKKKKKKKKKK~~~
+~~~~~--~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+objects
+spawn from_causeway 2 21 right
+spawn from_tram 6 18 down
+spawn from_study 5 34 down
+spawn from_inn 24 13 down
+spawn from_test_vault 38 10 down
+spawn from_workshop 49 23 down
+spawn jen_sees 42 32 right
+exit to_causeway 0 20 1 4 map_causeway from_glasswater
+exit to_study 4 33 2 1 map_jens_study door if=!red_night
+exit to_inn 23 12 2 1 map_beaker_inn door if=!red_night
+exit to_test_vault 37 9 2 1 map_test_vault door if=quest:sq_rogue_blueprint>=2,!red_night
+exit to_workshop 48 22 2 1 map_empty_workshop door if=red_night
+// What closes these doors at other times.
+prop causeway_gate 0 20 1 4 gate if=red_night
+look study_door 4 33 2 1 if=red_night
+look inn_door 23 12 2 1 if=red_night
+look workshop_door 48 22 2 1 if=!red_night
+// The domes. Half of them have no light until the power is back. At night only the kitchen has.
+stand dome_inn 21 12 7 1 dome_inn:lit if=!red_night
+stand dome_inn 21 12 7 1 dome_inn:dark if=red_night
+stand dome_inn_light 21 12 7 1 dome_inn_light if=red_night
+stand dome_study 2 33 6 1 dome_study:lit if=!red_night
+stand dome_study 2 33 6 1 dome_study:dark if=red_night
+stand dome_greenhouse 15 37 8 1 dome_greenhouse:lit if=!red_night
+stand dome_greenhouse 15 37 8 1 dome_greenhouse:dark if=red_night
+stand dome_observatory 4 8 8 1 dome_observatory:dark if=!core_crownhaven_awake
+stand dome_observatory 4 8 8 1 dome_observatory:lit if=core_crownhaven_awake,!red_night
+stand dome_observatory 4 8 8 1 dome_observatory:dark if=red_night
+stand dome_vault 35 9 6 1 dome_vault:dark if=!core_crownhaven_awake
+stand dome_vault 35 9 6 1 dome_vault:lit if=core_crownhaven_awake,!red_night
+stand dome_vault 35 9 6 1 dome_vault:dark if=red_night
+// The door of the vault lies on the dome, and stands beside the way in when it is open.
+prop test_vault_door 37 9 2 1 vault_door:shut if=!quest:sq_rogue_blueprint>=2
+prop test_vault_door 37 9 2 1 vault_door:shut if=quest:sq_rogue_blueprint>=2,red_night
+prop test_vault_door 37 9 2 1 vault_door:shut if=quest:sq_rogue_blueprint>=2,!red_night,dial:test_shutter=1
+look keypad 39 9 2 1
+stand test_vault_door_open 34 9 2 1 vault_door:unlocked if=quest:sq_rogue_blueprint>=2,!red_night,!dial:test_shutter=1
+stand dome_lab 37 19 6 1 dome_lab:dark if=!core_crownhaven_awake
+stand dome_lab 37 19 6 1 dome_lab:lit if=core_crownhaven_awake,!red_night
+stand dome_lab 37 19 6 1 dome_lab:dark if=red_night
+stand dome_workshop 46 22 6 1 dome_workshop:dark
+look observatory_door 7 8 2 1
+look greenhouse_door 18 37 2 1
+look lab_door 39 19 2 1
+stand inn_steam 27 6 1 1 inn_steam
+// The tram. While it is stuck, its driver has gone to lunch.
+flat track_1 0 14 4 3 tram_track:stop
+flat track_2 4 14 4 3 tram_track:stop
+flat track_3 8 14 4 3 tram_track:deck
+stand tram_stuck 3 15 4 1 tram:stuck if=!core_crownhaven_awake
+look stuck_tram 3 16 4 1 if=!core_crownhaven_awake
+glide tram 11 15 4 1 tram:run -4 15 9 14 if=core_crownhaven_awake,!red_night
+stand tram_house 10 16 6 1 tram_house:dark if=!core_crownhaven_awake
+stand tram_house 10 16 6 1 tram_house:lit if=core_crownhaven_awake,!red_night
+stand tram_house 10 16 6 1 tram_house:dark if=red_night
+save tram_bench 1 19 5 1 tram_shelter
+prop tram_stop 7 19 1 1 tram_sign
+// The round walk.
+flat glow_round 20 18 11 9 floor_glow_round if=red_night
+flat basin 21 19 9 7 basin_rim
+stand slow_glass 24 23 3 1 slow_glass_still if=!core_crownhaven_awake
+stand slow_glass 24 23 3 1 slow_glass if=core_crownhaven_awake
+look slow_glass 24 20 3 5
+prop counter 12 19 5 1 drawer_counter
+prop banner_1 17 19 1 1 banner
+prop banner_2 17 24 1 1 banner
+prop blackboard_wheels 17 26 3 1 blackboard:wheels
+flat chalk_1 20 27 3 2 chalk_block
+flat chalk_2 19 29 4 1 chalk_line
+flat chalk_spiral 28 27 3 3 chalk_spiral
+look chalk_question 30 29 1 1
+prop tea_trolley 30 17 2 1 tea_trolley
+prop beacon_shelf 34 24 4 1 beacon_shelf
+// A table with cold coffee, and a lamp while the power is out.
+flat table_1_shine 23 30 4 3 lamp_shine if=!core_crownhaven_awake
+prop table_1 24 31 2 1 lamp_table if=!core_crownhaven_awake
+prop table_1 24 31 2 1 drawing_table:plan if=core_crownhaven_awake
+// The same in front of the inn.
+flat table_2_shine 27 12 4 3 lamp_shine if=!core_crownhaven_awake
+prop table_2 28 13 2 1 lamp_table if=!core_crownhaven_awake
+prop table_2 28 13 2 1 drawing_table:other if=core_crownhaven_awake
+// And where Vesper sits up.
+flat table_3_shine 34 27 4 3 lamp_shine if=!core_crownhaven_awake
+prop table_3 35 28 2 1 lamp_table if=!core_crownhaven_awake
+prop table_3 35 28 2 1 drawing_table:plan if=core_crownhaven_awake
+// Lamps with crystals.
+prop lamp_1 8 23 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_1 8 23 1 1 crystal_lamp:lit if=core_crownhaven_awake,!red_night
+prop lamp_1 8 23 1 1 crystal_lamp:dark if=red_night
+prop lamp_2 15 23 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_2 15 23 1 1 crystal_lamp:lit if=core_crownhaven_awake,!red_night
+prop lamp_2 15 23 1 1 crystal_lamp:dark if=red_night
+prop lamp_3 20 16 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_3 20 16 1 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_3_light 20 16 1 1 crystal_lamp_light if=red_night
+prop lamp_4 30 16 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_4 30 16 1 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_4_light 30 16 1 1 crystal_lamp_light if=red_night
+prop lamp_5 34 19 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_5 34 19 1 1 crystal_lamp:lit if=core_crownhaven_awake,!red_night
+prop lamp_5 34 19 1 1 crystal_lamp:dark if=red_night
+prop lamp_6 33 28 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_6 33 28 1 1 crystal_lamp:lit if=core_crownhaven_awake,!red_night
+prop lamp_6 33 28 1 1 crystal_lamp:dark if=red_night
+prop lamp_7 32 10 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_7 32 10 1 1 crystal_lamp:lit if=core_crownhaven_awake,!red_night
+prop lamp_7 32 10 1 1 crystal_lamp:dark if=red_night
+prop lamp_8 43 12 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_8 43 12 1 1 crystal_lamp:lit if=core_crownhaven_awake,!red_night
+prop lamp_8 43 12 1 1 crystal_lamp:dark if=red_night
+prop lamp_9 14 34 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_9 14 34 1 1 crystal_lamp:lit if=core_crownhaven_awake,!red_night
+prop lamp_9 14 34 1 1 crystal_lamp:dark if=red_night
+prop lamp_10 2 37 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_10 2 37 1 1 crystal_lamp:lit if=core_crownhaven_awake,!red_night
+prop lamp_10 2 37 1 1 crystal_lamp:dark if=red_night
+prop lamp_11 13 41 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_11 13 41 1 1 crystal_lamp:lit if=core_crownhaven_awake,!red_night
+prop lamp_11 13 41 1 1 crystal_lamp:dark if=red_night
+prop lamp_12 30 41 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_12 30 41 1 1 crystal_lamp:lit if=core_crownhaven_awake,!red_night
+prop lamp_12 30 41 1 1 crystal_lamp:dark if=red_night
+prop lamp_13 36 37 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+prop lamp_13 36 37 1 1 crystal_lamp:lit if=core_crownhaven_awake,!red_night
+prop lamp_13 36 37 1 1 crystal_lamp:dark if=red_night
+prop lamp_broken_1 41 42 1 1 crystal_lamp:dark
+prop lamp_broken_2 51 27 1 1 crystal_lamp:dark
+stand spire_1 13 29 2 1 crystal_spire:dark if=!core_crownhaven_awake
+stand spire_1 13 29 2 1 crystal_spire:lit if=core_crownhaven_awake,!red_night
+stand spire_1 13 29 2 1 crystal_spire:dark if=red_night
+stand spire_2 34 41 2 1 crystal_spire:dark if=!core_crownhaven_awake
+stand spire_2 34 41 2 1 crystal_spire:lit if=core_crownhaven_awake,!red_night
+stand spire_2 34 41 2 1 crystal_spire:dark if=red_night
+stand spire_3 45 13 2 1 crystal_spire:dark if=!core_crownhaven_awake
+stand spire_3 45 13 2 1 crystal_spire:lit if=core_crownhaven_awake,!red_night
+stand spire_3 45 13 2 1 crystal_spire:dark if=red_night
+// Covered walks, and handrails with sums on them.
+flat sill_1 10 24 3 1 walk_sill:top
+flat sill_2 10 33 3 1 walk_sill:bottom
+flat sill_3 27 32 3 1 walk_sill:top
+flat sill_4 27 37 3 1 walk_sill:bottom
+flat sill_5 32 13 3 1 walk_sill:top
+flat sill_6 32 17 3 1 walk_sill:bottom
+flat sill_7 20 42 3 1 walk_sill:top
+flat sill_8 35 34 1 3 walk_sill_side
+stand rib_1 10 28 3 1 walk_rib
+stand rib_2 10 32 3 1 walk_rib
+stand rib_3 32 17 3 1 walk_rib
+stand rib_4 27 36 3 1 walk_rib
+flat piers_1 13 24 3 1 piers
+flat piers_2 34 29 3 1 piers
+flat piers_3 45 26 3 1 piers
+flat piers_4 41 43 3 1 piers
+flat piers_5 44 43 3 1 piers
+flat piers_6 47 43 3 1 piers
+stand arcade_1 30 33 3 1 arcade_a
+stand arcade_2 33 33 3 1 arcade_b
+look chalk_window 30 33 3 1
+stand rail_1 0 24 3 1 rail:plain
+stand rail_2 3 24 3 1 rail:chalk
+stand rail_3 6 24 3 1 rail:plain
+stand rail_4 2 38 3 1 rail:plain
+stand rail_5 5 38 3 1 rail:plain
+stand rail_6 8 38 3 1 rail:plain
+stand rail_7 13 42 3 1 rail:chalk
+stand rail_8 16 42 3 1 rail:chalk
+stand rail_9 23 42 3 1 rail:chalk
+stand rail_10 26 42 3 1 rail:chalk
+stand rail_11 28 42 3 1 rail:plain
+stand rail_12 35 13 3 1 rail:plain
+stand rail_13 38 13 3 1 rail:chalk
+stand rail_14 41 13 3 1 rail:plain
+stand rail_15 38 22 3 1 rail:plain
+stand rail_16 41 22 3 1 rail:plain
+stand rail_17 37 38 3 1 rail:plain
+look chalk_rail 23 42 6 1
+// The Proving Deck. What fails gets applause. What fails with smoke gets cake.
+flat scorch 37 32 4 3 scorch
+look scorch 38 33 2 1
+prop applause_sign 38 30 1 1 applause_sign:dark if=!core_crownhaven_awake
+prop applause_sign 38 30 1 1 applause_sign:lit if=core_crownhaven_awake,!red_night
+prop applause_sign 38 30 1 1 applause_sign:dark if=red_night
+prop cake 39 31 2 1 cake if=!red_night
+prop spark_coil 41 30 2 1 spark_coil_still if=!core_crownhaven_awake
+prop spark_coil 41 30 2 1 spark_coil if=core_crownhaven_awake,!red_night
+prop spark_coil 41 30 2 1 spark_coil_still if=red_night
+prop bubble_machine 41 34 2 1 bubble_machine_still if=!core_crownhaven_awake
+prop bubble_machine 41 34 2 1 bubble_machine if=core_crownhaven_awake,!red_night
+prop bubble_machine 41 34 2 1 bubble_machine_still if=red_night
+glide bubble_1 42 31 1 1 soap_bubble 50 16 11 2 if=core_crownhaven_awake,!red_night
+glide bubble_2 41 30 1 1 soap_bubble 33 14 13 4 if=core_crownhaven_awake,!red_night
+glide bubble_3 42 30 1 1 soap_bubble 45 9 14 1 if=core_crownhaven_awake,!red_night
+// Around the observatory.
+prop kite_winch 14 9 2 1 kite if=!red_night
+prop telescope 18 7 1 1 telescope
+stand bed_flowers 3 35 2 2 bed_flowers
+prop star_table 3 9 2 1 drawing_table:other
+// The lookout.
+prop sea_telescope 42 20 1 1 telescope
+look red_light 43 20 1 2 if=red_night,!used:beacon_dead
+// The promenade, and what floats beside it.
+prop octopus_tank 24 37 3 1 octopus_tank:awake if=!red_night
+prop octopus_tank 24 37 3 1 octopus_tank:asleep if=red_night
+prop warning_arms 23 38 1 1 warning_sign:arms
+chest ch_gw_01 19 43
+scent ch_gw_01 19 43
+prop gull 28 40 1 1 gull if=!red_night
+prop warning_splash 23 41 1 1 warning_sign:splash
+prop warning_bang 41 10 1 1 warning_sign:bang
+prop warning_hush 10 9 1 1 warning_sign:hush
+prop last_bench 44 40 2 1 bench
+prop study_bench 8 34 2 1 bench
+prop deck_bench 26 38 2 1 bench
+// Green things in tubs.
+prop tub_1 21 13 1 1 tub_lemon
+prop tub_2 27 13 1 1 tub_flowers
+prop tub_3 2 34 1 1 tub_fern
+prop tub_4 7 34 1 1 tub_flowers
+prop tub_5 16 38 1 1 tub_lemon
+prop tub_6 21 38 1 1 tub_fern
+prop tub_7 14 17 1 1 tub_fern
+prop tub_8 36 20 1 1 tub_flowers
+// In the water, in the air.
+glide fish_1 53 44 2 1 fish_shadow -3 44 44 3 if=!red_night
+glide fish_2 53 3 2 1 fish_shadow -3 3 48 5 if=!red_night
+glide fish_3 8 26 2 1 fish_shadow -3 26 12 7 if=!red_night
+glide toy_boat 41 15 1 1 toy_boat 56 17 34 1 if=core_crownhaven_awake,!red_night
+glide paper_plane 22 7 1 1 paper_plane 37 5 7 11 if=core_crownhaven_awake,!red_night
+// Pim delivers lunch, mostly to the right domes.
+glide lunch 52 13 3 1 lunch_flight -4 13 17 10 if=sq_rogue_blueprint_done,!red_night
+stand lunch_on_the_wrong_roof 39 19 1 1 lunch_box if=sq_rogue_blueprint_done
+// People by day.
+person npc_pim_hartley 14 18 down if=!red_night
+person npc_dean_abernathy 20 26 left if=!red_night
+person npc_unit_nine 29 17 left if=!red_night
+person npc_vesper_lin 36 25 down if=!red_night
+person villager_r 9 20 down if=!red_night
+person villager_r-2 20 40 down if=core_crownhaven_awake,!red_night
+person villager_s 37 32 right if=!red_night
+person villager_s-3 41 20 up if=core_crownhaven_awake,!red_night
+// The people Corin meets that night. Behind the last bench there is nobody.
+person npc_osei-2 25 13 down if=red_night
+person npc_unit_nine-2 29 17 down if=red_night
+person npc_dean_abernathy-2 32 24 right if=red_night
+person npc_vesper_lin-2 34 26 left if=red_night
+person npc_pim_hartley-2 33 34 down if=red_night
+person villager_s-2 40 36 left if=red_night
+// The night: light from below, less and less of it toward the end of the pier.
+flat glow_wide_1 2 20 5 3 floor_glow_wide if=red_night
+flat glow_wide_2 8 20 5 3 floor_glow_wide if=red_night
+flat glow_wide_3 23 13 5 3 floor_glow_wide if=red_night
+flat glow_wide_4 23 27 5 3 floor_glow_wide if=red_night
+flat glow_wide_5 35 10 5 3 floor_glow_wide if=red_night
+flat glow_wide_6 6 34 5 3 floor_glow_wide if=red_night
+flat glow_wide_7 15 38 5 3 floor_glow_wide if=red_night
+flat glow_wide_8 21 38 5 3 floor_glow_wide if=red_night
+flat glow_wide_9 37 34 5 3 floor_glow_wide if=red_night
+flat glow_square_1 17 20 4 4 floor_glow_square if=red_night
+flat glow_square_2 30 20 4 4 floor_glow_square if=red_night
+flat glow_pane_1 35 25 3 3 floor_glow_pane:bright if=red_night
+flat glow_pane_2 41 38 3 3 floor_glow_pane:bright if=red_night
+flat glow_pane_3 44 40 3 3 floor_glow_pane:bright if=red_night
+flat glow_pane_4 49 40 3 3 floor_glow_pane:tired if=red_night
+flat glow_pane_5 49 37 3 3 floor_glow_pane:tired if=red_night
+flat glow_pane_6 49 34 3 3 floor_glow_pane:tired if=red_night
+flat stars_1 13 0 4 3 stars_on_water:one if=red_night
+flat stars_2 20 0 4 3 stars_on_water:two if=red_night
+flat stars_3 30 0 4 3 stars_on_water:three if=red_night
+flat stars_4 43 0 4 3 stars_on_water:one if=red_night
+flat stars_5 30 5 4 3 stars_on_water:two if=red_night
+flat stars_6 43 5 4 3 stars_on_water:three if=red_night
+flat stars_7 50 6 4 3 stars_on_water:one if=red_night
+flat stars_8 45 11 4 3 stars_on_water:two if=red_night
+flat stars_9 1 14 4 3 stars_on_water:three if=red_night
+flat stars_10 8 14 4 3 stars_on_water:one if=red_night
+flat stars_11 23 20 4 3 stars_on_water:two if=red_night
+flat stars_12 30 30 4 3 stars_on_water:three if=red_night
+flat stars_13 32 37 4 3 stars_on_water:one if=red_night
+flat stars_14 9 38 4 3 stars_on_water:two if=red_night
+// One red light in the farthest window, and its way over the water.
+stand red_window 46 22 2 1 red_window if=red_night,!used:beacon_dead
+flat red_on_walk 45 23 4 2 red_on_walk if=red_night,!used:beacon_dead
+flat red_water_near 45 26 4 4 red_on_water:near if=red_night,!used:beacon_dead
+flat red_water_middle 45 30 4 4 red_on_water:middle if=red_night,!used:beacon_dead
+flat red_water_far 45 34 4 4 red_on_water:far if=red_night,!used:beacon_dead
+// No music that night, only water, and near the end a hum.
+hum lagoon_1 2 22 lapping 11 if=red_night
+hum lagoon_2 11 30 lapping 11 if=red_night
+hum lagoon_3 30 28 lapping 10 if=red_night
+hum lagoon_4 39 21 lapping 10 if=red_night
+hum lagoon_5 20 43 lapping 11 if=red_night
+hum lagoon_6 42 40 lapping 11 if=red_night
+hum lagoon_7 50 36 lapping 11 if=red_night
+hum lagoon_8 15 9 lapping 12 if=red_night
+hum lagoon_9 40 12 lapping 11 if=red_night
+hum workshop_hum 48 22 beacon_hum 12 if=red_night,!used:beacon_dead
+hum slow_glass_hum 25 19 glass_hum 8 if=core_crownhaven_awake,!red_night

@@ -1,0 +1,163 @@
+// The Royal Harbor. story/islands/villages/kingsreach.md section 2.
+// Levi rows in along row 14, from column 49 to column 14. The tiles from 8 7 to 19 12 are free for nine people.
+family kingsreach gullrest verbena_cay
+music mus_crownhaven_stone
+weather petals
+
+ground
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+kkkkkkkkkkkKKKKKKkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkKKKKKKkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkKKKKKKkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkKKKKKKkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkKKKKKKkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkKKKKKKkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkKKKKKKkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+~===~~~~~~HHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~==============================================~~~
+~==============================================~~~
+
+objects
+spawn from_ship 23 24 left
+spawn from_city 14 7 down
+spawn from_reef 47 9 left
+exit to_city 12 6 4 1 map_kingsreach from_harbor
+exit to_reef 49 8 1 4 map_crown_reef from_harbor if=levi_joined
+prop harbor_office 1 6 6 1 harbor_office
+look late_ships 5 6 1 1
+prop gate_west 9 6 3 1 -
+prop gate_east 16 6 3 1 -
+stand harbor_gate 9 6 10 1 harbor_gate
+prop sail_loft 20 6 8 1 sail_loft
+look blue_sail 21 6 3 1
+prop house_1 35 6 5 1 house_shell
+prop house_2 42 6 6 1 house_loggia
+stand bloom_1 28 3 6 1 bloom_long
+stand bloom_2 39 3 3 1 bloom_corner
+stand bloom_3 7 4 2 1 bloom_fall
+stand bloom_4 48 3 2 1 bloom_small
+stand wall_banner 32 5 2 1 wall_banner
+prop post_box 7 7 1 1 post_box
+look post_box 7 7 1 1
+prop flag_mast 20 12 2 1 flag_mast
+look missing_flag 20 12 2 1
+stand crane 28 12 7 1 crane
+prop crane_foot 28 11 4 2 -
+look crane 28 11 4 2
+prop crates_1 33 11 2 1 crates
+prop net_rack 37 8 5 1 net_rack
+look net_rack 37 8 5 1
+prop lobster_pots 43 12 2 1 lobster_pots
+look lobster_pots 43 12 2 1
+prop fish_board 35 8 2 1 fish_board
+prop fish_baskets 40 11 2 1 fish_baskets
+prop barrels_1 22 9 2 1 barrels
+prop anchor 0 11 2 1 anchor
+prop bench 1 8 3 1 garden_bench
+prop rope_1 24 12 1 1 rope_coil
+prop rope_2 38 12 1 1 rope_coil
+prop bollard_1 7 12 1 1 bollard
+prop bollard_2 22 12 1 1 bollard
+prop bollard_3 36 12 1 1 bollard
+prop bollard_4 46 12 1 1 bollard
+prop reef_gate 47 10 2 1 reef_gate if=!levi_joined
+stand gull_1 5 12 1 1 gull
+stand gull_2 41 12 1 1 gull
+stand cat_1 26 8 1 1 cat_red
+flat petals_1 9 8 3 1 petals
+flat petals_2 29 9 3 1 petals
+prop beacon_1 5 10 1 1 beacon:dark if=!core_crownhaven_awake
+prop beacon_1 5 10 1 1 beacon:lit if=core_crownhaven_awake
+stand beacon_1_light 5 10 1 1 beacon_light if=core_crownhaven_awake
+prop beacon_2 45 9 1 1 beacon:dark if=!core_crownhaven_awake
+prop beacon_2 45 9 1 1 beacon:lit if=core_crownhaven_awake
+stand beacon_2_light 45 9 1 1 beacon_light if=core_crownhaven_awake
+prop lamp_1 8 6 1 1 lamp:dark if=!core_crownhaven_awake
+prop lamp_1 8 6 1 1 lamp:lit if=core_crownhaven_awake
+stand lamp_1_light 8 6 1 1 lamp_light if=core_crownhaven_awake
+prop lamp_2 26 12 1 1 lamp:dark if=!core_crownhaven_awake
+prop lamp_2 26 12 1 1 lamp:lit if=core_crownhaven_awake
+stand lamp_2_light 26 12 1 1 lamp_light if=core_crownhaven_awake
+prop lamp_3 41 7 1 1 lamp:dark if=!core_crownhaven_awake
+prop lamp_3 41 7 1 1 lamp:lit if=core_crownhaven_awake
+stand lamp_3_light 41 7 1 1 lamp_light if=core_crownhaven_awake
+prop lamp_4 3 18 1 1 lamp:dark if=!core_crownhaven_awake
+prop lamp_4 3 18 1 1 lamp:lit if=core_crownhaven_awake
+stand lamp_4_light 3 18 1 1 lamp_light if=core_crownhaven_awake
+prop lamp_5 30 24 1 1 lamp:dark if=!core_crownhaven_awake
+prop lamp_5 30 24 1 1 lamp:lit if=core_crownhaven_awake
+stand lamp_5_light 30 24 1 1 lamp_light if=core_crownhaven_awake
+prop lamp_6 46 24 1 1 lamp:dark if=!core_crownhaven_awake
+prop lamp_6 46 24 1 1 lamp:lit if=core_crownhaven_awake
+stand lamp_6_light 46 24 1 1 lamp_light if=core_crownhaven_awake
+flat quay_wall_w0 4 13 2 1 quay_end
+flat quay_wall_w1 6 13 2 1 quay_end
+flat quay_wall_w2 8 13 2 1 quay_end
+flat quay_wall_e0 14 13 4 1 quay_wall
+flat quay_wall_e1 18 13 4 1 quay_wall
+flat quay_wall_e2 22 13 4 1 quay_wall
+flat quay_wall_e3 26 13 4 1 quay_wall
+flat quay_wall_e4 30 13 4 1 quay_wall
+flat quay_wall_e5 34 13 4 1 quay_wall
+flat quay_wall_e6 38 13 4 1 quay_wall
+flat quay_wall_e7 42 13 4 1 quay_wall
+flat quay_wall_e8 46 13 4 1 quay_wall
+prop windrunner_plain 18 22 12 1 windrunner:plain if=windrunner_gained,dial:sails=0
+prop windrunner_orange 18 22 12 1 windrunner:orange if=windrunner_gained,dial:sails=1
+prop windrunner_blue 18 22 12 1 windrunner:blue if=windrunner_gained,dial:sails=2
+prop windrunner_green 18 22 12 1 windrunner:green if=windrunner_gained,dial:sails=3
+prop windrunner_violet 18 22 12 1 windrunner:violet if=windrunner_gained,dial:sails=4
+stand windrunner_prow 18 22 12 1 windrunner_prow if=ship_storm_prow
+stand gangplank 22 23 3 1 gangway
+look gangway 23 23 1 1
+prop bollard_5 17 23 1 1 bollard
+prop crates_2 26 24 2 1 crates
+look empty_berth 34 22 3 1
+stand berth_post_1 33 18 1 1 berth_post
+stand berth_post_2 43 18 1 1 berth_post
+stand berth_post_3 33 21 1 1 berth_post
+stand berth_post_4 43 21 1 1 berth_post
+prop berth_board 35 24 3 1 berth_board
+look berth_board 35 24 3 1
+prop berth_ring_1 33 23 1 1 berth_ring
+prop berth_ring_2 39 23 1 1 berth_ring
+prop berth_ring_3 44 23 1 1 berth_ring
+prop berth_ropes 41 24 2 1 berth_ropes
+scent berth_scent 37 23 if=!used:berth_scent
+trigger berth_smell 37 23 1 1 if=!used:berth_scent
+bridge low_ledge 37 22 2 1 low_ledge if=used:berth_scent
+chest ch_kr_03 38 22 if=used:berth_scent
+prop levis_rowboat 14 13 3 2 levis_rowboat:empty if=crownhaven_reached
+look landing_stair 10 13 4 1 if=levi_joined
+stand fishing_boat_1 6 20 6 1 fishing_boat:teal
+stand fishing_boat_2 44 22 6 1 fishing_boat:gold
+stand rowboat_1 4 16 3 1 rowboat:baskets
+stand rowboat_2 11 22 3 1 rowboat:flowers
+stand buoy_1 31 16 1 1 buoy
+stand buoy_2 47 16 1 1 buoy
+hum surf_sound 6 12 surf 9
+person villager_n 9 7 down if=!core_crownhaven_awake
+person villager_n-2 17 7 down if=!core_crownhaven_awake
+person villager_o 24 9 left
+person villager_o-2 34 9 right
+person villager_o-3 45 23 left if=!core_crownhaven_awake
+person npc_levis_crew 39 10 down if=core_crownhaven_lent
+person npc_levis_crew-2 42 9 left if=core_crownhaven_lent
+person npc_levis_crew-3 45 23 left if=core_crownhaven_lent
+person npc_levis_crew-4 25 10 up if=core_crownhaven_lent
+stand flags_1 23 7 8 1 street_flags if=core_crownhaven_lent
+stand flags_2 31 7 8 1 street_flags if=core_crownhaven_lent

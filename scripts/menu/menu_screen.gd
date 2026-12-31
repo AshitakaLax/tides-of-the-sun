@@ -15,6 +15,9 @@ const PAGES: PackedStringArray = ["items", "gear", "party", "status", "journal",
 ## places with somebody on another map.
 const PAGES_APART: PackedStringArray = ["teams", "items", "gear", "status", "journal", "options"]
 
+## Somebody walks alone, and nobody else can be led.
+const PAGES_ALONE: PackedStringArray = ["items", "gear", "status", "journal", "options"]
+
 @onready var _tabs: VBoxContainer = $Safe/Columns/Tabs
 @onready var _page: PanelContainer = $Safe/Columns/Page
 
@@ -24,7 +27,9 @@ var _open: MenuPage
 func _ready() -> void:
 	resized.connect(_lay_out)
 	_lay_out()
-	var pages := PAGES_APART if GameSession.party.is_split() else PAGES
+	var pages := PAGES
+	if GameSession.party.is_split():
+		pages = PAGES_ALONE if GameSession.away.get("locked", false) else PAGES_APART
 	for i: int in pages.size():
 		var tab := Button.new()
 		tab.name = pages[i]

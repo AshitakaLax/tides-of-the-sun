@@ -161,6 +161,7 @@ prop crates_2 31 20 2 1 crates
 prop anchor 42 8 2 1 anchor
 prop bench_1 36 10 2 1 bench
 prop sign_post 34 12 2 1 sign_post
+prop post_box 37 8 1 1 post_box
 stand flags 39 9 8 1 bunting
 flat puddle_1 12 12 3 2 puddle_big
 flat puddle_2 48 12 2 1 puddle

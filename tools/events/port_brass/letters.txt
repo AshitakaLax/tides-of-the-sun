@@ -1,0 +1,31 @@
+// Kate's letters home from Port Brass.
+
+event letter_brass_quay
+on look map_brass_quay_docks post_box
+if kate_joined,!used:letter_brass_quay
+  say kate thoughtful "Dear Papa Joss. This is a city. That's when nobody has stopped building. There are *eleven* bridges, and a parrot that's a robot. Nobody here has ever *seen* a fern."
+  say kate neutral "I showed a lady mine. She has put it in a glass and charges a mark to look at it."
+  say tessa huge_grin Say that you've been on the *roofs!*
+  say kate neutral "I haven't been on the roofs." That's so he doesn't worry.
+  use letter_brass_quay
+  say - - *Down it goes. Kate looks through the slot for a while, to see that it is comfortable.*
+
+event post_box_docks
+on look map_brass_quay_docks post_box
+  say - - *The post box of the harbor office. Somebody has written "NOT BREAD" on it.*
+
+event letter_gullrest
+on look map_gullrest post_box
+if kate_joined,!used:letter_gullrest
+  say kate thoughtful "Dear Papa Joss. This is where ships go to have a rest. A man told me about a whale that said pardon. I believe him. He cried a bit."
+  say kate neutral "Corin's brother used to live here. Nobody says so. They just leave a gap in the talking where he goes."
+  wait 0.6
+  say corin guarded ...You can take that bit out.
+  say kate neutral Why? It's true. And he'll like you, if he knows.
+  wait 0.8
+  say corin neutral *Corin looks at the letter for a moment. He licks the stamp and puts it on, quite straight.*
+  use letter_gullrest
+
+event post_box_gullrest
+on look map_gullrest post_box
+  say - - *A post box from some wreck or other. It has been a lamp, a bread bin and a nest, and it still does a little of each.*

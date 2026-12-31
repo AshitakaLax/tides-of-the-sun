@@ -134,6 +134,7 @@ fight enc_pb_05 22 18 if=dial:canal_water=0
 fight enc_pb_05 5 5
 fight enc_pb_06 16 3
 fight enc_pb_06 30 5 if=!used:looters_home
+ambush south_walk 3 21 34 7 enc_pb_05
 
 prop loot_a 31 4 2 1 crates
 prop loot_b 29 4 1 1 loot

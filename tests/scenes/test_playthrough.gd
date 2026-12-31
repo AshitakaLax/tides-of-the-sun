@@ -3,7 +3,7 @@ extends TestCase
 ## optional quest, once with every one of them.
 
 ## The level everybody has at least reached by the end of a beat.
-const FIRST_LEVELS: Dictionary[String, int] = {"b05": 3, "b08": 6, "b10": 14}
+const FIRST_LEVELS: Dictionary[String, int] = {"b05": 3, "b08": 6, "b10": 14, "b13": 19}
 ## What makes friends of each enemy of Mistwood Isle, by a part of Kate's question.
 const GREETINGS: Dictionary[String, int] = {"They're only grumpy": 0, "Hello, big garden": 1, "keep time for the whole": 0,
 	"still a cable": 1, "hold the door for people": 0}
@@ -26,6 +26,9 @@ func test_the_story_without_quests() -> void:
 	await _two_teams(player, false)
 	await _to_the_reef_keel(player, false)
 	_check_end(player, "b10", 30)
+	player = await _check_save(player)
+	await CrownhavenRoute.new(self, player, false).play()
+	_check_end(player, "b13", 40)
 	await _check_save(player)
 
 
@@ -63,8 +66,12 @@ func test_the_story_with_every_quest() -> void:
 	await _two_teams(player, true)
 	await _to_the_reef_keel(player, true)
 	_check_end(player, "b10", 48)
-	# The drained channel of the Old Waterworks belongs to a quest of milestone 4.
-	_check_everything_seen(player, "mistwood_isle", ["ch_hc_02"])
+	await CrownhavenRoute.new(self, player, true).play()
+	_check_end(player, "b13", 67)
+	_check_everything_seen(player, "verbena_cay", [])
+	_check_everything_seen(player, "mistwood_isle", [])
+	# The purse that Corin left lies there until b14.
+	_check_everything_seen(player, "crownhaven_atoll", ["ch_gw_03"])
 
 
 ## Saves that milestone 1 wrote, in the middle of Verbena Cay and after its end, with and without
@@ -155,6 +162,36 @@ func test_saves_from_milestone_3_go_on() -> void:
 		else:
 			await player.enter("hatch")
 			equal(player.world.map.id, "map_windrunner_cabin", slot + " walks on")
+			await player.enter("up")
+			await CrownhavenRoute.new(self, player, false).to_the_throne()
+		equal(player.problems, PackedStringArray(), slot)
+		player.queue_free()
+		await tree.process_frame
+
+
+## Saves that milestone 4 wrote: Corin alone in the night of b13, and the morning after it without and
+## with every quest.
+func test_saves_from_milestone_4_go_on() -> void:
+	for slot: String in ["slot_1", "slot_2", "slot_3"]:
+		var old := SaveFile.read("res://tests/saves/milestone_4", slot)
+		var was := GameSession.save_dir
+		GameSession.save_dir = "res://tests/saves/milestone_4"
+		check(GameSession.load_save(slot), slot + " loads")
+		GameSession.save_dir = was
+		equal(GameSession.map, old["map"], slot + " is where it was")
+		equal(GameSession.bag.marks, int(old["bag"]["marks"]), slot + " has its marks")
+		equal(GameSession.flags.size(), (old["flags"] as Array).size(), slot + " has its flags")
+		equal(GameSession.party.members.size(), 9, slot + " has everybody")
+		equal(GameSession.party.is_split(), slot == "slot_1", slot + " knows who is there")
+		check(Relay.is_here() and Relay.cores().size() == 4, slot + " has the relay and four cores")
+		var player := show(ScriptedPlayer.new()) as ScriptedPlayer
+		await player.begin()
+		equal(player.world.map.id, old["map"], slot + " goes on where it was")
+		if slot == "slot_1":
+			await CrownhavenRoute.new(self, player, false).through_the_night()
+		else:
+			await player.enter("out")
+			equal(player.world.map.id, "map_glasswater", slot + " walks on")
 		equal(player.problems, PackedStringArray(), slot)
 		player.queue_free()
 		await tree.process_frame
@@ -507,7 +544,8 @@ func _to_the_hall(player: ScriptedPlayer, everything: bool) -> void:
 		await player.use("tide_pool")
 	await player.enter("to_trail")
 	if everything:
-		await player.fight_all()
+		# The groups on the trail and what jumps out between them are too much for one day.
+		await player.fight_all(6)
 		await player.use("ledge_jump")
 	await player.enter("to_fernhollow")
 	if not everything:
@@ -536,6 +574,12 @@ func _to_the_hall(player: ScriptedPlayer, everything: bool) -> void:
 		await player.enter("to_seedhouse")
 		await player.use("npc_sorrel")
 		await player.enter("out")
+		await player.enter("to_inn")
+		await player.use("npc_oriel")
+		await player.enter("out")
+		await player.enter("to_trail")
+		await player.fight_all()
+		await player.enter("to_fernhollow")
 		await player.enter("to_inn")
 		await player.use("npc_oriel")
 		await player.enter("out")

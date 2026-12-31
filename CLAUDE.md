@@ -74,13 +74,16 @@ works in the project: `tools/export/smoke.gd` plays the exported game, and its h
   temporary file, then replace. Every milestone loads the saves of earlier ones.
 - **Events:** files are read in order of name, and the first event that fits plays. With `camera COL ROW`
   people must stand in rows ROW-6 to ROW-1, or the dialogue box hides them. Photograph every scene.
+- **Words:** a key item needs `key.<id>` and a quest step `goal.<quest>.<step>` in `text/ui.po`.
 - **Data:** never retype a design number. Prose a script cannot parse becomes a hand-written
   resource that names its document. Maps are text grids in `tools/maps/`.
 - **Flags:** the canon's own names. Set once, never unset. What goes back and forth (levers, water, night,
   sails) is a dial in `GameSession.dials`.
 - **Teams:** in the temple the party is split. `Party.split`, `GameSession.away` and dials keep both sides; `spot`
-  saves the exact cell. A map's `weather` lines lay pictures over it, never over the dark around a room.
-- **Battle:** side-view ATB, wait mode by default, encounters visible on the map, retry after a loss.
+  saves the exact cell. `alone X MAP SPAWN` and `unite` do it for a solo scene. A map's `weather` lines lay
+  pictures over it, never over the dark around a room.
+- **Battle:** side-view ATB, wait mode by default, retry after a loss. Encounters are visible on the map, and in
+  wild places (`ambush` in a map's text) one of them also jumps out after 40 to 100 seconds. New wild maps need it too.
 - **Story:** section 3.4 of the canon is binding. Caelen is absent b21 to b26, Corin's look changes
   at b16, nobody guesses the shield's secret before b22, and the tone stays PG.
 - **Art:** original, drawn by code in `tools/art/`, light from the top left, colored dark outlines,

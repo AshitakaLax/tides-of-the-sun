@@ -12,6 +12,7 @@ shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
 shader_parameter/night = 0.0
+shader_parameter/dusk = 0.0
 
 [node name="TempleSteps" type="Node2D"]
 texture_filter = 1
@@ -1478,6 +1479,28 @@ kind = "fight"
 area = Rect2i(27, 18, 1, 1)
 words = Dictionary[String, String]({
 "dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="forecourt" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(320, 384)
+script = ExtResource("4")
+id = "forecourt"
+kind = "ambush"
+area = Rect2i(3, 16, 34, 8)
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_mw_03",
 "sound": "",
 "way": "",
 "who": ""

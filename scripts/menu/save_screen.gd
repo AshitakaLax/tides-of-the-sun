@@ -6,6 +6,8 @@ signal _picked(slot: String)
 
 const SLOTS: PackedStringArray = ["slot_1", "slot_2", "slot_3"]
 const OTHERS: PackedStringArray = ["auto", "before_the_lock"]
+## Room for one person, when there is enough of it.
+const APART: float = 24.0
 
 @onready var _title: Label = $Safe/Window/Lines/Title
 @onready var _rows: VBoxContainer = $Safe/Window/Lines/Scroll/Rows
@@ -66,27 +68,46 @@ func _make_row(slot: String, data: Dictionary) -> Button:
 	line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 10)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(line)
+	var words := VBoxContainer.new()
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(words)
 	var name := Label.new()
 	name.text = tr("save." + slot)
-	name.custom_minimum_size.x = 58
 	name.add_theme_color_override("font_color", MenuPage.GOLD)
-	line.add_child(name)
+	words.add_child(name)
 	var about := Label.new()
-	about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	line.add_child(about)
+	words.add_child(about)
 	if data.is_empty():
 		about.text = tr("save.empty")
 		return row
 	var minutes := int(float(data.get("playtime", 0.0)) / 60.0)
-	var where: String = Content.map(str(data["map"])).display_name if Content.has("maps", str(data.get("map", ""))) else ""
-	about.text = "%s\n%d:%02d" % [where, minutes / 60, minutes % 60]
+	name.text += "  %d:%02d" % [minutes / 60, minutes % 60]
+	about.text = Content.map(str(data["map"])).display_name if Content.has("maps", str(data.get("map", ""))) else ""
+	var faces: Array[TextureRect] = []
 	var members: Variant = data.get("party")
 	if members is Array:
 		for member: Variant in members:
 			if member is Dictionary and CastArt.is_cast(str(member.get("id", ""))):
 				var face := TextureRect.new()
 				face.texture = MenuPage.face(str(member["id"]))
-				face.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 				face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				line.add_child(face)
+				faces.append(face)
+	line.add_child(_group(faces))
 	return row
+
+
+## Everybody beside each other at the right end, closer together the more there are.
+static func _group(faces: Array[TextureRect]) -> Control:
+	var group := Control.new()
+	group.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	group.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for face: TextureRect in faces:
+		group.add_child(face)
+	group.resized.connect(func() -> void:
+		var step := minf(APART, floorf((group.size.x - APART) / maxf(1.0, faces.size() - 1.0)))
+		for i: int in faces.size():
+			var middle := group.size.x - APART / 2.0 - step * (faces.size() - 1 - i)
+			var picture := faces[i].texture.get_size()
+			faces[i].position = Vector2(middle - picture.x / 2.0, (group.size.y + APART) / 2.0 - picture.y).floor())
+	return group

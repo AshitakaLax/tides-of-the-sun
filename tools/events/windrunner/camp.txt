@@ -1,5 +1,5 @@
 // Nights at the brazier. Everybody rests, and one talk plays that has not been heard before.
-// The dial `camp` lights the fire. The talks between b08 and b11 are here.
+// The dial `camp` lights the fire. The talks between b08 and b14 are here.
 
 event camp
 on look map_windrunner_deck brazier
@@ -20,6 +20,9 @@ on look map_windrunner_deck brazier
   place corin 14 7 right
   if !kate_joined seated
   place kate 20 10 left
+  if !levi_joined seated
+  place levi 20 8 left
+  place jen 13 9 right
   label seated
   camera 17 9 0.1
   music mus_gullrest
@@ -40,6 +43,13 @@ on look map_windrunner_deck brazier
 event camp_talk
 on call
   if !kate_joined six
+  if !levi_joined seven
+  if !used:camp_table table
+  if !used:camp_legs legs
+  if varek_named,!used:camp_choice choice
+  if !used:camp_minutes minutes
+  if !used:camp_whys whys
+  label seven
   if !used:camp_names names
   if sun_key_legend,!used:camp_key key
   label six
@@ -57,6 +67,76 @@ on call
   label fish
   say corin crooked_grin I caught that fish, you know. With my *hands*.
   say tessa pouting You bought it from a man called Gus. I was *there*.
+  end
+
+  label table
+  use camp_table
+  say - - *There are nine of them around one small fire. It is a matter of elbows.*
+  say levi big_grin On *my* ship we had a rule. Whoever cooks doesn't wash up, and whoever sings eats last.
+  say tessa huge_grin Do you always eat last?
+  say levi neutral ...I've been losing weight, now that you say it.
+  say jen neutral What did they do, to make you stop?
+  say levi sincere They never did. That's the thing. Thirty people, and nobody ever once asked me to stop.
+  wait 0.8
+  say jen neutral That's either great loyalty or great deafness.
+  say levi big_grin I've *wondered!*
+  say - - *He sings. It is about the sea, which is wide, and which is blue. When he comes to the chorus, there are nine of them. Jen moves her lips.*
+  end
+
+  label legs
+  use camp_legs
+  say levi neutral No, look. Feet apart. Back straight. You're trying to be a *hero* with your arms. Heroes have terrible backs.
+  say caelen neutral Like this?
+  say levi neutral Like you were going to sit down, and thought better of it.
+  sound hit_light
+  say - - *Caelen lifts Sophie. Sophie had not been told. She hangs there and looks at everybody, one after the other.*
+  say caelen startled It *works!*
+  say sophie side_eye *Sophie would like it to be noted that she was asleep.*
+  say levi sincere How'd you hold up a whole pier, with a back like that?
+  say caelen neutral Badly. But there wasn't anybody else.
+  say levi sincere There is now. That's all I wanted to say. There is now.
+  end
+
+  label choice
+  use camp_choice
+  say levi neutral I keep thinking about it. If he'd said it. "All ships, one harbor." One *word*, and they'd all be...
+  say jen neutral Two hundred and twelve, yes. And one day he would have been wrong. By then nobody would have been left who was used to deciding.
+  say levi sincere But two hundred and twelve, Jen.
+  say jen regretful I know. I have tried to make the sum come out. It doesn't. I don't believe that it is that kind of sum.
+  wait 0.8
+  say corin guarded So what do you tell them? The ones who were waiting on the pier?
+  wait 1.0
+  say - - *Nobody answers. It was not asked like a question. Corin gets up and goes to look at a rope that is perfectly all right.*
+  say caelen neutral You wait with them, I think. You don't tell them anything.
+  end
+
+  label minutes
+  use camp_minutes
+  say - - *A small notebook lies beside the fire. On the cover it says: OFFICIAL CHEERING CLUB. MINUTES. SECRET.*
+  say jen neutral "Present: Tessa, Kate, Sophie. Champ was excused, on account of a gull. Item one: *Did they hold hands?*"
+  say tessa pouting That's *secret!* It says so on the front!
+  say jen neutral "The core does not count, says Kate. The core counts *double*, says Tessa. Sophie abstained." This is very thorough work.
+  say kate neutral Does it count?
+  wait 0.8
+  say jen hidden_smile *She gives back the notebook.* You've left out the date. One should always put down the date.
+  say levi neutral What club? What's it about?
+  say tessa huge_grin *FISHING!*
+  end
+
+  label whys
+  use camp_whys
+  say kate neutral Why is the sea salty?
+  say jen neutral The rivers wash salt out of the rocks.
+  say kate neutral Why aren't the rivers salty, then?
+  say jen neutral They are, a very little. The sea has had longer.
+  say kate neutral Why?
+  say jen neutral Because it was there first.
+  say kate neutral *Why* was it there first?
+  wait 1.0
+  say - - *Everybody has stopped chewing.*
+  say jen raised_eyebrow ...I don't know.
+  say kate amazed You don't *know* something?
+  say jen laughing I don't know *most* things. That's what the notebook's for. Move up, and bring your crayon. We'll start with that one.
   end
 
   label names

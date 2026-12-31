@@ -1,0 +1,295 @@
+// b13. The Red Lantern. story_canon.md Part 3, villages/glasswater.md section 8. The player hears only
+// Corin's half. What the other voice says is shown in b25, and nothing before that may hint at it.
+// There is no music in this chapter.
+
+event b13_evening
+on call
+  title b13
+  music -
+  fade out 1.0
+  place corin 13 8 left
+  hide ellie
+  hide champ
+  hide sophie
+  hide caelen
+  hide tessa
+  hide kate
+  hide levi
+  hide jen
+  night 1 0
+  use red_lantern
+  hide npc_osei
+  camera 11 10 0.1
+  sound dogs_snore
+  fade in 1.4
+  say - - *It is late. In the back room eight of them are asleep in a row, under blankets that smell of soup. The ninth bed has not been slept in.*
+  wait 1.0
+  walk corin 9 8 30
+  say - - *He does not make a sound. He is good at that. He takes a purse out from under his coat. It is heavy. He has never spent any of it.*
+  wait 0.8
+  say corin guarded *Varek.*
+  say corin guarded Three months. Which ships come in, which ships go out. Easy money. Never asked whose it was, did you? ...*Did* you?
+  sound coin
+  say - - *There are the letters, folded small, from the man with the lantern. The last one says where to go, if ever he had something to say that would not wait. "Glasswater. The workshop with no name."*
+  say corin neutral Right. He can have it back.
+  fade out 0.6
+  alone corin map_beaker_inn door
+  night 0 0
+  goto map_glasswater from_inn dark
+  camera 46 26 0.1
+  fade in 1.2
+  say - - *Glasswater, long after midnight. The floors are lit from below. There is no one about, or hardly anyone. Far out, at the end of the last pier, there is one red window.*
+  camera_home 2.2
+  tell Give the money back.
+
+event b13_restart
+on enter map_glasswater
+if red_night,!corin_met_varek
+once
+  night 0 0
+
+// ----- Everybody is kind to him ------------------------------------------------------------
+
+event b13_osei
+on talk npc_osei
+if red_night
+  say npc_osei - You look like a lad who's skipped supper. It's on the stove. No charge.
+  if used:osei_kind again
+  use osei_kind
+  say corin crooked_grin I've had supper.
+  say npc_osei - Then you look like a lad who could do with two.
+  end
+  label again
+  say npc_osei - It'll still be warm when you come back. I'll see to it.
+
+event b13_unit_nine
+on talk npc_unit_nine
+if red_night
+  if used:nine_kind again
+  use nine_kind
+  say npc_unit_nine - Tea. In. Nine. Minutes.
+  say corin neutral I haven't got nine minutes.
+  wait 1.0
+  say npc_unit_nine - ...Tea. *Now*.
+  say - - *It has never done that before. The cup is much too full. It holds it out in both hands, and does not spill any.*
+  end
+  label again
+  say npc_unit_nine - It. Was. No. Trouble.
+
+event b13_abernathy
+on talk npc_dean_abernathy
+if red_night
+  say npc_dean_abernathy - Ah! You must be the... no, don't tell me... the *pilot*. That was *you*, coming in over the reef. I watched it all through the wrong end of my telescope. Beautiful. Tiny, but beautiful.
+  if used:dean_kind done
+  use dean_kind
+  say npc_dean_abernathy - Take my other hat. It's cold by the water. I've been wondering for years what it was for.
+  say corin guarded I couldn't, sir. I might not... I'd forget to bring it back.
+  say npc_dean_abernathy - My dear boy, so would I.
+  label done
+
+event b13_pim
+on talk npc_pim_hartley
+if red_night
+  if used:pim_kind again
+  use pim_kind
+  say npc_pim_hartley - Oh! Hello! Can't you sleep either? Nobody can sleep! It's *wonderful!* Somebody told me that you hold things steady. Jen said it. She never says that about *anybody*.
+  say corin neutral She said that?
+  say npc_pim_hartley - She said "Corin has steady hands." And then she wrote it *down*.
+  end
+  label again
+  say npc_pim_hartley - She wrote it down with a *date*.
+
+event b13_vesper
+on talk npc_vesper_lin
+if red_night
+  if used:vesper_kind again
+  use vesper_kind
+  say npc_vesper_lin - You're up late. Mind yourself out there, one of my beacons has gone walking again. There's nobody on that pier.
+  say corin neutral I like piers.
+  say npc_vesper_lin - Then take the lantern off the hook. You don't have to bring it back. It's only so that somebody can see you.
+  end
+  label again
+  say npc_vesper_lin - Go on. I'll be up. I'm always up.
+
+event b13_tinkerer
+on talk villager_s
+if red_night
+  say villager_s - Evening! Is that your ship, with the paddles? My little girl waved at it from the roof, and somebody waved back. She's told *everyone*.
+  say corin neutral That was the dog.
+  say villager_s - She'll like that even better.
+
+event b13_study_shut
+on look map_glasswater study_door
+if red_night,!corin_met_varek
+  say - - *Jen's study. The doormat is straight. He steps over it.*
+
+event b13_purse
+on look map_glasswater red_light
+if red_night,!corin_met_varek
+  say - - *One red window, at the very end.*
+
+event b13_wrong_way
+on leave map_glasswater to_causeway
+if red_night,!corin_met_varek
+  say corin guarded No. It'll only be heavier tomorrow.
+
+event b13_wrong_way_jen
+on leave map_glasswater to_causeway
+if red_night
+  say jen neutral Not yet. There is still a light on over there.
+
+// ----- The empty workshop ------------------------------------------------------------------
+
+event b13_workshop
+on enter map_empty_workshop
+if red_night,!corin_met_varek
+once
+  camera 7 9 1.6
+  say - - *Dust. A cold stove. Hooks along the wall, with the shapes of tools behind them. Nobody has worked here since the spring.*
+  say - - *On a crate stands a harbor beacon, the kind that says: here is the way in. It ought to be white. It is burning red, and it hums.*
+  camera_home 1.0
+
+event b13_leave
+on leave map_empty_workshop out
+if red_night,!corin_met_varek
+  say corin guarded *He has the door handle in his hand already. The purse pulls at his belt.*
+
+event b13_beacon
+on look map_empty_workshop beacon
+if red_night,!corin_met_varek
+  walk corin 10 5 50
+  look corin up
+  camera 10 8 0.8
+  wait 0.8
+  say corin guarded I don't know if you can hear me with this thing.
+  wait 1.0
+  say corin guarded I know who you are now. I know what they're for. I've *seen* them. The people. My... my friend's street.
+  sound throw
+  place purse 9 6 down
+  act purse fly 0.4
+  act purse lie 0.1
+  sound purse_fall
+  say - - *The purse hits the floor. It breaks open, and the coins roll away in all directions, and lie down, one after the other.*
+  wait 1.2
+  say corin guarded There. That's all of it. I never spent any.
+  say corin guarded I'm done. Find someone else.
+  wait 0.8
+  walk corin 10 7 60
+  wait 0.6
+  sound beacon_hum
+  wait 1.6
+  say - - *The beacon hums. It is not loud. It has a rise in it, and a fall, like somebody talking in the next room.*
+  look corin up
+  wait 1.0
+  say corin stunned How do you know that name?
+  sound beacon_hum
+  wait 2.4
+  sound beacon_hum
+  wait 2.4
+  say - - *The light goes a little darker, and a little brighter. It takes its time.*
+  walk corin 10 6 24
+  wait 1.0
+  say corin guarded ...He had a choice. He could have stayed.
+  sound beacon_hum
+  wait 2.6
+  sound beacon_hum
+  wait 2.6
+  sound beacon_hum
+  wait 2.6
+  say - - *It is a long time before anything else happens. The coins lie on the floor, and every one of them has a small red light in it.*
+  walk corin 10 5 18
+  wait 1.4
+  say corin stunned She was how old?
+  sound beacon_hum
+  wait 3.0
+  fade out 2.0
+  wait 1.6
+  flag corin_met_varek
+  hide purse
+  goto map_glasswater from_workshop dark
+  call b13_jen
+
+// ----- And then Jen ------------------------------------------------------------------------
+
+event b13_jen
+on call
+  hide corin
+  camera 49 27 0.1
+  wait 0.6
+  fade in 1.4
+  place corin-2 49 23 down
+  say - - *A door shuts, softly. He stands on the pier for a while with his hands empty.*
+  walk corin-2 50 33 40
+  wait 1.0
+  say - - *He goes back the way he came. There is no clinking any more.*
+  place jen 42 32 right
+  camera 46 35 1.6
+  wait 0.6
+  say jen neutral ...
+  say - - *Jen had come back for her notes. She has them under her arm. She is standing where the light from below does not reach, and she has seen him come out.*
+  say jen raised_eyebrow Corin?
+  say - - *She does not say it loudly enough.*
+  hide corin-2
+  fade out 0.8
+  hide jen
+  unite
+  alone jen map_beaker_inn door
+  goto map_glasswater jen_sees dark
+  fade in 0.8
+  tell Jen saw somebody come out of the farthest workshop. There is still a red light in it.
+
+event b13_jen_window
+on enter map_empty_workshop
+if red_night,corin_met_varek
+  music -
+  camera 7 9 1.0
+  wait 0.6
+  say jen neutral *The door is not locked. In Glasswater nobody locks a door that has nothing behind it.*
+  walk jen 10 5 45
+  look jen up
+  say jen focused That is one of Vesper's. It ought to be on a shelf.
+  wait 0.8
+  with act red_floor dying 0.8
+  with act beacon_glow dying 0.8
+  act beacon_red dying 0.8
+  use beacon_dead
+  wait 1.0
+  say - - *As she puts out her hand, it goes out. Not like a lamp that has burned down. Like somebody closing an eye.*
+  wait 1.2
+  look jen right
+  say - - *On the floor lie a great many coins.*
+  wait 1.0
+  say jen neutral I do not know what I have just seen.
+  say jen regretful ...I should not say anything until I do.
+  act jen write_note 1.2
+  say - - *She writes it down, with the date. Then she looks at the page for a long time, and shuts the book.*
+  fade out 1.6
+  flag jen_saw_corin
+  beat b13
+  unite
+  goto map_beaker_inn door dark
+  rest
+  wait 0.8
+  call b13_morning
+
+event b13_morning
+on call
+  place ellie 8 8 up
+  place champ 9 9 up
+  place sophie 5 9 right
+  place caelen 7 9 up
+  place tessa 4 8 right
+  place kate 10 8 up
+  place corin 6 8 up
+  place levi 11 9 up
+  place jen 12 8 left
+  camera 8 9 0.1
+  music mus_crownhaven_glass
+  fade in 1.2
+  say npc_osei - Morning! Porridge, eggs, and an apology for the eggs. Somebody's washed up all my plates.
+  say corin crooked_grin Couldn't sleep.
+  say - - *Corin makes a joke about the porridge. It is a good one. Everybody laughs, and Jen, too, a moment after the others.*
+  say ellie bright_smile The wind's gone round! Can you hear it?
+  gather
+  camera_home 0.6
+  tell The wind is good. The *Windrunner* is ready to go on, whenever you are.

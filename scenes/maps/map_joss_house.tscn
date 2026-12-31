@@ -12,6 +12,7 @@ shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
 shader_parameter/night = 0.0
+shader_parameter/dusk = 0.0
 
 [node name="JossHouse" type="Node2D"]
 texture_filter = 1
@@ -558,6 +559,119 @@ script = ExtResource("4")
 id = "rack_art"
 kind = "flat"
 area = Rect2i(12, 1, 2, 2)
+condition = "!dial:letters>=1"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray("empty", "one", "two", "three", "four", "five")
+corner = Vector2(0, 928)
+
+[node name="rack_art_1" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(208, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(0, 960, 32, 32)
+script = ExtResource("4")
+id = "rack_art_1"
+kind = "flat"
+area = Rect2i(12, 1, 2, 2)
+condition = "dial:letters=1"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray("empty", "one", "two", "three", "four", "five")
+corner = Vector2(0, 928)
+
+[node name="rack_art_2" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(208, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(0, 992, 32, 32)
+script = ExtResource("4")
+id = "rack_art_2"
+kind = "flat"
+area = Rect2i(12, 1, 2, 2)
+condition = "dial:letters=2"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray("empty", "one", "two", "three", "four", "five")
+corner = Vector2(0, 928)
+
+[node name="rack_art_3" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(208, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(0, 1024, 32, 32)
+script = ExtResource("4")
+id = "rack_art_3"
+kind = "flat"
+area = Rect2i(12, 1, 2, 2)
+condition = "dial:letters=3"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray("empty", "one", "two", "three", "four", "five")
+corner = Vector2(0, 928)
+
+[node name="rack_art_4" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(208, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(0, 1056, 32, 32)
+script = ExtResource("4")
+id = "rack_art_4"
+kind = "flat"
+area = Rect2i(12, 1, 2, 2)
+condition = "dial:letters=4"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

@@ -128,11 +128,16 @@ func vault_to(point: Vector2, at_once: bool = false) -> void:
 ## Shows one row of a sheet of special animations, such as Champ sniffing. The last frame stays
 ## until the next step or look.
 func play(sheet: Texture2D, frame: Vector2i, row: int, count: int, seconds: float) -> void:
-	_sprite.texture = sheet
 	for i: int in count:
-		_sprite.region_rect = Rect2(Vector2(i, row) * Vector2(frame), frame)
-		_sprite.position = Vector2(-frame.x / 2.0, -frame.y)
+		strike(sheet, frame, row, i)
 		await get_tree().create_timer(seconds / count).timeout
+
+
+## One single frame of a special animation.
+func strike(sheet: Texture2D, frame: Vector2i, row: int, column: int) -> void:
+	_sprite.texture = sheet
+	_sprite.region_rect = Rect2(Vector2(column, row) * Vector2(frame), frame)
+	_sprite.position = Vector2(-frame.x / 2.0, -frame.y)
 
 
 func show_emote(picture: Texture2D, seconds: float) -> void:

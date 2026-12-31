@@ -23,6 +23,9 @@ const SURROUND: Dictionary[String, Color] = {
 	"mistwood_isle_interior": Color("#1B2A24"), "temple_of_two_hands": Color("#16241F"),
 	"mistwood_isle": Color("#163A2A"),
 	"fernhollow": Color("#163A2A"),
+	"crownhaven_atoll": Color("#17587F"), "kingsreach": Color("#17587F"), "glasswater": Color("#17587F"),
+	"causeway_vault": Color("#101828"), "crownhaven_atoll_interior": Color("#2A2036"),
+	"glasswater_interior": Color("#14283A"),
 }
 ## Under the open sky the ground goes on past the edge of a map that is narrower than the widest
 ## display, so nobody sees where it ends. It is only drawn: nobody can go there.
@@ -36,6 +39,8 @@ const FOOTING: Dictionary[String, String] = {
 const WHEEL := "res://assets/props/gear_wheel.png"
 ## Art that no family has may be a sheet of its own with a .json beside it, such as the Windrunner.
 const PROP := "res://assets/props/%s.png"
+## An enemy may stand on a map as a thing to look at, by its id.
+const ENEMY := "res://assets/enemies/field_%s.png"
 
 var _sheets: Dictionary[String, Dictionary] = {}
 var _tile_sets: Dictionary[String, TileSet] = {}
@@ -79,6 +84,7 @@ func _build(id: String) -> void:
 	map.traps_to = text.traps_to
 	map.traps_when = text.traps_when
 	map.weather = text.weather
+	map.footsteps = text.footsteps
 	map.surround = SURROUND.get(text.families[0], map.surround)
 	map.cells = text.size()
 	map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -88,6 +94,7 @@ func _build(id: String) -> void:
 	material.set_shader_parameter("heart", Vector2.ZERO)
 	material.set_shader_parameter("healthy_radius", 0.0)
 	material.set_shader_parameter("night", 0.0)
+	material.set_shader_parameter("dusk", 0.0)
 	map.material = material
 	for y: int in text.size().y:
 		for x: int in text.size().x:
@@ -285,6 +292,11 @@ func _make_thing(text: RefCounted, from: Dictionary) -> MapThing:
 		thing.words[word] = from.get(word, "")
 	for word: String in ["top", "to_col", "to_row", "reach"]:
 		thing.numbers[word] = int(from.get(word, 0))
+	if from["kind"] == "ambush":
+		thing.words["encounters"] = from["encounters"]
+	if from["kind"] == "glide":
+		for word: String in ["seconds", "pause"]:
+			thing.numbers[word] = int(from[word])
 	_set_foot(thing)
 	var art: String = "chest:closed" if from["kind"] == "chest" else from.get("art", "-")
 	if art != "-":
@@ -349,14 +361,14 @@ func _set_art(text: RefCounted, thing: MapThing, art: String) -> void:
 				_fail("%s: %s has no state like '%s'" % [text.id, name, art])
 			thing.set_state(art.get_slice(":", 1))
 		return
-	if ResourceLoader.exists(PROP % name):
-		_set_prop(text, thing, art)
-		return
+	for path: String in [PROP % name, ENEMY % name]:
+		if ResourceLoader.exists(path):
+			_set_prop(text, thing, art, path)
+			return
 	_fail("%s needs the object '%s'" % [text.id, name])
 
 
-func _set_prop(text: RefCounted, thing: MapThing, art: String) -> void:
-	var path := PROP % art.get_slice(":", 0)
+func _set_prop(text: RefCounted, thing: MapThing, art: String, path: String) -> void:
 	var about := SheetInfo.of(path, Vector2i(24, 24))
 	var size := Vector2(about["frame"])
 	thing.texture = load(path)
@@ -365,7 +377,8 @@ func _set_prop(text: RefCounted, thing: MapThing, art: String) -> void:
 	thing.region_enabled = true
 	thing.region_rect = Rect2(Vector2.ZERO, size)
 	thing.frames = maxi(1, int(thing.texture.get_width() / size.x))
-	var note: Variant = JSON.parse_string(FileAccess.get_file_as_string(path.get_basename() + ".json"))
+	var about_path := path.get_basename() + ".json"
+	var note: Variant = JSON.parse_string(FileAccess.get_file_as_string(about_path)) if FileAccess.file_exists(about_path) else null
 	thing.glows = note is Dictionary and (note as Dictionary).get("glow", false)
 	thing.states = about["states"]
 	if art.contains(":"):

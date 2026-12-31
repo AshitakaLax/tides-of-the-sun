@@ -43,6 +43,7 @@ exit to_spit 43 29 3 1 map_port_brass_spit from_gullrest if=core_port_brass_lent
 exit to_yard 0 10 1 4 map_bellamy_yard from_gullrest
 exit upside_down_door 23 9 1 1 map_upside_down door
 save gullrest_bell 29 13 2 1 ship_bell
+prop post_box 29 9 1 1 post_box
 // North side, from the yard to the sea.
 prop house_small 4 8 5 2 house_small
 stand house_small_lights 4 8 5 2 house_small_lights if=night

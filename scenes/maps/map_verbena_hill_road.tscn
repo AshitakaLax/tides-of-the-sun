@@ -12,6 +12,7 @@ shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
 shader_parameter/night = 0.0
+shader_parameter/dusk = 0.0
 
 [node name="VerbenaHillRoad" type="Node2D"]
 texture_filter = 1
@@ -947,6 +948,29 @@ area = Rect2i(8, 4, 1, 1)
 condition = "static_seen"
 words = Dictionary[String, String]({
 "dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="hill_wind" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(240, 688)
+script = ExtResource("4")
+id = "hill_wind"
+kind = "ambush"
+area = Rect2i(1, 1, 28, 42)
+condition = "static_seen"
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_vc_03",
 "sound": "",
 "way": "",
 "who": ""

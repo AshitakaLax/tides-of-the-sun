@@ -170,6 +170,7 @@ stand cable_down_light_6 22 51 1 1 cable_down_lights
 fight enc_mw_06 15 45
 fight enc_mw_06 8 35
 fight enc_mw_06 17 26
+ambush clouds 5 17 20 39 enc_mw_06
 // All the frogs, after the core has woken.
 hum frogs_1 3 15 frogs 7 if=core_mistwood_awake
 hum frogs_2 3 26 frogs 7 if=core_mistwood_awake

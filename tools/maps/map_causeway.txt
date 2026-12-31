@@ -1,0 +1,278 @@
+// The Causeway between Kingsreach in the west and Glasswater in the east. The ground is only what one can walk on: the
+// road, its arches and the round pier are pictures of the second family.
+family crownhaven_atoll crownhaven_causeway
+music mus_crownhaven
+weather petals
+
+ground
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUKKKKKKUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+KKKKKKKKKKKKKKKKKKKKKKUUKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUKKKKKKUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+
+objects
+spawn from_kingsreach 2 7 right
+spawn from_glasswater 87 7 left
+spawn from_vault 45 10 down
+exit to_kingsreach 0 5 1 6 map_kingsreach from_causeway
+exit to_glasswater 89 5 1 6 map_glasswater from_causeway if=used:causeway_pillar
+exit to_vault 43 7 4 2 map_vault_lift from_causeway if=used:vault_hatch
+// The road, the arches under it, and the round pier in the middle.
+flat road_1 1 4 8 8 road
+flat road_2 9 4 8 8 road_b
+flat road_3 17 4 8 8 road
+flat road_4 25 4 8 8 road_c
+flat road_5 33 4 8 8 road
+flat road_6 49 4 8 8 road_b
+flat road_7 57 4 8 8 road
+flat road_8 65 4 8 8 road_c
+flat road_9 73 4 8 8 road_b
+flat road_10 81 4 8 8 road
+flat road_west 0 4 1 8 road_west_end
+flat road_east 89 4 1 8 road_east_end
+flat arch_1 1 12 4 4 arch
+flat arch_2 5 12 4 4 arch
+flat arch_3 9 12 4 4 arch_c
+flat arch_4 13 12 4 4 arch_c
+flat arch_5 17 12 4 4 arch_b
+flat arch_6 21 12 4 4 arch
+flat arch_7 25 12 4 4 arch
+flat arch_8 29 12 4 4 arch_c
+flat arch_9 33 12 4 4 arch_c
+flat arch_10 37 12 4 4 arch_b
+flat arch_11 49 12 4 4 arch
+flat arch_12 53 12 4 4 arch
+flat arch_13 57 12 4 4 arch_c
+flat arch_14 61 12 4 4 arch_c
+flat arch_15 65 12 4 4 arch_b
+flat arch_16 69 12 4 4 arch
+flat arch_17 73 12 4 4 arch
+flat arch_18 77 12 4 4 arch_c
+flat arch_19 81 12 4 4 arch_c
+flat arch_20 85 12 4 4 arch_b
+flat pier_floor 37 3 16 10 pier_floor
+flat pier_face 37 11 16 5 pier_face
+// Far below, north of the road.
+flat far_reef_1 7 0 6 3 far_reef
+flat far_reef_2 18 1 6 3 far_reef_b
+flat far_reef_3 33 0 6 3 far_reef_c
+flat far_reef_4 47 1 6 3 far_reef
+flat far_reef_5 59 0 6 3 far_reef_b
+flat far_reef_6 74 1 6 3 far_reef_c
+flat islet 53 0 3 2 islet
+glide sail_boat 0 0 1 2 sail_boat 92 0 150 10
+glide sail_boat_left 89 1 1 2 sail_boat_left -4 1 190 20
+// The line of the tram has two tracks, the far one behind the masts. All of it stands still until the power is back.
+glide tram_far 89 0 1 3 tram_far -4 0 34 9 if=core_crownhaven_awake
+glide tram_far_light 89 0 1 3 tram_far_light -4 0 34 9 if=core_crownhaven_awake
+stand tram_line_1 1 0 8 4 tram_line:dark if=!core_crownhaven_awake
+stand tram_line_lit_1 1 0 8 4 tram_line:lit if=core_crownhaven_awake
+stand tram_line_light_1 1 0 8 4 tram_line_light if=core_crownhaven_awake
+stand tram_line_2 9 0 8 4 tram_line:dark if=!core_crownhaven_awake
+stand tram_line_lit_2 9 0 8 4 tram_line:lit if=core_crownhaven_awake
+stand tram_line_light_2 9 0 8 4 tram_line_light if=core_crownhaven_awake
+stand tram_line_3 17 0 8 4 tram_line:dark if=!core_crownhaven_awake
+stand tram_line_lit_3 17 0 8 4 tram_line:lit if=core_crownhaven_awake
+stand tram_line_light_3 17 0 8 4 tram_line_light if=core_crownhaven_awake
+stand tram_line_4 25 0 8 4 tram_line:dark if=!core_crownhaven_awake
+stand tram_line_lit_4 25 0 8 4 tram_line:lit if=core_crownhaven_awake
+stand tram_line_light_4 25 0 8 4 tram_line_light if=core_crownhaven_awake
+stand tram_line_5 33 0 8 4 tram_line:dark if=!core_crownhaven_awake
+stand tram_line_lit_5 33 0 8 4 tram_line:lit if=core_crownhaven_awake
+stand tram_line_light_5 33 0 8 4 tram_line_light if=core_crownhaven_awake
+stand tram_line_6 41 0 8 4 tram_line:dark if=!core_crownhaven_awake
+stand tram_line_lit_6 41 0 8 4 tram_line:lit if=core_crownhaven_awake
+stand tram_line_light_6 41 0 8 4 tram_line_light if=core_crownhaven_awake
+stand tram_line_7 49 0 8 4 tram_line:dark if=!core_crownhaven_awake
+stand tram_line_lit_7 49 0 8 4 tram_line:lit if=core_crownhaven_awake
+stand tram_line_light_7 49 0 8 4 tram_line_light if=core_crownhaven_awake
+stand tram_line_8 57 0 8 4 tram_line:dark if=!core_crownhaven_awake
+stand tram_line_lit_8 57 0 8 4 tram_line:lit if=core_crownhaven_awake
+stand tram_line_light_8 57 0 8 4 tram_line_light if=core_crownhaven_awake
+stand tram_line_9 65 0 8 4 tram_line:dark if=!core_crownhaven_awake
+stand tram_line_lit_9 65 0 8 4 tram_line:lit if=core_crownhaven_awake
+stand tram_line_light_9 65 0 8 4 tram_line_light if=core_crownhaven_awake
+stand tram_line_10 73 0 8 4 tram_line:dark if=!core_crownhaven_awake
+stand tram_line_lit_10 73 0 8 4 tram_line:lit if=core_crownhaven_awake
+stand tram_line_light_10 73 0 8 4 tram_line_light if=core_crownhaven_awake
+stand tram_line_11 81 0 8 4 tram_line:dark if=!core_crownhaven_awake
+stand tram_line_lit_11 81 0 8 4 tram_line:lit if=core_crownhaven_awake
+stand tram_line_light_11 81 0 8 4 tram_line_light if=core_crownhaven_awake
+stand tram_stuck 31 0 6 4 tram:stuck if=!core_crownhaven_awake
+glide tram_near 0 0 1 4 tram:run 93 0 30 12 if=core_crownhaven_awake
+glide tram_near_light 0 0 1 4 tram_light 93 0 30 12 if=core_crownhaven_awake
+// Balustrades. The pillar has knocked a hole into the southern one, and the line workers have a chain.
+stand rail_north_1 1 4 4 1 balustrade
+stand rail_north_5 5 4 4 1 balustrade_b
+stand rail_north_9 9 4 4 1 balustrade
+stand rail_north_13 13 4 4 1 balustrade_c
+stand rail_north_17 17 4 4 1 balustrade
+stand rail_north_21 21 4 4 1 balustrade
+stand rail_north_25 25 4 4 1 balustrade
+stand rail_north_29 29 4 4 1 balustrade
+stand rail_north_33 33 4 4 1 balustrade
+stand rail_north_53 53 4 4 1 balustrade
+stand rail_north_57 57 4 4 1 balustrade_c
+stand rail_north_61 61 4 4 1 balustrade
+stand rail_north_65 65 4 4 1 chain_rail
+stand rail_north_69 69 4 4 1 balustrade
+stand rail_north_73 73 4 4 1 balustrade
+stand rail_north_77 77 4 4 1 balustrade
+stand rail_north_81 81 4 4 1 balustrade_b
+stand rail_north_85 85 4 4 1 balustrade
+stand rail_north_37 37 4 2 1 balustrade_short
+stand rail_north_51 51 4 2 1 balustrade_short
+stand pier_rail_west 37 4 4 1 pier_balustrade_west
+stand pier_rail_east 49 4 4 1 pier_balustrade_east
+stand pier_rail 41 3 8 1 pier_balustrade
+stand rail_south_1 1 11 4 1 balustrade
+stand rail_south_5 5 11 4 1 balustrade
+stand rail_south_9 9 11 4 1 balustrade
+stand rail_south_13 13 11 4 1 balustrade_c
+stand rail_south_17 17 11 4 1 balustrade_b
+stand rail_south_21 21 11 4 1 balustrade_gap
+stand rail_south_25 25 11 4 1 balustrade
+stand rail_south_29 29 11 4 1 balustrade
+stand rail_south_33 33 11 4 1 balustrade_c
+stand rail_south_53 53 11 4 1 balustrade
+stand rail_south_57 57 11 4 1 balustrade_b
+stand rail_south_61 61 11 4 1 balustrade
+stand rail_south_65 65 11 4 1 balustrade_c
+stand rail_south_69 69 11 4 1 balustrade
+stand rail_south_73 73 11 4 1 balustrade
+stand rail_south_77 77 11 4 1 balustrade_c
+stand rail_south_81 81 11 4 1 balustrade
+stand rail_south_85 85 11 4 1 balustrade
+stand rail_south_37 37 11 2 1 balustrade_short
+stand rail_south_51 51 11 2 1 balustrade_short
+stand pier_rail_front 37 12 16 1 pier_balustrade_front
+// Crystal lamps on the posts.
+stand lamp_1 4 4 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_1 4 4 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_1 4 4 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand lamp_2 16 4 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_2 16 4 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_2 16 4 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand lamp_3 36 4 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_3 36 4 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_3 36 4 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand lamp_4 52 4 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_4 52 4 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_4 52 4 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand lamp_5 68 4 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_5 68 4 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_5 68 4 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand lamp_6 84 4 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_6 84 4 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_6 84 4 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand lamp_7 8 11 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_7 8 11 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_7 8 11 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand lamp_8 16 11 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_8 16 11 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_8 16 11 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand lamp_9 32 11 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_9 32 11 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_9 32 11 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand lamp_10 56 11 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_10 56 11 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_10 56 11 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand lamp_11 64 11 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_11 64 11 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_11 64 11 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand lamp_12 80 11 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_12 80 11 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_12 80 11 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand beacon_1 40 4 2 1 beacon_lamp:dark if=!core_crownhaven_awake
+stand beacon_lit_1 40 4 2 1 beacon_lamp:lit if=core_crownhaven_awake
+stand beacon_light_1 40 4 2 1 beacon_lamp_light if=core_crownhaven_awake
+stand beacon_2 48 4 2 1 beacon_lamp:dark if=!core_crownhaven_awake
+stand beacon_lit_2 48 4 2 1 beacon_lamp:lit if=core_crownhaven_awake
+stand beacon_light_2 48 4 2 1 beacon_lamp_light if=core_crownhaven_awake
+// The two ends: honey stone and blue in the west, white stone and green glass in the east.
+stand gate_kings 0 4 5 1 gate_kings
+stand gate_kings_front 0 15 5 1 gate_kings_front
+stand gate_glass 85 4 5 1 gate_glass
+stand gate_glass_front 85 15 5 1 gate_glass_front
+stand banner_1 12 4 2 1 banner_kings
+stand banner_2 24 4 2 1 banner_kings
+stand pennants_1 56 4 2 1 pennants_glass
+stand pennants_2 80 4 2 1 pennants_glass
+prop tram_stop_west 6 5 2 1 tram_stop
+prop tram_stop_east 82 5 2 1 tram_stop_b
+// The old pillars. Levi lifts the one that lies across the road.
+prop causeway_pillar 21 5 4 6 causeway_pillar:down if=!used:causeway_pillar
+stand causeway_pillar_up 21 5 4 1 causeway_pillar:up if=used:causeway_pillar
+flat rubble_west 21 9 2 1 rubble if=used:causeway_pillar
+flat rubble_east 25 6 1 1 rubble_b if=used:causeway_pillar
+stand pillar_1 8 4 2 1 pillar_broken
+stand pillar_2 28 4 2 1 pillar
+stand pillar_3 76 4 2 1 pillar
+stand pillar_4 60 4 2 1 pillar_broken
+prop pillar_drum 26 10 2 1 pillar_drum
+// The middle: a hatch of the old world, and the border of two cities that agree about everything but the fare.
+prop vault_hatch 42 6 6 4 vault_hatch:shut if=!used:vault_hatch
+flat vault_hatch_open 42 6 6 4 vault_hatch:open if=used:vault_hatch
+flat vault_hatch_signs 42 6 6 4 vault_hatch_signs if=used:vault_hatch
+flat plate_west 38 8 2 1 road_plate
+flat plate_east 50 8 2 1 road_plate_b
+flat painted_line 55 5 3 6 painted_line
+flat hopscotch 57 8 5 2 hopscotch
+prop fare_board 55 5 3 1 fare_board
+prop bench_kings 52 5 2 1 bench_kings
+prop bench_glass 59 5 2 1 bench_glass
+// The storm gate, and what people leave on the road.
+flat storm_rail 73 4 1 8 storm_rail
+stand storm_gate 72 4 3 1 storm_gate
+stand storm_gate_front 72 11 3 1 storm_gate_front
+prop telescope 30 10 2 1 telescope
+prop fishing_rod 62 10 2 1 fishing_rod
+prop tub_1 6 10 2 1 flower_tub
+prop tub_2 35 5 2 1 flower_tub_b
+prop tub_3 53 10 2 1 flower_tub_b
+prop tub_4 70 10 2 1 flower_tub
+prop tub_5 78 5 2 1 flower_tub_b
+prop tub_6 84 10 2 1 flower_tub
+stand gull_1 36 11 1 1 gull_sit
+flat petals_1 14 5 3 1 petals
+flat petals_2 18 10 3 1 petals_b
+flat petals_3 32 10 3 1 petals
+flat petals_4 48 10 3 1 petals_b
+flat petals_5 62 5 3 1 petals_b
+flat petals_6 66 10 3 1 petals
+flat petals_7 75 5 3 1 petals_b
+flat petals_8 79 10 3 1 petals
+flat petals_9 2 10 3 1 petals_b
+// The ledge of the line workers, under the tram.
+bridge ledge 65 3 4 1 iron_ledge
+chest ch_ch_02 67 3
+vault ledge_jump 66 4 1 1 66 3 tessa
+// Machines from below. In the west there is only one until the hatch is open.
+fight enc_ch_02 27 8
+fight enc_ch_02 13 7 if=used:vault_hatch
+fight enc_ch_02 65 8
+fight enc_ch_02 78 8
+ambush causeway_west 6 5 33 6 enc_ch_02
+ambush causeway_east 51 5 33 6 enc_ch_02
+// Things to look at.
+look painted_border 55 7 3 3
+look chalk_game 58 8 4 2
+look stuck_tram 31 4 4 1 if=!core_crownhaven_awake
+look old_signs 28 4 2 1
+look two_halves 44 4 2 1
+look small_island 53 4 2 1
+look storm_wheel 72 4 3 1
+look glass_pennants 80 4 2 1
+hum surf 45 11 surf 14

@@ -45,3 +45,5 @@ prop bucket 22 15 1 1 bucket if=!static_seen
 look grey_reef 11 14 2 2 if=static_seen
 fight enc_vc_01 9 17 if=by_scene
 chest ch_vc_05 4 4
+vault reef_hop 8 4 1 2 5 5 ship
+vault reef_hop_back 5 4 1 1 8 5 ship

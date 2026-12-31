@@ -41,7 +41,7 @@ func _open(screen: String) -> void:
 			card.show_beat(_option("beat") if _option("beat") != "" else "b01")
 		"race":
 			await _open_race()
-		"menu", "shop", "save", "chart", "bells", "sailing":
+		"menu", "shop", "save", "chart", "bells", "keypad", "sailing":
 			await _open_map()
 			await _open_overlay(screen)
 		"battle":
@@ -56,7 +56,7 @@ func _open(screen: String) -> void:
 
 
 ## `--beats=b01,b02 --quests=sq_x=2 --used=name --dials=night=1 --front=corin,tessa`: the story up to
-## here, and who is to be among the four.
+## here, and who is to be among the four. `--alone=corin`: only they are there, and the others wait.
 func _live_beats() -> void:
 	GameSession.new_game()
 	for beat: String in _option("beats").split(",", false):
@@ -74,15 +74,22 @@ func _live_beats() -> void:
 		GameSession.dials[dial.get_slice("=", 0)] = dial.get_slice("=", 1).to_int()
 	for who: String in _option("front").split(",", false):
 		GameSession.party.call_up(who, _option("front").split(","))
+	if _option("alone") != "":
+		GameSession.party.split(_option("alone").split(","))
 
 
 ## `--page=gear` shows that page of the menu, `--press=5` presses its sixth button, and `--shop=<id>`
-## shows a shop.
+## shows a shop. `--bag=core_relay,core_verbena` puts more into the bag.
 func _open_overlay(screen: String) -> void:
 	var world := _main.find_child("WorldScreen", true, false) as WorldScreen
 	GameSession.bag.earn(240)
 	for id: String in ["it_mango", "it_mango", "it_coconut_water", "it_aloe_salve", "copper_band"]:
 		GameSession.bag.add(id)
+	for id: String in _option("bag").split(",", false):
+		GameSession.bag.add(id)
+	for one: PartyMember in GameSession.party.members:
+		one.level = maxi(one.level, _option("level").to_int())
+		one.hp = one.stat("max_hp")
 	GameSession.party.members[0].hp = 21
 	match screen:
 		"menu":
@@ -111,6 +118,12 @@ func _open_overlay(screen: String) -> void:
 				(world.overlay.get_child(0) as ChartScreen)._show(_option("press"))
 		"bells":
 			world.play_bells("213")
+		"keypad":
+			world.open_keypad()
+			var pad := world.overlay.get_child(0) as Keypad
+			pad.press(5)
+			pad.press(pad.partner_of(5))
+			pad.press(0 if pad.partner_of(5) != 0 else 1)
 		"sailing":
 			var sailing := WorldScreen.SAILING.instantiate() as SailingScreen
 			world.overlay.add_child(sailing)
@@ -123,7 +136,9 @@ func _open_overlay(screen: String) -> void:
 
 ## `--shot=battle --fight=enc_vc_05 --background=sea_cave_mouth --party=ellie,champ --wait=6`
 ## `--show=` opens the `ability` or `item` list, or the window after a `won` or `lost` battle.
-## `--level=9` raises everybody, and `--sync=dog_pile` lets them play that Sea-Sync again and again.
+## `--level=9` raises everybody, and `--sync=dog_pile` lets them play that Sea-Sync again and again, as
+## `--use=anchor_drop` does with an ability; `--wait` then counts from its picture. `--worn=45` leaves the
+## enemies so many percent of their HP.
 func _open_battle() -> void:
 	_live_beats()
 	for one: PartyMember in GameSession.party.members:
@@ -138,6 +153,12 @@ func _open_battle() -> void:
 				var all := Content.sea_sync(_option("sync")).target == "all_allies"
 				return BattleCommand.make("sync", who, [rules.standing(rules.party if all else rules.enemies)[0]], _option("sync"))
 			return BattleCommand.make("defend", who)
+	if _option("use") != "":
+		battle.strategy = func(rules: Battle, who: Fighter) -> BattleCommand:
+			if not who.abilities.has(_option("use")):
+				return BattleCommand.make("defend", who)
+			var ours := ["all_allies", "one_ally", "self"].has(Content.ability(_option("use")).target)
+			return BattleCommand.make("ability", who, [who if ours else rules.standing(rules.enemies)[0]] as Array[Fighter], _option("use"))
 	var groups: Array[EnemyGroup] = []
 	if Content.has("encounters", _option("fight")):
 		groups = Content.encounter(_option("fight")).groups
@@ -146,11 +167,18 @@ func _open_battle() -> void:
 		group.enemy = _option("fight")
 		groups.append(group)
 	battle.start(groups, {"background": _option("background")})
+	if _option("worn") != "":
+		for one: Fighter in battle.battle.enemies:
+			one.hp = roundi(one.stats["max_hp"] * _option("worn").to_float() / 100.0)
 	match _option("show"):
 		"won":
 			battle._summary.show_reward({"xp": 46, "marks": 24, "drops": {"it_mango": 1}, "leveled": PackedStringArray(["champ", "caelen"])})
 		"lost":
 			battle._summary.ask_again()
+	var played := "res://assets/effects/%s.png" % (_option("use") + _option("sync"))
+	while _option("use") + _option("sync") != "" and not battle.find_children("*", "EffectSprite", true, false).any(
+			func(one: Node) -> bool: return (one as EffectSprite).texture != null and (one as EffectSprite).texture.resource_path == played):
+		await _main.get_tree().process_frame
 	await _main.get_tree().create_timer(_option("wait").to_float()).timeout
 	if ["ability", "item"].has(_option("show")):
 		battle._menu._on_command(_option("show"))
@@ -172,7 +200,8 @@ func _open_race() -> void:
 
 
 ## `--shot=map --map=map_lantern_cove --at=30,20 --beats=b01,b02 --quests=sq_x=2`: a place as it
-## is after those beats, without the scenes that would start there.
+## is after those beats, without the scenes that would start there. `--ambush=0.4`: so many seconds after
+## something jumped out at the party.
 func _open_map() -> void:
 	_live_beats()
 	var world := Main.WORLD.instantiate() as WorldScreen
@@ -184,6 +213,9 @@ func _open_map() -> void:
 	if _option("at") != "":
 		var at := _option("at").split(",")
 		world.gather(GameMap.point_of(Vector2i(at[0].to_int(), at[1].to_int())), _option("facing") if _option("facing") != "" else "down")
+	if _option("ambush") != "":
+		world._ambush._left = 0.0
+		await _main.get_tree().create_timer(_option("ambush").to_float()).timeout
 
 
 ## `--shot=scene --event=b03_pier --lines=9 --map=map_cave_landing --beats=b01,b02`: plays a scene as

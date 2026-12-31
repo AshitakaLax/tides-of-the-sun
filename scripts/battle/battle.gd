@@ -23,6 +23,9 @@ var last_move: String = ""
 ## Sea-Syncs that are open in this battle whatever the partners' level.
 var offered: PackedStringArray = []
 
+## The core that leads in Jen's relay, or nothing.
+var lead_core: String = ""
+
 var _bag: Bag
 var _boss: BossScript
 var _has_flag: Callable
@@ -57,6 +60,13 @@ static func create(members: Array[PartyMember], groups: Array[EnemyGroup], bag: 
 	for one: Fighter in battle.everyone():
 		one.atb = battle.rng.randf_range(0.0, 40.0)
 	return battle
+
+
+## Jen's relay: the core that leads helps the party.
+func led_by(core: String) -> void:
+	lead_core = core
+	for one: Fighter in party:
+		one.atb = minf(one.atb + Relay.HURRIES.get(core, 0), Balance.ATB_FULL - 1.0)
 
 
 ## Kate's Hi There!: now and then a normal enemy is too surprised to begin.
@@ -118,6 +128,14 @@ func join(member: PartyMember, events: Array[BattleEvent]) -> void:
 	var one := Fighter.from_member(member, _has_flag)
 	one.atb = Balance.ATB_FULL * 0.5
 	party.append(one)
+	events.append(BattleEvent.make("join", one, one))
+
+
+## A boss calls for help. Whoever comes leaves again when the boss falls.
+func call_in(id: String, place: int, events: Array[BattleEvent]) -> void:
+	var one := Fighter.from_enemy(Content.enemy(id))
+	one.called = place
+	enemies.append(one)
 	events.append(BattleEvent.make("join", one, one))
 
 
@@ -183,7 +201,7 @@ func problem_with(command: BattleCommand) -> String:
 				return "unknown"
 			if who.has_status("bound"):
 				return "bound"
-			if who.mp < ability.mp:
+			if who.mp < who.cost(ability):
 				return "no_mp"
 			target_kind = ability.target
 		"sync":
@@ -283,7 +301,8 @@ func finish(whole_party: Party, once_done: Callable = func(_id: String) -> bool:
 	assert(result == "won" or result == "escaped", "A lost battle changes nothing")
 	for one: Fighter in party:
 		# Whoever fell gets up again when the danger is over.
-		one.member.hp = maxi(1, one.hp)
+		var gift: int = one.stats["max_hp"] * Relay.HEALS.get(lead_core, 0) / 100 if result == "won" else 0
+		one.member.hp = clampi(one.hp + gift, 1, one.stats["max_hp"])
 		one.member.mp = one.mp
 	for id: String in _bag.items.keys():
 		var gone: int = _bag.count_of(id) - items.get(id, 0)
@@ -298,9 +317,10 @@ func finish(whole_party: Party, once_done: Callable = func(_id: String) -> bool:
 			continue
 		out["xp"] += one.enemy.xp
 		out["marks"] += one.enemy.marks
-		var gets := rng.randi_range(1, 100) <= one.enemy.drop_percent
+		var gets := rng.randi_range(1, 100) <= one.enemy.drop_percent + (Relay.FINDS.get(lead_core, 0) as int)
 		if one.enemy.drop_item != "" and gets and not (one.enemy.drop_once and once_done.call(one.id)):
 			out["drops"][one.enemy.drop_item] = out["drops"].get(one.enemy.drop_item, 0) + maxi(1, one.enemy.drop_count)
+	out["marks"] += out["marks"] * Relay.EARNS.get(lead_core, 0) / 100
 	_bag.earn(out["marks"])
 	for id: String in out["drops"]:
 		_bag.add(id, out["drops"][id])
@@ -389,6 +409,8 @@ func drop_turn(who: Fighter, events: Array[BattleEvent]) -> void:
 func _end_turn(who: Fighter, events: Array[BattleEvent]) -> void:
 	who.atb = 0.0
 	who.turns_taken += 1
+	who.bar = who.next_bar
+	who.next_bar = 1.0
 	if who.lean_turns > 0:
 		who.lean_turns -= 1
 		if who.lean_turns == 0:
@@ -408,9 +430,12 @@ func _resolve(command: BattleCommand, events: Array[BattleEvent]) -> void:
 	var who := command.who
 	if who.is_down():
 		return
+	var drawn := _drawn_from(command)
 	var act := BattleEvent.make("act", who, command.targets[0] if not command.targets.is_empty() else null, 0, command.id)
 	act.note = command.kind
 	events.append(act)
+	if drawn != null and _boss != null:
+		_boss.after_cover(self, drawn, events)
 	match command.kind:
 		"attack":
 			for target: Fighter in _aim(who, command.targets, "one_enemy"):
@@ -443,12 +468,24 @@ func _resolve(command: BattleCommand, events: Array[BattleEvent]) -> void:
 	_check_end(events)
 
 
+## Over Here!: an enemy that means one person goes for whoever draws it. Returns the friend who is spared.
+func _drawn_from(command: BattleCommand) -> Fighter:
+	if not command.who.is_enemy or command.targets.size() != 1 or command.targets[0].is_enemy or command.targets[0].draws():
+		return null
+	for one: Fighter in standing(party):
+		if one.draws() and one.held_by == null:
+			var spared := command.targets[0]
+			command.targets = [one]
+			return spared
+	return null
+
+
 ## The chosen targets, or another one when the first has fallen in the meantime.
 func _aim(who: Fighter, chosen: Array[Fighter], target_kind: String) -> Array[Fighter]:
 	var possible := choices(who, target_kind)
 	if possible.is_empty():
 		return []
-	if target_kind.begins_with("all_"):
+	if target_kind.begins_with("all_") or target_kind == "self":
 		return possible
 	var still_there := chosen.filter(func(one: Fighter) -> bool: return possible.has(one))
 	if still_there.is_empty() and target_kind == "one_enemy":
@@ -459,8 +496,12 @@ func _aim(who: Fighter, chosen: Array[Fighter], target_kind: String) -> Array[Fi
 func _check_end(events: Array[BattleEvent]) -> void:
 	if result != "":
 		return
-	if standing(enemies).all(func(one: Fighter) -> bool: return one.is_part):
+	if standing(enemies).all(func(one: Fighter) -> bool: return one.is_part or one.called > 0):
 		result = "won"
+		for one: Fighter in standing(enemies):
+			if one.called > 0:
+				one.gone = true
+				events.append(BattleEvent.make("fled", one, one))
 		for one: Fighter in enemies:
 			if not one.gone:
 				marks += one.stolen
@@ -476,8 +517,10 @@ func _check_end(events: Array[BattleEvent]) -> void:
 
 func _use_ability(who: Fighter, ability: AbilityDef, chosen: Array[Fighter], events: Array[BattleEvent]) -> void:
 	# A parrot that repeats an ability has no MP to pay with.
-	who.mp = maxi(0, who.mp - ability.mp)
+	who.mp = maxi(0, who.mp - who.cost(ability))
+	who.free_spell = false
 	var effect := AbilityEffects.of(ability.id)
+	who.next_bar = effect.get("next_bar", 1.0)
 	if effect.has("brace"):
 		who.bracing = effect["brace"]
 	var hits: int = effect.get("hits", 1)
@@ -512,7 +555,7 @@ func _use_on(who: Fighter, ability: AbilityDef, effect: Dictionary, target: Figh
 			var power := ability.power
 			if target.has_status(effect.get("double_on", "")):
 				power *= 2
-			landed = _strike(who, target, stat_name, power, ability.element, events)
+			landed = _strike(who, target, stat_name, power, ability.element, events, effect.get("sure", false))
 		"heal":
 			var amount := Balance.healing(who.force("magic"), ability.power)
 			_heal(who, target, roundi(amount * (100 + who.healing_bonus) / 100.0), events, ability.id)
@@ -525,6 +568,9 @@ func _use_on(who: Fighter, ability: AbilityDef, effect: Dictionary, target: Figh
 		# As with statuses, the turn in which somebody helps themselves does not count.
 		target.boosts[ability.id] = int(effect["turns"]) + (1 if target == who else 0)
 		events.append(BattleEvent.make("boost", who, target, 0, ability.id))
+	if effect.has("reads"):
+		target.known = true
+		events.append(BattleEvent.make("read", who, target, 0, ability.id))
 	if effect.has("lean") and target != who:
 		who.leans_for = target
 		who.lean_turns = int(effect["lean"]) + 1
@@ -593,8 +639,24 @@ func _use_item(who: Fighter, item: ItemDef, chosen: Array[Fighter], events: Arra
 
 
 func _use_move(who: Fighter, move: Dictionary, chosen: Array[Fighter], events: Array[BattleEvent]) -> void:
-	for target: Fighter in _aim(who, chosen, "one_enemy"):
+	if move.has("guards"):
+		if not chosen.is_empty() and chosen[0].is_enemy == who.is_enemy and not chosen[0].is_down():
+			chosen[0].guarded_by = who
+			events.append(BattleEvent.make("guard", who, chosen[0]))
+		return
+	if move.has("shield"):
+		who.shield = maxi(who.shield, roundi(who.force("strength") * float(move["shield"])))
+		events.append(BattleEvent.make("shield", who, who, who.shield))
+		return
+	for target: Fighter in _aim(who, chosen, "all_enemies" if move.get("all", false) else "one_enemy"):
 		var landed := true
+		if move.has("scans"):
+			target.scanned = true
+			events.append(BattleEvent.make("scan", who, target))
+		if move.has("drains"):
+			var sipped := mini(target.mp, move["drains"])
+			target.mp -= sipped
+			events.append(BattleEvent.make("drain", who, target, sipped))
 		if move["power"] > 0:
 			landed = _strike(who, target, _attack_stat(who), move["power"], who.attack_element, events)
 		if landed and move.has("status"):
@@ -637,14 +699,19 @@ func _attack_stat(who: Fighter) -> String:
 	return "magic" if who.enemy != null and who.enemy.role == "caster" else "strength"
 
 
-## One blow. Returns false when it misses. A `sure` one cannot.
+## One blow. Returns false when it misses. A `sure` one cannot. Nobody answers an `answer`, or two who both
+## strike back could go on for ever.
 func _strike(who: Fighter, target: Fighter, stat_name: String, power: int, element: String,
-		events: Array[BattleEvent], sure: bool = false) -> bool:
+		events: Array[BattleEvent], sure: bool = false, answer: bool = false) -> bool:
 	target = _covered(who, target, events)
+	sure = sure or target.scanned
+	target.scanned = false
 	if stat_name == "strength" and not sure and not target.is_part:
 		var miss := target.dodges() + (Balance.BLIND_MISS_PERCENT if who.has_status("blind") else 0)
 		if not target.has_status("sleep") and rng.randi_range(1, 100) <= miss:
 			events.append(BattleEvent.make("miss", who, target))
+			if not answer:
+				_counter(target, who, events)
 			return false
 	var guard_stat := "defense" if stat_name == "strength" else "resistance"
 	var damage := float(Balance.damage(who.force(stat_name), power, target.guard(guard_stat)))
@@ -659,6 +726,7 @@ func _strike(who: Fighter, target: Fighter, stat_name: String, power: int, eleme
 		note = "resisted"
 	damage *= rng.randf_range(1.0 - Balance.SPREAD, 1.0 + Balance.SPREAD)
 	damage *= 1.0 - target.wards.get(element, 0) / 100.0
+	damage *= 1.0 + target.boosted("taken") / 100.0
 	if target.defending:
 		damage *= Balance.DEFENDING
 	for ability: String in target.abilities:
@@ -670,12 +738,21 @@ func _strike(who: Fighter, target: Fighter, stat_name: String, power: int, eleme
 		damage *= _boss.damage_taken(target)
 		if _boss.damage_taken(target) < 1.0 and _boss.shrug() != "":
 			note = _boss.shrug()
+	if who.is_enemy and _boss != null:
+		damage *= _boss.damage_dealt(target)
 	if ["fire", "wind"].has(element):
 		target.withered = true
 	_hurt(who, target, maxi(1, roundi(damage)), note, events, stat_name == "strength")
 	if _boss != null and (target.is_boss or target.is_part) and not target.is_down():
 		_boss.after_blow(self, who, target, element, events)
 	return true
+
+
+## Brindle Blur: whoever misses is struck back.
+func _counter(who: Fighter, missed_by: Fighter, events: Array[BattleEvent]) -> void:
+	if who.boosts.keys().any(func(ability: String) -> bool: return AbilityEffects.of(ability).has("counter")):
+		events.append(BattleEvent.make("counter", who, missed_by))
+		_strike(who, missed_by, _attack_stat(who), Balance.BASIC_ATTACK_POWER, who.attack_element, events, false, true)
 
 
 func _hurt(who: Fighter, target: Fighter, amount: int, note: String, events: Array[BattleEvent], by_hand: bool = false) -> void:
@@ -707,25 +784,34 @@ func _hurt(who: Fighter, target: Fighter, amount: int, note: String, events: Arr
 		_boss.after_hit(self, target, events)
 
 
-## Big Lean takes every blow meant for one friend. Guardian's Cover: once per round, Caelen takes a
+## Shell Guard takes the next hit, whatever it is. Big Lean takes every blow meant for one friend. Guardian's Cover: once per round, Caelen takes a
 ## blow meant for a badly hurt friend.
 func _covered(who: Fighter, target: Fighter, events: Array[BattleEvent]) -> Fighter:
 	if target.is_enemy == who.is_enemy:
 		return target
 	var able := standing(side_of(target)).filter(func(one: Fighter) -> bool:
 		return one != target and one.held_by == null and not one.has_status("stun") and not one.has_status("sleep"))
+	var guard := target.guarded_by
+	target.guarded_by = null
+	if able.has(guard):
+		return _cover(guard, target, events)
 	for ally: Fighter in able:
 		if ally.leans_for == target:
-			events.append(BattleEvent.make("cover", ally, target))
-			return ally
+			return _cover(ally, target, events)
 	if target.hp_percent() >= 30.0:
 		return target
 	for ally: Fighter in able:
 		if ally.abilities.has("guardians_cover") and not ally.covered_this_round:
 			ally.covered_this_round = true
-			events.append(BattleEvent.make("cover", ally, target))
-			return ally
+			return _cover(ally, target, events)
 	return target
+
+
+func _cover(ally: Fighter, friend: Fighter, events: Array[BattleEvent]) -> Fighter:
+	events.append(BattleEvent.make("cover", ally, friend))
+	if _boss != null and not friend.is_enemy:
+		_boss.after_cover(self, friend, events)
+	return ally
 
 
 func _heal(who: Fighter, target: Fighter, amount: int, events: Array[BattleEvent], from: String) -> void:

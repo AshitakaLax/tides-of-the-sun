@@ -17,6 +17,8 @@ static func of(boss: Fighter) -> BossScript:
 			return CraneColossus.new()
 		"boss_rootbound_idol":
 			return RootboundIdol.new()
+		"boss_warden_prime":
+			return WardenPrime.new()
 	return null
 
 
@@ -67,6 +69,11 @@ func damage_taken(_who: Fighter) -> float:
 	return 1.0
 
 
+## Multiplies every blow that somebody of the party takes.
+func damage_dealt(_to: Fighter) -> float:
+	return 1.0
+
+
 ## What the screen says to a blow that the boss takes lightly.
 func shrug() -> String:
 	return ""
@@ -74,6 +81,11 @@ func shrug() -> String:
 
 ## Somebody has just hit the boss or a part of it, which still stands.
 func after_blow(_battle: Battle, _by: Fighter, _who: Fighter, _element: String, _events: Array[BattleEvent]) -> void:
+	pass
+
+
+## Somebody has taken a blow that was meant for a friend.
+func after_cover(_battle: Battle, _friend: Fighter, _events: Array[BattleEvent]) -> void:
 	pass
 
 

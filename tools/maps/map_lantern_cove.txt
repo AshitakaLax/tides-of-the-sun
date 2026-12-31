@@ -74,6 +74,7 @@ prop house_b 38 21 4 3 house_coral
 prop house_c 29 6 4 3 house_coral
 prop house_d 41 5 4 3 house_teal
 save harbor_bell 14 18 1 1 harbor_bell
+prop post_box 24 17 1 1 post_box
 prop long_table 29 16 3 1 long_table:bare if=!core_verbena_awake
 prop long_table_set 29 16 3 1 long_table:supper if=core_verbena_awake
 prop boat_1 18 9 3 1 boat
