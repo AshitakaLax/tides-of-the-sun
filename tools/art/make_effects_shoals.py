@@ -13,11 +13,13 @@ import math
 
 import numpy as np
 
+import clockwork as cw
+import make_battle_dogs as dogs
 import pixel
 import steady
 from crownhaven_magic import at, clock_hand, dial, sweep
-from effects import C, FEET, FX, RIG, S, arc, burst, disc, drop, flat, frame, light, mote, ribbon, ring, shrink, spokes, streak, swell
-from make_effects_abilities import ROWS
+from effects import C, FEET, FX, RIG, S, arc, around, burst, crumbs, disc, drop, flat, frame, lay, light, mote, puff, ribbon, ring, shrink, stone, streak
+from make_effects_abilities import ROWS, split_ground
 from make_effects_port_brass import COLS, along
 from make_effects_status import picture
 from palette import RAMPS
@@ -29,7 +31,10 @@ FX["vow"] = RAMPS["royal_vow"]
 FX["pearl"] = RAMPS["pearl_glow"]
 FX["violet"] = RAMPS["star_violet"]
 FX["lantern"] = RAMPS["star_lantern"]
+FX["varek"] = RAMPS["varek_red"]
+FX["guard"] = RAMPS["cyan"]
 
+HERE, ACROSS = np.mgrid[0:S, 0:S]
 BOARD = (ROWS + COLS) % 2 == 0  # every other pixel, for what is on its way out
 
 
@@ -283,7 +288,390 @@ def borrowed_minute() -> list[np.ndarray]:
     return out
 
 
+# Sophie: all of her ----------------------------------------------------------------------------------
+
+
+GUARD = [(0, -1), (0.8, -0.62), (0.8, 0.3), (0, 1), (-0.8, 0.3), (-0.8, -0.62)]  # a six-sided shield of light
+CRACK = [(-0.2, -1), (0.12, -0.5), (-0.16, -0.1), (0.2, 0.3), (0, 1)]
+SIDE_CRACKS = [[(0.12, -0.5), (0.8, -0.3)], [(-0.16, -0.1), (-0.8, -0.25)], [(0.2, 0.3), (0.62, 0.52)], [(0, 0.1), (-0.5, 0.6)]]
+
+
+def spot(point: Point, r: float, y: float = 32) -> Point:
+    return C + point[0] * r, y + point[1] * r
+
+
+def guard(img: np.ndarray, r: float) -> np.ndarray:
+    """The shield that somebody was hiding behind: an edge, a few lines, and nothing in it."""
+    whole = pixel.poly(S, S, [spot(q, r) for q in GUARD])
+    edge = whole & ~shrink(shrink(whole))
+    light(img, edge, "guard", heart=1)
+    for q in GUARD:
+        flat(img, RIG.stroke(spot((q[0] * 0.5, q[1] * 0.5), r), spot(q, r)) & shrink(whole), FX["guard"][2])
+    inner = pixel.poly(S, S, [spot((a * 0.5, b * 0.5), r) for a, b in GUARD])
+    flat(img, inner & ~shrink(inner), FX["guard"][3])
+    return whole
+
+
+def shard(img: np.ndarray, x: float, y: float, r: float, turn: float) -> None:
+    mask = pixel.poly(S, S, [at(x, y, r, turn), at(x, y, r * 0.7, turn + 130), at(x, y, r * 0.8, turn + 215)])
+    flat(img, pixel.grow(mask) & ~mask, FX["guard"][1])
+    flat(img, mask, FX["guard"][2])
+    flat(img, mask & ~pixel.shift(mask, 1, 1), FX["guard"][4])
+
+
+def boulder(img: np.ndarray, x: float, y: float, r: float, turn: float) -> None:
+    """A lump of the mountain she must have brought along."""
+    whole = pixel.poly(S, S, [at(x, y, r * f, turn + a) for a, f in ((0, 1), (52, 0.86), (110, 1), (160, 0.84), (215, 1), (268, 0.9), (318, 0.94))])
+    rock = FX["dust"]
+    flat(img, pixel.grow(whole) & ~whole, rock[0])
+    flat(img, whole, rock[2])
+    flat(img, whole & ~pixel.shift(whole, -2, -2), rock[1])
+    flat(img, whole & ~pixel.shift(whole, 1, 2), rock[3])
+    if r > 4:
+        flat(img, whole & RIG.stroke((x - r * 0.3, y - r * 0.2), (x + r * 0.2, y + r * 0.5)), rock[1])
+
+
+FLOP = dogs.moved(dogs.SOPHIE, 0, 0, mouth="grin", paws=((13, 25), (3.4, 23), (29, 25), (25, 27)), tail=((27, 13), (30, 10), (30, 6)), fur={"scarf": 3})
+SAT = dogs.moved(dogs.SOPHIE, 0, 2.4, mouth="grin", paws=((14, 29), (6, 29), (27, 29), (23, 29)), tail=((27, 18), (30, 15), (31, 11)))
+
+
+def heavy_friend(img: np.ndarray, pose: dogs.Dog, x: float, y: float) -> None:
+    """Sophie herself, with her paws' ground at `y`."""
+    ink = dogs.ink("redbrown", "red", "iron", "amber", True) | {"Y": "#e08a2e", "W": "#fffaf0"}
+    pixel.over(img, dogs.draw(pose, "sophie", ink), round(x) - 16, round(y) - dogs.GROUND)
+
+
+def avalanche_slam() -> list[np.ndarray]:
+    """First the shield goes. Then the pebbles come. Then the reason for the pebbles."""
+    out = []
+    for i in range(8):
+        img = frame()
+        if i < 4:  # her shadow gets larger and larger
+            wide = (8, 14, 20, 25)[i]
+            shade = disc(C, FEET + 1, wide, wide * 0.24)
+            flat(img, shade & (BOARD if i < 3 else True), FX["dust"][0])
+        if i == 0:
+            guard(img, 25)
+            for k, (x, y) in enumerate(((14, 6), (47, 10))):
+                stone(img, x, y, k)
+        if i == 1:
+            whole = guard(img, 26)
+            marks = np.zeros((S, S), bool)
+            for path in [CRACK] + SIDE_CRACKS:
+                for a, b in zip(path, path[1:]):
+                    marks |= RIG.stroke(spot(a, 26), spot(b, 26))
+            marks &= whole
+            flat(img, pixel.grow(marks) & whole, FX["guard"][0])
+            flat(img, marks, "#ffffff")
+            for k, (x, y) in enumerate(((13, 14), (49, 22), (22, 5), (40, 3))):
+                stone(img, x, y, k)
+        if i in (2, 3):
+            push = (0, 7)[i - 2]
+            for k, (x, y, r, turn) in enumerate(((13, 22, 7, 200), (51, 20, 7, 20), (10, 40, 6, 100), (54, 38, 7, 300), (20, 51, 5, 60), (45, 52, 5, 160))):
+                far = steady.hypot(x - C, y - 32)
+                shard(img, x + (x - C) / far * push, y + (y - 32) / far * push + push * 0.6, r - push * 0.3, turn + i * 40)
+            for x, y0, y1 in (((15, 0, 9), (48, 0, 12)) if i == 2 else ((10, 0, 14), (25, 0, 12), (40, 0, 10), (54, 0, 16))):
+                light(img, streak((x, y0), (x, y1), 3, 0.8), "hit", heart=1)
+            if i == 2:
+                for x, y, r, turn in ((20, 9, 4, 10), (45, 15, 5, 70), (32, 2, 6, 0)):
+                    boulder(img, x, y, r, turn)
+            else:
+                for x, y, r, turn in ((12, 26, 6, 40), (52, 30, 7, 110)):
+                    boulder(img, x, y, r, turn)
+                heavy_friend(img, FLOP, C, 34)
+                for x, y, r, turn in ((29, 40, 4, 200), (44, 41, 4, 20)):
+                    boulder(img, x, y, r, turn)
+        if i == 4:  # there
+            split_ground(img, 2)
+            light(img, burst(C, FEET - 3, 33, 17, 13, -90, 0.92, 0.35) & (ROWS < FEET + 5), "hit")
+            heavy_friend(img, SAT, C, FEET + 1)
+            for x, y, r, turn in ((6, 44, 5, 80), (58, 43, 5, 10), (13, 30, 4, 0), (52, 28, 4, 30)):
+                boulder(img, x, y, r, turn)
+        if i == 5:
+            split_ground(img, 3)
+            light(img, ring(C, FEET + 1, 30, 7.4, 3.4), "light", heart=1)
+            heavy_friend(img, SAT, C, FEET + 1)
+            for x, r in ((5, 5), (59, 5), (13, 4), (51, 4)):
+                puff(img, x, FEET - 3, r)
+            for k, (x, y) in enumerate(((7, 33), (17, 20), (48, 18), (57, 31))):
+                stone(img, x, y, k)
+        if i == 6:
+            split_ground(img, 3)
+            light(img, ring(C, FEET + 1, 31, 8, 1.8, 9, 0.55), "light", rim=False, heart=0)
+            for x, y, r in ((4, 49, 5), (60, 49, 5), (17, 53, 4.4), (47, 53, 4.4), (30, 54, 3.4)):
+                puff(img, x, y, r)
+            for x, y, r, turn in ((12, 55, 4, 20), (53, 56, 3.4, 90)):
+                boulder(img, x, y, r, turn)
+        if i == 7:
+            split_ground(img, 1)
+            crumbs(img, [(6, 47), (17, 52), (48, 51), (59, 46), (27, 56), (39, 57)])
+            for x, y in ((10, 42), (55, 41)):
+                puff(img, x, y, 2.4)
+        out.append(img)
+    return out
+
+
+# Admiral Varek: the harpoon --------------------------------------------------------------------------
+
+
+def chain(img: np.ndarray, a: Point, b: Point, sag: float, wave: float = 0, phase: float = 0) -> None:
+    """Flat links and links on edge, in turn, from a to b."""
+    n = max(round(steady.hypot(b[0] - a[0], b[1] - a[1]) / 4), 1)
+    iron = RAMPS["relay_iron"]
+    for k in range(n + 1):
+        t = k / n
+        x = a[0] + (b[0] - a[0]) * t
+        y = a[1] + (b[1] - a[1]) * t + sag * 4 * t * (1 - t) + wave * steady.sin(t * 9 + phase) * (1 - t)
+        if k % 2:
+            link = disc(x, y, 3, 1.3)
+            flat(img, pixel.grow(link), iron[0])
+            flat(img, link, iron[2])
+            flat(img, link & ~pixel.shift(link, 0, 1), iron[4])
+        else:
+            link = disc(x, y, 3, 2.6)
+            hole = disc(x, y, 1.2, 0.8)
+            flat(img, pixel.grow(link) & ~link, iron[0])
+            flat(img, link & ~hole, iron[2])
+            flat(img, link & ~hole & ~pixel.shift(link, 1, 1), iron[3])
+            flat(img, hole, iron[0])
+
+
+def harpoon(img: np.ndarray, x: float, y: float, turn: float = 0, cog: float = 0) -> None:
+    """The blade: broad, with two long barbs that point back, a red stone, and a small gear where the chain is hooked in.
+    x, y is the point of it; at 0 it flies to the right."""
+    def put(points: list[Point]) -> list[Point]:
+        return cw.turned(points, (x, y), turn)
+    iron, red = RAMPS["relay_iron"], FX["varek"]
+    shaft = RIG.limb_mask(put([(-18, 0), (-7, 0)]), [2.6, 2.6])
+    upper = [(0, 0), (-5, -4), (-9, -6.2), (-15.4, -7.6), (-12, -4.6), (-10, -2), (-9.6, 0)]
+    head = pixel.poly(S, S, put(upper + [(-10, 2), (-12, 4.6), (-15.4, 7.6), (-9, 6.2), (-5, 4)]))
+    lit = pixel.poly(S, S, put(upper)) & head
+    layer = pixel.new(S, S)
+    pixel.paint(layer, shaft, iron[2])
+    pixel.paint(layer, head, iron[2])
+    pixel.paint(layer, lit, iron[4])
+    pixel.paint(layer, lit & ~pixel.shift(lit, 1, 1), "#f4fbfb")
+    whole = shaft | head
+    flat(img, pixel.grow(whole) & ~whole, iron[0])
+    pixel.over(img, layer)
+    lay(img, [cw.gear((S, S), put([(-17, 0)])[0], 4.4, 7, cog, "brass", deep=1.6)])
+    gem = pixel.poly(S, S, put([(-3.6, 0), (-6.4, -2), (-9, 0), (-6.4, 2)]))
+    flat(img, pixel.grow(gem) & head, red[0])
+    flat(img, gem, red[2])
+    flat(img, gem & ~pixel.shift(gem, 1, 1), red[4])
+
+
+def scrape(img: np.ndarray, first: float, last: float, broken: bool = False) -> None:
+    """Two lines that heels leave on a ground they did not want to leave."""
+    for y in (FEET - 2, FEET + 2):
+        line = RIG.stroke((first, y), (last, y))
+        flat(img, pixel.shift(line, 0, 1) & ((COLS % 5 < 3) if broken else True), FX["dust"][3])
+        flat(img, line & ((COLS % 5 < 3) if broken else True), FX["dust"][0])
+
+
+def harpoon_drag() -> list[np.ndarray]:
+    """A blade on a chain. It catches a coat, a gear begins to turn, and the ground goes by under two heels."""
+    out = []
+    y = 41
+    for i in range(8):
+        img = frame()
+        if i == 0:  # only a point of light, and what follows it
+            harpoon(img, 11, y - 2)
+            mote(img, 14, y - 3, 3, "hook")
+        if i == 1:
+            for dy, x0, x1 in ((-9, 0, 15), (8, 2, 18), (-14, 4, 12)):
+                light(img, streak((x0, y + dy), (x1, y + dy), 2, 0.8), "hook", rim=False, heart=1)
+            chain(img, (-2, y - 1), (10, y - 1), 0)
+            harpoon(img, 29, y - 1, 0, 10)
+        if i == 2:  # it has hold of the cloth
+            light(img, burst(38, y, 16, 6, 9, 10, 1, 0.45), "hit")
+            chain(img, (-2, y - 4), (20, y), 3, 2.6, 1)
+            harpoon(img, 40, y, 0, 20)
+        if i == 3:  # tight, for one long moment
+            chain(img, (-2, y), (20, y), 0)
+            harpoon(img, 40, y, 0, 45)
+            for x in (4, 13):
+                for d in (-1, 1):
+                    flat(img, RIG.stroke((x - 2, y + d * 6), (x + 2, y + d * 8)), "#ffffff")
+            for d in (-1, 1):
+                flat(img, RIG.stroke((42, y + d * 7), (46, y + d * 10)), FX["hit"][3])
+        if i in (4, 5):
+            x = (33, 24)[i - 4]
+            scrape(img, x + 6, (48, 58)[i - 4])
+            chain(img, (-3, y), (x - 20, y), 0)
+            harpoon(img, x, y, 0, 70 + 30 * i)
+            for k, (px, r) in enumerate(((44, 4), (37, 3)) if i == 4 else ((52, 4.6), (42, 4), (33, 3))):
+                puff(img, px, FEET - 1 - k % 2, r)
+            for dy in (-13, 9):
+                light(img, streak((x + 28, y + dy), (x + 9, y + dy + 1), 2, 0.7), "hook", rim=False, heart=1)
+        if i == 6:  # it lets go and is wound in
+            scrape(img, 24, 60)
+            chain(img, (-3, y + 7), (2, y + 7), 0)
+            harpoon(img, 19, y + 9, 16, 130)
+            for px, py, r in ((56, 52, 3.6), (46, 51, 3), (36, 53, 2.6)):
+                puff(img, px, py, r)
+        if i == 7:
+            scrape(img, 22, 60, True)
+            crumbs(img, [(28, 50), (41, 47), (53, 49), (60, 44)])
+        out.append(img)
+    return out
+
+
+# Admiral Varek: a wall ---------------------------------------------------------------------------------
+
+
+def comb(phase: float, deep: float, waves: int) -> np.ndarray:
+    """The upper edge of a sheet for every column: scallops cut with scissors. It fits to its own other side."""
+    x = (np.arange(S) + 0.5) / S
+    big = steady.sin((x * waves + phase) * 2 * math.pi) * deep
+    small = abs(steady.sin((x * 8 + phase * 3) * math.pi)) * -3.4
+    return (big + small)[None, :]
+
+
+def static_wall() -> list[np.ndarray]:
+    """Grey paper out of the ground, sheet before sheet, each with a red edge. Then there is nobody behind it.
+    The left side fits to the right side, so that several can stand next to each other."""
+    out = []
+    grey, red = FX["static"], FX["varek"]
+    foot = FEET
+    # From the back: how much lower than the tallest, the form of its edge, its shade.
+    sheets = ((0, 0.1, 1.8, 1, 1), (7, 0.55, 1.8, 1, 2), (15, 0.3, 2, 1, 3))
+    high = (0, 17, 38, 48, 48, 48, 48, 0)
+    for i in range(8):
+        img = frame()
+        for k, (less, phase, deep, waves, shade) in enumerate(sheets):
+            tall = high[i] - less * min(1, high[i] / 40)
+            if tall <= 1:
+                continue
+            top = foot - tall + comb(phase, deep * min(1, tall / 20), waves)
+            sheet = (HERE + 0.5 > top) & (HERE + 0.5 < foot)
+            edge = sheet & ~pixel.shift(sheet, 0, 1)
+            calm = np.zeros((S, S), bool)
+            for n in range(6):  # dead calm lines, which run on into the next wall
+                y, x = 12 + n * 8 + k * 3, (n * 23 + k * 17) % S
+                calm |= (HERE == y) & ((ACROSS - x) % S < 6 + n % 3 * 4)
+            layer = frame()
+            flat(layer, sheet, grey[shade])
+            flat(layer, sheet & calm, grey[shade - 1])
+            flat(layer, pixel.shift(edge, 0, 1) & sheet, red[1])
+            flat(layer, edge, red[2] if k < 2 else red[3])
+            if i in (5, 6):  # it is a picture of a wall, and the picture fails in stripes
+                slip = np.where(HERE // 8 % 2 == 0, 1, -1)[:, :1] * (3 if i == 5 else 9)
+                layer = layer[np.arange(S)[:, None], (np.arange(S)[None, :] - slip) % S]
+                layer[(HERE[:, 0] + 2 * k) % 8 >= (5 if i == 5 else 2)] = 0
+            pixel.over(img, layer)
+        if i == 0:
+            flat(img, (HERE == foot - 1) | (HERE == foot), red[1])
+            flat(img, (HERE == foot - 1), red[2])
+            flat(img, (HERE == foot - 1) & (ACROSS % 16 < 5), red[4])
+            for n in range(8):
+                flat(img, (ACROSS == n * 8 + 3) & (HERE < foot - 1) & (HERE >= foot - 3 - n * 5 % 4), red[2])
+        elif i < 5:
+            flat(img, HERE == foot, grey[0])
+            flat(img, (HERE == foot - 1) & (ACROSS % 7 < 4), red[1])
+        elif i == 5:
+            flat(img, (HERE == foot) & (ACROSS % 16 < 11), grey[0])
+        if i == 7:  # grey flakes, and one thin line where it stood
+            flat(img, (HERE == foot) & (ACROSS % 16 < 4), red[1])
+            for n in range(12):
+                x, y = (n * 27 + 5) % S, 12 + (n * 13) % 41
+                flat(img, (HERE == y) & ((ACROSS - x) % S < 1 + n % 3), grey[2 + n % 2])
+        out.append(img)
+    return out
+
+
+# The Pearl Core -----------------------------------------------------------------------------------------
+
+
+def valve(img: np.ndarray, x: float, y: float, r: float, tall: float, up: bool = True, shine: str = "") -> None:
+    """Half of a shell: ribs that spread from the hinge at x, y. `tall` below 1 is a shell that leans away."""
+    s = -1 if up else 1
+    shell = RAMPS["pearl_shell"]
+    ribs = 7
+    points = [(x, y)]
+    for k in range(ribs * 4 + 1):
+        a = math.radians(-78 + 156 * k / (ribs * 4))
+        far = r * (0.9 + 0.1 * abs(steady.sin(math.pi * k / 4)))
+        points.append((x + steady.sin(a) * far, y + s * steady.cos(a) * far * tall))
+    mask = pixel.poly(S, S, points)
+    if shine:
+        light(img, pixel.grow(pixel.grow(mask)), shine, heart=0)
+    flat(img, pixel.grow(mask) & ~mask, FX["pearl"][0])
+    flat(img, mask, shell[2] if up else shell[1])
+    for k in range(1, ribs):
+        a = math.radians(-78 + 156 * k / ribs)
+        line = RIG.stroke((x + steady.sin(a) * r * 0.3, y + s * steady.cos(a) * r * 0.3 * tall), (x + steady.sin(a) * r, y + s * steady.cos(a) * r * tall))
+        flat(img, line & mask, shell[1] if up else shell[0])
+    flat(img, mask & ~pixel.shift(mask, 1, 1), shell[4] if up else shell[2])
+
+
+def pearl(img: np.ndarray, x: float, y: float, r: float) -> None:
+    ramp = FX["pearl"]
+    ball = disc(x, y, r)
+    flat(img, pixel.grow(ball) & ~ball, ramp[0])
+    flat(img, ball, ramp[2])
+    flat(img, ball & ~disc(x - r * 0.3, y - r * 0.3, r * 0.95), ramp[1])
+    flat(img, ball & disc(x + r * 0.3, y + r * 0.42, r * 0.42), FX["lantern"][3])  # the gold of the room in it
+    flat(img, disc(x - r * 0.32, y - r * 0.34, r * 0.4), ramp[4])
+
+
+def nine(r: float, turn: float, y: float = 32) -> list[Point]:
+    return around(9, r, -90 + turn, 1, C, y)
+
+
+def core_starlight() -> list[np.ndarray]:
+    """The Pearl Core wakes. A shell opens on a pearl, and nine small lights go out from it: one for everybody who came."""
+    out = []
+    y = 35
+    for i in range(8):
+        img = frame()
+        if i == 0:
+            valve(img, C, y + 7, 9, 0.9)
+            mote(img, C, y - 4, 3, "pearl")
+        if i == 1:  # shut, and light between the lips
+            for a in range(8):
+                light(img, streak(at(C, y, 13, a * 45 + 22.5), at(C, y, 19 + 4 * (a % 2), a * 45 + 22.5), 2.4, 0.4), "violet", heart=1)
+            valve(img, C, y + 8, 15, 0.94, True, "lantern")
+        if i == 2:
+            for a in range(12):
+                light(img, streak(at(C, y, 17, a * 30 + 15), at(C, y, 27 + 4 * (a % 2), a * 30 + 15), 2.6, 0.4), "lantern", heart=1)
+            valve(img, C, y + 6, 20, 0.98)
+            valve(img, C, y + 6, 18, 0.44, False)
+            pearl(img, C, y + 1, 5.4)
+        if i in (3, 4):
+            r = (24, 30.4)[i - 3]
+            light(img, ring(C, 32, r, r, 3), "lantern", heart=1)
+            if i == 4:
+                light(img, ring(C, 32, 24.6, 24.6, 2.2), "violet", heart=1)
+            valve(img, C, y + 6, (19, 20)[i - 3], 1, True, "" if i == 3 else "pearl")
+            valve(img, C, y + 6, (17, 18)[i - 3], 0.46, False)
+            light(img, disc(C, y - (0, 2)[i - 3], (8.6, 9.6)[i - 3]), "lantern", heart=2)
+            pearl(img, C, y - (0, 2)[i - 3], (6.4, 7.2)[i - 3])
+            for x, py in nine((24, 27.6)[i - 3], 20 * (i - 3)):
+                mote(img, x, py, 2, "pearl")
+        if i == 5:
+            light(img, ring(C, 32, 30.6, 30.6, 2, 18, 0.62), "lantern", heart=1, rim=False)
+            light(img, ring(C, 32, 22, 22, 2.4), "pearl", heart=1)
+            light(img, disc(C, y - 3, 10), "lantern", heart=1)
+            pearl(img, C, y - 3, 7.4)
+            for x, py in nine(27, 8):
+                mote(img, x, py, 2, "pearl")
+        if i == 6:
+            light(img, ring(C, 32, 30, 30, 1.4, 18, 0.35), "violet", heart=0, rim=False)
+            light(img, ring(C, 32, 18, 18, 1.4, 9, 0.6), "lantern", heart=0, rim=False)
+            pearl(img, C, y - 3, 6.4)
+            for x, py in nine(24, 16):
+                mote(img, x, py, 1, "lantern")
+        if i == 7:
+            pearl(img, C, y - 3, 4.4)
+            for x, py in nine(21, 24):
+                mote(img, x, py - 2, 0, "pearl")
+        out.append(img)
+    return out
+
+
 EFFECTS = {
+    "avalanche_slam": avalanche_slam, "harpoon_drag": harpoon_drag, "static_wall": static_wall, "core_starlight": core_starlight,
     "cleansing_rain": cleansing_rain, "princes_vow": princes_vow, "borrowed_minute": borrowed_minute,
 }
 
