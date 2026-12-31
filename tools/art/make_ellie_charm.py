@@ -12,8 +12,8 @@ import make_ellie as ellie
 import palette
 import pixel
 import walker
-from make_specials_ellie import CROUCH, E, STAND
-from make_ellie import BODY, HEAD, INK, LEGS, SLEEVE, STAFF, TAIL
+from make_specials_ellie import E, STAND
+from make_ellie import BODY, HEAD, SLEEVE, STAFF, TAIL
 from posing import look
 
 WOOD, CORD = palette.RAMPS["wood"], palette.RAMPS["leather"][1]
