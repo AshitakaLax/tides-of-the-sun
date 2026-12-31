@@ -1309,7 +1309,7 @@ corner = Vector2(240, 2480)
 
 [node name="ship_bottle" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(456, 368)
+position = Vector2(424, 400)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -32)
@@ -1318,7 +1318,7 @@ region_rect = Rect2(192, 2768, 48, 32)
 script = ExtResource("4")
 id = "ship_bottle"
 kind = "prop"
-area = Rect2i(27, 22, 3, 1)
+area = Rect2i(25, 24, 3, 1)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1557,7 +1557,7 @@ corner = Vector2(256, 1856)
 
 [node name="heap_5" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(416, 400)
+position = Vector2(416, 368)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-16, -32)
@@ -1566,7 +1566,7 @@ region_rect = Rect2(416, 528, 32, 32)
 script = ExtResource("4")
 id = "heap_5"
 kind = "prop"
-area = Rect2i(25, 24, 2, 1)
+area = Rect2i(25, 22, 2, 1)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1583,7 +1583,7 @@ states = PackedStringArray()
 corner = Vector2(416, 528)
 
 [node name="heap_5_light" type="Sprite2D" parent="Stands"]
-position = Vector2(416, 400)
+position = Vector2(416, 368)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-16, -32)
@@ -1592,7 +1592,7 @@ region_rect = Rect2(336, 1040, 32, 32)
 script = ExtResource("4")
 id = "heap_5_light"
 kind = "stand"
-area = Rect2i(25, 24, 2, 1)
+area = Rect2i(25, 22, 2, 1)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1887,7 +1887,7 @@ corner = Vector2(336, 1040)
 
 [node name="heap_11" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(496, 368)
+position = Vector2(512, 368)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-16, -32)
@@ -1896,7 +1896,7 @@ region_rect = Rect2(416, 528, 32, 32)
 script = ExtResource("4")
 id = "heap_11"
 kind = "prop"
-area = Rect2i(30, 22, 2, 1)
+area = Rect2i(31, 22, 2, 1)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1913,7 +1913,7 @@ states = PackedStringArray()
 corner = Vector2(416, 528)
 
 [node name="heap_11_light" type="Sprite2D" parent="Stands"]
-position = Vector2(496, 368)
+position = Vector2(512, 368)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-16, -32)
@@ -1922,7 +1922,7 @@ region_rect = Rect2(336, 1040, 32, 32)
 script = ExtResource("4")
 id = "heap_11_light"
 kind = "stand"
-area = Rect2i(30, 22, 2, 1)
+area = Rect2i(31, 22, 2, 1)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -2239,7 +2239,7 @@ corner = Vector2(256, 352)
 
 [node name="bottle_5" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(488, 144)
+position = Vector2(520, 112)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-8, -16)
@@ -2248,7 +2248,7 @@ region_rect = Rect2(256, 336, 16, 16)
 script = ExtResource("4")
 id = "bottle_5"
 kind = "prop"
-area = Rect2i(30, 8, 1, 1)
+area = Rect2i(32, 6, 1, 1)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

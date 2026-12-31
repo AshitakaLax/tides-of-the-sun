@@ -184,21 +184,20 @@ def net(xx: np.ndarray, yy: np.ndarray, frame: int, seed: int) -> np.ndarray:
     return np.abs(a + b)
 
 
-def wall_light(cols: int, colors: tuple[str, ...], frame: int, seed: int) -> np.ndarray:
-    """Bottle light on a wall two tiles high: bands of color that lean, with the net of the water in them."""
-    w, h = cols * T, 2 * T
+def wall_light(color: str, frame: int, seed: int) -> np.ndarray:
+    """Bottle light on a wall, two tiles wide and high: a beam that leans, with the ripples of the water in it."""
+    w = h = 2 * T
     img = pixel.new(w, h)
     yy, xx = np.mgrid[0:h, 0:w]
-    lean = xx + (h - yy) * 0.45 - 6
-    band = np.floor(lean / (w / len(colors))).astype(int)
-    side = np.abs((lean / (w / len(colors))) % 1 - 0.5)
-    lines = net(xx, yy, frame, seed)
-    for i, color in enumerate(colors):
-        c = RAMP[color]
-        here = (band == i) & (side < 0.44) & (yy > 2) & (yy < h - 3)
-        pixel.paint(img, here & ((xx + yy) % 2 == 0) & (lines < 1.0), mix(GLASS[2], c[2], 0.75))
-        pixel.paint(img, here & (lines < 0.3), mix(GLASS[3], c[2], 0.7))
-        pixel.paint(img, here & (lines < 0.12), c[3])
+    turn = frame * 1.5707963
+    c = RAMP[color]
+    side = np.abs(xx + (h - yy) * 0.4 - 22 + 0.5) + steady.sin(yy * 0.45 + seed + steady.sin(turn) * 0.8) * 1.4
+    wall = (yy > 2) & (yy < h - 4)
+    ripple = np.abs(steady.sin(yy * 0.52 + seed + 1.3 * steady.sin(xx * 0.3 + turn)))
+    pixel.paint(img, wall & (side < 11) & (yy % 2 == 0) & ((xx + yy) % 4 == 0), mix(GLASS[2], c[2], 0.6))
+    pixel.paint(img, wall & (side < 8.5) & ((xx + yy) % 2 == 0), mix(GLASS[2], c[2], 0.75))
+    pixel.paint(img, wall & (side < 7) & (ripple < 0.34), mix(GLASS[3], c[2], 0.75))
+    pixel.paint(img, wall & (side < 5) & (ripple < 0.16), c[3])
     return img
 
 
@@ -415,7 +414,7 @@ def add_to(page) -> None:
     for i, color in enumerate(("bottle_green", "bottle_amber", "bottle_rose")):
         page.thing("bottle_afloat" + ("_" + "abc"[i] if i else ""), [[afloat(color, f) for f in FOUR]])
     names = [color[7:] for color in COLORS[:5]]
-    page.light("wall_light", [[wall_light(2, (color,), f, i + 1) for f in FOUR] for i, color in enumerate(COLORS[:5])], names)
+    page.light("wall_light", [[wall_light(color, f, i + 1) for f in FOUR] for i, color in enumerate(COLORS[:5])], names)
     for i, color in enumerate(("bottle_green", "bottle_amber", "bottle_rose", "bottle_blue", "bottle_violet")):
         page.light("floor_light_" + color[7:], [[floor_light(3, 2, color, f, i) for f in FOUR]])
     page.light("light_shaft", [[shaft(f) for f in FOUR]])

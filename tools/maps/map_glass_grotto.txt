@@ -54,7 +54,7 @@ look hole_in_the_roof 17 12 2 1
 prop giant_bottle 7 25 3 1 giant_bottle
 prop letter_line 3 22 4 1 letter_line
 prop bottle_organ 7 11 4 1 bottle_organ
-prop ship_bottle 27 22 3 1 ship_bottle
+prop ship_bottle 25 24 3 1 ship_bottle
 prop heap_1 13 24 2 1 bottle_heap_d
 stand heap_1_light 13 24 2 1 bottle_heap_d_light
 prop heap_2 20 25 3 1 bottle_heap_b
@@ -63,8 +63,8 @@ prop heap_3 3 5 3 1 bottle_heap_b
 stand heap_3_light 3 5 3 1 bottle_heap_b_light
 prop heap_4 27 5 4 1 bottle_heap
 stand heap_4_light 27 5 4 1 bottle_heap_light
-prop heap_5 25 24 2 1 bottle_heap_d
-stand heap_5_light 25 24 2 1 bottle_heap_d_light
+prop heap_5 25 22 2 1 bottle_heap_d
+stand heap_5_light 25 22 2 1 bottle_heap_d_light
 prop heap_6 22 10 5 1 bottle_heap_c
 stand heap_6_light 22 10 5 1 bottle_heap_c_light
 prop heap_7 3 12 3 1 bottle_heap_b
@@ -75,8 +75,8 @@ prop heap_9 22 17 3 1 bottle_heap_b
 stand heap_9_light 22 17 3 1 bottle_heap_b_light
 prop heap_10 7 18 2 1 bottle_heap_d
 stand heap_10_light 7 18 2 1 bottle_heap_d_light
-prop heap_11 30 22 2 1 bottle_heap_d
-stand heap_11_light 30 22 2 1 bottle_heap_d_light
+prop heap_11 31 22 2 1 bottle_heap_d
+stand heap_11_light 31 22 2 1 bottle_heap_d_light
 prop column_1 3 14 2 1 glass_column
 prop column_2 28 9 2 1 glass_column_b
 prop column_3 15 21 1 1 stalagmite
@@ -88,7 +88,7 @@ prop bottle_1 10 13 1 1 bottle_b
 prop bottle_2 14 26 1 1 bottle
 prop bottle_3 20 26 1 1 bottle_e
 prop bottle_4 7 8 1 1 bottle_d
-prop bottle_5 30 8 1 1 bottle_c
+prop bottle_5 32 6 1 1 bottle_c
 prop bottle_6 25 19 1 1 bottle_b
 prop bottle_7 29 20 1 1 bottle_e
 prop bottle_8 10 19 1 1 bottle

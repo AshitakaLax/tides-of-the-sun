@@ -26,14 +26,14 @@ vvvvv=====vvvvvvvv=====vvvvvvvv=====vvvvvvvv=====vvvvvvvv=====vvvvvvvvvvvvvvvvvv
 vvvvv=====vvvvvvvv=====vvvvvvvv=====vvvvvvvv=====vvvvvvvv=====vvvvvvvvvvvvvvvvvv
 vvvvvvvLvvvvvvvvvvvvvvvvvvvvvvvvvLvvvvvvvvvvvvvvvvvvvvvvvvvLvvvvvvvvvvvvvvvvvvvv
 vvvvvvvLvvvvvvvvvvvvvvvvvvvvvvvvvLvvvvvvvvvvvvvvvvvvvvvvvvvLvvvvvvvvvvvvvvvvvvvv
-vvv----L----vv-~~-------~~-vv----L----vvv-----------~~~~~~-L----vvvv------------
----------------~~-------~~--------------------------~~~~~-----------------------
---------------~~~~-----~~~-------------------------~~~~~------------------------
---------.....~~~~~~~~~~~~~~-----------------------~~~~~~------------------------
---------.....~~~~~~~~~~~~~~~--.......------....---~~~~~~----.....---------------
---------....---~~~~~~~~~~~~~--.......----.......---~~~~~~---.....-------..-..---
-...------------~~~~~~~~~~~~-----....-----.......----~~~~~~---...--------.....---
--..------------~~~~~~~~~~~--------------------------~~~~~~---------------...----
+vvv----L----vv-vv-------vv-vv----L----vvv-----------vvvvvv-L----vvvv------------
+---------------vv-------vv--------------------------vvvvv-----------------------
+--------------vvvv-----vvv-------------------------vvvvv------------------------
+--------....-vvvvvvvvvvvvvv-----------------------vvvvvv------------------------
+--------....-vvvvvvvvvvvvvvv--.......------....---vvvvvv----.....---------------
+--------....---vvvvvvvvvvvvv--.......----.......---vvvvvv---.....-------..-..---
+...------------vvvvvvvvvvvv-----....-----.......----vvvvvv---...--------.....---
+-..------------vvvvvvvvvvv--------------------------vvvvvv---------------...----
 
 objects
 // The way in is in the south-west; Skein is behind the last tower.
@@ -127,8 +127,8 @@ prop line_back_to_middle_post 57 14 1 1 zip_post
 prop line_back_to_middle_end 48 20 1 1 zip_end_right
 zip line_back_to_middle 57 14 1 1 49 20
 prop line_back_to_start_post 31 14 1 1 zip_post
-prop line_back_to_start_end 12 20 1 1 zip_end_right
-zip line_back_to_start 31 14 1 1 13 20
+prop line_back_to_start_end 11 20 1 1 zip_end_right
+zip line_back_to_start 31 14 1 1 12 20
 chest ch_ss_05 73 7
 // The lantern wires. Three have come off.
 prop wire_post_1_slack 22 7 1 1 wire_post:slack if=!used:wire_1
@@ -172,8 +172,8 @@ prop lamp_8 44 9 1 1 deck_lamp
 stand lamp_8_light 44 9 1 1 deck_lamp_light if=starry
 prop lamp_9 61 14 1 1 deck_lamp
 stand lamp_9_light 61 14 1 1 deck_lamp_light if=starry
-prop lamp_10 61 7 1 1 deck_lamp
-stand lamp_10_light 61 7 1 1 deck_lamp_light if=starry
+prop lamp_10 61 9 1 1 deck_lamp
+stand lamp_10_light 61 9 1 1 deck_lamp_light if=starry
 prop lamp_11 74 9 1 1 deck_lamp
 stand lamp_11_light 74 9 1 1 deck_lamp_light if=starry
 prop way_lantern_1 2 19 1 1 lantern_pole:dark if=!corin_left
@@ -219,16 +219,16 @@ prop coral_1 28 23 3 1 coral_bank_b
 stand coral_1_light 28 23 3 1 coral_bank_b_light if=starry,core_starlight_awake,!corin_left
 prop coral_2 38 23 4 1 coral_bank_c
 stand coral_2_light 38 23 4 1 coral_bank_c_light if=starry,core_starlight_awake,!corin_left
+prop coral_3 58 24 3 1 coral_bank_b
+stand coral_3_light 58 24 3 1 coral_bank_b_light if=starry,core_starlight_awake,!corin_left
 prop coral_4 69 23 3 1 coral_bank_b
 stand coral_4_light 69 23 3 1 coral_bank_b_light if=starry,core_starlight_awake,!corin_left
 prop coral_5 8 24 4 1 coral_bank_c
 stand coral_5_light 8 24 4 1 coral_bank_c_light if=starry,core_starlight_awake,!corin_left
-prop ropes_1 66 19 3 1 way_rope:single if=!corin_left
-prop ropes_1_double 66 19 3 1 way_rope:double if=corin_left
-prop ropes_2 74 19 3 1 way_rope:single if=!corin_left
-prop ropes_2_double 74 19 3 1 way_rope:double if=corin_left
-prop ropes_3 37 20 3 1 way_rope:single if=!corin_left
-prop ropes_3_double 37 20 3 1 way_rope:double if=corin_left
+prop ropes_1 74 19 3 1 way_rope:single if=!corin_left
+prop ropes_1_double 74 19 3 1 way_rope:double if=corin_left
+prop ropes_2 37 20 3 1 way_rope:single if=!corin_left
+prop ropes_2_double 37 20 3 1 way_rope:double if=corin_left
 // Gulls far below the decks.
 glide gull_1 10 16 1 1 seabird_right 31 13 9 6
 glide gull_2 45 13 1 1 seabird 23 16 10 9
@@ -254,26 +254,26 @@ flat stars_3 23 21 3 3 star_mirror_4 if=starry
 flat stars_4 15 21 4 4 star_mirror_3 if=starry
 flat stars_5 65 22 4 3 star_mirror_1 if=starry
 flat stars_6 19 22 4 3 star_mirror_2 if=starry
-flat stars_7 57 21 3 3 star_mirror_4 if=starry
-flat glow_1 3 23 4 1 plankton if=starry,core_starlight_awake,!corin_left
-flat glow_2 5 21 3 2 plankton_b if=starry,!corin_left
-flat glow_3 28 20 2 2 plankton_c if=starry,core_starlight_awake
-flat glow_4 66 20 2 2 plankton_c if=starry,!corin_left
-flat glow_5 26 24 4 1 plankton if=starry,core_starlight_awake,!corin_left
-flat glow_6 40 19 3 2 plankton_b if=starry
-flat glow_7 78 19 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
-flat glow_8 78 22 2 2 plankton_c if=starry,!corin_left
-flat glow_9 37 24 4 1 plankton if=starry,core_starlight_awake
-flat floating_1 31 23 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_2 54 19 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
-flat floating_3 0 20 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
-flat floating_4 52 19 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_5 52 23 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
-flat floating_6 1 21 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
-flat floating_7 13 22 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_8 12 22 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
-flat floating_9 53 19 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
-flat floating_10 26 21 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat stars_7 5 22 3 3 star_mirror_4 if=starry
+flat glow_1 30 24 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_2 66 20 3 2 plankton_b if=starry,!corin_left
+flat glow_3 78 19 2 2 plankton_c if=starry,core_starlight_awake
+flat glow_4 40 19 2 2 plankton_c if=starry,!corin_left
+flat glow_5 73 21 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_6 57 21 3 2 plankton_b if=starry
+flat glow_7 28 19 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_8 12 22 2 2 plankton_c if=starry,!corin_left
+flat glow_9 61 24 4 1 plankton if=starry,core_starlight_awake
+flat floating_1 22 2 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_2 0 10 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_3 29 2 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_4 42 9 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_5 3 2 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_6 19 3 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_7 28 15 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_8 76 9 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_9 2 8 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_10 52 12 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
 flat far_stars_1 76 7 4 3 star_mirror_2 if=starry
 flat far_stars_2 25 2 4 3 star_mirror_1 if=starry
 flat far_stars_3 51 2 3 3 star_mirror_4 if=starry
@@ -300,9 +300,9 @@ flat far_stars_23 1 4 3 3 star_mirror_4 if=starry
 flat far_stars_24 11 5 4 4 star_mirror_3 if=starry
 flat far_stars_25 0 12 4 3 star_mirror_2 if=starry
 flat far_stars_26 76 13 4 3 star_mirror_1 if=starry
-flat clouds_1 66 19 6 3 cloud_mirror if=!starry
-flat clouds_2 68 17 5 2 cloud_mirror_b if=!starry
-flat clouds_3 28 18 6 3 cloud_mirror if=!starry
-flat clouds_4 35 18 5 2 cloud_mirror_b if=!starry
-flat clouds_5 0 19 6 3 cloud_mirror if=!starry
-flat clouds_6 65 22 5 2 cloud_mirror_b if=!starry
+flat clouds_1 69 19 6 3 cloud_mirror if=!starry
+flat clouds_2 1 18 5 2 cloud_mirror_b if=!starry
+flat clouds_3 37 18 6 3 cloud_mirror if=!starry
+flat clouds_4 0 20 5 2 cloud_mirror_b if=!starry
+flat clouds_5 65 22 6 3 cloud_mirror if=!starry
+flat clouds_6 27 19 5 2 cloud_mirror_b if=!starry

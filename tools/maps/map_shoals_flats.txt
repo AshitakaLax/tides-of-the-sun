@@ -11,42 +11,42 @@ ground
 ----------------------~~~~---------------------------~~~~~~-
 -----------.....------~~~~---------------------------~~~~~~-
 -----------.....------~~~~---------------------------~~~~~~-
-------------...-------~~~----------------------------~~~~~~-
---------------------~~~~~-----......-----------------~~~~~~-
+-----------....-------~~~----------------------------~~~~~~-
+--------------------~~~~~-----.......----------------~~~~~~-
 -------------------~~~~~------.......-----------------~~~~~~
-------------------~~~~~-------.......------------------~~~~~
-------------------~~~~~--------------------------....----~~~
+------------------~~~~~--------.....-------------------~~~~~
+------------------~~~~~---------------------------....---~~~
 ------------------~~~~~--------------------------.....----~~
 ------------------~~~~---------------------------.....----~~
 ------------------~~~--------------------------------------~
 ------------------~~~---------------------------------------
 -----------------~~~----------------------------------------
-----------------~~~~----------------------------------------
----------------~~-------------------------------------------
----.......-----~~-------------------------------------------
----.......-----~~-------------------------------------------
+-----------------~~~----------------------------------------
+------------------------------------------------------------
+--........--------------------------------------------------
+--........--------------------------------------------------
 ----.....-----~~~~------------------------------------------
---------------~~~~-------------------------------------....-
+--------------~~~~------------------------------------.....-
 ------------~~~~~~------------------------------------.....-
---------~~~~~~~~~-------------------------------------......
------~~~~~~~~~~---------------------------........----------
---~~~~~~~~~~~-----------------------------........----------
-~~~~~~~~~~~~-----------------......--------.....------------
-~~~~~~~~~~~-----------------........--------..--------------
-~~--------------------------........------------------------
+--------~~~~~~~~~-------------------------------------.....-
+-----~~~~~~~~~~---------------------------......------------
+--~~~~~~~~~~~-----------------------------.......-----------
+~~~~~~~~~~~~----------------.........-----.......-----------
+~~~~~~~~~~~-----------------.........-----------------------
+~~----------------------------.....-------------------------
 -------------------------------------------------~~~~---~~~~
----------------------~~~~-----------------------~~~~~---~~~~
---------------------~~~~~~~-------------~~~----~~~~~~--~~~~~
-----------------~~~~~~~~~~~------------~~~~--~~~~~~~---~~~~-
----------------~~~~~~----------------~~~~~---~~~~~~..-------
----------------~~~~-------------~~~~~~~~~~----~~........----
------=====-----~~~--......----~~~~~~~~~---------.........---
------=====---------.......----~~~~~~~~----------.........---
-~~~~~=====---------.......--~~~~~~~~-.......----------------
-~~~~~~===~~~~~~~-----------~~~~-----.........---------------
-~~~~~~===~~~~~~~~~~~~~----~~~~~---.............-------------
-~~~~~~===~~~~~~~~~~~~~~~--~~~~----.............-------------
-~~~~~~===~~~~~~~~~~~~~~~-~~~~-------------------------------
+---------------------~~~~-----------------------~~~~~--~~~~~
+--------------------~~~~~~~-------------~~~----~~~~~---~~~~~
+----------------~~~~~~~~~~~------------~~~~---~~~~~~---~~~~-
+---------------~~~~~~----------------~~~~~~---~~~~~---------
+---------------~~~~-------------~~~~~~~~~~~---~~----......--
+-----=====-----~~~--.....-----~~~~~~~~~----------.........--
+-----=====---------.......----~~~~~~~~-----------........---
+~~~~~=====---------.......--~~~~~~~~---...-------..---------
+~~~~~~===~~~~~~~-----------~~~~------.........--------------
+~~~~~~===~~~~~~~~~~~~~----~~~~~----...........--------------
+~~~~~~===~~~~~~~~~~~~~~~--~~~~-----...........--------------
+~~~~~~===~~~~~~~~~~~~~~~-~~~~-------...---------------------
 
 objects
 // The ways in and out. The first is the pier of Driftlight's outer rafts.
@@ -57,10 +57,10 @@ exit to_driftlight 6 39 3 1 map_driftlight from_flats
 exit to_towers 39 0 4 1 map_shoals_towers from_flats
 exit to_grotto 52 14 2 1 map_glass_grotto from_flats if=quest:sq_messages_in_neon_bottles>=1
 // Driftlight's last rafts.
-prop raft_house 10 37 6 2 raft_house:dark
-stand raft_house_lit 10 37 6 2 raft_house_light if=starry,!corin_left
-prop pink_raft 0 37 5 2 raft_pink
-stand pink_raft_light 0 37 5 2 raft_pink_light if=starry,core_starlight_awake,!corin_left
+prop raft_house 9 37 6 2 raft_house:dark
+stand raft_house_lit 9 37 6 2 raft_house_light if=starry,!corin_left
+prop pink_raft 1 37 5 2 raft_pink
+stand pink_raft_light 1 37 5 2 raft_pink_light if=starry,core_starlight_awake,!corin_left
 stand yellow_raft 53 4 5 1 raft_yellow
 stand yellow_raft_light 53 4 5 1 raft_yellow_light if=starry,!corin_left
 // The low back of coral. Before the lowest tide has been there, it is only a rock with sand in front of it.
@@ -145,8 +145,8 @@ prop way_lantern_14 37 2 1 1 lantern_pole:dark if=!corin_left
 prop way_lantern_14_bare 37 2 1 1 lantern_pole:bare if=corin_left
 stand way_lantern_14_light 37 2 1 1 lantern_light:gold if=starry,!corin_left
 flat way_lantern_14_shine 37 3 1 2 lantern_shine:gold if=starry,!corin_left
-prop ropes_1 10 30 3 1 way_rope:single if=!corin_left
-prop ropes_1_double 10 30 3 1 way_rope:double if=corin_left
+prop ropes_1 9 30 3 1 way_rope:single if=!corin_left
+prop ropes_1_double 9 30 3 1 way_rope:double if=corin_left
 prop ropes_2 15 25 3 1 way_rope:single if=!corin_left
 prop ropes_2_double 15 25 3 1 way_rope:double if=corin_left
 prop ropes_3 20 24 3 1 way_rope:single if=!corin_left
@@ -229,156 +229,160 @@ chest ch_ss_01 8 6 if=starry
 // While the core sleeps, the south leaves no light.
 dull sleeping_south 0 27 60 13 if=!core_starlight_awake
 // Coral and shells.
-prop reef_1 14 14 1 1 coral_c
-prop reef_2 1 22 1 1 coral_b
-prop reef_3 53 30 1 1 coral_f
-prop reef_4 52 6 1 1 coral_c
-prop reef_5 26 3 1 1 coral_d
-prop reef_6 33 36 1 1 coral_f
-prop reef_7 31 36 1 1 coral_e
-prop reef_8 20 36 1 1 coral_e
-prop reef_9 38 29 1 1 coral_c
-prop reef_10 1 23 1 1 coral_g
-prop reef_11 56 8 1 1 coral_f
-prop reef_12 25 28 1 1 coral_g
-prop reef_13 35 36 1 1 coral_e
-prop reef_14 19 32 1 1 coral_h
-prop reef_15 52 4 1 1 coral_b
-prop reef_16 18 6 1 1 coral_b
-prop reef_17 54 8 1 1 coral_d
-prop reef_18 19 29 1 1 coral_c
-prop reef_19 8 26 1 1 coral_c
-prop reef_20 6 21 1 1 coral_h
-prop reef_21 41 33 1 1 coral_e
-prop reef_22 17 8 1 1 coral_e
-prop reef_23 21 4 1 1 coral
-prop reef_24 9 20 1 1 coral_h
-prop reef_25 25 36 1 1 coral
-prop reef_26 15 30 1 1 coral_g
-prop reef_27 35 31 1 1 coral_h
-prop reef_28 53 27 1 1 coral
-prop reef_29 31 31 1 1 coral_b
-prop reef_30 33 31 1 1 coral_g
-prop reef_31 24 38 1 1 coral
-prop reef_32 19 5 1 1 coral
-prop reef_33 14 31 1 1 coral_b
-prop reef_34 52 5 1 1 coral_c
-flat star_fish_1 14 4 1 1 starfish
-flat star_fish_2 7 18 1 1 starfish_b
-flat star_fish_3 58 21 1 1 starfish_c
-flat star_fish_4 9 17 1 1 shells
-flat star_fish_5 24 33 1 1 shells
-flat star_fish_6 33 5 1 1 starfish
-flat star_fish_7 57 21 1 1 starfish_b
-flat star_fish_8 5 17 1 1 starfish_c
-flat star_fish_9 5 18 1 1 shells
-flat star_fish_10 35 37 1 1 shells
-flat star_fish_11 46 24 1 1 starfish
-flat star_fish_12 15 2 1 1 starfish_b
+prop reef_1 1 22 1 1 coral_b
+prop reef_2 52 6 1 1 coral_c
+prop reef_3 26 3 1 1 coral_d
+prop reef_4 33 36 1 1 coral_f
+prop reef_5 31 36 1 1 coral_e
+prop reef_6 20 36 1 1 coral_e
+prop reef_7 38 29 1 1 coral_c
+prop reef_8 1 23 1 1 coral_g
+prop reef_9 25 28 1 1 coral_g
+prop reef_10 35 36 1 1 coral_e
+prop reef_11 19 32 1 1 coral_h
+prop reef_12 38 35 1 1 coral
+prop reef_13 18 6 1 1 coral_b
+prop reef_14 19 29 1 1 coral_c
+prop reef_15 8 26 1 1 coral_c
+prop reef_16 6 21 1 1 coral_h
+prop reef_17 41 33 1 1 coral_e
+prop reef_18 17 8 1 1 coral_e
+prop reef_19 21 4 1 1 coral
+prop reef_20 54 27 1 1 coral_h
+prop reef_21 20 4 1 1 coral
+prop reef_22 9 20 1 1 coral_h
+prop reef_23 25 36 1 1 coral
+prop reef_24 15 34 1 1 coral_g
+prop reef_25 15 30 1 1 coral_g
+prop reef_26 53 27 1 1 coral
+prop reef_27 31 31 1 1 coral_b
+prop reef_28 33 31 1 1 coral_g
+prop reef_29 24 38 1 1 coral
+prop reef_30 19 5 1 1 coral
+prop reef_31 14 31 1 1 coral_b
+prop reef_32 52 5 1 1 coral_c
+prop reef_33 5 21 1 1 coral_d
+prop reef_34 22 10 1 1 coral_f
+flat star_fish_1 58 21 1 1 starfish
+flat star_fish_2 9 17 1 1 starfish_b
+flat star_fish_3 24 33 1 1 starfish_c
+flat star_fish_4 33 5 1 1 shells
+flat star_fish_5 57 21 1 1 shells
+flat star_fish_6 5 17 1 1 starfish
+flat star_fish_7 5 18 1 1 starfish_b
+flat star_fish_8 35 37 1 1 starfish_c
+flat star_fish_9 46 24 1 1 shells
+flat star_fish_10 15 2 1 1 shells
+flat star_fish_11 19 35 1 1 starfish
+flat star_fish_12 35 7 1 1 starfish_b
 // Stars, moon and glow lie in the water at night, clouds by day.
-flat stars_1 28 28 4 3 star_mirror_1 if=starry
-flat stars_2 6 7 4 4 star_mirror_3 if=starry
-flat stars_3 38 24 4 3 star_mirror_2 if=starry
-flat stars_4 3 13 3 3 star_mirror_4 if=starry
-flat stars_5 31 0 4 3 star_mirror_1 if=starry
-flat stars_6 2 4 4 4 star_mirror_3 if=starry
-flat stars_7 8 12 4 3 star_mirror_2 if=starry
-flat stars_8 10 5 3 3 star_mirror_4 if=starry
+flat stars_1 26 7 4 3 star_mirror_1 if=starry
+flat stars_2 2 4 4 4 star_mirror_3 if=starry
+flat stars_3 26 26 4 3 star_mirror_2 if=starry
+flat stars_4 43 32 3 3 star_mirror_4 if=starry
+flat stars_5 2 13 4 3 star_mirror_1 if=starry
+flat stars_6 8 12 4 4 star_mirror_3 if=starry
+flat stars_7 10 5 4 3 star_mirror_2 if=starry
+flat stars_8 38 21 3 3 star_mirror_4 if=starry
 flat stars_9 0 31 4 3 star_mirror_1 if=starry
-flat stars_10 32 12 4 4 star_mirror_3 if=starry
-flat stars_11 25 10 4 3 star_mirror_2 if=starry
-flat stars_12 57 24 3 3 star_mirror_4 if=starry
+flat stars_10 31 0 4 4 star_mirror_3 if=starry
+flat stars_11 32 12 4 3 star_mirror_2 if=starry
+flat stars_12 25 10 3 3 star_mirror_4 if=starry
 flat stars_13 13 8 4 3 star_mirror_1 if=starry
 flat stars_14 52 35 4 4 star_mirror_3 if=starry
 flat stars_15 6 0 4 3 star_mirror_2 if=starry
-flat stars_16 19 16 3 3 star_mirror_4 if=starry
-flat stars_17 42 32 4 3 star_mirror_1 if=starry
+flat stars_16 43 28 3 3 star_mirror_4 if=starry
+flat stars_17 19 16 4 3 star_mirror_1 if=starry
 flat stars_18 0 0 4 4 star_mirror_3 if=starry
-flat stars_19 26 31 4 3 star_mirror_2 if=starry
-flat stars_20 49 37 3 3 star_mirror_4 if=starry
-flat stars_21 26 0 4 3 star_mirror_1 if=starry
-flat stars_22 50 17 4 4 star_mirror_3 if=starry
-flat stars_23 22 18 4 3 star_mirror_2 if=starry
-flat stars_24 24 7 3 3 star_mirror_4 if=starry
-flat stars_25 17 0 4 3 star_mirror_1 if=starry
+flat stars_19 25 31 4 3 star_mirror_2 if=starry
+flat stars_20 49 16 3 3 star_mirror_4 if=starry
+flat stars_21 7 9 4 3 star_mirror_1 if=starry
+flat stars_22 17 0 4 4 star_mirror_3 if=starry
+flat stars_23 24 16 4 3 star_mirror_2 if=starry
+flat stars_24 51 21 3 3 star_mirror_4 if=starry
+flat stars_25 46 36 4 3 star_mirror_1 if=starry
 flat stars_26 0 18 4 4 star_mirror_3 if=starry
 flat stars_27 4 28 4 3 star_mirror_2 if=starry
 flat stars_28 25 13 3 3 star_mirror_4 if=starry
 flat stars_29 41 10 4 3 star_mirror_1 if=starry
-flat glow_1 21 32 4 1 plankton if=starry,core_starlight_awake,!corin_left
-flat glow_2 7 4 3 2 plankton_b if=starry,!corin_left
-flat glow_3 50 6 2 2 plankton_c if=starry,core_starlight_awake
-flat glow_4 1 14 2 2 plankton_c if=starry,!corin_left
-flat glow_5 8 11 4 1 plankton if=starry,core_starlight_awake,!corin_left
-flat glow_6 6 19 3 2 plankton_b if=starry
-flat glow_7 58 38 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
-flat glow_8 5 11 2 2 plankton_c if=starry,!corin_left
-flat glow_9 4 3 4 1 plankton if=starry,core_starlight_awake
-flat glow_10 18 19 3 2 plankton_b if=starry,!corin_left
-flat glow_11 38 21 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
-flat glow_12 55 25 2 2 plankton_c if=starry
-flat glow_13 27 27 4 1 plankton if=starry,core_starlight_awake,!corin_left
-flat glow_14 48 35 3 2 plankton_b if=starry,core_starlight_awake,!corin_left
-flat glow_15 39 33 2 2 plankton_c if=starry,core_starlight_awake
-flat glow_16 15 28 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
-flat glow_17 14 6 4 1 plankton if=starry,core_starlight_awake,!corin_left
-flat glow_18 11 0 3 2 plankton_b if=starry
-flat glow_19 51 2 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
-flat glow_20 39 5 2 2 plankton_c if=starry,!corin_left
-flat glow_21 34 39 4 1 plankton if=starry,core_starlight_awake
-flat glow_22 35 23 3 2 plankton_b if=starry,!corin_left
-flat glow_23 0 16 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
-flat glow_24 57 32 2 2 plankton_c if=starry,core_starlight_awake
-flat glow_25 38 0 4 1 plankton if=starry,core_starlight_awake,!corin_left
-flat glow_26 22 36 3 2 plankton_b if=starry,core_starlight_awake,!corin_left
-flat glow_27 53 23 2 2 plankton_c if=starry,core_starlight_awake
-flat glow_28 17 28 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
-flat glow_29 2 8 4 1 plankton if=starry,core_starlight_awake,!corin_left
-flat glow_30 24 16 3 2 plankton_b if=starry
-flat glow_31 17 35 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
-flat glow_32 35 0 2 2 plankton_c if=starry,!corin_left
-flat glow_33 15 4 4 1 plankton if=starry,core_starlight_awake
-flat glow_34 34 27 3 2 plankton_b if=starry,core_starlight_awake,!corin_left
-flat glow_35 45 28 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
-flat glow_36 12 27 2 2 plankton_c if=starry,core_starlight_awake
-flat glow_37 26 18 4 1 plankton if=starry,core_starlight_awake,!corin_left
-flat glow_38 36 12 3 2 plankton_b if=starry,!corin_left
-flat glow_39 10 9 2 2 plankton_c if=starry,core_starlight_awake
-flat glow_40 17 16 2 2 plankton_c if=starry,!corin_left
-flat floating_1 52 0 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_2 59 9 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
-flat floating_3 49 29 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_4 23 30 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
-flat floating_5 19 9 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
-flat floating_6 52 29 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_7 28 38 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
-flat floating_8 23 10 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_9 40 13 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
-flat floating_10 18 8 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
-flat floating_11 0 28 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_12 12 15 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
-flat floating_13 10 24 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_14 25 26 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
-flat floating_15 25 29 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
-flat floating_16 59 31 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_17 43 4 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
-flat floating_18 32 37 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_19 6 26 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
-flat floating_20 20 3 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
-flat floating_21 22 16 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_22 16 12 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
-flat floating_23 22 8 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat floating_24 30 1 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
-flat floating_25 47 36 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
-flat floating_26 16 36 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
-flat clouds_1 30 1 6 3 cloud_mirror if=!starry
-flat clouds_2 44 2 5 2 cloud_mirror_b if=!starry
-flat clouds_3 26 17 6 3 cloud_mirror if=!starry
-flat clouds_4 38 18 5 2 cloud_mirror_b if=!starry
-flat clouds_5 18 21 6 3 cloud_mirror if=!starry
-flat clouds_6 37 20 5 2 cloud_mirror_b if=!starry
-flat clouds_7 2 2 6 3 cloud_mirror if=!starry
-flat clouds_8 35 13 5 2 cloud_mirror_b if=!starry
-flat clouds_9 52 11 6 3 cloud_mirror if=!starry
-flat clouds_10 23 8 5 2 cloud_mirror_b if=!starry
-flat clouds_11 2 27 6 3 cloud_mirror if=!starry
+flat stars_30 27 0 4 4 star_mirror_3 if=starry
+flat stars_31 37 5 4 3 star_mirror_2 if=starry
+flat stars_32 56 24 3 3 star_mirror_4 if=starry
+flat stars_33 38 24 4 3 star_mirror_1 if=starry
+flat glow_1 56 38 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_2 54 17 3 2 plankton_b if=starry,!corin_left
+flat glow_3 18 19 2 2 plankton_c if=starry,core_starlight_awake
+flat glow_4 41 1 2 2 plankton_c if=starry,!corin_left
+flat glow_5 15 28 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_6 14 6 3 2 plankton_b if=starry
+flat glow_7 11 0 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_8 51 2 2 2 plankton_c if=starry,!corin_left
+flat glow_9 28 12 4 1 plankton if=starry,core_starlight_awake
+flat glow_10 43 26 3 2 plankton_b if=starry,core_starlight_awake,!corin_left
+flat glow_11 54 25 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_12 45 18 2 2 plankton_c if=starry
+flat glow_13 51 7 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_14 18 21 3 2 plankton_b if=starry,!corin_left
+flat glow_15 13 14 2 2 plankton_c if=starry,core_starlight_awake
+flat glow_16 58 31 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_17 38 0 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_18 22 36 3 2 plankton_b if=starry,core_starlight_awake
+flat glow_19 23 9 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_20 58 33 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_21 48 19 4 1 plankton if=starry,core_starlight_awake
+flat glow_22 2 8 3 2 plankton_b if=starry,!corin_left
+flat glow_23 9 3 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_24 17 35 2 2 plankton_c if=starry,core_starlight_awake
+flat glow_25 28 29 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_26 33 8 3 2 plankton_b if=starry,!corin_left
+flat glow_27 5 8 2 2 plankton_c if=starry,core_starlight_awake
+flat glow_28 15 4 2 2 plankton_c if=starry,!corin_left
+flat glow_29 30 11 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_30 34 27 3 2 plankton_b if=starry,core_starlight_awake
+flat glow_31 12 27 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_32 39 3 2 2 plankton_c if=starry,!corin_left
+flat glow_33 8 19 4 1 plankton if=starry,core_starlight_awake
+flat glow_34 52 30 3 2 plankton_b if=starry,core_starlight_awake,!corin_left
+flat glow_35 23 7 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat glow_36 17 15 2 2 plankton_c if=starry
+flat glow_37 20 32 4 1 plankton if=starry,core_starlight_awake,!corin_left
+flat glow_38 32 37 3 2 plankton_b if=starry,core_starlight_awake,!corin_left
+flat glow_39 6 26 2 2 plankton_c if=starry,core_starlight_awake
+flat glow_40 50 38 2 2 plankton_c if=starry,core_starlight_awake,!corin_left
+flat floating_1 44 8 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_2 23 14 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_3 15 31 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_4 24 3 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_5 23 2 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
+flat floating_6 41 30 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_7 20 29 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_8 11 31 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_9 15 35 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_10 13 24 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
+flat floating_11 12 20 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_12 18 11 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_13 17 17 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_14 22 0 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_15 35 1 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
+flat floating_16 59 13 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_17 20 9 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_18 25 37 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_19 37 26 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_20 32 30 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
+flat floating_21 15 19 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_22 23 0 1 2 water_lantern:pink if=core_starlight_awake,!corin_left,starry
+flat floating_23 57 34 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat floating_24 4 24 1 2 water_lantern:violet if=core_starlight_awake,!corin_left,starry
+flat floating_25 59 25 1 2 water_lantern:green if=core_starlight_awake,!corin_left,starry
+flat floating_26 4 31 1 2 water_lantern:gold if=core_starlight_awake,!corin_left,starry
+flat clouds_1 3 6 6 3 cloud_mirror if=!starry
+flat clouds_2 1 0 5 2 cloud_mirror_b if=!starry
+flat clouds_3 53 24 6 3 cloud_mirror if=!starry
+flat clouds_4 36 3 5 2 cloud_mirror_b if=!starry
+flat clouds_5 39 10 6 3 cloud_mirror if=!starry
+flat clouds_6 6 2 5 2 cloud_mirror_b if=!starry
+flat clouds_7 11 26 6 3 cloud_mirror if=!starry
+flat clouds_8 41 14 5 2 cloud_mirror_b if=!starry
+flat clouds_9 42 1 6 3 cloud_mirror if=!starry
+flat clouds_10 45 25 5 2 cloud_mirror_b if=!starry
+flat clouds_11 25 10 6 3 cloud_mirror if=!starry
