@@ -16,8 +16,8 @@ from skein_kit import CORAL, DEEP, GLOW, GOLD, IRON, LAGOON, LANTERNS, PEARL, PI
 
 PALE = mix(SEA, SHALLOW[2], 0.30)
 PALER = mix(SEA, SHALLOW[3], 0.42)
-BAR = mix(SEA, SAND[2], 0.62)
-BAR_LIT = mix(SEA, SAND[3], 0.72)
+BAR = mix(SEA, SAND[2], 0.42)
+BAR_LIT = mix(SEA, SAND[3], 0.52)
 SHADE = mix(SEA, DEEP[1], 0.42)
 CHECKER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
 
@@ -112,16 +112,16 @@ def stars(look: int, frame: int) -> np.ndarray:
     img = f.blank()
     # These lie over the darkened sea, so they are mixed with the color it has at night.
     dim, soft, bright = "#3d62a0", "#8fb0e4", "#f2f7ff"
-    for k in range(13):
+    for k in range(20):
         x, y = dice.randrange(1, 62), dice.randrange(1, 62)
         phase = (k + frame) % 4
-        if k < 2:
+        if k < 3:
             if phase != 2:
                 pixel.put(img, x, y, bright)
                 if phase == 0:
                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                         pixel.put(img, x + dx, y + dy, soft)
-        elif k < 6:
+        elif k < 11:
             if phase != 3:
                 pixel.put(img, x + (phase == 1), y, soft)
         else:
@@ -140,7 +140,7 @@ def glow(look: int, frame: int) -> np.ndarray:
     w, h, lanes = LANES[look]
     f = Rigging(w, h)
     img = f.blank()
-    faint, mid, lit = "#17608c", "#2b9cb4", GLOW[3]
+    faint, mid, lit = "#1d6f9c", GLOW[2], GLOW[4]
     for n, lane in enumerate(lanes):
         at = 0
         for a, b in zip(lane, lane[1:]):
@@ -150,10 +150,10 @@ def glow(look: int, frame: int) -> np.ndarray:
                 x = round(a[0] + (b[0] - a[0]) * t + 3 * float(steady.sin((at + i) * 0.16 + n)))
                 y = round(a[1] + (b[1] - a[1]) * t)
                 beat = (at + i + n * 5 - frame * 4) % 16
-                if beat < 9:
-                    pixel.put(img, x, y, lit if beat == 7 else mid if beat > 3 else faint)
-                    if beat in (5, 6):
-                        pixel.put(img, x + 1, y, faint)
+                if beat < 11:
+                    pixel.put(img, x, y, lit if beat == 9 else mid if beat > 4 else faint)
+                    if beat > 5:
+                        pixel.put(img, x + 1, y, mid if beat in (8, 9) else faint)
                 if (at + i) % 13 == 4 and beat % 8 < 5:
                     pixel.put(img, x + 4, y + 2, faint)
             at += steps
@@ -233,6 +233,8 @@ def far_driftlight_lit(awake: bool, frame: int) -> np.ndarray:
         if awake or k % 3 == 0:
             pixel.put(img, x + 1, y + 3, colors[k % 5])
             if awake:
+                pixel.rect(img, x + 1, y + 3, 2, 1, colors[k % 5])
+                pixel.put(img, x, y - 2, colors[(k + 1) % 5])
                 pixel.put(img, x + w, y + 1 + k % 2, colors[(k + 2) % 5])
                 if (k + frame) % 4 != 1:
                     pixel.put(img, x + w // 2, y + 4, mix(SEA, colors[k % 5], 0.6))

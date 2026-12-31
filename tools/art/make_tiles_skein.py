@@ -31,7 +31,7 @@ def frames(paint, *words, count: int = 4) -> list[np.ndarray]:
 
 
 def grounds(page: CityPage) -> None:
-    page.info["tiles"]["pit"] = {"at": page._place(np.hstack([land.far_sea(v, f) for v in range(4) for f in range(4)])), "count": 4, "frames": 4}
+    page.info["tiles"]["pit"] = {"at": page._place(np.hstack([land.far_sea(v, f) for v in range(8) for f in range(2)])), "count": 8, "frames": 2}
     page.new_row()
     for name, height in land.DECKS.items():
         page.ground(name, land.deck(height))
@@ -51,7 +51,7 @@ def towers(page: CityPage) -> None:
     page.thing("mast", *heights(masts.lattice, names, "plain"))
     page.thing("mast_ladder", *heights(masts.lattice, names, "ladder"))
     page.thing("mast_open", *heights(masts.lattice, names, "open"))
-    page.thing("mast_stub", masts.lattice("open")[:2 * T])
+    page.thing("mast_stub", masts.lattice("open")[:T])
     page.thing("mast_foot", masts.mast_foot())
     page.thing("head_west", masts.head_west())
     page.thing("head_east", masts.head_east())
@@ -73,8 +73,7 @@ def ropes(page: CityPage) -> None:
     page.light("lines_light", lines.lines_light())
     page.thing("lines_down", lines.lines_down())
     page.thing("string_pole", lines.string_pole())
-    page.thing("cleat", lines.cleat())
-    page.thing("cradle_rope", lines.cradle_rope())
+    page.thing("cradle_rope", [[lines.cradle_rope(False)], [lines.cradle_rope(True)]], ["left", "right"])
 
 
 def homes(page: CityPage) -> None:
@@ -99,6 +98,8 @@ def belongings(page: CityPage) -> None:
     page.thing("spool", things.spool())
     page.thing("tool_rack", things.tool_rack())
     page.thing("crate", [[things.crate(0)], [things.crate(1)]], ["fruit", "floats"])
+    page.thing("lantern_crate", things.lantern_crate())
+    page.thing("rail_tags", things.rail_tags())
     page.thing("rain_barrel", [frames(things.rain_barrel)])
     page.thing("bird_house", [[things.bird_house(0)], [things.bird_house(1)]], ["pink", "tall"])
     page.thing("telescope_bench", things.telescope_bench())
@@ -120,6 +121,7 @@ def in_the_air(page: CityPage) -> None:
     page.thing("lantern_post", [[things.lantern_post(c)] for c in [*looks, "bare"]], [*looks, "bare"])
     page.light("lantern_light", [[things.lantern_light(c)] for c in looks], looks)
     page.light("light_pool", [[things.light_pool(c)] for c in looks], looks)
+    page.light("light_spot", [[things.light_pool(c, True)] for c in looks], looks)
     page.thing("kite", [frames(things.kite)])
     page.thing("shell_chime", [frames(things.shell_chime)])
     page.thing("bunting", things.bunting())
@@ -161,6 +163,7 @@ def relay_top(page: CityPage) -> None:
     page.thing("windsock", [frames(top.windsock)])
     page.thing("hatch", top.hatch())
     page.thing("lunch_pail", top.lunch_pail())
+    page.thing("tied_stool", top.tied_stool())
 
 
 if __name__ == "__main__":

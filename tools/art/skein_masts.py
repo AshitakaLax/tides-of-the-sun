@@ -160,8 +160,8 @@ def joists(columns: int) -> np.ndarray:
 def brace(right: bool) -> np.ndarray:
     """A strut from the corner of a deck to its mast, three tiles wide and two high, with a stay of rope."""
     f = Rigging(3, 2)
-    layers = [f.sagging((2, 0), (47, 25), 5), f.strut((8, -2), (50, 26), 5)]
-    layers.append(f.wrap(18, 2, 6, 7))
+    layers = [f.sagging((9, 0), (47, 25), 4), f.strut((15, -2), (50, 26), 5)]
+    layers.append(f.wrap(22, 2, 6, 7))
     img = f.done(layers)
     return pixel.flip(img) if right else img
 
@@ -230,9 +230,9 @@ def head_east() -> np.ndarray:
 
 def relay_above() -> np.ndarray:
     """Relay Top from below, seen from the highest deck: a round floor of logs, its railing, and the backs of the dishes."""
-    f = Mast(11, 6, seed=21)
+    f = Mast(11, 7, seed=21)
     cx = 88
-    layers = [f.bar((62, 60), (76, 96), 3.2), f.bar((114, 60), (100, 96), 3.2)]
+    layers = [f.bar((64, 64), (112, 104), 3.2), f.bar((112, 64), (64, 104), 3.2)]
     # The upper side is a thin edge; most of what one sees is the underside.
     rim = f.blank()
     d = ((f.xx + 0.5 - cx) / 78) ** 2 + ((f.yy + 0.5 - 50) / 13) ** 2
@@ -257,18 +257,18 @@ def relay_above() -> np.ndarray:
     for y0 in (0, 7):
         pts = [(x, 40 + 9 * ((x - cx) / 78) ** 2 * 1.2 - 12 + y0) for x in range(15, 163, 4)]
         layers.append(f.rope(pts))
-    layers += [f.leg(64, 62, 96, 7), f.leg(105, 62, 96, 7), f.beam(66, 60, 44, 5, IRON)]
+    layers += [f.leg(56, 62, 112, 7), f.leg(113, 62, 112, 7), f.beam(60, 60, 56, 5, IRON)]
     hatch = f.blank()
     pixel.rect(hatch, 78, 46, 20, 16, TAR[0])
     pixel.rect(hatch, 80, 48, 16, 14, "#101a2c")
     layers.append(f.layer(hatch))
     ladder = f.blank()
-    for y in range(48, 96, 4):
+    for y in range(48, 112, 5):
         pixel.rect(ladder, 82, y, 12, 1, PLANK[4])
         pixel.rect(ladder, 82, y + 1, 12, 1, PLANK[2])
         pixel.rect(ladder, 82, y + 2, 12, 1, PLANK[0])
     for x in (81, 93):
-        for y in range(47, 96):
+        for y in range(47, 112):
             pixel.put(ladder, x, y, TAR[4] if y % 3 == 0 else TAR[3])
             pixel.put(ladder, x + 1, y, TAR[2] if y % 3 else TAR[1])
     layers.append(f.layer(ladder))

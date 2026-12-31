@@ -172,19 +172,14 @@ def string_pole() -> np.ndarray:
     return f_ground(f, f.done(layers), 9, 61.5, 6, 1.8)
 
 
-def cleat() -> np.ndarray:
-    """A coil and a cleat, for the end of any rope."""
-    f = Rigging(1, 1)
-    layers = [f.board(4, 9, 9, 4), f.grid("tTtTt\nT...T\nt.T.t\nT...T\ntTtTt", {"t": TAR[3], "T": TAR[4]}, 5, 5)]
-    return f.done(layers)
-
-
-def cradle_rope() -> np.ndarray:
-    """One of the long ropes that the Cradle hangs on. It comes from above the picture, and somebody has tied the wash of
-    three summers to it: small flags, so that nobody flies into it."""
-    f = Rigging(2, 6)
-    layers = [f.rope([(16, 0), (16, 95)], thick=3, line=True), f.wrap(14, 80, 6, 13)]
-    for k, (y, r) in enumerate(((16, YELLOW), (44, PINK), (68, PEARL))):
-        x = 19 if k % 2 == 0 else 8
-        layers.append(f.sail([(x, y), (x + 6, y + 1), (x + (5 if k % 2 == 0 else 1), y + 8)], r, 9))
+def cradle_rope(right: bool) -> np.ndarray:
+    """One of the two long ropes that hold the Cradle between its neighbors. Somebody has tied flags to them, so that
+    nobody flies into one."""
+    f = Rigging(4, 6)
+    a, b = ((57, 0), (11, 92)) if right else ((8, 0), (35, 92))
+    layers = [f.sagging(a, b, 3, thick=3, line=True)]
+    for k, r in enumerate((YELLOW, PINK, PEARL, YELLOW)):
+        t = 0.2 + k * 0.19
+        x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + 12 * t * (1 - t)
+        layers.append(f.sail([(x, y), (x + 7, y + 1), (x + 3, y + 9)], r, 9))
     return f.done(layers)

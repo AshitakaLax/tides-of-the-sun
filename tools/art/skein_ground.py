@@ -29,11 +29,15 @@ RIM = mix(TAR[0], TAR[1], 0.35)
 LIT, DIM = mix(SEA, LAGOON[3], 0.45), mix(SEA, LAGOON[0], 0.42)
 SPECK = {"l": LIT, "L": mix(SEA, LAGOON[4], 0.6), "d": DIM, "s": mix(SEA, SAND[1], 0.42), "S": mix(SEA, SAND[2], 0.6),
          "c": mix(SEA, CORAL[1], 0.55), "C": mix(SEA, CORAL[2], 0.6), "g": mix(SEA, DEEP[2], 0.5)}
-FAR = [
-    [(3, 4, "ll"), (11, 11, "ll")],
-    [(4, 10, ".s.\nsCs\n.cd"), (12, 3, "ll"), (9, 6, "d")],
-    [(9, 3, "ss.\nsSs\n.ss"), (2, 12, "ll"), (13, 12, "d")],
-    [(6, 7, "cd"), (8, 8, "Cd"), (5, 9, "s"), (13, 2, "ll"), (2, 2, "d")],
+FAR = [  # mostly nothing: what is far away has no pattern
+    [(3, 5, "ll")],
+    [],
+    [(10, 11, "l")],
+    [(5, 7, ".s.\nsCs\n.cd"), (12, 3, "l")],
+    [],
+    [(8, 3, "l"), (12, 12, "g")],
+    [],
+    [(9, 9, "cd"), (2, 3, "g")],
 ]
 
 
@@ -41,11 +45,7 @@ def far_sea(look: int, frame: int) -> np.ndarray:
     """Clear water over coral heads that look no bigger than crumbs. The waves are hairlines and hardly move."""
     img = ground.flat(SEA)
     for x, y, rows in FAR[look]:
-        moves = "l" in rows
-        stamp(img, x + ((0, 1, 1, 0)[frame] if moves else 0), y, rows, SPECK)
-    if frame == look:
-        x, y = ((7, 13), (1, 5), (14, 8), (10, 13))[look]
-        pixel.put(img, x, y, SPECK["L"])
+        stamp(img, x + (frame if "l" in rows else 0), y, rows, SPECK)
     return img
 
 

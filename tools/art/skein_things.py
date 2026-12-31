@@ -205,6 +205,21 @@ def tool_rack() -> np.ndarray:
     return grounded(f, f.done(layers), 25, 46, 22, 2)
 
 
+def rail_tags() -> np.ndarray:
+    """New tags on a railing: every knot was checked twice on the morning after the red night."""
+    f = Rigging(4, 1)
+    colors = (CREAM, YELLOW, CREAM, PINK, CREAM, MINT_SAIL, CREAM)
+    return f.done([f.tag(3 + k * 9 - k % 2, 6 + (k * 2) % 3, r) for k, r in enumerate(colors)])
+
+
+def lantern_crate() -> np.ndarray:
+    """Paper lanterns, folded, dark, and packed side by side. Somebody has put a cloth between them."""
+    f = Rigging(2, 2)
+    layers = [f.paper(3 + k * 7, 9 + k % 2, c, False) for k, c in enumerate(("gold", "pink", "blue", "mint"))]
+    layers += [f.sail([(2, 16), (30, 15), (28, 20), (3, 20)], CREAM, 6), f.board(1, 19, 30, 6), f.board(1, 25, 30, 5), f.tag(13, 21, YELLOW, 6)]
+    return grounded(f, f.done(layers), 17, 30.5, 15, 1.5)
+
+
 def crate(look: int) -> np.ndarray:
     """A crate with something in it: mangoes, or floats."""
     f = Rigging(1, 2)
@@ -519,21 +534,30 @@ def lantern_light(color: str) -> np.ndarray:
     return out
 
 
-def light_pool(color: str) -> np.ndarray:
+POOLS = {  # the light on the planks, from the rim to the middle; pure pink on wood would look red
+    "gold": ("#6b5232", "#8a6638", "#b0823f", "#d3a350"),
+    "pink": ("#5b5068", "#7d6b82", "#a5889b", "#c9a6b2"),
+    "blue": ("#3b5a7e", "#4f7698", "#6b98ba", "#8dbbd6"),
+    "violet": ("#524f82", "#6c679f", "#8a84bf", "#aca5da"),
+    "mint": ("#3c6668", "#4f827e", "#6ba298", "#8dc3b2"),
+}
+
+
+def light_pool(color: str, small: bool = False) -> np.ndarray:
     """Planks in the light of a paper lantern: warm in the middle, broken at the rim. It lies on whole tiles of a deck."""
-    f = Rigging(5, 3)
-    wood = np.vstack([np.hstack([planks((x * 2 + y) % 4) for x in range(5)]) for y in range(3)])
-    r = LANTERNS[color]
-    tint = np.array(pixel.rgb(r[3] if color == "pink" else r[2]), dtype=float) / 255  # planks under pure pink would look red
-    d = ((f.xx + 0.5 - 40) / 38) ** 2 + ((f.yy + 0.5 - 24) / 21) ** 2
+    w, h = (3, 2) if small else (5, 3)
+    f = Rigging(w, h)
+    wood = np.vstack([np.hstack([planks((x * 2 + y) % 4) for x in range(w)]) for y in range(h)])
+    seam = wood[..., :3].astype(int).sum(axis=2) < 420
+    d = ((f.xx + 0.5 - f.w / 2) / (f.w / 2 - 2)) ** 2 + ((f.yy + 0.5 - f.h / 2) / (f.h / 2 - 2)) ** 2
     img = f.blank()
     checker = (f.xx + f.yy) % 2 == 0
     sparse = checker & (f.yy % 2 == 0)
-    for (far, power, where) in ((1.0, 0.60, sparse), (0.78, 0.60, checker), (0.55, 0.62, checker | True), (0.2, 0.80, checker), (0.1, 0.80, checker | True)):
-        part = (d < far) & where
-        lit = (wood[..., :3] * tint * power + 0.5).clip(0, 255).astype(np.uint8)
-        img[part, :3] = lit[part]
-        img[part, 3] = 255
+    rim, low, mid, top = POOLS[color]
+    for far, shade, where in ((1.0, rim, sparse), (0.82, rim, checker), (0.62, low, checker | True), (0.42, mid, checker), (0.3, mid, checker | True), (0.14, top, checker), (0.07, top, checker | True)):
+        pixel.paint(img, (d < far) & where, shade)
+    pixel.paint(img, (d < 0.62) & seam, rim)
+    pixel.paint(img, (d < 0.3) & seam, low)
     return img
 
 

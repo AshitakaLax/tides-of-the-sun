@@ -278,3 +278,11 @@ def lunch_pail() -> np.ndarray:
     """Gus has his lunch sent up, and the pail sent down again on a string, so that he need not go himself."""
     f = House(1, 1)
     return f.done([f.rope([(5, 6), (8, 2), (11, 6)], thick=1), f.grid("33333333\n21212121\n32222221\n32BB2221\n32BB2221\n.222221.", {"1": VIOLET[1], "2": VIOLET[2], "3": VIOLET[3], "B": YELLOW[2]}, 4, 7), f.rope([(12, 12), (15, 14)], thick=1)])
+
+
+def tied_stool() -> np.ndarray:
+    """The stool of the relay-minder. It is tied to the floor at four corners, and it has a belt."""
+    f = House(1, 1)
+    layers = [f.pole(3, 8, 2, 6), f.pole(11, 8, 2, 6), f.board(1, 5, 14, 4, VIOLET, False), f.rope([(1, 12), (4, 14)], thick=2), f.rope([(14, 12), (11, 14)], thick=2)]
+    layers.append(f.rope([(3, 6), (8, 10), (13, 6)], CREAM, 2, True))
+    return grounded(f, f.done(layers), 9, 15, 7, 1.3)
