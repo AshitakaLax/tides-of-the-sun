@@ -43,7 +43,7 @@ once
   place levi 13 13 up
   wait 0.4
   walk levi 13 10 70
-  look levi party
+  look levi ellie
   look party levi
   say - - *He is very large, very sunburned, and somebody has patched his coat with a piece of sail. He sets down an anchor as if it were a walking stick.*
   say levi big_grin Prince Levi of Crownhaven, at your service, and, I'm told, slightly in your way.

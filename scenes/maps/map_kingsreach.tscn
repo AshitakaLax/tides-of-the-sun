@@ -23,6 +23,9 @@ material = SubResource("9")
 script = ExtResource("6")
 id = "map_kingsreach"
 music = "mus_crownhaven_stone"
+music_when = Dictionary[String, String]({
+"sq_kings_lost_shanty_done": "mus_kings_shanty_band"
+})
 weather = Dictionary[String, String]({
 "petals": ""
 })

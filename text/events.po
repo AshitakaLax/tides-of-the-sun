@@ -2555,7 +2555,7 @@ msgid "city_flower_board.1"
 msgstr "*\"Rose: I love you. Lily: I am sorry. Thistle: I am not sorry. Fern:\" The last line has been crossed out, twice.*"
 
 msgid "city_flower_cart.1"
-msgstr "*Kate has read every label on the cart aloud, quite slowly, so that the flowers can remember their names.*"
+msgstr "*Kate has read every label on the cart aloud, quite slowly. The flowers ought to know their names.*"
 
 msgid "city_cuirass.1"
 msgstr "*A cuirass in the window. It has been polished so often that it is a size smaller than it was.*"

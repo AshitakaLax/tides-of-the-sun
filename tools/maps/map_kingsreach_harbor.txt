@@ -150,6 +150,8 @@ stand rowboat_2 11 22 3 1 rowboat:flowers
 stand buoy_1 31 16 1 1 buoy
 stand buoy_2 47 16 1 1 buoy
 hum surf_sound 6 12 surf 9
+person villager_n 9 7 down if=!core_crownhaven_awake
+person villager_n-2 17 7 down if=!core_crownhaven_awake
 person villager_o 24 9 left
 person villager_o-2 34 9 right
 person villager_o-3 45 23 left if=!core_crownhaven_awake
