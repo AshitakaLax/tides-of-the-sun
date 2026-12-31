@@ -276,3 +276,11 @@ def far_flats() -> np.ndarray:
         pixel.paint(img, d > 0.5, BAR)
         pixel.paint(img, d > 0.72, BAR_LIT)
     return img
+
+
+def beside(img: np.ndarray, columns: int, right: bool) -> np.ndarray:
+    """A picture for the sea beside a small map. Things stand on the middle of their cells, and those are inside the
+    map: so this one gets an empty half, and the rest of it hangs over the edge."""
+    out = pixel.new(columns * 16, img.shape[0])
+    pixel.over(out, img, out.shape[1] - img.shape[1] if right else 0, 0)
+    return out

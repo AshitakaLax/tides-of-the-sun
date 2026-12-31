@@ -178,3 +178,13 @@ def cleat() -> np.ndarray:
     layers = [f.board(4, 9, 9, 4), f.grid("tTtTt\nT...T\nt.T.t\nT...T\ntTtTt", {"t": TAR[3], "T": TAR[4]}, 5, 5)]
     return f.done(layers)
 
+
+def cradle_rope() -> np.ndarray:
+    """One of the long ropes that the Cradle hangs on. It comes from above the picture, and somebody has tied the wash of
+    three summers to it: small flags, so that nobody flies into it."""
+    f = Rigging(2, 6)
+    layers = [f.rope([(16, 0), (16, 95)], thick=3, line=True), f.wrap(14, 80, 6, 13)]
+    for k, (y, r) in enumerate(((16, YELLOW), (44, PINK), (68, PEARL))):
+        x = 19 if k % 2 == 0 else 8
+        layers.append(f.sail([(x, y), (x + 6, y + 1), (x + (5 if k % 2 == 0 else 1), y + 8)], r, 9))
+    return f.done(layers)

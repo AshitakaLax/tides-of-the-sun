@@ -524,7 +524,7 @@ def light_pool(color: str) -> np.ndarray:
     f = Rigging(5, 3)
     wood = np.vstack([np.hstack([planks((x * 2 + y) % 4) for x in range(5)]) for y in range(3)])
     r = LANTERNS[color]
-    tint = np.array(pixel.rgb(r[2]), dtype=float) / 255
+    tint = np.array(pixel.rgb(r[3] if color == "pink" else r[2]), dtype=float) / 255  # planks under pure pink would look red
     d = ((f.xx + 0.5 - 40) / 38) ** 2 + ((f.yy + 0.5 - 24) / 21) ** 2
     img = f.blank()
     checker = (f.xx + f.yy) % 2 == 0

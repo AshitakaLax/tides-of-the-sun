@@ -20,6 +20,7 @@ import skein_sea as sea
 import skein_things as things
 from city_sheet import CityPage
 from skein_kit import LANTERNS, heights
+from tiles import T
 from townhouses import both
 
 ALL = ("high", "mid", "low", "deep")
@@ -47,8 +48,10 @@ def grounds(page: CityPage) -> None:
 
 def towers(page: CityPage) -> None:
     names = ("mid", "low")
-    page.thing("mast", *heights(masts.lattice, names, False))
-    page.thing("mast_ladder", *heights(masts.lattice, names, True))
+    page.thing("mast", *heights(masts.lattice, names, "plain"))
+    page.thing("mast_ladder", *heights(masts.lattice, names, "ladder"))
+    page.thing("mast_open", *heights(masts.lattice, names, "open"))
+    page.thing("mast_stub", masts.lattice("open")[:2 * T])
     page.thing("mast_foot", masts.mast_foot())
     page.thing("head_west", masts.head_west())
     page.thing("head_east", masts.head_east())
@@ -71,6 +74,7 @@ def ropes(page: CityPage) -> None:
     page.thing("lines_down", lines.lines_down())
     page.thing("string_pole", lines.string_pole())
     page.thing("cleat", lines.cleat())
+    page.thing("cradle_rope", lines.cradle_rope())
 
 
 def homes(page: CityPage) -> None:
@@ -137,10 +141,12 @@ def below(page: CityPage) -> None:
     page.thing("cloud", sea.cloud(0))
     page.thing("cloud_b", sea.cloud(1))
     page.thing("far_gull", [frames(sea.far_gull)])
-    page.thing("far_driftlight", sea.far_driftlight())
-    page.light("far_driftlight_lit", [[sea.far_driftlight_lit(awake, f) for f in range(2)] for awake in (False, True)], ["few", "many"])
-    page.thing("far_towers", sea.far_towers())
-    page.thing("far_flats", sea.far_flats())
+    page.thing("far_driftlight", sea.beside(sea.far_driftlight(), 10, True))
+    page.thing("far_driftlight_lit", [[sea.beside(sea.far_driftlight_lit(awake, 0), 10, True)] for awake in (False, True)], ["few", "many"])
+    page.info["objects"]["far_driftlight_lit"]["glow"] = True  # `light` would cut off the empty half
+    page.thing("far_flats", sea.beside(sea.far_flats(), 10, True))
+    page.thing("far_towers", sea.beside(sea.far_towers(), 13, False))
+    page.thing("far_reef", sea.beside(sea.reef(0), 11, False))
 
 
 def relay_top(page: CityPage) -> None:

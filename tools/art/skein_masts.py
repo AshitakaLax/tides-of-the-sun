@@ -42,26 +42,30 @@ class Mast(Rigging):
                     pixel.put(img, x, y + k, RUST[3] if k == 0 else RUST[2] if k < n * 0.6 else RUST[1])
 
 
-def lattice(ladder: bool) -> np.ndarray:
-    """Five tiles wide and seven high, from the lower edge of one deck to the back of the next one."""
-    f = Mast(5, 7, seed=4)
+def lattice(kind: str) -> np.ndarray:
+    """Five tiles wide and five high, from the lower edge of one deck to the back of the next one. `open` has no bars in
+    the middle: a net hangs there."""
+    f = Mast(5, 5, seed=4)
     layers = []
-    for y in (0, 56):
-        layers += [f.bar((13, y + 3), (67, y + 53), 3.2), f.bar((67, y + 3), (13, y + 53), 3.2)]
-    for y in (0, 54, 106):
-        layers.append(f.beam(12, y, 56, 5, IRON))
-    layers += [f.leg(7, 0, 112), f.leg(66, 0, 112)]
+    if kind != "open":
+        for y in (0, 39):
+            layers += [f.bar((13, y + 3), (67, y + 36), 3.2), f.bar((67, y + 3), (13, y + 36), 3.2)]
+    for y in (0, 37, 75):
+        if kind != "open" or y != 37:
+            layers.append(f.beam(12, y, 56, 5, IRON))
+    layers += [f.leg(7, 0, 80), f.leg(66, 0, 80)]
     knots = f.blank()
-    for x, y, h in ((6, 50, 13), (65, 52, 11), (65, 8, 6), (6, 92, 7)):
+    for x, y, h in ((6, 33, 13), (65, 35, 11), (65, 8, 6), (6, 62, 7)):
         pixel.over(knots, f.wrap(x, y, 9, h))
     layers.append(f.layer(knots))
-    layers += [f.tag(16, 60), f.tag(60, 64, YELLOW)]
-    if ladder:
-        layers.append(_ladder(f, 0, 112))
-    else:
-        layers += [f.rope([(24, 0), (24, 40), (26, 62), (26, 112)]), f.pulley(25, 64, 4.5), f.grid(STAMP, {"k": IRON[0], "y": BRASS[2], "Y": BRASS[3]}, 37, 54)]
+    if kind != "open":
+        layers += [f.tag(16, 43), f.tag(60, 47, YELLOW)]
+    if kind == "ladder":
+        layers.append(_ladder(f, 0, 80))
+    elif kind == "plain":
+        layers += [f.rope([(24, 0), (24, 30), (26, 46), (26, 80)]), f.pulley(25, 47, 4.5), f.grid(STAMP, {"k": IRON[0], "y": BRASS[2], "Y": BRASS[3]}, 37, 37)]
     out = f.done(layers)
-    f.rusted(out, [(9, 24, 9), (68, 34, 12), (34 if not ladder else 20, 58, 6), (69, 82, 8), (54, 58, 5)])
+    f.rusted(out, [(9, 18, 9), (68, 24, 12), (20, 41, 6), (69, 58, 8), (54, 41, 5)])
     shade = (out[..., 3] > 0) & ((f.yy < 5) | ((f.yy < 8) & ((f.xx + f.yy) % 2 == 0)))
     pixel.paint(out, shade, IRON[0])
     return out
@@ -71,10 +75,10 @@ def _ladder(f: Rigging, top: int, low: int) -> np.ndarray:
     """A rope ladder with wooden rungs, fast at both ends."""
     img = f.blank()
     pixel.rect(img, 33, top, 14, low - top, mix(IRON[0], IRON[1], 0.4))
-    for y in range(top + 1, low, 4):
+    for y in range(top + 1, low, 5):
         pixel.rect(img, 34, y, 12, 1, PLANK[4])
         pixel.rect(img, 34, y + 1, 12, 1, PLANK[2])
-        pixel.rect(img, 34, y + 2, 12, 1, PLANK[0])
+        pixel.rect(img, 34, y + 2, 12, 1, IRON[0])
     for x in (33, 45):
         for y in range(top, low):
             pixel.put(img, x, y, TAR[4] if y % 3 == 0 else TAR[3])
