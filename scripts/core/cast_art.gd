@@ -85,8 +85,9 @@ static func status(id: String) -> Texture2D:
 
 ## The name shown while somebody speaks. Unnamed villagers are in text/ui.po.
 static func name_of(id: String) -> String:
-	if Content.has("characters", id):
-		return Content.character(id).display_name
-	if Content.has("npcs", id):
-		return Content.npc(id).display_name
-	return TranslationServer.translate("speaker." + kind_of(id))
+	var kind := kind_of(id)
+	if Content.has("characters", kind):
+		return Content.character(kind).display_name
+	if Content.has("npcs", kind):
+		return Content.npc(kind).display_name
+	return TranslationServer.translate("speaker." + kind)

@@ -2543,6 +2543,34 @@ numbers = Dictionary[String, int]({
 states = PackedStringArray("shut", "unlocked")
 corner = Vector2(160, 3392)
 
+[node name="test_vault_door3" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(608, 160)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-24, -48)
+region_enabled = true
+region_rect = Rect2(160, 3392, 48, 48)
+script = ExtResource("5")
+id = "test_vault_door"
+kind = "prop"
+area = Rect2i(37, 9, 2, 1)
+condition = "quest:sq_rogue_blueprint>=2,!red_night,dial:test_shutter=1"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray("shut", "unlocked")
+corner = Vector2(160, 3392)
+
 [node name="keypad" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(640, 160)
@@ -2576,7 +2604,7 @@ script = ExtResource("5")
 id = "test_vault_door_open"
 kind = "stand"
 area = Rect2i(34, 9, 2, 1)
-condition = "quest:sq_rogue_blueprint>=2,!red_night"
+condition = "quest:sq_rogue_blueprint>=2,!red_night,!dial:test_shutter=1"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

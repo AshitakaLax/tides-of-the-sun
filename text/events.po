@@ -1829,6 +1829,9 @@ msgid "blueprint_done.14"
 msgstr "...That'd get her over a sandbar. Dario would've sold his boots for that."
 
 msgid "blueprint_done.15"
+msgstr "There is a button here for the shutter. It is labeled \"Up\"."
+
+msgid "blueprint_done.16"
 msgstr "The *Sky-Thruster* lets the Windrunner hop over dry sandbars. Wherever one lies in the way, there is now a way across."
 
 msgid "causeway_stop_west.1"

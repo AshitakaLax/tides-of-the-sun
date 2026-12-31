@@ -94,7 +94,7 @@ func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String)
 				check(Content.character(word).expressions.has(step[2]), "%s%s has no mood '%s'" % [at, word, step[2]])
 			else:
 				check(step[2] == "-", "%s%s has no moods" % [at, word])
-				check(word == "-" or CastArt.name_of(word) != "speaker." + word, at + word + " has no name")
+				check(word == "-" or CastArt.name_of(word) != "speaker." + CastArt.kind_of(word), at + word + " has no name")
 		"if":
 			check(Conditions.problems(word).is_empty(), at + "condition " + word)
 			check(labels.has(step[2]), at + "label " + step[2])

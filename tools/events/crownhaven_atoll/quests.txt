@@ -286,7 +286,7 @@ if quest:sq_kings_lost_shanty=3
   place corin 50 4 down
   place sophie 51 4 down
   place champ 53 4 left
-  camera 47 10 0.1
+  camera 47 9 0.1
   fade in 1.4
   say - - *The stones have turned the color of honey, and the sea has turned the color of the stones. The band has gone home for its supper. There is nobody here.*
   say - - *There are seven people behind the hedge. Two of them are dogs.*
@@ -612,6 +612,7 @@ on call
   walk hover_cart 43 13 120
   say npc_pim_hartley-3 - It started! It *started!* I said please!
   walk caelen 38 11 60
+  turn test_shutter 1
   sound pillar_fall
   shake 0.5
   say - - *He steps out from under it, and the shutter comes down behind him with a crash that wakes Dean Abernathy. Caelen says sorry to it.*
@@ -624,6 +625,9 @@ on call
   say corin crooked_grin On a *ship*. Up. A ship.
   wait 0.6
   say corin neutral ...That'd get her over a sandbar. Dario would've sold his boots for that.
+  turn test_shutter 0
+  sound shutter
+  say jen neutral There is a button here for the shutter. It is labeled "Up".
   tell The *Sky-Thruster* lets the Windrunner hop over dry sandbars. Wherever one lies in the way, there is now a way across.
   gather
   camera_home 0.6

@@ -87,8 +87,9 @@ stand dome_vault 35 9 6 1 dome_vault:dark if=red_night
 // The door of the vault lies on the dome, and stands beside the way in when it is open.
 prop test_vault_door 37 9 2 1 vault_door:shut if=!quest:sq_rogue_blueprint>=2
 prop test_vault_door 37 9 2 1 vault_door:shut if=quest:sq_rogue_blueprint>=2,red_night
+prop test_vault_door 37 9 2 1 vault_door:shut if=quest:sq_rogue_blueprint>=2,!red_night,dial:test_shutter=1
 look keypad 39 9 2 1
-stand test_vault_door_open 34 9 2 1 vault_door:unlocked if=quest:sq_rogue_blueprint>=2,!red_night
+stand test_vault_door_open 34 9 2 1 vault_door:unlocked if=quest:sq_rogue_blueprint>=2,!red_night,!dial:test_shutter=1
 stand dome_lab 37 19 6 1 dome_lab:dark if=!core_crownhaven_awake
 stand dome_lab 37 19 6 1 dome_lab:lit if=core_crownhaven_awake,!red_night
 stand dome_lab 37 19 6 1 dome_lab:dark if=red_night
