@@ -3,7 +3,7 @@ music mus_crownhaven_glass
 music_when - red_night
 dark_when red_night
 // Switch this on when the sound is there:
-//footsteps purse_step red_night,!corin_met_varek
+footsteps purse_step red_night,!corin_met_varek
 
 ground
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

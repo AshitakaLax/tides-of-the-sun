@@ -8,8 +8,12 @@ from __future__ import annotations
 from dataclasses import replace
 from fractions import Fraction
 
-from motifs import (CORIN_HOOK, CORIN_LEAN, DOG_TUNE_A, DOG_TUNE_B, HOME, HOME_RETURN, KATE_HOOK, KATE_TUNE,
-                    MISTWOOD_TUNE, PORT_BRASS_TUNE, SHIELD, TESSA_TUNE, VERBENA_CHORDS, VERBENA_TUNE)
+from motifs import (CALL_CHORDS, CORIN_HOOK, CORIN_LEAN, CROWNHAVEN_BASS, CROWNHAVEN_BASS_B, CROWNHAVEN_BASS_C,
+                    CROWNHAVEN_CHORDS_B, CROWNHAVEN_CHORDS_C, CROWNHAVEN_COUNTER, CROWNHAVEN_COUNTER_B, CROWNHAVEN_COUNTER_C,
+                    CROWNHAVEN_TUNE, CROWNHAVEN_TUNE_B, CROWNHAVEN_TUNE_C, DOG_TUNE_A, DOG_TUNE_B, HOME, HOME_RETURN,
+                    JEN_ANSWER, JEN_TUNE, KATE_HOOK, KATE_TUNE, KINGS_REFRAIN, KINGS_VERSE, LEVI_CALL, LEVI_TUNE,
+                    MISTWOOD_TUNE, PORT_BRASS_TUNE, SHIELD, TESSA_TUNE, VAREK_BASS, VAREK_BASS_2, VERBENA_CHORDS,
+                    VERBENA_TUNE)
 from score import Channel, Chord, Note, Song, tune
 
 SCALE = {0, 2, 4, 5, 7, 9, 11}
@@ -238,6 +242,120 @@ def _mistwood_faults(songs: dict[str, Song]) -> list[str]:
     return out
 
 
+def side_by_side(song: Song, voices: tuple[str, ...]) -> list[str]:
+    """Where two voices move together from fifth to fifth or from octave to octave, and so become one."""
+    out, beats = [], sorted({n.start for v in voices for n in song.notes[v]})
+    for i, one in enumerate(voices):
+        for two in voices[i + 1:]:
+            before = None
+            for at in beats:
+                a, b = _sings(song.notes[one], at), _sings(song.notes[two], at)
+                now = (a.pitch, b.pitch) if a and b else None
+                if now and before and before[0] != now[0] and before[1] != now[1] and (now[0] - now[1]) % 12 in (0, 7) \
+                        and (now[0] - now[1]) % 12 == (before[0] - before[1]) % 12:
+                    out.append(f"{song.name}: {one} and {two}, {_place(song, at)}: {named(now[0])} with {named(now[1])}")
+                before = now
+    return out
+
+
+def _crownhaven_faults(songs: dict[str, Song]) -> list[str]:
+    out = []
+    stone, glass, both = songs["mus_crownhaven_stone"], songs["mus_crownhaven_glass"], songs["mus_crownhaven"]
+
+    # The three voices of the island are written once. They do not clash and never melt into one
+    for part, harmony, lines in (("A", VERBENA_CHORDS, (CROWNHAVEN_TUNE, CROWNHAVEN_COUNTER, CROWNHAVEN_BASS)),
+                                 ("B", CROWNHAVEN_CHORDS_B, (CROWNHAVEN_TUNE_B, CROWNHAVEN_COUNTER_B, CROWNHAVEN_BASS_B)),
+                                 ("C", CROWNHAVEN_CHORDS_C, (CROWNHAVEN_TUNE_C, CROWNHAVEN_COUNTER_C, CROWNHAVEN_BASS_C))):
+        trio = Song(f"Crownhaven, part {part}", 88, 0, "C", "8", {
+            "tune": Channel("cornet", 0, melodic=True), "counter": Channel("euphonium", 0, melodic=True), "bass": Channel("tuba", 0)})
+        trio.add(harmony, tune=tune(lines[0]), counter=tune(lines[1]), bass=tune(lines[2]))
+        out += [f"motif: {fault}" for fault in faults(trio)[0] + side_by_side(trio, ("tune", "counter", "bass"))]
+
+    # Two dresses of one melody: the same key, speed, length and chords, so they fit on top of each other
+    whole = list((tune(CROWNHAVEN_TUNE)).notes)
+    for song, channel in ((stone, "cornet"), (glass, "glass")):
+        if _shape(_opening(song, channel, len(whole), song.intro)) != _shape(whole):
+            out.append(f"motif: {song.name} does not open with its tune")
+    if (stone.bpm, stone.key, stone.length, stone.intro) != (glass.bpm, glass.key, glass.length, glass.intro) \
+            or [(c.start, c.tones) for c in stone.harmony] != [(c.start, c.tones) for c in glass.harmony] \
+            or (stone.bpm, stone.key) != (both.bpm, both.key):
+        out.append("motif: the two cities do not play together")
+    pile = Song("both cities at once", stone.bpm, 0, "C", "", {**{f"stone {k}": c for k, c in stone.channels.items()},
+                                                             **{f"glass {k}": c for k, c in glass.channels.items()}},
+                notes={**{f"stone {k}": n for k, n in stone.notes.items()}, **{f"glass {k}": n for k, n in glass.notes.items()}},
+                harmony=stone.harmony, length=stone.length, intro=stone.intro)
+    out += [f"motif: {fault}" for fault in faults(pile)[0]]
+    # On the bridge the tune goes from hand to hand and nothing of it is lost
+    turns = sorted((n for v in ("cornet", "glass") for n in both.notes[v] if both.intro <= n.start < both.intro + 32),
+                   key=lambda n: n.start)
+    if [(n.start - both.intro, n.length, n.pitch % 12) for n in turns] != [(n.start, n.length, n.pitch % 12) for n in whole]:
+        out.append("motif: mus_crownhaven loses a note of the tune between the two cities")
+
+    # In b26 the tunes of the islands sound together
+    four = Song("the tunes of four islands", 100, 0, "C", "8", {
+        "pan": Channel("steel_pan", 0, melodic=True), "trumpet": Channel("trumpet", 0, melodic=True),
+        "flute": Channel("flute", 0, melodic=True), "glass": Channel("glass_harmonica", 0, melodic=True)})
+    four.add(VERBENA_CHORDS, pan=tune(VERBENA_TUNE), trumpet=tune(PORT_BRASS_TUNE), flute=tune(MISTWOOD_TUNE),
+             glass=tune(CROWNHAVEN_TUNE))
+    out += [f"motif: {fault}" for fault in faults(four)[0]]
+    return out + _two_hearts_faults(songs) + _kings_faults(songs)
+
+
+def _two_hearts_faults(songs: dict[str, Song]) -> list[str]:
+    """Levi calls and Jen answers. Neither is a whole sentence alone, and together they are."""
+    out = []
+    levi, jen = songs["mus_theme_levi"], songs["mus_theme_jen"]
+    call, answer = list(tune(LEVI_CALL).notes), list(tune(JEN_ANSWER).notes)
+    pair = Song("Levi and Jen", 100, 0, "C", "4", {
+        "levi": Channel("solo_fiddle", 0, melodic=True), "jen": Channel("harp", 0, melodic=True)})
+    pair.add(CALL_CHORDS, levi=tune(LEVI_CALL), jen=tune(JEN_ANSWER))
+    out += [f"motif: {fault}" for fault in faults(pair)[0]]
+    phrase = call + answer
+    if any(a.start + a.length != b.start for a, b in zip(phrase, phrase[1:])):
+        out.append("motif: Jen does not begin where Levi ends")
+    if call[-1].pitch % 12 == 0 or answer[-1].pitch % 12 != 0:
+        out.append("motif: the phrase of Levi and Jen does not come home with her")
+    if _shape(_opening(levi, "fiddle", len(call), levi.intro)) != _shape(call) \
+            or _shape(_opening(levi, "fiddle", len(tune(LEVI_TUNE).notes), levi.intro)) != _shape(list(tune(LEVI_TUNE).notes)):
+        out.append("motif: mus_theme_levi does not open with his call")
+    if _shape(_opening(jen, "bells", len(answer), jen.intro)) != _shape(answer) \
+            or _shape(_opening(jen, "bells", len(tune(JEN_TUNE).notes), jen.intro)) != _shape(list(tune(JEN_TUNE).notes)):
+        out.append("motif: mus_theme_jen does not open with her answer")
+    # When she thinks she is alone, his call is in her left hand, and her answer follows it without a gap
+    alone = jen.intro + 16 * 4
+    left = [n for n in jen.notes["harp_left"] if alone <= n.start < alone + 6]
+    right = [n for n in jen.notes["bells"] if alone <= n.start < alone + 16]
+    if _shape(left) != _shape(call) or _shape(right) != _shape(answer) or right[0].start != left[-1].start + left[-1].length:
+        out.append("motif: Jen does not hum Levi's call")
+    return out
+
+
+def _kings_faults(songs: dict[str, Song]) -> list[str]:
+    out = []
+    wax, band, varek = songs["mus_kings_shanty"], songs["mus_kings_shanty_band"], songs["mus_theme_varek"]
+    refrain, verse = list(tune(KINGS_REFRAIN, 3).notes), list(tune(KINGS_VERSE, 3).notes)
+    for song, channel in ((wax, "king"), (band, "cornet")):
+        if _shape(_opening(song, channel, len(refrain), song.intro)) != _shape(refrain):
+            out.append(f"motif: {song.name} does not open with the refrain")
+        if _shape(_opening(song, channel, len(verse), song.intro + 24)) != _shape(verse):
+            out.append(f"motif: {song.name} loses the verse")
+    if band.bpm < wax.bpm * 1.5:
+        out.append("motif: the palace band is not too fast")
+    # The son has his call from his father: the same six notes in the same order
+    if [n.pitch for n in refrain][:6] != [n.pitch for n in tune(LEVI_CALL).notes]:
+        out.append("motif: Levi's call is not in the King's shanty")
+
+    # Varek: a bass line, everybody on the same note, and nothing above it
+    line = {(n.start, n.length): n.pitch % 12 for n in (tune(VAREK_BASS) + tune(VAREK_BASS_2)).notes}
+    for name, notes in varek.notes.items():
+        for n in notes:
+            if line.get((n.start, n.length)) != n.pitch % 12 or n.pitch >= 57:
+                out.append(f"motif: mus_theme_varek, {name}, {_place(varek, n.start)}: {named(n.pitch)} is not his bass line")
+    if {k[0] for k in line} != {n.start for n in varek.notes["cellos"]}:
+        out.append("motif: mus_theme_varek loses a note of his bass line")
+    return out
+
+
 def motif_faults(songs: dict[str, Song]) -> list[str]:
     home, shield = list(tune(HOME + " -:2.5").notes), list(tune(SHIELD + ":4").notes)
     out = []
@@ -279,4 +397,4 @@ def motif_faults(songs: dict[str, Song]) -> list[str]:
     same("mus_theme_dogs_slow lost its tune", _opening(slow, "bass_tune", len(both)), both)
     if slow.bpm >= quick.bpm * 0.75:
         out.append("motif: the slow dogs are not slow")
-    return out + _port_brass_faults(songs) + _mistwood_faults(songs)
+    return out + _port_brass_faults(songs) + _mistwood_faults(songs) + _crownhaven_faults(songs)

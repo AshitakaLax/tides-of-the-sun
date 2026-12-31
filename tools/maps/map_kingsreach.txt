@@ -1,7 +1,7 @@
 // Kingsreach: four terraces from the harbor gate up to the palace. story/islands/villages/kingsreach.md section 2.
 family kingsreach verbena_cay
 music mus_crownhaven_stone
-//music_when mus_kings_shanty_band sq_kings_lost_shanty_done
+music_when mus_kings_shanty_band sq_kings_lost_shanty_done
 weather petals
 
 ground
