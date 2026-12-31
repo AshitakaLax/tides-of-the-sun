@@ -327,12 +327,272 @@ def zip_hook(size: str, i: int) -> np.ndarray:
     return out
 
 
+# The diving bell -----------------------------------------------------------------------------------
+# Older than anybody on the rafts, dented by every rock of the shelf, and polished once a week all the same.
+
+HALF_BELL, CROWN, RIM = 17.0, 12, 56  # half its width, the top of the dome, and the lower rim
+DOOR = (17, 30, 14, 26)  # x, y, width and height of the opening
+
+
+def bell_half(y: np.ndarray) -> np.ndarray:
+    """Half the width of the bell at a height: a round dome, straight flanks, and a rim that flares."""
+    up = np.clip((CROWN + 16 - y) / 16.0, 0, 1)
+    return np.where(y < CROWN + 16, HALF_BELL * np.sqrt(1 - up * up), np.where(y < RIM - 6, HALF_BELL, HALF_BELL + 1.5))
+
+
+def bell_body(f: Rig) -> np.ndarray:
+    xx, yy = field(f)
+    b, blue = RAMP["brass"], RAMP["star_deep"]
+    t = (xx + 0.5 - 24) / np.maximum(bell_half(yy + 0.5), 0.5)
+    body = (np.abs(t) <= 1) & (yy >= CROWN) & (yy < RIM)
+    img = pixel.new(48, 64)
+    for edge, shade in ((-1.0, b[2]), (-0.84, b[3]), (-0.42, b[2]), (0.18, mix(b[2], b[1], 0.5)), (0.52, b[1]), (0.86, mix(b[1], b[0], 0.45))):
+        pixel.paint(img, body & (t >= edge), shade)
+    pixel.paint(img, body & (t > -0.68) & (t < -0.54) & (yy > CROWN + 5) & (yy < 44), b[4])
+    # Bands with rivets, bent a little because one looks down on them.
+    for y in (29, RIM - 7):
+        bent = y + np.round(1.6 * (1 - t * t)).astype(int)
+        band = body & (yy >= bent) & (yy < bent + 3)
+        pixel.paint(img, band, b[2])
+        pixel.paint(img, band & (yy == bent) & (t < 0.5), b[3])
+        pixel.paint(img, body & (yy == bent + 3), b[0])
+        pixel.paint(img, band & (yy == bent + 1) & (xx % 4 == 1), b[4])
+        pixel.paint(img, band & (yy == bent + 2) & (xx % 4 == 1), b[1])
+    # A ring of blue enamel under the crown, mostly worn off.
+    bent = 20 + np.round(1.4 * (1 - t * t)).astype(int)
+    ring = body & (yy >= bent) & (yy < bent + 2) & ((xx * 7 + yy * 3) % 11 > 1)
+    pixel.paint(img, ring, blue[3])
+    pixel.paint(img, ring & (t > 0.3), blue[2])
+    # Dents: a dark dip with a bright lower lip.
+    pixel.grid(img, 34, 38, ".dd.\ndddb\n.bb.", {"d": b[0], "b": b[2]})
+    pixel.grid(img, 30, 15, "dd..\n.ddb\n..b.", {"d": b[1], "b": b[3]})
+    pixel.grid(img, 9, 43, "dd.\n.db", {"d": b[1], "b": b[4]})
+    # A plate somebody has riveted over the worst of them.
+    pixel.grid(img, 8, 35, "Lllll\nlxlxd\nlllld\nlxlxd\nldddd", {"L": b[4], "l": b[3], "x": b[0], "d": b[1]})
+    return f.layer(img)
+
+
+def bell_lamp(f: Rig, lit: bool, i: int) -> tuple[np.ndarray, np.ndarray]:
+    """The lamp on its bracket beside the crown, and what of it shines."""
+    b, dull, a = RAMP["brass"], RAMP["star_deep"], RAMP["amber"]
+    img, light = pixel.new(48, 64), pixel.new(48, 64)
+    pixel.grid(img, 9, 18, "xx...\n.xxx.\n...xx", {"x": RAMP["relay_iron"][2]})
+    glass = {"g": a[3], "G": a[4], "d": a[2]} if lit else {"g": dull[3], "G": dull[4], "d": dull[2]}
+    pixel.grid(img, 4, 13, "..k..\n.kkk.\nmgGgm\nmGGgm\nmgggm\nmddgm\n.kkk.", glass | {"k": b[1], "m": b[2]})
+    if lit:
+        pixel.grid(light, 5, 15, "gGg\nGGg\nggg\nddg", glass)
+        small = ((-3, -2), (3, -2), (-3, 2), (3, 2), (0, -5), (-4, 0))
+        for x, y in (((-3, 0), (0, -5)), small, ((-4, 0), (4, 0), (-3, -3), (3, -3), (-3, 3), (3, 3), (0, -6), (-5, 0)), small)[i]:
+            pixel.put(light, 6 + x, 17 + y, a[3] if abs(x) < 4 else a[2])
+    return f.layer(img), light
+
+
+def bell_window(cx: int, cy: int, i: int) -> np.ndarray:
+    """Lamplight behind round glass."""
+    f = Rig(48, 64)
+    xx, yy = field(f)
+    a = RAMP["amber"]
+    glass = steady.hypot(xx - cx, yy - cy) < 3.3
+    img = pixel.new(48, 64)
+    pixel.paint(img, glass, a[2])
+    pixel.paint(img, glass & (steady.hypot(xx - cx + 0.8, yy - cy + 0.8) < (2.4, 2.7, 3.0, 2.7)[i]), a[3])
+    pixel.paint(img, steady.hypot(xx - cx + 1, yy - cy + 1) < 1.3, a[4])
+    return img
+
+
+def bell_room(f: Rig, arch: np.ndarray, i: int) -> tuple[np.ndarray, np.ndarray]:
+    """What one sees through the open door: a bench, a coil of hose on a peg, and a small lantern under the roof."""
+    x, y, w, h = DOOR
+    xx, yy = field(f)
+    b, wood, oak, a, night = RAMP["brass"], RAMP["star_driftwood"], RAMP["wood"], RAMP["amber"], RAMP["star_deep"]
+    room, light = pixel.new(48, 64), pixel.new(48, 64)
+    warm = steady.hypot((xx + 0.5 - x - w / 2) * 0.9, (yy + 0.5 - y - 6) * 0.62)
+    pixel.paint(room, arch, mix(oak[0], night[0], 0.35))
+    pixel.paint(room, arch & (warm < 9 + i % 2), mix(oak[1], oak[0], 0.35))
+    pixel.paint(room, arch & (warm < 6 + i % 2), mix(oak[1], oak[2], 0.45))
+    pixel.paint(room, arch & (warm < 3.4 + i % 2), mix(oak[2], a[3], 0.4))
+    pixel.paint(room, arch & (yy == y + 17), wood[3])
+    pixel.paint(room, arch & (yy == y + 18), wood[1])
+    pixel.paint(room, arch & ((xx == x + 2) | (xx == x + w - 3)) & (yy > y + 18) & (yy < y + 23), wood[1])
+    pixel.paint(room, arch & (yy >= y + 23), wood[2])
+    pixel.paint(room, arch & (yy == y + 23), wood[1])
+    pixel.paint(room, arch & (yy == y + h - 1), wood[3])
+    pixel.grid(room, x + 9, y + 10, ".hh.\nh..h\nh..h\n.hh.", {"h": RAMP["tarred_rope"][2]})
+    flame = {"y": a[3], "W": a[4], "k": b[1]}
+    pixel.grid(room, x + 5, y + 2, ".k.\nyWy\nyyy", flame)
+    pixel.grid(light, x + 5, y + 3, "yWy\nyyy", flame)
+    return room, light
+
+
+def bell_door(f: Rig, is_open: bool, i: int) -> tuple[list[np.ndarray], np.ndarray]:
+    x, y, w, h = DOOR
+    b, iron = RAMP["brass"], RAMP["relay_iron"]
+    xx, yy = field(f)
+    head = steady.hypot(xx + 0.5 - x - w / 2, (yy + 0.5 - y - 5) * 1.35) <= w / 2
+    arch = (xx >= x) & (xx < x + w) & (yy < y + h) & ((yy >= y + 5) | head)
+    rim = pixel.new(48, 64)
+    edge = pixel.grow(arch) & (yy < y + h) & ~arch
+    pixel.paint(rim, edge, b[3])
+    pixel.paint(rim, edge & (xx > x + w - 1), b[1])
+    if is_open:
+        room, light = bell_room(f, arch, i)
+        # The leaf stands open to the right, and one sees it nearly from the side.
+        leaf = f.tone((xx >= x + w + 1) & (xx < x + w + 6) & (yy >= y + 2) & (yy < y + h + 1), b)
+        for hinge in (y + 6, y + 21):
+            pixel.rect(leaf, x + w, hinge, 3, 2, iron[3])
+        pixel.grid(leaf, x + w + 2, y + 9, ".g.\nggg\nggg\nggg\n.g.", {"g": RAMP["star_deep"][3]})
+        return [f.layer(rim), room, f.layer(leaf)], light
+    leaf = f.tone(arch, b)
+    for rx, ry in ((2, 6), (11, 6), (2, 16), (11, 16), (2, 23), (11, 23)):
+        pixel.put(leaf, x + rx, y + ry, b[4])
+        pixel.put(leaf, x + rx, y + ry + 1, b[0])
+    cx, cy = x + 7, y + 9
+    far = steady.hypot(xx - cx, yy - cy)
+    ring = pixel.new(48, 64)
+    pixel.paint(ring, far < 4.7, b[2])
+    pixel.paint(ring, (far < 4.7) & (xx + yy < cx + cy - 1), b[4])
+    pixel.paint(ring, (far < 4.7) & (xx + yy > cx + cy + 2), b[1])
+    light = bell_window(cx, cy, i)
+    pixel.over(ring, light)
+    wheel = f.grid(".xxx.\nx.x.x\nxxoxx\nx.x.x\n.xxx.", {"x": iron[3], "o": b[4]}, x + 5, y + 18)
+    return [f.layer(rim), f.layer(leaf), f.layer(ring), wheel], light
+
+
+def bell_cable(f: Rig, dx: int, low: int) -> np.ndarray:
+    r = RAMP["tarred_rope"]
+    img = pixel.new(48, 64)
+    for y in range(low):
+        x = 23 + round(dx * y / low)
+        pixel.put(img, x, y, r[3] if y % 3 else r[1])
+        pixel.put(img, x + 1, y, r[2] if y % 3 else r[1])
+    return f.layer(img)
+
+
+def bubbles(i: int) -> np.ndarray:
+    """Used air out of the crown. In four frames every bubble rises to where the next one began."""
+    img = pixel.new(48, 64)
+    g = RAMP["star_glow"]
+    for x, y, size in ((33, 14, 1), (35, 10, 2), (33, 6, 2), (36, 2, 3), (15, 11, 1), (13, 7, 2), (15, 3, 2)):
+        y -= i
+        x += (0, 1, 0, -1)[(i + y) % 4]
+        shape = {1: "b", 2: "ab\nbc", 3: ".aa.\na..b\nb..b\n.bb."}[size]
+        pixel.grid(img, x, y, shape, {"a": g[4], "b": g[3], "c": g[2]})
+    return img
+
+
+def sea_floor(img: np.ndarray) -> None:
+    """Sand that has come up around the weights."""
+    sand, water = RAMP["star_sand"], RAMP["star_lagoon"][1]
+    for x in range(4, 45):
+        top = 61 - (x % 7 in (2, 3, 4)) - (8 <= x < 13 or 33 <= x < 40)
+        for y in range(top, 63 if 6 < x < 42 else 62):
+            pixel.put(img, x, y, mix(sand[2], water, 0.45) if y == top else mix(sand[1], water, 0.5))
+
+
+def diving_bell(state: str, i: int) -> tuple[np.ndarray, np.ndarray]:
+    """The picture, and only what shines of it."""
+    f = Rig(48, 64)
+    iron = RAMP["relay_iron"]
+    dx = (0, 1, 0, -1)[i] if state == "closed" else 0
+    dy = {"open": (0, 0, 1, 1)[i], "closed": 0, "deep": 2}[state]
+    # The rope is spliced to a ring on the crown.
+    eye = f.grid("..mm..\n.m..m.\n.m..m.\n..mm..\n.nnnn.\nnnnnnn", {"m": iron[3], "n": iron[2]}, 21, 6)
+    # Iron weights around the rim take her down.
+    feet = pixel.new(48, 64)
+    for x in (7, 14, 21, 28, 35):
+        pixel.rect(feet, x, RIM - 1, 6, 4, iron[2])
+        pixel.rect(feet, x, RIM - 1, 6, 1, iron[3])
+        pixel.rect(feet, x + 5, RIM, 1, 3, iron[1])
+    lamp, shine = bell_lamp(f, state != "open", i)
+    door, lights = bell_door(f, state == "open", i)
+    pixel.over(lights, shine)
+    parts = [pixel.move(part, dx, dy) for part in (eye, f.layer(feet), bell_body(f), lamp, *door)]
+    out = pixel.stack([bell_cable(f, dx, 9 + dy), *parts], LINE)
+    if state == "deep":
+        sea_floor(out)
+        rising = bubbles(i)
+        rising[out[..., 3] > 0] = 0
+        pixel.over(out, rising)
+    return out, pixel.move(lights, dx, dy)
+
+
+# Its winch -----------------------------------------------------------------------------------------
+# A drum between two posts, a crank for two, and a brass tube to talk into: whoever is below hears it all.
+
+def bell_winch(turn: int, i: int) -> np.ndarray:
+    """`turn` is a quarter of the crank. While it stands still, only a glint runs over the horn."""
+    f = Rig(48, 48)
+    xx, yy = field(f)
+    wood, oak, rope, iron, b = RAMP["star_driftwood"], RAMP["wood"], RAMP["tarred_rope"], RAMP["relay_iron"], RAMP["brass"]
+    axle = 24
+    layers = []
+
+    def bar(x: int, y: int, w: int, h: int, r: list[str]) -> np.ndarray:
+        img = pixel.new(48, 48)
+        pixel.rect(img, x, y, w, h, r[2])
+        pixel.rect(img, x, y, w if w > h else 1, h if h > w else 1, r[3])
+        if w > h:
+            pixel.rect(img, x, y + h - 1, w, 1, r[1])
+        else:
+            pixel.rect(img, x + w - 1, y, 1, h, r[1])
+        return img
+
+    for y, x0, x1 in ((39, 8, 41), (43, 6, 43)):
+        skid = bar(x0, y, x1 - x0, 4, wood)
+        for x in range(x0 + 5, x1 - 4, 9):
+            pixel.rect(skid, x, y + 2, 4, 1, wood[1])
+        layers.append(f.layer(skid))
+    reach = (-9, -1, 8, 1)[turn]
+    top = min(axle, axle + reach)
+    crank = [f.layer(bar(39, top - 1, 2, abs(reach) + 3, iron)), f.layer(bar(41, axle + reach - 1, 6, 3, oak))]
+    if turn == 3:
+        layers += crank
+    # The drum with its rope.
+    drum = pixel.new(48, 48)
+    inside = (xx >= 14) & (xx < 33) & (yy >= 16) & (yy < 33)
+    lay = (xx * 2 + yy + turn * 2) % 8
+    pixel.paint(drum, inside, rope[3])
+    pixel.paint(drum, inside & (yy < 21), rope[4])
+    pixel.paint(drum, inside & (yy > 27), rope[2])
+    pixel.paint(drum, inside & (lay < 2), rope[2])
+    pixel.paint(drum, inside & (lay < 2) & (yy > 27), rope[1])
+    layers.append(f.layer(drum))
+    for x in (12, 32):
+        flange = bar(x, 13, 3, 23, b)
+        for k in range(4):  # studs on the rim pass by
+            pixel.rect(flange, x + 1, 14 + (k * 6 + turn * 3 // 2) % 21, 1, 2, b[4])
+        layers.append(f.layer(flange))
+    # The rope runs down through a block on the skid.
+    fall = bar(22, 31, 2, 9, rope)
+    pixel.paint(fall, (fall[..., 3] > 0) & ((yy + turn) % 3 == 0), rope[0])
+    layers.append(f.layer(fall))
+    layers.append(f.grid(".mmmm.\nmmnnmm\nmnoonm\nmmnnmm", {"m": iron[2], "n": iron[3], "o": iron[0]}, 20, 38))
+    for x in (8, 35):
+        post = bar(x, 11, 4, 31, wood)
+        for y in (16, 34):
+            pixel.rect(post, x + 1, y, 2, 1, wood[1])
+        layers.append(f.layer(post))
+        layers.append(f.grid("mmmmmm\nmnnnnm\nmnoonm\nmnoonm\nmnnnnm\nmmmmmm", {"m": iron[2], "n": iron[3], "o": b[3]}, x - 1, axle - 3))
+    if turn != 3:
+        layers += crank
+    # The speaking tube.
+    layers.append(f.limb([(4, 44), (4, 18), (4.5, 13), (6, 10.5)], [3, 3, 3, 3.4], "brass"))
+    horn = f.grid("..LLLL..\n.LbbbbB.\nLbkkkkbB\nLbkkkkbB\nLbkkkbbB\n.BbbbbB.\n..BBBB..", {"L": b[4], "b": b[3], "B": b[1], "k": b[0]}, 3, 3)
+    pixel.put(horn, *((5, 3), (7, 3), (9, 4), (10, 6))[i], "#ffffff")
+    layers.append(horn)
+    return pixel.stack(layers, LINE)
+
+
 def main() -> None:
     save("sky_lantern", {color: [sky_lantern(color, i) for i in range(4)] for color in PAPER}, glow=True)
     save("neon_bottle", {"buried": [buried(i) for i in range(4)]} | {scent: [bottle(scent, i) for i in range(4)] for scent in SCENTS}, glow=True)
     save("gull", {size: [gull(size, i) for i in range(4)] for size in ("far", "nearer", "near")})
     save("guide_birds", {"fly": [guide_bird(i) for i in range(4)]})
     save("zip_hook", {size: [zip_hook(size, i) for i in range(2)] for size in HOOKS})
+    bell = {state: [diving_bell(state, i) for i in range(4)] for state in ("open", "closed", "deep")}
+    save("diving_bell", {state: [picture for picture, _ in row] for state, row in bell.items()})
+    save("diving_bell_lights", {state: [light for _, light in row] for state, row in bell.items()}, glow=True)
+    save("bell_winch", {"still": [bell_winch(0, i) for i in range(4)], "turning": [bell_winch(i, 0) for i in range(4)]})
 
 
 if __name__ == "__main__":
