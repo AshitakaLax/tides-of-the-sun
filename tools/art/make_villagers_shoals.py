@@ -1205,7 +1205,7 @@ IRONBOUND = Person(
 ...ghhhghhhhi...
 ...ghhhghhhhi...
 """},
-    ink=ink({"1": palette.mix(RAMP["varek_red"][2], RAMP["varek_red"][1], 0.35), "2": RAMP["varek_red"][1], "j": palette.mix(RAMP["varek_red"][0], RAMP["varek_red"][1], 0.5)}, hair="hair_dark", main="boat_cloak", second="varek_red", leather="iron_far", metal="crown_brass"),
+    ink=ink({"1": RAMP["varek_red"][2], "2": RAMP["varek_red"][1], "j": palette.mix(RAMP["varek_red"][0], RAMP["varek_red"][1], 0.5)}, hair="hair_dark", main="boat_cloak", second="varek_red", leather="iron_far", metal="crown_brass"),
     legs=HEM, head_y=1, body_y=11, bob=SWAY)
 
 
