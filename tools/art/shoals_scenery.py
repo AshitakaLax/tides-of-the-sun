@@ -21,7 +21,6 @@ NIGHT, HAZE, STAR, MIRROR, BAR, TIMBER, MAST = (RAMP[n] for n in (
     "shoals_night", "shoals_haze", "shoals_star", "shoals_mirror", "shoals_bar", "night_timber", "night_mast"))
 GLOW, PULLEY, PEARL, CORAL = (RAMP[n] for n in ("star_glow", "pulley_red", "pearl_shell", "star_coral"))
 PAPERS = {kind: RAMP["paper_" + kind] for kind in ("gold", "pink", "blue", "violet", "green", "red")}
-PASTELS = ("pink", "blue", "violet", "green")
 # The color of the air around a lamp. Gold over a blue night would turn grey, so it leans toward red.
 AIR = {"gold": "#ff9f6b", "pink": "#ff8fb4", "blue": "#8fc4ff", "violet": "#b59cff", "green": "#7fe6c4", "red": "#c8202f"}
 CHECK = (XX + YY) % 2 == 0

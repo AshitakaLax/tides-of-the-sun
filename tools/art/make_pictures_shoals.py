@@ -24,7 +24,7 @@ from make_pictures_crownhaven import foredeck, heavy_cloud
 from mistwood_scenery import PAPER, hang, rope, solid, wash
 from scenery import H, W, bands
 from undertow_well import smooth
-from shoals_scenery import (AIR, ALL, CHECK, GLOW, HAZE, MAST, MIRROR, NIGHT, PAPERS, RAMP, STAR, TIMBER, few_colors, far_driftlight, garland, glow, graded, lantern, mast,
+from shoals_scenery import (AIR, GLOW, HAZE, MAST, MIRROR, NIGHT, PAPERS, RAMP, STAR, TIMBER, few_colors, far_driftlight, garland, glow, graded, lantern, mast,
                             mirror, mix, prism_lamp, ripples, round_lantern, sail_roof, shine, spark, stars, steps)
 
 DUSK, DAWN, RED = RAMP["shoals_dusk"], RAMP["pier_dawn"], RAMP["red_dark"]
@@ -511,7 +511,7 @@ def reefs_below(img: np.ndarray, rng: np.random.Generator, line: int) -> None:
     bands(img, [HAZE[1], NIGHT[5], mix(NIGHT[4], MIRROR[3], 0.5), mix(MIRROR[2], NIGHT[4], 0.2), MIRROR[2], mix(MIRROR[2], MIRROR[1], 0.5)], [0, 2, 6, 14, 34, 80], line, H)
     u, v = (XX + 0.5 - 320) / down * 2.6 + 30, 190.0 / down * 2.6 + 9
     ring = noise(rng, u, v) + 0.34 * noise(rng, u * 2.7 + 5, v * 2.7) + 0.14 * noise(rng, u * 7 + 2, v * 7)
-    ring = ring - 0.55 * np.clip(1.2 - np.abs(XX - 320) / 84.0, 0, 1) * np.clip((YY - 118) / 20.0, 0, 1)  # calm where the rider hangs
+    ring = ring - 0.95 * np.clip(1.3 - np.abs(XX - 320) / 80.0, 0, 1) * np.clip((YY - 118) / 20.0, 0, 1)  # calm where the rider hangs
     ring = ring + np.where((XX + YY * 2) % 4 == 0, 0.03, 0)
     ring = np.where(down < 22, ring - 0.5 * np.clip((22 - down) / 18.0, 0, 1), ring)  # far away it is only blue
     far = (down > 5) & (YY >= line)
