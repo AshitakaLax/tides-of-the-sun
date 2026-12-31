@@ -301,6 +301,7 @@ The `_wet` ramps are the same cloth and hair a step darker. Colors fixed by the 
 | Sophie | broad block, wide round head, short legs, tail low at the rump | solid red-brown, red bandana, brass guards, amber lights |
 | Kate | shortest and widest; a backpack as big as her body with a rolled map on top; long wavy hair to the waist; one fist up with a pointed crystal | rust-orange coat, pale gold hair, goggles with rainbow lenses, two amber crystals that dangle |
 | Levi | the biggest: broad shoulders, an anchor-hammer whose iron head stands beside his own, long coat tails, a sash that hangs from his hip | royal blue with gold edges, short beard, bronze gauntlet with cyan lights on his left arm, dark iron with a cyan cell |
+| Jen | tallest of all, narrow and upright in a long robe; an open brass ring on a staff behind her head, a thick book held out ahead, a scarf that trails behind | ivory with a violet front and teal corners, mint scarf, long dark-brown hair with three brass pins, pale cyan crystal |
 
 - `caelen_pier` is soaked: use the `_wet` ramps and a few drops. He has no charm yet.
 - `*_unlit` dogs: medallion, cuffs, sun stone and runes use the `iron` ramp. Lit ones use the glow ramp

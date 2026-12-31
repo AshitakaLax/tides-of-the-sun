@@ -436,7 +436,14 @@ LEVI: dict[str, list[str]] = {
     "sea_boot": ["#24181c", "#46312a", "#674a39", "#93704f"],
 }
 _add(LEVI)
-JEN: dict[str, list[str]] = {}
+JEN: dict[str, list[str]] = {
+    "sage_hair": ["#21151f", "#382626", "#4e362c", "#734f39", "#a98158"],  # anchor: between shade and base
+    "sage_robe": ["#625468", "#b9aba9", "#ebe3d3", "#fffaef"],  # anchor: base
+    "sage_teal": ["#10303c", "#1a525c", "#267a80", "#4fb0a8"],  # anchor: between shade and base
+    "sage_violet": ["#241b40", "#453768", "#66538f", "#927fbc"],  # anchor: between shade and base
+    "sage_scarf": ["#34706d", "#72b3a4", "#a6dcc6", "#def8e8"],  # anchor: base
+    "sage_slops": ["#1f1730", "#352a49", "#4c3e61", "#6a5a80"],
+}
 _add(JEN)
 CROWNHAVEN_PEOPLE: dict[str, list[str]] = {}
 _add(CROWNHAVEN_PEOPLE)
