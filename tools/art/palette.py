@@ -427,7 +427,14 @@ _add(CROWNHAVEN)
 
 
 # Colors that belong to one group of Crownhaven's pictures only.
-LEVI: dict[str, list[str]] = {}
+LEVI: dict[str, list[str]] = {
+    "skin_sun": ["#5f2a2c", "#b06b45", "#dd9d6c", "#f8cb9a"],  # a year at sea; anchor: base
+    "hair_sandy": ["#40291f", "#75522f", "#a97e47", "#d6ae6c", "#f5dfab"],
+    "beard": ["#43271d", "#74482a", "#9f6b36", "#c69250"],
+    "anchor_iron": ["#1f1b26", "#3c3a45", "#5e5d66", "#8f9094", "#d0d3cf"],
+    "prince_slops": ["#131731", "#22294b", "#343f69", "#54659a"],
+    "sea_boot": ["#24181c", "#46312a", "#674a39", "#93704f"],
+}
 _add(LEVI)
 JEN: dict[str, list[str]] = {}
 _add(JEN)
