@@ -151,3 +151,47 @@ VAREK_CHORDS = "Am | Am7/G | F | C/E | Dm | Am/C | E7/B | E7"
 VAREK_BASS = """A2:3 -:1 | G2:3 -:1 | F2:2 G2:1 A2:1 | E2:3 -:1 | D3:3 -:1 | C3:3 -:1 | B2:2 C3:1 A2:1 | G#2:3 -:1"""
 VAREK_CHORDS_2 = "Am | Em/G | F | C/E | Dm7 | F | E7 | E7"
 VAREK_BASS_2 = """A2:3 -:1 | G2:3 -:1 | F2:2 A2:1 C3:1 | E3:3 -:1 | D3:2 C3:1 B2:1 | A2:2 F2:1 -:1 | E2:4 | E2:3 -:1"""
+
+# The tune of the Starlight Shoals lets a lantern go in every bar: one leap up, and then it floats down by
+# steps. The first three leaps begin on E, F and G, each a step higher. The leading note B is held at the end
+# of the first half and never finds its C. The tune ends on E, because nobody wants this evening to be over. It
+# fits over VERBENA_CHORDS and, an octave higher on a music box, beside the tunes of the other islands, as b26
+# needs.
+STARLIGHT_LANTERN = "E5:1 B5:.5 A5:.5 G5:2"
+STARLIGHT_TUNE = f"""{STARLIGHT_LANTERN} | F5:1 C6:.5 B5:.5 A5:2 | G5:1 E6:.5 D6:.5 C6:2 | B5:3 -:1 |
+    A5:1 E6:.5 D6:.5 C6:1 A5:1 | F5:1 D6:.5 C6:.5 A5:2 | G5:1 B5:.5 A5:.5 G5:1 D5:1 | E5:3 -:1"""
+# Under every lantern there is one in the water, and it goes the other way: down in one leap, and then up by
+# steps. The cello plays it below the tune.
+STARLIGHT_MIRROR = """G4:1 C4:.5 D4:.5 E4:2 | A4:1 D4:.5 E4:.5 F4:2 | C5:1 E4:.5 F4:.5 G4:2 | D5:1 G4:.5 A4:.5 G4:2 |
+    C5:1 F4:.5 G4:.5 A4:1 C5:1 | A4:1 D4:.5 E4:.5 F4:1 D4:1 | E4:1 D4:.5 C4:.5 B3:1 G3:1 | C4:3 -:1"""
+# The second part belongs to the cello. It is the picture in the water alone, and where the tune climbed from
+# bar to bar, this one goes down. Then the cello takes heart.
+STARLIGHT_CHORDS_B = "F | Em | Dm7 | C | F | C/E Am | D7 | Gsus4 G"
+STARLIGHT_TUNE_B = """C5:1 F4:.5 G4:.5 A4:2 | B4:1 E4:.5 F4:.5 G4:2 | A4:1 D4:.5 E4:.5 F4:2 | G4:1 C4:.5 D4:.5 E4:2 |
+    A4:1 F5:1.5 E5:.5 D5:1 | E5:1 C5:1 A4:2 | C5:1.5 A4:.5 F#4:1 A4:1 | G4:2 B4:1 D5:1"""
+
+# The lantern waltz is the same tune in three-four, two bars for each bar above. Whenever it could come home,
+# the harmony goes somewhere else, so `mus_lantern_night` never has an ending.
+LANTERN_CHORDS = "C | C/E | F | F | C | Am7 | G | G7 | Am | Am/G | F | Dm7 | C/G | G7 | Am | Am"
+LANTERN_TUNE = """E5:2 B5:.5 A5:.5 | G5:3 | F5:2 C6:.5 B5:.5 | A5:3 | G5:2 E6:.5 D6:.5 | C6:3 | B5:5 -:1 |
+    A5:2 E6:.5 D6:.5 | C6:2 A5:1 | F5:2 D6:.5 C6:.5 | A5:3 | G5:2 B5:.5 A5:.5 | G5:2 D5:1 | E5:3 | -:3"""
+LANTERN_CHORDS_B = "F | F | Em | Em | Dm7 | Dm7 | C | C | F | Dm7 | C/E | Am | D7 | D7 | Gsus4 | G7"
+LANTERN_TUNE_B = """C5:2 F4:.5 G4:.5 | A4:3 | B4:2 E4:.5 F4:.5 | G4:3 | A4:2 D4:.5 E4:.5 | F4:3 | G4:2 C4:.5 D4:.5 |
+    E4:3 | A4:1 F5:3 E5:1 D5:1 | E5:2 C5:1 | A4:2 B4:1 | C5:2 A4:1 | F#4:2 A4:1 | G4:3 | B4:2 D5:1"""
+# How the loop ends: eight bars of the tune once more, everybody holds their breath, and one fiddle climbs
+# sol, la, ti. In b16 the game stops the waltz on that last note.
+LANTERN_CHORDS_LAST = "C | C/E | F | F | C | Am7 | G | G7"
+LANTERN_LAST = """E5:2 B5:.5 A5:.5 | G5:3 | F5:2 C6:.5 B5:.5 | A5:3 | G5:2 E6:.5 D6:.5 | C6:3 | B5:3 |
+    G5:.5! A5:.5! B5:2!"""
+
+# THE MISSING LAST EIGHT BARS of the waltz, for `mus_lantern_waltz_finished` (milestone 8, b30). They follow
+# LANTERN_LAST without a gap. The held B finds its C on the first beat, over F, and that is not home yet. Two more
+# lanterns go up, and then all four cousins, in one tempo at last, play sol, la, ti once more, and do. Nothing
+# renders these notes in milestone 5. `theory.py` checks that they fit and that no other track gives them away.
+LANTERN_END_CHORDS = "F | Fm | C/E | Am | Dm7 | G7 | C | C"
+LANTERN_END = """C6:2 E6:.5 D6:.5 | C6:2 Ab5:1 | G5:2 E6:.5 D6:.5 | C6:2 A5:1 | F5:2 D6:.5 C6:.5 | G5:1 A5:1 B5:1 |
+    C6:3 | C6:2 -:1"""
+LANTERN_END_CONCERTINA = """A5:2 C6:.5 B5:.5 | Ab5:2 F5:1 | E5:2 C6:.5 B5:.5 | A5:2 E5:1 | D5:2 F5:.5 E5:.5 | D5:1 F5:2 |
+    E5:3 | E5:2 -:1"""
+LANTERN_END_CELLO = """A3:2 F4:1 | F4:3 | C4:2 G3:1 | A3:2 C4:1 | D4:2 A3:1 | B3:1 D4:1 G3:1 | G3:1 C4:1 E4:1 | G4:2 -:1"""
+LANTERN_END_BASS = "F2:3 | F2:2 D2:1 | E2:3 | A2:3 | D3:3 | G2:3 | C3:1 G2:1 E2:1 | C2:2 -:1"

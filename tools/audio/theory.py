@@ -11,9 +11,10 @@ from fractions import Fraction
 from motifs import (CALL_CHORDS, CORIN_HOOK, CORIN_LEAN, CROWNHAVEN_BASS, CROWNHAVEN_BASS_B, CROWNHAVEN_BASS_C,
                     CROWNHAVEN_CHORDS_B, CROWNHAVEN_CHORDS_C, CROWNHAVEN_COUNTER, CROWNHAVEN_COUNTER_B, CROWNHAVEN_COUNTER_C,
                     CROWNHAVEN_TUNE, CROWNHAVEN_TUNE_B, CROWNHAVEN_TUNE_C, DOG_TUNE_A, DOG_TUNE_B, HOME, HOME_RETURN,
-                    JEN_ANSWER, JEN_TUNE, KATE_HOOK, KATE_TUNE, KINGS_REFRAIN, KINGS_VERSE, LEVI_CALL, LEVI_TUNE,
-                    MISTWOOD_TUNE, PORT_BRASS_TUNE, SHIELD, TESSA_TUNE, VAREK_BASS, VAREK_BASS_2, VERBENA_CHORDS,
-                    VERBENA_TUNE)
+                    JEN_ANSWER, JEN_TUNE, KATE_HOOK, KATE_TUNE, KINGS_REFRAIN, KINGS_VERSE, LANTERN_END,
+                    LANTERN_END_BASS, LANTERN_END_CELLO, LANTERN_END_CHORDS, LANTERN_END_CONCERTINA, LANTERN_TUNE,
+                    LEVI_CALL, LEVI_TUNE, MISTWOOD_TUNE, PORT_BRASS_TUNE, SHIELD, STARLIGHT_LANTERN, STARLIGHT_MIRROR,
+                    STARLIGHT_TUNE, STARLIGHT_TUNE_B, TESSA_TUNE, VAREK_BASS, VAREK_BASS_2, VERBENA_CHORDS, VERBENA_TUNE)
 from score import Channel, Chord, Note, Song, tune
 
 SCALE = {0, 2, 4, 5, 7, 9, 11}
@@ -301,6 +302,86 @@ def _crownhaven_faults(songs: dict[str, Song]) -> list[str]:
     return out + _two_hearts_faults(songs) + _kings_faults(songs)
 
 
+def _starlight_faults(songs: dict[str, Song]) -> list[str]:
+    out = []
+    evening, deep, waltz = songs["mus_starlight"], songs["mus_prism_deep"], songs["mus_lantern_night"]
+    whole = list(tune(STARLIGHT_TUNE).notes)
+    for song in (evening, deep):
+        if _shape(_opening(song, "box", len(whole), song.intro)) != _shape(whole):
+            out.append(f"motif: {song.name} does not open with its tune")
+    if deep.bpm > evening.bpm * 0.8 or deep.key != evening.key or not deep.sunken:
+        out.append("motif: Prism Deep is not Driftlight, heard slowly through water")
+
+    # What goes up in the air goes down in the water: one leap, and then the small steps back
+    lantern = [b.pitch - a.pitch for a, b in zip(tune(STARLIGHT_LANTERN).notes, tune(STARLIGHT_LANTERN).notes[1:])]
+    for name, text in (("the second part", STARLIGHT_TUNE_B), ("the picture in the water", STARLIGHT_MIRROR)):
+        for bar in range(3):
+            line = [n.pitch for n in tune(text).notes if bar * 4 <= n.start < bar * 4 + 4]
+            steps = [b - a for a, b in zip(line, line[1:])]
+            if len(steps) != len(lantern) or any(a * b >= 0 for a, b in zip(steps, lantern)):
+                out.append(f"motif: bar {bar + 1} of {name} is not a lantern upside down")
+    pair = Song("the lanterns and their picture", evening.bpm, 0, "C", "8", {
+        "tune": Channel("music_box", 0, melodic=True), "mirror": Channel("cello", 0, melodic=True)})
+    pair.add(VERBENA_CHORDS, tune=tune(STARLIGHT_TUNE), mirror=tune(STARLIGHT_MIRROR))
+    out += [f"motif: {fault}" for fault in faults(pair)[0] + side_by_side(pair, ("tune", "mirror"))]
+
+    # In b26 the tunes of all five islands sound together. The music box plays an octave above the others
+    five = Song("the tunes of five islands", 100, 0, "C", "8", {
+        "pan": Channel("steel_pan", 0, melodic=True), "trumpet": Channel("trumpet", 0, melodic=True),
+        "flute": Channel("flute", 0, melodic=True), "glass": Channel("glass_harmonica", 0, melodic=True),
+        "box": Channel("music_box", 0, melodic=True)})
+    five.add(VERBENA_CHORDS, pan=tune(VERBENA_TUNE), trumpet=tune(PORT_BRASS_TUNE), flute=tune(MISTWOOD_TUNE),
+             glass=tune(CROWNHAVEN_TUNE), box=tune(STARLIGHT_TUNE).up(12))
+    out += [f"motif: {fault}" for fault in faults(five)[0]]
+
+    # Skein: Tessa was here, and in the third part every run of the whistle lands on a higher platform
+    skein = songs["mus_skein"]
+    hers = list(tune(TESSA_TUNE).notes)[:10]
+    second = [n for n in skein.notes["tres"] if n.start >= skein.intro + 64][:10]
+    if _shape(second) != _shape(hers):
+        out.append("motif: mus_skein does not know Tessa")
+    lands = [n.pitch for n in skein.notes["whistle"] if skein.intro + 96 <= n.start < skein.intro + 128 and n.start % 8 == 1]
+    if len(lands) != 4 or lands != sorted(set(lands)):
+        out.append("motif: the whistle of Skein does not climb")
+    return out + _waltz_faults(songs, waltz)
+
+
+def _waltz_faults(songs: dict[str, Song], waltz: Song) -> list[str]:
+    """The lantern waltz is the tune of the island in three-four, and it never gets home before b30."""
+    out = []
+    three = list(tune(LANTERN_TUNE, 3).notes)
+    if [n.pitch for n in three] != [n.pitch for n in tune(STARLIGHT_TUNE).notes]:
+        out.append("motif: the waltz is not the tune of the island")
+    if _shape(_opening(waltz, "fiddle", len(three), waltz.intro)) != _shape(three):
+        out.append("motif: mus_lantern_night does not open with the waltz")
+    melodies = {name: notes for name, notes in waltz.notes.items() if waltz.channels[name].melodic}
+    for name, notes in melodies.items():
+        for a, b in zip(notes, notes[1:]):
+            if a.pitch % 12 == 11 and b.pitch == a.pitch + 1 and b.start % 3 == 0 and _chord_at(waltz, b.start).root == 0:
+                out.append(f"motif: mus_lantern_night, {name}, {_place(waltz, b.start)}: the waltz comes home")
+    last = waltz.notes["fiddle"][-1]
+    others = [n for notes in waltz.notes.values() for n in notes if n.pitch and n != last]
+    if last.pitch % 12 != 11 or last.start % 3 != 1 or any(n.start + n.length > last.start for n in others):
+        out.append("motif: the fiddle is not left alone on the leading note")
+
+    # The eight bars that nobody has heard yet
+    end = Song("the missing end of the waltz", waltz.bpm, 0, "C", "8", {
+        "fiddle": Channel("solo_fiddle", 0, melodic=True), "concertina": Channel("concertina", 0, melodic=True),
+        "cello": Channel("cello", 0, melodic=True), "bass": Channel("plucked_bass", 0)}, beats=3)
+    end.add(LANTERN_END_CHORDS, fiddle=tune(LANTERN_END, 3), concertina=tune(LANTERN_END_CONCERTINA, 3),
+            cello=tune(LANTERN_END_CELLO, 3), bass=tune(LANTERN_END_BASS, 3))
+    out += [f"motif: {fault}" for fault in faults(end)[0] + side_by_side(end, ("fiddle", "concertina", "cello", "bass"))]
+    coming_home = [n for n in end.notes["fiddle"] if 15 <= n.start <= 18]
+    if end.notes["fiddle"][0].pitch != last.pitch + 1 or [n.pitch % 12 for n in coming_home] != [7, 9, 11, 0]:
+        out.append("motif: the end of the waltz does not bring the leading note home")
+    want = _shape(coming_home)
+    for song in songs.values():
+        for name, notes in song.notes.items():
+            if song.channels[name].melodic and song.beats == 3 and any(_shape(notes[i:i + 4]) == want for i in range(len(notes) - 3)):
+                out.append(f"motif: {song.name}, {name}, gives away the end of the waltz")
+    return out
+
+
 def _two_hearts_faults(songs: dict[str, Song]) -> list[str]:
     """Levi calls and Jen answers. Neither is a whole sentence alone, and together they are."""
     out = []
@@ -397,4 +478,5 @@ def motif_faults(songs: dict[str, Song]) -> list[str]:
     same("mus_theme_dogs_slow lost its tune", _opening(slow, "bass_tune", len(both)), both)
     if slow.bpm >= quick.bpm * 0.75:
         out.append("motif: the slow dogs are not slow")
-    return out + _port_brass_faults(songs) + _mistwood_faults(songs) + _crownhaven_faults(songs)
+    return out + _port_brass_faults(songs) + _mistwood_faults(songs) + _crownhaven_faults(songs) \
+        + _starlight_faults(songs)
