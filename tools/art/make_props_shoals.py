@@ -15,7 +15,7 @@ import numpy as np
 import palette
 import pixel
 import steady
-from rig import Point, Rig
+from rig import Point, Rig, add, between
 
 RAMP = palette.RAMPS
 LINE = palette.LINE_OF
@@ -583,6 +583,143 @@ def bell_winch(turn: int, i: int) -> np.ndarray:
     return pixel.stack(layers, LINE)
 
 
+# Tessa on her pulley -------------------------------------------------------------------------------
+# Seen from behind and a little from above. The line itself is drawn by whoever shows the ride; it runs over the wheel,
+# whose top is in the middle of the frame at the upper edge.
+
+BACK_HEAD = """
+.....eefffe.....
+...eefffdffee...
+..eefffedfffee..
+.eeffffedffffed.
+.eefffeedefffed.
+.effffeedeffeed.
+.effeeefdeffeed.
+.eefeefedeefeed.
+.eeefeeedeefedd.
+.deeefeedefeedd.
+..deeeeedeeedd..
+...ddeedddedd...
+....dabbbbad....
+.....abbbba.....
+"""
+BOW_BEHIND = "34.34\n23432\n.3t3.\n2.t.2"
+SOLE = "qrrq\nrqqr\nqppq\n.pp."
+TESSA_INK = {"d": RAMP["hair_caramel"][1], "e": RAMP["hair_caramel"][2], "f": RAMP["hair_caramel"][3], "a": RAMP["skin"][1], "b": RAMP["skin"][2],
+             "2": RAMP["bow"][1], "3": RAMP["bow"][2], "4": RAMP["bow"][4], "t": RAMP["brass"][3], "p": RAMP["leather"][1], "q": RAMP["leather"][2], "r": RAMP["leather"][3]}
+
+
+def smooth(points: list[Point], steps: int = 8) -> list[Point]:
+    """A curve through all points."""
+    pts = [points[0], *points, points[-1]]
+    out: list[Point] = []
+    for i in range(1, len(pts) - 2):
+        for k in range(steps):
+            t = k / steps
+            out.append(tuple(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t) for a, b, c, d in zip(*pts[i - 1:i + 3])))
+    return [*out, points[-1]]
+
+
+def streamer(f: Rig, points: list[Point]) -> np.ndarray:
+    """Her ribbon: pink where it is tied, lilac at its end, two pixels wide."""
+    line = smooth(points)
+    img = pixel.new(f.w, f.h)
+    shades = ((RAMP["bow"][3], RAMP["bow"][2]), (RAMP["bow"][3], RAMP["ribbon"][2]), (RAMP["ribbon"][3], RAMP["ribbon"][2]), (RAMP["ribbon"][3], RAMP["ribbon"][1]))
+    for low in (True, False):
+        for i, (a, b) in enumerate(zip(line, line[1:])):
+            steep = abs(b[1] - a[1]) > abs(b[0] - a[0]) * 1.4
+            mask = f.stroke(a, b)
+            if low:
+                mask = pixel.shift(mask, 1, 0) if steep else pixel.shift(mask, 0, 1)
+            pixel.paint(img, mask, shades[min(3, i * 4 // len(line))][low])
+    return f.layer(img)
+
+
+def zip_rider(state: str, i: int) -> np.ndarray:
+    f = Rig(48, 64)
+    lean = {"straight": 0.0, "left": 0.27, "right": -0.27, "grab": -0.1, "bump": (0.12, -0.14, 0.1, -0.08)[i]}[state]
+    swing = (-1.0, 0.0, 1.0, 0.0)[i]
+    lean += 0.03 * swing if state != "bump" else 0
+    c, n = steady.cos(lean), steady.sin(lean)
+    drop = (0, 1, 1, 0)[i]
+
+    def at(x: float, y: float) -> Point:
+        """Everything hangs from the wheel, so everything turns around it."""
+        x, y = x - 24, y + drop - 5
+        return 24 + x * c - y * n, 5 + x * n + y * c
+
+    iron, wood, b = RAMP["relay_iron"], RAMP["wood"], RAMP["brass"]
+    layers = []
+    # The wheel, seen along its line, in a fork, and the bar below.
+    fork = f.grid("m.bb.m\nm.bB.m\nmBbBBm\nmBbBBm\nmBbBBm\n.mBBm.\n..mm..\n..mm..", {"m": iron[2], "b": b[4], "B": b[2]}, 21, 0)
+    grip_l, grip_r = at(14.5, 10.5), at(33.5, 10.5)
+    if state == "bump":
+        grip_r = add(at(37, 21), 0, (0, -2, 1, -1)[i])
+    if state == "grab":
+        grip_r = add(at(38, 8), (0, 1, 1, 0)[i], (1, 0, -1, 0)[i])
+    layers += [fork, f.limb([at(11, 9), at(37, 9)], [3, 3], "wood")]
+    # Arms: a puffed sleeve, a bare forearm, and a glove without fingers.
+    for shoulder, hand, bend in ((at(19, 32), grip_l, -2.4), (at(29.5, 32), grip_r, 2.4 if state != "bump" else 1.0)):
+        elbow = between(shoulder, hand, bend)
+        puff = (shoulder[0] * 0.55 + elbow[0] * 0.45, shoulder[1] * 0.55 + elbow[1] * 0.45)
+        wrist = (elbow[0] * 0.25 + hand[0] * 0.75, elbow[1] * 0.25 + hand[1] * 0.75)
+        layers += [f.limb([puff, elbow, wrist], [3.0, 3.0, 2.6], "skin"), f.limb([shoulder, puff], [4.6, 5.2], "cream")]
+        layers.append(f.limb([wrist, hand], [3.2, 3.6], "leather"))
+        if (state, hand) in (("grab", grip_r), ("bump", grip_r)):  # fingers spread wide
+            s = RAMP["skin"]
+            layers.append(f.layer(f.dots([(hand[0] + x, hand[1] + y, s[2 + (y < -1)]) for x, y in ((-2, -2), (-2, -3), (0, -2), (0, -3), (0, -4), (2, -2), (2, -3), (3, 0), (4, -1), (-1, -1), (1, -1))])))
+    # Legs in white tights, and boots with a small wing at the heel. They swing against each other.
+    hips = (at(21.4, 45), at(27, 45))
+    kick = 2.2 * swing
+    feet = {"straight": (at(19.6 + kick, 57.5 - swing), at(28.6 + kick, 56 + swing)), "left": (at(20 + kick, 57), at(28 + kick, 54.5 + swing)), "right": (at(20 + kick, 54.5 - swing), at(28 + kick, 57)),
+            "grab": (at(20.4, 55 - swing), at(27.6, 53.4 - swing)), "bump": (at(13.6 - swing, 53 + swing), at(35.4 - swing, 51 - swing))}[state]
+    order = (0, 1) if swing <= 0 else (1, 0)
+    for k in order:
+        hip, foot = hips[k], feet[k]
+        knee = between(hip, foot, (1.6, -1.6)[k])
+        boot = f.limb([(knee[0] * 0.35 + foot[0] * 0.65, knee[1] * 0.35 + foot[1] * 0.65), foot], [4.2, 4.4], "leather")
+        wing = f.grid("W.W\nWWw\n.w." if k else "W.W\nwWW\n.w.", {"W": RAMP["white"][3], "w": RAMP["white"][2]}, foot[0] + (2 if k else -4), foot[1] - 5)
+        layers += [f.limb([hip, knee, foot], [4.8, 4.0, 3.2], "white"), boot, f.grid(SOLE, TESSA_INK, foot[0] - 2, foot[1] - 1), wing]
+    # The vest and the frilled hem.
+    hem = [at(18, 41), at(30, 41), at(33, 46.6), at(28.5, 47.6), at(24, 46.8), at(19.5, 47.6), at(15, 46.6)]
+    layers.append(f.cloth(hem, "cream", folds=[(at(21, 43), at(20, 47)), (at(27, 43), at(28, 47)), (at(24, 43), at(24, 46))]))
+    layers.append(f.cloth([at(18, 30), at(30, 30), at(30.6, 34), at(28.4, 39), at(30.4, 43), at(17.6, 43), at(19.6, 39), at(17.4, 34)], "raspberry", folds=[(at(24, 32), at(24, 42))], lights=[(at(20.4, 32), at(21, 38))]))
+    layers.append(f.limb([at(19.4, 39.4), at(28.8, 39.4)], [2.2, 2.2], "leather"))
+    layers.append(f.limb([at(19, 31), at(28.6, 39)], [1.6, 1.6], "leather"))  # the strap of her satchel
+    layers.append(f.cloth([at(27, 38.4), at(33, 38.8), at(32.8, 43.6), at(27.2, 43.4)], "leather", lights=[(at(28, 40), at(32, 40.3))]))
+    # Ribbon from the belt, drawn up and out by the wind.
+    wave = (0, 1.6, 0, -1.6)[i]
+    side = -1 if state == "left" else 1
+    knot = at(24 - side * 4.6, 40)
+    layers.append(streamer(f, [knot, add(knot, -side * 6, 3 + wave), add(knot, -side * 11, -2 - wave), add(knot, -side * 15, 2 + wave * 0.7), add(knot, -side * 18.4, -5 - wave)]))
+    # The head, with both tails out in the wind.
+    hx, hy = at(24, 23)
+    up = {"bump": -4.0, "grab": 1.0}.get(state, 0.0)
+    flip = (0.0, -1.4, 0.4, 1.4)[i]
+    for s in (-1, 1):
+        root = (hx + s * 7, hy - 1)
+        tail = smooth([root, (hx + s * 11.4, hy - 1.6 + up * 0.5 + flip * 0.4), (hx + s * 13.6, hy + 3 + up + flip), (hx + s * 16.4, hy + 6.4 + up * 1.8 + flip * 1.4)], 4)
+        width = [4.4 + 1.6 * min(1, k / 4) - max(0, k - 5) * 0.62 for k in range(len(tail))]
+        layers.append(f.limb(tail, width, "hair_caramel"))
+    layers.append(f.grid(BACK_HEAD, TESSA_INK, hx - 8, hy - 8))
+    for s in (-1, 1):
+        layers.append(f.grid(BOW_BEHIND, TESSA_INK, hx + s * 8 - 2.5, hy - 5))
+    out = pixel.stack(layers, LINE)
+    a, w = RAMP["amber"], RAMP["white"]
+    if state == "grab" and i in (1, 2):  # got it
+        for x, y in ((-5, -3), (6, -4), (7, 2)):
+            pixel.put(out, round(grip_r[0] + x), round(grip_r[1] + y), a[4] if i == 2 else a[3])
+    if state == "bump":
+        ring = ((-12, -9), (-4, -13), (7, -12), (13, -7))
+        for k, (x, y) in enumerate(ring):
+            x, y = ring[(k + i) % 4]
+            star = "..y..\n.yYy.\nyYWYy\n.yYy.\n..y.." if (k + i) % 2 == 0 else ".y.\nyWy\n.y."
+            pixel.over(out, pixel.outline(f.grid(star, {"y": a[3], "Y": a[3], "W": a[4]}, hx + x - 2, hy + y - 1, line=False), LINE))
+        for x, y in (((6, 40), (41, 44)), ((5, 43), (43, 47)), ((7, 46), (41, 50)), ((5, 49), (43, 53)))[i]:  # feathers sink
+            pixel.over(out, pixel.outline(f.grid("WW.\n.Ww\n..w", {"W": w[3], "w": w[1]}, x - 2, y, line=False), LINE))
+    return out
+
+
 def main() -> None:
     save("sky_lantern", {color: [sky_lantern(color, i) for i in range(4)] for color in PAPER}, glow=True)
     save("neon_bottle", {"buried": [buried(i) for i in range(4)]} | {scent: [bottle(scent, i) for i in range(4)] for scent in SCENTS}, glow=True)
@@ -593,6 +730,7 @@ def main() -> None:
     save("diving_bell", {state: [picture for picture, _ in row] for state, row in bell.items()})
     save("diving_bell_lights", {state: [light for _, light in row] for state, row in bell.items()}, glow=True)
     save("bell_winch", {"still": [bell_winch(0, i) for i in range(4)], "turning": [bell_winch(i, 0) for i in range(4)]})
+    save("zip_rider", {state: [zip_rider(state, i) for i in range(4)] for state in ("straight", "left", "right", "grab", "bump")})
 
 
 if __name__ == "__main__":

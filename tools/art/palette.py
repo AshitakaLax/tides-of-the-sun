@@ -586,6 +586,8 @@ SHOALS_PEOPLE: dict[str, list[str]] = {
     "scale_shell": ["#6e6684", "#b0a4b8", "#efe7e4", "#ffffff"],  # Coraline's scales of pearl shell
     "abalone": ["#1c3a4a", "#2f6a70", "#4f9c94", "#93d3bd"],  # the inside of the shell, as a dress
     "boat_cloak": ["#0d0f1d", "#1a1d32", "#282d48", "#434c6c"],  # the coats of the Ironbound
+    "vow_iron": ["#04050c", "#0c0f1b", "#171c2c", "#2a3247", "#4a566f"],  # the flagship, as she looks at night
+    "vow_sail": ["#05060c", "#0d0e18", "#181925", "#2b2c3c"],
     "lantern_pink": ["#8c3f63", "#d97a9c", "#ffafc0", "#ffdade", "#fff6f2"],  # paper lanterns beside the gold and violet ones
     "lantern_sky": ["#2a4a92", "#4f8ad2", "#86c6fb", "#c9ebff", "#f8feff"],
     "lantern_green": ["#1f6150", "#4fb07e", "#96e2a6", "#d4f8c8", "#fafff0"],
