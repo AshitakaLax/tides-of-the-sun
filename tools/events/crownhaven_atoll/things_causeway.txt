@@ -10,7 +10,7 @@ if !core_crownhaven_awake
 
 event causeway_stop_west_after
 on look map_causeway tram_stop_west
-  say - - *"Kingsreach side." The trams go by overhead with a hum, and everybody in them waves, because one does.*
+  say - - *"Kingsreach side." The trams go by with a hum, and everybody in them waves, because one does.*
 
 event causeway_stop_east
 on look map_causeway tram_stop_east
