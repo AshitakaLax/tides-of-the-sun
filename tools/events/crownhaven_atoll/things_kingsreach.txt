@@ -12,10 +12,6 @@ event harbor_late_ships_after
 on look map_kingsreach_harbor late_ships
   say - - *The board of ships. "Arrived", "arrived", "arrived", and once "arrived, twice, do not ask".*
 
-event harbor_office
-on look map_kingsreach_harbor harbor_office
-  say - - *The harbor office. A note on the door says, "Back at once." The note is quite old.*
-
 event harbor_blue_sail
 on look map_kingsreach_harbor blue_sail
 if party:levi
@@ -61,7 +57,7 @@ on look map_kingsreach_harbor fish_board
 
 event harbor_baskets
 on look map_kingsreach_harbor fish_baskets
-  say sophie big_grin *Sophie has looked into all four baskets, one after the other, and now she looks as if she had not.*
+  say sophie big_grin *Sophie has looked into all four baskets, one after the other. Now she looks as if she had not.*
 
 event harbor_anchor
 on look map_kingsreach_harbor anchor
@@ -182,7 +178,7 @@ on look map_kingsreach flower_board
 
 event city_flower_cart
 on look map_kingsreach flower_cart
-  say kate neutral *Kate has read every label on the cart, to every flower, quite slowly, so that they can remember it.*
+  say kate neutral *Kate has read every label on the cart aloud, quite slowly. The flowers ought to know their names.*
 
 event city_cuirass
 on look map_kingsreach cuirass

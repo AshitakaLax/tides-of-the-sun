@@ -375,7 +375,8 @@ func _set_prop(text: RefCounted, thing: MapThing, art: String, path: String) -> 
 	thing.region_enabled = true
 	thing.region_rect = Rect2(Vector2.ZERO, size)
 	thing.frames = maxi(1, int(thing.texture.get_width() / size.x))
-	var note: Variant = JSON.parse_string(FileAccess.get_file_as_string(path.get_basename() + ".json"))
+	var about_path := path.get_basename() + ".json"
+	var note: Variant = JSON.parse_string(FileAccess.get_file_as_string(about_path)) if FileAccess.file_exists(about_path) else null
 	thing.glows = note is Dictionary and (note as Dictionary).get("glow", false)
 	thing.states = about["states"]
 	if art.contains(":"):

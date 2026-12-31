@@ -494,5 +494,5 @@ on look map_empty_workshop sheeted_chair
   say - - *A chair under a cloth. Somebody meant to come back, and wanted to find it clean.*
 
 event workshop_crate
-on look map_empty_workshop beacon_crate
-  say - - *An empty crate. An hourglass and the number 4 are stamped on it. That is Vesper's shelf.*
+on look map_empty_workshop beacon
+  say - - *The beacon is dark. An hourglass and the number 4 are stamped on the crate below it. That is Vesper's shelf.*
