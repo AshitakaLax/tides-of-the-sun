@@ -165,10 +165,6 @@ event towers_nest
 on look map_shoals_towers gull_nest
   say - - *A gull's nest at the top of the last tower. There are three eggs in it, a hair pin, and a tag. "Tied: gull. Looked at: Kip."*
 
-event towers_long_line
-on look map_shoals_towers long_line
-  say - - *This is the long one. It goes past the fourth tower without so much as a nod, and comes down on the fifth.*
-
 // ----- The Glass Grotto ---------------------------------------------------------------------
 
 event grotto_window

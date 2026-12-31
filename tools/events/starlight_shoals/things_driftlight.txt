@@ -1,0 +1,177 @@
+// Things to look at in Driftlight and on the Long Dock. Rooms are in things_rooms.txt.
+
+event drift_eye
+on look map_driftlight eye
+  if core_starlight_lent lit
+  say - - *The Eye. In the middle of thirty rafts there is a round of open water, so that nobody forgets what they are standing on.*
+  end
+  label lit
+  if corin_left dark
+  say - - *The Eye. The whole sky is in it, and all the lanterns, and a duck.*
+  end
+  label dark
+  say - - *The Eye. The water is moving again. One stands here and watches it do so, longer than one had meant to.*
+
+event drift_crane
+on look map_driftlight crane
+  say - - *The crane of the diving bell. It leans a little. "SO WOULD YOU," somebody has painted on it.*
+
+event drift_winch
+on look map_driftlight winch
+  if used:bell_ride down
+  say - - *The winch of the bell. It takes two on the crank, one on the brake, and one to say "steady".*
+  end
+  label down
+  say - - *On the crank there are now two worn places side by side. One of them turns it one way, and the other turns it the other.*
+
+event drift_bell
+on look map_driftlight bell
+if !used:bell_ready
+  say - - *A bell of brass, as large as a garden shed, with a window on every side. Three languages run around the rim, and all of them say: "Come up together."*
+
+event drift_board
+on look map_driftlight name_board
+  say - - *A board with the names of the thirty rafts. The* Second Thought*, the* Just For Now*, the* Aunt*. The last one says only: "OURS."*
+
+event drift_bench
+on look map_driftlight bench_view
+  say sophie calm *Sophie sits down beside the bench. It rises a little on the other side.*
+
+event drift_chimes
+on look map_driftlight chimes
+  sound wind_chimes
+  say - - *Wind chimes made of net weights. They used to hold something down.*
+
+event drift_garden
+on look map_driftlight garden
+  say - - *Tomatoes, on a raft. The soil has come from nine islands, one boot at a time.*
+
+event drift_hens
+on look map_driftlight hen_coop
+  say - - *Hens. They have never been ashore, and they have heard about it, and they don't believe a word.*
+
+event drift_fish
+on look map_driftlight fish_rack
+  say champ tongue_out *Champ sits down in front of the fish, very straight. He is not asking for anything. He only wants it to be known that he is here.*
+
+event drift_chalk
+on look map_driftlight chalk
+  say - - *A game in chalk, on the planks. Square seven is a gap between two rafts. It is worth double.*
+  say kate eyes_shut_laugh I got *fourteen!*
+
+event drift_towels
+on look map_driftlight towels
+  say - - *Towels, on a line. Each has two names sewn into a corner: who was wet, and who was not, until then.*
+
+event drift_stage
+on look map_driftlight stage
+  say - - *A stage made of doors. The Quartet has marked with chalk where everybody stands. There are five marks.*
+
+event drift_stall_towels
+on look map_driftlight stall_towels
+  say - - *"TOWELS. FREE IF YOU ARE WET." Beside it sits a bucket, for people who are honest but need a towel.*
+
+event drift_hammock
+on look map_driftlight hammock
+  say - - *Somebody is asleep under a hat. The hammock swings with the raft, the raft with the sea, and the sea with everything else.*
+
+event drift_quiet_door
+on look map_driftlight quiet_door
+  say - - *Behind the door somebody is sitting at a table, very upright, with both hands on it. A neighbor sits beside them, knitting. "They like the clicking," she says. "I think that they do."*
+
+event drift_signpost
+on look map_driftlight signpost
+  say - - *"SOUTH: LONG DOCK. NORTH: STAR FLATS. DOWN: ASK FITCH."*
+
+event drift_flats_sign
+on look map_driftlight flats_sign
+  say - - *"STAR FLATS. ANKLE DEEP. IF IT IS DEEPER THAN THAT YOU ARE NOT IN THEM."*
+
+event drift_stall_names
+on look map_driftlight stall_names
+  say - - *Paper strips and a jar of brushes, for those who have thought of one more. The jar is half empty.*
+
+event drift_stall_sweets
+on look map_driftlight stall_sweets
+  if used:honey_cake again
+  use honey_cake
+  say - - *Honey cake, by the yard. The woman behind the stall looks at the nine of them, and simply hands over the yard.*
+  say levi big_grin *One* piece each! ...What's a piece?
+  say caelen neutral Could I have two to take away? On a plate, if you have one.
+  end
+  label again
+  say - - *There is honey cake left. There is always honey cake left, and nobody has ever seen how.*
+
+event drift_stall_rings
+on look map_driftlight stall_rings
+  if used:ring_toss again
+  use ring_toss
+  say - - *A stall for throwing rings over bottles. Tessa throws one. It goes over the bottle, over the man's hat, and into his cocoa.*
+  say tessa huge_grin *Three!*
+  say - - *He gives her a paper fish. She gives it to Champ, who carries it around for the rest of the evening like something that has been entrusted to him.*
+  end
+  label again
+  say - - *The man at the ring stall holds one hand over his cocoa.*
+
+event drift_names
+on look map_driftlight names
+  say - - *Lanterns, waiting in rows, with the names to the front. "Bero." "Edda." "Whoever had the blue boat." "Mama." "Dog."*
+
+event drift_rope
+on look map_driftlight second_rope
+  say - - *There is a second rope around every raft now. They have tied them tonight, by hand, all of them together. Nobody had to be told.*
+
+// ----- The Long Dock ------------------------------------------------------------------------
+
+event dock_gangway
+on look map_driftlight_long_dock gangway
+  say - - *The gangplank gives a little. "BOW FROM THE SHORE," somebody has written on it in chalk, and an arrow.*
+
+event dock_sign
+on look map_driftlight_long_dock dock_sign
+  say - - *"LONG DOCK. BUILT TOWARD THE MOUNTAIN, SO THAT IT KNOWS WE ARE HERE."*
+
+event dock_music
+on look map_driftlight_long_dock far_music
+  if corin_left dark
+  say - - *From here one hears the band only when the wind is right. It is always the same four bars, and somebody laughing.*
+  end
+  label dark
+  say - - *A bench. One hears water against wood, and nothing else.*
+
+event dock_fishing
+on look map_driftlight_long_dock fishing_spot
+  if corin_left dark
+  say - - *A rod, a bucket, and a stool. The rod has no hook on it. "SO THAT NOBODY IS UPSET," says the bucket.*
+  end
+  label dark
+  say - - *Somebody has put out two rods. One of them is a short one, with a blue thread around the handle.*
+  say levi sincere ...That was for tomorrow.
+
+event dock_towel
+on look map_driftlight_long_dock towel_post
+  say - - *A towel on a post, folded, in case of somebody.*
+
+event dock_rope
+on look map_driftlight_long_dock coil_of_rope
+  if corin_left dark
+  if relay_given_to_corin left
+  say - - *A coil of rope, just right for sitting on. One can see the ship from here, and hear the music, and be part of neither.*
+  end
+  label left
+  say - - *The coil of rope is still warm on one side. He must have been sitting here a moment ago.*
+  end
+  label dark
+  say - - *The coil of rope. Nobody has sat down on it.*
+
+event dock_south
+on look map_driftlight_long_dock south
+  if corin_left dark
+  say - - *South. On clear days one can see the mountain from here, or a cloud that has the same idea.*
+  end
+  label dark
+  if used:plate_left plate
+  say - - *South.*
+  end
+  label plate
+  say - - *South. On the last plank stands a plate with a fork beside it. Nobody has touched it, and nobody has taken it away.*

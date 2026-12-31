@@ -363,6 +363,15 @@ if !core_crownhaven_lent
   say npc_vesper_lin - Signals. I listen to things. There's somebody out there sending on the old harbor beacons, and it isn't the harbor.
   say npc_vesper_lin - I've caught six of them so far. Red ones. They don't say a word to me.
 
+event vesper_key
+on talk npc_vesper_lin
+if starlight_open,!used:workshop_key
+  say npc_vesper_lin - I went in to sweep, out in the empty workshop. There's a purse on the floor. It's full. I haven't touched it.
+  wait 0.6
+  say npc_vesper_lin - I thought that it might be one of yours. So I've put it on the shelf, and here's the key. I'd rather that somebody took it.
+  use workshop_key
+  say jen neutral *Jen puts out her hand for the key a moment too late. Ellie has it already.*
+
 event vesper_ready
 on talk npc_vesper_lin
 if jen_saw_corin

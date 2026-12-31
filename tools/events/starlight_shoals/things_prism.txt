@@ -1,0 +1,169 @@
+// Things to look at in Prism Deep.
+
+// ----- The Shelf ----------------------------------------------------------------------------
+
+event shelf_air
+on look map_prism_shelf air_pocket
+  if used:air_pocket again
+  use air_pocket
+  say - - *A bubble as large as a room has caught under a ledge. In it one can take a breath, and say something.*
+  say ellie joyful_tears It's like somebody left the door open for us.
+  end
+  label again
+  say - - *The air pocket. Somebody has scratched a line into the rock at the height of a child's nose, and beside it: "STILL FITS."*
+
+event shelf_clam
+on look map_prism_shelf clam
+  say - - *A clam. When one comes nearer it shuts, slowly, like somebody who does not want to be rude about it.*
+
+event shelf_anemone
+on look map_prism_shelf anemone_home
+  say - - *Two orange fish live in here. One of them comes out and bites the visitor in the glove. It weighs about as much as a button.*
+
+event shelf_star
+on look map_prism_shelf star_meeting
+  say - - *Seven starfish, sitting in a ring. It looks as if one of them had just said something.*
+
+event shelf_urn
+on look map_prism_shelf old_urn
+  say - - *An old jar. There is an octopus inside. It holds the lid up like a hat, and puts it on again.*
+
+event shelf_drop
+on look map_prism_shelf drop_off
+  say - - *Here the Shelf ends. One can feel the cold come up over the edge, like a draft from under a cellar door.*
+
+// ----- The Wall -----------------------------------------------------------------------------
+
+event wall_flower
+on look map_prism_wall flower
+  say - - *A sea flower as large as a cartwheel. It turns after the amber beam, the way others do after the sun.*
+
+event wall_chart
+on look map_prism_wall star_chart
+  say - - *Stars, cut into the rock. It is the whole sky as it was a thousand years ago, seen from underneath.*
+
+event wall_octopus
+on look map_prism_wall octopus
+  if used:hall_gate open
+  say - - *An octopus sits beside the gate. It has tried every one of its arms on it.*
+  end
+  label open
+  say - - *The octopus has put one arm through the open gate. It is feeling about for the light switch.*
+
+event wall_shaft
+on look map_prism_wall shaft_edge
+  say - - *Blue, and under it a darker blue, and under that something that is no longer a color. Far down there is one small white point.*
+
+event wall_steps
+on look map_prism_wall gate_steps
+  say - - *Steps, worn hollow in the middle. A great many people have gone down here together, side by side.*
+
+// ----- The Drowned Hall ---------------------------------------------------------------------
+
+event hall_seats
+on look map_prism_hall stone_seats
+  if used:seats_read again
+  use seats_read
+  say - - *Stone seats, side by side, and all of the same height. A name is cut into each of them. The edges have been rounded off by elbows.*
+  if bench:kate again
+  say kate neutral "Oru." "Teven." "Little Oru." This one's got a *cushion* carved on it.
+  end
+  label again
+  say - - *Names, one beside the other. No seat is larger than the one next to it. Somebody has measured.*
+
+event hall_seats_east
+on look map_prism_hall stone_seats_east
+  say - - *The east row. On the arm of one seat is a game of noughts and crosses. It has been going on for about four meetings.*
+
+event hall_empty_seat
+on look map_prism_hall empty_seat
+if !used:empty_seat
+  say - - *One seat stands opposite all the others. It has no name on it, and the stone is as sharp at the edges as on the first day. Nobody has ever sat in it.*
+  if bench:jen quiet
+  say jen neutral "For whoever is not here." It says so underneath. They kept it free, so that they would remember to ask what *that* person would have said.
+  label quiet
+  wait 0.6
+  ask ellie neutral *There is something underneath it. One can see the corner of a chest.*
+  option ask Ask first
+  option leave Leave it alone
+  label leave
+  end
+  label ask
+  say ellie neutral Excuse me. We don't want to sit down. We'd only like to look underneath. Is that all right?
+  wait 1.4
+  say - - *Nobody says no. It is a friendly kind of nobody.*
+  sound stone_lift
+  fade out 0.3
+  use empty_seat
+  fade in 0.5
+  say ellie bright_smile Thank you. We'll put it back.
+
+event hall_empty_seat_moved
+on look map_prism_hall empty_seat_moved
+  say - - *The empty seat has moved over a little. It still has a good view of everybody.*
+
+event hall_boats
+on look map_prism_hall carved_boats
+  say - - *Boats, cut into the wall. There are nine of them, and a rope goes from each one to the next.*
+
+event hall_beam
+on look map_prism_hall carved_beam
+  say - - *A mountain, and a beam of light from its top to the edge of the world. There are people on both sides of the beam. They are all holding on to it.*
+
+event hall_roof
+on look map_prism_hall mosaic_roof
+  say - - *A picture in small stones: a roof, and under it people who are holding their hands up. It is not quite clear whether they are holding the roof, or waving.*
+
+event hall_hand
+on look map_prism_hall mosaic_hand
+  say - - *A hand in small stones, palm up. In the middle of it something round is missing.*
+
+event hall_wave
+on look map_prism_hall mosaic_wave
+  say - - *A wave in small stones, blue on blue. A very small boat is on top of it. Somebody has given it a smile.*
+
+event hall_glass
+on look map_prism_hall west_glass
+  say - - *Behind the glass is the sea. A fish as long as a rowboat is reading over one's shoulder.*
+
+// ----- The Tide-Well ------------------------------------------------------------------------
+
+event well_mark
+on look map_prism_well siphon_mark
+  if core_starlight_awake loose
+  say - - *A wheel, and an eye. The iron hums with its mouth shut.*
+  end
+  label loose
+  say - - *The iron plate from the clamp. A wheel, an eye, and a deep cut across both. Somebody was angry when he made that cut. The rest is very tidy.*
+
+event well_well
+on look map_prism_well tide_well
+  if core_starlight_awake awake
+  say - - *The Pearl Core lies in its shell. It is as pale as an eyelid.*
+  end
+  label awake
+  say - - *Light comes up out of the well, breath by breath. It does not seem to mind being borrowed.*
+
+event well_rings
+on look map_prism_well three_rings
+  say - - *Three rings in the floor, one inside the other, and the names of the tides around them. The last one is called "Yours".*
+
+event well_pane
+on look map_prism_well mended_pane
+  if core_starlight_awake hole
+  say - - *A pane that has been mended, long ago, with gold in the cracks. It is the strongest one in the room.*
+  end
+  label hole
+  say - - *There is a hole in the glass as wide as a square in a town, and the sea stands in it like somebody waiting to be asked in.*
+
+event well_dark
+on look map_prism_well dark_water
+  if core_starlight_awake light
+  say - - *Black water. Something in it is going around and around.*
+  end
+  label light
+  say - - *Two golden edges, a long way off. It is swimming in a straight line.*
+
+event well_tunnel
+on look map_prism_well tunnel_glass
+  say - - *A corridor of glass. The shadow of a fish goes over the floor, and over one's boots, and on.*

@@ -1,0 +1,164 @@
+// Things to look at in Skein and on Relay Top.
+
+event skein_hammocks
+on look map_skein hammocks
+  ask - - *Hammocks, hanging in the wind like fruit. The oldest rule in Skein says that an empty one is yours.*
+  option rest Lie down for a while
+  option on Go on
+  label on
+  end
+  label rest
+  fade out 0.6
+  sound crickets
+  rest 80
+  wait 0.8
+  fade in 0.8
+  say - - *One does not sleep very deeply up here. But one sleeps with the whole sky.*
+
+event skein_board
+on look map_skein kip_times
+  if used:kip_race met
+  say - - *A blackboard with times on it. "1. KIP. 2. KIP. 3. KIP. 4. A GULL."*
+  end
+  label met
+  say - - *"1. TESSA (WITH BAGS). 2. KIP. 3. KIP. 4. KIP. 5. A GULL." The gull has been crossed out and written in again. There seems to have been a discussion.*
+
+event skein_telescope
+on look map_skein telescope
+  if corin_left dark
+  say - - *A telescope with a stool in front of it. If one looks through it one can see the Long Dock, and somebody at the end of it who is dangling their feet.*
+  end
+  label dark
+  say - - *A telescope. Somebody has turned it to the south, and put a coat on the stool. There are always two of them, and they take turns with the coat.*
+
+event skein_kite
+on look map_skein kite_1
+  say - - *A kite in the shape of a ray. It hangs over the rail and looks down, as if it had left something there.*
+
+event skein_washing
+on look map_skein washing
+  say - - *Washing. Every sock has been tied on by one person and checked by another.*
+
+event skein_shells
+on look map_skein pearl_heap
+  say - - *Empty shells, a whole hill of them. Mother Abalone never throws one away. She says that they were somebody's house.*
+
+event skein_net
+on look map_skein drying_net
+  say - - *A net, hung up to dry, with a small fish that had not noticed. Champ takes it out by the tail and puts it into a bucket.*
+
+event skein_reel
+on look map_skein big_reel
+  say - - *The big reel. There is enough rope on it to go around the whole of the Shoals. They know that because they have tried.*
+
+event skein_pot
+on look map_skein supper_pot
+  say - - *Soup with clams in it. The spoon is tied to the pot, and the pot is tied to the deck.*
+
+event skein_table
+on look map_skein long_table
+  if used:zip_lanterns home
+  say - - *A long table. One place has been laid at the far end, for somebody who said that they would only be a minute. That was on Tuesday.*
+  end
+  label home
+  say - - *A long table. Somebody has eaten at the far end, in a hurry, and has left a drawing of a pulley in the gravy.*
+
+event skein_sign
+on look map_skein village_sign
+  say - - *"SKEIN. HOLD ON TO THE RAIL. THE RAIL IS HOLDING ON TO YOU."*
+
+event skein_barrel
+on look map_skein rain_barrel
+  say - - *Rainwater. Up here they get it first.*
+
+event skein_bench
+on look map_skein lookout_bench
+  if corin_left dark
+  say - - *A bench with a telescope. From here one can see tomorrow's weather. It is the same as today's.*
+  end
+  label dark
+  say - - *Two mugs, two blankets, and one telescope. On the rail are pencil strokes, four for every night, all along the south.*
+
+event skein_rail
+on look map_skein south_rail
+  say - - *Pearl shell is set into the rail, worn smooth by hands. Every child in Skein has learned to walk along it.*
+
+event skein_hat
+on look map_skein lost_hat
+  say - - *A hat hangs on the mast below, exactly where one cannot reach it. A tag has been pinned to the rail. "HAT: BERO'S. LEFT THERE BY: WIND. LOOKED AT BY: EVERYONE."*
+
+event skein_shadow
+on look map_skein village_shadow
+  say - - *Far below is the shadow of the whole village, on the sand. A small one is waving. One waves back, and it is oneself.*
+
+event skein_stamp
+on look map_skein maker_stamp
+  say - - *A mark in the mast: three waves and a hand. The Tidewrights set these towers. The people have only ever added string.*
+
+event skein_sea
+on look map_skein sea_below
+  say levi speechless *Levi has looked down.* It's a very... It's a *nice* rail, this.
+  say jen hidden_smile You may hold on to me. I am quite heavy. It is the books.
+
+event skein_garden
+on look map_skein planter_2
+  say - - *Beans. They have been shown a rope once, and since then there has been no stopping them.*
+
+event skein_tools
+on look map_skein tool_rack
+  say - - *The kite maker's tools: glue, paper, a very small saw, and a very large sandwich.*
+
+event skein_crate
+on look map_skein lantern_crate
+  say - - *The lanterns are in here, folded flat, one on top of the other. On the lid it says: "NOT PUT AWAY. ONLY PUT DOWN."*
+
+// ----- Relay Top ----------------------------------------------------------------------------
+
+event relay_running
+on look map_relay_top relay
+if quest:sq_zip_line_showdown>=3
+  say - - *It hums. If one lays a hand on it, one can feel somebody in Driftlight tuning a cello.*
+
+event relay_dead
+on look map_relay_top relay
+  say - - *The old signal relay. It has listened for a thousand years, and since a few days ago it has had something in its ear.*
+
+event relay_tag
+on look map_relay_top knot_tag
+  say - - *A new tag on the main stay. "Tied: Juno Marl. Looked at: TESSA," and a stamp.*
+
+event relay_gus_post
+on look map_relay_top gus_post
+  say - - *A post. There are two places on it that shine, at the height of Gus's hands.*
+
+event relay_pail
+on look map_relay_top lunch_pail
+  say - - *Gus's lunch pail. It has been tied to the post twice.*
+
+event relay_windsock
+on look map_relay_top windsock
+  if corin_left dark
+  say - - *The wind sock is a real sock. The wind comes from the west, and has only one foot.*
+  end
+  label dark
+  say - - *The wind sock hangs straight down. Then it lifts, very slightly, toward the south. One would rather that it didn't.*
+
+event relay_stool
+on look map_relay_top tied_stool
+  say - - *A stool, tied to the deck on three sides. On the fourth it says: "WHO UNTIED THIS?"*
+
+event relay_view
+on look map_relay_top driftlight_below
+  if corin_left dark
+  if core_starlight_awake lit
+  say - - *Driftlight, a long way down. It is like looking at a fire that somebody has forgotten to put wood on.*
+  end
+  label lit
+  say - - *Driftlight, a long way down, and every raft of it lit. One can put it into the palm of one's hand. The music arrives a little late.*
+  end
+  label dark
+  say - - *There are few lamps down there. But somebody has lit the ones on the Long Dock, all the way out to the end.*
+
+event relay_towers
+on look map_relay_top other_towers
+  say - - *The other towers stand in a row across the lagoon. They look as if they were holding hands. Strictly speaking, they are.*
