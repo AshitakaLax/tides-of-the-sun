@@ -146,9 +146,9 @@ func gain_beat_xp() -> PackedStringArray:
 	return up
 
 
-func restore() -> void:
+func restore(percent: int = 100) -> void:
 	for one: PartyMember in members:
-		one.restore()
+		one.restore(percent)
 
 
 ## What `to_save` leaves out: how the party is split. Empty while it is together.

@@ -1,0 +1,23 @@
+// Kate's last letter home before the ship is an island short of somebody. The rack is in mistwood_isle/letters.txt.
+
+event letter_driftlight
+on look map_driftlight_long_dock post_box
+if core_starlight_awake,!used:letter_driftlight
+  if corin_left left
+  say kate thoughtful "Dear Papa Joss. This is a town that's *tied together*. If you fall in here somebody goes in after you, and you don't even have to know them."
+  say kate neutral "I have fallen in twice. The second time was to see if it's true."
+  say kate neutral "Tonight we write names on lanterns. I'm doing Harold, because he can't write."
+  jump stamp
+  label left
+  say kate thoughtful "Dear Papa Joss. This is a town that's *tied together*."
+  wait 0.8
+  say kate neutral "Somebody went away. He hadn't fallen in. He walked. I counted. It was eleven."
+  wait 0.8
+  say kate determined "You said that I have to come back and tell it properly. I can't yet. It isn't *finished*."
+  label stamp
+  use letter_driftlight
+  say - - *There is a stamp in the box already, on a string, so that one can use it and put it back.*
+
+event post_box_driftlight
+on look map_driftlight_long_dock post_box
+  say - - *The post box is a small boat, upside down, on a pole. "Collected when somebody happens to be going."*

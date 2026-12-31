@@ -47,9 +47,10 @@ func is_down() -> bool:
 	return hp <= 0
 
 
-func restore() -> void:
-	hp = stat("max_hp")
-	mp = stat("max_mp")
+## A good rest. One that is worth less than a bed (`percent`) takes nothing away from somebody who feels better already.
+func restore(percent: int = 100) -> void:
+	hp = maxi(hp, ceili(stat("max_hp") * percent / 100.0))
+	mp = maxi(mp, ceili(stat("max_mp") * percent / 100.0))
 
 
 ## Someone who has fallen is not healed by this; only a revival brings them back.

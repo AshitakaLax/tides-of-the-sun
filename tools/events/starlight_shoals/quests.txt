@@ -126,7 +126,7 @@ if quest:sq_messages_in_neon_bottles=5
   say npc_nan_pelican - So they *were* somebody's. And you got them out.
   say - - *She folds her towel, and unfolds it. She looks at the water, where nobody is falling in.*
   wait 0.8
-  place kate @N1,1 down
+  place kate 51 34 right
   look kate npc_nan_pelican
   say kate thoughtful I'm going to look at a fish.
   sound splash
@@ -138,7 +138,7 @@ if quest:sq_messages_in_neon_bottles=5
   fade out 0.4
   sound splash
   wait 0.8
-  place kate @N0,1 down
+  place kate 48 34 left
   fade in 0.5
   say npc_nan_pelican - *GOT YOU!*
   wait 0.8
@@ -195,7 +195,7 @@ if quest:sq_zip_line_showdown=1,!used:wire_1
   if used:kip_race met
   use kip_race
   sound throw
-  place npc_kip-2 @K0,0 down
+  place npc_kip-2 19 8 right
   say npc_kip-2 - Stop! That's *my* line! I'm the line-runner! Nobody's faster than me!
   say tessa huge_grin *Hello!* I'm Tessa!
   say npc_kip-2 - ...I timed you. On the way over here. With the *bags*. *(He looks at his watch again, and shakes it.)* Nobody's faster than me. Nobody *was*.
@@ -315,9 +315,9 @@ if quest:sq_zip_line_showdown=3
 
 event zip_tag
 on call
-  place npc_juno_marl-2 @J0,0 up
-  place tessa @J1,0 left
-  place ellie @J2,1 up
+  place npc_juno_marl-2 5 9 left
+  place tessa 6 9 left
+  place ellie 7 10 up
   sound throw
   say - - *Juno Marl has come up on the last line without anybody hearing her. She goes from knot to knot, and touches every one of them.*
   wait 0.6
@@ -365,11 +365,11 @@ if quest:sq_zip_line_showdown=4
   end
   label call
   fade out 0.4
-  place ellie @S0,0 up
-  place tessa @S1,1 up
-  place champ @S-1,1 up
-  place sophie @S-2,1 up
-  camera @S0,2 0.1
+  place ellie 33 17 up
+  place tessa 34 18 up
+  place champ 32 18 up
+  place sophie 31 18 up
+  camera 33 19 0.1
   fade in 0.6
   act ellie call_wildlife 1.6
   say ellie bright_smile Hello! Are you busy? There are some lanterns that don't know where to go!

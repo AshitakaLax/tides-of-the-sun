@@ -1,0 +1,198 @@
+// Things to look at on the Star Flats, in Tower Row and in the Glass Grotto.
+
+// ----- The Star Flats -----------------------------------------------------------------------
+
+event flats_cabin
+on look map_shoals_flats raft_house
+  say - - *A cabin as large as a bed. One can tell, because there is a bed in it, and the rest of the house hangs outside on a line.*
+
+event flats_pink
+on look map_shoals_flats pink_raft
+  if core_starlight_awake lit
+  say - - *A pink sail, and no light behind it. A second rope has been put around the raft, and a bowl of soup stands at the door. It is still warm.*
+  end
+  label lit
+  say - - *A pink sail with a light behind it. Somebody inside is telling somebody else about a very long dream with no color in it.*
+
+event flats_towels
+on look map_shoals_flats towel_post
+  say - - *A box of towels on a post, in the middle of the sea. There is a kettle, too, and there are two mugs. "In case you are pulled out here."*
+
+event flats_tea
+on look map_shoals_flats tea_table
+  say - - *A table laid for two, up to its ankles in the sea. The tide comes to tea twice a day.*
+  say ellie bright_smile And somebody always leaves it the other chair.
+
+event flats_swing
+on look map_shoals_flats swing
+  if core_starlight_awake stars
+  say - - *A swing between two poles. On still evenings one swings out over the sky and back again.*
+  end
+  label stars
+  say - - *There are stars above it and stars below it. Halfway between them, one's feet get wet.*
+  say tessa huge_grin *I went upside down and it was the SAME!*
+
+event flats_clam
+on look map_shoals_flats giant_clam
+  if core_starlight_awake lit
+  say - - *A clam as large as a bathtub. It opens by a finger's breadth, looks at them, and thinks better of it.*
+  end
+  label lit
+  say - - *The clam stands wide open, and the pearl inside is shining. One would say that it is showing off.*
+
+event flats_egret
+on look map_shoals_flats sleeping_egrets
+  call flats_egrets_asleep
+
+event flats_egret_2
+on look map_shoals_flats sleeping_egrets_2
+  call flats_egrets_asleep
+
+event flats_egret_3
+on look map_shoals_flats sleeping_egrets_3
+  call flats_egrets_asleep
+
+event flats_egrets_asleep
+on call
+  say - - *Egrets, asleep on one leg each. They ought to have flown home at dusk. It has been dusk for them since the new moon.*
+
+event flats_egret_awake
+on look map_shoals_flats sleeping_egrets_awake
+  call flats_egrets_awake
+
+event flats_egret_2_awake
+on look map_shoals_flats sleeping_egrets_2_awake
+  call flats_egrets_awake
+
+event flats_egret_3_awake
+on look map_shoals_flats sleeping_egrets_3_awake
+  call flats_egrets_awake
+
+event flats_egrets_awake
+on call
+  say - - *The egret is awake. It takes one step, looks at the light around its foot, and takes the step back again. It has been doing this for some time.*
+
+event flats_stranded
+on look map_shoals_flats stranded_raft
+  say - - *An old raft on a sandbar. Between two of the logs grows a flower. Somebody has built a small fence around it, out of matches.*
+
+event flats_starfish
+on look map_shoals_flats starfish_sign
+  say - - *Starfish, laid out on the sand like a constellation. It is the Ladle.*
+  say jen focused No. Here the handle points the other way. They have copied it from the *water*.
+
+event flats_lost
+on look map_shoals_flats lost_lantern
+  if corin_left dark
+  say - - *A paper lantern from last year, washed up flat. The name on it has run. One can only see that it was a short one.*
+  end
+  label dark
+  say - - *Last year's lantern. Somebody has dried it and unfolded it, and stood it up again. There is a new wick in it.*
+
+event flats_moon
+on look map_shoals_flats moon_in_the_water
+  say champ head_tilt *Champ puts one paw on the moon. It comes apart, and is very quickly put together again. He apologizes to it.*
+
+event flats_tower
+on look map_shoals_flats tower_in_the_water
+  say - - *The whole of the first tower stands on its head in the water, with somebody very small at the top who is waving. When one looks up there is nobody there.*
+
+event flats_sand
+on look map_shoals_flats grotto_sand
+  say - - *Sand, heaped up against a rock. When the water draws back there is a sound behind it, like somebody blowing across a bottle.*
+
+event flats_driftwood
+on look map_shoals_flats driftwood
+  say sophie calm *Sophie picks up one end of it. It is a whole tree. She puts it down again. She only wanted to know.*
+
+event flats_floats
+on look map_shoals_flats floats
+  say - - *Glass floats from somebody's net. Each of them holds a very small lagoon, the right way up.*
+
+event flats_floats_2
+on look map_shoals_flats floats_2
+  say - - *Green glass floats, hung up to dry. A hermit crab is looking at the largest one, and doing sums.*
+
+// ----- Tower Row ----------------------------------------------------------------------------
+
+event towers_hut
+on look map_shoals_towers riggers_hut
+  say - - *The riggers' hut. On the door is a list: "TAKEN OUT. BROUGHT BACK. LOOKED AT BY." There is not one gap in the third column.*
+
+event towers_towels
+on look map_shoals_towers towel_post
+  call towers_towel
+
+event towers_towels_2
+on look map_shoals_towers towel_post_2
+  call towers_towel
+
+event towers_towel
+on call
+  say - - *Towels. "FOR THOSE WHO LET GO," it says on the box, and underneath, in another hand: "No blame. We've all let go."*
+
+event towers_hammock
+on look map_shoals_towers hammock
+  say - - *A hammock with a book in it, and nobody else. The bookmark is a pulley.*
+
+event towers_ropes
+on look map_shoals_towers rope_coils
+  say - - *Rope, sorted by thickness, and a bucket of grease. "SMELL IT IF YOU MUST," says the bucket. "EVERYBODY DOES."*
+
+event towers_tags
+on look map_shoals_towers tag_board
+  say - - *One tag for each knot on this tower, and two names on every tag. The oldest has gone quite dark. "Tied: Juno. Looked at: Bero."*
+
+event towers_lamp
+on look map_shoals_towers fallen_lamp
+  say - - *The lamp of the fourth tower came down in a storm before anyone here was born. Small fish live in it now. They have kept it very clean.*
+
+event towers_view_first
+on look map_shoals_towers view_from_first
+  say - - *From here the lagoon looks like something that somebody has poured out very carefully, so as not to spill any.*
+  say levi speechless It's blue. It's... Hang on. I had a word for this.
+
+event towers_view_third
+on look map_shoals_towers view_from_third
+  say - - *One can see both villages from here. They look like two people who have pulled up their chairs to the same table.*
+
+event towers_top
+on look map_shoals_towers fourth_tower_top
+  say - - *The mast has broken off up here. Somebody has tied a ribbon to the stump, high up, so that nobody rides into it.*
+  say tessa proud That's a *very* good bow.
+
+event towers_nest
+on look map_shoals_towers gull_nest
+  say - - *A gull's nest at the top of the last tower. There are three eggs in it, a hair pin, and a tag. "Tied: gull. Looked at: Kip."*
+
+event towers_long_line
+on look map_shoals_towers long_line
+  say - - *This is the long one. It goes past the fourth tower without so much as a nod, and comes down on the fifth.*
+
+// ----- The Glass Grotto ---------------------------------------------------------------------
+
+event grotto_window
+on look map_glass_grotto sea_window
+  say - - *The rock is so thin here that the light comes through. A fish swims by on the other side. It stops, and for a while everybody looks at everybody.*
+
+event grotto_roof
+on look map_glass_grotto hole_in_the_roof
+  say - - *A shaft of light falls through a hole in the roof onto an island as large as a tablecloth. One would like to put something there. A piano, perhaps.*
+
+event grotto_giant
+on look map_glass_grotto giant_bottle
+  say - - *A bottle as large as a rowboat. A crab lives in it. It has a table, a curtain, and half of a portrait.*
+
+event grotto_letters
+on look map_glass_grotto letter_line
+  say - - *Letters, hung up on a line to dry. The ink ran a long time ago. Somebody has hung them up all the same.*
+  say kate thoughtful One can still see where they pressed hard.
+
+event grotto_organ
+on look map_glass_grotto bottle_organ
+  say - - *Bottles of every size stand in a row, and the tide blows across them. It is a slow sort of tune. It has been playing it since before there was anyone to hear.*
+
+event grotto_ship
+on look map_glass_grotto ship_bottle
+  say - - *A ship in a bottle. If one looks very closely, there is somebody in the bunk, asleep.*
+  say levi big_grin That's the best berth I've ever seen.

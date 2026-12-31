@@ -287,7 +287,7 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"race":
 			await world.run_race()
 		"rest":
-			GameSession.party.restore()
+			GameSession.party.restore(step[1].to_int() if step.size() > 1 else 100)
 			Sound.play("heal")
 		"tea":
 			for member: PartyMember in GameSession.party.members:

@@ -92,7 +92,8 @@ const KNOWN: Dictionary[String, Array] = {
 	"sky": [],
 	# The lock of the test vault. The label is for a player who gives up.
 	"keypad": ["label"],
-	"rest": [], "tea": ["hp"], "respawn": [],
+	# `rest 80` for a hammock: everybody has at least so many percent of HP and MP afterwards.
+	"rest": ["percent?"], "tea": ["hp"], "respawn": [],
 	"shop": ["shop"], "inn": ["settlement"], "save": [],
 	"call": ["event"],
 }
