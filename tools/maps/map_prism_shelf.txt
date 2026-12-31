@@ -1,0 +1,35 @@
+// Prism Deep: the Shelf. story/islands/05_starlight_shoals.md section 9, room 1.
+family prism_deep
+music mus_prism_deep
+air 60
+
+ground
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwoooooowwwwwwwwwwwwwwwww
+wwww.......wwwwwwoooooowwwwwwwwwwwwwwwww
+www.........wwwwwwwoowwwwwwwwwwwwwwwwwww
+ww...........wwwwwwoowwwwwwoooowwwwwwwww
+ww...........##ooooooooo##ooooooowwwwwww
+w............##oooooooooo#oooooooowwwwww
+ww##..........#oooooooooo#oooooooowwwwww
+ww#######HH###oooooooooo##oooooooowwwwww
+wwoo#####HH###ooooooooooo#oooooooowoooow
+wwooooooooooooooooooooooo#ooooooowwoooow
+woooooooooooooooooooooooo#ooooooooooooow
+wooooooooooooooooooooooo##ooooooooooooow
+wwoooooooooooooooooooooo##ooooooooooooow
+ww################HH######oooooooowwHHww
+ww################HH######oooooooowwHHww
+ww#########oooooooooooooooooooooowwwwwww
+ww########~~oooooooooooooooooooooowwwwww
+~~~~~~~~~~~~ooooooooooooooooooooooowwwww
+~~vvvvvvv~~~~ooooooooooooooooooooowwwwww
+~vvvvvvvvvv~~~~oooooooo~~~ooooooowwwwwww
+vvvvvvvvvvvvvv~~~~~~~~~~~~~~~~~~~~wwwwww
+vvvvvvvvvvvvvvvvvv~~~~vvvvvvvvvvvvwwwwww
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvwwwwww
+
+objects
+spawn from_driftlight 6 7 down
+spawn from_wall 36 14 up
