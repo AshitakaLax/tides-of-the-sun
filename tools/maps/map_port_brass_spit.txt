@@ -69,6 +69,7 @@ prop wreck_big 14 5 8 2 wreck_big
 prop crab_pots 23 6 2 1 crab_pots
 prop gull_3 25 6 1 1 gull
 fight enc_pb_01 17 11
+ambush spit_bandits 8 3 52 13 enc_pb_01
 // The hollow wreck. Champ smells the broth in it.
 prop wreck_hollow 8 12 6 2 wreck_hollow
 stand wreck_hollow_front 8 14 6 1 wreck_hollow_front

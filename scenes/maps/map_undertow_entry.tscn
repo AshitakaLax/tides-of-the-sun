@@ -1258,3 +1258,25 @@ numbers = Dictionary[String, int]({
 "top": 0
 })
 states = PackedStringArray()
+
+[node name="pipes" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(200, 288)
+script = ExtResource("4")
+id = "pipes"
+kind = "ambush"
+area = Rect2i(2, 5, 21, 13)
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_pb_03",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()

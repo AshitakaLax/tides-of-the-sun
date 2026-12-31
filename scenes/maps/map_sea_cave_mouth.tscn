@@ -217,6 +217,28 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
+[node name="cave_mouth" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(192, 368)
+script = ExtResource("4")
+id = "cave_mouth"
+kind = "ambush"
+area = Rect2i(2, 8, 20, 15)
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_vc_04",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="mouth_log" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(88, 272)

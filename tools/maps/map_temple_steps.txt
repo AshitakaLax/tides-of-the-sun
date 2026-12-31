@@ -72,6 +72,7 @@ chest ch_mw_06 29 22
 
 fight enc_mw_03 7 21
 fight enc_mw_03 27 18
+ambush forecourt 3 16 34 8 enc_mw_03
 
 prop rota_board 23 22 2 1 rota_board
 look waterfall 31 17 3 1

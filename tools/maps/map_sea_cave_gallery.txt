@@ -69,6 +69,7 @@ fight enc_vc_05 15 21
 fight enc_vc_06 25 19
 fight enc_vc_05 26 12
 fight enc_vc_06 25 9
+ambush cave_dark 4 9 32 23 enc_vc_05,enc_vc_06
 save shell_lantern 15 5 1 1 shell_lantern
 prop healing_pool 23 5 2 1 healing_pool
 flat mural_art 14 2 3 2 mural

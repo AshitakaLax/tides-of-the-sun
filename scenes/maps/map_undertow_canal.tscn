@@ -2554,6 +2554,28 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
+[node name="south_walk" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(320, 448)
+script = ExtResource("4")
+id = "south_walk"
+kind = "ambush"
+area = Rect2i(3, 21, 34, 7)
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_pb_05",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="loot_a" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(512, 80)

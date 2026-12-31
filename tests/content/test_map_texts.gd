@@ -153,6 +153,29 @@ func test_everything_can_be_reached_on_foot() -> void:
 	GameSession.new_game()
 
 
+## Whoever jumps out at the party lives on that map, where a player also sees such a group and the simulator has
+## weighed it. Nobody is attacked in a room with a light to rest at.
+func test_surprises_stay_in_their_places() -> void:
+	var places := 0
+	for id: String in _written():
+		var map := MapText.read(id)
+		var groups: Array = map.of_kind("fight").map(func(thing: Dictionary) -> String: return thing["name"])
+		for thing: Dictionary in map.of_kind("ambush"):
+			var where := "%s, %s" % [id, thing["name"]]
+			places += 1
+			for encounter: String in (thing["encounters"] as String).split(","):
+				check(groups.has(encounter), "%s: no group of %s is seen on this map" % [where, encounter])
+			var area := thing["area"] as Rect2i
+			var free := 0
+			for i: int in area.get_area():
+				if map.ground_is_free(area.position + Vector2i(i % area.size.x, i / area.size.x)):
+					free += 1
+			check(free >= 50, "%s: only %d cells to walk on" % [where, free])
+			for quiet: Dictionary in map.of_kind("save"):
+				check(not area.has_point((quiet["area"] as Rect2i).position), "%s: %s lies in it" % [where, quiet["name"]])
+	check(places > 10, "there are wild places")
+
+
 ## The Left Hand and the Right Hand, played with every wheel and mirror either team can reach.
 func test_the_two_hands_open_each_other() -> void:
 	equal(_written().has(HANDS[0]), _written().has(HANDS[1]), "one hand needs the other")

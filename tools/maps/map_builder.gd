@@ -292,6 +292,8 @@ func _make_thing(text: RefCounted, from: Dictionary) -> MapThing:
 		thing.words[word] = from.get(word, "")
 	for word: String in ["top", "to_col", "to_row", "reach"]:
 		thing.numbers[word] = int(from.get(word, 0))
+	if from["kind"] == "ambush":
+		thing.words["encounters"] = from["encounters"]
 	if from["kind"] == "glide":
 		for word: String in ["seconds", "pause"]:
 			thing.numbers[word] = int(from[word])

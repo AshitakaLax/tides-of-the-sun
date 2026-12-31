@@ -72,6 +72,7 @@ func _process(_delta: float) -> void:
 		if screen is BattleScreen and screen != _battle:
 			_battle = screen as BattleScreen
 			fights += 1
+			_trace("battle %d" % fights)
 		elif screen is ShopScreen and not screen.is_queued_for_deletion():
 			_shop(screen as ShopScreen)
 		elif screen is SaveScreen and not screen.is_queued_for_deletion():
@@ -115,6 +116,7 @@ func go(cell: Vector2i) -> void:
 			break
 		if world.is_busy():
 			await idle()
+			eat()
 			continue
 		var way := world.map.path(world.leader().cell(), cell)
 		if way.is_empty():

@@ -3252,6 +3252,28 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
+[node name="reef" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(400, 608)
+script = ExtResource("5")
+id = "reef"
+kind = "ambush"
+area = Rect2i(1, 6, 48, 32)
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_ch_01",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="table_2" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(640, 352)

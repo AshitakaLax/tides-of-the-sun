@@ -6357,6 +6357,50 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
+[node name="causeway_west" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(360, 176)
+script = ExtResource("5")
+id = "causeway_west"
+kind = "ambush"
+area = Rect2i(6, 5, 33, 6)
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_ch_02",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="causeway_east" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(1080, 176)
+script = ExtResource("5")
+id = "causeway_east"
+kind = "ambush"
+area = Rect2i(51, 5, 33, 6)
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_ch_02",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="painted_border" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(904, 160)

@@ -200,7 +200,8 @@ func _open_race() -> void:
 
 
 ## `--shot=map --map=map_lantern_cove --at=30,20 --beats=b01,b02 --quests=sq_x=2`: a place as it
-## is after those beats, without the scenes that would start there.
+## is after those beats, without the scenes that would start there. `--ambush=0.4`: so many seconds after
+## something jumped out at the party.
 func _open_map() -> void:
 	_live_beats()
 	var world := Main.WORLD.instantiate() as WorldScreen
@@ -212,6 +213,9 @@ func _open_map() -> void:
 	if _option("at") != "":
 		var at := _option("at").split(",")
 		world.gather(GameMap.point_of(Vector2i(at[0].to_int(), at[1].to_int())), _option("facing") if _option("facing") != "" else "down")
+	if _option("ambush") != "":
+		world._ambush._left = 0.0
+		await _main.get_tree().create_timer(_option("ambush").to_float()).timeout
 
 
 ## `--shot=scene --event=b03_pier --lines=9 --map=map_cave_landing --beats=b01,b02`: plays a scene as

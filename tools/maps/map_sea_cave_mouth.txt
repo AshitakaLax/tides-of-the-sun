@@ -38,6 +38,7 @@ flat arch 12 2 6 1 carved_arch
 look old_arch 12 3 1 1
 fight enc_vc_04 14 16
 fight enc_vc_04 15 11
+ambush cave_mouth 2 8 20 15 enc_vc_04
 prop mouth_log 4 16 3 1 log if=!used:mouth_log
 prop mouth_log_moved 4 21 3 1 log if=used:mouth_log
 chest ch_vc_02 5 9

@@ -117,6 +117,7 @@ prop olive_11 28 36 1 1 olive_tree
 prop olive_12 32 37 1 1 olive_tree_b
 prop olive_13 23 34 1 1 olive_tree
 fight enc_pb_02 30 35
+ambush hill_parrots 1 14 38 22 enc_pb_02
 prop cypress_1 16 36 1 1 cypress
 prop cypress_2 21 32 1 1 cypress
 prop cypress_3 21 36 1 1 cypress

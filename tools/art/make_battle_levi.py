@@ -94,7 +94,7 @@ def head(face: str) -> str:
 def hammer(a: Point, b: Point, light: int = 0) -> list[np.ndarray]:
     """From the end of the haft at `a` to the middle of the iron at `b`: a block with a curved claw at each corner,
     two turns of rope and the power cell between them. `light` is how brightly the cell burns."""
-    n = math.hypot(b[0] - a[0], b[1] - a[1])
+    n = float(steady.hypot(b[0] - a[0], b[1] - a[1]))
     ux, uy = (b[0] - a[0]) / n, (b[1] - a[1]) / n
 
     def at(u: float, v: float) -> Point:

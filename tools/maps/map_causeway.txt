@@ -264,6 +264,8 @@ fight enc_ch_02 27 8
 fight enc_ch_02 13 7 if=used:vault_hatch
 fight enc_ch_02 65 8
 fight enc_ch_02 78 8
+ambush causeway_west 6 5 33 6 enc_ch_02
+ambush causeway_east 51 5 33 6 enc_ch_02
 // Things to look at.
 look painted_border 55 7 3 3
 look chalk_game 58 8 4 2

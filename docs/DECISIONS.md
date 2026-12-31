@@ -12,6 +12,19 @@ each milestone, because they also go into its report.
   her sides, or half a cell behind her. What is straight ahead still comes first, people and chests come
   before scenery, she turns to whatever she uses, and nothing is reached through a wall. The numbers are
   `REACH` and its neighbors in `world_screen.gd`.
+- **In wild places the party can be attacked after a random time** (asked for on 2026-12-31). This changes the
+  rule of `BUILD_PROMPT.md` that encounters are "never random"; the visible groups stay as they were. An
+  `ambush` line in a map's text marks the place and names the encounters, always ones that are also seen on that
+  map. In such a place something jumps out after 40 to 100 seconds, whether the party walks or stands. A "!"
+  over Ellie and a bark from Champ announce it, and the battle gives the usual experience and marks.
+  - *Where:* the hill road, the north path, the sea cave (mouth and gallery), the spit and the hills of Port
+    Brass, the Undertow's entry and the south walk of the canal, the Mistwood trail, the forecourt of the temple, the
+    Cloud Stair, the Crown Reef, the Causeway and two halls of the Vault's Ring. Never in towns, houses, on
+    the ship, in puzzle rooms, at a light to rest at or in front of a boss.
+  - *When not:* the clock stands still in menus, talks, scenes and battles, and there are at least 20 seconds
+    of peace after any battle. Nobody attacks a party with less than half of its HP, half a party, or
+    somebody who walks alone. Groups that Kate made friends with keep their kind away on that map.
+  - The numbers are at the top of `scripts/world/ambush.gd`.
 
 ### What changed for the whole game
 

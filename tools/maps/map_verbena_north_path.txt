@@ -41,4 +41,5 @@ scent grape_gap 21 10 if=!used:grape_gap
 look grape_gap 21 10 1 1 if=!used:grape_gap
 fight enc_vc_02 14 12 if=static_seen
 fight enc_vc_02 30 12 if=static_seen
+ambush north_slimes 1 3 43 21 enc_vc_02 if=static_seen
 chest ch_vc_01 21 5

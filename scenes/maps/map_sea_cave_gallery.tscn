@@ -845,6 +845,28 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
+[node name="cave_dark" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(320, 512)
+script = ExtResource("4")
+id = "cave_dark"
+kind = "ambush"
+area = Rect2i(4, 9, 32, 23)
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_vc_05,enc_vc_06",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="shell_lantern" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(248, 96)

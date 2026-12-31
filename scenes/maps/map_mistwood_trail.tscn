@@ -3832,6 +3832,72 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
+[node name="trail_south" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(368, 912)
+script = ExtResource("4")
+id = "trail_south"
+kind = "ambush"
+area = Rect2i(4, 36, 38, 21)
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_mw_01,enc_mw_02",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="trail_middle" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(320, 432)
+script = ExtResource("4")
+id = "trail_middle"
+kind = "ambush"
+area = Rect2i(5, 15, 30, 12)
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_mw_01",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="trail_north" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(360, 144)
+script = ExtResource("4")
+id = "trail_north"
+kind = "ambush"
+area = Rect2i(5, 4, 35, 5)
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_mw_01,enc_mw_02",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="frogs_1" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(328, 112)

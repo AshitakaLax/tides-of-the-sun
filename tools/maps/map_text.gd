@@ -95,6 +95,9 @@ const KINDS: Dictionary[String, Array] = {
 	"vault": ["w", "h", "to_col", "to_row", "who"],
 	## A sound that is louder the closer Ellie is, heard from `reach` cells away.
 	"hum": ["sound", "reach"],
+	## A wild place: whoever is in it for a while is attacked by one of these encounters, with a comma
+	## between them. See `scripts/world/ambush.gd`.
+	"ambush": ["w", "h", "encounters"],
 }
 const WEATHER: PackedStringArray = ["mist", "sun", "showers", "cloud", "petals"]
 const SOLID: PackedStringArray = ["person", "chest", "prop", "save", "lever"]

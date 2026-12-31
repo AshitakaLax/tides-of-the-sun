@@ -78,3 +78,4 @@ flat floor_pipe 15 17 3 1 floor_pipe
 fight enc_pb_03 11 8
 fight enc_pb_03 12 16
 fight enc_pb_03 21 6
+ambush pipes 2 5 21 13 enc_pb_03

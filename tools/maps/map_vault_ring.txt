@@ -211,6 +211,8 @@ fight enc_ch_04 31 9
 fight enc_ch_04 37 25
 fight enc_ch_05 7 27
 fight enc_ch_05 33 40
+ambush ring_south 9 38 32 5 enc_ch_04,enc_ch_05
+ambush ring_north 11 9 28 3 enc_ch_04
 
 // Windows. Behind them the lagoon lives.
 flat pane_sea_1 15 4 4 3 pane_sea

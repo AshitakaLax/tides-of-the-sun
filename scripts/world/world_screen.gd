@@ -111,6 +111,7 @@ var _scent := ScentTrail.new()
 var _hums := Hums.new()
 var _weather := Weather.new()
 var _herd := Herd.new()
+var _ambush := Ambush.new()
 var _picture := TextureRect.new()
 ## The wheel that is carrying Ellie, and where everybody stood when it began to turn.
 var _ride: GearWheel
@@ -149,6 +150,8 @@ func _process(delta: float) -> void:
 		# Whoever stands still and waits for the last raptor need not take another step.
 		if _herd.follow(self, delta) and not is_busy():
 			_touch_trigger(leader().cell())
+		if not player.hurry:
+			_lurk(delta)
 	_hums.listen(self)
 	_place_camera()
 	_weather.blow(self, delta)
@@ -440,6 +443,9 @@ func move(by: Vector2) -> void:
 			if Conditions.met(map.footsteps[sound]):
 				Sound.play(sound)
 	_arrive(walker.cell())
+	# For whoever is in a hurry no time goes by, so the way counts as the time that it would take.
+	if player.hurry:
+		_lurk(moved.length() / Walker.WALK_SPEED)
 
 
 ## One axis at a time. Walking straight at a corner slips around it.
@@ -857,6 +863,25 @@ func _meet(thing: MapThing) -> void:
 	unlock()
 
 
+## Time goes by in a wild place, and perhaps somebody has waited for it.
+func _lurk(seconds: float) -> void:
+	if is_busy() or is_riding() or _on_exit:
+		return
+	var encounter := _ambush.wait(map, leader().cell(), seconds)
+	if encounter != "":
+		_jump_out(encounter)
+
+
+## An attack without a warning, or nearly: Champ hears it first.
+func _jump_out(encounter: String) -> void:
+	lock()
+	if GameSession.party.active().any(func(one: PartyMember) -> bool: return one.id == "champ"):
+		Sound.play("champ_bark")
+	await player.emote(leader().id, "surprise")
+	await fight(Content.encounter(encounter).groups, {})
+	unlock()
+
+
 ## Opens a battle on top of the map and returns how it ended.
 func fight(groups: Array[EnemyGroup], how: Dictionary) -> String:
 	var screen := BATTLE.instantiate() as BattleScreen
@@ -869,6 +894,7 @@ func fight(groups: Array[EnemyGroup], how: Dictionary) -> String:
 	screen.start(groups, how)
 	await curtain(0.0, 0.2)
 	var result: String = await screen.ended
+	_ambush.rest()
 	await curtain(1.0, 0.3)
 	screen.queue_free()
 	refresh()

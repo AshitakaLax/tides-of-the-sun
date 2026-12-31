@@ -203,6 +203,9 @@ fight enc_mw_01 27 7
 fight enc_mw_02 36 54
 fight enc_mw_02 6 42
 fight enc_mw_02 13 6
+ambush trail_south 4 36 38 21 enc_mw_01,enc_mw_02
+ambush trail_middle 5 15 30 12 enc_mw_01
+ambush trail_north 5 4 35 5 enc_mw_01,enc_mw_02
 // All the frogs, after the core has woken.
 hum frogs_1 20 6 frogs 7 if=core_mistwood_awake
 hum frogs_2 11 24 frogs 7 if=core_mistwood_awake

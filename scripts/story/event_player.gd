@@ -164,7 +164,7 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"look":
 			_look(step[1], step[2])
 		"emote":
-			await _emote(step[1], step[2])
+			await emote(step[1], step[2])
 		"act":
 			await _act(step[1], step[2], step[3].to_float() if step.size() > 3 else RESTS["act"])
 		"gather":
@@ -367,10 +367,10 @@ func _look(who: String, where: String) -> void:
 			walker.look_at_point(find(where).position)
 
 
-func _emote(who: String, emote: String) -> void:
+func emote(who: String, what: String) -> void:
 	var picture := AtlasTexture.new()
 	picture.atlas = load("res://assets/ui/emotes.png") as Texture2D
-	picture.region = Rect2(Steps.EMOTES.find(emote) * 16, 0, 16, 16)
+	picture.region = Rect2(Steps.EMOTES.find(what) * 16, 0, 16, 16)
 	for walker: Walker in _on_stage(who):
 		walker.show_emote(picture, 0.01 if hurry else RESTS["emote"])
 	await _wait(RESTS["emote"])

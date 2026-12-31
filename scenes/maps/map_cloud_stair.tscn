@@ -2994,6 +2994,28 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
+[node name="clouds" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(240, 896)
+script = ExtResource("5")
+id = "clouds"
+kind = "ambush"
+area = Rect2i(5, 17, 20, 39)
+words = Dictionary[String, String]({
+"dial": "",
+"encounters": "enc_mw_06",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="frogs_1" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(56, 256)

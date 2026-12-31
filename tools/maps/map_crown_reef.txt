@@ -159,6 +159,7 @@ flat starfish_3 7 34 1 1 starfish_c
 stand gull_2 10 34 1 1 gull_call
 // The coral garden.
 fight enc_ch_01 41 19
+ambush reef 1 6 48 32 enc_ch_01
 prop table_2 38 21 4 1 table_coral
 prop staghorn_2 44 17 3 1 staghorn
 prop sponge_2 39 16 2 1 tube_sponge
