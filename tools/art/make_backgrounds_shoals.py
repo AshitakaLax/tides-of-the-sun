@@ -18,7 +18,7 @@ from make_backgrounds_cay import basin, dashes, depth, patches, rock_face, spike
 from make_backgrounds_crownhaven import antler, brain, starfish, table, tubes
 from mistwood_scenery import PAPER, hang, rope, solid, wash
 from scenery import H, W, bands
-from shoals_scenery import (AIR, BAR, CHECK, CORAL, GLOW, HAZE, MAST, MIRROR, NIGHT, PAPERS, PULLEY, RAMP, STAR, TIMBER, boards, cloud_bank, far_driftlight, few_colors, field, garland,
+from shoals_scenery import (AIR, BAR, CHECK, CORAL, GLOW, HAZE, MAST, MIRROR, NIGHT, PAPERS, RAMP, STAR, TIMBER, boards, cloud_bank, far_driftlight, few_colors, field, garland,
                             glow, graded, lantern, mast, milky_way, mirror, mix, prism_lamp, pulley, raft, ring_of_light, ripples, rope_rail, round_lantern, sail_roof, shine,
                             stars, steps)
 
@@ -425,7 +425,7 @@ def driftlight_long_dock() -> np.ndarray:
         pixel.rect(img, x, y, 1, 2, PAPERS["red"][3])
         pixel.put(img, x, 2 * line - y, PAPERS["red"][2])
     ripples(img, rng, YY > line + 1, line + 2, 126, 80, RED[4], 0.3)
-    glow(img, [(232, 108, 84, 0.62), (408, 108, 84, 0.62)], "#a8485a", 0.56, (YY > line + 1) & (YY < 122), 0.3)  # a dark coat stands out from this
+    glow(img, [(320, 111, 390, 0.72)], "#a8485a", 0.4, (YY > line + 1) & (YY < 122), 0.055)  # a dark coat stands out from this
     # The dock, straight to the north. It grows broader toward us and ends at the wide place where we stand.
     half = 1.9 * (YY + 0.5 - line) + 1.0
     way = (np.abs(XX + 0.5 - 320) < half) & (YY > line + 1) & (YY < 124)
@@ -445,13 +445,14 @@ def driftlight_long_dock() -> np.ndarray:
     lamps = [(round(320 + side * (1.9 * (foot - line) - 1)), foot, tall, size) for foot, tall, size in ((92, 5, 1), (95, 9, 2), (99, 16, 3), (105, 26, 4), (113, 40, 5)) for side in (-1, 1)]
     lamps += [(x, 123, 52, 6) for x in (30, 104, 178, 462, 536, 610)]
     heads = [(x, foot - tall - 1 - size // 2, size, foot) for x, foot, tall, size in lamps]
+    for x, _, size, _ in heads:  # they stand in the water as well
+        if size == 6:
+            shine(img, rng, x, 104, 15, 3, "red", 0.5, ~way & (YY < 121))
     for x, foot, tall, size in lamps:
         dock_post(img, x, foot, tall, size)
     glow(img, [(x + 0.5, y, 5 + size * 5.5, 0.9) for x, y, size, _ in heads], AIR["red"], 0.44, YY < 121)
     glow(img, [(x, foot + 2, 14 + size * 13, 0.7) for x, _, size, foot in heads if size > 4] + [(320, 150, 190, 0.35)], "#e0404a", 0.3, floor | way, 0.3)
-    for x, y, size, foot in heads:
-        if size == 6:
-            shine(img, rng, x, 104, 15, 3, "red", 0.5, ~way & (YY < 121))
+    for x, y, size, _ in heads:
         dock_lamp(img, x, y, size)
     for x in (66, 574):  # mooring posts
         solid(img, (np.abs(XX - x) < 8) & (YY >= 197) & (YY < 222), [RED[0], RED[2], wood[1], wood[3]], 3)
@@ -479,8 +480,8 @@ def dish(img: np.ndarray, x: float, y: float, r: float, way: int) -> None:
     pixel.paint(img, bowl & (np.abs(v) < 0.6), MAST[2])
     tip = (x + way * r * 0.85 * c, y - way * r * 0.85 * s * way)
     pixel.paint(img, PAPER.stroke((x, y), tip), MAST[1])
-    pixel.paint(img, pixel.disc(W, H, *tip, 2.2), PULLEY[0])
-    pixel.paint(img, pixel.disc(W, H, *tip, 1.5), PULLEY[3])
+    pixel.paint(img, pixel.disc(W, H, *tip, 2.2), MAST[0])
+    pixel.paint(img, pixel.disc(W, H, *tip, 1.5), RAMP["star_lantern"][1])
 
 
 def old_relay(img: np.ndarray, x: int, foot: int) -> None:

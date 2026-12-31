@@ -463,7 +463,8 @@ def far_driftlight(rng: np.random.Generator, cx: int, line: int, half: int, air:
     poles += [(cx, line - 28), (cx + half - 2, line - 9)]
     poles.sort()
     for px, py in poles:
-        pixel.rect(img, px, py, 1, line - py - 1, wood[2])
+        if px != cx:  # the house has its own
+            pixel.rect(img, px, py, 1, line - py - 1, wood[2])
     n = 0
     for (ax, ay), (bx, by) in zip(poles, poles[1:]):
         points = hang((ax, ay), (bx, by), 3, max(bx - ax, 2))
