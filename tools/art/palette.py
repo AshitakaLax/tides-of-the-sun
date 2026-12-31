@@ -453,7 +453,21 @@ CROWNHAVEN_EFFECTS: dict[str, list[str]] = {}
 _add(CROWNHAVEN_EFFECTS)
 REEF: dict[str, list[str]] = {}
 _add(REEF)
-KINGSREACH: dict[str, list[str]] = {}
+KINGSREACH: dict[str, list[str]] = {
+    "honey_cobble": ["#5d4a4e", "#a0866a", "#c5ab86", "#d9c09a", "#f1e3c2"],  # the streets
+    "honey_flag": ["#6f5c5c", "#b39c82", "#d6c4a4", "#e8dabc", "#fbf4e0"],  # landings and the forecourt
+    "honey_wall": ["#5a4046", "#a08064", "#ccb08a", "#e3cda6", "#f7ecd0"],  # what holds up a terrace
+    "garden_path": ["#7a5f56", "#c09f80", "#dcc09c", "#ecd8b6", "#faeed2"],
+    "clipped": ["#17352f", "#28583c", "#3b7a45", "#5f9f4d", "#94c65f"],  # hedges
+    "bloom_leaf": ["#1d3a32", "#2f5f3f", "#46854a", "#73ad55", "#a9cf6a"],
+    "royal_cloth": ["#141c44", "#1d3369", "#274c8e", "#3f69ae", "#7f9fd4"],
+    "sun_plaster": ["#6d4440", "#cf9f72", "#edc894", "#f9e0b6", "#fff3d8"],  # some houses are not stone
+    "shell_plaster": ["#6a424a", "#cf9a8c", "#ecc2ac", "#f9ddc8", "#fff1e4"],
+    "sea_shutter": ["#153a4c", "#256a80", "#3d93a2", "#74bfc0", "#bfe6da"],
+    "quay_plank": ["#40303a", "#7d6353", "#a68a6c", "#c4a985", "#e0caa4"],
+    "trim_stone": ["#6f5a58", "#c8b091", "#f2e3c4", "#fff9ea"],  # frames, cornices, columns
+    "sunburn": ["#6a2430", "#b95b48", "#e58a68", "#f7b48c"],  # Levi after eleven miles at the oars
+}
 _add(KINGSREACH)
 GLASSWATER: dict[str, list[str]] = {
     "glass_lagoon": ["#0f4a68", "#1c7696", "#2790ab", "#52b7c2", "#d2f6ee"],  # the calm water between the domes
