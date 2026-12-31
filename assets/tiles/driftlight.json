@@ -29,12 +29,28 @@
   "deck/floor": {"at": [0, 90], "frames": 2}
  },
  "objects": {
-  "gangplank_across": {"at": [0, 107], "size": [3, 3], "frames": 4},
-  "gangplank_across_long": {"at": [0, 104], "size": [4, 3], "frames": 4},
-  "gangplank_down": {"at": [0, 110], "size": [3, 3], "frames": 4},
-  "gangplank_down_long": {"at": [0, 96], "size": [3, 4], "frames": 4},
-  "quiet_boards": {"at": [0, 100], "size": [8, 4]},
-  "second_rope": {"at": [8, 100], "size": [4, 1]},
-  "second_rope_down": {"at": [12, 96], "size": [1, 4]}
+  "gangplank_across": {"at": [0, 180], "size": [3, 3], "frames": 4},
+  "gangplank_across_long": {"at": [0, 177], "size": [4, 3], "frames": 4},
+  "gangplank_down": {"at": [0, 183], "size": [3, 3], "frames": 4},
+  "gangplank_down_long": {"at": [0, 165], "size": [3, 4], "frames": 4},
+  "quiet_boards": {"at": [0, 173], "size": [8, 4]},
+  "second_rope": {"at": [12, 118], "size": [4, 1]},
+  "second_rope_down": {"at": [12, 112], "size": [1, 4]},
+  "lantern_house": {"at": [0, 110], "size": [12, 13]},
+  "lantern_house_light": {"at": [0, 123], "size": [10, 13], "glow": true},
+  "easy_mooring": {"at": [0, 157], "size": [11, 8]},
+  "easy_mooring_light": {"at": [7, 136], "size": [9, 7], "glow": true},
+  "tide_market": {"at": [0, 148], "size": [11, 9]},
+  "tide_market_light": {"at": [0, 169], "size": [9, 4], "glow": true},
+  "home_keel": {"at": [10, 96], "size": [6, 6], "states": ["plain", "quiet"]},
+  "home_keel_light": {"at": [12, 108], "size": [4, 4], "glow": true},
+  "home_sail": {"at": [10, 123], "size": [6, 6], "states": ["plain", "quiet"]},
+  "home_sail_light": {"at": [12, 116], "size": [4, 2], "glow": true},
+  "home_wheelhouse": {"at": [5, 96], "size": [5, 7], "states": ["plain", "quiet"]},
+  "home_wheelhouse_light": {"at": [11, 148], "size": [5, 5], "glow": true},
+  "home_barge": {"at": [0, 136], "size": [7, 6], "states": ["plain", "quiet"]},
+  "home_barge_light": {"at": [11, 153], "size": [5, 3], "glow": true},
+  "home_bow": {"at": [0, 96], "size": [5, 7], "states": ["plain", "quiet"]},
+  "home_bow_light": {"at": [7, 143], "size": [5, 5], "glow": true}
  }
 }

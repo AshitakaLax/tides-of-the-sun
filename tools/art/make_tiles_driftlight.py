@@ -10,6 +10,7 @@ that is taller than 4096 pixels.
 from __future__ import annotations
 
 import driftlight_ground as under
+import driftlight_houses as houses
 import driftlight_lanterns as light
 from city_sheet import CityPage
 
@@ -47,6 +48,17 @@ def on_the_rafts(page: CityPage) -> None:
     page.thing("second_rope_down", under.second_rope(False))
 
 
+def village(page: CityPage) -> None:
+    for name, build_house in houses.LARGE.items():
+        house = build_house()
+        page.thing(name, house.picture)
+        page.light(name + "_light", house.glow)
+    for name, build_house in houses.HOMES.items():
+        house = build_house()
+        page.thing(name, [[house.picture], [houses.drained(house.picture)]], ["plain", "quiet"])
+        page.light(name + "_light", house.glow)
+
+
 PAPER = ["flat", "gold", "pastel", "red", "taken_in"]
 LIGHTS = ["weak", "gold", "pastel", "red"]
 
@@ -79,6 +91,7 @@ def build() -> dict[str, CityPage]:
     pages = {"driftlight": CityPage(), "driftlight_lanterns": CityPage()}
     grounds(pages["driftlight"])
     on_the_rafts(pages["driftlight"])
+    village(pages["driftlight"])
     lanterns(pages["driftlight_lanterns"])
     return pages
 
