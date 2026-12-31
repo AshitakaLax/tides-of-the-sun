@@ -135,8 +135,8 @@ func test_levels_on_the_way() -> void:
 		party.join("caelen")
 		party.gain_beat_xp()
 		if with_quests:
-			for fight: Array in QUEST_FIGHTS:
-				party.gain_xp(Balance.quest_xp(Content.quest(fight[0]).recommended_level))
+			for id: String in ["sq_runaway_shell_bots", "sq_missing_bone_cracker"]:
+				party.gain_xp(Balance.quest_xp(Content.quest(id).recommended_level))
 		for id: String in ["enc_vc_04", "enc_vc_05", "enc_vc_06"]:
 			_fight(party, id)
 		equal(party.member("ellie").level, 4 if with_quests else 3, "Ellie at Old Clamps" + how)
@@ -174,14 +174,14 @@ func test_levels_on_the_way() -> void:
 		if with_quests:
 			for id: String in ["sq_dino_sitting_duty", "sq_echoes_of_the_tide_lock"]:
 				party.gain_xp(Balance.quest_xp(Content.quest(id).recommended_level))
-		print(party.member("ellie").level)
 		party.gain_beat_xp()
 		party.join("levi")
 		party.join("jen")
-		print(party.member("ellie").level, " ", party.member("levi").level, " ", party.member("jen").level)
+		check(party.member("ellie").level in [16, 17, 18], "Ellie meets Levi at level 16 to 18, not %d" % party.member("ellie").level)
 		for id: String in ["enc_ch_02", "enc_ch_03", "enc_ch_04", "enc_ch_05", "enc_ch_06"]:
 			_fight(party, id)
-			print(id, " ", party.member("ellie").level)
+		# Whoever walks around half of them comes a level earlier.
+		check(party.member("ellie").level in [19, 20], "Ellie meets Warden Prime at level 19 or 20, not %d" % party.member("ellie").level)
 
 
 ## A boss and the story beat it ends.
