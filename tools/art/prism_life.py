@@ -11,7 +11,7 @@ import numpy as np
 import palette
 import pixel
 import steady
-from prism_ground import ABYSS, BUBBLE, CREAM, GOLD, KELP, ORANGE, PEARL, REEF, ROCK, ROSE, SAND, SEA, TEAL, VIOLET
+from prism_ground import ABYSS, BUBBLE, CREAM, GOLD, KELP, ORANGE, PEARL, REEF, ROCK, ROSE, SAND, TEAL, VIOLET
 from reef_coral import branches, dome, fan, pipes, plates, starfish
 from rig import Rig
 from shipwright import chance

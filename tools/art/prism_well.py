@@ -15,7 +15,6 @@ import steady
 from prism_ground import BRASS, BUBBLE, CREAM, GOLD, PEARL, ROSE, SEA, STONE, TEAL, VIOLET
 from prism_life import ellipse, shadow, tiles
 from rig import Rig
-from tiles import T
 from undertow_things import block
 
 mix, LINE = palette.mix, palette.LINE_OF

@@ -16,7 +16,7 @@ from tiles import E, N, NE, NW, PAD, S, SE, SW, T, WEST, Bank, facing, wide
 
 RAMP, mix = palette.RAMPS, palette.mix
 SAND, REEF, ROCK, TOP, ABYSS, SEA, STONE, BRASS = (RAMP["prism_" + n] for n in ("sand", "reef", "rock", "top", "abyss", "sea", "stone", "brass"))
-ROSE, VIOLET, TEAL, GOLD, ORANGE, LIME, CREAM = (RAMP["deep_" + n] for n in ("rose", "violet", "teal", "gold", "orange", "lime", "cream"))
+ROSE, VIOLET, TEAL, GOLD, ORANGE, CREAM = (RAMP["deep_" + n] for n in ("rose", "violet", "teal", "gold", "orange", "cream"))
 KELP, PEARL, BUBBLE, DEEP_WELL = RAMP["kelp"], RAMP["pearl_light"], RAMP["bubble"], RAMP["prism_well"]
 FOUR = range(4)
 

@@ -11,7 +11,7 @@ import numpy as np
 import palette
 import pixel
 import steady
-from prism_ground import ABYSS, BRASS, BUBBLE, CREAM, DIM, GOLD, KELP, ORANGE, PALE, PALE_LIT, PEARL, ROCK, ROSE, SAND, SEA, SOFT, STONE, TEAL, VIOLET
+from prism_ground import BRASS, BUBBLE, CREAM, DIM, GOLD, KELP, ORANGE, PALE, PALE_LIT, PEARL, ROCK, ROSE, SAND, SEA, SOFT, STONE, TEAL, VIOLET
 from prism_life import ellipse, shadow, tiles
 from rig import Rig
 from shipwright import chance
@@ -356,7 +356,7 @@ def tinted(colors: np.ndarray, area: np.ndarray, tones: list[str], seed: int = 0
 
 
 M = 26
-BLUES, DEEPS = [SEA[2], mix(SEA[2], SEA[3], 0.5), SEA[2]], [SEA[1], SEA[1], mix(SEA[1], SEA[2], 0.5)]
+DEEPS = [SEA[1], SEA[1], mix(SEA[1], SEA[2], 0.5)]
 CREAMS, GOLDS = [CREAM[3], CREAM[2], SAND[4]], [GOLD[2], GOLD[2], GOLD[3]]
 
 

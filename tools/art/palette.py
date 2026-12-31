@@ -607,7 +607,6 @@ PRISM: dict[str, list[str]] = {
     "deep_teal": ["#0e3f5a", "#17798c", "#33bab0", "#88eccc", "#e4fff2"],
     "deep_gold": ["#4c3248", "#aa7240", "#ecb250", "#ffde88", "#fffcd6"],
     "deep_orange": ["#502648", "#b85842", "#f28c5c", "#ffc090", "#fff0d6"],
-    "deep_lime": ["#1f4450", "#50884a", "#95c55c", "#d4ea8c", "#fcffd6"],
     "deep_cream": ["#4a4c74", "#9c9aae", "#dcd2ca", "#f8eeda", "#ffffff"],
     "kelp": ["#0c3048", "#1c5c56", "#36895e", "#76b866", "#caea8e"],
     "bubble": ["#4a86b4", "#8cc4dc", "#c8eef0", "#f0ffff", "#ffffff"],

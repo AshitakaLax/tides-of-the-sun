@@ -12,7 +12,7 @@ import palette
 import pixel
 import steady
 from cave_things import crystals
-from prism_ground import ABYSS, BRASS, BUBBLE, CREAM, GOLD, KELP, ORANGE, PEARL, REEF, ROCK, ROSE, SAND, SEA, STONE, TEAL, VIOLET
+from prism_ground import ABYSS, BRASS, BUBBLE, CREAM, GOLD, ORANGE, ROCK, ROSE, SAND, SEA, STONE, TEAL, VIOLET
 from prism_life import ellipse, shadow, tiles
 from reef_coral import dome
 from rig import Rig
