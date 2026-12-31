@@ -118,7 +118,7 @@ ALARIC = Person(
 ..iihhhhshhhhhgg
 """},
     ink=ink({"2": RAMP["crystal"][3], "3": RAMP["crown_brass"][1], "4": RAMP["crown_brass"][3], "5": RAMP["crown_brass"][2], "X": "#3a4668"},
-            hair="hair_sandy", main="court_blue", second="court_honey", leather="court_honey", metal="brass"),
+            hair="hair_court", main="court_blue", second="court_honey", leather="court_honey", metal="brass"),
     legs=HEM, head_y=1, body_y=13, bob=SWAY)
 
 

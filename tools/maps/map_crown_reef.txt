@@ -1,0 +1,198 @@
+// Crown Reef: wading paths between the deep channels, from the stair of the harbor to Levi's lost ship in the far corner.
+// Poles with blue pennants show the way to the wreck, pink ones the arms at its sides.
+family crownhaven_atoll crownhaven_causeway
+music mus_crownhaven
+
+ground
+                       HHHH                       
+                       HHHH                       
+                       HHHH                       
+                       HHHH                       
+~~~~~~~~~~~TTTTT~-----------------~TTT~~~~~~~~~~~T
+TTT~~~----~~TTTT~-C-------------C~~TTT~---------~~
+TT~~C------~~~~~~----------------~~~~~~--^^^^^--~~
+TT~-----------C-----R-------------------^^^^^^^-~~
+TT~C------------------------------------^^^^^^^-~~
+TT~-------------------------------------##HH###-~~
+TT~------------------~~----~~~~~~~~--C--##HH###-~~
+~T~---------C~~~~~~~~~~C---~~~~~TT~~~-----------~~
+TT~---------~~~~~~~~~~~--------~~TTT~~----------~~
+TT~~~~~~~~~~~~~~~~------------C-~~TTT~~~~~~---~~~~
+TTTTTTTTTTTTT~~~-C---.........---~~~~~~~~~~~~~~~~~
+TTT~TTTTTTTT~~~~--....,,,,,,...---~~~~------~~~~~~
+~~~~~~~~~~~~~~~~--....,,,,,,...C-----C----------~~
+~~~~~~-------------...,,,......-----------------~~
+~~~-----------------..........-----------------C~~
+~~---------------------......-------------------~~
+~----~~~~~~~~~--C-CR---------C-~~~~~~-----------~~
+~---~~~~~~~~~~~----~~~~------R-~~~~~~~C--R--C---~~
+~---~~~~~~~~~~~----~TT~~==~~~~~~~TTTT~~--~~~~---~~
+~---~~~~~~~~~~~----~TTT~==~TTTTTTTTTTT~~~~T~~~==~~
+~---~~~~~~~~~~~---~~TT~~==~~TTTTTTTTTTT~~~~~~~==~~
+~----~~~~~~~~~----~~~~~~==~~~~~~TTTTTT~~~~--~~==~~
+~~-C---~~~~~-----~~~~~~~==~~~~~~~~~~~~~~---------~
+~~~-------------~~~~-------~~~~~~---C------....--~
+~~~~~---------~~~~~-C-------------R-------......-~
+~~~~~~-------~~~~~~-----------------------......-~
+TT~~~~~~~~~~~~T~~--------------------------....-R~
+TTTT~~~~~~TTTTT~~--------------------------------~
+TTTT~~~~~~~~~~~~~------------~~~-----------------~
+TTT~~---------~~~~~~~C-------~~~----------------~~
+TTT~---.....---~~~~~~---------~~---------------~~~
+TTT~--........-~TTT~~---------~~~--------------~~~
+TT~~~--......--~TTT~~-R--------~~~~------------~~~
+~TTT~~--------~~TTT~~----------~~~~~~~--------~~~~
+~TTTT~~~~~~~~~~~~TT~~~~~---~~~~~TTT~~~~~-----~~~~~
+~TT~~~~~~~~~~~~~~~~~~~~~~~~~~TTT~~~~~~~~~~~~~~~~~~
+
+objects
+// The stair from the harbor.
+spawn from_harbor 24 2 down
+exit to_harbor 23 0 4 1 map_kingsreach_harbor from_reef
+flat harbor_wall_1 0 0 4 4 harbor_wall
+flat harbor_wall_2 4 0 4 4 harbor_wall_b
+flat harbor_wall_3 8 0 4 4 harbor_wall_c
+flat harbor_wall_4 12 0 4 4 harbor_wall
+flat harbor_wall_5 16 0 4 4 harbor_wall_c
+flat harbor_wall_6 20 0 4 4 harbor_wall
+flat harbor_wall_7 26 0 4 4 harbor_wall_c
+flat harbor_wall_8 30 0 4 4 harbor_wall
+flat harbor_wall_9 34 0 4 4 harbor_wall_c
+flat harbor_wall_10 38 0 4 4 harbor_wall_b
+flat harbor_wall_11 42 0 4 4 harbor_wall
+flat harbor_wall_12 46 0 4 4 harbor_wall_c
+flat harbor_stair 22 0 6 5 harbor_stair
+flat harbor_stair_wash 23 4 4 1 harbor_stair_wash
+stand lamp_1 22 2 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_1 22 2 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_1 22 2 2 1 crystal_lamp_light if=core_crownhaven_awake
+stand lamp_2 26 2 2 1 crystal_lamp:dark if=!core_crownhaven_awake
+stand lamp_lit_2 26 2 2 1 crystal_lamp:lit if=core_crownhaven_awake
+stand lamp_light_2 26 2 2 1 crystal_lamp_light if=core_crownhaven_awake
+flat shoes 25 3 2 1 shoes
+look two_pairs_of_shoes 25 3 2 1
+prop reef_sign 28 5 2 1 reef_sign
+prop garden_gate_west 17 6 5 1 coral_garden
+prop garden_gate_east 30 6 5 1 coral_garden_b
+// Blue pennants: the way to the wreck. Pink ones: the side arms.
+stand pole_1 22 9 1 1 wading_pole
+stand pole_2 28 11 1 1 wading_pole
+stand pole_3 34 15 1 1 wading_pole
+stand pole_4 38 16 1 1 wading_pole
+stand pole_5 45 22 1 1 wading_pole
+stand pole_6 48 25 1 1 wading_pole
+stand pole_7 23 22 1 1 wading_pole
+stand pole_8 27 26 1 1 wading_pole
+stand pole_9 32 32 1 1 wading_pole
+stand pole_pink_1 15 7 1 1 wading_pole_b
+stand pole_pink_2 37 7 1 1 wading_pole_b
+stand pole_pink_3 16 17 1 1 wading_pole_b
+stand pole_pink_4 22 34 1 1 wading_pole_b
+// West: the garden of the great clam.
+fight enc_ch_01 15 8
+prop giant_clam 6 9 3 1 giant_clam
+prop anemone_1 3 10 2 1 anemone
+prop anemone_2 9 6 2 1 anemone_b
+prop anemone_3 9 11 2 1 anemone
+prop fans_1 5 6 3 1 sea_fans
+prop sponge_1 4 12 2 1 tube_sponge
+prop brain_1 7 12 3 1 brain_coral
+flat shoal_1 5 7 4 3 shoal
+flat seagrass_1 10 8 3 2 seagrass
+stand heron_1 12 8 1 1 heron
+flat starfish_1 8 8 1 1 starfish
+// East: a rock at the edge of the open sea, and the lamp that somebody keeps polished.
+prop sea_lamp 43 6 2 1 sea_lamp:dark if=!core_crownhaven_awake
+prop sea_lamp_lit 43 6 2 1 sea_lamp:lit if=core_crownhaven_awake
+stand sea_lamp_light 43 6 2 1 sea_lamp_light if=core_crownhaven_awake
+flat sea_lamp_on_water 43 4 2 2 sea_lamp_shine if=core_crownhaven_awake
+look rain_pool 45 8 2 1
+flat rain_pool_art 44 7 3 2 tide_pool
+stand gull_1 41 7 1 1 gull
+stand pelican 47 13 2 1 pelican
+stand bell_buoy 37 13 2 1 bell_buoy
+look bell_buoy_look 38 12 1 1
+prop table_1 45 12 3 1 table_coral
+flat seagrass_2 39 12 3 2 seagrass_b
+// The cay in the middle.
+prop parasol 27 17 3 1 parasol
+prop sandcastle 21 18 3 1 sandcastle
+prop palm_1 21 15 1 1 palm
+prop palm_2 28 15 1 1 palm
+prop palm_3 24 17 1 1 palm
+prop bush_1 23 15 1 1 bush
+prop bush_2 26 16 1 1 bush_b
+stand grass_1 25 16 1 1 tall_grass
+stand grass_2 22 16 1 1 tall_grass
+flat shells 26 19 1 1 shells
+flat starfish_2 30 17 1 1 starfish_b
+glide turtle 0 13 1 2 turtle 17 13 34 11
+prop garden_cay_west 16 15 5 1 coral_garden_b
+prop garden_cay_east 29 14 5 1 coral_garden
+glide fish_east 49 14 1 2 fish_school 31 14 30 9
+// South-west: the blue hole. Whoever stands on its far side sees who lives in it.
+fight enc_ch_01 16 18
+prop garden_hole_east 13 25 5 1 coral_garden
+stand garden_hole_west 2 25 5 1 coral_garden_b
+glide ray 14 23 3 2 ray 3 23 11 5
+glide fish_hole 4 21 3 1 fish_school_right 13 21 16 3
+look blue_hole 7 28 5 1
+flat shoal_2 9 28 4 1 shoal_b
+prop fans_2 3 29 3 1 sea_fans
+prop staghorn_1 14 28 3 1 staghorn
+// South: a shoal, and an anchor that is older than the harbor.
+flat shoal_3 22 28 4 3 shoal
+flat shoal_4 26 30 4 3 shoal_b
+flat seagrass_3 19 30 3 2 seagrass
+prop reef_rock_1 19 29 2 1 reef_rock_b
+fight enc_ch_01 26 34
+prop big_anchor 25 37 3 1 big_anchor
+prop anemone_4 22 37 2 1 anemone_b
+prop brain_2 28 37 3 1 brain_coral
+prop wreck_ribs 31 28 5 1 wreck_ribs
+// The sandbar in the deep.
+vault sandbar_hop 17 31 1 2 12 35 ship
+vault sandbar_hop_back 13 35 1 1 18 32 ship
+chest ch_ch_05 8 35
+flat shells_2 10 36 1 1 shells
+flat starfish_3 7 34 1 1 starfish_c
+stand gull_2 10 34 1 1 gull_call
+// The coral garden.
+fight enc_ch_01 41 19
+prop table_2 38 21 4 1 table_coral
+prop staghorn_2 44 17 3 1 staghorn
+prop sponge_2 39 16 2 1 tube_sponge
+prop anemone_5 42 16 2 1 anemone
+flat shoal_5 39 18 4 3 shoal
+stand buoy_1 34 21 1 1 buoy
+// The wreck. Everybody got ashore, and Levi has counted them more than once.
+prop wreck_mast 39 30 2 1 wreck_mast
+prop wreck_bow 33 36 7 1 wreck_bow
+prop wreck_stern 42 36 6 1 wreck_stern
+chest ch_ch_01 41 34
+look torn_sail 38 30 4 1
+prop ship_wheel 45 29 2 1 ship_wheel
+flat rope_with_knots 42 27 4 2 knotted_rope
+look thirty_knots 42 27 4 2
+prop barrel_1 43 30 1 1 barrel
+stand barrel_2 31 34 1 1 barrel_float
+stand planks_1 40 37 3 1 planks
+stand planks_2 34 26 3 1 planks
+stand gull_3 45 32 1 1 gull_flying
+flat shoal_6 40 32 4 3 shoal_b
+glide gull_air 49 11 1 1 gull_flying -2 5 26 17
+glide gull_air_2 0 29 1 1 gull_flying_right 52 21 31 12
+flat stones_1 23 8 2 1 sunken_stones
+flat stones_2 30 9 2 1 sunken_stones_b
+flat stones_3 18 9 2 1 sunken_stones
+flat stones_4 34 17 2 1 sunken_stones_b
+flat stones_5 20 29 2 1 sunken_stones
+flat stones_6 12 19 2 1 sunken_stones_b
+flat stones_7 39 32 2 1 sunken_stones
+flat stones_8 6 26 2 1 sunken_stones_b
+flat stones_9 28 35 2 1 sunken_stones
+flat urchin_1 24 13 1 1 urchin
+flat urchin_2 35 30 1 1 urchin
+hum surf 25 6 surf 14
+hum surf_west 6 30 surf 12
+hum surf_east 47 34 surf 12

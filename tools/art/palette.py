@@ -452,7 +452,7 @@ CROWNHAVEN_PEOPLE: dict[str, list[str]] = {
     "bay_green": ["#12352f", "#256353", "#41937a", "#86cbaa"],  # Glasswater: white, green and brass
     "bay_white": ["#4f5b74", "#a9b6c4", "#e2e9e8", "#ffffff"],
     "night_coat": ["#14162a", "#262b47", "#3a4264", "#5f6b92"],
-    "hair_sandy": ["#51474f", "#978a83", "#cabfae", "#ebe3d0", "#fbf7ea"],
+    "hair_court": ["#51474f", "#978a83", "#cabfae", "#ebe3d0", "#fbf7ea"],
     "hair_ginger": ["#4b2019", "#94412a", "#cf6d38", "#f3a660", "#ffd492"],
     "marmalade": ["#5c2618", "#bd5a20", "#ee8f37", "#ffc070", "#fff1d8"],
     "smoke": ["#4a4554", "#827c8a", "#b3aeb8", "#dcd9de"],
@@ -462,7 +462,15 @@ CROWNHAVEN_ENEMIES: dict[str, list[str]] = {}
 _add(CROWNHAVEN_ENEMIES)
 CROWNHAVEN_EFFECTS: dict[str, list[str]] = {}
 _add(CROWNHAVEN_EFFECTS)
-REEF: dict[str, list[str]] = {}
+REEF: dict[str, list[str]] = {  # living coral and what lives in it
+    "polyp_pink": ["#6b2048", "#c23f74", "#f2708f", "#ffb0ad", "#fff0e6"],
+    "polyp_violet": ["#43265f", "#7d4aa3", "#ad74cf", "#d9aaee", "#f8e6ff"],
+    "polyp_teal": ["#12505a", "#1f8f8a", "#46c9ad", "#a2f0cf", "#ecfff4"],
+    "polyp_lime": ["#3a4a24", "#6f8a35", "#a6bd4c", "#dce27f", "#fbf9c8"],
+    "polyp_orange": ["#6e2c1f", "#c1562b", "#f08b45", "#ffc37f", "#fff0cf"],
+    "polyp_gold": ["#64391f", "#b87d2d", "#eab545", "#ffe28a", "#fffad6"],
+    "polyp_cream": ["#6b5566", "#b79b9c", "#e6cfbf", "#fbecd9", "#ffffff"],
+}
 _add(REEF)
 KINGSREACH: dict[str, list[str]] = {
     "honey_cobble": ["#5d4a4e", "#a0866a", "#c5ab86", "#d9c09a", "#f1e3c2"],  # the streets

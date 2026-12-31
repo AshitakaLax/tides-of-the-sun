@@ -306,6 +306,8 @@ def rows() -> list[dict[str, object]]:
         add(f"tiles_{site['id']}", "tileset", f"assets/tiles/{site['id']}.png", "16x16", milestone,
             f"{site['display_name']}; drained and cured")
     add("tiles_windrunner", "tileset", "assets/tiles/windrunner.png", "16x16", 2, "The Windrunner, deck and cabin")
+    add("tiles_crownhaven_causeway", "tileset", "assets/tiles/crownhaven_causeway.png", "16x16", 4,
+        "The Causeway between the two cities: road, trams, pillar and hatch, for each of its story states")
     add("tiles_glasswater_interior", "tileset", "assets/tiles/glasswater_interior.png", "16x16", 4,
         "Rooms of Glasswater: study, inn, test vault and empty workshop")
     add("tiles_canopy_race", "tileset", "assets/tiles/canopy_race.png", "16x16", 2,
