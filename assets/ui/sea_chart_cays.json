@@ -1,0 +1,16 @@
+{
+ "frame": [
+  24,
+  24
+ ],
+ "states": [
+  "teakettle",
+  "long_nap",
+  "marigold",
+  "first_step"
+ ],
+ "columns": [
+  "known",
+  "chosen"
+ ]
+}
