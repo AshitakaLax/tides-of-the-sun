@@ -18,6 +18,7 @@ import pixel
 import steady
 from clockwork import LINE, RAMP, ball, bulk, flat, lined, poly, polar, puff, sparks, stamp, tube, turned
 from growth import mass, smooth
+from ray_body import Body, render
 from rig import Point
 
 GLOW, FRILL, GOLD, VIOLET, SKY, GLASS, CLOUD, INK = (RAMP[n] for n in ("star_glow", "jelly_frill", "star_lantern", "star_violet", "high_sky", "prism_glass", "storm_cloud", "gloam"))
@@ -492,10 +493,381 @@ def storm_poses() -> list[list[np.ndarray]]:
     return [[storm(p) for p in row] for row in (idle, attack, hurt, defeat)]
 
 
+# Coral Golem ---------------------------------------------------------------------------------------
+# A piece of reef that stood up one night. It has fish in its shoulders, it likes everybody, and it hugs too hard.
+
+G = (92, 72)
+GROUND = 70
+MID = 42  # where it stands
+CORAL, HORN, FAN, SPONGE, KNOB = (RAMP[n] for n in ("star_coral", "polyp_cream", "polyp_violet", "polyp_teal", "polyp_gold"))
+
+
+@dataclass
+class Golem:
+    move: Point = (0, 0)
+    lean: float = 0  # degrees, forward
+    low: float = 0  # how far it has sat down, 0 to 1
+    breath: float = 0
+    near: tuple[Point, Point] = ((9, 40), (12, 55))  # elbow and hand of the arm before its body
+    far: tuple[Point, Point] = ((67, 40), (69, 54))
+    face: str = "warm"
+    peep: float = 0  # how far the fish looks out of its shoulder
+    fish: tuple[tuple[float, float, int], ...] = ()  # the ones that swim around: x, y, 1 to the right
+    flowers: float = 0  # how far they are open
+    crumbs: tuple[Point, ...] = ()
+    front: bool = False  # both arms lie before its chest
+
+
+GOLEM_FACES = {
+    "warm": "..kkk......kkk.\n.kkWWk....kkWWk\n.kkWWk....kkWWk\n.kkkkk....kkkkk\n..kkk......kkk.\n...............\n....k......k...\n.....kkkkkk....",
+    "blink": "...............\n...............\n.k...k....k...k\n..kkk......kkk.\n...............\n...............\n....k......k...\n.....kkkkkk....",
+    "glee": "..kkk......kkk.\n.kkWWk....kkWWk\n.kkWWk....kkWWk\n.kkkkk....kkkkk\n..kkk......kkk.\n....kkkkkkkk...\n....kmmmmmmk...\n.....kmmmmk....\n......kkkk.....",
+    "bliss": "...............\n..kkk......kkk.\n.k...k....k...k\n...............\n...............\n.cc.k......k.cc\n.cc..kkkkkk..cc",
+    "hurt": ".k..........k..\n..kk......kk...\n....k....k.....\n..kk......kk...\n.k..........k..\n......kkkk.....\n.....k....k....",
+    "oh": "..kkk......kkk.\n.kWWkk....kWWkk\n.kWWkk....kWWkk\n.kkkkk....kkkkk\n..kkk......kkk.\n.......kk......\n......kmmk.....\n.......kk......",
+    "sleep": "...............\n...............\n.k...k....k...k\n..kkk......kkk.\n...............\n.cc..k....k..cc\n.cc...kkkk...cc",
+}
+FISH = "..ooo...\n.owoow.o\nokwoowoo\noowoowoo\n.owoow.o\n..ooo..."
+LITTLE_FISH = ".bb..b\nbkbbbb\n.bb..b"
+ANEMONE = {1: "ppp\npyp\n.g.", 2: "p.p.p\n.pyp.\npyYyp\n.pyp.\np.g.p", 3: ".pp.pp.\npqqpqqp\npqyyyqp\n.pyYyp.\npqyyyqp\npqqpqqp\n.pp.pp."}
+
+
+def mirrored(rows: str) -> str:
+    return "\n".join(row[::-1] for row in rows.split("\n"))
+
+
+def maze(mask: np.ndarray, at: Point, img: np.ndarray, color: str, fine: float = 1) -> None:
+    """The winding furrows of brain coral. They move with the thing they are cut into."""
+    yy, xx = grids((mask.shape[1], mask.shape[0]))
+    x, y = (xx + 0.5 - at[0]) * fine, (yy + 0.5 - at[1]) * fine
+    f = steady.sin(np.round(x * 0.62 + 1.5 * steady.sin(np.round(y * 0.5 + 0.7, 6)), 6)) + steady.sin(np.round(y * 0.7 + 1.5 * steady.sin(np.round(x * 0.42, 6)), 6))
+    inner = mask & pixel.shift(mask, 1, 1) & pixel.shift(mask, -1, -1) & pixel.shift(mask, -2, -2)
+    pixel.paint(img, inner & (np.abs(np.round(f, 6)) < 0.2), color)
+
+
+def knob(at: Point, rx: float, ry: float, ramp: str, tilt: float = 0, fine: float = 1) -> np.ndarray:
+    """A round lump of coral. Without `fine` it is smooth."""
+    mask = oval(G, at, rx, ry, tilt)
+    img = mass(mask, at, rx * 1.06, ry * 1.06, ramp, (0.3, 0.76, 1.06))
+    if fine:
+        maze(mask, at, img, RAMP[ramp][1], fine)
+    return lined(img)
+
+
+def twig(points: list[Point], wide: list[float], ramp: list[str]) -> np.ndarray:
+    """A branch of staghorn with a pale tip."""
+    line, widths = smooth(points, wide)
+    mask = tube(G, line, widths)
+    img = flat(mask, ramp[2])
+    pixel.paint(img, mask & ~pixel.shift(mask, -1, 0), ramp[1])
+    pixel.paint(img, mask & ~pixel.shift(mask, 1, 1), ramp[3])
+    pixel.paint(img, mask & ball(G, line[-1], wide[-1] * 0.5 + 0.9), ramp[4])
+    return lined(img)
+
+
+def golem_arm(shoulder: Point, elbow: Point, hand: Point, dim: bool) -> list[np.ndarray]:
+    """A thick branch, and at its end a lump with three blunt fingers."""
+    line, widths = smooth([shoulder, elbow, hand], [11, 10, 12])
+    mask = tube(G, line, widths)
+    middle = ((shoulder[0] + hand[0]) / 2, (shoulder[1] + hand[1]) / 2)
+    img = mass(mask, middle, 17, 22, "star_coral", (0.5, 0.9, 1.2) if dim else (0.34, 0.74, 1.2))
+    for k in range(2, len(line) - 2, 3):  # polyps along it
+        x, y = line[k]
+        x += 2.4 if k % 2 else -2
+        pixel.put(img, math.floor(x), math.floor(y), CORAL[3 if dim else 4])
+        pixel.put(img, math.floor(x), math.floor(y) + 1, CORAL[1])
+    way = math.degrees(float(steady.arctan2(hand[1] - elbow[1], hand[0] - elbow[0])))
+    layers = [twig([hand, polar(hand, way + turn, 6), polar(hand, way + turn * 0.8, 9.4)], [6, 5.4, 4.4], CORAL) for turn in (-38, 0, 38)]
+    return layers + [lined(img), knob(hand, 7.6, 7, "star_coral", way, 1.2)]
+
+
+def golem(p: Golem) -> np.ndarray:
+    drop = p.low * 13
+    base = (MID + p.move[0], GROUND + p.move[1])
+    up = lambda x, y: turned([(x - 38, y - GROUND + drop + (p.breath if y < 48 else 0))], base, p.lean)[0]
+    yy, xx = grids(G)
+    layers: list[np.ndarray] = []
+    head = up(44, 27)
+    # What grows on its back: a sea fan and three sponges.
+    root = up(19, 26)
+    ribs = [(a, 17 - abs(a + 113) * 0.07) for a in range(-168, -58, 14)]
+    fan = np.zeros((G[1], G[0]), bool)
+    for a, long in ribs:
+        line, _ = smooth([root, polar(root, a + p.lean + 4, 9), polar(root, a + p.lean, long)], [2, 2, 2])
+        fan |= tube(G, line, [1.7] * len(line))
+    web = poly(G, [root] + [polar(root, a + p.lean, long - 1.4) for a, long in ribs])
+    img = flat(web | fan, FAN[1])
+    pixel.paint(img, web & ((xx + yy) % 3 == 0), FAN[0])
+    pixel.paint(img, fan, FAN[2])
+    pixel.paint(img, fan & ~pixel.shift(fan, 1, 1), FAN[3])
+    layers.append(lined(img))
+    for x, high, wide in ((57, 15, 6), (63, 10, 5.4), (52, 11, 5)):
+        a, b = up(x, 30), up(x + (x - 55) * 0.3, 30 - high)
+        mask = tube(G, [a, b], [wide - 1, wide])
+        img = flat(mask, SPONGE[1])
+        pixel.paint(img, mask & pixel.shift(mask, -2, 0), SPONGE[2])
+        pixel.paint(img, mask & ~pixel.shift(mask, 1, 0), SPONGE[3])
+        top = (b[0], b[1] - wide * 0.3)
+        pixel.paint(img, oval(G, top, wide * 0.55, 1.7), SPONGE[3])
+        pixel.paint(img, oval(G, top, wide * 0.3, 0.9), SPONGE[0])
+        layers.append(lined(img))
+    shoulders = up(19, 38), up(57, 36)
+    hands = [tuple((q[0] + MID - 38 + p.move[0], q[1] + p.move[1]) if p.low else up(*q) for q in arm) for arm in (p.near, p.far)]
+    if not p.front:
+        layers += golem_arm(shoulders[1], *hands[1], True)
+    # Feet: when it sits they come forward.
+    for x in (51, 27):
+        x += p.low * (7 if x > 38 else -4) + p.move[0] + MID - 38
+        layers.append(knob((x, GROUND - 6), 9.6, 6.6, "star_coral", 0, 1.1))
+        layers += [knob((x + (k - 1) * 5.4 + 1.6, GROUND - 2.8), 2.9, 2.5, "star_coral", 0, 0) for k in range(3)]
+    # Its body, with a belly of golden brain coral and a few star polyps.
+    mask = shaped(G, [up(x, y) for x, y in ((21, 30), (32, 23), (47, 23), (58, 31), (61, 45), (56, 60), (39, 64), (21, 60), (15, 45))])
+    middle = up(36, 42)
+    img = mass(mask, middle, 26, 25, "star_coral", (0.32, 0.72, 1.04))
+    maze(mask, middle, img, CORAL[1], 0.8)
+    layers.append(lined(img))
+    layers.append(knob(up(43, 52), 10.6, 8.4, "polyp_gold", 0, 0.95))
+    for x, y in ((25, 52), (29, 58), (58, 50)):
+        q = up(x, y)
+        layers.append(stamp(G, ".t.\ntTt\n.t.", {"t": SPONGE[2], "T": SPONGE[4]}, q[0] - 1.5, q[1] - 1.5))
+    # Its head sits between its shoulders and carries a crown of staghorn.
+    for x, y, tip, wide in ((36, 19, (30, 7), 4.4), (42, 17, (41, 4), 4.8), (50, 19, (55, 7.4), 4.4)):
+        a, b = up(x, y), up(*tip)
+        half = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        side = up((x + tip[0]) / 2 + (tip[0] - 42) * 0.55 + (2.6 if x == 42 else 0), (y + tip[1]) / 2 - 5)
+        layers.append(twig([half, side], [2.8, 2.6], HORN))
+        layers.append(twig([a, half, b], [wide, wide - 1, wide - 1.4], HORN))
+    mask = shaped(G, [up(x, y) for x, y in ((29, 26), (33, 18), (44, 15.6), (55, 18.4), (59, 27), (56, 36), (44, 39), (32, 36))])
+    img = mass(mask, head, 17, 14, "star_coral", (0.12, 0.42, 0.98))
+    maze(mask & (yy < head[1] - 5.4), head, img, CORAL[2], 1.05)
+    layers.append(lined(img))
+    layers.append(stamp(G, GOLEM_FACES[p.face], {"k": EYE, "W": GOLD[4], "m": "#b2486e", "c": CORAL[2]}, head[0] - 5.4, head[1] - 3.4, line=False))
+    if p.front:
+        layers += golem_arm(shoulders[1], *hands[1], True)
+    layers += golem_arm(shoulders[0], *hands[0], False)
+    # The near shoulder: a lump of violet coral with holes in it, and somebody lives in the largest.
+    at = up(18, 30)
+    layers.append(knob((at[0] + 6, at[1] + 4), 6.4, 6, "polyp_violet", p.lean, 0.95))
+    layers.append(knob(at, 10.4, 9.4, "polyp_violet", p.lean, 0.95))
+    door = (at[0] + 4, at[1] - 2.6)
+    img = pixel.new(*G)
+    for x, y, rx, ry in ((door[0], door[1], 3.6, 3.2), (at[0] - 4.4, at[1] + 4, 1.9, 1.6), (at[0] + 1.4, at[1] + 5.4, 1.4, 1.2), (at[0] - 5.4, at[1] - 3.4, 1.3, 1.1)):
+        hole = oval(G, (x, y), rx, ry)
+        pixel.paint(img, pixel.shift(hole, 0, 1) | pixel.shift(hole, 1, 0), FAN[3])
+        pixel.paint(img, hole, FAN[0])
+    layers.append(img)
+    if p.peep > -1:
+        one = stamp(G, FISH, {"o": RAMP["polyp_orange"][2], "w": "#ffffff", "k": EYE}, door[0] - 5.4 - p.peep, door[1] - 3.2)
+        one[(xx > door[0] + 0.4) & ~oval(G, door, 3.6, 3.2)] = 0
+        layers.append(one)
+    if p.flowers:
+        look = 1 if p.flowers < 0.4 else 2 if p.flowers < 0.8 else 3
+        for i, (x, y) in enumerate(((44, 13), (31, 18), (57, 19), (11, 33), (24, 23), (66, 36), (29, 56), (56, 55), (15, 52), (70, 56))):
+            if look == 1 and i % 2:
+                continue
+            petals = (PINK, KNOB, HORN, SPONGE)[i % 4]
+            rows = ANEMONE[look if i % 3 or look < 3 else 2]
+            q, n = up(x, y), rows.index("\n")
+            layers.append(stamp(G, rows, {"p": petals[2], "q": petals[3], "y": KNOB[2] if i % 4 != 1 else CORAL[2], "Y": KNOB[4], "g": SPONGE[1]}, q[0] - n / 2, q[1] - n / 2))
+    for i, (x, y, way) in enumerate(p.fish):
+        rows, ink = (FISH, {"o": RAMP["polyp_orange"][2], "w": "#ffffff", "k": EYE}) if i == 0 else (LITTLE_FISH, {"b": SKY[2] if i % 2 else KNOB[2], "k": EYE})
+        layers.append(stamp(G, mirrored(rows) if way > 0 else rows, ink, x + MID - 38, y))
+    for layer in layers:  # what has sunk lower than the ground is not to be seen
+        layer[GROUND + 1:] = 0
+    out = pixel.stack(layers, LINE)
+    for i, (x, y) in enumerate(p.crumbs):
+        x += MID - 38
+        pixel.rect(out, round(x), round(y), 2, 2, (CORAL, HORN)[i % 2][3])
+        pixel.put(out, round(x) + 1, round(y) + 1, (CORAL, HORN)[i % 2][1])
+    return out
+
+
+def golem_poses() -> list[list[np.ndarray]]:
+    a = Golem()
+    idle = [a, replace(a, breath=-0.6, peep=1, near=((9, 39), (12, 54))), replace(a, breath=-1.2, peep=2, near=((8, 39), (11, 53)), far=((68, 39), (70, 53))), replace(a, breath=-0.6, peep=1, face="blink", near=((9, 39), (12, 54)))]
+    attack = [replace(a, lean=-5, near=((7, 32), (11, 16)), far=((70, 31), (72, 15)), face="glee", breath=-1, peep=1), replace(a, move=(5, 0), lean=9, near=((14, 47), (30, 55)), far=((70, 38), (72, 50)), face="glee", peep=0),
+              replace(a, move=(5, 0), lean=5, near=((21, 53), (45, 52)), far=((64, 47), (46, 45)), front=True, face="bliss", peep=-1.4), replace(a, move=(2, 0), lean=1, near=((8, 40), (13, 55)), far=((67, 38), (72, 50)), face="oh", peep=1)]
+    hurt = [replace(a, move=(0, 0), lean=-10, near=((9, 42), (9, 56)), far=((67, 33), (74, 44)), face="hurt", peep=-1.4, crumbs=((74, 18), (66, 9), (78, 30), (70, 24))), replace(a, move=(-1, 0), lean=-4, face="hurt", peep=0, crumbs=((76, 40), (72, 56)))]
+    rest = replace(a, low=1, near=((9, 56), (9, 63)), far=((68, 55), (74, 63)))
+    defeat = [replace(a, low=0.4, near=((8, 48), (10, 59)), far=((68, 47), (73, 58)), face="oh", peep=3, crumbs=((78, 40), (3, 36))), replace(rest, face="blink", peep=2, flowers=0.3), replace(rest, face="sleep", peep=-2, flowers=0.6, fish=((62, 12, 1), (4, 18, 0))),
+              replace(rest, face="sleep", peep=-2, flowers=1, fish=((66, 8, 0), (3, 12, 1), (17, 4, 1), (76, 24, 0)))]
+    return [[golem(p) for p in row] for row in (idle, attack, hurt, defeat)]
+
+
+# Gloam Fry -----------------------------------------------------------------------------------------
+# A child of the great ray: a scrap of night with a bright hem. Somewhere below the dark it is silver.
+
+N = (48, 38)
+SILVER, RIM = [*RAMP["silver_ray"][:4], SPARKLE], RAMP["gloam_rim"]
+LINE[pixel.rgb(SILVER[3])] = SILVER[0]
+
+
+@dataclass
+class Fry:
+    body: Body
+    eye: str = "keen"
+    bare: float = 0  # how much of the dark has come off, from its nose backward
+    flakes: tuple[tuple[float, float, int], ...] = ()
+    glints: tuple[Point, ...] = ()
+
+
+FRY_EYES = {"keen": ("LL.\nWLL\nLLL", ".LL\nLWL\nLLL"), "wide": ("LLL\nWWL\nLLL", "LLL\nWWL\nLLL"), "shut": ("...\nL.L\n.L.", "...\nL.L\n.L."), "hurt": ("L..\n.L.\nL..", "..L\n.L.\n..L"), "glad": (".L.\nL.L\n...", ".L.\nL.L\n...")}
+FLAKES = ("dd.\nddd\n.dd", ".d\ndd\nd.", "ddd\n.d.", "d")
+
+
+def fry(p: Fry, size: Size = N) -> np.ndarray:
+    b = p.body
+    seen = render(b, size, 0.8)
+    yy, xx = grids(size)
+    img = pixel.new(*size)
+    light = np.round(seen.light + (((xx + yy) % 2) - 0.5) * 0.04, 6)
+    for level, shade in ((-9, 1), (0.6, 2), (0.86, 3)):  # darker than any night around it
+        pixel.paint(img, seen.mask & (light > level), INK[shade])
+    pixel.paint(img, seen.edge & seen.mask, RIM[2])
+    pixel.paint(img, seen.edge & seen.mask & ((seen.light > 0.2) | (np.abs(seen.span) > 0.7)), RIM[3])
+    if p.bare:
+        bare = seen.mask & (np.round(seen.chord + 0.16 * steady.sin(seen.span * 21) + 0.1 * steady.sin(seen.span * 47), 6) < p.bare * 1.3) & ((seen.part != 4) | (p.bare > 0.8))
+        for level, shade in ((-9, 1), (0.1, 2), (0.52, 3)):
+            pixel.paint(img, bare & (light > level), SILVER[shade])
+        mantle = bare & (seen.part == 1) & (np.abs(seen.span) < 0.72) & (seen.chord > 0.34) & (seen.chord < 0.86)
+        pixel.paint(img, mantle, SILVER[1])  # its back is the color of evening, as on the great one
+        pixel.paint(img, mantle & (light > 0.6), SILVER[2])
+        pixel.paint(img, bare & seen.edge & (seen.light > 0.2), SILVER[4])
+    img = pixel.outline(img, LINE)
+    silver = p.bare > 0.4
+    ink = {"L": EYE if silver else GOLD[3], "G": EYE if silver else GOLD[2], "W": "#ffffff"}
+    for side, rows in zip((1, -1), FRY_EYES[p.eye]):
+        x, y, _ = (float(v) for v in seen.place(12.0, side * 11.5, 5.0))
+        if b.size < 0.26:
+            pixel.grid(img, math.floor(x - 0.5), math.floor(y - 0.5), "W\nL" if p.eye != "glad" else "L", ink)
+        else:
+            pixel.grid(img, math.floor(x - 1), math.floor(y - 1), rows, ink)
+    for x, y, look in p.flakes:
+        pixel.over(img, pixel.stack([stamp(size, FLAKES[look], {"d": INK[2]}, x, y)], LINE))
+    sparks(img, p.glints, "silver_ray")
+    return img
+
+
+def fry_poses() -> list[list[np.ndarray]]:
+    b = Body(at=(25, 21), yaw=-62, pitch=6, lift=40, left=(14, 24), right=(14, 24), size=0.34, long=34, horns=(5, 0), tail=(0, 8))
+    a = Fry(b)
+    flap = lambda root, curl, **k: replace(b, left=(root, curl), right=(root, curl), **k)
+    idle = [replace(a, body=flap(26, 24, at=(25, 23)), flakes=((5, 22, 3),)), replace(a, body=flap(8, 6, at=(25, 20), tail=(4, 4))), replace(a, body=flap(-14, -26, at=(25, 18.6), tail=(6, 0)), flakes=((3, 26, 3),)), replace(a, body=flap(4, 22, at=(25, 20), tail=(3, 4)), eye="shut")]
+    attack = [replace(a, body=flap(48, 34, at=(21, 23), pitch=24, yaw=-64)), replace(a, body=flap(-4, -10, at=(26, 18), pitch=-14, yaw=-44, long=40), eye="wide", flakes=((2, 12, 2), (6, 27, 1))), replace(a, body=flap(-26, -60, at=(29, 17), pitch=-20, yaw=-52), eye="wide", flakes=((4, 9, 3), (8, 25, 2))),
+              replace(a, body=flap(10, 14, at=(26, 20)))]
+    hurt = [replace(a, body=flap(30, 40, at=(22, 21), pitch=20, roll=-16, yaw=-66), eye="hurt", flakes=((41, 8, 0), (43, 20, 1), (39, 29, 2))), replace(a, body=flap(14, 24, at=(24, 21), roll=-8), eye="hurt", flakes=((42, 27, 2),))]
+    defeat = [replace(a, body=flap(20, 20, at=(25, 19), pitch=8), eye="shut", bare=0.5, flakes=((8, 29, 0), (37, 28, 1), (24, 33, 2))), replace(a, body=flap(-6, -16, at=(25, 16), pitch=8), eye="glad", bare=1, flakes=((6, 33, 2), (19, 34, 2), (36, 33, 2)), glints=((42, 8), (7, 10))),
+              replace(a, body=flap(24, 20, at=(20, 17), yaw=-128, pitch=6, size=0.28), eye="glad", bare=1, glints=((36, 20), (31, 28), (42, 12))), replace(a, body=flap(-4, -10, at=(12, 9), yaw=-134, pitch=10, size=0.2, long=30), eye="glad", bare=1, glints=((25, 15), (34, 22), (41, 30)))]
+    return [[fry(p) for p in row] for row in (idle, attack, hurt, defeat)]
+
+
+# On the map ----------------------------------------------------------------------------------------
+
+F = (24, 24)
+
+
+def small(parts: list[tuple[str, dict[str, str], float, float]]) -> np.ndarray:
+    return pixel.stack([stamp(F, rows, ink, x, y) for rows, ink, x, y in parts], LINE)
+
+
+BELL_SMALL = """
+....GGGGGgg....
+..GWGvvvvGggg..
+.GWGGGGGGGGggd.
+.GGcccccccccgd.
+GGcckccccckccgd
+GGcckccckcccggd
+GGqcccccccqccgd
+.GgGccccccggdd."""[1:]
+SHARK_SMALL = """
+.........vv..........
+.........vvl.........
+........vvlll........
+......gglllyyyy......
+....lllwllyyyylll....
+.lllllwwllllywkwll...
+llvvvllppllllkkwmmm..
+.bvvvvppppllllllmm...
+...bbbpppplbbbbb.....
+.......pp...bb.......
+......pp............."""[1:]
+CLOUD_SMALL = """
+....cC......
+...cC.c.....
+...cc.......
+.cccCCccc...
+ccCllllccc..
+cClhhhhhlcc.
+clhkhhkhlcc.
+cChkhhkhlcc.
+cclhhohhlcc.
+.cclllllcd..
+..ccdddcd..."""[1:]
+REEF_SMALL = """
+.......h..h..h......
+...t...hh.h.hh......
+...tt...hhhhh..s.s..
+..ttt.rrRRRRrr.s.s..
+.ttt.rRRRRRRRRrsss..
+.vVVvRkkRRRkkRrrr...
+vVoovRkkRRRkkRrrrr..
+vowovRRRRRRRRRrrrr..
+vVoovrRkRRRkRrrdrr..
+.vvv.rrRkkkRrrrdrr..
+rRr.rrgGGGGgrrr.dr..
+RRr.rgGgGGgGgrr.rr..
+rRr.rgGGgGGggrd.rrd.
+rrrr.rgggggrrd.rrrr.
+.rrr.rrrrrrrrd..rrd.
+....rRrrddrRrrd.....
+....rrrd..rrrrd....."""[1:]
+
+
+def small_ones() -> dict[str, list[np.ndarray]]:
+    out: dict[str, list[np.ndarray]] = {}
+    ink = {"G": GLOW[3], "g": GLOW[2], "d": GLOW[1], "W": "#ffffff", "v": VIOLET[2], "c": WARM, "k": EYE, "q": PINK[2], "f": FRILL[2], "F": FRILL[3], "p": PINK[2], "y": BEAD}
+    legs = ("g....v.f..p.v..g\ng....v.ff.p.v..g\n.g..y..f..p..y.g\n.g.....f..pp..g.\ng......f.....g..", ".g...v.f.p..v.g.\n.g..v..ff.p.v.g.\ng...y..f..p.y..g\ng......f.pp....g\n.g.....f......g.",
+            ".g..v..f.p..v.g.\ng...v.ff.pp.v..g\ng...y..f..p.y..g\n.g.....f..p...g.\n.......f........", "g...v..f..p..v.g\n.g..v..ff.p..v.g\n.g...y.f.pp.y.g.\ng......f..p...g.\ng......f.......g")
+    rows = BELL_SMALL.replace("cckccckcccggd", "cckccccckccgd")
+    out["mirage_jelly"] = [small([(legs[i], ink, 4, 13 + bob), ("FffFfffFfffFfffF\nf.ff.fff.fff.ff.", ink, 4, 11 + bob), ("\n".join(row.replace("k", "c") if k == 4 else row for k, row in enumerate(rows.split("\n"))) if i == 3 else rows, ink, 4, 3 + bob)]) for i, bob in enumerate((1, 0, -1, 0))]
+    ink = {"l": GLASS[3], "b": GLASS[1], "w": SPARKLE, "k": EYE, "v": TINT["v"], "p": TINT["p"], "y": TINT["g"], "m": TINT["m"], "g": GLASS[2]}
+    tails = ("b..\nlb.\n.lb\n.bb\nbb.\nb..", ".b.\n.lb\n.lb\nbb.\nb..", "..b\n.lb\n.lb\n.bb\n.bb\n..b", ".b.\n.lb\n.lb\n.bb\nbb.\nb..")
+    out["prism_shark"] = []
+    for i, bob in enumerate((0, 0, -1, -1)):
+        img = small([(tails[i], ink, 1, 9 + bob), (SHARK_SMALL, ink, 2, 5 + bob)])
+        for k, color in enumerate(("#ff9fc4", "#ffe08a", "#8ff0d8")):  # the little rainbow that swims along below it
+            pixel.rect(img, 7 + i % 2 - k, 20 + k, 5, 1, color)
+        out["prism_shark"].append(img)
+    ink = {"c": CLOUD[2], "C": CLOUD[3], "d": CLOUD[1], "l": VIOLET[2], "h": VIOLET[4], "k": EYE, "o": "#d0628e", "s": SKY[2], "S": SKY[4], "D": SKY[1]}
+    loops = (("ssS.\ns..s\nS..s\n.s.s\n..ss", 0), ("sSs.\ns..s\ns..s\n.S.s\n..ss", -1))
+    whirl = ("sSSsssss\n.DDDDDD.\n.ssSSss.\n..DDDD..\n..Ssss..\n...DD...\n...sS...", "ssSSssss\n.DDDDDD.\n.sssSSs.\n..DDDD..\n...sSs..\n...DD...\n..Ss....", "sssSSsss\n.DDDDDD.\n.Sssss..\n..DDDD..\n..ssSs..\n...DD...\n...Ss...", "ssssSSss\n.DDDDDD.\n.sSSsss.\n..DDDD..\n.ssss...\n...DD...\n....sS..")
+    out["storm_elemental"] = []
+    for i, bob in enumerate((1, 0, 0, 1)):
+        rows, dy = loops[i // 2]
+        out["storm_elemental"].append(small([(rows, ink, 1, 5 + bob + dy), (mirrored(rows), ink, 18, 5 + bob + dy), (whirl[i], ink, 8, 14 + bob), (CLOUD_SMALL, ink, 6, 2 + bob)]))
+    ink = {"r": CORAL[2], "R": CORAL[3], "d": CORAL[1], "h": HORN[3], "t": FAN[2], "v": FAN[2], "V": FAN[3], "o": RAMP["polyp_orange"][2], "w": "#ffffff", "k": EYE, "g": KNOB[2], "G": KNOB[3], "s": SPONGE[2]}
+    out["coral_golem"] = []
+    for i, bob in enumerate((1, 0, 0, 1)):
+        rows = REEF_SMALL.split("\n")
+        if i == 3:  # it blinks
+            rows = [row.replace("kkRRRkk", "RRRRRRR") if k == 5 else row for k, row in enumerate(rows)]
+        if bob:  # its feet stay where they are while it breathes
+            rows = rows[:14] + rows[15:]
+        out["coral_golem"].append(small([("\n".join(rows), ink, 2, 5 + bob)]))
+    b = Body(at=(12.5, 11), yaw=-62, pitch=6, lift=40, size=0.18, long=34, horns=(5, 0), tail=(0, 8))
+    wings = ((26, 24), (8, 6), (-14, -26), (4, 22))
+    out["gloam_fry"] = [fry(Fry(replace(b, left=w, right=w, at=(12, 14 - i % 3))), F) for i, w in enumerate(wings)]
+    return out
+
+
 def main() -> None:
     save("en_mirage_jelly", jelly_poses())
     save("en_prism_shark", shark_poses())
     save("en_storm_elemental", storm_poses())
+    save("en_coral_golem", golem_poses())
+    save("en_gloam_fry", fry_poses())
+    for name, frames in small_ones().items():
+        save(f"field_en_{name}", [frames])
 
 
 if __name__ == "__main__":

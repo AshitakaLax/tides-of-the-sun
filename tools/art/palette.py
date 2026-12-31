@@ -592,7 +592,12 @@ SHOALS_ENEMIES: dict[str, list[str]] = {
     "storm_cloud": ["#2f2c60", "#54519a", "#7f7dc4", "#b3b5e6", "#e8e9fc"],
 }
 _add(SHOALS_ENEMIES)
-SHOALS_EFFECTS: dict[str, list[str]] = {}
+SHOALS_EFFECTS: dict[str, list[str]] = {  # what cut glass makes of white light
+    "prism_rose": ["#a84f7c", "#e06a9a", "#ff9fc4", "#ffd3e2", "#ffffff"],
+    "prism_gold": ["#94682e", "#e0ac4c", "#ffe08a", "#fff2c4", "#ffffff"],
+    "prism_mint": ["#2a7f7c", "#4cc4ae", "#8ff0d8", "#d2fff0", "#ffffff"],
+    "prism_violet": ["#4b4488", "#7d74d2", "#b3a8f6", "#e0dbff", "#ffffff"],
+}
 _add(SHOALS_EFFECTS)
 FLATS: dict[str, list[str]] = {}
 _add(FLATS)
