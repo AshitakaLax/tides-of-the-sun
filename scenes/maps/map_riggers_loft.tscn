@@ -530,7 +530,7 @@ states = PackedStringArray()
 
 [node name="floor_hatch" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(216, 96)
+position = Vector2(200, 96)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -48)
@@ -539,7 +539,7 @@ region_rect = Rect2(32, 3232, 48, 48)
 script = ExtResource("4")
 id = "floor_hatch"
 kind = "prop"
-area = Rect2i(12, 3, 3, 3)
+area = Rect2i(11, 3, 3, 3)
 condition = "starry,!core_starlight_awake"
 words = Dictionary[String, String]({
 "dial": "",
@@ -559,7 +559,7 @@ corner = Vector2(32, 3232)
 
 [node name="floor_hatch2" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(216, 96)
+position = Vector2(200, 96)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -48)
@@ -568,7 +568,7 @@ region_rect = Rect2(32, 3280, 48, 48)
 script = ExtResource("4")
 id = "floor_hatch"
 kind = "prop"
-area = Rect2i(12, 3, 3, 3)
+area = Rect2i(11, 3, 3, 3)
 condition = "starry,core_starlight_awake,!corin_left"
 words = Dictionary[String, String]({
 "dial": "",
@@ -588,7 +588,7 @@ corner = Vector2(32, 3232)
 
 [node name="floor_hatch3" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(216, 96)
+position = Vector2(200, 96)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -48)
@@ -597,7 +597,7 @@ region_rect = Rect2(32, 3328, 48, 48)
 script = ExtResource("4")
 id = "floor_hatch"
 kind = "prop"
-area = Rect2i(12, 3, 3, 3)
+area = Rect2i(11, 3, 3, 3)
 condition = "starry,corin_left"
 words = Dictionary[String, String]({
 "dial": "",
@@ -617,7 +617,7 @@ corner = Vector2(32, 3232)
 
 [node name="floor_hatch4" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(216, 96)
+position = Vector2(200, 96)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -48)
@@ -626,7 +626,7 @@ region_rect = Rect2(32, 3376, 48, 48)
 script = ExtResource("4")
 id = "floor_hatch"
 kind = "prop"
-area = Rect2i(12, 3, 3, 3)
+area = Rect2i(11, 3, 3, 3)
 condition = "!starry"
 words = Dictionary[String, String]({
 "dial": "",
@@ -933,7 +933,7 @@ corner = Vector2(0, 3696)
 
 [node name="lamp" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(184, 112)
+position = Vector2(264, 80)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-8, -64)
@@ -942,7 +942,7 @@ region_rect = Rect2(0, 2208, 16, 64)
 script = ExtResource("4")
 id = "lamp"
 kind = "stand"
-area = Rect2i(11, 6, 1, 1)
+area = Rect2i(16, 4, 1, 1)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -960,7 +960,7 @@ states = PackedStringArray()
 corner = Vector2(0, 2208)
 
 [node name="lamp_light" type="Sprite2D" parent="Stands"]
-position = Vector2(184, 112)
+position = Vector2(264, 80)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-8, -64)
@@ -969,7 +969,7 @@ region_rect = Rect2(64, 2208, 16, 64)
 script = ExtResource("4")
 id = "lamp_light"
 kind = "stand"
-area = Rect2i(11, 6, 1, 1)
+area = Rect2i(16, 4, 1, 1)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

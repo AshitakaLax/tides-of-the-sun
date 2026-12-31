@@ -37,11 +37,11 @@ prop tag_drawers 1 3 3 1 tag_drawers
 flat pulleys_art 12 1 4 2 pulley_row
 look pulleys 12 2 4 1
 
-// The hatch where the loads come up.
-prop floor_hatch 12 3 3 3 floor_hatch:fading if=starry,!core_starlight_awake
-prop floor_hatch 12 3 3 3 floor_hatch:festival if=starry,core_starlight_awake,!corin_left
-prop floor_hatch 12 3 3 3 floor_hatch:dark if=starry,corin_left
-prop floor_hatch 12 3 3 3 floor_hatch:day if=!starry
+// The hatch where the loads come up. One can walk round it on the right, to the pulleys.
+prop floor_hatch 11 3 3 3 floor_hatch:fading if=starry,!core_starlight_awake
+prop floor_hatch 11 3 3 3 floor_hatch:festival if=starry,core_starlight_awake,!corin_left
+prop floor_hatch 11 3 3 3 floor_hatch:dark if=starry,corin_left
+prop floor_hatch 11 3 3 3 floor_hatch:day if=!starry
 prop spare_pulleys 15 6 2 1 spare_pulleys
 
 // Rope.
@@ -60,8 +60,8 @@ prop dog_dummy 11 12 2 1 dog_dummy
 prop glove_stand 13 12 2 1 glove_stand
 prop bell_cushion 16 12 1 1 bell_cushion
 
-stand lamp 11 6 1 1 ship_lamp
-stand lamp_light 11 6 1 1 ship_lamp_light
+stand lamp 16 4 1 1 ship_lamp
+stand lamp_light 16 4 1 1 ship_lamp_light
 flat door_glow 7 11 3 2 door_light if=!starry
 flat doormat 8 12 1 1 doormat
 flat door_posts 7 13 3 1 door_posts
