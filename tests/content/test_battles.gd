@@ -172,7 +172,7 @@ func test_levels_on_the_way() -> void:
 		check(party.member("ellie").level in [13, 14], "Ellie meets the Idol at level 13 or 14, not %d" % party.member("ellie").level)
 		_beat(party, "boss_rootbound_idol")
 		if with_quests:
-			for id: String in ["sq_raptor_babysitter", "sq_echoes_of_the_tide_lock"]:
+			for id: String in ["sq_dino_sitting_duty", "sq_echoes_of_the_tide_lock"]:
 				party.gain_xp(Balance.quest_xp(Content.quest(id).recommended_level))
 		print(party.member("ellie").level)
 		party.gain_beat_xp()

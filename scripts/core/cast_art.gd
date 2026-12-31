@@ -49,6 +49,8 @@ static func battle(id: String) -> Texture2D:
 
 ## The size of a frame in battle. Whoever is larger than the others has a note beside the sheet.
 static func battle_frame(id: String) -> Vector2i:
+	if not LOOKS.has(id):
+		return TALL
 	return SheetInfo.of("res://assets/characters/%s/battle_%s.png" % [id, look_of(id)], LOW if ["champ", "sophie"].has(id) else TALL)["frame"]
 
 
