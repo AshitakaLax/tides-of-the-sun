@@ -1,0 +1,234 @@
+// The Royal Museum. story/islands/villages/kingsreach.md sections 5, 7 and 8, and sq_kings_lost_shanty.
+// Lobby (1 to 10, 17 to 28), then the galleries in a ring: ships in bottles (1 to 10, 3 to 12), crowns that are too
+// small (12 to 21, 3 to 15), flying machines that did not (12 to 33, 20 to 27). Behind the last one is the sound
+// archive (23 to 33, 3 to 16). Closed rooms lie in the dark. From step 1 on the gallery door is open: what waits
+// behind it has that condition too, because nobody can touch it earlier. In every gallery two display cases stand
+// where the drones are, and two carpets lie in alcoves where a case is safe.
+// Drones: switch these three lines on when assets/props/en_security_drone.png is there.
+// prop drones_1 5 6 3 2 en_security_drone if=quest:sq_kings_lost_shanty>=1,!used:museum_fight_1
+// prop drones_2 16 8 3 2 en_security_drone if=quest:sq_kings_lost_shanty>=1,!used:museum_fight_2
+// prop drones_3 24 22 3 2 en_security_drone if=quest:sq_kings_lost_shanty>=1,!used:museum_fight_3
+family crownhaven_atoll_interior
+music mus_crownhaven_stone
+
+ground
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+W__________WKKKKKKKKKKW___________W
+W__________WKKKKKKKKKKW___rr______W
+W__________WKKKKKKKKKKW___rr______W
+W__________WKKKKKKKKKKW___rr______W
+W__________WKKKKKKKKKKW___rr______W
+W___________KKKKKKKKKKW___rr______W
+W___________KKKKKKKKKKW___rr______W
+W__________WKKKKKKKKKKW___rr______W
+W__________WKKKKKKKKKKW___rr______W
+W__________WKKKKKKKKKKW___rr______W
+WWKKW__W__WWKKKKKKKKKKW___rr______W
+WWKKWWWWWWWWKKKKKKKKKKW___rr______W
+WWKKWWWWWWWWKKKKKKKKKKW___rr______W
+WWKKWWWWWWKWWKKWKKWKKWW___rr______W
+WKKKKKKKKKKWWWWWKKWWWWWWWW__WWWWWWW
+WKKKKKKKKKKWWWWWKKWWWWWWWW__WWWWWWW
+WKKKKKKKKKKWWWWWKKWWWWWWWW__WWWWWWW
+WKKKKKKKKKKWkkkkkkkkkkkkkkkkkkkkkkW
+WKKKKKKKKKKWkkkkkkkkkkkkkkkkkkkkkkW
+WKKKKKKKKKKWkkkkkkkkkkkkkkkkkkkkkkW
+WKKKKKKKKKKWkkkkkkkkkkkkkkkkkkkkkkW
+WKKKKKKKKKKWkkkkkkkkkkkkkkkkkkkkkkW
+WKKKKKKKKKKWkkkkkkkkkkkkkkkkkkkkkkW
+WKKKKKKKKKKWkkkkkkkkkkkkkkkkkkkkkkW
+WKKKKKKKKKKKkkkkkkkkkkkkkkkkkkkkkkW
+WKKKKKKKKKKWWWWWWWWWkkWWWWWWWkkWWWW
+WWWWWKKWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+
+objects
+spawn door 5 28 up
+exit out 5 29 2 1 map_kingsreach from_museum
+
+// The lobby.
+flat lamp_1 1 16 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+flat lamp_1 1 16 1 1 crystal_lamp:lit if=core_crownhaven_awake
+flat lamp_1_light 1 16 1 1 crystal_light if=core_crownhaven_awake
+prop gallery_door 2 16 2 1 gallery_door if=!quest:sq_kings_lost_shanty>=1
+flat tapestry_art 4 15 3 2 founders_tapestry
+look tapestry 4 16 3 1
+chest ch_kr_02 10 16
+prop largest_display 7 17 4 2 bath_ship if=!used:largest_display
+prop largest_display_moved 7 23 4 1 bath_ship if=used:largest_display
+stand rope_1 7 19 2 1 velvet_rope if=!used:largest_display
+stand rope_2 9 19 2 1 velvet_rope if=!used:largest_display
+prop counter 2 22 3 1 museum_desk
+person npc_curator_pell 3 21 down
+prop guest_book 1 24 1 1 guest_book
+prop postcards 1 26 1 1 postcards
+prop marble_bench 8 25 2 1 marble_bench
+prop bay_trees 3 28 1 1 bay_tree
+prop bay_trees 8 28 1 1 bay_tree
+prop staff_only 11 27 1 1 no_touch if=!quest:sq_kings_lost_shanty>=2
+flat door_glow 4 27 4 2 door_light
+flat doormat 5 29 2 1 doormat_wide
+flat door_posts 4 29 4 1 door_frame_wide
+
+// Gallery 1: ships in bottles.
+stand giant_art 1 4 5 1 bottle_giant
+prop bottle_giant 1 3 5 2 -
+look bottle_giant 1 4 5 1 if=quest:sq_kings_lost_shanty>=1
+flat bottles_art 6 1 3 2 bottle_shelf_a
+look bottles 6 2 3 1 if=quest:sq_kings_lost_shanty>=1
+flat bottle_plan_art 9 1 2 2 bottle_plan
+look bottle_plan 9 2 2 1 if=quest:sq_kings_lost_shanty>=1
+flat safe_1 5 13 2 1 safe_spot
+flat safe_2 8 13 2 1 safe_spot
+
+// Gallery 2: crowns that are too small.
+flat crown_chart_art 12 1 3 2 crown_chart
+look crown_chart 12 2 3 1 if=quest:sq_kings_lost_shanty>=1
+stand throne_1_art 15 4 2 1 old_throne_king
+stand throne_2_art 17 4 2 1 old_throne_queen
+prop old_thrones 15 3 4 2 -
+stand rope_3 15 5 2 1 velvet_rope
+stand rope_4 17 5 2 1 velvet_rope
+look old_thrones 15 4 4 1 if=quest:sq_kings_lost_shanty>=1
+flat lamp_2 19 2 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+flat lamp_2 19 2 1 1 crystal_lamp:lit if=core_crownhaven_awake
+flat lamp_2_light 19 2 1 1 crystal_light if=core_crownhaven_awake
+flat crown_banner 20 1 2 2 anchor_banner
+stand bust_1_art 12 5 1 1 crowned_bust_a
+prop busts 12 5 1 1 -
+look busts 12 5 1 1 if=quest:sq_kings_lost_shanty>=1
+stand bust_2_art 21 5 1 1 crowned_bust_b
+prop busts 21 5 1 1 -
+look busts 21 5 1 1 if=quest:sq_kings_lost_shanty>=1
+stand bust_3_art 21 15 1 1 crowned_bust_c
+prop busts 21 15 1 1 -
+look busts 21 15 1 1 if=quest:sq_kings_lost_shanty>=1
+flat safe_3 13 16 2 1 safe_spot
+flat safe_4 19 16 2 1 safe_spot
+
+// Gallery 3: flying machines that did not.
+flat flyer_plan_art 13 18 2 2 flyer_plan
+look flyer_plan 13 19 2 1 if=quest:sq_kings_lost_shanty>=1
+flat flyer_kite_art 20 18 3 2 flyer_kite
+look flyer_kite 20 19 3 1 if=quest:sq_kings_lost_shanty>=1
+flat lamp_3 15 19 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+flat lamp_3 15 19 1 1 crystal_lamp:lit if=core_crownhaven_awake
+flat lamp_3_light 15 19 1 1 crystal_light if=core_crownhaven_awake
+flat lamp_4 18 19 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+flat lamp_4 18 19 1 1 crystal_lamp:lit if=core_crownhaven_awake
+flat lamp_4_light 18 19 1 1 crystal_light if=core_crownhaven_awake
+flat lamp_5 25 19 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+flat lamp_5 25 19 1 1 crystal_lamp:lit if=core_crownhaven_awake
+flat lamp_5_light 25 19 1 1 crystal_light if=core_crownhaven_awake
+flat lamp_6 28 19 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+flat lamp_6 28 19 1 1 crystal_lamp:lit if=core_crownhaven_awake
+flat lamp_6_light 28 19 1 1 crystal_light if=core_crownhaven_awake
+stand flyer_wings_art 13 27 6 1 flyer_wings
+prop flyer_wings 14 27 4 1 -
+look flyer_wings 14 27 4 1 if=quest:sq_kings_lost_shanty>=1
+stand flyer_chair_art 31 23 3 1 flyer_chair
+prop flyer_chair 31 23 3 1 -
+look flyer_chair 31 23 3 1 if=quest:sq_kings_lost_shanty>=1
+flat safe_5 20 28 2 1 safe_spot
+flat safe_6 29 28 2 1 safe_spot
+prop archive_door 26 19 2 1 archive_door if=quest:sq_kings_lost_shanty>=1,!quest:sq_kings_lost_shanty>=2
+
+// The display cases: in danger, safe, or in pieces.
+prop case_1a 3 9 2 1 case_1a:whole if=quest:sq_kings_lost_shanty>=1,!used:case_1a_safe,!used:case_1a_lost
+prop case_1a_safe 5 13 2 1 case_1a:whole if=used:case_1a_safe
+prop case_1a_broken 3 9 2 1 case_1a:broken if=used:case_1a_lost
+prop case_1b 7 9 2 1 case_1b:whole if=quest:sq_kings_lost_shanty>=1,!used:case_1b_safe,!used:case_1b_lost
+prop case_1b_safe 8 13 2 1 case_1b:whole if=used:case_1b_safe
+prop case_1b_broken 7 9 2 1 case_1b:broken if=used:case_1b_lost
+prop case_2a 13 11 2 1 case_2a:whole if=quest:sq_kings_lost_shanty>=1,!used:case_2a_safe,!used:case_2a_lost
+prop case_2a_safe 13 16 2 1 case_2a:whole if=used:case_2a_safe
+prop case_2a_broken 13 11 2 1 case_2a:broken if=used:case_2a_lost
+prop case_2b 18 11 2 1 case_2b:whole if=quest:sq_kings_lost_shanty>=1,!used:case_2b_safe,!used:case_2b_lost
+prop case_2b_safe 19 16 2 1 case_2b:whole if=used:case_2b_safe
+prop case_2b_broken 18 11 2 1 case_2b:broken if=used:case_2b_lost
+prop case_3a 21 24 2 1 case_3a:whole if=quest:sq_kings_lost_shanty>=1,!used:case_3a_safe,!used:case_3a_lost
+prop case_3a_safe 20 28 2 1 case_3a:whole if=used:case_3a_safe
+prop case_3a_broken 21 24 2 1 case_3a:broken if=used:case_3a_lost
+prop case_3b 27 24 2 1 case_3b:whole if=quest:sq_kings_lost_shanty>=1,!used:case_3b_safe,!used:case_3b_lost
+prop case_3b_safe 29 28 2 1 case_3b:whole if=used:case_3b_safe
+prop case_3b_broken 27 24 2 1 case_3b:broken if=used:case_3b_lost
+
+// The sound archive: twelve voices, four tiles from each other in every direction.
+flat shelf_1 23 1 3 2 archive_shelf_a
+flat shelf_2 27 1 3 2 archive_shelf_b
+flat shelf_3 31 1 3 2 archive_shelf_a
+look archive_shelves 27 2 3 1 if=quest:sq_kings_lost_shanty>=2
+flat lamp_7 26 2 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+flat lamp_7 26 2 1 1 crystal_lamp:lit if=core_crownhaven_awake
+flat lamp_7_light 26 2 1 1 crystal_light if=core_crownhaven_awake
+flat lamp_8 30 2 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+flat lamp_8 30 2 1 1 crystal_lamp:lit if=core_crownhaven_awake
+flat lamp_8_light 30 2 1 1 crystal_light if=core_crownhaven_awake
+stand cylinder_1_art 23 4 2 1 cylinder_1
+prop cylinder_1 23 4 2 1 -
+look cylinder_1 23 4 2 1 if=quest:sq_kings_lost_shanty>=2
+stand cylinder_2_art 28 4 2 1 cylinder_2
+prop cylinder_2 28 4 2 1 -
+look cylinder_2 28 4 2 1 if=quest:sq_kings_lost_shanty>=2
+stand cylinder_3_art 32 4 2 1 cylinder_3
+prop cylinder_3 32 4 2 1 -
+look cylinder_3 32 4 2 1 if=quest:sq_kings_lost_shanty>=2
+stand cylinder_4_art 23 8 2 1 cylinder_4
+prop cylinder_4 23 8 2 1 -
+look cylinder_4 23 8 2 1 if=quest:sq_kings_lost_shanty>=2
+stand cylinder_5_art 28 8 2 1 cylinder_5
+prop cylinder_5 28 8 2 1 -
+look cylinder_5 28 8 2 1 if=quest:sq_kings_lost_shanty>=2
+stand cylinder_6_art 32 8 2 1 cylinder_6
+prop cylinder_6 32 8 2 1 -
+look cylinder_6 32 8 2 1 if=quest:sq_kings_lost_shanty>=2
+stand cylinder_7_art 23 12 2 1 cylinder_7
+prop cylinder_7 23 12 2 1 -
+look cylinder_7 23 12 2 1 if=quest:sq_kings_lost_shanty>=2
+stand cylinder_8_art 28 12 2 1 cylinder_8
+prop cylinder_8 28 12 2 1 -
+look cylinder_8 28 12 2 1 if=quest:sq_kings_lost_shanty>=2
+stand cylinder_9_art 32 12 2 1 cylinder_9
+prop cylinder_9 32 12 2 1 -
+look cylinder_9 32 12 2 1 if=quest:sq_kings_lost_shanty>=2
+stand cylinder_10_art 23 16 2 1 cylinder_10
+prop cylinder_10 23 16 2 1 -
+look cylinder_10 23 16 2 1 if=quest:sq_kings_lost_shanty>=2
+stand cylinder_11_art 28 16 2 1 cylinder_11
+prop cylinder_11 28 16 2 1 -
+look cylinder_11 28 16 2 1 if=quest:sq_kings_lost_shanty>=2
+stand cylinder_12_art 32 16 2 1 cylinder_12
+prop cylinder_12 32 16 2 1 -
+look cylinder_12 32 16 2 1 if=quest:sq_kings_lost_shanty>=2
+prop listening_chair 30 14 2 1 listening_chair if=quest:sq_kings_lost_shanty>=2
+prop index_drawers 23 14 2 1 index_drawers if=quest:sq_kings_lost_shanty>=2
+
+// The dark over rooms that are closed: 9x7 tiles each, around the middle of its place. It has to come last.
+stand dark_1 4 6 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_2 7 6 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_3 4 13 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_4 7 13 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_5 4 14 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_6 5 14 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_7 15 6 2 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_8 15 12 2 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_9 15 18 2 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_10 15 24 2 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_11 16 29 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_12 24 6 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_13 30 6 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_14 24 13 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_15 30 13 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_16 24 20 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_17 30 20 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_18 24 26 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_19 30 26 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_20 24 29 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_21 30 29 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=1
+stand dark_22 26 6 2 1 dark_cover if=!quest:sq_kings_lost_shanty>=2
+stand dark_23 30 6 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=2
+stand dark_24 26 12 2 1 dark_cover if=!quest:sq_kings_lost_shanty>=2
+stand dark_25 30 12 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=2
+stand dark_26 26 17 2 1 dark_cover if=!quest:sq_kings_lost_shanty>=2
+stand dark_27 30 17 1 1 dark_cover if=!quest:sq_kings_lost_shanty>=2

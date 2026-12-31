@@ -1,0 +1,63 @@
+// The Crossed Anchors, the inn of Kingsreach. story/islands/villages/kingsreach.md sections 2, 4, 5 and 9.
+// Dame Orla cooks on flagstones behind the counter. The bunks stand behind a wall of old ship timber, and breakfast
+// is eaten before it: eggs, toast and the truth.
+family crownhaven_atoll_interior
+music mus_crownhaven_stone
+
+ground
+GGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGG
+Gkkkkkkk_________G
+Gkkkkkkk_________G
+Gkkkkkkk_________G
+G________________G
+G__________GGGGGGG
+G__________GGGGGGG
+G__________GGGGGGG
+G________________G
+G________________G
+G________________G
+GGGGGGGG_GGGGGGGGG
+
+objects
+spawn door 8 12 up
+exit out 8 13 1 1 map_kingsreach from_inn
+
+// The galley.
+prop stove 1 3 3 1 galley_stove
+flat pans_art 4 1 2 2 pans_rack
+look pans 4 2 2 1
+prop counter 1 6 7 1 inn_counter
+person npc_dame_orla 5 5 down
+
+// The long wall.
+flat crossed_anchors_art 6 1 3 2 crossed_anchors
+look crossed_anchors 6 2 3 1
+flat ship_names_art 9 1 5 2 ship_names
+look ship_names 9 2 5 1
+flat bell_art 14 1 2 2 ships_bell
+look bell 14 2 2 1
+
+// Beds.
+prop beds 13 5 2 1 inn_bunk_blue
+prop beds 15 5 2 1 inn_bunk_rose
+prop sea_chest 12 5 1 1 sea_chest
+
+// Breakfast.
+flat truth_board_art 11 8 3 2 truth_board
+look truth_board 11 9 3 1
+flat coats_art 14 8 3 2 coat_pegs
+look coats 14 9 3 1
+prop breakfast 12 11 3 1 breakfast_a
+prop stools 11 11 1 1 keg_stool
+prop stools 15 11 1 1 keg_stool
+prop breakfast 2 10 3 1 breakfast_b
+prop stools 1 10 1 1 keg_stool
+prop stools 5 10 1 1 keg_stool
+prop flowers 16 12 1 1 flower_urn
+prop sea_chest 1 12 1 1 sea_chest
+
+flat door_glow 7 11 3 2 door_light_wood
+flat doormat 8 13 1 1 doormat
+flat door_posts 7 13 3 1 door_frame_white

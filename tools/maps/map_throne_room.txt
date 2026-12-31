@@ -1,0 +1,120 @@
+// The Throne Room of Kingsreach. story/islands/villages/kingsreach.md sections 5, 8, 9 and 10.
+// Two plain wooden chairs stand on a low step. People stand before it (9 to 20, 8 to 13), and the King sits down
+// on its edge (13 or 14, 7) to be at the height of a child.
+// The left pillar (7, 17) falls in b11: 1 to 14, 14 to 20 are free for that. Jen writes at the table to the left of
+// it. Whoever catches the pillar stands on its left foot (7, 17), 8 pixels left of the middle of the prop.
+family crownhaven_atoll_interior
+music mus_crownhaven_stone
+
+ground
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+WKKKKKKKKKKKKKKKKKKKKKKKKKKKKW
+WKKKKKKKKKKKKKKKKKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKrrrrKKKKKKKKKKKKW
+WKKKKKKKKKKKKKKKKKKKKKKKKKKKKW
+WWWWWWWWWWWWWWKKWWWWWWWWWWWWWW
+
+objects
+spawn door 14 22 up
+spawn from_rooms 27 5 down
+exit out 14 23 2 1 map_kingsreach from_throne
+bridge rooms_way 27 4 1 1 - if=levi_joined
+exit to_rooms 27 4 1 1 map_royal_rooms door if=levi_joined
+look rooms_door 27 4 1 1 if=!levi_joined
+
+// The long wall, from left to right.
+flat bay_1 1 4 3 1 arcade_king
+look portrait_king 1 4 3 1
+flat bay_2 4 4 3 1 arcade_admiral
+look portrait_admiral 4 4 3 1
+flat bay_3 7 4 3 1 arcade_boy
+look portrait_boy 7 4 3 1
+flat bay_4 10 4 1 1 tall_wall
+flat bay_5 11 4 2 1 high_window
+flat crest_art 13 4 4 1 crest
+flat bay_6 17 4 2 1 high_window
+flat bay_7 19 4 1 1 tall_wall
+prop frame_gap 20 4 3 1 frame_gap if=!used:queens_label
+prop frame_label 20 4 3 1 frame_label if=used:queens_label
+flat bay_8 23 4 3 1 arcade_digger
+look portrait_digger 23 4 3 1
+flat bay_9 26 4 3 1 rooms_door
+flat lamp_1 10 3 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+flat lamp_1 10 3 1 1 crystal_lamp:lit if=core_crownhaven_awake
+flat lamp_1_light 10 3 1 1 crystal_light if=core_crownhaven_awake
+flat lamp_2 19 3 1 1 crystal_lamp:dark if=!core_crownhaven_awake
+flat lamp_2 19 3 1 1 crystal_lamp:lit if=core_crownhaven_awake
+flat lamp_2_light 19 3 1 1 crystal_light if=core_crownhaven_awake
+
+// The low step.
+flat dais 9 5 12 3 dais
+prop chairs 14 6 1 1 plain_chair
+prop chairs 15 6 1 1 plain_chair_cushion
+person king_alaric 13 6 down
+person queen_seraphine 16 6 down
+prop core_stand_empty 18 6 1 1 core_stand:empty
+prop core_stand_core 18 6 1 1 core_stand:core if=by_scene
+stand core_stand_light 18 6 1 1 core_light if=by_scene
+prop petitions 10 6 2 1 petitions
+
+// Pillars.
+prop pillars 7 10 2 1 pillar_cracked if=!core_crownhaven_lent
+prop pillars 7 10 2 1 pillar_braced if=core_crownhaven_lent
+prop pillars 21 10 2 1 pillar_whole if=!core_crownhaven_lent
+prop pillars 21 10 2 1 pillar_braced if=core_crownhaven_lent
+prop pillars 21 17 2 1 pillar_cracked if=!core_crownhaven_lent
+prop pillars 21 17 2 1 pillar_braced if=core_crownhaven_lent
+prop throne_pillar 7 17 2 1 throne_pillar:cracked if=!levi_joined
+prop throne_pillar 6 17 4 1 throne_pillar:down if=levi_joined,!core_crownhaven_lent
+prop throne_pillar 7 17 2 1 pillar_braced if=core_crownhaven_lent
+prop writing_table 3 17 2 1 writing_table
+
+// Along the walls.
+flat sun_1 10 8 3 2 floor_light
+flat sun_2 17 8 3 2 floor_light
+prop urns 1 6 1 1 flower_urn_tired if=!core_crownhaven_awake
+prop urns 1 6 1 1 flower_urn if=core_crownhaven_awake
+prop urns 25 6 1 1 flower_urn_tired if=!core_crownhaven_awake
+prop urns 25 6 1 1 flower_urn if=core_crownhaven_awake
+prop stand_lamps 1 10 1 1 crystal_stand:dark if=!core_crownhaven_awake
+prop stand_lamps 1 10 1 1 crystal_stand:lit if=core_crownhaven_awake
+stand stand_1_light 1 10 1 1 crystal_stand_light if=core_crownhaven_awake
+prop stand_lamps 28 10 1 1 crystal_stand:dark if=!core_crownhaven_awake
+prop stand_lamps 28 10 1 1 crystal_stand:lit if=core_crownhaven_awake
+stand stand_2_light 28 10 1 1 crystal_stand_light if=core_crownhaven_awake
+prop marble_bench 1 13 2 1 marble_bench
+prop marble_bench 27 13 2 1 marble_bench
+prop turns_board 26 17 2 1 turns_board if=!core_crownhaven_awake
+prop urns 26 17 1 1 flower_urn if=core_crownhaven_awake
+prop leak_bucket 23 19 1 1 leak_bucket
+prop urns 5 22 1 1 flower_urn_tired if=!core_crownhaven_awake
+prop urns 5 22 1 1 flower_urn if=core_crownhaven_awake
+prop urns 24 22 1 1 flower_urn_tired if=!core_crownhaven_awake
+prop urns 24 22 1 1 flower_urn if=core_crownhaven_awake
+prop bay_trees 11 22 1 1 bay_tree
+prop bay_trees 18 22 1 1 bay_tree
+prop hat_stand 1 21 1 1 hat_stand
+prop tall_clock 28 20 1 1 tall_clock
+person villager_n 12 21 right
+person villager_n-2 17 21 left
+flat door_glow 13 21 4 2 door_light
+flat doormat 14 23 2 1 doormat_wide
+flat door_posts 13 23 4 1 door_frame_wide

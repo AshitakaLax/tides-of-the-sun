@@ -1,0 +1,69 @@
+// The Royal Rooms of Kingsreach. story/islands/villages/kingsreach.md sections 5, 8 and 9.
+// The sitting room of two people who love each other. A thin wall with a door ajar parts it from the next room,
+// of which one sees a strip: the Queen's chair stands right behind the wall. 3 to 12, 8 to 12 are free.
+family crownhaven_atoll_interior
+music mus_crownhaven_stone
+
+ground
+BBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBB
+B______________B___B
+B______________B___B
+B______________B___B
+B______________B___B
+B__rrrrrrrrrr______B
+B__rrrrrrrrrr__B___B
+B__rrrrrrrrrr__B___B
+B__rrrrrrrrrr__B___B
+B__rrrrrrrrrr__B___B
+B______________B___B
+B______________B___B
+B______________B___B
+BB_BBBBBBBBBBBBBBBBB
+
+objects
+spawn door 2 14 up
+exit out 2 15 1 1 map_throne_room from_rooms
+
+flat letters_art 1 1 3 2 letters_shelf
+look letters 1 2 3 1
+flat parlor_window 4 1 2 2 parlor_window
+look window 4 2 2 1
+prop hearth 7 3 3 1 hearth
+flat hearth_light 7 3 3 1 hearth_light
+flat family_art 11 1 2 2 family_portrait
+look family_portrait 11 2 2 1
+flat spectacles_art 13 1 2 2 spectacles_rack
+look spectacles 13 2 2 1
+prop toy_boat 4 4 2 1 toy_boat
+prop ledger_desk 12 14 3 1 ledger_desk
+prop reading_lamp 11 14 1 1 reading_lamp
+stand lamp_1_light 11 14 1 1 reading_lamp_light if=core_crownhaven_awake
+prop book_pile 10 4 1 1 book_pile_high
+prop armchair_his 3 7 2 1 armchair_his
+prop footstool 5 7 2 1 footstool
+prop armchair_hers 11 7 2 1 armchair_hers
+prop book_pile 13 7 1 1 book_pile_high
+prop knitting 8 14 3 1 knitting
+stand phonograph_table 6 13 2 1 small_table
+prop phonograph 6 13 2 1 -
+stand phonograph 6 12 2 1 phonograph:still
+prop tea 1 12 2 1 tea_table
+prop book_pile 1 6 1 1 book_pile
+prop tall_clock 1 9 1 1 tall_clock
+prop flowers 14 4 1 1 flower_urn
+stand door_ajar 15 7 1 1 door_ajar
+
+flat voyage_art 16 1 3 2 voyage_map
+look voyage_map 16 2 3 1
+prop queens_chair 17 10 2 1 armchair_hers
+prop reading_lamp 18 13 1 1 reading_lamp
+stand lamp_2_light 18 13 1 1 reading_lamp_light if=core_crownhaven_awake
+prop book_pile 16 14 2 1 book_pile
+prop flowers 18 4 1 1 flower_urn
+person king_alaric-2 9 9 right if=by_scene
+person queen_seraphine-2 16 10 left if=by_scene
+
+flat doormat 2 15 1 1 doormat
+flat door_posts 1 15 3 1 door_frame_white

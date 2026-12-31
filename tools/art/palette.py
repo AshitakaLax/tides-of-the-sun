@@ -459,7 +459,19 @@ GLASSWATER: dict[str, list[str]] = {}
 _add(GLASSWATER)
 VAULT: dict[str, list[str]] = {}
 _add(VAULT)
-PALACE_ROOMS: dict[str, list[str]] = {}
+PALACE_ROOMS: dict[str, list[str]] = {
+    "palace_dark": ["#1d1630", "#2a2036", "#46334c", "#66505c"],  # the tops of the walls, darker than any room
+    "hall_marble": ["#6d6474", "#bdb4b0", "#dcd6cc", "#ebe6db", "#fbf8ee"],
+    "marble_dot": ["#4c5474", "#7484a6", "#93a2be", "#b4c0d2"],
+    "royal_oak": ["#553637", "#8f6247", "#b58459", "#c99c6e", "#e2bd8e"],  # the parquet
+    "inn_flags": ["#4d4453", "#85776f", "#a59787", "#b9ac99", "#d4cab4"],
+    "papered": ["#4d6064", "#a3bba9", "#c5d6c0", "#d9e6cf"],  # the walls people live between
+    "panelling": ["#70596a", "#c5b19c", "#ece0c8", "#fbf5e4"],
+    "whitewash": ["#645a72", "#bdb3b0", "#e4ddd0", "#f7f3e8"],
+    "ship_rib": ["#2f2029", "#5b3e38", "#80594a", "#a67c5f", "#c9a283"],
+    "case_glass": ["#467c8c", "#94c8d0", "#bfe3e4", "#e8faf6"],
+    "velvet": ["#4c1430", "#86234a", "#b83c5c", "#df7382"],
+}
 _add(PALACE_ROOMS)
 GLASS_ROOMS: dict[str, list[str]] = {}
 _add(GLASS_ROOMS)

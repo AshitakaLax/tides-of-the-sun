@@ -1,0 +1,45 @@
+// The Royal Outfitters. story/islands/villages/kingsreach.md sections 2, 5 and 6.
+// Breastplates and ribbons, side by side and equally important. The shopkeeper has pins in his sleeve.
+family crownhaven_atoll_interior
+music mus_crownhaven_stone
+
+ground
+BBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBB
+B______________B
+B______________B
+B______________B
+B______________B
+B_____rrrr_____B
+B_____rrrr_____B
+B_____rrrr_____B
+B______________B
+BBBBBBB__BBBBBBB
+
+objects
+spawn door 7 10 up
+exit out 7 11 2 1 map_kingsreach from_outfitters
+
+flat plumes_art 1 1 3 2 plume_shelf
+look plumes 1 2 3 1
+flat ribbons_art 4 1 4 2 ribbon_wall
+look ribbons 4 2 4 1
+flat hooks_art 10 1 3 2 hook_wall
+look hooks 10 2 3 1
+flat banner_art 13 1 2 2 anchor_banner
+look banner 13 2 2 1
+
+prop counter 9 5 5 1 shop_counter
+person villager_q-2 11 4 down
+
+prop armor 1 6 2 1 armor_cuirass
+prop armor 3 6 2 1 armor_parade
+prop armor 5 6 2 1 armor_mail
+prop tailor_table 10 10 3 1 tailor_table
+prop dog_mannequin 13 10 2 1 dog_mannequin
+prop mirror 12 8 3 1 triple_mirror
+prop changing_screen 1 10 3 1 changing_screen
+
+flat doormat 7 11 2 1 doormat_wide
+flat door_posts 6 11 4 1 door_frame_wide
