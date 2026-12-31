@@ -206,13 +206,14 @@ def stern_window(look: str, frame: int) -> np.ndarray:
     return f.end([*view, wood, sill, carved])
 
 
-STRING = ((15, "gold", "round", 5), (33, "pink", "tall", 9), (52, "blue", "round", 4), (71, "gold", "tall", 8), (90, "violet", "round", 5), (108, "mint", "tall", 3))
+STRING = ((46, "gold", "round", 5), (62, "pink", "tall", 9), (78, "blue", "round", 4), (94, "gold", "tall", 8), (110, "violet", "round", 5))
+HULL_END = 36  # where the rope is tied to the rib
 
 
 def rope_at(x: float, left: bool) -> int:
     """Height of the rope over the hall: low at the hull, high at the window, with a belly between."""
-    t = (x if left else 128 - x) / 128
-    return round(27 - 19 * t + 34 * t * (1 - t))
+    t = ((x if left else 128 - x) - HULL_END) / (128 - HULL_END)
+    return round(31 - 23 * t + 26 * t * (1 - t))
 
 
 def festoon(side: str, look: str, frame: int) -> np.ndarray:
@@ -221,7 +222,7 @@ def festoon(side: str, look: str, frame: int) -> np.ndarray:
     left = side == "left"
     layers = []
     rope = pixel.new(f.w, f.h)
-    for x in range(6 if left else 0, 128 if left else 122):
+    for x in range(HULL_END if left else 0, 128 if left else 128 - HULL_END):
         y = rope_at(x, left)
         pixel.put(rope, x, y, ROPE[3] if x % 3 else ROPE[1])
         pixel.put(rope, x, y + 1, DECK[0])
@@ -347,14 +348,17 @@ def name_table(look: str) -> np.ndarray:
 def paper_rack(color: str, frame: int) -> np.ndarray:
     """Wet paper on a line between two spars. One can hardly see past it."""
     f = Room(3, 3)
-    w, r = WOOD, PAPERS[color]
+    w = WOOD
+    gap = color == "gap"  # one sheet is folded up, and one can see through
+    color = "blue" if gap else color
+    r = PAPERS[color]
     posts = f.paint((1, 3, 3, 43, w[2]), (1, 3, 1, 43, w[4]), (44, 3, 3, 43, w[1]), (44, 3, 1, 43, w[2]), (0, 45, 6, 2, w[1]), (42, 45, 6, 2, w[1]), (1, 40, 46, 2, w[2]), (1, 40, 46, 1, w[3]), (0, 5, 48, 2, w[3]), (0, 5, 48, 1, w[4]))
     sheets = []
     others = [n for n in ("pink", "gold", "blue", "mint") if n != color]
     for k in range(3):
         x, tone = 5 + k * 13, r if k != 1 else PAPERS[others[COLORS.index(color) % 3]]
         lean = SWING[(frame + k) % 4]
-        long = (32, 29, 33)[k]
+        long = (32, 29, 33)[k] if not gap or k != 1 else 11
         img = pixel.new(f.w, f.h)
         for y in range(7, 7 + long):
             dx = lean if y > 7 + long * 0.55 else 0
@@ -364,7 +368,7 @@ def paper_rack(color: str, frame: int) -> np.ndarray:
         dx = lean
         for i in range(0, 12, 3):  # an edge that was torn, not cut
             pixel.rect(img, x + dx + i, 7 + long, 2, 1, tone[2])
-        for px, py in (((4, 13), (8, 22)), ((6, 9), (3, 19)), ((7, 16), (4, 26)))[k]:  # petals in the pulp
+        for px, py in () if long < 20 else (((4, 13), (8, 22)), ((6, 9), (3, 19)), ((7, 16), (4, 26)))[k]:  # petals in the pulp
             pixel.put(img, x + px, 7 + py, tone[1])
             pixel.put(img, x + px + 1, 7 + py, tone[4])
         sheets.append(f.layer(img))
@@ -571,7 +575,7 @@ def furnish(page: Page) -> None:
     put("hang_lantern", *[hanging(c, k) for c in COLORS for k in range(4)], states=COLORS, frames=4)
     page.new_row()
     put("hang_lantern_light", *[hanging(c, k, True) for c in COLORS for k in range(4)], states=COLORS, frames=4, glow=True)
-    put("paper_rack", *[paper_rack(c, k) for c in ("pink", "gold", "blue", "mint") for k in range(4)], states=["pink", "gold", "blue", "mint"], frames=4)
+    put("paper_rack", *[paper_rack(c, k) for c in ("pink", "gold", "gap", "mint") for k in range(4)], states=["pink", "gold", "gap", "mint"], frames=4)
     page.new_row()
     for side in ("left", "right"):
         put("festoon_" + side, *[festoon(side, look, k) for look in ("waiting", "lit", "empty") for k in range(2)], states=["waiting", "lit", "empty"], frames=2)

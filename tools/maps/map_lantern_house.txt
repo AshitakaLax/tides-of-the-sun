@@ -1,0 +1,100 @@
+// The Lantern House of Driftlight. story/islands/villages/driftlight.md sections 2, 4 and 6.
+// The largest hull of all, turned over. Thousands of names hang in it, one for everybody who is still at sea.
+// Behind the drying paper there is a way along the wall. One finds it by looking at the names.
+family starlight_shoals_interior
+music mus_starlight
+dark_when corin_left,starry
+// music_when mus_lantern_night core_starlight_lent,!corin_left
+
+ground
+BBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBB
+B______________________B
+B______________________B
+B______________________B
+B______________________B
+B______rrrrrrrrr_______B
+B______rrrrrrrrr_______B
+B______rrrrrrrrr_______B
+B______rrrrrrrrr_______B
+B______rrrrrrrrr_______B
+B______________________B
+B______________________B
+B______________________B
+BBBBBBBBBBB__BBBBBBBBBBB
+
+objects
+spawn door 11 16 up
+exit out 11 17 2 1 map_driftlight from_lantern_house
+
+// The end of the hull.
+flat gable_left 1 0 11 5 gable_left
+flat gable_right 12 0 11 5 gable_right
+flat window_art 9 1 6 3 stern_window:fading if=starry,!core_starlight_awake
+flat window_art 9 1 6 3 stern_window:festival if=starry,core_starlight_awake,!corin_left
+flat window_art 9 1 6 3 stern_window:dark if=starry,corin_left
+flat window_art 9 1 6 3 stern_window:day if=!starry
+look stern_window 10 4 4 1
+look old_label 1 4 1 1
+look names_wall 2 4 8 1
+look names_wall 14 4 9 1
+flat festoon_left 1 0 8 5 festoon_left:waiting if=!core_starlight_lent
+flat festoon_right 15 0 8 5 festoon_right:waiting if=!core_starlight_lent
+flat festoon_left 1 0 8 5 festoon_left:lit if=core_starlight_lent,!corin_left
+flat festoon_right 15 0 8 5 festoon_right:lit if=core_starlight_lent,!corin_left
+flat festoon_glow 1 0 8 5 festoon_left_light if=core_starlight_lent,!corin_left
+flat festoon_glow 15 0 8 5 festoon_right_light if=core_starlight_lent,!corin_left
+flat festoon_left 1 0 8 5 festoon_left:empty if=corin_left
+flat festoon_right 15 0 8 5 festoon_right:empty if=corin_left
+
+// The lantern without a name, and what is left after the red night.
+prop blank_one 11 6 2 1 blank_one
+stand blank_light 11 6 2 1 blank_one_light if=core_starlight_awake
+prop kept_lantern 14 6 1 1 kept_lantern if=corin_left
+
+// Ellie writes here.
+prop name_table 10 8 4 1 name_table:ready if=!core_starlight_lent
+prop name_table 10 8 4 1 name_table:written if=core_starlight_lent
+
+// Isaura's place.
+person isaura 5 7 down
+prop counter 2 8 6 1 work_table
+prop bamboo 1 6 1 1 bamboo_barrel
+prop frames 2 6 2 1 frame_pile
+prop kettle_stove 1 11 3 1 kettle_stove
+prop silly_lanterns 1 15 3 1 silly_shelf
+prop tern_nest 4 15 1 1 tern_nest
+
+// Drying paper, and what is behind it.
+prop paper_rack 16 7 3 1 paper_rack:pink
+prop paper_rack 19 7 3 1 paper_rack:gold
+prop drying_paper 16 10 3 1 paper_rack:gap
+prop drying_paper 19 10 3 1 paper_rack:mint
+prop paper_rolls 16 8 1 2 paper_rolls
+prop paper_rolls 22 10 1 1 paper_rolls
+chest ch_dl_01 17 9
+
+// Lanterns that wait in the corner, and folded ones after the red night.
+prop frames 19 15 2 1 frame_pile if=!corin_left
+prop folded_lanterns 19 15 2 1 folded_stack if=corin_left
+prop folded_lanterns 21 15 2 1 folded_stack if=corin_left
+prop folded_lanterns 22 13 1 1 folded_stack_small if=corin_left
+prop folded_lanterns 8 5 1 1 folded_stack_small if=corin_left
+stand hang_a 6 14 1 1 hang_lantern:violet if=!corin_left
+stand hang_b 17 14 1 1 hang_lantern:gold if=!corin_left
+stand hang_c 21 14 1 1 hang_lantern:pink if=!corin_left
+stand hang_d 4 12 1 1 hang_lantern:mint if=!corin_left
+stand hang_e 19 13 1 1 hang_lantern:blue if=!corin_left
+stand hang_light 6 14 1 1 hang_lantern_light:violet if=core_starlight_lent,!corin_left
+stand hang_light 17 14 1 1 hang_lantern_light:gold if=core_starlight_lent,!corin_left
+stand hang_light 21 14 1 1 hang_lantern_light:pink if=core_starlight_lent,!corin_left
+stand hang_light 4 12 1 1 hang_lantern_light:mint if=core_starlight_lent,!corin_left
+stand hang_light 19 13 1 1 hang_lantern_light:blue if=core_starlight_lent,!corin_left
+
+flat door_glow 10 15 4 2 door_light_wide if=!starry
+flat doormat 11 16 2 1 doormat_wide
+flat door_posts 10 17 4 1 door_posts_wide
+hum lapping 11 16 lapping 7

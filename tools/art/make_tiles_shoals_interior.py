@@ -73,8 +73,8 @@ def shell_inlay(variant: int) -> np.ndarray:
     """Slips of shell laid like scales. No two have the same shine."""
     r, img = PEARL, pixel.new(T, T)
     base = blend(r[2], r[1], 0.32)
-    tints = (base, base, blend(base, ROSE[2], 0.55), blend(base, RAMP["star_shallow"][2], 0.32), blend(base, RAMP["star_violet"][3], 0.4), blend(base, r[3], 0.6))
-    line, glint = blend(r[1], r[0], 0.12), blend(base, r[4], 0.75)
+    tints = (base, base, blend(base, ROSE[2], 0.34), blend(base, RAMP["star_shallow"][2], 0.18), blend(base, RAMP["star_violet"][3], 0.24), blend(base, r[3], 0.35))
+    line, glint = blend(base, blend(r[1], r[0], 0.12), 0.6), blend(base, r[4], 0.6)
     pixel.rect(img, 0, 0, T, T, base)
     yy, xx = np.mgrid[0:T, 0:T]
     # Each scale is half a circle, 8 wide and 4 high, and lies on the row below it. Rows are half a scale apart.
@@ -147,8 +147,6 @@ def painted_foot(variant: int) -> np.ndarray:
     img = pixel.new(T, T)
     plank(img, 0, 6, PAINT, variant, 3)
     plank(img, 6, 5, PAPER, variant, 5)
-    if variant == 1:  # what is left of a name
-        pixel.grid(img, 4, 7, "o..o.ooo\noo.o.oo.\no.oo.ooo", {"o": blend(PAPER[2], PAINT[0], 0.55)})
     for y, color in enumerate((WOOD[3], WOOD[2], WOOD[2], WOOD[1], WOOD[0]), 11):
         pixel.rect(img, 0, y, T, 1, color)
     for x in range(0, T, 4):
@@ -245,7 +243,9 @@ def rug_tile() -> np.ndarray:
         r = ink[key]
         for x in range(T):
             woven = (x // 2 + y) % 2 and key != "c"
-            pixel.put(img, x, y, blend(r[2], r[1], 0.28) if woven else r[2])
+            # Paler than the lanterns, which are to be the brightest thing in the house.
+            color = blend(r[2], BOARD[3], 0.42)
+            pixel.put(img, x, y, blend(color, BOARD[1], 0.14) if woven else color)
     return img
 
 

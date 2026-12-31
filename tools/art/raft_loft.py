@@ -161,28 +161,31 @@ def test_line(frame: int) -> np.ndarray:
 
 
 def floor_hatch(look: str, frame: int) -> np.ndarray:
-    """The hatch through which the loads come up. The sea is a long way down, and very clear."""
+    """The hole in the floor through which the loads come up. The sea is a long way down, and very clear."""
     f = Room(3, 3)
-    hole = f.box(6, 8, 36, 34)
+    hole = f.box(5, 15, 38, 28)
+    day = look == "day"
     img = pixel.new(f.w, f.h)
-    pixel.rect(img, 6, 8, 36, 34, SHALLOW[2] if look == "day" else DEEP[1])
+    pixel.paint(img, hole, SHALLOW[2] if day else DEEP[1])
     dice = np.random.default_rng(5)
-    if look == "day":
-        pixel.paint(img, hole & (f.oval(16, 32, 12, 8) | f.oval(33, 18, 7, 5)), LAGOON[2])
-        pixel.paint(img, hole & (f.oval(30, 34, 6, 4)), SHALLOW[3])
-    else:
-        pixel.paint(img, hole & (f.oval(16, 32, 12, 8) | f.oval(33, 18, 7, 5)), DEEP[2])
+    pixel.paint(img, hole & (f.oval(17, 37, 11, 6) | f.oval(35, 29, 6, 4)), LAGOON[2] if day else DEEP[2])
+    if day:
+        pixel.paint(img, hole & f.oval(31, 38, 6, 3), SHALLOW[3])
     for k in range(16):  # sparks on the water, from very high up: one pixel is a wave
-        x, y = int(dice.integers(8, 39)), int(dice.integers(18, 40))
+        x, y = int(dice.integers(10, 41)), int(dice.integers(26, 42))
         if (k + frame) % 4 != 3:
-            pixel.rect(img, x, y, 1 + k % 2, 1, SHALLOW[4] if look == "day" else (GLOW[2] if look != "dark" else DEEP[3]))
-    boat = f.grid("..o..\n.ooo.\nkkkkk", {"o": PINK[3] if look == "day" else GOLD[3] if look != "dark" else PINK[1], "k": WOOD[2]}, 27, 25 + frame % 2, line=False)
-    depth = f.paint((6, 8, 36, 6, TAR[2]), (6, 13, 36, 1, TAR[0]), (6, 8, 2, 34, TAR[1]), *[(x, 8, 1, 5, TAR[1]) for x in range(12, 42, 7)], line=False)
-    # A rail with pearl let into it, open to the front, where a rope hangs across.
-    rail = f.paint((2, 5, 44, 4, WOOD[3]), (2, 5, 44, 1, WOOD[4]), (2, 8, 44, 1, WOOD[1]), (2, 5, 4, 40, WOOD[3]), (2, 5, 1, 40, WOOD[4]), (42, 5, 4, 40, WOOD[2]), (45, 5, 1, 40, WOOD[1]), (2, 42, 44, 4, WOOD[3]), (2, 42, 44, 1, WOOD[4]), (2, 45, 44, 1, WOOD[1]))
-    pearls = f.dots([(x, y, PEARL[4]) for x, y in ((9, 6), (17, 6), (25, 6), (33, 6), (40, 6), (3, 14), (3, 23), (3, 32), (43, 14), (43, 23), (43, 32), (9, 43), (17, 43), (25, 43), (33, 43), (40, 43))])
-    hoist = [f.dots([(24, y, ROPE[3 if y % 3 else 1]) for y in range(0, 20)]), f.grid("..ss..\n..ss..\n...s..\ns..s..\ns..s..\n.ss...", {"s": STEEL[3]}, 21 + SWING[frame], 18)]
-    return f.end([f.layer(img, line=False), boat, depth, rail, pearls, *hoist])
+            pixel.rect(img, x, y, 1 + k % 2, 1, SHALLOW[4] if day else (GLOW[2] if look != "dark" else DEEP[3]))
+    boat = f.grid("..o..\n.ooo.\nkkkkk", {"o": PINK[3] if day else GOLD[3] if look != "dark" else PINK[1], "k": WOOD[2]}, 27, 33 + frame % 2, line=False)
+    # The cut through the floor: boards at the back and on the left side, one can see how thick they are.
+    cut = f.paint((5, 15, 38, 9, TAR[2]), (5, 15, 38, 1, TAR[0]), (5, 18, 38, 1, TAR[1]), (5, 21, 38, 1, TAR[1]), (5, 23, 38, 1, TAR[0]), (5, 15, 3, 28, TAR[1]), (7, 24, 1, 19, TAR[0]), line=False)
+    edge = f.paint((3, 13, 42, 2, WOOD[4]), (3, 13, 2, 32, WOOD[4]), (43, 13, 2, 32, WOOD[2]), (3, 43, 42, 2, WOOD[3]), (3, 45, 42, 1, WOOD[1]))
+    posts = [f.paint((x, y, 3, 14, WOOD[2]), (x, y, 1, 14, WOOD[4]), (x + 2, y, 1, 14, WOOD[1]), (x, y, 3, 2, PEARL[3])) for x, y in ((3, 2), (42, 2))]
+    front = [f.paint((x, y, 3, 14, WOOD[2]), (x, y, 1, 14, WOOD[4]), (x + 2, y, 1, 14, WOOD[1]), (x, y, 3, 2, PEARL[3])) for x, y in ((3, 33), (42, 33))]
+
+    def rope(y: int) -> np.ndarray:
+        return f.dots([(x, y + round(4 * (1 - ((x - 23.5) / 18) ** 2)), ROPE[4 if x % 3 else 2]) for x in range(6, 42)])
+    hoist = [f.dots([(24, y, ROPE[3 if y % 3 else 1]) for y in range(0, 21)]), f.grid("..ss..\n..ss..\n...s..\ns..s..\ns..s..\n.ss...", {"s": STEEL[3]}, 21 + SWING[frame], 20)]
+    return f.end([f.layer(img, line=False), boat, cut, edge, *posts, rope(5), *hoist, *front, rope(36)])
 
 
 def dog_dummy() -> np.ndarray:

@@ -246,7 +246,7 @@ def broth_steam(frame: int) -> np.ndarray:
     for k, (x, top) in enumerate(((10, 14), (16, 4), (22, 11))):
         for y in range(46, top, -1):
             age = 46 - y
-            if (age + frame * 3 + k * 4) % 12 > 6:
+            if (age + frame * 3 + k * 4) % 12 > 8:
                 continue
             dx = bend[((age - frame * 3) // 3 + k * 3) % 10]
             pixel.rect(img, x + dx, y, 2 if y > top + 7 else 1, 1, "#fbf3e2" if age < 20 else "#e4d9cc")
@@ -280,7 +280,7 @@ def net_floats(frame: int) -> np.ndarray:
     for k, (x, y, size, r) in enumerate(((8, 15, 6, SHALLOW), (22, 24, 7.4, BLUE), (37, 13, 6, MINT), (33, 34, 4.4, VIOLET), (11, 34, 5, SAIL))):
         dx = SWING[(frame + k) % 4]
         for sy in range(0, int(y - size)):
-            pixel.put(rope, x + (dx if sy > (y - size) / 2 else 0), sy, ROPE[2])
+            pixel.put(rope, x + (dx if sy > (y - size) / 2 else 0), sy, ROPE[3])
         x += dx
         ball = f.oval(x + 0.5, y, size, size)
         layers.append(f.fill((ball, r[2]), (ball & ~f.oval(x - 0.5, y - 1, size - 1, size - 1), r[1]), (f.oval(x - size * 0.3, y - size * 0.3, size * 0.4, size * 0.36), r[4]), (f.oval(x + size * 0.3, y + size * 0.4, size * 0.3, size * 0.24), r[3]),

@@ -1,0 +1,988 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://assets/tiles/starlight_shoals_interior.png" id="1"]
+[ext_resource type="TileSet" path="res://assets/tiles/starlight_shoals_interior.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/world/game_map.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/world/map_thing.gd" id="4"]
+[ext_resource type="Shader" path="res://shaders/static_tide.gdshader" id="5"]
+
+[sub_resource type="ShaderMaterial" id="6"]
+shader = ExtResource("5")
+shader_parameter/drain = 0.0
+shader_parameter/heart = Vector2(0, 0)
+shader_parameter/healthy_radius = 0.0
+shader_parameter/night = 0.0
+shader_parameter/dusk = 0.0
+
+[node name="RiggersLoft" type="Node2D"]
+texture_filter = 1
+material = SubResource("6")
+script = ExtResource("3")
+id = "map_riggers_loft"
+music = "mus_skein"
+cells = Vector2i(18, 14)
+open_ground = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQAAAAAAAAAAAAEBAQEBAQEBAQAAAAAAAAAAAAEBAQEBAQEBAQAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAABAAAAAAAAAAAA")
+footing = "                                                       wwwwwwwwwwwwwwww  wwwwwwwwwwwwwwww  wwwwwwwwwwwwwwww  wwwwwwwwwwwwwwww  wwwwwwwww         wwwwwwwww         wwwwwwwww         wwwwwwwwwwwwwwww  wwwwwwwwwwwwwwww  wwwwwwwwwwwwwwww         w         "
+surround = Color(0.16862746, 0.13333334, 0.21960784, 1)
+
+[node name="Ground" type="TileMapLayer" parent="."]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAACAAAAAAAAAAEAAAADAAAAAAAAAAEAAAAEAAAAAAAAAAEAAAAFAAAAAAAAAAEAAAAGAAAAAAAAAAEAAAAHAAAAAAAAAAEAAAAIAAAAAAAAAAEAAAAJAAAAAAAAAAEAAAAKAAAAAAAAAAEAAAALAAAAAAAAAAEAAAAMAAAAAAAAAAEAAAANAAAAAAAAAAEAAAAOAAAAAAAAAAEAAAAPAAAAAAAAAAEAAAAQAAAAAAAAAAEAAAARAAAAAAAAAAEAAAAAAAEAAAAAAAEAAAABAAEAAAAIAAIAAAACAAEAAAAKAAIAAAADAAEAAAAJAAIAAAAEAAEAAAAKAAIAAAAFAAEAAAAKAAIAAAAGAAEAAAAJAAIAAAAHAAEAAAAKAAIAAAAIAAEAAAAJAAIAAAAJAAEAAAAJAAIAAAAKAAEAAAAIAAIAAAALAAEAAAAIAAIAAAAMAAEAAAAIAAIAAAANAAEAAAAIAAIAAAAOAAEAAAAJAAIAAAAPAAEAAAAIAAIAAAAQAAEAAAAKAAIAAAARAAEAAAAAAAEAAAAAAAIAAAAMAAsAAAABAAIAAAAMAAIAAAACAAIAAAAMAAIAAAADAAIAAAALAAIAAAAEAAIAAAALAAIAAAAFAAIAAAAMAAIAAAAGAAIAAAALAAIAAAAHAAIAAAAMAAIAAAAIAAIAAAAMAAIAAAAJAAIAAAAMAAIAAAAKAAIAAAALAAIAAAALAAIAAAAMAAIAAAAMAAIAAAALAAIAAAANAAIAAAALAAIAAAAOAAIAAAAMAAIAAAAPAAIAAAALAAIAAAAQAAIAAAALAAIAAAARAAIAAAAJAAsAAAAAAAMAAAAKAAsAAAABAAMAAAAKABIAAAACAAMAAAAPABMAAAADAAMAAAAPABMAAAAEAAMAAAAPABMAAAAFAAMAAAAPABMAAAAGAAMAAAAPABMAAAAHAAMAAAAPABMAAAAIAAMAAAAPABMAAAAJAAMAAAAPABMAAAAKAAMAAAAPABMAAAALAAMAAAAPABMAAAAMAAMAAAAPABMAAAANAAMAAAAPABMAAAAOAAMAAAAPABMAAAAPAAMAAAAPABMAAAAQAAMAAAAKABMAAAARAAMAAAAMAAkAAAAAAAQAAAAKAAsAAAABAAQAAAAMABIAAAACAAQAAAAFAAAAAAADAAQAAAAHAAAAAAAEAAQAAAAGAAAAAAAFAAQAAAAIAAAAAAAGAAQAAAAHAAAAAAAHAAQAAAAIAAAAAAAIAAQAAAAGAAAAAAAJAAQAAAAFAAAAAAAKAAQAAAAIAAAAAAALAAQAAAAIAAAAAAAMAAQAAAAIAAAAAAANAAQAAAAHAAAAAAAOAAQAAAAFAAAAAAAPAAQAAAAHAAAAAAAQAAQAAAAKABQAAAARAAQAAAAMAAkAAAAAAAUAAAAKAAsAAAABAAUAAAAMABIAAAACAAUAAAAFAAAAAAADAAUAAAAFAAAAAAAEAAUAAAAGAAAAAAAFAAUAAAAHAAAAAAAGAAUAAAAFAAAAAAAHAAUAAAAFAAAAAAAIAAUAAAAFAAAAAAAJAAUAAAAHAAAAAAAKAAUAAAAIAAAAAAALAAUAAAAIAAAAAAAMAAUAAAAFAAAAAAANAAUAAAAHAAAAAAAOAAUAAAAIAAAAAAAPAAUAAAAIAAAAAAAQAAUAAAAKABQAAAARAAUAAAAMAAkAAAAAAAYAAAAKAAsAAAABAAYAAAAMABIAAAACAAYAAAAHAAAAAAADAAYAAAAGAAAAAAAEAAYAAAAFAAAAAAAFAAYAAAAFAAAAAAAGAAYAAAAGAAAAAAAHAAYAAAAGAAAAAAAIAAYAAAAIAAAAAAAJAAYAAAAMABQAAAAKAAYAAAAEABQAAAALAAYAAAAEABQAAAAMAAYAAAAEABQAAAANAAYAAAAEABQAAAAOAAYAAAAEABQAAAAPAAYAAAAEABQAAAAQAAYAAAACABQAAAARAAYAAAAMAAkAAAAAAAcAAAAKAAsAAAABAAcAAAAMABIAAAACAAcAAAAIAAAAAAADAAcAAAAIAAAAAAAEAAcAAAAIAAAAAAAFAAcAAAAHAAAAAAAGAAcAAAAIAAAAAAAHAAcAAAAHAAAAAAAIAAcAAAAGAAAAAAAJAAcAAAAKABQAAAAKAAcAAAAKAAkAAAALAAcAAAAPAAoAAAAMAAcAAAAPAAoAAAANAAcAAAAPAAoAAAAOAAcAAAAPAAoAAAAPAAcAAAAPAAoAAAAQAAcAAAAPAAoAAAARAAcAAAABAAsAAAAAAAgAAAAKAAsAAAABAAgAAAAMABIAAAACAAgAAAAHAAAAAAADAAgAAAAIAAAAAAAEAAgAAAAFAAAAAAAFAAgAAAAFAAAAAAAGAAgAAAAFAAAAAAAHAAgAAAAFAAAAAAAIAAgAAAAIAAAAAAAJAAgAAAAKABQAAAAKAAgAAAAIAAIAAAALAAgAAAAJAAIAAAAMAAgAAAAKAAIAAAANAAgAAAAJAAIAAAAOAAgAAAAKAAIAAAAPAAgAAAAIAAIAAAAQAAgAAAAKAAIAAAARAAgAAAAAAAEAAAAAAAkAAAAKAAsAAAABAAkAAAAMABIAAAACAAkAAAAIAAAAAAADAAkAAAAHAAAAAAAEAAkAAAAGAAAAAAAFAAkAAAAGAAAAAAAGAAkAAAAIAAAAAAAHAAkAAAAGAAAAAAAIAAkAAAAFAAAAAAAJAAkAAAAKABQAAAAKAAkAAAAMAAIAAAALAAkAAAAMAAIAAAAMAAkAAAALAAIAAAANAAkAAAALAAIAAAAOAAkAAAALAAIAAAAPAAkAAAAMAAIAAAAQAAkAAAALAAIAAAARAAkAAAAJAAsAAAAAAAoAAAAKAAsAAAABAAoAAAAMABIAAAACAAoAAAAGAAAAAAADAAoAAAAFAAAAAAAEAAoAAAAHAAAAAAAFAAoAAAAHAAAAAAAGAAoAAAAFAAAAAAAHAAoAAAAIAAAAAAAIAAoAAAAHAAAAAAAJAAoAAAANABQAAAAKAAoAAAAPABMAAAALAAoAAAAPABMAAAAMAAoAAAAPABMAAAANAAoAAAAPABMAAAAOAAoAAAAPABMAAAAPAAoAAAAPABMAAAAQAAoAAAAKABMAAAARAAoAAAAMAAkAAAAAAAsAAAAKAAsAAAABAAsAAAAMABIAAAACAAsAAAAFAAAAAAADAAsAAAAIAAAAAAAEAAsAAAAHAAAAAAAFAAsAAAAGAAAAAAAGAAsAAAAGAAAAAAAHAAsAAAAFAAAAAAAIAAsAAAAIAAAAAAAJAAsAAAAIAAAAAAAKAAsAAAAFAAAAAAALAAsAAAAHAAAAAAAMAAsAAAAIAAAAAAANAAsAAAAHAAAAAAAOAAsAAAAHAAAAAAAPAAsAAAAFAAAAAAAQAAsAAAAKABQAAAARAAsAAAAMAAkAAAAAAAwAAAAKAAsAAAABAAwAAAAEABIAAAACAAwAAAAEABQAAAADAAwAAAAEABQAAAAEAAwAAAAEABQAAAAFAAwAAAAEABQAAAAGAAwAAAAEABQAAAAHAAwAAAAEABQAAAAIAAwAAAAHABQAAAAJAAwAAAAEABQAAAAKAAwAAAAEABQAAAALAAwAAAAEABQAAAAMAAwAAAAEABQAAAANAAwAAAAEABQAAAAOAAwAAAAEABQAAAAPAAwAAAAEABQAAAAQAAwAAAACABQAAAARAAwAAAAMAAkAAAAAAA0AAAANAAsAAAABAA0AAAAPAAoAAAACAA0AAAAPAAoAAAADAA0AAAAPAAoAAAAEAA0AAAAPAAoAAAAFAA0AAAAPAAoAAAAGAA0AAAAPAAoAAAAHAA0AAAAKAAoAAAAIAA0AAAAGAAwAAAAJAA0AAAAKAAkAAAAKAA0AAAAPAAoAAAALAA0AAAAPAAoAAAAMAA0AAAAPAAoAAAANAA0AAAAPAAoAAAAOAA0AAAAPAAoAAAAPAA0AAAAPAAoAAAAQAA0AAAAPAAoAAAARAA0AAAABAAsAAAA=")
+tile_set = ExtResource("2")
+
+[node name="Flat" type="Node2D" parent="."]
+use_parent_material = true
+
+[node name="knots_art" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(144, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-48, -32)
+region_enabled = true
+region_rect = Rect2(0, 3200, 96, 32)
+script = ExtResource("4")
+id = "knots_art"
+kind = "flat"
+area = Rect2i(6, 1, 6, 2)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(0, 3200)
+
+[node name="window_art" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(80, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(128, 3520, 32, 32)
+script = ExtResource("4")
+id = "window_art"
+kind = "flat"
+area = Rect2i(4, 1, 2, 2)
+condition = "starry,!core_starlight_awake"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 2
+states = PackedStringArray("fading", "festival", "dark", "day")
+corner = Vector2(128, 3520)
+
+[node name="window_art2" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(80, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(128, 3552, 32, 32)
+script = ExtResource("4")
+id = "window_art"
+kind = "flat"
+area = Rect2i(4, 1, 2, 2)
+condition = "starry,core_starlight_awake,!corin_left"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 2
+states = PackedStringArray("fading", "festival", "dark", "day")
+corner = Vector2(128, 3520)
+
+[node name="window_art3" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(80, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(128, 3584, 32, 32)
+script = ExtResource("4")
+id = "window_art"
+kind = "flat"
+area = Rect2i(4, 1, 2, 2)
+condition = "starry,corin_left"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 2
+states = PackedStringArray("fading", "festival", "dark", "day")
+corner = Vector2(128, 3520)
+
+[node name="window_art4" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(80, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(128, 3616, 32, 32)
+script = ExtResource("4")
+id = "window_art"
+kind = "flat"
+area = Rect2i(4, 1, 2, 2)
+condition = "!starry"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 2
+states = PackedStringArray("fading", "festival", "dark", "day")
+corner = Vector2(128, 3520)
+
+[node name="pulleys_art" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(224, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-32, -32)
+region_enabled = true
+region_rect = Rect2(96, 3200, 64, 32)
+script = ExtResource("4")
+id = "pulleys_art"
+kind = "flat"
+area = Rect2i(12, 1, 4, 2)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 2
+states = PackedStringArray()
+corner = Vector2(96, 3200)
+
+[node name="coils_art" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(192, 160)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-32, -32)
+region_enabled = true
+region_rect = Rect2(192, 3520, 64, 32)
+script = ExtResource("4")
+id = "coils_art"
+kind = "flat"
+area = Rect2i(10, 8, 4, 2)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(192, 3520)
+
+[node name="tools_art" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(248, 160)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-24, -32)
+region_enabled = true
+region_rect = Rect2(80, 3648, 48, 32)
+script = ExtResource("4")
+id = "tools_art"
+kind = "flat"
+area = Rect2i(14, 8, 3, 2)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(80, 3648)
+
+[node name="door_glow" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(136, 208)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-24, -32)
+region_enabled = true
+region_rect = Rect2(0, 2288, 48, 32)
+script = ExtResource("4")
+id = "door_glow"
+kind = "flat"
+area = Rect2i(7, 11, 3, 2)
+condition = "!starry"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(0, 2288)
+
+[node name="doormat" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(136, 208)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -16)
+region_enabled = true
+region_rect = Rect2(112, 2272, 16, 16)
+script = ExtResource("4")
+id = "doormat"
+kind = "flat"
+area = Rect2i(8, 12, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(112, 2272)
+
+[node name="door_posts" type="Sprite2D" parent="Flat"]
+use_parent_material = true
+position = Vector2(136, 224)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-24, -16)
+region_enabled = true
+region_rect = Rect2(0, 2272, 48, 16)
+script = ExtResource("4")
+id = "door_posts"
+kind = "flat"
+area = Rect2i(7, 13, 3, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(0, 2272)
+
+[node name="Stands" type="Node2D" parent="."]
+y_sort_enabled = true
+use_parent_material = true
+
+[node name="door" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(136, 208)
+script = ExtResource("4")
+id = "door"
+kind = "spawn"
+area = Rect2i(8, 12, 1, 1)
+facing = "up"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="out" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(136, 224)
+script = ExtResource("4")
+id = "out"
+kind = "exit"
+area = Rect2i(8, 13, 1, 1)
+to_map = "map_skein"
+to_spawn = "from_loft"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="npc_juno_marl" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(120, 80)
+script = ExtResource("4")
+id = "npc_juno_marl"
+kind = "person"
+area = Rect2i(7, 4, 1, 1)
+facing = "down"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="counter" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(120, 96)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-40, -32)
+region_enabled = true
+region_rect = Rect2(0, 3648, 80, 32)
+script = ExtResource("4")
+id = "counter"
+kind = "prop"
+area = Rect2i(5, 5, 5, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(0, 3648)
+
+[node name="knot_wall" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(144, 48)
+script = ExtResource("4")
+id = "knot_wall"
+kind = "look"
+area = Rect2i(6, 2, 6, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="sky_window" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(80, 48)
+script = ExtResource("4")
+id = "sky_window"
+kind = "look"
+area = Rect2i(4, 2, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="tag_drawers" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(40, 64)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-24, -48)
+region_enabled = true
+region_rect = Rect2(128, 3648, 48, 48)
+script = ExtResource("4")
+id = "tag_drawers"
+kind = "prop"
+area = Rect2i(1, 3, 3, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(128, 3648)
+
+[node name="pulleys" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(224, 48)
+script = ExtResource("4")
+id = "pulleys"
+kind = "look"
+area = Rect2i(12, 2, 4, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="floor_hatch" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(216, 96)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-24, -48)
+region_enabled = true
+region_rect = Rect2(32, 3232, 48, 48)
+script = ExtResource("4")
+id = "floor_hatch"
+kind = "prop"
+area = Rect2i(12, 3, 3, 3)
+condition = "starry,!core_starlight_awake"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 4
+states = PackedStringArray("fading", "festival", "dark", "day")
+corner = Vector2(32, 3232)
+
+[node name="floor_hatch2" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(216, 96)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-24, -48)
+region_enabled = true
+region_rect = Rect2(32, 3280, 48, 48)
+script = ExtResource("4")
+id = "floor_hatch"
+kind = "prop"
+area = Rect2i(12, 3, 3, 3)
+condition = "starry,core_starlight_awake,!corin_left"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 4
+states = PackedStringArray("fading", "festival", "dark", "day")
+corner = Vector2(32, 3232)
+
+[node name="floor_hatch3" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(216, 96)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-24, -48)
+region_enabled = true
+region_rect = Rect2(32, 3328, 48, 48)
+script = ExtResource("4")
+id = "floor_hatch"
+kind = "prop"
+area = Rect2i(12, 3, 3, 3)
+condition = "starry,corin_left"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 4
+states = PackedStringArray("fading", "festival", "dark", "day")
+corner = Vector2(32, 3232)
+
+[node name="floor_hatch4" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(216, 96)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-24, -48)
+region_enabled = true
+region_rect = Rect2(32, 3376, 48, 48)
+script = ExtResource("4")
+id = "floor_hatch"
+kind = "prop"
+area = Rect2i(12, 3, 3, 3)
+condition = "!starry"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 4
+states = PackedStringArray("fading", "festival", "dark", "day")
+corner = Vector2(32, 3232)
+
+[node name="spare_pulleys" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(256, 112)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(96, 3696, 32, 32)
+script = ExtResource("4")
+id = "spare_pulleys"
+kind = "prop"
+area = Rect2i(15, 6, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(96, 3696)
+
+[node name="rope_drums" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(32, 112)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -48)
+region_enabled = true
+region_rect = Rect2(0, 3280, 32, 48)
+script = ExtResource("4")
+id = "rope_drums"
+kind = "prop"
+area = Rect2i(1, 6, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray("hemp", "tar", "blue", "pink", "yellow", "mint")
+corner = Vector2(0, 3232)
+
+[node name="rope_drums2" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(32, 160)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -48)
+region_enabled = true
+region_rect = Rect2(0, 3232, 32, 48)
+script = ExtResource("4")
+id = "rope_drums"
+kind = "prop"
+area = Rect2i(1, 9, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray("hemp", "tar", "blue", "pink", "yellow", "mint")
+corner = Vector2(0, 3232)
+
+[node name="rope_drums3" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(32, 208)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -48)
+region_enabled = true
+region_rect = Rect2(0, 3328, 32, 48)
+script = ExtResource("4")
+id = "rope_drums"
+kind = "prop"
+area = Rect2i(1, 12, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray("hemp", "tar", "blue", "pink", "yellow", "mint")
+corner = Vector2(0, 3232)
+
+[node name="rope_drums4" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(64, 208)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -48)
+region_enabled = true
+region_rect = Rect2(0, 3424, 32, 48)
+script = ExtResource("4")
+id = "rope_drums"
+kind = "prop"
+area = Rect2i(3, 12, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray("hemp", "tar", "blue", "pink", "yellow", "mint")
+corner = Vector2(0, 3232)
+
+[node name="test_line" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(80, 160)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -80)
+region_enabled = true
+region_rect = Rect2(0, 3520, 32, 80)
+script = ExtResource("4")
+id = "test_line"
+kind = "prop"
+area = Rect2i(4, 9, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 4
+states = PackedStringArray()
+corner = Vector2(0, 3520)
+
+[node name="rope_coils" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(192, 160)
+script = ExtResource("4")
+id = "rope_coils"
+kind = "look"
+area = Rect2i(10, 9, 4, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="tool_board" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(248, 160)
+script = ExtResource("4")
+id = "tool_board"
+kind = "look"
+area = Rect2i(14, 9, 3, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="dog_dummy" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(192, 208)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(176, 3648, 32, 32)
+script = ExtResource("4")
+id = "dog_dummy"
+kind = "prop"
+area = Rect2i(11, 12, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(176, 3648)
+
+[node name="glove_stand" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(224, 208)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-16, -32)
+region_enabled = true
+region_rect = Rect2(64, 3696, 32, 32)
+script = ExtResource("4")
+id = "glove_stand"
+kind = "prop"
+area = Rect2i(13, 12, 2, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+corner = Vector2(64, 3696)
+
+[node name="bell_cushion" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(264, 208)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -32)
+region_enabled = true
+region_rect = Rect2(0, 3696, 16, 32)
+script = ExtResource("4")
+id = "bell_cushion"
+kind = "prop"
+area = Rect2i(16, 12, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 4
+states = PackedStringArray()
+corner = Vector2(0, 3696)
+
+[node name="lamp" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(184, 112)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -64)
+region_enabled = true
+region_rect = Rect2(0, 2208, 16, 64)
+script = ExtResource("4")
+id = "lamp"
+kind = "stand"
+area = Rect2i(11, 6, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 4
+states = PackedStringArray()
+corner = Vector2(0, 2208)
+
+[node name="lamp_light" type="Sprite2D" parent="Stands"]
+position = Vector2(184, 112)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-8, -64)
+region_enabled = true
+region_rect = Rect2(64, 2208, 16, 64)
+script = ExtResource("4")
+id = "lamp_light"
+kind = "stand"
+area = Rect2i(11, 6, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+glows = true
+frames = 4
+states = PackedStringArray()
+corner = Vector2(64, 2208)

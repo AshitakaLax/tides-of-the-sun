@@ -177,7 +177,7 @@ def hanging_bed(kind: str, frame: int) -> np.ndarray:
     f = Room(3, 4)
     w = WOOD
     main, other = QUILTS[kind]
-    ropes = f.fill((f.stroke((4, 0), (4, 36)) | f.stroke((43, 0), (43, 36)), ROPE[2]), (f.stroke((9, 0), (9, 30)) | f.stroke((38, 0), (38, 30)), ROPE[1]), line=False)
+    ropes = f.fill((f.stroke((4, 0), (4, 36)) | f.stroke((43, 0), (43, 36)), ROPE[3]), (f.stroke((9, 0), (9, 30)) | f.stroke((38, 0), (38, 30)), ROPE[2]), line=False)
     knots = f.paint((3, 32, 3, 4, ROPE[3]), (42, 32, 3, 4, ROPE[3]), (3, 34, 3, 1, ROPE[1]), (42, 34, 3, 1, ROPE[1]))
     back = f.paint((3, 27, 42, 4, w[2]), (3, 27, 42, 1, w[4]))
     quilt = pixel.new(f.w, f.h)
@@ -237,7 +237,7 @@ def rice_smoke(frame: int) -> np.ndarray:
     for k, (x, top) in enumerate(((7, 12), (24, 5), (15, 20))):
         for y in range(47, top, -1):
             age = 47 - y
-            if (age + frame * 3 + k * 5) % 12 > 8 and age > 5:
+            if (age + frame * 3 + k * 5) % 12 > 9 and age > 5:
                 continue  # a gap in the ribbon, which travels upwards
             dx = bend[((age - frame * 3) // 3 + k * 4) % 10] * min(1, age / 12)
             wide = 2 if age < 6 or y < top + 8 else 3 if age < 20 else 4
@@ -264,19 +264,6 @@ def sea_bags() -> np.ndarray:
     a, b = f.oval(6, 22, 5, 8), f.oval(11, 25, 4, 5.6)
     return f.end([f.fill((a, SAIL[2]), (a & (f.xx < 4), SAIL[3]), (a & (f.xx > 8), SAIL[1]), (f.box(3, 14, 6, 2), ROPE[1]), (f.box(4, 11, 4, 3), SAIL[3]), (a & (f.yy == 23), BLUE[1])),
                   f.fill((b, BLUE[1]), (b & (f.xx < 10), BLUE[2]), (f.box(9, 19, 4, 2), ROPE[2]), (f.box(9, 17, 4, 2), BLUE[2]))], (9, 30, 6, 1.4))
-
-
-def mug_line(frame: int) -> np.ndarray:
-    """Mugs on hooks. They keep time."""
-    f = Room(3, 2)
-    w = WOOD
-    dx = SWING[frame]
-    layers = [f.paint((2, 6, 44, 3, w[3]), (2, 6, 44, 1, w[4]), (2, 8, 44, 1, w[1]))]
-    for k, r in enumerate((PINK, MINT, SAIL, BLUE, PAPER)):
-        x = 5 + k * 8 + dx
-        layers.append(f.paint((5 + k * 8 + 2, 9, 1, 2, BRASS[2]), line=False))
-        layers.append(f.merge([f.paint((x, 12, 6, 6, r[2]), (x, 12, 6, 1, r[3]), (x, 12, 1, 6, r[3]), (x + 5, 13, 1, 5, r[1])), f.paint((x + 1, 10, 4, 1, r[2]), (x + 1, 11, 1, 1, r[1]), (x + 4, 11, 1, 1, r[1]), line=False)]))
-    return f.end(layers)
 
 
 def bucket_mop() -> np.ndarray:
@@ -312,5 +299,3 @@ def furnish(page: Page) -> None:
     put("bucket_mop", bucket_mop())
     page.new_row()
     put("rice_smoke", *[rice_smoke(k) for k in range(4)], frames=4)
-    page.new_row()
-    put("mug_line", *[mug_line(k) for k in range(4)], frames=4)
