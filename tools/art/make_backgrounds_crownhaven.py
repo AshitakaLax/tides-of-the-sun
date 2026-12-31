@@ -16,7 +16,7 @@ import museum_furniture as museum
 import pixel
 import steady
 from crownhaven_scenery import (BLOOM, BLUE, BRASS, CRYSTAL, HAZE, LAGOON, RAMP, SAND, SKY, SKY_AT, STONE, WHITE, arm, balustrade, billow, crystal, crystal_lamp, far, glasswater, halo,
-                                gulls, kingsreach, lagoon, mix, newel, reflect, sail, storm, surf, tram, tub, wisps)
+                                gulls, kingsreach, lagoon, mix, newel, reflect, sail, storm, surf, tram, tub, viaduct, wisps)
 from make_backgrounds import GROUND_Y, SEA_Y, XX, YY, noise
 from make_backgrounds_cay import dashes, depth, patches
 from make_picture_ship_deck import fit
@@ -370,30 +370,13 @@ def petals(img: np.ndarray, rng: np.random.Generator, count: int) -> None:
             pixel.put(img, x + (x % 2), y + 1, BLOOM[1])
 
 
-def pylon(img: np.ndarray, x: int, top: int, foot: int, part: float) -> None:
-    """A slender mast that carries the cables of the tram, with a cyan light on its tip."""
-    iron, b = far(RAMP["steel"], part), far(BRASS, part)
-    t = np.clip((YY - top) / (foot - top), 0, 1)
-    half = 1.6 + 2.6 * t
-    body = (np.abs(XX + 0.5 - x) < half) & (YY >= top) & (YY < foot)
-    pixel.paint(img, pixel.grow(body) & (YY < foot), iron[0])
-    pixel.paint(img, body, iron[2])
-    pixel.paint(img, body & (XX + 0.5 < x - half * 0.3), iron[3])
-    pixel.paint(img, body & (XX + 0.5 > x + half * 0.4), iron[1])
-    for y in range(top + 14, foot, 17):
-        pixel.rect(img, x - 4, y, 8, 2, b[1])
-        pixel.rect(img, x - 4, y, 8, 1, b[3])
-    pixel.rect(img, x - 12, top + 4, 24, 3, iron[0])
-    pixel.rect(img, x - 12, top + 4, 24, 1, iron[2])
-    for side in (-1, 1):
-        pixel.paint(img, PAPER.stroke((x + side * 11, top + 6), (x + side * 2, top + 13)), iron[0])
-    pixel.rect(img, x - 2, top - 2, 4, 3, b[2])
-    crystal(img, x, top - 2, 7, True, part * 0.4)
+LINE_Y = 50  # where the pictures of the tram and its line begin: the rail is 41 rows below
 
 
 def causeway() -> np.ndarray:
     """The bridge between the cities, from its middle pier: the arches run away to both sides, to Kingsreach on its
-    height and to the domes of Glasswater. Between them hangs the tram, and far behind it the storm."""
+    height and to the domes of Glasswater. Behind the parapet the tram glides along its rail, and far
+    behind it is the storm."""
     rng = np.random.default_rng(417)
     img = pixel.new(W, H)
     bands(img, SKY, SKY_AT, 0, SEA_Y)
@@ -410,18 +393,10 @@ def causeway() -> np.ndarray:
         reflect(img, rng, x0, x1, SEA_Y + 5, SEA_Y + 13, [mix(tone[2], LAGOON[2], 0.4), LAGOON[1], mix(tone[1], LAGOON[1], 0.5)], 0.45)
     arm(img, (-34, 58.0, 128.0), (174, 87.0, 95.5), 60, 8, WHITE, (0.04, 0.3))
     arm(img, (676, 62.0, 128.0), (474, 89.0, 95.0), 58, 8, WHITE, (0.04, 0.3))
-    gulls(img, [(262, 58, 0), (276, 66, 1), (386, 54, 2), (108, 40, 1), (532, 36, 0)])
-    sail(img, 292, 102, RAMP["sailcloth"], 0.2, 1)
-    sail(img, 372, 105, RAMP["sailcloth"], 0.15)
-    # The tram on its cables.
-    masts = ((-190, 10), (149, 20), (491, 20), (830, 10))
-    for x, top in masts[1:-1]:
-        pylon(img, x, top, 112, 0.1)
-    for (x0, y0), (x1, y1) in zip(masts, masts[1:]):
-        for side in (-10, 10):
-            line = [(x0 + side + (x1 - x0) * t / 40, y0 + 6 + (y1 - y0) * t / 40 + 15 * 4 * (t / 40) * (1 - t / 40) + (side > 0)) for t in range(41)]
-            rope(img, line, (mix("#3c4258", HAZE, 0.12),))
-    tram(img, 289, 52, 0.05)
+    gulls(img, [(262, 58, 0), (386, 54, 2), (108, 40, 1), (532, 36, 0)])
+    # The tram on its viaduct, a little lower than the road.
+    viaduct(img, 85, LINE_Y)
+    tram(img, 272, LINE_Y)
     # The parapet of white stone and its lamps: every second one is dark.
     foot = GROUND_Y + 3
     for x0, x1 in ((-4, 52), (52, 96), (138, 196), (196, 272), (272, 368), (368, 444), (444, 520), (520, 588), (588, 646)):

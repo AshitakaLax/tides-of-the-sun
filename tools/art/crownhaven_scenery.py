@@ -14,6 +14,7 @@ import numpy as np
 
 import palette
 import pixel
+import reef_tramway
 import steady
 from make_backgrounds import XX, YY, noise
 from mistwood_scenery import wash
@@ -659,37 +660,30 @@ def tub(img: np.ndarray, rng: np.random.Generator, x: int, foot: int, w: int, ra
     bush(img, rng, x, foot - h - 3, w * 0.62, w * 0.42)
 
 
-def tram(img: np.ndarray, x: int, y: int, part: float = 0.0) -> None:
-    """The tram between the cities, six windows long. It has no wheels: it floats on cyan light."""
-    g, b, c = far(["#16393f", "#2a6a62", "#439781", "#77c3a2"], part), far(BRASS, part), far(CRYSTAL, part * 0.5)
-    glass = far(["#28455f", "#4d7f9c", "#9fd2dd"], part)
-    w = 62
-    pixel.rect(img, x + 2, y, w - 4, 1, g[0])
-    pixel.rect(img, x, y + 1, w, 4, g[0])
-    pixel.rect(img, x + 2, y + 1, w - 4, 1, b[3])
-    pixel.rect(img, x + 1, y + 2, w - 2, 2, b[2])
-    pixel.rect(img, x + 1, y + 4, w - 2, 1, b[1])
-    pixel.rect(img, x + 2, y + 5, w - 4, 18, g[0])
-    pixel.rect(img, x + 3, y + 5, w - 6, 9, glass[0])
-    for i in range(6):
-        wx = x + 4 + i * 9
-        pixel.rect(img, wx, y + 6, 8, 7, glass[1])
-        pixel.rect(img, wx, y + 6, 3, 7, glass[2])
-        pixel.rect(img, wx + 8, y + 5, 1, 9, b[2])
-    pixel.rect(img, x + 3, y + 14, w - 6, 6, g[2])
-    pixel.rect(img, x + 3, y + 14, w - 6, 1, g[3])
-    pixel.rect(img, x + 3, y + 16, w - 6, 1, b[2])
-    pixel.rect(img, x + 3, y + 19, w - 6, 1, g[1])
-    pixel.rect(img, x + 1, y + 20, w - 2, 2, b[1])
-    pixel.rect(img, x + 1, y + 20, w - 2, 1, b[3])
-    pixel.rect(img, x + 6, y + 23, w - 12, 1, c[2])
-    pixel.rect(img, x + 10, y + 24, w - 20, 1, c[1])
-    pixel.paint(img, (YY == y + 26) & (XX > x + 12) & (XX < x + w - 12) & (XX % 3 < 2), c[1])
-    pixel.grid(img, x, y + 15, "yy\nyY\nyy", {"y": b[1], "Y": b[4]})
-    for hx in (x + 14, x + w - 15):  # what holds it to its cables
-        pixel.rect(img, hx, y - 7, 1, 7, g[0])
-        pixel.rect(img, hx - 2, y - 9, 5, 2, b[1])
-        pixel.rect(img, hx - 2, y - 9, 5, 1, b[3])
+VIADUCT_FOOT = 119  # the row where its piers stand in the water
+
+
+def viaduct(img: np.ndarray, x: int, y: int) -> None:
+    """The line of the tram as it stands on the map, from edge to edge: a beam with lights in it on slender arches. Of
+    the map's drawing only the near track is used, without its masts and wires. `x` is the left edge of one bay of 128
+    pixels, `y` the row where the map's drawing begins."""
+    bay = reef_tramway.tram_line(True)
+    pixel.over(bay, reef_tramway.line_light(0))
+    bay[:41] = 0
+    deep = np.vstack([bay, np.zeros((VIADUCT_FOOT - y - 64, 128, 4), bay.dtype)])
+    deep[64:, 55:73] = bay[63, 55:73]
+    for left in range(x % 128 - 128, W, 128):
+        pixel.over(img, deep, left, y)
+        for row, inset, shade in ((VIADUCT_FOOT, -3, CRYSTAL[3]), (VIADUCT_FOOT + 1, 2, LAGOON[1]), (VIADUCT_FOOT + 3, 4, LAGOON[1])):
+            pixel.rect(img, left + 55 + inset, row, 18 - 2 * inset, 1, shade)
+
+
+def tram(img: np.ndarray, x: int, y: int) -> None:
+    """The tram of the map on its way. It has no wheels: it glides just above the rail on cold light."""
+    pixel.over(img, reef_tramway.tram("run"), x, y)
+    glow = reef_tramway.tram_light(0)
+    glow[:38] = 0
+    pixel.over(img, glow, x, y)
 
 
 __all__ = ["PAPER", "wash"]
