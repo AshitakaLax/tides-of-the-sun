@@ -595,7 +595,22 @@ SKEIN: dict[str, list[str]] = {}
 _add(SKEIN)
 PRISM: dict[str, list[str]] = {}
 _add(PRISM)
-SHOALS_ROOMS: dict[str, list[str]] = {}
+SHOALS_ROOMS: dict[str, list[str]] = {
+    "raft_dark": ["#1d162a", "#2b2238", "#45344f", "#63506a"],  # the tops of the walls; shade is the map builder's color
+    "raft_board": ["#553f3c", "#8b7060", "#b4987b", "#c8ae8e", "#e2cda9"],  # floors, by lamplight
+    "raft_deck": ["#46322f", "#7a5d49", "#9c7b5f", "#b69775", "#d4b893"],
+    "raft_paint": ["#35606a", "#74aaa8", "#a3d0c4", "#c8e7d8", "#effaf0"],  # boat paint that the sun has had for sixty years
+    "raft_paper": ["#7b6158", "#cbb08d", "#ecdbb6", "#faf1d8", "#ffffff"],
+    "paper_blue": ["#34507a", "#7ea6cc", "#b2d1ea", "#dbecf8", "#ffffff"],  # lantern paper; pink and yellow are sailcloth
+    "paper_mint": ["#2f685f", "#7cbca2", "#b2e0c6", "#dcf5e5", "#ffffff"],
+    "loft_tar": ["#1f1922", "#392d30", "#544240", "#725c50", "#98806b"],
+    "shell_rose": ["#8b5f6b", "#cd9c9e", "#ecc9c1", "#f9e6de", "#ffffff"],
+    "hemp": ["#5a4532", "#957850", "#c4a673", "#e1ca98", "#f6e9c6"],  # new rope, beside the tarred
+    "mango": ["#7c3a1c", "#d87a2a", "#f6a93b", "#ffd368", "#fff2b4"],
+    "cay_rock": ["#3b3647", "#756c79", "#a2979a", "#c9bfb6", "#eee6d6"],  # the treasure cays
+    "cay_grass": ["#33564a", "#5f9160", "#8dbb6c", "#bcdc8b", "#e6f4b6"],
+    "cay_palm": ["#17393d", "#2b6b4c", "#4f9c54", "#8ec860", "#d6eb8e"],
+}
 _add(SHOALS_ROOMS)
 SHOALS_SCENERY: dict[str, list[str]] = {}
 _add(SHOALS_SCENERY)
