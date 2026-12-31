@@ -35,12 +35,16 @@ def lagoon(frame: int) -> np.ndarray:
 
 
 def eye(frame: int) -> np.ndarray:
-    """Deep and still. Its few glints are small suns by day and stars by night."""
-    img = ground.water("eye_blue", frame, [(2, 5, 5, 2)], [(12, 12, 1)])
-    if frame != 3:
-        pixel.put(img, 11, 1, DEEP[3])
-    if frame == 2:
-        pixel.put(img, 6, 13, DEEP[4])
+    """Deep and still: two soft swells and no glint, because one tile lies beside the other. What shines on it is
+    `stars_on_water` and `plankton`."""
+    img = pixel.new(T, T)
+    pixel.rect(img, 0, 0, T, T, DEEP[2])
+    dx = (0, 1, 2, 1)[frame]
+    light, dark = mix(DEEP[2], DEEP[3], 0.34), mix(DEEP[2], DEEP[1], 0.5)
+    pixel.rect(img, 2 + dx, 4, 5 - frame % 2, 1, light)
+    pixel.rect(img, 3 + dx, 5, 4, 1, dark)
+    pixel.rect(img, 10 - dx, 12, 3 + frame % 2, 1, mix(DEEP[2], light, 0.7))
+    pixel.rect(img, 9 - dx, 13, 3, 1, dark)
     return img
 
 

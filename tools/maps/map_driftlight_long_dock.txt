@@ -254,22 +254,19 @@ flat stars_1 9 18 4 1 stars_on_water:one if=starry
 flat stars_2 11 31 4 1 stars_on_water:two if=starry
 flat stars_3 10 38 4 1 stars_on_water:three if=starry
 flat stars_4 11 47 4 1 stars_on_water:one if=starry
-flat stars_5 0 37 4 1 stars_on_water:two if=starry
-flat stars_6 0 18 4 1 stars_on_water:three if=starry
-flat stars_7 11 24 4 1 stars_on_water:two if=starry
-flat stars_8 10 5 4 1 stars_on_water:three if=starry
-flat plankton_1 10 16 4 1 plankton if=core_starlight_awake,starry
+flat stars_5 11 24 4 1 stars_on_water:two if=starry
+flat stars_6 10 5 4 1 stars_on_water:three if=starry
+flat plankton_1 10 18 4 1 plankton if=core_starlight_awake,starry
 flat plankton_2 9 29 4 1 plankton if=core_starlight_awake,starry
 flat plankton_3 10 44 4 1 plankton if=core_starlight_awake,starry
-flat plankton_4 0 41 4 1 plankton if=core_starlight_awake,starry
 stand floats_1 10 9 4 1 water_lanterns:pastel if=core_starlight_lent,!corin_left,!dial:red_lanterns>=5
 stand floats_1 10 9 4 1 water_lanterns:red if=dial:red_lanterns>=5,!corin_left
 stand floats_2 11 20 4 1 water_lanterns:gold if=core_starlight_lent,!corin_left,!dial:red_lanterns>=4
 stand floats_2 11 20 4 1 water_lanterns:red if=dial:red_lanterns>=4,!corin_left
-stand floats_3 0 5 4 1 water_lanterns:cool if=core_starlight_lent,!corin_left,!dial:red_lanterns>=5
-stand floats_3 0 5 4 1 water_lanterns:red if=dial:red_lanterns>=5,!corin_left
 flat south_glow 0 57 15 3 south_glow:one if=starry
 look south 3 58 3 1
+flat stars_west_1 0 18 1 1 stars_on_water:two if=starry
+flat stars_west_2 0 47 1 1 stars_on_water:two if=starry
 // After that night: a second rope.
 flat second_rope_1 2 6 4 1 second_rope if=corin_left
 flat second_rope_2 3 17 4 1 second_rope if=corin_left

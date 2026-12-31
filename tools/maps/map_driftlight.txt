@@ -7,16 +7,16 @@ dark_when starry
 glow_steps starry
 
 ground
------~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~______~~~~~~~~~~~~~-
-------~~~~~~~~~~~~~~~~----~~~~~~~~~______~~==========~-
-~-----~~~~~~~~~~~~~~~~------~~~~~~~______~~==========~-
-~~~~~~~~~~~~~~~~~~~~~~~~----~~~~~~~______~~==========~-
+-------~~~~~~~~~~~~~~~~~~~~~~~~~~~~______~~~~~~~~~~~~~-
+------~~~~~~~~~~~~~~~~~~---~~~~~~~~______~~==========~-
+----~~~~~~~~~~~~~~~~~~~---~~~~~~~~~______~~==========~-
+~~-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~______~~==========~-
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~dddddd~~==========~~
-~~~~~~~~~~~~_______~~~~~~~~~~~~~~~~dddddd~~==========--
+~~~~~~~~~~~~_______~~~~~~~~~~~~~~~~dddddd~~==========~~
 ~~~~~~~~~~~~_______~==============~dddddd~~~~~~~~~~~~--
-~~~~~~~~~~~~_______~==============~dddddd~~~~~~~-------
-~~~~~~~~~~~~_______~==============~dddddd~~~~~~~-------
-~~~~~~~~~~~~_______~==============~dddddd~~~~~~~~~~~~~~
+~~~~~~~~~~~~_______~==============~dddddd~~~~~~~~~-----
+~~~~~~~~~~~~_______~==============~dddddd~~~~~~~-----~~
+~~~~~~~~~~~~_______~==============~dddddd~~~~~~~~---~~~
 ~~~~~~~~~~~~_______~==============~dddddd~~~~~~~~~~~~~~
 ~__________~~~~~~~~~==============~~~~~~~~~~~~~~~~~~~~~
 ~__________~dddddddd======================~~~~~~~~~~~~~
@@ -40,22 +40,22 @@ ground
 ~d,,,d,,,d~~========______________========~_________~~~
 ~ddddddddd~~========______________========~_________~~~
 ~~~~~~~~~~~~========______________========~_________~~~
-~------~~~~~========______________========~_________~~~
--------~~~~~========______________========~_________~~~
--------~~~~~~~~~~~~~~~~=========~~~~~~~~~~~_________~~~
+~~~~~~~~~~~~========______________========~_________~~~
+~~---~~~~~~~========______________========~_________~~~
+~-----~~~~~~~~~~~~~~~~~=========~~~~~~~~~~~_________~~~
 -------~~~~~~~~~~~~~~~~=========~~~~dddddddddd~~~~~~~~~
 -------~~_________~~~~~=========~~~~dddddddddd~_______~
-~~-----~~_________~~~~~=========~~~~dddddddddd~_______~
-~~~~~~~~~_________~~~~~=========~~~~dddddddddd~_______~
-~~~~~~~~~_________~~dddddddddddddd~~dddddddddd~_______~
+------~~~_________~~~~~=========~~~~dddddddddd~_______~
+----~~~~~_________~~~~~=========~~~~dddddddddd~_______~
+---~~~~~~_________~~dddddddddddddd~~dddddddddd~_______~
 ~~~~~~~~~_________~~dddddddddddddd~~dddddddddd~_______~
 ~~~~~~~~~_________~~dddddddddddddd~~dddddddddd~_______~
 ~~~~~~~~~_________~~dddddddddddddd~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~dddddddddddddd~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~dddddddddddddd~~~~~~~~~~~~~~~~~~~~-
 ~~~===============~~dddddddddddddd~~~~~~============~~-
+~~~===============~~dddddddddddddd~~~~~~============~--
 ~~~===============~~dddddddddddddd~~~~~~============~~-
-~~~===============~~dddddddddddddd~~~~~~============~~-
-~~~===============~~~~~~~=====~~~~~~~~~~============~~-
+~~~===============~~~~~~~=====~~~~~~~~~~============~--
 ~~~~~~~~~~~~~~~~~~~~~~~~~=====~~~~~~~~~~~~~~~~~~~~~~~~-
 
 objects
@@ -174,8 +174,8 @@ prop stage 45 22 9 4 stage
 stand stage_light 45 22 9 4 stage_light if=starry
 look stage 45 25 9 1 if=!core_starlight_lent
 stand quartet 46 22 7 4 quartet:still if=!core_starlight_lent
-stand quartet 46 22 7 4 quartet_lit if=core_starlight_lent,!corin_left,starry
-stand quartet 46 22 7 4 quartet:play if=core_starlight_lent,!corin_left,!starry
+stand quartet 46 22 7 4 quartet_lit:play if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
+stand quartet 46 22 7 4 quartet_lit:still if=dial:red_lanterns>=1,!corin_left
 stand quartet 46 22 7 4 quartet:still if=corin_left
 person npc_the_quartet 49 26 down
 prop stall_towels 44 31 5 2 stall_towels
@@ -213,7 +213,11 @@ prop south_bollard_1 20 47 1 1 bollard
 prop south_bollard_2 33 47 1 1 bollard
 prop path_mast_1 23 37 1 1 mast
 prop path_mast_2 31 37 1 1 mast
-prop flats_sign 40 1 1 1 signpost
+prop flats_sign 40 2 1 1 signpost
+look flats_sign 40 2 1 1
+prop flats_crates 35 5 2 1 crates
+prop flats_barrels 39 9 2 1 barrels
+prop flats_rope 39 6 2 1 rope_coil
 // Boats and piles in the water.
 stand sailboat 30 3 5 1 sailboat
 stand boat_1 0 32 3 1 rowboat
@@ -402,10 +406,8 @@ flat stars_3 25 26 4 1 stars_on_water:three if=starry
 flat stars_4 2 9 4 1 stars_on_water:two if=starry
 flat stars_5 7 34 4 1 stars_on_water:one if=starry
 flat stars_6 30 5 4 1 stars_on_water:three if=starry
-flat stars_7 48 11 4 1 stars_on_water:one if=starry
-flat stars_8 36 48 4 1 stars_on_water:two if=starry
-flat stars_9 17 47 4 1 stars_on_water:three if=starry
-flat stars_10 20 5 4 1 stars_on_water:one if=starry
+flat stars_7 36 48 4 1 stars_on_water:two if=starry
+flat stars_8 20 5 4 1 stars_on_water:one if=starry
 flat plankton_1 27 21 4 1 plankton if=core_starlight_awake,starry
 flat plankton_2 22 24 4 1 plankton if=core_starlight_awake,starry
 flat plankton_3 8 35 4 1 plankton if=core_starlight_awake,starry
@@ -421,8 +423,10 @@ flat light_gate 23 44 9 4 light_wide:gold if=core_starlight_awake,!corin_left,st
 flat light_gate 23 44 9 4 light_wide:red if=dial:red_lanterns>=1,!corin_left
 flat light_path 23 35 9 4 light_wide:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=2
 flat light_path 23 35 9 4 light_wide:red if=dial:red_lanterns>=2,!corin_left
-flat light_eye 23 30 9 4 light_wide:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=3
-flat light_eye 23 30 9 4 light_wide:red if=dial:red_lanterns>=3,!corin_left
+flat light_eye_1 20 28 5 3 light_pool:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=3
+flat light_eye_1 20 28 5 3 light_pool:red if=dial:red_lanterns>=3,!corin_left
+flat light_eye_2 29 28 5 3 light_pool:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=3
+flat light_eye_2 29 28 5 3 light_pool:red if=dial:red_lanterns>=3,!corin_left
 flat light_west 11 31 5 3 light_pool:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=3
 flat light_west 11 31 5 3 light_pool:red if=dial:red_lanterns>=3,!corin_left
 flat light_east 38 31 5 3 light_pool:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=3
@@ -447,11 +451,11 @@ look stall_sweets 35 28 4 2 if=core_starlight_lent,!corin_left
 prop stall_rings 38 13 4 2 stall_rings if=core_starlight_lent,!corin_left
 stand stall_rings_light 38 13 4 2 stall_rings_light if=core_starlight_lent,!corin_left,starry
 look stall_rings 38 13 4 2 if=core_starlight_lent,!corin_left
-stand names_1 13 21 5 1 names_line if=core_starlight_lent,!corin_left
-stand names_2 21 16 5 1 names_line if=core_starlight_lent,!corin_left
-stand garland_1 23 38 6 1 garland if=core_starlight_lent,!corin_left
-stand pennants_1 46 20 6 1 pennants if=core_starlight_lent,!corin_left
-stand pennants_2 35 21 6 1 pennants if=core_starlight_lent,!corin_left
+prop names_1 13 21 5 1 names_line if=core_starlight_lent,!corin_left
+prop names_2 35 16 5 1 names_line if=core_starlight_lent,!corin_left
+look names 13 21 5 1 if=core_starlight_lent,!corin_left
+stand garland_1 23 36 9 1 garland if=core_starlight_lent,!corin_left
+stand pennants_1 34 24 7 1 pennants if=core_starlight_lent,!corin_left
 // Lanterns that rise. The picture comes from the lane of the people.
 //glide sky_1 24 24 1 1 sky_lantern:gold 27 -8 22 5 if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
 //glide sky_2 29 26 1 1 sky_lantern:pink 26 -8 26 9 if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
@@ -462,25 +466,19 @@ stand pennants_2 35 21 6 1 pennants if=core_starlight_lent,!corin_left
 flat second_rope_1 21 34 4 1 second_rope if=corin_left
 flat second_rope_2 27 34 4 1 second_rope if=corin_left
 flat second_rope_3 13 34 4 1 second_rope if=corin_left
-flat second_rope_4 21 18 4 1 second_rope if=corin_left
+flat second_rope_4 22 18 4 1 second_rope if=corin_left
 flat second_rope_5 30 18 4 1 second_rope if=corin_left
-flat second_rope_6 35 18 4 1 second_rope if=corin_left
-flat second_rope_7 35 34 4 1 second_rope if=corin_left
-flat second_rope_8 22 47 4 1 second_rope if=corin_left
-flat second_rope_9 28 39 4 1 second_rope if=corin_left
-flat second_rope_10 13 25 4 1 second_rope if=corin_left
-flat second_rope_11 36 25 4 1 second_rope if=corin_left
-flat second_rope_12 5 24 4 1 second_rope if=corin_left
-flat second_rope_13 3 31 4 1 second_rope if=corin_left
-flat second_rope_14 46 18 4 1 second_rope if=corin_left
-flat second_rope_15 46 28 4 1 second_rope if=corin_left
-flat second_rope_16 45 35 4 1 second_rope if=corin_left
-flat second_rope_17 38 42 4 1 second_rope if=corin_left
-flat second_rope_18 14 10 4 1 second_rope if=corin_left
-flat second_rope_19 12 43 4 1 second_rope if=corin_left
-flat second_rope_20 4 48 4 1 second_rope if=corin_left
-flat second_rope_21 44 48 4 1 second_rope if=corin_left
-flat second_rope_22 49 42 4 1 second_rope if=corin_left
+flat second_rope_6 35 34 4 1 second_rope if=corin_left
+flat second_rope_7 31 47 4 1 second_rope if=corin_left
+flat second_rope_8 28 39 4 1 second_rope if=corin_left
+flat second_rope_9 13 25 4 1 second_rope if=corin_left
+flat second_rope_10 35 25 4 1 second_rope if=corin_left
+flat second_rope_11 3 31 4 1 second_rope if=corin_left
+flat second_rope_12 46 18 4 1 second_rope if=corin_left
+flat second_rope_13 46 28 4 1 second_rope if=corin_left
+flat second_rope_14 38 42 4 1 second_rope if=corin_left
+flat second_rope_15 5 48 4 1 second_rope if=corin_left
+flat second_rope_16 44 48 4 1 second_rope if=corin_left
 // People. While the glow fades few are out; on Lantern Night everybody is.
 person villager_t 24 32 right if=!core_starlight_awake
 person villager_u 25 32 left if=!core_starlight_awake

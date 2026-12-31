@@ -70,7 +70,7 @@ def life(page: CityPage) -> None:
     page.thing("stage", show.picture)
     page.light("stage_light", show.glow)
     page.thing("quartet", [[things.quartet(True, f) for f in range(2)], [things.quartet(False, f) for f in range(2)]], ["play", "still"])
-    page.light("quartet_lit", [[houses.by_lamplight(things.quartet(True, f), (0.90, 0.74, 0.64)) for f in range(2)]])
+    page.light("quartet_lit", [[houses.by_lamplight(things.quartet(plays, f), (0.90, 0.74, 0.64)) for f in range(2)] for plays in (True, False)], ["play", "still"])
     page.thing("bell_crane", things.bell_crane())
     page.thing("chest", [[chest(CHEST_CLOSED)], [chest(CHEST_OPEN)]], ["closed", "open"])
     page.thing("name_board", things.name_board())

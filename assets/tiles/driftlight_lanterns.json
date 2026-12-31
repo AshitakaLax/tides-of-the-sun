@@ -28,10 +28,10 @@
   "light_wide": {"at": [0, 114], "size": [9, 5], "states": ["gold", "red"], "glow": true},
   "lamp_shine": {"at": [0, 159], "size": [2, 2], "frames": 4, "states": ["weak", "gold", "red"], "glow": true},
   "blank_lantern": {"at": [13, 15], "size": [2, 4]},
-  "blank_lantern_light": {"at": [8, 163], "size": [2, 3], "frames": 4, "glow": true},
+  "blank_lantern_light": {"at": [0, 168], "size": [2, 3], "frames": 4, "glow": true},
   "water_lanterns": {"at": [0, 104], "size": [4, 2], "frames": 4, "states": ["weak", "gold", "pastel", "cool", "red"], "glow": true},
   "stars_on_water": {"at": [0, 134], "size": [4, 3], "frames": 4, "states": ["one", "two", "three"], "glow": true},
-  "plankton": {"at": [0, 166], "size": [4, 2], "frames": 4, "glow": true},
+  "plankton": {"at": [0, 171], "size": [4, 2], "frames": 4, "glow": true},
   "stall_towels": {"at": [7, 20], "size": [5, 5]},
   "stall_towels_light": {"at": [8, 159], "size": [5, 4], "glow": true},
   "stall_sweets": {"at": [12, 30], "size": [4, 5]},
@@ -40,8 +40,8 @@
   "stall_names_light": {"at": [12, 35], "size": [4, 4], "glow": true},
   "stall_rings": {"at": [12, 25], "size": [4, 5]},
   "stall_rings_light": {"at": [12, 39], "size": [4, 4], "glow": true},
-  "names_line": {"at": [0, 168], "size": [5, 2], "frames": 3},
-  "garland": {"at": [0, 172], "size": [6, 2]},
-  "pennants": {"at": [0, 170], "size": [6, 2], "frames": 2}
+  "names_line": {"at": [0, 165], "size": [5, 3], "frames": 3},
+  "garland": {"at": [8, 163], "size": [8, 2]},
+  "pennants": {"at": [0, 173], "size": [6, 2], "frames": 2}
  }
 }

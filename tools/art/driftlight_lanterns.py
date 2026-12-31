@@ -234,7 +234,7 @@ def afloat(state: str, frame: int) -> np.ndarray:
 
 # The order in which the pixels of a 4x4 square light up, so that light can fade without a blur.
 ORDER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
-ON_BOARDS = {"gold": ("#5f5058", "#7d6558", "#a08060"), "weak": ("#4a4450", "#544a52", "#605252"), "red": ("#5a2c44", "#762c42", "#983446")}
+ON_BOARDS = {"gold": ("#5f5058", "#7d6558", "#a08060"), "weak": ("#4a4450", "#544a52", "#605252"), "red": ("#4c2c48", "#602f4a", "#74364c")}
 
 
 def _fall(img: np.ndarray, strong: np.ndarray, state: str) -> None:

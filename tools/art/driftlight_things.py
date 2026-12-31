@@ -287,46 +287,44 @@ def stall(kind: str) -> Yard:
 
 
 def names_line(frame: int) -> np.ndarray:
-    """Slips of paper with names on a line. One can see that something is written, not what."""
-    img = pixel.new(5 * T, 2 * T)
-    for x in range(80):
-        y = 4 + round(20 * (x / 79) * (1 - x / 79))
-        pixel.put(img, x, y, HEMP[2] if x % 3 else HEMP[1])
-    colors = ("gold", "pink", "blue", "gold", "violet", "green", "gold", "pink", "blue")
-    for i, name in enumerate(colors):
-        x = 4 + i * 8
-        y = 5 + round(20 * (x / 79) * (1 - x / 79))
+    """Slips of paper with names on a line between two posts. One can see that something is written, not what."""
+    f = Yard(5, 3)
+    img = pixel.new(f.w, f.h)
+    line = [5 + round(20 * (x / 79) * (1 - x / 79)) for x in range(80)]
+    for i, name in enumerate(("gold", "pink", "blue", "gold", "violet", "green", "gold", "pink")):
+        x = 9 + i * 8
         p = RAMP["paper_" + name]
-        lean = ((frame + i) % 4 in (1, 2)) * 1
-        for k in range(12):
+        lean = int((frame + i) % 4 in (1, 2))
+        for k in range(13):
             dx = lean if k > 5 else 0
-            pixel.rect(img, x + dx, y + k, 4, 1, p[3] if k < 9 else p[2])
-            pixel.put(img, x + 4 + dx, y + k, p[1])
+            pixel.rect(img, x + dx, line[x] + 1 + k, 4, 1, p[3] if k < 10 else p[2])
+            pixel.put(img, x + 4 + dx, line[x] + 1 + k, p[1])
             if k in (3, 5, 7, 9):
-                pixel.rect(img, x + 1 + dx, y + k, 1 + (i * 3 + k) % 3, 1, WOOD[1])
-    return img
+                pixel.rect(img, x + 1 + dx, line[x] + 1 + k, 1 + (i * 3 + k) % 3, 1, WOOD[1])
+    return ground_shadow(f.done([post(f, 3, 2, 45, 3), post(f, 76, 2, 45, 3), f.rope((3, 5), (76, 5), 5), img]), 42, 46, 36, 1.2)
 
 
 def garland() -> np.ndarray:
-    """Flowers from the raft gardens on a string."""
-    img = pixel.new(6 * T, 2 * T)
-    for x in range(96):
-        y = 4 + round(28 * (x / 95) * (1 - x / 95))
+    """Flowers from the raft gardens on a string, from mast to mast."""
+    img = pixel.new(8 * T, 2 * T)
+    for x in range(128):
+        y = 4 + round(40 * (x / 127) * (1 - x / 127))
         pixel.put(img, x, y, GREEN[1])
         pixel.put(img, x, y + 1, GREEN[2] if (x * 7) % 5 < 3 else GREEN[3])
+        pixel.put(img, x, y + 2, GREEN[1] if x % 4 else GREEN[2])
         if x % 5 == 2:
             pixel.put(img, x, y - 1, GREEN[2])
-        if x % 9 == 4:
-            r = RAMP[("coral_pink", "coral_gold", "star_violet", "cream")[x // 9 % 4]]
-            pixel.rect(img, x - 1, y - 1, 4, 4, r[2])
-            pixel.rect(img, x, y, 2, 2, r[3])
-            pixel.put(img, x - 1, y - 1, r[1])
-            pixel.put(img, x + 2, y + 2, r[1])
+        if x % 5 == 4:
+            pixel.put(img, x, y + 3, GREEN[2])
+    for i, x in enumerate(range(5, 126, 9)):
+        y = 4 + round(40 * (x / 127) * (1 - x / 127)) + i % 2
+        r = RAMP[("coral_pink", "coral_gold", "star_violet", "pearl_shell")[i % 4]]
+        pixel.grid(img, x - 2, y - 1, ".33.\n3223\n2112\n.22.", {"1": YELLOW[1], "2": r[2], "3": r[3]})
     return img
 
 
 def pennants(frame: int) -> np.ndarray:
-    """Little flags cut from old sails."""
+    """Little flags cut from old sails, from mast to mast."""
     img = pixel.new(6 * T, 2 * T)
     for x in range(96):
         y = 3 + round(26 * (x / 95) * (1 - x / 95))
