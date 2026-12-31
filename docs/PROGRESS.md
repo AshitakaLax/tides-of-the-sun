@@ -9,7 +9,7 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 2 | Port Brass | partial | `milestone-2-port-brass` | v0.2.0 |
 | 3 | Mistwood Isle | partial | `milestone-3-mistwood-isle` | v0.3.0 |
 | 4 | Crownhaven Atoll | partial | `milestone-4-crownhaven-atoll` | v0.4.0 |
-| 5 | Starlight Shoals | not started |  | v0.5.0 |
+| 5 | Starlight Shoals | in progress | `milestone-5-starlight-shoals` | v0.5.0 |
 | 6 | Last sail and the Channel | not started |  | v0.6.0 |
 | 7 | Mount Ignis | not started |  | v0.7.0 |
 | 8 | Finale | not started |  | v0.9.0 |
