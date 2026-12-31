@@ -92,7 +92,7 @@ def few_colors(img: np.ndarray, most: int = 250) -> np.ndarray:
                 goes_to[i] = kept[best]
         if len(kept) <= most:
             break
-    img[..., :3] = colors[goes_to][index.reshape(-1)].reshape(H, W, 3).astype(np.uint8)
+    img[..., :3] = colors[goes_to][index.reshape(-1)].reshape(*img.shape[:2], 3).astype(np.uint8)
     return img
 
 
