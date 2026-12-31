@@ -37,12 +37,12 @@ for _shade in MANTLE:
 
 # K dark, G gold, L light gold, W white. First the near eye, then the far one, which is narrower.
 EYES = {
-    "calm": (".KKKKKK.\nKKKKKKKK\nKGGKKGGK\nKLWKKGGK\n.KLKKGK.\n..KKKK..", ".KKKKK.\nKKKKKKK\nKGKKGGK\nKWKKGGK\n.KKKGK.\n..KKK.."),
-    "low": ("........\n.KKKKKK.\nKKKKKKKK\nKGGKKGGK\n.KLKKGK.\n..KKKK..", ".......\n.KKKKK.\nKKKKKKK\nKGKKGGK\n.KKKGK.\n..KKK.."),
-    "wide": ("..KKKK..\n.KLLGGK.\nKLWKKGGK\nKLKKKGGK\n.KLGGGK.\n..KKKK..", "..KKK..\n.KLGGK.\nKWKKGGK\nKLKKGGK\n.KGGGK.\n..KKK.."),
-    "shut": ("........\n........\nKK....KK\n.KKKKKK.\n..GGGG..\n........", ".......\n.......\nKK...KK\n.KKKKK.\n..GGG..\n......."),
-    "hurt": (".KK.....\n..KKK...\n...KKKK.\n...KKKK.\n..KKK...\n.KK.....", ".....KK\n...KKK.\n.KKKK..\n.KKKK..\n...KKK.\n.....KK"),
-    "glad": ("........\n..KKKK..\n.KKKKKK.\nKK....KK\n........\n........", ".......\n..KKK..\n.KKKKK.\nKK...KK\n.......\n......."),
+    "calm": ("..........\n.KKKKKKKK.\nKKGGGGGGKK\nKLLGGKKGGK\nKLWGGKKGGK\n.KLGGKKGK.\n..KKKKKK..", "........\n.KKKKKK.\nKKGGGGKK\nKLGKKGGK\nKWGKKGGK\n.KGKKGK.\n..KKKK.."),
+    "low": ("..........\n..........\nKKKKKKKKKK\nKLLGGKKGGK\nKLWGGKKGGK\n.KKGGKKKK.\n...KKKK...", "........\n........\nKKKKKKKK\nKLGKKGGK\nKWGKKGGK\n.KGKKGK.\n..KKKK.."),
+    "wide": ("..KKKKKK..\n.KLLLLGGK.\nKLLWKKGGGK\nKLWWKKGGGK\nKLLKKKGGGK\n.KLGGGGGK.\n..KKKKKK..", "..KKKK..\n.KLLGGK.\nKLWKKGGK\nKLWKKGGK\nKLKKKGGK\n.KGGGGK.\n..KKKK.."),
+    "shut": ("..........\n..........\nK........K\nGG......GG\nKGGGGGGGGK\n.KKGGGGKK.\n...KKKK...", "........\n........\nK......K\nGG....GG\nKGGGGGGK\n.KKGGKK.\n..KKKK.."),
+    "hurt": (".GGK......\n.KGGGK....\n..KKGGGK..\n....KKGGG.\n..KKGGGK..\n.KGGGK....\n.GGK......", ".....KGG\n...KGGGK\n.KGGGK..\nGGGKK...\n.KGGGK..\n...KGGGK\n.....KGG"),
+    "glad": ("...KKKK...\n.KKGGGGKK.\nKGGGGGGGGK\nGGK....KGG\nK........K\n..........\n..........", "..KKKK..\n.KGGGGK.\nKGGGGGGK\nGG....GG\nK......K\n........\n........"),
 }
 
 
@@ -52,6 +52,7 @@ class Ray:
     look: int = 1
     eye: str = "calm"
     face: Point = (12.5, 11)  # where its eyes are: forward and to the side
+    turn: float = 0  # how far it looks to the right, in pixels
     drift: float = 0  # how far the storm on its back has turned, in degrees
     spots: int = 0  # which spots are bright at the moment
     wisps: float = 1
@@ -60,7 +61,7 @@ class Ray:
     pool: float = 0  # what lies below it then: half its width
     ink: tuple[tuple[float, float, float], ...] = ()  # drops of the dark
     rings: tuple[tuple[float, float, float, float], ...] = ()  # on the pane: x, y, radius, how much of the ring is left
-    gust: tuple[tuple[Point, ...], ...] = ()
+    gust: tuple[tuple[float, float, float, float, int], ...] = ()  # x, y, length, how wide it rolls up, and which way
     shards: tuple[tuple[float, float, float, float], ...] = ()
     glints: tuple[Point, ...] = ()
     motes: tuple[tuple[float, float, int], ...] = ()
@@ -98,6 +99,13 @@ def dark_body(p: Ray, seen: Seen) -> np.ndarray:
         pixel.paint(img, seen.mask, DARK[1])
         pixel.paint(img, seen.mask & (seen.part == 2), NIGHT)
         pixel.paint(img, seen.mask & (seen.part == 1) & (light > 0.5), DARK[2])
+        gills = np.zeros_like(seen.mask)
+        t = np.linspace(0, 1, 30)
+        for side in (1, -1):
+            for k in range(5):
+                put_line(gills, *on_skin(p.body, seen, side * (0.055 + 0.085 * t - k * 0.004), 0.4 + k * 0.062 + 0.045 * t, belly=True))
+        pixel.paint(img, gills & (seen.part == 2), DARK[3])
+        pixel.paint(img, gills & (seen.part == 2) & (light > 0.2), DARK[4])
         return img
     # The storm: dark tones close to each other, and curls of cloud that turn slowly.
     for level, shade in ((-9, 1), (0.36, 2), (0.7, 3)):
@@ -164,7 +172,7 @@ def spots(img: np.ndarray, p: Ray, seen: Seen) -> None:
     for side in (1, -1):
         for k, (s, c) in enumerate(SPOTS + BACK_SPOTS):
             x, y, shown = on_skin(p.body, seen, side * s, c)
-            if not shown[0]:
+            if not shown[0] or p.body.size < 0.7 and k % 2:
                 continue
             x, y = math.floor(x[0]), math.floor(y[0])
             bright = (k + p.spots) % 4 == 0
@@ -182,14 +190,19 @@ def eyes(img: np.ndarray, p: Ray, seen: Seen, dark: str = NIGHT) -> None:
     for side, rows in ((1, EYES[p.eye][1]), (-1, EYES[p.eye][0])):
         x, y, away = (float(v) for v in seen.place(x0, side * y0, -3.0 if p.look == 2 else 5.0))
         near = seen.depth[int(np.clip(y, 0, H - 1)), int(np.clip(x, 0, W - 1))]
-        if p.look == 2 or away - near < 8:
-            pixel.grid(img, math.floor(x - len(rows.split("\n")[0]) / 2 + 0.5), math.floor(y - 2.5), rows, ink)
+        if p.body.size < 0.7:
+            if away - near < 8:
+                pixel.grid(img, math.floor(x - 1), math.floor(y - 1), "KKKK\nKWGK\nKGGK", ink)
+        elif p.look == 2 or away - near < 8:
+            pixel.grid(img, math.floor(x + p.turn - len(rows.split("\n")[0]) / 2 + 0.5), math.floor(y - 3), rows, ink)
 
 
 def streamers(p: Ray, seen: Seen, color: str) -> np.ndarray:
     """Long shreds of cloud that trail behind its wings."""
     img = pixel.new(W, H)
     b = p.body
+    if b.size < 0.7:
+        return img
     for side in (1, -1):
         for k, (s, long, wide) in enumerate(((0.26, 15, 5), (0.44, 19, 4.4), (0.62, 16, 3.8), (0.8, 11, 3))):
             x, y, _ = on_skin(b, seen, [side * s, side * s], [0.75, 1.0])
@@ -218,10 +231,23 @@ def pane(img: np.ndarray) -> None:
         pixel.paint(img, band & same, high)
 
 
-def wind(points: tuple[Point, ...]) -> np.ndarray:
-    """One line of a gust: thin, and rolled up at its end."""
-    line, wide = smooth(list(points), [0.8, *[2.2] * (len(points) - 2), 0.8])
-    return tube(SIZE, line, wide)
+def roll(x: float, y: float, long: float, r: float, way: int = 1) -> tuple[Point, ...]:
+    """A line of wind from the left to x, y, which rolls up there."""
+    c = (x, y - way * r)
+    points = [(x - long, y + way * 1.5), (x - long * 0.5, y - way * 0.8)]
+    for k in range(9):
+        a = math.radians(way * (90 - k * 42))
+        points.append((c[0] + steady.cos(a) * r * (1 - k * 0.085), c[1] + steady.sin(a) * r * (1 - k * 0.085)))
+    return tuple(points)
+
+
+def blow(out: np.ndarray, p: Ray) -> None:
+    for x, y, long, r, way in p.gust:
+        line, wide = smooth(list(roll(x, y, long, r, way)), [0.9, *[1.5] * 9, 1])
+        mask = tube(SIZE, line, wide)
+        free = mask & (out[..., 3] == 0)
+        pixel.paint(out, free, SKY[3])
+        pixel.paint(out, free & (XX > x - long * 0.3), SKY[4])
 
 
 def runs_off(p: Ray, seen: Seen) -> np.ndarray:
@@ -233,6 +259,15 @@ def runs_off(p: Ray, seen: Seen) -> np.ndarray:
     drip = np.maximum(steady.sin(x * 0.55) + 0.6 * steady.sin(x * 0.23 + 1), 0) ** 2 * 5
     cut = np.round(top + (low - top) * p.bare + 2 * steady.sin(x * 0.31) - drip + 3, 6)
     return m & (YY > cut[None, :])
+
+
+def lit_line(out: np.ndarray, seen: Seen) -> None:
+    """Horns and tail have a rim of light as well, brighter toward the top left."""
+    for part, ramp in ((4, (1, 1)), (3, (2, 3))):
+        here = seen.part == part
+        line = pixel.grow(here) & ~seen.mask & (out[..., 3] > 0)
+        pixel.paint(out, line, RIM[ramp[0]])
+        pixel.paint(out, line & (pixel.shift(here, -1, 0) | pixel.shift(here, 0, -1)), RIM[ramp[1]])
 
 
 def draw(p: Ray) -> np.ndarray:
@@ -257,18 +292,26 @@ def draw(p: Ray) -> np.ndarray:
             here = runs_off(p, seen)
             pixel.paint(img, pixel.grow(here) & seen.mask, RIM[1])
             img[here] = old[here]
-            for x in range(6, W, 11):  # threads of it hang down below
-                column = np.nonzero(here[:, x])[0]
+            for k in range(11) if not p.pool else ():  # threads of it hang down below
+                x = 7 + k * 14 + k * k * 5 % 9
+                column = np.nonzero(here[:, min(x, W - 1)])[0]
                 if len(column):
-                    y, long = column[-1], 5 + x * 7 % 9
-                    layers.append(flat(tube(SIZE, [(x + 0.5, y - 2), (x + 0.5, min(y + long, 90))], [4, 1.6]) | ball(SIZE, (x + 0.5, min(y + long, 90)), 1.7), DARK[1]))
+                    y, long, wide = column[-1], (4, 9, 14, 6, 11)[k * 3 % 5] * (0.5 + p.bare), (2, 3.4, 2.6)[k % 3]
+                    end = min(y + long, 90)
+                    layers.append(flat(tube(SIZE, [(x - 1, y - 3), (x, y), (x + 0.5, end - 1)], [wide + 4, wide, 1.4]) | ball(SIZE, (x + 0.5, end), 0.7 + wide * 0.36), DARK[1]))
     layers.append(img)
     out = pixel.stack(layers, LINE)
+    if p.bare is None:
+        lit_line(out, seen)
     eyes(out, p, seen, NIGHT if p.bare is None else MANTLE[0])
     if p.pane:
         pane(out)
     extras(out, p)
+    blow(out, p)
     return out
+
+
+PIECES = (((-1, 0.5), (-0.5, -0.6), (0.4, -0.4), (1, 0.6)), ((-1, 0.4), (0.2, -0.9), (0.7, 0.5)), ((-0.9, 0.1), (0, -0.7), (1, 0), (0.2, 0.6)))  # of the broken pane
 
 
 def extras(out: np.ndarray, p: Ray) -> None:
@@ -282,13 +325,8 @@ def extras(out: np.ndarray, p: Ray) -> None:
         a = steady.arctan2(YY + 0.5 - y, XX + 0.5 - x) / math.pi * 4
         ring = (far < r) & (far >= r - 1.6) & (np.round(a % 1, 6) < left)
         pixel.paint(out, ring, SKY[3] if r > 9 else "#ffffff")
-    for line in p.gust:
-        mask = wind(line)
-        pixel.paint(out, pixel.grow(mask) & ~mask & (out[..., 3] == 0), DARK[0])
-        pixel.paint(out, mask, SKY[4])
-        pixel.paint(out, mask & ~pixel.shift(mask, 0, 1) & pixel.shift(mask, 0, -1), "#ffffff")
-    for x, y, a, r in p.shards:
-        mask = poly(SIZE, turned([(-r, r * 0.5), (r * 0.2, -r), (r, r * 0.6)], (x, y), a))
+    for i, (x, y, a, r) in enumerate(p.shards):
+        mask = poly(SIZE, turned([(q * r, t * r) for q, t in PIECES[i % 3]], (x, y), a))
         img = flat(mask, SKY[2])
         pixel.paint(img, mask & ~pixel.shift(mask, 1, 1), "#ffffff")
         pixel.paint(img, mask & ~pixel.shift(mask, -1, -1), SKY[1])
@@ -304,64 +342,103 @@ def extras(out: np.ndarray, p: Ray) -> None:
 
 def leaving(floor: bool) -> list[Ray]:
     """The dark has run off. It lifts itself, looks back once and glides out."""
-    up = Ray(Body(at=(84, 50), yaw=-40, lift=38, left=(20, 40), right=(20, 40), size=1.25, tail=(6, 4)), look=3, eye="wide", bare=1.0, pool=44 if floor else 0,
-             ink=((40, 70, 2), (118, 66, 2.4), (88, 80, 1.8)) if floor else ((40, 72, 2), (118, 70, 2.4), (90, 86, 1.8)), motes=((30, 30, 1), (128, 28, 1), (60, 12, 0)))
-    away = Ray(Body(at=(66, 32), yaw=146, lift=42, roll=8, left=(8, 26), right=(8, 26), size=0.96, tail=(-10, 6)), look=3, eye="glad", bare=1.0, pool=26 if floor else 0,
-               motes=((104, 60, 1), (116, 74, 0), (94, 46, 0), (126, 62, 1), (110, 84, 0), (86, 66, 1)))
+    up = Ray(Body(at=(82, 62), yaw=-42, lift=35, left=(12, 26), right=(12, 26), size=1.12, tail=(6, 4)), look=3, eye="wide", bare=1.0, pool=44 if floor else 0,
+             ink=((40, 74, 2), (116, 76, 2.4), (88, 84, 1.8)) if floor else ((40, 76, 2), (116, 78, 2.4), (90, 90, 1.8)), motes=((30, 26, 1), (134, 28, 1), (64, 14, 0)))
+    away = Ray(Body(at=(64, 38), yaw=146, lift=42, roll=8, left=(4, 16), right=(8, 26), size=0.96, tail=(-10, 6)), look=3, eye="glad", bare=1.0, pool=26 if floor else 0,
+               motes=((104, 62, 1), (116, 76, 0), (96, 50, 0), (126, 64, 1), (110, 86, 0), (88, 68, 1)))
     return [up, away]
 
 
 def look_one() -> list[list[Ray]]:
-    a = Ray(Body(at=(88, 52), yaw=-34, lift=38, roll=-6, left=(10, 26), right=(10, 26), size=1.22, tail=(8, 6)), pane=True)
+    a = Ray(Body(at=(84, 58), yaw=-38, lift=36, roll=-4, left=(10, 24), right=(10, 24), size=1.18, tail=(8, 6)), pane=True)
     s = lambda **k: replace(a.body, **k)
-    idle = [replace(a, body=s(left=(14, 30), right=(14, 30), at=(88, 54), tail=(8, 2))), replace(a, drift=18, spots=3, body=s(left=(4, 10), right=(4, 10), at=(88, 52), tail=(4, 6))),
-            replace(a, drift=36, spots=2, body=s(left=(-8, -14), right=(-8, -14), at=(88, 50), tail=(0, 10))), replace(a, drift=54, spots=1, body=s(left=(2, 8), right=(2, 8), at=(88, 51), tail=(4, 6)))]
-    attack = [replace(a, eye="low", drift=20, body=s(at=(70, 48), yaw=-50, roll=-26, left=(20, 40), right=(24, 50), sweep=(0, -10), tail=(0, 14))),
-              replace(a, eye="low", drift=50, body=s(at=(78, 42), yaw=-20, roll=26, left=(24, 46), right=(-6, -20), sweep=(0, 26), tail=(12, 0))),
-              replace(a, eye="low", drift=80, body=s(at=(86, 38), yaw=-6, roll=34, left=(20, 40), right=(-10, -16), sweep=(0, 58), tail=(16, -4)), rings=((128, 80, 7, 1), (128, 80, 13, 0.8), (128, 80, 19, 0.45))),
-              replace(a, drift=100, body=s(at=(86, 46), yaw=-24, roll=8, left=(12, 20), right=(2, 4), sweep=(0, 14)), rings=((128, 80, 22, 0.3),))]
-    hurt = [replace(a, eye="hurt", drift=30, wisps=0.6, body=s(at=(78, 54), yaw=-48, pitch=14, roll=-16, left=(26, 70), right=(20, 60), tail=(-16, 14)), glints=((122, 30), (132, 48), (112, 74))),
-            replace(a, eye="shut", drift=40, wisps=0.8, body=s(at=(82, 53), yaw=-42, pitch=6, roll=-10, left=(16, 44), right=(12, 34), tail=(-8, 12)), glints=((128, 40),))]
-    defeat = [replace(a, eye="wide", drift=50, bare=0.12, body=s(at=(82, 50), yaw=-44, pitch=10, left=(24, 54), right=(20, 44), tail=(-10, 12)), glints=((40, 30), (128, 34))),
-              replace(a, eye="shut", bare=0.62, body=s(at=(84, 48), yaw=-38, left=(-6, -26), right=(-6, -26), tail=(0, 10)), ink=((36, 88, 2), (70, 86, 2.4), (118, 78, 2)))]
-    return [idle, attack, hurt, [replace(q, pane=False) if q.bare else q for q in defeat] + leaving(False)]
+    idle = [replace(a, body=s(left=(10, 20), right=(10, 20), at=(84, 61), tail=(8, 2))), replace(a, drift=18, spots=3, body=s(left=(4, 8), right=(4, 8), at=(84, 58), tail=(4, 6))),
+            replace(a, drift=36, spots=2, body=s(left=(-4, -8), right=(-4, -8), at=(84, 57), tail=(0, 10))), replace(a, drift=54, spots=1, body=s(left=(2, 6), right=(2, 6), at=(84, 57), tail=(4, 6)))]
+    # It turns toward us, lifts its far wing over its head and brings the tip down on the glass.
+    b = replace(a, eye="low", body=s(yaw=-84, lift=32, size=1.12, tail=(0, 10)))
+    t = lambda **k: replace(b.body, **k)
+    attack = [replace(b, drift=20, body=t(at=(74, 63), yaw=-66, roll=-6, left=(34, 60), right=(12, 24), size=1.06)),
+              replace(b, drift=50, body=t(at=(74, 58), roll=6, left=(56, -90), right=(16, 30))),
+              replace(b, drift=80, body=t(at=(78, 56), roll=-8, left=(12, -54), right=(18, 36), sweep=(46, -10)), rings=((144, 79, 5, 1), (144, 79, 10, 0.8), (144, 79, 15, 0.5))),
+              replace(b, drift=100, eye="calm", body=t(at=(80, 54), yaw=-60, roll=-4, left=(6, -10), right=(14, 26), sweep=(16, 0)), rings=((144, 79, 17, 0.35),))]
+    hurt = [replace(a, eye="hurt", drift=30, wisps=0.6, body=s(at=(76, 62), yaw=-56, pitch=12, roll=-12, left=(18, 56), right=(18, 56), size=1.12, tail=(-16, 14)), glints=((122, 30), (134, 46), (118, 70))),
+            replace(a, eye="shut", drift=40, wisps=0.8, body=s(at=(80, 60), yaw=-46, pitch=6, roll=-8, left=(14, 36), right=(12, 34), size=1.14, tail=(-8, 12)), glints=((130, 38),))]
+    defeat = [replace(a, eye="wide", drift=50, bare=0.12, body=s(at=(80, 61), yaw=-50, pitch=8, left=(16, 34), right=(16, 34), size=1.12, tail=(-10, 12)), glints=((36, 28), (134, 34)), pane=False),
+              replace(a, eye="shut", bare=0.62, body=s(at=(82, 50), yaw=-42, left=(-4, -20), right=(-4, -20), size=1.16, tail=(0, 10)), ink=((36, 90, 2), (120, 80, 2)), pane=False)]
+    return [idle, attack, hurt, defeat + leaving(False)]
 
 
 def look_two() -> list[list[Ray]]:
-    a = Ray(Body(at=(82, 45), yaw=-64, pitch=80, lift=8, left=(-56, -112), right=(-56, -112), size=1.34, tail=(34, -30), long=40), look=2, face=(8.5, 6.6))
+    a = Ray(Body(at=(80, 45), yaw=-66, pitch=80, lift=8, left=(-56, -112), right=(-56, -112), size=1.34, tail=(34, -30), long=40), look=2, face=(8.5, 6.8), turn=4)
     s = lambda **k: replace(a.body, **k)
-    idle = [a, replace(a, drift=18, spots=3, body=s(left=(-53, -110), right=(-53, -110), at=(82, 44.6), tail=(36, -24))), replace(a, drift=36, spots=2, body=s(left=(-50, -108), right=(-50, -108), at=(82, 44), tail=(38, -20))),
-            replace(a, drift=54, spots=1, body=s(left=(-53, -110), right=(-53, -110), at=(82, 44.4), tail=(36, -24)))]
-    attack = [replace(a, eye="low", drift=20, body=s(left=(-70, -120), right=(-70, -120), at=(76, 48), pitch=86, yaw=-60)),
-              replace(a, eye="wide", drift=50, body=s(left=(10, 30), right=(10, 30), at=(80, 44), pitch=72, yaw=-72), spots=1),
-              replace(a, eye="low", drift=80, body=s(left=(-10, -40), right=(-30, -40), sweep=(0, 40), at=(76, 44), pitch=60, yaw=-40), spots=2),
-              replace(a, drift=100, body=s(left=(-40, -90), right=(-40, -90), at=(80, 45), pitch=76), spots=3)]
-    hurt = [replace(a, eye="hurt", drift=30, body=s(at=(74, 46), pitch=94, roll=0, left=(-40, -90), right=(-30, -80)), glints=((124, 24), (130, 46), (118, 66))),
-            replace(a, eye="shut", drift=40, body=s(at=(78, 46), pitch=86, left=(-52, -106), right=(-48, -100)), glints=((122, 36),))]
-    defeat = [replace(a, eye="wide", drift=50, body=s(left=(-20, -60), right=(-20, -60), at=(80, 45)), glints=((40, 30), (128, 34), (120, 70))),
-              replace(a, eye="shut", look=3, face=(12.5, 11), bare=0.6, body=s(at=(82, 48), yaw=-44, pitch=30, lift=30, left=(-6, -40), right=(-6, -40), size=1.22, tail=(0, 10)), ink=((36, 88, 2), (70, 86, 2.4), (118, 78, 2)))]
+    idle = [a, replace(a, drift=18, spots=3, body=s(left=(-53, -110), right=(-53, -110), at=(80, 44.6), tail=(36, -24))), replace(a, drift=36, spots=2, body=s(left=(-50, -108), right=(-50, -108), at=(80, 44), tail=(38, -20))),
+            replace(a, drift=54, spots=1, body=s(left=(-53, -110), right=(-53, -110), at=(80, 44.4), tail=(36, -24)))]
+    # The cloak flies open, and one half of it sweeps to the right.
+    attack = [replace(a, eye="low", drift=20, body=s(left=(-68, -118), right=(-68, -118), at=(74, 48), pitch=88, yaw=-62)),
+              replace(a, eye="wide", drift=50, body=s(left=(8, 20), right=(8, 20), at=(80, 44), pitch=74, yaw=-76, size=1.2), spots=1, turn=1),
+              replace(a, eye="low", drift=80, body=s(left=(4, -36), right=(-50, -100), sweep=(16, 0), at=(66, 44), pitch=66, roll=0, yaw=-62), spots=2),
+              replace(a, drift=100, body=s(left=(-34, -84), right=(-50, -104), at=(76, 45), pitch=78), spots=3)]
+    hurt = [replace(a, eye="hurt", drift=30, body=s(at=(72, 47), pitch=92, left=(-36, -84), right=(-28, -76)), glints=((124, 24), (132, 46), (120, 72))),
+            replace(a, eye="shut", drift=40, body=s(at=(76, 46), pitch=86, left=(-50, -104), right=(-46, -98)), glints=((124, 36),))]
+    defeat = [replace(a, eye="wide", drift=50, body=s(left=(-20, -60), right=(-20, -60), at=(78, 45)), glints=((26, 30), (134, 34), (128, 70))),
+              replace(a, eye="shut", look=3, face=(12.5, 11), bare=0.62, body=s(at=(82, 50), yaw=-46, pitch=8, lift=34, left=(-4, -24), right=(-4, -24), size=1.16, tail=(0, 10)), ink=((36, 90, 2), (120, 82, 2)))]
     return [idle, attack, hurt, defeat + leaving(False)]
 
 
 def look_three() -> list[list[Ray]]:
-    a = Ray(Body(at=(88, 68), yaw=-54, lift=26, left=(6, -14), right=(6, -14), size=1.5, floor=-7, tail=(24, 6), wave=(2, 0)), look=3, eye="low", wisps=0.6,
-            shards=((18, 90, 20, 3), (136, 88, 160, 3.4), (60, 92, 80, 2.6), (148, 80, 40, 2.2)))
+    a = Ray(Body(at=(89, 69), yaw=-62, lift=31, left=(4, -14), right=(4, -14), size=1.36, sweep=(0, 8), floor=-7, tail=(-26, 2), long=44, wave=(2, 0)), look=3, eye="low", wisps=0.6,
+            shards=((10, 90, 12, 4), (149, 74, 160, 4), (76, 93, 0, 3), (155, 90, 24, 3.4)))
     s = lambda **k: replace(a.body, **k)
-    blow = [((20, 84), (34, 80), (46, 84), (44, 90), (38, 88)), ((104, 86), (122, 80), (136, 84), (134, 90), (128, 88))]
-    idle = [replace(a, gust=(tuple(blow[0]),)), replace(a, drift=18, spots=3, body=s(wave=(2, 90))), replace(a, drift=36, spots=2, body=s(wave=(2, 180), at=(88, 67.4)), gust=(tuple(blow[1]),)), replace(a, drift=54, spots=1, body=s(wave=(2, 270)))]
-    attack = [replace(a, body=s(left=(10, -60), right=(10, -60), at=(80, 70))), replace(a, eye="wide", drift=30, body=s(left=(36, 30), right=(36, 30), at=(84, 66), pitch=8)),
-              replace(a, drift=60, body=s(left=(0, -30), right=(0, -30), at=(90, 69)), gust=(((8, 70), (20, 60), (34, 62), (34, 70), (28, 68)), ((110, 88), (130, 78), (148, 82), (146, 90), (139, 88)), ((120, 70), (138, 60), (154, 64), (152, 72), (146, 70)))),
-              replace(a, drift=80, body=s(left=(4, -20), right=(4, -20)), gust=(((130, 84), (144, 76), (156, 80), (154, 86), (149, 84)),))]
-    hurt = [replace(a, eye="hurt", drift=20, body=s(at=(82, 68), yaw=-60, pitch=10, left=(16, 20), right=(16, 20)), glints=((126, 34), (140, 52), (110, 26))), replace(a, eye="shut", drift=30, body=s(at=(85, 68), pitch=4, left=(10, 0), right=(10, 0)), glints=((132, 42),))]
-    defeat = [replace(a, eye="wide", drift=40, bare=0.1, body=s(at=(82, 66), pitch=12, left=(26, 30), right=(26, 30)), glints=((30, 30), (128, 34), (140, 60))),
-              replace(a, eye="shut", bare=0.62, body=s(at=(84, 66), left=(4, -10), right=(4, -10)), pool=66)]
+    idle = [replace(a, gust=((36, 91, 22, 4, 1), (128, 91, 16, 3, 1))), replace(a, drift=18, spots=3, body=s(wave=(2, 90)), gust=((48, 91, 26, 4, 1), (142, 89, 20, 4, 1))),
+            replace(a, drift=36, spots=2, body=s(wave=(2, 180), at=(89, 68.4)), gust=((20, 90, 14, 3, 1), (100, 92, 26, 4, 1), (152, 88, 16, 3, 1))), replace(a, drift=54, spots=1, body=s(wave=(2, 270)), gust=((28, 90, 18, 4, 1), (112, 92, 24, 4, 1)))]
+    attack = [replace(a, body=s(left=(10, -56), right=(10, -56), at=(84, 70)), gust=((24, 90, 18, 3, 1),)),
+              replace(a, eye="wide", drift=30, body=s(left=(24, 24), right=(24, 24), at=(86, 69), pitch=6, size=1.28), gust=((40, 88, 30, 5, 1), (110, 90, 30, 5, 1))),
+              replace(a, drift=60, body=s(left=(0, -30), right=(0, -30), at=(91, 69)), gust=((52, 91, 44, 5, 1), (120, 91, 40, 6, 1), (150, 80, 34, 7, 1), (146, 34, 36, 5, -1), (34, 50, 30, 5, -1), (152, 56, 20, 4, -1))),
+              replace(a, drift=80, body=s(left=(2, -20), right=(2, -20)), gust=((70, 91, 30, 4, 1), (146, 90, 30, 4, 1), (152, 46, 20, 4, -1)))]
+    hurt = [replace(a, eye="hurt", drift=20, body=s(at=(84, 68), yaw=-66, pitch=8, left=(12, 14), right=(12, 14), size=1.3), glints=((126, 30), (142, 50), (108, 22))), replace(a, eye="shut", drift=30, body=s(at=(87, 67), pitch=4, left=(8, 0), right=(8, 0)), glints=((134, 40),))]
+    defeat = [replace(a, eye="wide", drift=40, bare=0.12, body=s(at=(84, 68), pitch=8, left=(18, 22), right=(18, 22), size=1.28), glints=((30, 30), (128, 28), (146, 56))),
+              replace(a, eye="shut", bare=0.62, body=s(at=(87, 67), left=(4, -10), right=(4, -10), size=1.32), pool=72)]
     return [idle, attack, hurt, defeat + leaving(True)]
+
+
+# On the map ----------------------------------------------------------------------------------------
+
+def small(b: Body, **k) -> np.ndarray:
+    """The same ray as small as the map needs it, in the middle of a frame of 48x48."""
+    return draw(Ray(b, **k))[H // 2 - 24:H // 2 + 24, W // 2 - 24:W // 2 + 24]
+
+
+def field() -> list[list[np.ndarray]]:
+    b = Body(at=(82, 50), yaw=-40, lift=40, roll=-4, size=0.41, tail=(8, 6), long=36)
+    beat = ((8, 18), (3, 6), (-3, -6), (2, 5))
+    idle = [small(replace(b, left=q, right=q, at=(82, 51 - (0, 0.6, 1.4, 0.8)[i])), drift=18 * i, spots=(4 - i) % 4) for i, q in enumerate(beat)]
+    freed = [small(replace(b, left=q, right=q, at=(82, 51 - (0, 0.6, 1.4, 0.8)[i])), bare=1.0, look=3, motes=(((64, 32, 1), (98, 60, 0)), ((65, 31, 0), (97, 62, 1)), ((96, 64, 0), (66, 66, 1)), ((67, 67, 0), (64, 33, 0)))[i]) for i, q in enumerate(beat)]
+    return [idle, freed]
+
+
+SHADOW = (48, 16)
+
+
+def shadow() -> np.ndarray:
+    """What falls on whoever it will strike: a ray on the ground, with a soft rim that shows on dark floors too."""
+    seen = render(Body(at=(24, 6.4), yaw=-90, lift=36, left=(0, 0), right=(0, 0), size=0.3, sweep=(8, 8), long=4), SHADOW)
+    m = seen.mask
+    yy, xx = grids(SHADOW)
+    img = pixel.new(*SHADOW)
+    ring = pixel.grow(m, corners=True)
+    pixel.paint(img, pixel.grow(ring) & ((xx + yy) % 2 == 0), RIM[1])
+    pixel.paint(img, ring, RIM[2])
+    pixel.paint(img, m, DARK[2])
+    pixel.paint(img, m & pixel.shift(m, 1, 1) & pixel.shift(m, -1, -1), DARK[1])
+    return img
 
 
 def main() -> None:
     rows = [[draw(p) for p in row] for look in (look_one(), look_two(), look_three()) for row in look]
-    pixel.save(pixel.sheet(rows, 4), "enemies/boss_gloam_ray.png")
-    (pixel.ASSETS / "enemies/boss_gloam_ray.json").write_text(json.dumps({"frame": [W, H]}) + "\n")
+    for name, sheet, frame in (("boss_gloam_ray", rows, {"frame": [W, H]}), ("field_boss_gloam_ray", field(), {"frame": [48, 48], "states": ["idle", "freed"]})):
+        pixel.save(pixel.sheet(sheet, 4), f"enemies/{name}.png")
+        (pixel.ASSETS / f"enemies/{name}.json").write_text(json.dumps(frame) + "\n")
+    pixel.save(shadow(), "enemies/boss_gloam_ray_shadow.png")
 
 
 if __name__ == "__main__":
