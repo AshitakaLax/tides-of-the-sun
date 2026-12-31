@@ -85,6 +85,9 @@ func _build(id: String) -> void:
 	map.traps_when = text.traps_when
 	map.weather = text.weather
 	map.footsteps = text.footsteps
+	map.air = text.air
+	map.air_when = text.air_when
+	map.glow_when = text.glow_when
 	map.surround = SURROUND.get(text.families[0], map.surround)
 	map.cells = text.size()
 	map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -121,7 +124,7 @@ func _build(id: String) -> void:
 		if thing["kind"] == "gear":
 			_add(map, flat, _make_gear(thing))
 			continue
-		_add(map, flat if ["flat", "bridge"].has(thing["kind"]) else stands, _make_thing(text, thing))
+		_add(map, flat if ["flat", "bridge", "vent"].has(thing["kind"]) else stands, _make_thing(text, thing))
 	for y: int in text.size().y:
 		for x: int in text.size().x:
 			if MapText.SCATTER.has(text.rows[y][x]):

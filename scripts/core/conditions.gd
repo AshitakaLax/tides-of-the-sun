@@ -13,6 +13,8 @@ extends RefCounted
 ##     dial:canal_water=1                  a lever or valve stands there; `>=` means at least
 ##     night                               a neon night in Brass Quay, or a scene that plays at night
 ##     red_night                           the night of b13 in Glasswater, from bed until Jen has seen Corin
+##     starry                              night over the Starlight Shoals: always, except after a sleep there
+##                                         (the dial `shoals_day`). Between the festival and the dark it stays night
 ##     by_scene                            never: a scene brings it into play itself
 
 
@@ -38,7 +40,7 @@ static func problems(list: String) -> PackedStringArray:
 		var known := false
 		match word.get_slice(":", 0) if word.contains(":") else "":
 			"":
-				known = ["by_scene", "night", "red_night", "split"].has(word) or Content.index().flags.has(word)
+				known = ["by_scene", "night", "red_night", "starry", "split"].has(word) or Content.index().flags.has(word)
 			"dial":
 				known = name.contains("=") and name.get_slice("=", 1).is_valid_int()
 			"used":
@@ -65,6 +67,9 @@ static func _is_true(word: String) -> bool:
 		return GameSession.party.is_split()
 	if word == "red_night":
 		return GameSession.used.has("red_lantern") and not GameSession.has_flag("jen_saw_corin")
+	if word == "starry":
+		var festive := GameSession.has_flag("core_starlight_lent") and not GameSession.has_flag("corin_left")
+		return festive or GameSession.dials.get("shoals_day", 0) == 0
 	if word == "night":
 		if GameSession.scene_night != null:
 			return GameSession.scene_night > 0.5

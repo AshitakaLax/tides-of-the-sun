@@ -82,6 +82,8 @@ func test_maps_can_be_read() -> void:
 		check(not map.families.is_empty() and map.music.begins_with("mus_"), id + " has a tile family and music")
 		for condition: String in map.weather.values() + [map.traps_when]:
 			equal(Conditions.problems(condition), PackedStringArray(), id + ": weather and traps")
+		for condition: String in [map.air_when, map.glow_when]:
+			equal(Conditions.problems(condition), PackedStringArray(), id + ": air and glowing steps")
 		for condition: String in map.music_when:
 			equal(Conditions.problems(condition), PackedStringArray(), id + ": music")
 			check(map.music_when[condition] == "-" or ResourceLoader.exists("res://assets/music/%s.ogg" % map.music_when[condition]),
@@ -151,6 +153,63 @@ func test_everything_can_be_reached_on_foot() -> void:
 					if _there(thing) and not ["flat", "stand", "glide", "spawn"].has(thing["kind"]) and thing.get("art", "") != "-":
 						equal(_touches(reached, thing["area"]), _is_open(thing["name"]), "%s: %s" % [where, thing["name"]])
 	GameSession.new_game()
+
+
+## A diver finds a vent soon from everywhere, and never needs more than 25 seconds from one to the next: that is
+## what the document of Prism Deep promises.
+func test_nobody_is_far_from_air() -> void:
+	for id: String in _written():
+		var map := MapText.read(id)
+		if map.air == 0.0:
+			continue
+		var there := func(_thing: Dictionary) -> bool: return true
+		var pace := Walker.WALK_SPEED / GameMap.TILE
+		var vents: Array[Dictionary] = map.of_kind("vent")
+		check(not vents.is_empty(), id + " has a vent")
+		for vent: Dictionary in vents:
+			var far := _steps_from(map, vent, there)
+			var others: Array[Dictionary] = vents.filter(func(one: Dictionary) -> bool: return one != vent)
+			var nearest := INF
+			for other: Dictionary in others:
+				nearest = minf(nearest, far.get((other["area"] as Rect2i).position, INF))
+			check(others.is_empty() or nearest / pace <= 25.0, "%s: %s is more than 25 seconds from the next vent" % [id, vent["name"]])
+		var starts: Array[Vector2i] = []
+		for spawn: Dictionary in map.of_kind("spawn"):
+			starts.append((spawn["area"] as Rect2i).position)
+		var near: Dictionary[Vector2i, float] = {}
+		for vent: Dictionary in vents:
+			var far := _steps_from(map, vent, there)
+			for cell: Vector2i in far:
+				near[cell] = minf(near.get(cell, INF), far[cell])
+		for cell: Vector2i in map.reach(starts, there):
+			check(near.get(cell, INF) / pace <= map.air / 2.0, "%s: nobody gets to %s and back with one breath" % [id, cell])
+
+
+## Steps on foot from a thing to every cell.
+func _steps_from(map: RefCounted, thing: Dictionary, there: Callable) -> Dictionary[Vector2i, float]:
+	var out: Dictionary[Vector2i, float] = {}
+	var queue: Array[Vector2i] = [(thing["area"] as Rect2i).position]
+	out[queue[0]] = 0.0
+	while not queue.is_empty():
+		var cell: Vector2i = queue.pop_front()
+		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			if not out.has(cell + step) and map.can_walk(cell + step, there):
+				out[cell + step] = out[cell] + 1.0
+				queue.append(cell + step)
+	return out
+
+
+## Zip-lines run one way. Wherever one ends, there is a way out again.
+func test_no_line_leaves_anybody_behind() -> void:
+	for id: String in _written():
+		var map := MapText.read(id)
+		for thing: Dictionary in map.of_kind("zip"):
+			var start: Array[Vector2i] = [Vector2i(int(thing["to_col"]), int(thing["to_row"]))]
+			var there := func(one: Dictionary) -> bool: return one["kind"] != "zip" or one["if"] == ""
+			check(map.can_walk(start[0], there), "%s: %s ends on solid ground" % [id, thing["name"]])
+			var found: Dictionary[Vector2i, bool] = map.reach(start, there)
+			check(map.of_kind("exit").any(func(exit: Dictionary) -> bool: return found.has((exit["area"] as Rect2i).position)),
+					"%s: there is a way out from the end of %s" % [id, thing["name"]])
 
 
 ## Whoever jumps out at the party lives on that map, where a player also sees such a group and the simulator has

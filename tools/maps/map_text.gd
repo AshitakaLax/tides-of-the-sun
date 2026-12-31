@@ -10,6 +10,8 @@ extends RefCounted
 ##     traps from_steps !kate_joined
 ##     weather mist !mistwood_reached
 ##     footsteps purse_step red_night
+##     air 60 !prism_hall_open
+##     glow_steps starry
 ##
 ##     ground
 ##     ~~~---...
@@ -30,6 +32,9 @@ extends RefCounted
 ## `weather` is mist, sun, showers, cloud or petals, always or while its conditions are met. A map may
 ## have several.
 ## `footsteps` is a sound that every step makes besides its own, always or while its conditions are met.
+## `air` is for places under water: so many seconds of breath, always or while its conditions are met. Every
+## `vent` gives it back, and so must the diving bell, with a vent beside it.
+## `glow_steps` says when every step leaves a ring of light, except on a `dull` place.
 ## The track `-` in `music_when` is silence.
 
 ## Ground character to [name, can be walked on].
@@ -98,6 +103,13 @@ const KINDS: Dictionary[String, Array] = {
 	## A wild place: whoever is in it for a while is attacked by one of these encounters, with a comma
 	## between them. See `scripts/world/ambush.gd`.
 	"ambush": ["w", "h", "encounters"],
+	## A line with a pulley, from one platform down to another cell. It runs one way; the way back is a line of
+	## its own. The rope is drawn by the game, 30 pixels above the ground, so a post belongs at both ends.
+	"zip": ["w", "h", "to_col", "to_row"],
+	## Bubbles out of the ground: whoever walks through them breathes.
+	"vent": ["w", "h", "art"],
+	## Not drawn: here no step glows.
+	"dull": ["w", "h"],
 }
 const WEATHER: PackedStringArray = ["mist", "sun", "showers", "cloud", "petals"]
 const SOLID: PackedStringArray = ["person", "chest", "prop", "save", "lever"]
@@ -119,6 +131,11 @@ var traps_when: String = ""
 var weather: Dictionary[String, String] = {}
 ## A sound that steps make to its conditions.
 var footsteps: Dictionary[String, String] = {}
+## Seconds of breath under water, 0 where there is air, and when it counts.
+var air: float = 0.0
+var air_when: String = ""
+## When steps leave light, or empty for never.
+var glow_when: String = ""
 var rows: PackedStringArray = []
 ## Each has kind, name, area (Rect2i), if (String) and the words of its kind.
 var objects: Array[Dictionary] = []
@@ -162,6 +179,11 @@ static func read(map_id: String) -> RefCounted:
 				map.weather[words[1]] = words[2] if words.size() == 3 else ""
 			elif words[0] == "footsteps" and [2, 3].has(words.size()):
 				map.footsteps[words[1]] = words[2] if words.size() == 3 else ""
+			elif words[0] == "air" and [2, 3].has(words.size()) and words[1].to_float() > 0.0:
+				map.air = words[1].to_float()
+				map.air_when = words[2] if words.size() == 3 else ""
+			elif words[0] == "glow_steps" and words.size() == 2:
+				map.glow_when = words[1]
 			else:
 				map.problems.append("unknown line: " + line)
 	map._check_grid()
@@ -238,7 +260,7 @@ func reach(starts: Array[Vector2i], there: Callable, dials: Dictionary[String, i
 		for x: int in size().x:
 			if can_walk(Vector2i(x, y), there, dials):
 				walkable[Vector2i(x, y)] = true
-	var vaults := of_kind("vault").filter(there)
+	var vaults := (of_kind("vault") + of_kind("zip")).filter(there)
 	var seen: Dictionary[Vector2i, bool] = {}
 	var queue: Array[Vector2i] = []
 	for start: Vector2i in starts:
@@ -251,7 +273,7 @@ func reach(starts: Array[Vector2i], there: Callable, dials: Dictionary[String, i
 			var landing := Vector2i(int(vault["to_col"]), int(vault["to_row"]))
 			if (vault["area"] as Rect2i).grow(1).has_point(cell) and walkable.has(landing) and not seen.has(landing):
 				seen[landing] = true
-				if vault["who"] != "tessa":
+				if vault.get("who", "all") != "tessa":
 					queue.append(landing)
 		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			if walkable.has(cell + step) and not seen.has(cell + step):
@@ -300,5 +322,7 @@ func _check_grid() -> void:
 		elif thing["kind"] == "vault":
 			if not inside(Vector2i(int(thing["to_col"]), int(thing["to_row"]))) or not ["all", "tessa", "ship"].has(thing["who"]):
 				problems.append("%s: where to, and who?" % thing["name"])
+		elif thing["kind"] == "zip" and not inside(Vector2i(int(thing["to_col"]), int(thing["to_row"]))):
+			problems.append("%s: the line ends outside the map" % thing["name"])
 		elif thing["kind"] == "lever" and not ["up", "down", "next"].has(thing["way"]):
 			problems.append("%s: no way '%s'" % [thing["name"], thing["way"]])
