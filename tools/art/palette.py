@@ -589,7 +589,21 @@ SHOALS_EFFECTS: dict[str, list[str]] = {}
 _add(SHOALS_EFFECTS)
 FLATS: dict[str, list[str]] = {}
 _add(FLATS)
-DRIFTLIGHT: dict[str, list[str]] = {}
+DRIFTLIGHT: dict[str, list[str]] = {
+    "eye_blue": ["#0f2a54", "#143b6b", "#1b4a7c", "#2f70a0", "#a9dbe0"],  # the Eye, and the deep water at the end of the dock
+    "raft_pale": ["#4d3c3c", "#8a715e", "#bfa88a", "#d6c3a3", "#ece1c8"],  # the swept rafts of the ring
+    "raft_brown": ["#43332f", "#6f5747", "#987c61", "#b89c7e", "#dcc6a4"],  # rafts of plain boards
+    "raft_silver": ["#3e393c", "#6d675f", "#968f80", "#b6af9e", "#dad4c2"],  # the oldest rafts, of round logs
+    "paper_gold": ["#8a5a3c", "#d9a860", "#f3d596", "#fbebc4", "#fffaea"],  # lanterns by day, and in the dark before they are lit
+    "paper_pink": ["#84506a", "#cf8d98", "#efbdb8", "#fbdcd2", "#fff4ee"],
+    "paper_blue": ["#3f5a86", "#7ea6c8", "#b0d3e4", "#d8edf2", "#f6fdff"],
+    "paper_violet": ["#4f4684", "#9189c8", "#bdb5ea", "#dcd8f8", "#f8f6ff"],
+    "paper_green": ["#3c6a5c", "#7db49a", "#aedbbc", "#d6f0d8", "#f6fff4"],
+    "lit_pink": ["#8a3a62", "#d86c92", "#ff9fb4", "#ffd0d0", "#fff4ee"],
+    "lit_blue": ["#2f5a9a", "#4f94d8", "#86c8f6", "#c0eaff", "#f6fdff"],
+    "lit_violet": ["#4a3f9a", "#8274dc", "#b4a6ff", "#dcd4ff", "#faf8ff"],
+    "lit_green": ["#2a7a62", "#4cb88a", "#8ae8b0", "#c6fad2", "#f8fff4"],
+}
 _add(DRIFTLIGHT)
 SKEIN: dict[str, list[str]] = {}
 _add(SKEIN)

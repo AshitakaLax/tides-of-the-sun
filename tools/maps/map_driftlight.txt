@@ -1,0 +1,83 @@
+// Driftlight. story/islands/villages/driftlight.md section 2.
+family driftlight
+music mus_starlight
+dark_when starry
+glow_steps starry
+
+ground
+-----~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~______~~~~~~~~~~~~~-
+------~~~~~~~~~~~~~~~~----~~~~~~~~~______~~~~~~~~~~~~~-
+~-----~~~~~~~~~~~~~~~~------~~~~~~~______~~=========~~-
+~~~~~~~~~~~~~~~~~~~~~~~~----~~~~~~~______~~=====,,,=~~-
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~dddddd~~=====,,,=~~~
+~~~~~~~~~~~~_______~~~~~~~~~~~~~~~~dddddd~~=========~~~
+~~~~~~~~~~~~_______~==============~dddddd~~~~~~~~~-----
+~~~~~~~~~~~~_______~==============~dddddd~~~~~~--------
+~~~~~~~~~~~~_______~==============~dddddd~~~~~~--------
+~~~~~~~~~~~~_______~==============~dddddd~~~~~~--------
+~~~~~~~~~~~~_______~==============~dddddd~~~~~~~~~~~~~~
+~__________~~~~~~~~~==============~~~~~~~~~~~~~~~~~~~~~
+~__________~dddddddd======================~~~~~~~~~~~~~
+~__________~dddddddd______________========~___________~
+~__________~dddddddd______________========~___________~
+~__________~dddddddd______________========~___________~
+~__________~dddddddd______________========~___________~
+~~~~~~~~~~~~dddddddd______________========~___________~
+~========~~~dddddddd______________========~___________~
+~========~~~~~pppppppppppppppppppppppp~~~~~~~~~~~~~~~~~
+~========~~_________ppppppppppppppdddddddd~===========~
+~========~~____________pppppppppppdddddddd~===========~
+~========~~____________pppppppppppdddddddd~===========~
+~========~~____________pppppppppppdddddddd~===========~
+~========~~____________pppppppppppdddddddd~===========~
+~~~~~~~~~~~_________ppppppppppppppdddddddd~===========~
+~ddddddddd~~~~pppppppppppppppppppppppp~~~~~===========~
+~ddddddddd~~========pppppppppppppp========~~~~~~~~~~~~~
+~d,,,d,,,d~~========pppppppppppppp========~_________~~~
+~d,,,d,,,d~~========______________========~_________~~~
+~d,,,d,,,d~~========______________========~_________~~~
+~ddddddddd~~========______________========~_________~~~
+~~~~~~~~~~~~========______________========~_________~~~
+~------~~~~~========______________========~_________~~~
+-------~~~~~========______________========~~~~~~~~~~~~~
+-------~~~~~~~~~~~~~~~~=========~~~~~~~~~~~~~~~~~~~~~~~
+--------~~~~~~~~~~~~~~~=========~~~~dddddddddd~_______~
+--------~_________~~~~~=========~~~~dddddddddd~_______~
+~~------~_________~~~~~=========~~~~dddddddddd~_______~
+~~~~~~~~~_________~~~~~=========~~~~dddddddddd~_______~
+~~~~~~~~~_________~~dddddddddddddd~~dddddddddd~_______~
+~~~~~~~~~_________~~dddddddddddddd~~dddddddddd~_______~
+~~~~~~~~~_________~~dddddddddddddd~~dddddddddd~~~~~~~~~
+~~~~~~~~~_________~~dddddddddddddd~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~dddddddddddddd~~~~~~============~~~
+~~~=============~~~~dddddddddddddd~~~~~~============~~~
+~~~=============~~~~dddddddddddddd~~~~~~============~--
+~~~=============~~~~dddddddddddddd~~~~~~============~--
+~~~=============~~~~~~~~~=====~~~~~~~~~~============~--
+~~~~~~~~~~~~~~~~~~~~~~~~~=====~~~~~~~~~~~~~~~~~~~~~~~--
+
+objects
+spawn from_dock 27 47 up
+bridge plank_1 15 25 3 3 gangplank_down
+bridge plank_2 15 18 3 3 gangplank_down
+bridge plank_3 36 18 3 3 gangplank_down
+bridge plank_4 36 25 3 3 gangplank_down
+bridge plank_5 10 13 3 3 gangplank_across
+bridge plank_6 4 16 3 3 gangplank_down
+bridge plank_7 8 21 4 3 gangplank_across_long
+bridge plank_8 4 24 3 3 gangplank_down
+bridge plank_9 9 27 4 3 gangplank_across_long
+bridge plank_10 13 34 3 4 gangplank_down_long
+bridge plank_11 17 40 4 3 gangplank_across_long
+bridge plank_12 10 43 3 3 gangplank_down
+bridge plank_13 14 10 3 3 gangplank_down
+bridge plank_14 36 10 3 3 gangplank_down
+bridge plank_15 40 3 4 3 gangplank_across_long
+bridge plank_16 41 14 3 3 gangplank_across
+bridge plank_17 41 22 3 3 gangplank_across
+bridge plank_18 45 26 3 3 gangplank_down
+bridge plank_19 41 30 3 3 gangplank_across
+bridge plank_20 38 34 3 3 gangplank_down
+bridge plank_21 33 40 4 3 gangplank_across_long
+bridge plank_22 41 42 3 3 gangplank_down
+bridge plank_23 45 38 3 3 gangplank_across

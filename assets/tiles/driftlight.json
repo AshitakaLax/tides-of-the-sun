@@ -1,0 +1,40 @@
+{
+ "tiles": {
+  "deep": {"at": [0, 0], "frames": 4},
+  "pool": {"at": [4, 0], "frames": 4},
+  "shallow": {"at": [8, 0], "frames": 4},
+  "sand": {"at": [12, 0], "count": 3},
+  "floor": {"at": [0, 1], "count": 4},
+  "pier": {"at": [4, 1], "count": 3},
+  "deck": {"at": [7, 1], "count": 4},
+  "grass": {"at": [11, 1], "count": 4},
+  "stairs": {"at": [0, 2], "count": 2},
+  "ladder": {"at": [2, 2], "count": 1}
+ },
+ "edges": {
+  "shallow/deep": {"at": [0, 3], "frames": 4},
+  "sand/shallow": {"at": [0, 15], "frames": 4},
+  "pool/deep": {"at": [0, 27], "frames": 2},
+  "floor/deep": {"at": [0, 33], "frames": 2},
+  "floor/pool": {"at": [0, 39], "frames": 2},
+  "grass/floor": {"at": [0, 45]},
+  "pier/deep": {"at": [0, 48], "frames": 2},
+  "pier/pool": {"at": [0, 54], "frames": 2},
+  "grass/pier": {"at": [0, 60]},
+  "deck/deep": {"at": [0, 63], "frames": 2},
+  "deck/pool": {"at": [0, 69], "frames": 2},
+  "grass/deck": {"at": [0, 75]},
+  "pier/floor": {"at": [0, 78], "frames": 2},
+  "pier/deck": {"at": [0, 84], "frames": 2},
+  "deck/floor": {"at": [0, 90], "frames": 2}
+ },
+ "objects": {
+  "gangplank_across": {"at": [0, 107], "size": [3, 3], "frames": 4},
+  "gangplank_across_long": {"at": [0, 104], "size": [4, 3], "frames": 4},
+  "gangplank_down": {"at": [0, 110], "size": [3, 3], "frames": 4},
+  "gangplank_down_long": {"at": [0, 96], "size": [3, 4], "frames": 4},
+  "quiet_boards": {"at": [0, 100], "size": [8, 4]},
+  "second_rope": {"at": [8, 100], "size": [4, 1]},
+  "second_rope_down": {"at": [12, 96], "size": [1, 4]}
+ }
+}
