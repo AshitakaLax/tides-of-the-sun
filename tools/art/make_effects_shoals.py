@@ -17,13 +17,15 @@ import clockwork as cw
 import make_battle_dogs as dogs
 import pixel
 import steady
-from crownhaven_magic import at, clock_hand, dial, sweep
-from effects import C, FEET, FX, RIG, S, arc, around, burst, crumbs, disc, drop, flat, frame, lay, light, mote, puff, ribbon, ring, shrink, stone, streak
+from crownhaven_magic import at, clock_hand, diagram, dial, oval, sweep, wire
+from effects import C, FEET, FX, RIG, S, arc, around, burst, crumbs, disc, drop, flat, frame, lay, light, mote, puff, ribbon, ring, shrink, stone, streak, swell
 from make_effects_abilities import ROWS, split_ground
+from make_effects_mistwood import FIELD, H, W, big_disc, field
 from make_effects_port_brass import COLS, along
 from make_effects_status import picture
 from palette import RAMPS
 from rig import Point
+from tidewright_signs import LETTERS, letter
 
 FX["rain"] = RAMPS["kind_rain"]
 FX["dawn"] = RAMPS["dawn_rose"]
@@ -670,7 +672,407 @@ def core_starlight() -> list[np.ndarray]:
     return out
 
 
+# The large pictures ---------------------------------------------------------------------------------
+
+
+DOWN, RIGHT = np.mgrid[0:H, 0:W]
+WIDE_BOARD = (DOWN + RIGHT) % 2 == 0
+
+
+def strip(points: list[Point], wide: float, peak: float = 0.5) -> np.ndarray:
+    """A soft line through points on the large field, thickest at `peak`."""
+    n = len(points) - 1
+    return FIELD.limb_mask(points, [0.8 + wide * swell(k / n, peak) for k in range(n + 1)])
+
+
+def beam(a: Point, b: Point, wide: float, peak: float = 0.5) -> np.ndarray:
+    return strip([(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for t in along(0, 1, 14)], wide, peak)
+
+
+# Caelen: dawn ----------------------------------------------------------------------------------------
+
+
+HAIR = 94  # nothing solid of his dawn comes lower than this
+
+
+def bank(img: np.ndarray, lumps: list[tuple[float, float, float]], low, shades: tuple[str, str, str]) -> None:
+    """A long flat cloud with the light in its back. `low` says where it ends below for every column."""
+    whole = np.zeros((H, W), bool)
+    for x, y, r in lumps:
+        whole |= big_disc(x, y, r, r * 0.55)
+    whole &= DOWN < low
+    shade, base, lit = shades
+    flat(img, whole, base)
+    flat(img, whole & ~pixel.shift(whole, 0, -2), shade)
+    flat(img, whole & ~pixel.shift(whole, 0, -3) & pixel.shift(whole, 0, -2) & WIDE_BOARD, shade)
+    flat(img, whole & ~pixel.shift(whole, 0, 1), lit)
+
+
+def dawn_ward() -> list[np.ndarray]:
+    """The sun comes up behind his friends, although it is not its time. Wide, warm and in no hurry."""
+    out = []
+    x0, y0 = 404, HAIR
+    rose, gold = FX["dawn"], FX["light"]
+    left = [(286, 91, 9), (302, 89, 13), (320, 86, 17), (340, 88, 18), (358, 90, 14), (374, 92, 11), (388, 94, 9)]
+    right = [(402, 95, 8), (418, 93, 11), (434, 90, 15), (452, 87, 19), (474, 88, 17), (494, 90, 13), (510, 92, 9)]
+    for i in range(6):
+        img = field()
+        up = (0, 12, 26, 38, 40, 40)[i]
+        r = (0, 26, 34, 40, 41, 41)[i]
+        middle = y0 + r - up  # the sun comes out from below the line of their heads
+        above = DOWN < HAIR
+        if 1 <= i <= 4:
+            sun = big_disc(x0, middle, r) & above
+            if i >= 2:  # calm rays, and only upward
+                far = (0, 0, 74, 104, 112)[i]
+                for k in range(11):
+                    a = -90 + (k - 5) * 15.5
+                    p, q = at(x0, middle, r + 7, a), at(x0, middle, far * (0.94 if k % 2 else 1.1), a)
+                    ray = beam(p, q, 5 if i > 2 else 4, 0.25) & above
+                    if i == 4:
+                        ray &= (DOWN + k * 3) % 9 < 6
+                    light(img, ray, "dawn", rim=i == 3, heart=1 if i < 4 else 0)
+            light(img, pixel.grow(sun) & above, "light", heart=0)
+            flat(img, sun, gold[3])
+            flat(img, sun & big_disc(x0, middle, r - 5), rose[4])
+            flat(img, sun & big_disc(x0, middle, r - 5) & ~big_disc(x0, middle, r - 8) & WIDE_BOARD, gold[3])
+            flat(img, sun & big_disc(x0, middle, r * 0.55), "#ffffff")
+        if i == 5:
+            ring_of = big_disc(x0, middle, r) & ~big_disc(x0, middle, r - 2) & above
+            flat(img, ring_of & (RIGHT % 7 < 4), gold[3])
+            flat(img, big_disc(x0, middle, r - 7) & ~big_disc(x0, middle, r - 9) & above & (RIGHT % 9 < 3), rose[3])
+        if i == 0:
+            light(img, beam((320, 91), (488, 91), 2.4), "light", heart=1)
+            mote(img, x0, 90, 3, "light")
+        elif i < 5:
+            spread = (0, 0.35, 0.7, 1, 1.04)[i]
+            for lumps, side in ((left, -1), (right, 1)):
+                bank(img, [(x0 + (x - x0) * (0.45 + 0.55 * spread), y + (1 - spread) * 4, s * (0.45 + 0.55 * spread)) for x, y, s in lumps], HAIR + 1, (rose[1], rose[2], rose[4]))
+        else:
+            for a, b in (((296, 90), (352, 90)), ((446, 91), (510, 91)), ((320, 83), (346, 83)), ((458, 82), (480, 82))):
+                flat(img, beam(a, b, 1.6), rose[2])
+        if i:  # and the ground is warm all around them
+            rx = (0, 56, 88, 108, 112, 114)[i]
+            belt = strip([at(x0, 153, rx, a, 0.11) for a in along(176, 4, 40)], 3.4 if i < 5 else 0.6)
+            if i > 3:
+                belt &= (RIGHT % 12 < (8 if i == 4 else 4))
+            light(img, belt, "light", rim=i < 5, heart=1 if i < 5 else 0)
+        if i >= 3:
+            for k, (x, y) in enumerate(((338, 142), (371, 158), (404, 166), (440, 150), (474, 160), (354, 166), (424, 150), (487, 146), (330, 160))):
+                mote(img, x, y - (i - 3) * 9 - k % 3 * 2, (1, 2, 1)[i - 3] if k % 2 else (2, 1, 0)[i - 3], "light")
+        out.append(img)
+    return out
+
+
+# Admiral Varek: the decree ------------------------------------------------------------------------------
+
+
+SIGNS = [letter(k) for k in range(len(LETTERS))]
+
+
+def hoop(img: np.ndarray, cx: float, cy: float, rx: float, ry: float, tall: int, turn: float, lean: float = 0, back: bool = True, lit: int = 0, gone: int = 0) -> None:
+    """A ring of the old letters that stands around somebody like the wall of a very low tower. `turn` runs in letters.
+    Seen from outside in front, from inside at the back. `gone` breaks out pieces."""
+    red = FX["varek"]
+    count = max(round(rx * 6.2832 / 13), 6)
+    for part in ((-1, 1) if back else (1,)):
+        layer = field()
+        for px in range(max(int(cx - rx), 0), min(int(cx + rx) + 1, W)):
+            c = (px + 0.5 - cx) / rx
+            if abs(c) >= 1:
+                continue
+            a = (math.pi / 2 - float(steady.arcsin(c))) * part  # 0 to the right, positive in front
+            y = cy + ry * float(steady.sin(a)) + (px - cx) * lean
+            place = (a / (2 * math.pi) * count + turn) % count
+            k, u = int(place), place - int(place)
+            if gone and (k * 5 + 2) % 7 < gone:
+                continue
+            for v in range(tall):
+                py = round(y) + v
+                if not 0 <= py < H:
+                    continue
+                edge = v in (0, tall - 1)
+                color = red[2 if part > 0 else 1] if edge else red[0]
+                if not edge and 1 < v < tall - 2:
+                    row, col = (v - 2) * 9 // (tall - 4), 8 - int(u * 13)  # it reads from left to right in front
+                    if 0 <= col < 9 and SIGNS[(k * 3 + k // 8) % len(SIGNS)][row, col]:
+                        color = red[(3 if lit < 2 else 4) if part > 0 else 1]
+                pixel.put(layer, px, py, color)
+        solid = layer[..., 3] > 0
+        flat(img, pixel.grow(solid) & ~solid, red[1] if lit and part > 0 else red[0])
+        pixel.over(img, layer)
+
+
+def thread(img: np.ndarray, points: list[Point], shade: int = 3) -> None:
+    """A thin line of his lightning. It stands still, as everything does here."""
+    mask = np.zeros((H, W), bool)
+    for a, b in zip(points, points[1:]):
+        mask |= FIELD.stroke(a, b)
+    flat(img, pixel.shift(mask, 1, 0) | pixel.shift(mask, 0, 1), FX["varek"][1])
+    flat(img, mask, FX["varek"][shade])
+
+
+def null_decree() -> list[np.ndarray]:
+    """He raises one hand. Rings of red letters turn, come down, close, and stop. So does everything inside them."""
+    out = []
+    x = 402
+    bolts = {
+        "left": [(306, 80), (301, 91), (309, 98), (303, 110), (308, 118), (302, 131)],
+        "right": [(500, 100), (506, 110), (498, 118), (504, 131), (499, 139), (503, 149)],
+    }
+    for i in range(6):
+        img = field()
+        if i < 5:
+            top = (18, 30, 48, 66, 66)[i]
+            wide = (150, 134, 114, 97, 97)[i]
+            low = (160, 154, 147, 140, 140)[i]
+            turn = (0, 1.3, 2.2, 2.6, 2.6)[i]
+            lit = (0, 0, 0, 1, 2)[i]
+            if i:
+                hoop(img, x, low, wide * 1.03, 8, 11, -turn, 0.1, False, lit)
+            hoop(img, x, top, wide, 11, 13, turn, 0.1, True, lit)
+            r = (0, 0, 12, 15, 15)[i]
+            if r:  # his mark on it, like a seal under a letter
+                pixel.over(img, sealed(x, top - 24 + (4 if i == 2 else 0), r, i == 4))
+            if i in (3, 4):
+                for path in bolts.values():
+                    thread(img, path, 3 if i == 3 else 4)
+                if i == 3:
+                    thread(img, [(309, 98), (318, 105), (315, 114)])
+                    thread(img, [(498, 118), (489, 124), (492, 132)])
+        else:  # it goes out, and what was taken stays taken for a while
+            hoop(img, x, 140, 100, 8, 11, -2.6, 0.1, False, 0, 5)
+            hoop(img, x, 66, 97, 11, 13, 2.6, 0.1, False, 0, 5)
+            for px, py in ((306, 96), (311, 122), (498, 128), (504, 146), (352, 52), (450, 60), (402, 44), (380, 58), (430, 46)):
+                mote(img, px, py, 0, "varek")
+        out.append(img)
+    return out
+
+
+def sealed(x: float, y: float, r: float, lit: bool) -> np.ndarray:
+    """A ship's wheel around an eye that is struck out, in red light."""
+    red = FX["varek"]
+    img = cw.mark((W, H), (x, y), r, red[3] if lit else red[2], red[4] if lit else red[3])
+    eye = (img[..., :3] == pixel.rgb(RAMPS["cream"][3])).all(-1) & (img[..., 3] > 0)
+    flat(img, eye, red[0])
+    solid = img[..., 3] > 0
+    flat(img, pixel.grow(solid) & ~solid, red[0])
+    return img
+
+
+# Jen: the array at dawn -----------------------------------------------------------------------------------
+
+
+STARS = ((158, 66), (184, 44), (212, 70), (236, 34), (262, 72), (288, 46), (314, 64))
+CHAINED = ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (1, 3), (3, 5))
+
+
+def shaft(img: np.ndarray, x: float, top: float, foot: float, wide: float, full: bool = True) -> None:
+    """Morning light that falls through a high window."""
+    for k, (part, color) in enumerate(((1.0, FX["dawn"][2]), (0.66, FX["dawn"][3]), (0.3, "#ffffff"))):
+        mask = pixel.poly(W, H, [(x - wide * 0.3 * part, top), (x + wide * 0.3 * part, top), (x + wide * 0.5 * part, foot), (x - wide * 0.5 * part, foot)])
+        if k == 0:
+            edge = mask & ~shrink(mask)
+            flat(img, mask, color)
+            flat(img, edge & (DOWN % 3 < 2), FX["dawn"][1])
+        elif full or k == 1:
+            flat(img, mask, color)
+
+
+def dawn_array() -> list[np.ndarray]:
+    """She draws a line from star to star, and the drawing opens, and it is morning in there."""
+    out = []
+    x, y = 236, 52
+    for i in range(6):
+        img = field()
+        if i == 0:  # seven stars that were there all the time
+            for a, b in CHAINED[:6]:
+                wire(img, FIELD.stroke(STARS[a], STARS[b]), "chart", 3, thin=True)
+            for k, (px, py) in enumerate(STARS):
+                mote(img, px, py, 3 if k in (0, 3) else 2, "chart")
+        if i in (1, 2, 3, 4):
+            r = (52, 84, 92, 92)[i - 1]
+            turn = (0, 14, 22, 26)[i - 1]
+            squash = 0.34
+            wire(img, oval(img, x, y, r, r * squash, 3), "dawn", 2)
+            wire(img, oval(img, x, y, r, r * squash, 1.2), "dawn", 4, rim=False)
+            if i > 1:
+                wire(img, oval(img, x, y, r * 0.86, r * 0.86 * squash, 1.2), "chart", 3, thin=True)
+                for k in range(24):  # hours on the rim
+                    p, q = at(x, y, r * 0.88, k * 15 + turn, squash), at(x, y, r * 0.97, k * 15 + turn, squash)
+                    wire(img, FIELD.stroke(p, q), "chart", 3, rim=False)
+            diagram(img, x, y, r * 0.84, turn, "chart", squash, 8, 3, 1)
+            if i > 1:
+                diagram(img, x, y, r * 0.42, -turn, "dawn", squash, 5, 2, 1)
+            light(img, big_disc(x, y, (5, 9, 13, 13)[i - 1], (3, 5, 6, 6)[i - 1]), "dawn", heart=2)
+        if i in (3, 4):  # and the light comes down on all of them
+            for k, (px, foot, wide) in enumerate(((168, 160, 18), (202, 152, 22), (238, 168, 26), (272, 154, 20), (302, 162, 16))):
+                shaft(img, px, y + 92 * 0.34 * (1 - ((px - x) / 92) ** 2) ** 0.5, foot, wide * (0.55 if i == 3 else 1), i == 4)
+                rx = wide * (0.7 if i == 3 else 1.05)
+                light(img, oval(img, px, foot, rx, rx * 0.26, 2), "chart", heart=1)
+            for k, (px, py) in enumerate(((184, 118), (220, 100), (254, 124), (288, 108), (160, 134), (310, 130))):
+                mote(img, px, py + (i - 3) * 10, 2 - k % 2, "dawn")
+        if i == 2:  # a breath before it falls
+            for px in (168, 202, 238, 272, 302):
+                light(img, beam((px, y + 92 * 0.34 * (1 - ((px - x) / 92) ** 2) ** 0.5), (px, 98), 2.4, 0.3), "dawn", heart=1)
+        if i == 5:
+            flat(img, oval(img, x, y, 96, 33, 1.4, gaps=30, keep=0.5), FX["dawn"][3])
+            flat(img, oval(img, x, y, 60, 20, 1.2, gaps=18, keep=0.4), FX["chart"][3])
+            for k, (px, py) in enumerate(((160, 140), (178, 112), (198, 146), (214, 96), (232, 128), (250, 148), (268, 106), (286, 138), (304, 120), (240, 78))):
+                mote(img, px, py, (2, 1, 0)[k % 3], "dawn" if k % 2 else "chart")
+            for px, foot in ((168, 160), (202, 152), (238, 168), (272, 154), (302, 162)):
+                flat(img, oval(img, px, foot, 22, 5.6, 1.2, gaps=10, keep=0.45), FX["chart"][3])
+        out.append(img)
+    return out
+
+
+# Champ: strike --------------------------------------------------------------------------------------------
+
+
+ROLLING = dogs.ink("brindle", "teal", "canvas", "cyan", True) | {"Y": "#e08a2e", "W": "#fffaf0"}
+SKID = dogs.moved(dogs.CHAMP, 2, 1.4, mouth="pant", paws=((9, 30), (3, 29), (25, 30), (21, 30)), tail=((27, 13), (30, 10), (31, 5), (29, 2)), fur={"scarf": 4})
+PROUD = dogs.moved(dogs.CHAMP, 0, 0, mouth="pant", rump=(21, 19), tail=((25, 18), (29, 17), (31, 13), (30, 9)))
+PIN = """
+.....www....
+....wwwwv...
+....wwwwv...
+....wwwwv...
+....tttu....
+.....wwv....
+....tttu....
+....wwwv....
+...wwwwvv...
+..wwwwwwvv..
+..wwwwwwwv..
+.wwwwwwwwvv.
+.wwwwwwwwvv.
+.wwwwwwwwvv.
+.wwwwwwwwvv.
+.wwwwwwwwvv.
+..wwwwwwvv..
+..wwwwwwvv..
+...wwwwvv...
+...wwwvvv...
+"""
+PIN_INK = {"w": "#ffffff", "v": RAMPS["cyan"][3], "t": RAMPS["teal"][2], "u": RAMPS["teal"][1]}
+
+
+def pin(img: np.ndarray, x: float, y: float, turn: float = 0) -> None:
+    """A skittle made of light, with its foot at x, y; `turn` lets it fly."""
+    small = pixel.new(28, 28)
+    pixel.grid(small, 8, 4, PIN, PIN_INK)
+    if turn:
+        yy, xx = np.mgrid[0:28, 0:28]
+        dx, dy = xx - 13.5, yy - 13.5
+        c, s = steady.cos(math.radians(turn)), steady.sin(math.radians(turn))
+        sx, sy = np.floor(dx * c + dy * s + 14).astype(int), np.floor(-dx * s + dy * c + 14).astype(int)
+        good = (sx >= 0) & (sx < 28) & (sy >= 0) & (sy < 28)
+        new = pixel.new(28, 28)
+        new[good] = small[sy[good], sx[good]]
+        small = new
+    solid = small[..., 3] > 0
+    flat(small, pixel.grow(solid) & ~solid, RAMPS["teal"][0])
+    pixel.over(img, small, round(x) - 14, round(y) - 24)
+
+
+def ball_of_dog(img: np.ndarray, x: float, y: float, r: float, turn: float) -> None:
+    """Champ with his nose under his tail. Stripes, two ears, a white blaze and a scarf, all going round."""
+    coat, teal, white = RAMPS["brindle"], RAMPS["teal"], "#fffaf0"
+
+    def own(u: float, v: float) -> Point:
+        """From his own directions to the picture: his nose is at (-1, 0), his back goes round to the right."""
+        c, s = steady.cos(math.radians(turn)), steady.sin(math.radians(turn))
+        return x + (u * c - v * s) * r, y + (u * s + v * c) * r
+
+    whole = big_disc(x, y, r)
+    ears = pixel.poly(W, H, [own(-0.5, -0.8), own(-0.5, -1.34), own(-0.04, -0.98)]) | pixel.poly(W, H, [own(-0.1, -0.9), own(0.06, -1.36), own(0.36, -0.92)])
+    tail = strip([own(1.12 * steady.cos(t), 1.12 * steady.sin(t)) for t in along(0.4, 2.3, 12)], 2.6, 0.3)
+    body = whole | ears | tail
+    flat(img, pixel.grow(body) & ~body, coat[0])
+    flat(img, body, coat[3])
+    flat(img, whole & ~big_disc(x - r * 0.26, y - r * 0.3, r * 0.96), coat[2])
+    flat(img, ears | (tail & ~whole), coat[1])
+    for a in (-52, -24, 4, 32, 60, 88):  # brindle stripes, from the back to the belly
+        c, s = steady.cos(math.radians(a)), steady.sin(math.radians(a))
+        c2, s2 = steady.cos(math.radians(a - 16)), steady.sin(math.radians(a - 16))
+        flat(img, FIELD.limb_mask([own(0.98 * c, 0.98 * s), own(0.5 * c2, 0.5 * s2)], [3, 1]) & whole, coat[1])
+    face = FIELD.limb_mask([own(-0.86, -0.2), own(-0.42, -0.62)], [r * 0.5, r * 0.2])
+    flat(img, face & whole, white)
+    flat(img, FIELD.limb_mask([own(-0.7, 0.42), own(-0.2, 0.56)], [r * 0.34, r * 0.3]) & whole, white)  # a paw
+    scarf = FIELD.limb_mask([own(-0.62, 0.14), own(-0.16, 0.12), own(0.12, -0.24), own(0.14, -0.74)], [3.4, 5, 5.4, 4])
+    flat(img, pixel.grow(scarf) & whole & ~scarf, teal[0])
+    flat(img, scarf & whole, teal[2])
+    flat(img, scarf & whole & ~pixel.shift(scarf, 1, 1), teal[3])
+    nose = own(-0.98, -0.1)
+    flat(img, big_disc(nose[0], nose[1], 2.2), coat[0])
+    eye = own(-0.4, -0.34)
+    flat(img, big_disc(eye[0], eye[1], 1.3), coat[0])
+
+
+def big_puff(img: np.ndarray, x: float, y: float, r: float) -> None:
+    whole = big_disc(x - r * 0.8, y + r * 0.1, r * 0.7) | big_disc(x + r * 0.8, y + r * 0.16, r * 0.66) | big_disc(x, y - r * 0.3, r * 0.86)
+    whole &= DOWN < y + r * 0.7
+    dust = FX["dust"]
+    flat(img, pixel.grow(whole) & ~whole, dust[1])
+    flat(img, whole, dust[3])
+    flat(img, whole & ~pixel.shift(whole, -1, -2), dust[2])
+    flat(img, whole & ~pixel.shift(whole, 1, 1) & (DOWN < y), dust[4])
+
+
+def good_dog(img: np.ndarray, pose: dogs.Dog, x: float, y: float) -> None:
+    pixel.over(img, dogs.draw(pose, "champ", ROLLING), round(x) - 16, round(y) - dogs.GROUND)
+
+
+def knock(img: np.ndarray, x: float, y: float, r: float, turn: float) -> None:
+    """Where the ball meets something."""
+    mask = pixel.poly(W, H, [at(x, y, r * (1 if k % 2 == 0 else 0.45) * (0.78 if k % 4 == 2 else 1), turn + k * 20) for k in range(18)])
+    light(img, mask, "hit")
+
+
+def bowl_over() -> list[np.ndarray]:
+    """He runs, he tucks in his nose, and after that he is a ball. Nobody is hurt, everybody is lying down."""
+    out = []
+    ground = 166
+    alley = (174, 200, 228, 256, 284)
+    rolls = (326, 278, 226, 172)
+    for i in range(6):
+        img = field()
+        standing = [x for x in alley if i == 0 or (i < 4 and x < rolls[i] - 16)]
+        for x in standing:
+            pin(img, x, ground - 2 - (x // 28) % 2 * 6)
+        if i < 4:
+            x = rolls[i]
+            for k, y in enumerate((148, 156, 163)):  # the way he came, in three lines
+                light(img, beam((x + 14, y), (x + 60 + 14 * (k % 2) + 6 * i, y), 3 if k == 1 else 2, 0.2), "wind", rim=k == 1, heart=1)
+            for k in range(3):
+                big_puff(img, x + 26 + k * 21, ground + 1 - k % 2 * 2, 6.4 - k * 1.4)
+            if i:
+                knock(img, x - 16, 142, 29, 12 * i)
+            ball_of_dog(img, x, ground - 17 - (3 if i % 2 else 0), 17, (0, -100, -200, -310)[i])
+        # pins that are on their way somewhere else: x, y, turn
+        flying = {1: ((296, 118, 40), (270, 104, -30)), 2: ((302, 92, 130), (262, 84, -100), (240, 110, 50), (206, 116, -38)),
+                  3: ((268, 72, 210), (238, 74, -170), (206, 88, 100), (180, 104, 40), (150, 118, -50)),
+                  4: ((290, 150, 86), (246, 112, -230), (212, 98, 170), (176, 92, 110), (142, 116, -96)),
+                  5: ((288, 170, 92), (250, 168, -88), (212, 172, 84), (178, 170, -94))}
+        for x, y, turn in flying.get(i, ()):
+            pin(img, x, y, turn)
+        if i == 4:
+            for k, (x, r) in enumerate(((168, 5), (152, 7), (136, 5), (186, 3.6))):
+                big_puff(img, x, ground, r)
+            good_dog(img, SKID, 126, ground)
+            for y in (158, 164):
+                light(img, beam((146, y), (196, y), 2.4, 0.2), "wind", rim=False, heart=1)
+        if i == 5:
+            good_dog(img, PROUD, 126, ground)
+            pin(img, 154, ground - 1, 16)  # one of them has not decided yet
+            for x, y, size in ((104, 134, 2), (146, 128, 3), (120, 122, 1), (158, 140, 1)):
+                mote(img, x, y, size, "light")
+        out.append(img)
+    return out
+
+
 EFFECTS = {
+    "dawn_ward": dawn_ward, "null_decree": null_decree, "dawn_array": dawn_array, "bowl_over": bowl_over,
     "avalanche_slam": avalanche_slam, "harpoon_drag": harpoon_drag, "static_wall": static_wall, "core_starlight": core_starlight,
     "cleansing_rain": cleansing_rain, "princes_vow": princes_vow, "borrowed_minute": borrowed_minute,
 }
