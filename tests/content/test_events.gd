@@ -5,6 +5,8 @@ extends TestCase
 const MapText := preload("res://tools/maps/map_text.gd")
 const HOME: Array = ["b01", "b02", "b03", "b04", "b05"]
 const SAILING: Array = ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08"]
+const TOWER: Array = SAILING + ["b09", "b10"]
+const VAULT: Array = ["supper", "jen_is_packing", "jen_packed", "siphon_crownhaven"]
 ## The states of the story as finished beats, quest steps and used things.
 const MOMENTS: Array[Dictionary] = [
 	{"name": "before the Static", "beats": []},
@@ -44,9 +46,29 @@ const MOMENTS: Array[Dictionary] = [
 	{"name": "after b10, all quests", "beats": SAILING + ["b09", "b10"], "used": ["supper"],
 			"quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5, "sq_great_canopy_race": 4,
 			"sq_clockwork_parrot_chorus": 5, "sq_dino_sitting_duty": 5}},
+	{"name": "in the harbor of Kingsreach", "beats": TOWER, "used": ["supper"], "dials": {"ship_at": 4}},
+	{"name": "Levi and Jen have joined", "beats": TOWER, "flags": ["crownhaven_reached", "levi_joined", "jen_joined"],
+			"used": ["supper"], "dials": {"ship_at": 4}},
+	{"name": "after b11", "beats": TOWER + ["b11"], "used": ["supper", "jen_is_packing", "jen_packed"], "dials": {"ship_at": 4}},
+	{"name": "after b12", "beats": TOWER + ["b11", "b12"], "used": VAULT, "dials": {"ship_at": 4}},
+	{"name": "the King has whispered", "beats": TOWER + ["b11", "b12"], "used": VAULT, "dials": {"ship_at": 4},
+			"quests": {"sq_kings_lost_shanty": 1, "sq_rogue_blueprint": 1}},
+	{"name": "the archive is open", "beats": TOWER + ["b11", "b12"], "used": VAULT, "dials": {"ship_at": 4},
+			"quests": {"sq_kings_lost_shanty": 2, "sq_rogue_blueprint": 3}},
+	{"name": "water again in High Ceiba", "beats": TOWER + ["b11", "b12"], "used": VAULT, "dials": {"ship_at": 3},
+			"quests": {"sq_kings_lost_shanty": 5, "sq_rogue_blueprint": 5, "sq_tangled_aqueduct": 4}},
+	{"name": "the night of the red lantern", "beats": TOWER + ["b11", "b12"], "used": VAULT + ["red_lantern"],
+			"dials": {"ship_at": 4}},
+	{"name": "after b13", "beats": TOWER + ["b11", "b12", "b13"], "used": VAULT + ["red_lantern"], "dials": {"ship_at": 4}},
+	{"name": "after b13, all quests", "beats": TOWER + ["b11", "b12", "b13"], "used": VAULT + ["red_lantern"],
+			"dials": {"ship_at": 4}, "quests": {"sq_runaway_shell_bots": 5, "sq_missing_bone_cracker": 5,
+			"sq_great_canopy_race": 4, "sq_clockwork_parrot_chorus": 5, "sq_dino_sitting_duty": 5,
+			"sq_kings_lost_shanty": 5, "sq_rogue_blueprint": 5, "sq_tangled_aqueduct": 5}},
 ]
 
 var _known: Dictionary[String, Array] = {}
+## The books stay open: a file that nobody holds would be read again for every person.
+var _open: Dictionary[String, EventBook] = {}
 
 
 func test_everything_named_exists() -> void:
@@ -251,6 +273,8 @@ func _live(moment: Dictionary) -> void:
 			GameSession.party.join(who)
 		for flag: String in Content.beat(beat).sets:
 			GameSession.set_flag(flag)
+	for flag: String in moment.get("flags", []):
+		GameSession.set_flag(flag)
 	for name: String in moment.get("used", []):
 		GameSession.used[name] = true
 	for dial: String in moment.get("dials", {}):
@@ -264,7 +288,10 @@ func _live(moment: Dictionary) -> void:
 
 ## The events that a map can play.
 func _book(map: String) -> EventBook:
-	return load("res://events/%s.tres" % WorldScreen.book_of(map)) as EventBook
+	var file := "res://events/%s.tres" % WorldScreen.book_of(map)
+	if not _open.has(file):
+		_open[file] = load(file) as EventBook
+	return _open[file]
 
 
 func _books() -> Array[EventBook]:

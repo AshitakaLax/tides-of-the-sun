@@ -260,6 +260,11 @@ func tangled_aqueduct() -> void:
 
 ## b13: Corin alone, and then Jen.
 func the_red_lantern() -> void:
+	await to_bed()
+	await through_the_night()
+
+
+func to_bed() -> void:
 	await player.enter("to_city")
 	await player.enter("to_causeway")
 	await player.enter("to_glasswater")
@@ -267,6 +272,9 @@ func the_red_lantern() -> void:
 	await player.use("npc_osei")
 	test.equal(GameSession.party.active().size(), 1, "Corin is alone")
 	test.equal(player.world.map.id, "map_glasswater", "it is night in Glasswater")
+
+
+func through_the_night() -> void:
 	if everything:
 		for who: String in ["npc_osei-2", "npc_unit_nine-2", "npc_vesper_lin-2", "npc_dean_abernathy-2", "npc_pim_hartley-2", "villager_s-2"]:
 			await player.use(who)
