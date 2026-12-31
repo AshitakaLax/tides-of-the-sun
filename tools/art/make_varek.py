@@ -25,9 +25,9 @@ for shade in (STUBBLE, STUBBLE_DARK, SCAR):
     palette.LINE_OF.setdefault(pixel.rgb(shade), SKIN[0])
 # abc skin, def* hair, ghij coat, lmn lining, opqQ gold, stuU plate, vwx leather, kKB blade, yzZ the red light, P patch, X eye
 INK = palette.keys(**{"Aabc": "varek_skin", "Ddef*": "varek_hair", "Gghij": "varek_coat", "Llmn": "varek_lining", "OopqQ": "varek_gold",
-                      "SstuU": "varek_plate", "Vvwx": "varek_patch", "NkKBC": "varek_blade"}) | dict(zip("YyzZ", RED[1:])) | {
+                      "SstuU": "varek_plate", "Vvwx": "varek_patch", "NkKB": "varek_blade"}) | dict(zip("YyzZ", RED[1:])) | {
     "P": R["varek_patch"][1], "r": R["varek_patch"][3], "X": "#1f1720", "W": "#c3d3dc", "1": SCAR, "2": STUBBLE, "3": STUBBLE_DARK, "M": "#7d463c",
-    "T": R["varek_coat"][1], "5": R["varek_red"][2], "6": R["varek_red"][1]}  # 56 the crystal in the hilt, unlit
+    "T": R["varek_coat"][1], "C": "#ffe4d2", "5": R["varek_red"][2], "6": R["varek_red"][1]}  # C the face of the watch, 56 the crystal in the hilt, unlit
 S = Stage(W, H, INK, (0, 0))
 
 

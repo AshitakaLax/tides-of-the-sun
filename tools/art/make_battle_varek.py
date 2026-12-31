@@ -23,7 +23,7 @@ W, H = 48, 64
 GROUND = 62
 RAMP = palette.RAMPS
 RED, GOLD, PLATE, STEEL, COAT = make_varek.RED, make_varek.GOLD, RAMP["varek_plate"], RAMP["varek_blade"], RAMP["varek_coat"]
-INK = make_varek.INK | {"I": "#8fb0c6", "K": "#5a2f2b", "C": "#ffe4d2"}
+INK = make_varek.INK | {"I": "#8fb0c6", "K": "#5a2f2b"}
 F = Rig(W, H)
 Spots = list[tuple[float, float, str]]
 
