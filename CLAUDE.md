@@ -30,7 +30,7 @@ godot --headless --path . --script res://tests/run_tests.gd -- --dir=self_check 
 godot --headless --path . --script res://tests/run_tests.gd -- --only=battles --report  # simulator table
 tools/shot.sh title 2400x1080 /tmp/title.png                            # screenshot (needs xvfb-run)
 tools/shot.sh scene 1280x720 /tmp/b04.png --event=b04_guardian --lines=9 --map=map_sea_cave_well --at=11,13 --beats=b01,b02,b03
-                                                                        # also: map, battle, menu, shop, save, chart, race. See screenshot.gd
+                                                                        # also: map, battle, menu, shop, save, chart, race, ride, sky. See screenshot.gd
 
 python tools/data/extract.py                                            # documents to content.json
 godot --headless --path . --script res://tools/data/build_resources.gd  # content.json to data/
@@ -74,6 +74,9 @@ works in the project: `tools/export/smoke.gd` plays the exported game, and its h
   temporary file, then replace. Every milestone loads the saves of earlier ones.
 - **Events:** files are read in order of name, and the first event that fits plays. With `camera COL ROW`
   people must stand in rows ROW-6 to ROW-1, or the dialogue box hides them. Photograph every scene.
+- **Who is there:** `gather` ends a scene, `bench X` leaves somebody behind who is still with us, `here` before a step
+  skips it without that person. After `corin_left` no scene may move him or let him speak. On a lever `on look` plays
+  before it turns and `on use` after. A place to leave a ship needs a gangway that leads back: play the way.
 - **Words:** a key item needs `key.<id>` and a quest step `goal.<quest>.<step>` in `text/ui.po`.
 - **Data:** never retype a design number. Prose a script cannot parse becomes a hand-written
   resource that names its document. Maps are text grids in `tools/maps/`.
