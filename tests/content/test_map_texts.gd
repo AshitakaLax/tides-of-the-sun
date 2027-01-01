@@ -547,10 +547,10 @@ func _with_every_dial(map: MapText, start: Vector2i) -> Dictionary[Vector2i, boo
 	while not open.is_empty():
 		var now: Array = open.pop_back()
 		GameSession.dials = now[1]
-		var here := map.reach([now[0]] as Array[Vector2i], _there, GameSession.dials)
 		var seen: Dictionary = known.get_or_add(str(GameSession.dials), {})
 		if seen.has(now[0]):
 			continue
+		var here := map.reach([now[0]] as Array[Vector2i], _there, GameSession.dials)
 		seen.merge(here)
 		out.merge(here)
 		for lever: Dictionary in map.of_kind("lever"):

@@ -125,7 +125,14 @@ on look map_driftlight second_rope
 
 event dock_gangway
 on look map_driftlight_long_dock gangway
-  say - - *The gangplank gives a little. "BOW FROM THE SHORE," somebody has written on it in chalk, and an arrow.*
+  ask - - *The gangplank gives a little. "BOW FROM THE SHORE," somebody has written on it in chalk, and an arrow.*
+  option aboard Go aboard
+  option stay Stay ashore
+  label aboard
+  sound step_wood
+  goto map_windrunner_deck from_berth
+  end
+  label stay
 
 event dock_sign
 on look map_driftlight_long_dock dock_sign

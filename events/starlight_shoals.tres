@@ -623,7 +623,7 @@ steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_rope
 script = ExtResource("2")
 id = "dock_gangway"
 on = "look map_driftlight_long_dock gangway"
-steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "dock_gangway.1")])
+steps = Array[PackedStringArray]([PackedStringArray("ask", "-", "-", "dock_gangway.1"), PackedStringArray("option", "aboard", "dock_gangway.2"), PackedStringArray("option", "stay", "dock_gangway.3"), PackedStringArray("label", "aboard"), PackedStringArray("sound", "step_wood"), PackedStringArray("goto", "map_windrunner_deck", "from_berth"), PackedStringArray("end"), PackedStringArray("label", "stay")])
 
 [sub_resource type="Resource" id="100"]
 script = ExtResource("2")

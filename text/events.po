@@ -10036,6 +10036,12 @@ msgstr "*There is a second rope around every raft now. They have tied them tonig
 msgid "dock_gangway.1"
 msgstr "*The gangplank gives a little. \"BOW FROM THE SHORE,\" somebody has written on it in chalk, and an arrow.*"
 
+msgid "dock_gangway.2"
+msgstr "Go aboard"
+
+msgid "dock_gangway.3"
+msgstr "Stay ashore"
+
 msgid "dock_sign.1"
 msgstr "*\"LONG DOCK. BUILT TOWARD THE MOUNTAIN, SO THAT IT KNOWS WE ARE HERE.\"*"
 

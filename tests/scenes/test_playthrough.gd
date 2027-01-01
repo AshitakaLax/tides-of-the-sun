@@ -3,7 +3,7 @@ extends TestCase
 ## optional quest, once with every one of them.
 
 ## The level everybody has at least reached by the end of a beat.
-const FIRST_LEVELS: Dictionary[String, int] = {"b05": 3, "b08": 6, "b10": 14, "b13": 19}
+const FIRST_LEVELS: Dictionary[String, int] = {"b05": 3, "b08": 6, "b10": 14, "b13": 19, "b16": 23}
 ## What makes friends of each enemy of Mistwood Isle, by a part of Kate's question.
 const GREETINGS: Dictionary[String, int] = {"They're only grumpy": 0, "Hello, big garden": 1, "keep time for the whole": 0,
 	"still a cable": 1, "hold the door for people": 0}
@@ -29,6 +29,9 @@ func test_the_story_without_quests() -> void:
 	player = await _check_save(player)
 	await CrownhavenRoute.new(self, player, false).play()
 	_check_end(player, "b13", 40)
+	player = await _check_save(player)
+	await ShoalsRoute.new(self, player, false).play()
+	_check_end(player, "b16", 50)
 	await _check_save(player)
 
 
@@ -72,6 +75,10 @@ func test_the_story_with_every_quest() -> void:
 	_check_everything_seen(player, "mistwood_isle", [])
 	# The purse that Corin left lies there until b14.
 	_check_everything_seen(player, "crownhaven_atoll", ["ch_gw_03"])
+	await ShoalsRoute.new(self, player, true).play()
+	_check_end(player, "b16", 88)
+	for island: String in ["crownhaven_atoll", "starlight_shoals"]:
+		_check_everything_seen(player, island, [])
 
 
 ## Saves that milestone 1 wrote, in the middle of Verbena Cay and after its end, with and without
@@ -190,8 +197,7 @@ func test_saves_from_milestone_4_go_on() -> void:
 		if slot == "slot_1":
 			await CrownhavenRoute.new(self, player, false).through_the_night()
 		else:
-			await player.enter("out")
-			equal(player.world.map.id, "map_glasswater", slot + " walks on")
+			await ShoalsRoute.new(self, player, slot == "slot_3").play()
 		equal(player.problems, PackedStringArray(), slot)
 		player.queue_free()
 		await tree.process_frame
@@ -739,6 +745,9 @@ func _check_end(player: ScriptedPlayer, beat: String, hope: int) -> void:
 	for problem: String in player.problems:
 		check(false, problem)
 	for who: String in Content.beat(beat).party:
+		if who == "corin" and GameSession.has_flag("corin_left"):
+			check(not GameSession.party.has(who), "corin has gone")
+			continue
 		check(GameSession.party.has(who), who + " is in the party")
 		if not GameSession.party.has(who):
 			continue

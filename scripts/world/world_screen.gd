@@ -630,13 +630,15 @@ static func next_value(value: int, top: int, way: String) -> int:
 	return (value + 1) % (top + 1)
 
 
-## A lever may have a scene of its own, which plays first and may turn the dial itself.
+## A lever may have a scene of its own, which plays first and may turn the dial itself (`on look`), and
+## another one for what has changed (`on use`).
 func _use_lever(thing: MapThing) -> void:
 	lock()
 	var before: int = GameSession.dials.get(thing.words["dial"], 0)
 	await play_event("look %s %s" % [map.id, thing.id])
 	if GameSession.dials.get(thing.words["dial"], 0) == before:
 		await turn(thing.words["dial"], next_value(before, thing.numbers["top"], thing.words["way"]))
+	await play_event("use %s %s" % [map.id, thing.id])
 	unlock()
 
 
