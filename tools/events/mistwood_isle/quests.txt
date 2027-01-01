@@ -348,7 +348,7 @@ if quest:sq_messages_in_neon_bottles=3
   say npc_mattie_plum - Is his knee still wrong?
   say ellie bright_smile Twice in sixty years.
   wait 0.8
-  say npc_mattie_plum - Well. *(She dries her eyes on a leaf.)* You tell him yes. Tell him that I'll be on the boat on Tuesday, and that I'm not marrying anybody before I've *tasted* something that he's cooked. And tell him that I want the chair by the window.
+  say npc_mattie_plum - Well. *(She dries her eyes on a leaf.)* You tell him yes. Tell him that I'll be on the boat on Tuesday. And I'm not marrying anybody before I've *tasted* his cooking. And tell him that I want the chair by the window.
   use mattie_yes
   quest sq_messages_in_neon_bottles 4
   say - - *Champ looks satisfied, and picks up the last bottle. It smells of tar.*

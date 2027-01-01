@@ -94,6 +94,18 @@ msgstr "Researcher"
 msgid "speaker.villager_s"
 msgstr "Tinkerer"
 
+msgid "speaker.villager_t"
+msgstr "Raft-dweller"
+
+msgid "speaker.villager_u"
+msgstr "Raft child"
+
+msgid "speaker.villager_v"
+msgstr "Rigger"
+
+msgid "speaker.villager_w"
+msgstr "Market keeper"
+
 msgid "speaker.raptor_mother"
 msgstr "Mother"
 

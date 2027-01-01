@@ -986,3 +986,24 @@ glows = true
 frames = 4
 states = PackedStringArray()
 corner = Vector2(64, 2208)
+
+[node name="wind_chimes" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(72, 64)
+script = ExtResource("4")
+id = "wind_chimes"
+kind = "hum"
+area = Rect2i(4, 3, 1, 1)
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "wind_chimes",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 6,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()

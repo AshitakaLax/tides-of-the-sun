@@ -1,0 +1,456 @@
+// b16: Lantern Night. The festival, the name on the lantern, and the red night on the Long Dock.
+// dials: my_name 1 Mother and Father, 2 Gran, 3 nobody yet; red_lanterns 1 to 5 from the south; iron_vow 1 far, 2 near.
+// Nobody restrains Corin and nobody pushes him. He walks eleven steps. Whoever counts them will know.
+
+event b16_isaura
+on talk isaura
+if core_starlight_lent,!corin_left
+  say isaura - There's a brush for each of you on the long table. One name. Not your own. Somebody whom you'd like to see come home.
+  if used:isaura_blank done
+  use isaura_blank
+  say kate neutral What if they're only late?
+  say isaura - Then they'll have a light to be late by.
+  label done
+
+event b16_names
+on look map_lantern_house name_table
+if core_starlight_lent,!corin_left
+  ask - - *Nine lanterns, nine brushes, and a pot of ink. When the names are written, Lantern Night begins.*
+  option write Write a name
+  option wait Look around a little longer
+  label wait
+  end
+  label write
+  title b16
+  fade out 0.8
+  hide corin
+  place isaura 12 6 down
+  place ellie 11 10 up
+  place caelen 13 10 up
+  place tessa 9 9 right
+  place kate 10 10 up
+  place levi 14 9 left
+  place jen 14 10 left
+  place champ 8 11 right
+  place sophie 15 11 left
+  camera 12 12 0.1
+  fade in 0.8
+  say isaura - Take your time. It's paper. It's more patient than people are.
+  say tessa determined *P, a, p, a.* There. He's a bit late, that's all. It's got a stamp on it, so it's *official*.
+  say kate thoughtful I've put Harold.
+  say levi neutral The *tree?* He hasn't gone anywhere.
+  say kate neutral No. So he'll be easy.
+  say - - *Champ and Sophie have each put a paw on a lantern. Nobody can say whose names those are. They both look very sure.*
+  wait 0.6
+  say - - *Levi has been holding his brush in the air for quite a while.*
+  say levi sincere Does it have to be somebody whom one *likes?*
+  say isaura - No. Only somebody who's out there.
+  wait 0.8
+  say levi sincere It's for my father, really. He'd want to have it written down somewhere. *He writes it, very small, and folds the paper over.*
+  say jen neutral *Jen has seen it. She moves her lantern up beside his, and says nothing.*
+  wait 0.6
+  say - - *Caelen writes his at once, and blows on the ink. He turns it round, so that nobody has to ask.* Corin*, it says.*
+  say tessa neutral He's only down at the *ship*.
+  say caelen gentle_smile I know. I thought that he'd like to have one, too.
+  wait 0.8
+  ask ellie neutral *Ellie dips her brush. The paper is very white.*
+  option parents Mother and Father
+  option gran Gran
+  option nobody Nobody. Not yet
+  label parents
+  turn my_name 1
+  say ellie neutral *"Maren and Tomas," writes Ellie. Then she adds: "It's all right if you stop to draw something. Only don't stop too long."*
+  jump written
+  label gran
+  turn my_name 2
+  say ellie neutral *"Gran," writes Ellie.* She isn't lost. But she's got a light in the window for *us*, every night. And nobody ever lights one for her.
+  jump written
+  label nobody
+  turn my_name 3
+  say ellie worried *The brush stops just above the paper.* If I write it down, then they're... then it's a *list*. Can I leave it for now?
+  say isaura - Of course you can. Leave the paper empty. It'll go up just as well, and it'll keep you a place.
+  label written
+  use name_written
+  wait 0.6
+  say isaura - So. Out with you. Mind the tern.
+  fade out 1.0
+  goto map_driftlight from_lantern_house dark
+  call b16_lanterns
+
+event b16_lanterns
+on call
+  place isaura-2 27 30 down
+  place npc_nan_pelican-2 24 30 down
+  place villager_t-9 32 30 down
+  place villager_u-9 31 32 up
+  place ellie 27 32 up
+  place caelen 28 31 up
+  place tessa 25 31 up
+  place kate 26 31 up
+  place levi 29 30 left
+  place jen 30 31 left
+  place champ 24 32 up
+  place sophie 29 32 up
+  camera 27 34 0.1
+  music mus_lantern_night
+  fade in 1.2
+  say - - *Everybody in Driftlight is standing around the Eye. For the first time in anybody's memory the Quartet has begun together.*
+  sound candle
+  say isaura - The first one's for whoever nobody knows to miss.
+  say - - *She lets go of it. It stands in the air for a moment, as if it wanted to be quite sure. Then it goes up.*
+  say isaura - And now yours.
+  fade out 0.8
+  picture lantern_night
+  fade in 1.6
+  wait 2.0
+  say - - *There are hundreds of them. They go up as slowly as breathing, gold and pink and blue, and every one goes up a second time in the water.*
+  if dial:my_name=1 parents
+  if dial:my_name=2 gran
+  say ellie neutral Mine's the empty one. Look. It's keeping up.
+  jump seen
+  label parents
+  say ellie joyful_tears There they go. They're *together*. They've got tangled up.
+  jump seen
+  label gran
+  say ellie bright_smile That one's Gran. It's going up perfectly straight.
+  label seen
+  wait 0.8
+  say tessa teary Go *on*, Papa. That way! *That* way!
+  say levi sincere *Levi sings it so quietly that only Jen can hear. It is wide, and it is blue, and it scans.*
+  wait 1.6
+  fade out 0.8
+  picture -
+  fade in 0.8
+  say npc_nan_pelican-2 - I never knew what she was called. The woman who said "Got you." So I've put "You". She'll know.
+  wait 0.6
+  place caelen 28 31 left
+  say caelen neutral There's honey cake left. I said two pieces. I'll just take it down to him, before...
+  cut_music 116.4 119.6 1.2
+  wait 1.4
+  say - - *The waltz stops in the middle of a bar. It does not stop the way musicians stop. It stops the way a clock does.*
+  turn red_lanterns 1
+  sound red_lantern
+  wait 1.0
+  say villager_u-9 - Isaura? That one's gone a funny color.
+  turn red_lanterns 2
+  sound red_lantern
+  wait 1.0
+  turn red_lanterns 3
+  sound red_lantern
+  wait 0.8
+  say - - *They turn one after the other, from the south, as if somebody were coming along and touching each of them with a finger.*
+  turn red_lanterns 4
+  sound red_lantern
+  wait 0.8
+  picture lantern_night_red
+  wait 1.6
+  say - - *Overhead it is the same. Not one of them falls. They only stop going up.*
+  picture -
+  turn red_lanterns 5
+  sound red_lantern
+  wait 1.0
+  say kate fierce Who did that? Who's *doing* that?
+  say jen regretful Look at the water.
+  say - - *There is not a wave on it. There is not a ripple. It lies there like something that has been told to.*
+  say ellie determined The ship. *Corin's* down there.
+  fade out 0.8
+  goto map_driftlight_long_dock from_village dark
+  call b16_dock
+
+// ----- The Iron Vow -------------------------------------------------------------------------
+
+event b16_dock
+on call
+  turn red_lanterns 5
+  turn iron_vow 1
+  place ellie 3 34 down
+  place champ 2 35 down
+  place sophie 4 35 down
+  place caelen 4 33 down
+  place tessa 2 33 down
+  place kate 1 34 down
+  place levi 5 34 down
+  place jen 5 32 down
+  place isaura-2 2 31 down
+  place npc_nan_pelican-2 3 31 down
+  place villager_t-9 4 31 down
+  place npc_fitch-2 1 31 down
+  camera 3 38 0.1
+  music -
+  fade in 1.0
+  wait 0.6
+  say - - *Something slides out of the dark on the other side of the dock. It has no lights but one, and it makes no sound at all.*
+  fade out 0.6
+  turn iron_vow 2
+  fade in 0.6
+  shake 0.6
+  say tessa determined It's *enormous*.
+  say levi angry The *Iron Vow*. There's a picture of her in the harbor office, with "Do Not" under it.
+  say - - *Her sailors are standing along the rail, all at the same distance from each other. Not one of them turns his head.*
+  sound door
+  wait 1.0
+  music mus_theme_varek
+  place varek 3 43 up
+  walk varek 3 37 34
+  say - - *One man comes along the dock. He is alone. He walks like somebody who has never in his life been in anybody's way.*
+  wait 0.6
+  say varek neutral_stern Good evening. My name is Varek. I was a captain once, in Crownhaven. I shall not keep you long. You have a festival.
+  say - - *He has taken off his hat. He looks up at the lanterns, for as long as it takes to read a few of them.*
+  say varek neutral_stern They all have names on them. Somebody's son. Somebody's boat. You send them up. You go home, and you lay a plate for a person who is not coming. Next year you do it again.
+  wait 0.8
+  say varek neutral_stern I can end that.
+  say varek neutral_stern No more storms that people sail into. No more fear. No more mistakes. No more empty chairs. All I ask you to give up is the choosing.
+  wait 1.6
+  say - - *He has not raised his voice. He has said it to everybody, all the way back to the last raft, as one offers somebody a seat.*
+  say villager_t-9 - ...My Edda went out on a *calm* day.
+  say - - *He does not say it to anyone. He is looking at the boards. On the rafts behind him there are others who are looking at the boards.*
+  wait 1.0
+  say ellie worried They wouldn't come home, though. Would they?
+  look varek ellie
+  say ellie determined They'd still be gone. We'd only stop *missing* them.
+  wait 1.0
+  say varek listening Yes. That is what it would take.
+  wait 0.8
+  walk caelen 4 34 50
+  say caelen neutral If somebody falls in, here, somebody else goes in after them. Nobody tells them to. I don't think you can order that, sir. I think that you can only... leave it alone, so that it can happen.
+  say varek neutral_stern And then there are two in the water.
+  wait 1.2
+  say isaura-2 - We light them for people we can't see, Admiral. You may have one, if you'd like one. I've paper left. You can't have all of them.
+  say kate fierce And you can't have *us!*
+  say tessa determined *No.* That's a no! From everybody! In *writing*, if you like!
+  wait 0.8
+  walk levi 5 35 60
+  say levi angry My father was your *friend*. He still can't get past it. He sits there, and he...
+  look varek levi
+  say varek neutral_stern You have your father's chin. I hope that you did not get his judgment.
+  say levi angry *RAAAH!*
+  music -
+  walk levi 4 36 190
+  sound varek_null
+  shake 0.4
+  walk levi 5 35 200
+  say - - *Nobody has touched him. The hammer has become too heavy. It is the first time in his life that anything has been too heavy for him.*
+  say levi speechless I can't... It won't come *up*.
+  say varek neutral_stern Be still.
+  battle scripted_varek_first_meeting safe
+  fade out 0.2
+  place varek 3 37 up
+  place ellie 3 34 down
+  place champ 2 35 down
+  place sophie 5 35 down
+  place caelen 4 33 down
+  place tessa 2 33 down
+  place kate 1 34 down
+  place levi 5 34 down
+  place jen 5 32 down
+  camera 3 38 0.1
+  fade in 0.8
+  say varek neutral_stern That is enough.
+  say - - *He lowers the harpoon and takes one step back. He is not out of breath. He might have been showing them a door.*
+  say varek neutral_stern I did not come here to hurt anyone. I came to ask.
+  wait 0.8
+  act varek check_watch 1.2
+  say - - *He opens a watch, looks at it, and shuts it again. It does not tick.*
+  wait 0.6
+  say - - *Then he sees what is hanging around Ellie's neck. For the first time something moves in his face.*
+  say varek listening So it is a compass. A child's compass. ...I have had it copied twice, from drawings. Neither of the copies ever turned.
+  say varek listening May I have it?
+  wait 1.0
+  say varek listening Please.
+  wait 1.2
+  say ellie determined No.
+  say - - *He nods. He does not reach for it. He waits a little, in case there is more to come.*
+  wait 0.8
+  say tessa determined Why don't you just *take* it, then? You take everything else!
+  say varek neutral_stern It has to be given. So did the others. Why do you think my ships let you pass?
+  wait 1.6
+  say - - *Nobody says anything. One can almost hear Jen thinking. It is a terrible sound.*
+  say jen regretful ...The skiff. The toll. The reef. We never once had to fight a *ship*.
+  say varek neutral_stern I had iron, and I had eight months, and nobody would lend me so much as a lamp. You came in a skiff, and you mended their doors. They gave you everything they had.
+  say varek neutral_stern There is an engine under Mount Ignis that was built to steer the sea. With five cores it will steer everybody who sails on it. One will. One order. I shall say it once, and after that nobody will be lost ever again.
+  wait 0.8
+  say varek neutral_stern You have been very kind to people. I was counting on it.
+  wait 1.0
+  look varek down
+  camera 3 42 1.8
+  say - - *He turns around, toward the edge of the light.*
+  place corin 4 48 up
+  camera 3 49 1.6
+  wait 0.8
+  say - - *Somebody is standing there. Nobody can say for how long. Five small lights are shining up into his face.*
+  wait 1.0
+  say tessa huge_grin *CORIN!* You've *got* it! Quick, get back on the ship, get her *out*, we'll...
+  wait 1.0
+  say - - *He does not get back on the ship.*
+  say varek neutral_stern Corin.
+  wait 1.0
+  say ellie worried He knows your name.
+  wait 0.8
+  say corin guarded I told him. I told him all of it. Where we were. What we'd got. For *money*, at first. I didn't even know who it was for.
+  say tessa pouting No, you didn't.
+  say corin guarded Tess...
+  say tessa pouting You *didn't!* You're only *saying* that!
+  wait 1.0
+  say kate neutral Did he make you?
+  say corin neutral He asked me if I was angry.
+  wait 1.0
+  say corin neutral That's all. Everybody always told me that I must be proud. He was the only one who ever asked.
+  wait 1.4
+  walk ellie 3 35 50
+  camera 3 44 1.4
+  box top
+  say ellie determined You can't take his hand. You're Kindled. He can't make you.
+  wait 1.2
+  say corin guarded No.
+  wait 0.8
+  say corin guarded He can't.
+  wait 1.4
+  box bottom
+  call b16_eleven
+
+// Eleven steps, one at a time.
+event b16_eleven
+on call
+  camera 3 44 1.4
+  walk corin 4 47 34
+  sound step_wood
+  wait 0.35
+  walk corin 4 46 34
+  sound step_wood
+  wait 0.35
+  walk corin 4 45 34
+  sound step_wood
+  wait 0.35
+  walk corin 4 44 34
+  sound step_wood
+  wait 0.35
+  walk corin 4 43 34
+  sound step_wood
+  wait 0.6
+  with camera 3 38 5.0
+  walk corin 4 42 34
+  sound step_wood
+  wait 0.35
+  walk corin 4 41 34
+  sound step_wood
+  wait 0.35
+  walk corin 4 40 34
+  sound step_wood
+  wait 0.6
+  walk corin 4 39 30
+  sound step_wood
+  wait 0.5
+  walk corin 4 38 26
+  sound step_wood
+  wait 0.8
+  walk corin 4 37 20
+  sound step_wood
+  wait 0.35
+  wait 1.4
+  say - - *Nobody holds on to him, and nobody pushes him. There would have been time.*
+  look varek right
+  look corin left
+  act varek hold_out_hand 1.4
+  act corin take_vareks_hand 2.4
+  take core_relay
+  wait 0.8
+  say - - *He puts the relay into an iron glove. It is still shining. It cannot tell the difference, because there is none. It has been given.*
+  wait 0.8
+  sound relay
+  say - - *At the end of the dock five lights go down together aboard the* Windrunner*, like five people who have to sit.*
+  look varek up
+  look corin up
+  wait 1.0
+  say corin cold_smile People are too messy to rule themselves, Ellie. They go back into the water. Every time.
+  wait 1.6
+  say - - *The smile is cold. He has borrowed it. It does not hold for long.*
+  wait 0.8
+  say champ worried *A sound comes out of Champ that nobody has ever heard him make. He is growling. He does it once. Then he looks around, to see who that was, and whines.*
+  walk sophie 4 36 40
+  look sophie down
+  say sophie stern *Sophie walks between the two of them and sits down. She does not growl. She only sits there, and she is very large.*
+  wait 0.8
+  say caelen pained *Caelen has a plate in his hand. There are two pieces of honey cake on it.*
+  wait 1.2
+  say levi speechless But we were going to go *fishing*. Tomorrow. He'd said.
+  say jen regretful *Jen is looking at the ring. She knows every wire in it. He had held one of them for her, for an hour, and it had not shaken.*
+  wait 0.6
+  look varek up
+  say varek neutral_stern Go home. Shut your doors. It will not hurt.
+  say - - *His eye goes from one of them to the next, and stops at the smallest, who comes up to his belt. He looks away.*
+  wait 0.6
+  walk varek 3 39 40
+  look varek down
+  look corin down
+  walk varek 3 43 40
+  with walk varek 3 46 40
+  walk corin 4 46 40
+  say tessa teary *COME BACK HERE!* You've got a *BUNK!* It's on the LIST! I *STAMPED* it! CORIN!
+  sound static_wall
+  effect static_wall 3 42
+  shake 1.0
+  hide varek
+  hide corin
+  leave corin
+  say tessa teary CORIN! You've got to... You *have* to... *CORIN!*
+  walk kate 3 37 60
+  say - - *A wall of red has gone up across the dock. There are only two shapes behind it. Then there are none.*
+  act kate arms_up_cheer 1.6
+  say kate teary *Kate waves. She does it with her whole arm, so that it can be seen from far away. Nobody else is going to.*
+  wait 1.0
+  fade out 1.4
+  turn iron_vow 1
+  wait 0.6
+  fade in 1.0
+  wait 1.0
+  fade out 1.2
+  turn iron_vow 0
+  beat b16
+  turn red_lanterns 0
+  goto map_driftlight_long_dock from_village dark
+  call b16_after
+
+event b16_after
+on call
+  place ellie 3 35 down
+  place caelen 4 34 down
+  place tessa 2 37 down
+  place kate 2 34 down
+  place levi 5 33 down
+  place jen 5 35 left
+  place champ 3 36 down
+  place sophie 4 36 down
+  place isaura-2 2 31 down
+  place npc_nan_pelican-2 3 31 down
+  camera 3 38 0.1
+  music -
+  fade in 1.6
+  say - - *The lanterns have gone out. The sea begins to move again, a little at a time, as if it were not sure whether it was allowed.*
+  wait 1.0
+  say - - *Tessa stands at the very end. She has shouted until he was out of sight, and for some time after that. She says nothing more that night.*
+  wait 1.0
+  say jen regretful I left room in it. For one more.
+  wait 0.6
+  say levi sincere You built it so that they could hear one another. That was a good thing to build.
+  say jen regretful Yes. It still is. That is what I cannot get past.
+  wait 1.0
+  look ellie up
+  say ellie crying He could have said *anything*. I'd have... I stood there. I didn't even hold on to him.
+  say caelen pained He'd have had to let you.
+  wait 1.4
+  say npc_nan_pelican-2 - He's not drowned, that boy. He's just gone under. There's a difference. I'd know.
+  wait 1.0
+  say - - *There is one light left. It is the white one with no name on it, a long way up. It is still going.*
+  say isaura-2 - ...That's a good make of paper, that one.
+  wait 0.8
+  say - - *Caelen puts the plate down on the boards, where the lamplight ends. He turns it a little, so that the fork is on the right side.*
+  wait 1.6
+  fade out 2.0
+  use plate_left
+  goto map_windrunner_deck from_berth dark
+  gather
+  fade in 1.2
+  tell *Corin* has left the party. Everything that he was wearing is in the bag, except his hooks, his coat and his compass.
+  tell Without the relay the cores no longer play together. Only one of the ship's three gifts works at a time: keel, prow or sails. You choose on the sea chart.
+  say ellie determined We don't know where he's taken it. But we know what there is under that mountain, now. In the morning we'll think.
+  tell The way to the Obsidian Channel is not open yet. The islands are, and there is still a good deal in them that needs doing.

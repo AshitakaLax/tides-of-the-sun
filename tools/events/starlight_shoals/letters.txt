@@ -13,7 +13,7 @@ if core_starlight_awake,!used:letter_driftlight
   wait 0.8
   say kate neutral "Somebody went away. He hadn't fallen in. He walked. I counted. It was eleven."
   wait 0.8
-  say kate determined "You said that I have to come back and tell it properly. I can't yet. It isn't *finished*."
+  say kate fierce "You said that I have to come back and tell it properly. I can't yet. It isn't *finished*."
   label stamp
   use letter_driftlight
   say - - *There is a stamp in the box already, on a string, so that one can use it and put it back.*

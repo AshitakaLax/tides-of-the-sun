@@ -3,7 +3,7 @@
 // The rice is burning under a towel, below the board with his aunt's rules.
 family starlight_shoals_interior
 music mus_starlight
-// music_when mus_lantern_night core_starlight_lent,!corin_left
+music_when mus_lantern_night core_starlight_lent,!corin_left
 
 ground
 WWWWWWWWWWWWWWWWWW

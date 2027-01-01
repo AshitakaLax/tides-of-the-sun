@@ -622,6 +622,13 @@ SHOALS_EFFECTS: dict[str, list[str]] = {  # what cut glass makes of white light
     "prism_gold": ["#94682e", "#e0ac4c", "#ffe08a", "#fff2c4", "#ffffff"],
     "prism_mint": ["#2a7f7c", "#4cc4ae", "#8ff0d8", "#d2fff0", "#ffffff"],
     "prism_violet": ["#4b4488", "#7d74d2", "#b3a8f6", "#e0dbff", "#ffffff"],
+    "manta_back": ["#0b1738", "#17325f", "#26548c", "#4386b8", "#9fd0e2"],  # a night sea with wings
+    "manta_belly": ["#4c5f8a", "#9db6cc", "#d6e6ec", "#f8fcf8", "#ffffff"],
+    "dawn_rose": ["#8c4060", "#dc7d88", "#f7b096", "#ffd8ac", "#fff6dc"],  # the sky just before the sun
+    "royal_vow": ["#141f52", "#2a4494", "#4b74cc", "#93b8f0", "#eaf4ff"],  # Levi's blue, when he means it
+    "kind_rain": ["#2b5c92", "#5aa2d2", "#a6dcee", "#e6faf6", "#ffffff"],
+    "shadow_water": ["#0a1322", "#14293e", "#1f455c", "#34708a", "#74b4c0"],  # Corin's side of the sea
+    "pearl_glow": ["#5d4f96", "#a898dc", "#e4d8f6", "#fbf4ff", "#ffffff"],
 }
 _add(SHOALS_EFFECTS)
 FLATS: dict[str, list[str]] = {
@@ -687,7 +694,7 @@ SHOALS_ROOMS: dict[str, list[str]] = {
     "raft_deck": ["#46322f", "#7a5d49", "#9c7b5f", "#b69775", "#d4b893"],
     "raft_paint": ["#35606a", "#74aaa8", "#a3d0c4", "#c8e7d8", "#effaf0"],  # boat paint that the sun has had for sixty years
     "raft_paper": ["#7b6158", "#cbb08d", "#ecdbb6", "#faf1d8", "#ffffff"],
-    "paper_blue": ["#34507a", "#7ea6cc", "#b2d1ea", "#dbecf8", "#ffffff"],  # lantern paper; pink and yellow are sailcloth
+    "kite_blue": ["#34507a", "#7ea6cc", "#b2d1ea", "#dbecf8", "#ffffff"],  # lantern paper; pink and yellow are sailcloth
     "paper_mint": ["#2f685f", "#7cbca2", "#b2e0c6", "#dcf5e5", "#ffffff"],
     "loft_tar": ["#1f1922", "#392d30", "#544240", "#725c50", "#98806b"],
     "shell_rose": ["#8b5f6b", "#cd9c9e", "#ecc9c1", "#f9e6de", "#ffffff"],
@@ -710,12 +717,12 @@ SHOALS_SCENERY: dict[str, list[str]] = {
     "night_mast": ["#0b1026", "#1a2342", "#2e3d60", "#4a5d80", "#7389a5", "#b3c5d2"],
     "night_cloth_pink": ["#33244f", "#5f436f", "#8d6488", "#b98a9f", "#e3b8b9"],
     "night_cloth_gold": ["#332c4c", "#625463", "#93806f", "#c2ab83", "#ecd7a4"],
-    "paper_gold": ["#8a4a24", "#d98c3c", "#ffd37a", "#ffeab4", "#fffbe8"],
-    "paper_pink": ["#7c3560", "#cf6f98", "#ffb0c6", "#ffd8de", "#fff5f0"],
-    "paper_blue": ["#2b4f94", "#5a97da", "#a2d3ff", "#d2edff", "#f8fdff"],
-    "paper_violet": ["#4f3f9c", "#9180de", "#c9baff", "#e6dcff", "#fbf8ff"],
-    "paper_green": ["#27706a", "#58ba9d", "#aeeec6", "#dafbe0", "#f8fff6"],
-    "paper_red": ["#4a0c1c", "#8f1b2b", "#d42a3c", "#ff6a5e", "#ffc9a8"],
+    "night_paper_gold": ["#8a4a24", "#d98c3c", "#ffd37a", "#ffeab4", "#fffbe8"],
+    "night_paper_pink": ["#7c3560", "#cf6f98", "#ffb0c6", "#ffd8de", "#fff5f0"],
+    "night_paper_blue": ["#2b4f94", "#5a97da", "#a2d3ff", "#d2edff", "#f8fdff"],
+    "night_paper_violet": ["#4f3f9c", "#9180de", "#c9baff", "#e6dcff", "#fbf8ff"],
+    "night_paper_green": ["#27706a", "#58ba9d", "#aeeec6", "#dafbe0", "#f8fff6"],
+    "night_paper_red": ["#4a0c1c", "#8f1b2b", "#d42a3c", "#ff6a5e", "#ffc9a8"],
     "shoals_dusk": ["#2c2a63", "#4a3d83", "#75559f", "#ab74ac", "#dd97a4", "#f7bd92", "#ffe0a0"],
     "pier_dawn": ["#29334a", "#3c4960", "#56657b", "#77879a", "#9fa9af", "#c9c6b8", "#efe0bd"],
     "red_dark": ["#0c0818", "#170d22", "#26142e", "#3b1c38", "#5a2742", "#8a3a48"],  # the same night under red lamps

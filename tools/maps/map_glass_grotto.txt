@@ -41,11 +41,11 @@ spawn from_flats 17 27 up
 exit to_flats 16 29 3 1 map_shoals_flats from_grotto
 // Three scents in three corners. Each bottle is half in the sand until Champ has found it.
 scent scent_marigold 5 7
-// prop bottle_marigold 4 7 1 1 neon_bottle:buried if=!used:bottle_marigold
+prop bottle_marigold 4 7 1 1 neon_bottle:buried if=!used:bottle_marigold
 scent scent_cocoa 31 7
-// prop bottle_cocoa 31 6 1 1 neon_bottle:buried if=!used:bottle_cocoa
+prop bottle_cocoa 31 6 1 1 neon_bottle:buried if=!used:bottle_cocoa
 scent scent_tar 28 24
-// prop bottle_tar 29 24 1 1 neon_bottle:buried if=!used:bottle_tar
+prop bottle_tar 29 24 1 1 neon_bottle:buried if=!used:bottle_tar
 // Things to look at.
 flat sea_window 15 2 4 2 sea_window
 look sea_window 15 3 4 1

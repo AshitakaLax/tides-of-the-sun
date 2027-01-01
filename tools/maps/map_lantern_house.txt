@@ -4,7 +4,7 @@
 family starlight_shoals_interior
 music mus_starlight
 dark_when corin_left,starry
-// music_when mus_lantern_night core_starlight_lent,!corin_left
+music_when mus_lantern_night core_starlight_lent,!corin_left
 
 ground
 BBBBBBBBBBBBBBBBBBBBBBBB

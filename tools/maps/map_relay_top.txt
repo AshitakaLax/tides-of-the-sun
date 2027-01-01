@@ -38,16 +38,16 @@ stand relay_beam 1 5 3 1 relay_beam if=starry,quest:sq_zip_line_showdown>=3
 prop nest 7 8 3 2 - if=quest:sq_zip_line_showdown=2
 stand storm_nest 6 8 4 1 storm_nest if=quest:sq_zip_line_showdown=2
 stand storm_spark 6 8 4 1 storm_spark if=quest:sq_zip_line_showdown=2
-// stand storm_1 4 10 1 1 en_storm_elemental if=quest:sq_zip_line_showdown=2
-// stand storm_2 8 10 1 1 en_storm_elemental if=quest:sq_zip_line_showdown=2
-// stand storm_3 11 10 1 1 en_storm_elemental if=quest:sq_zip_line_showdown=2
+stand storm_1 4 10 1 1 en_storm_elemental if=quest:sq_zip_line_showdown=2
+stand storm_2 8 10 1 1 en_storm_elemental if=quest:sq_zip_line_showdown=2
+stand storm_3 11 10 1 1 en_storm_elemental if=quest:sq_zip_line_showdown=2
 prop knot_tag 4 7 2 1 knot_tag if=quest:sq_zip_line_showdown>=4
 chest ch_sk_02 10 7 if=quest:sq_zip_line_showdown>=5
 
 person npc_gus 12 9 left
 prop gus_post 13 9 1 1 gus_post
 prop lunch_pail 13 11 1 1 lunch_pail
-person corin 10 13 down if=relay_given_to_corin,!corin_left
+person corin 10 13 down if=relay_given_to_corin,!corin_left,bench:corin
 person npc_juno_marl-2 5 9 right if=by_scene
 
 prop windsock 3 8 1 1 windsock

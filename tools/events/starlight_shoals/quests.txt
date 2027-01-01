@@ -108,8 +108,52 @@ on call
   say champ proud *Champ has the first bottle in his mouth. He will not let go of it until it is where it belongs. He has only the one mouth, so the others will have to wait.*
   tell *Marigold* goes to Brass Quay, *cocoa* to Fernhollow, *tar* to Kingsreach. One after the other: Champ insists.
 
-event grotto_bottles_empty
-on look map_glass_grotto bottle_heap
+event grotto_heap_1
+on look map_glass_grotto heap_1
+  call grotto_heap
+
+event grotto_heap_2
+on look map_glass_grotto heap_2
+  call grotto_heap
+
+event grotto_heap_3
+on look map_glass_grotto heap_3
+  call grotto_heap
+
+event grotto_heap_4
+on look map_glass_grotto heap_4
+  call grotto_heap
+
+event grotto_heap_5
+on look map_glass_grotto heap_5
+  call grotto_heap
+
+event grotto_heap_6
+on look map_glass_grotto heap_6
+  call grotto_heap
+
+event grotto_heap_7
+on look map_glass_grotto heap_7
+  call grotto_heap
+
+event grotto_heap_8
+on look map_glass_grotto heap_8
+  call grotto_heap
+
+event grotto_heap_9
+on look map_glass_grotto heap_9
+  call grotto_heap
+
+event grotto_heap_10
+on look map_glass_grotto heap_10
+  call grotto_heap
+
+event grotto_heap_11
+on look map_glass_grotto heap_11
+  call grotto_heap
+
+event grotto_heap
+on call
   say - - *Green, brown, blue. There are messages in some of these as well. "Have you seen my hat?" "Wish you were here. Wish *I* were here." "Test."*
 
 event bottles_done
@@ -129,14 +173,14 @@ if quest:sq_messages_in_neon_bottles=5
   place kate 51 34 right
   look kate npc_nan_pelican
   say kate thoughtful I'm going to look at a fish.
-  sound splash
+  sound water_splash
   hide kate
   shake 0.2
   say - - *It is not quite clear whether she has slipped.*
   wait 0.4
   say npc_nan_pelican - *Oh!*
   fade out 0.4
-  sound splash
+  sound water_splash
   wait 0.8
   place kate 48 34 left
   fade in 0.5

@@ -2028,6 +2028,30 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
+[node name="to_workshop_again" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(784, 368)
+script = ExtResource("5")
+id = "to_workshop_again"
+kind = "exit"
+area = Rect2i(48, 22, 2, 1)
+condition = "used:workshop_key"
+to_map = "map_empty_workshop"
+to_spawn = "door"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="causeway_gate" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(8, 384)
@@ -2107,7 +2131,7 @@ script = ExtResource("5")
 id = "workshop_door"
 kind = "look"
 area = Rect2i(48, 22, 2, 1)
-condition = "!red_night"
+condition = "!red_night,!used:workshop_key"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

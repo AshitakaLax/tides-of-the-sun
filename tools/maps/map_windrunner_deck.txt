@@ -129,8 +129,8 @@ flat coil_3 21 13 1 1 coil_b
 flat rail_lantern_2 27 2 1 2 rail_lantern
 flat rail_lantern_2_light 27 2 1 2 rail_lantern_light if=night
 // Who is aboard but does not walk with Ellie
-person corin 4 8 right if=bench:corin,!dial:b14>=2
-person corin 4 8 right if=dial:b14>=2
+person corin 4 8 right if=bench:corin,!dial:b14>=2,!relay_given_to_corin
+person corin 4 8 right if=dial:b14>=2,!relay_given_to_corin
 person caelen 34 9 right if=dial:b14=3
 person tessa 31 10 right if=bench:tessa
 person caelen 19 5 down if=bench:caelen

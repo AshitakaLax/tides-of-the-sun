@@ -3,7 +3,7 @@
 // two dogs and one more. Somebody who walks in column 4 from 4 48, the edge of a lamp's light, needs eleven steps to 4 37.
 family driftlight driftlight_lanterns
 music mus_starlight
-//music_when mus_lantern_night core_starlight_lent,!corin_left
+music_when mus_lantern_night core_starlight_lent,!corin_left
 dark_when starry
 glow_steps starry
 
@@ -116,8 +116,8 @@ stand pile_7 0 45 1 1 mooring_post
 stand pile_8 0 52 1 1 mooring_gull
 stand pile_9 8 52 1 1 mooring_post
 // The great black ship: far off, and then beside the wide place. The picture comes from the lane of the people.
-//stand iron_vow_far 13 30 2 1 iron_vow:far if=dial:iron_vow=1
-//stand iron_vow_near 13 41 2 1 iron_vow:near if=dial:iron_vow=2
+stand iron_vow_far 13 30 2 1 iron_vow:far if=dial:iron_vow=1
+stand iron_vow_near 13 41 2 1 iron_vow:near if=dial:iron_vow=2
 // LAMPS. They stand in the water on both sides of the dock. Group 1 is at the ship, group 5 at the village.
 stand lamp_west_1 1 2 1 1 dock_lamp:gold if=!corin_left
 stand lamp_west_1_light 1 2 1 1 dock_lamp_glow:weak if=!core_starlight_awake,starry

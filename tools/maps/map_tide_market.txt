@@ -2,7 +2,7 @@
 // On the left Coraline Day makes armor from shells and wrestles her customers, on the right there are fruit and broth.
 family starlight_shoals_interior
 music mus_starlight
-// music_when mus_lantern_night core_starlight_lent,!corin_left
+music_when mus_lantern_night core_starlight_lent,!corin_left
 
 ground
 WWWWWWWWWWWWWWWWWWWW

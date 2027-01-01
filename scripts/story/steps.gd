@@ -57,6 +57,8 @@ const KNOWN: Dictionary[String, Array] = {
 	"hush": ["seconds"],
 	# Brings people from the bench among the four who fight: `front caelen,corin`.
 	"front": ["who"],
+	# Somebody of the active four changes places with the first one on the bench. Seen after the next `gather`.
+	"bench": ["who"],
 	"turn": ["dial", "value"],
 	"give": ["item", "count?"], "take": ["item", "count?"], "earn": ["marks"],
 	"pay": ["marks"], "open": ["chest"],

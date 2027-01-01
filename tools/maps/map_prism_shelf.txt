@@ -39,7 +39,7 @@ spawn from_wall 36 13 up
 exit to_wall 36 15 2 1 map_prism_wall from_shelf
 
 // The bell and its vent. Until its picture is there, the bell is only a place.
-// prop bell 4 5 3 1 diving_bell:deep
+prop bell 4 5 3 1 diving_bell:deep
 vent bell_vent 8 5 2 2 vent
 stand bell_vent_rise 8 5 2 2 vent_rise
 

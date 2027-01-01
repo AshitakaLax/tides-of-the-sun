@@ -29,7 +29,7 @@ exit to_ship 9 13 2 1 world_chart from_ship
 
 prop kettle_rock 6 5 4 2 kettle_rock
 stand kettle_steam 10 3 3 1 kettle_steam
-// hum kettle 10 4 kettle 9
+hum kettle 10 4 kettle 9
 prop palm 13 6 1 1 palm
 chest ch_cay_teakettle 14 7
 prop seat_stone 4 8 2 1 seat_stone

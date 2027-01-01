@@ -1,13 +1,14 @@
 [gd_scene format=4]
 
-[ext_resource type="Texture2D" path="res://assets/tiles/prism_deep.png" id="1"]
-[ext_resource type="TileSet" path="res://assets/tiles/prism_deep.tres" id="2"]
-[ext_resource type="Script" path="res://scripts/world/game_map.gd" id="3"]
-[ext_resource type="Script" path="res://scripts/world/map_thing.gd" id="4"]
-[ext_resource type="Shader" path="res://shaders/static_tide.gdshader" id="5"]
+[ext_resource type="Texture2D" path="res://assets/enemies/field_boss_gloam_ray.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/tiles/prism_deep.png" id="2"]
+[ext_resource type="TileSet" path="res://assets/tiles/prism_deep.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/world/game_map.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/world/map_thing.gd" id="5"]
+[ext_resource type="Shader" path="res://shaders/static_tide.gdshader" id="6"]
 
-[sub_resource type="ShaderMaterial" id="6"]
-shader = ExtResource("5")
+[sub_resource type="ShaderMaterial" id="7"]
+shader = ExtResource("6")
 shader_parameter/drain = 0.0
 shader_parameter/heart = Vector2(0, 0)
 shader_parameter/healthy_radius = 0.0
@@ -16,8 +17,8 @@ shader_parameter/dusk = 0.0
 
 [node name="PrismWell" type="Node2D"]
 texture_filter = 1
-material = SubResource("6")
-script = ExtResource("3")
+material = SubResource("7")
+script = ExtResource("4")
 id = "map_prism_well"
 music = "mus_prism_deep"
 cells = Vector2i(30, 24)
@@ -28,7 +29,7 @@ surround = Color(0.039215688, 0.101960786, 0.23921569, 1)
 [node name="Ground" type="TileMapLayer" parent="."]
 use_parent_material = true
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAcAAAABAAAAAAAAAAcAAAACAAAAAAAIAAcAAAADAAAAAAAEAAcAAAAEAAAAAAAEAAcAAAAFAAAAAAAMACUAAAAGAAAAAAAAAAgAAAAHAAAAAAAIAAgAAAAIAAAAAAAMAAgAAAAJAAAAAAAMAAgAAAAKAAAAAAAIAAgAAAALAAAAAAAEAAgAAAAMAAAAAAAIAAgAAAANAAAAAAAAAAgAAAAOAAAAAAAAAAgAAAAPAAAAAAAMAAgAAAAQAAAAAAAMAAgAAAARAAAAAAAIAAgAAAASAAAAAAAEAAgAAAATAAAAAAAIAAgAAAAUAAAAAAAAAAgAAAAVAAAAAAAEAAgAAAAWAAAAAAAIAAgAAAAXAAAAAAAMAAgAAAAYAAAAAAAKACcAAAAZAAAAAAAIAAcAAAAaAAAAAAAAAAcAAAAbAAAAAAAMAAcAAAAcAAAAAAAIAAcAAAAdAAAAAAAAAAcAAAAAAAEAAAAAAAcAAAABAAEAAAAMAAcAAAACAAEAAAAEAAcAAAADAAEAAAAAAAcAAAAEAAEAAAAMAAcAAAAFAAEAAAAMACUAAAAGAAEAAAAAAAgAAAAHAAEAAAAIAAgAAAAIAAEAAAAIAAgAAAAJAAEAAAAAAAgAAAAKAAEAAAAAAAgAAAALAAEAAAAIAAgAAAAMAAEAAAAIAAgAAAANAAEAAAAMAAgAAAAOAAEAAAAAAAgAAAAPAAEAAAAAAAgAAAAQAAEAAAAAAAgAAAARAAEAAAAIAAgAAAASAAEAAAAAAAgAAAATAAEAAAAAAAgAAAAUAAEAAAAMAAgAAAAVAAEAAAAMAAgAAAAWAAEAAAAAAAgAAAAXAAEAAAAIAAgAAAAYAAEAAAAKACcAAAAZAAEAAAAMAAcAAAAaAAEAAAAAAAcAAAAbAAEAAAAIAAcAAAAcAAEAAAAAAAcAAAAdAAEAAAAMAAcAAAAAAAIAAAAAAAcAAAABAAIAAAAMAAcAAAACAAIAAAAMAAcAAAADAAIAAAAIAAcAAAAEAAIAAAAIAAcAAAAFAAIAAAAMACUAAAAGAAIAAAAIAAgAAAAHAAIAAAAMAAgAAAAIAAIAAAAMAAgAAAAJAAIAAAAEAAgAAAAKAAIAAAAAAAgAAAALAAIAAAAMAAgAAAAMAAIAAAAIAAgAAAANAAIAAAAAAAgAAAAOAAIAAAAMAAgAAAAPAAIAAAAAAAgAAAAQAAIAAAAIAAgAAAARAAIAAAAMAAgAAAASAAIAAAAEAAgAAAATAAIAAAAAAAgAAAAUAAIAAAAMAAgAAAAVAAIAAAAMAAgAAAAWAAIAAAAMAAgAAAAXAAIAAAAAAAgAAAAYAAIAAAAKACcAAAAZAAIAAAAEAAcAAAAaAAIAAAAMAAcAAAAbAAIAAAAMAAcAAAAcAAIAAAAAAAcAAAAdAAIAAAAEAAcAAAAAAAMAAAAIAAcAAAABAAMAAAAIAAcAAAACAAMAAAAEAAcAAAADAAMAAAAMAAcAAAAEAAMAAAAMAAcAAAAFAAMAAAAMACUAAAAGAAMAAAAIAAgAAAAHAAMAAAAMAAgAAAAIAAMAAAAEAAgAAAAJAAMAAAAIAAgAAAAKAAMAAAAMAAgAAAALAAMAAAAEAAgAAAAMAAMAAAAIAAgAAAANAAMAAAAEAAgAAAAOAAMAAAAAAAgAAAAPAAMAAAAAAAgAAAAQAAMAAAAEAAgAAAARAAMAAAAAAAgAAAASAAMAAAAEAAgAAAATAAMAAAAMAAgAAAAUAAMAAAAMAAgAAAAVAAMAAAAIAAgAAAAWAAMAAAAEAAgAAAAXAAMAAAAAAAgAAAAYAAMAAAAKACcAAAAZAAMAAAAEAAcAAAAaAAMAAAAMAAcAAAAbAAMAAAAEAAcAAAAcAAMAAAAMAAcAAAAdAAMAAAAEAAcAAAAAAAQAAAAIAAcAAAABAAQAAAAEAAcAAAACAAQAAAAAAAcAAAADAAQAAAAIAAcAAAAEAAQAAAAEAAcAAAAFAAQAAAAMACUAAAAGAAQAAAAIAAgAAAAHAAQAAAAMAAgAAAAIAAQAAAAEAAgAAAAJAAQAAAAAAAgAAAAKAAQAAAAMAAgAAAALAAQAAAAMAAgAAAAMAAQAAAAMAAgAAAANAAQAAAAIAAgAAAAOAAQAAAAAAAgAAAAPAAQAAAAIAAgAAAAQAAQAAAAAAAgAAAARAAQAAAAEAAgAAAASAAQAAAAEAAgAAAATAAQAAAAAAAgAAAAUAAQAAAAEAAgAAAAVAAQAAAAAAAgAAAAWAAQAAAAIAAgAAAAXAAQAAAAAAAgAAAAYAAQAAAAKACcAAAAZAAQAAAAMAAcAAAAaAAQAAAAAAAcAAAAbAAQAAAAAAAcAAAAcAAQAAAAEAAcAAAAdAAQAAAAAAAcAAAAAAAUAAAAEAAcAAAABAAUAAAAAAAcAAAACAAUAAAAKACUAAAADAAUAAAAPACYAAAAEAAUAAAAPACYAAAAFAAUAAAABACcAAAAGAAUAAAAAAAgAAAAHAAUAAAAAAAgAAAAIAAUAAAAAAAgAAAAJAAUAAAAIAAgAAAAKAAUAAAAMAAgAAAALAAUAAAAKADEAAAAMAAUAAAAPADIAAAANAAUAAAAPADIAAAAOAAUAAAAPADIAAAAPAAUAAAAPADIAAAAQAAUAAAAPADIAAAARAAUAAAAPADIAAAASAAUAAAAKADIAAAATAAUAAAAEAAgAAAAUAAUAAAAEAAgAAAAVAAUAAAAMAAgAAAAWAAUAAAAIAAgAAAAXAAUAAAAEAAgAAAAYAAUAAAANACcAAAAZAAUAAAAPACYAAAAaAAUAAAAPACYAAAAbAAUAAAAKACYAAAAcAAUAAAAEAAcAAAAdAAUAAAAIAAcAAAAAAAYAAAAIAAcAAAABAAYAAAAMAAcAAAACAAYAAAAMACUAAAADAAYAAAAEAAgAAAAEAAYAAAAAAAgAAAAFAAYAAAAAAAgAAAAGAAYAAAAEAAgAAAAHAAYAAAAEAAgAAAAIAAYAAAAMAAgAAAAJAAYAAAAKADEAAAAKAAYAAAAPADIAAAALAAYAAAACADkAAAAMAAYAAAAEAAkAAAANAAYAAAAMAAkAAAAOAAYAAAAEAAkAAAAPAAYAAAAIAAkAAAAQAAYAAAAAAAkAAAARAAYAAAAMAAkAAAASAAYAAAAEADcAAAATAAYAAAAPADIAAAAUAAYAAAAKADIAAAAVAAYAAAAMAAgAAAAWAAYAAAAEAAgAAAAXAAYAAAAEAAgAAAAYAAYAAAAMAAgAAAAZAAYAAAAIAAgAAAAaAAYAAAAAAAgAAAAbAAYAAAAKACcAAAAcAAYAAAAEAAcAAAAdAAYAAAAMAAcAAAAAAAcAAAAMAAcAAAABAAcAAAAIAAcAAAACAAcAAAAMACUAAAADAAcAAAAMAAgAAAAEAAcAAAAMAAgAAAAFAAcAAAAIAAgAAAAGAAcAAAAMAAgAAAAHAAcAAAAKADEAAAAIAAcAAAAPADIAAAAJAAcAAAABADMAAAAKAAcAAAAKADkAAAALAAcAAAAMAAkAAAAMAAcAAAAAAAkAAAANAAcAAAAEAAkAAAAOAAcAAAAIAAkAAAAPAAcAAAAAAAkAAAAQAAcAAAAAAAkAAAARAAcAAAAEAAkAAAASAAcAAAAEAAkAAAATAAcAAAAMADcAAAAUAAcAAAANADMAAAAVAAcAAAAPADIAAAAWAAcAAAAKADIAAAAXAAcAAAAMAAgAAAAYAAcAAAAEAAgAAAAZAAcAAAAAAAgAAAAaAAcAAAAAAAgAAAAbAAcAAAAKACcAAAAcAAcAAAAEAAcAAAAdAAcAAAAMAAcAAAAAAAgAAAAMAAcAAAABAAgAAAAIAAcAAAACAAgAAAAMACUAAAADAAgAAAAMAAgAAAAEAAgAAAAAAAgAAAAFAAgAAAAKADEAAAAGAAgAAAAPADIAAAAHAAgAAAABADMAAAAIAAgAAAALAAEAAAAJAAgAAAAMAAEAAAAKAAgAAAAKADkAAAALAAgAAAAEAAkAAAAMAAgAAAAIAAkAAAANAAgAAAAIAAkAAAAOAAgAAAAMAAkAAAAPAAgAAAAIAAkAAAAQAAgAAAAMAAkAAAARAAgAAAAAAAkAAAASAAgAAAAEAAkAAAATAAgAAAAMADcAAAAUAAgAAAAPAAEAAAAVAAgAAAAEAAEAAAAWAAgAAAANADMAAAAXAAgAAAAPADIAAAAYAAgAAAAKADIAAAAZAAgAAAAMAAgAAAAaAAgAAAAMAAgAAAAbAAgAAAAKACcAAAAcAAgAAAAAAAcAAAAdAAgAAAAAAAcAAAAAAAkAAAAAAAcAAAABAAkAAAAMAAcAAAACAAkAAAAMACUAAAADAAkAAAAIAAgAAAAEAAkAAAAEAAgAAAAFAAkAAAAMADEAAAAGAAkAAAALAAEAAAAHAAkAAAABAAEAAAAIAAkAAAAEAAEAAAAJAAkAAAACAAEAAAAKAAkAAAANADkAAAALAAkAAAAKADgAAAAMAAkAAAAAAAkAAAANAAkAAAAAAAkAAAAOAAkAAAAIAAkAAAAPAAkAAAAEAAkAAAAQAAkAAAAAAAkAAAARAAkAAAAAAAkAAAASAAkAAAAKADcAAAATAAkAAAABADkAAAAUAAkAAAAMAAEAAAAVAAkAAAAJAAEAAAAWAAkAAAAGAAEAAAAXAAkAAAAGAAEAAAAYAAkAAAAKADMAAAAZAAkAAAAEAAgAAAAaAAkAAAAAAAgAAAAbAAkAAAAKACcAAAAcAAkAAAAMAAcAAAAdAAkAAAAIAAcAAAAAAAoAAAAAAAcAAAABAAoAAAAEAAcAAAACAAoAAAAMACUAAAADAAoAAAAAAAgAAAAEAAoAAAAIAAgAAAAFAAoAAAAMADEAAAAGAAoAAAAEAAEAAAAHAAoAAAADAAEAAAAIAAoAAAAGAAEAAAAJAAoAAAAPAAEAAAAKAAoAAAAPAAEAAAALAAoAAAANADkAAAAMAAoAAAAPADgAAAANAAoAAAAPADgAAAAOAAoAAAAPADgAAAAPAAoAAAAPADgAAAAQAAoAAAAPADgAAAARAAoAAAAPADgAAAASAAoAAAABADkAAAATAAoAAAAKAAEAAAAUAAoAAAAHAAEAAAAVAAoAAAACAAEAAAAWAAoAAAACAAEAAAAXAAoAAAALAAEAAAAYAAoAAAAKADMAAAAZAAoAAAAAAAgAAAAaAAoAAAAEAAgAAAAbAAoAAAAKACcAAAAcAAoAAAAEAAcAAAAdAAoAAAAMAAcAAAAAAAsAAAAIAAcAAAABAAsAAAAAAAcAAAACAAsAAAAMACUAAAADAAsAAAAMAAgAAAAEAAsAAAAIAAgAAAAFAAsAAAAMADEAAAAGAAsAAAAJAAEAAAAHAAsAAAAMAAEAAAAIAAsAAAALAAEAAAAJAAsAAAALAAEAAAAKAAsAAAAAAAEAAAALAAsAAAACAAEAAAAMAAsAAAAPAAEAAAANAAsAAAAKAAEAAAAOAAsAAAAGAAEAAAAPAAsAAAAAAAEAAAAQAAsAAAAEAAEAAAARAAsAAAAIAAEAAAASAAsAAAAMAAEAAAATAAsAAAAKAAEAAAAUAAsAAAAJAAEAAAAVAAsAAAAEAAEAAAAWAAsAAAAFAAEAAAAXAAsAAAADAAEAAAAYAAsAAAAKADMAAAAZAAsAAAAEAAgAAAAaAAsAAAAEAAgAAAAbAAsAAAAKACcAAAAcAAsAAAAIAAcAAAAdAAsAAAAAAAcAAAAAAAwAAAAIAAcAAAABAAwAAAAMAAcAAAACAAwAAAAMACUAAAADAAwAAAAIAAgAAAAEAAwAAAAEAAgAAAAFAAwAAAAMADEAAAAGAAwAAAAGAAEAAAAHAAwAAAAOAAEAAAAIAAwAAAAGAAEAAAAJAAwAAAAEAAEAAAAKAAwAAAAHAAEAAAALAAwAAAAEAAEAAAAMAAwAAAAPAAEAAAANAAwAAAACAAEAAAAOAAwAAAACAAEAAAAPAAwAAAAGAAEAAAAQAAwAAAALAAEAAAARAAwAAAAGAAEAAAASAAwAAAAIAAEAAAATAAwAAAAHAAEAAAAUAAwAAAALAAEAAAAVAAwAAAAOAAEAAAAWAAwAAAAJAAEAAAAXAAwAAAAKAAEAAAAYAAwAAAAKADMAAAAZAAwAAAAAAAgAAAAaAAwAAAAIAAgAAAAbAAwAAAAKACcAAAAcAAwAAAAMAAcAAAAdAAwAAAAEAAcAAAAAAA0AAAAEAAcAAAABAA0AAAAEAAcAAAACAA0AAAAEACUAAAADAA0AAAAJACcAAAAEAA0AAAAMAAgAAAAFAA0AAAAMADEAAAAGAA0AAAADAAEAAAAHAA0AAAAFAAEAAAAIAA0AAAANAAEAAAAJAA0AAAAGAAEAAAAKAA0AAAAJAAEAAAALAA0AAAACAAEAAAAMAA0AAAACAAEAAAANAA0AAAAHAAEAAAAOAA0AAAABAAEAAAAPAA0AAAAMAAEAAAAQAA0AAAAJAAEAAAARAA0AAAAEAAEAAAASAA0AAAAPAAEAAAATAA0AAAAMAAEAAAAUAA0AAAAMAAEAAAAVAA0AAAAIAAEAAAAWAA0AAAAEAAEAAAAXAA0AAAAPAAEAAAAYAA0AAAAKADMAAAAZAA0AAAAEAAgAAAAaAA0AAAAMACcAAAAbAA0AAAACACcAAAAcAA0AAAAEAAcAAAAdAA0AAAAIAAcAAAAAAA4AAAAAAAcAAAABAA4AAAAIAAcAAAACAA4AAAAIAAcAAAADAA4AAAAMACUAAAAEAA4AAAAAAAgAAAAFAA4AAAAMADEAAAAGAA4AAAAKAAEAAAAHAA4AAAAEAAEAAAAIAA4AAAAAAAEAAAAJAA4AAAAKAAEAAAAKAA4AAAAGAAEAAAALAA4AAAAGAAEAAAAMAA4AAAACAAEAAAANAA4AAAAOAAEAAAAOAA4AAAANAAEAAAAPAA4AAAAKAAEAAAAQAA4AAAAOAAEAAAARAA4AAAAGAAEAAAASAA4AAAAPAAEAAAATAA4AAAAPAAEAAAAUAA4AAAANAAEAAAAVAA4AAAALAAEAAAAWAA4AAAABAAEAAAAXAA4AAAAKAAEAAAAYAA4AAAAKADMAAAAZAA4AAAAMAAgAAAAaAA4AAAAKACcAAAAbAA4AAAAIAAcAAAAcAA4AAAAAAAcAAAAdAA4AAAAIAAcAAAAAAA8AAAAEAAcAAAABAA8AAAAIAAcAAAACAA8AAAAIAAcAAAADAA8AAAAMACUAAAAEAA8AAAAAAAgAAAAFAA8AAAAEADEAAAAGAA8AAAAEADMAAAAHAA8AAAAJADMAAAAIAA8AAAAKAAEAAAAJAA8AAAAOAAEAAAAKAA8AAAAJAAEAAAALAA8AAAABAAEAAAAMAA8AAAAIAAEAAAANAA8AAAACAAEAAAAOAA8AAAAEAAEAAAAPAA8AAAAAAAEAAAAQAA8AAAALAAEAAAARAA8AAAAIAAEAAAASAA8AAAAKAAEAAAATAA8AAAAFAAEAAAAUAA8AAAAPAAEAAAAVAA8AAAADAAEAAAAWAA8AAAAMADMAAAAXAA8AAAAEADMAAAAYAA8AAAACADMAAAAZAA8AAAAIAAgAAAAaAA8AAAAKACcAAAAbAA8AAAAAAAcAAAAcAA8AAAAMAAcAAAAdAA8AAAAEAAcAAAAAABAAAAAMAAcAAAABABAAAAAAAAcAAAACABAAAAAEAAcAAAADABAAAAAEACUAAAAEABAAAAAEACcAAAAFABAAAAAEACcAAAAGABAAAAAJACcAAAAHABAAAAAEADEAAAAIABAAAAAEADMAAAAJABAAAAAJADMAAAAKABAAAAADAAEAAAALABAAAAABAAEAAAAMABAAAAAIAAEAAAANABAAAAANAAEAAAAOABAAAAANAAEAAAAPABAAAAAPAAEAAAAQABAAAAAGAAEAAAARABAAAAAEAAEAAAASABAAAAAFAAEAAAATABAAAAALAAEAAAAUABAAAAAMADMAAAAVABAAAAAEADMAAAAWABAAAAACADMAAAAXABAAAAAMACcAAAAYABAAAAAEACcAAAAZABAAAAAEACcAAAAaABAAAAACACcAAAAbABAAAAAIAAcAAAAcABAAAAAAAAcAAAAdABAAAAAIAAcAAAAAABEAAAAMAAcAAAABABEAAAAAAAcAAAACABEAAAAIAAcAAAADABEAAAAIAAcAAAAEABEAAAAAAAcAAAAFABEAAAAMAAcAAAAGABEAAAAMACUAAAAHABEAAAAAAAgAAAAIABEAAAAAAAgAAAAJABEAAAAEADEAAAAKABEAAAAEADMAAAALABEAAAAJADMAAAAMABEAAAANAAEAAAANABEAAAAMAAEAAAAOABEAAAAFAAEAAAAPABEAAAAKAAEAAAAQABEAAAAIAAEAAAARABEAAAAGAAEAAAASABEAAAAMADMAAAATABEAAAAEADMAAAAUABEAAAACADMAAAAVABEAAAAEAAgAAAAWABEAAAAEAAgAAAAXABEAAAAKACcAAAAYABEAAAAEAAcAAAAZABEAAAAAAAcAAAAaABEAAAAEAAcAAAAbABEAAAAMAAcAAAAcABEAAAAMAAcAAAAdABEAAAAIAAcAAAAAABIAAAAMAAcAAAABABIAAAAIAAcAAAACABIAAAAEAAcAAAADABIAAAAAAAcAAAAEABIAAAAIAAcAAAAFABIAAAAEAAcAAAAGABIAAAAMACUAAAAHABIAAAAEAAgAAAAIABIAAAAAAAgAAAAJABIAAAAEAAgAAAAKABIAAAAMAAgAAAALABIAAAAEADEAAAAMABIAAAAEADMAAAANABIAAAAJADMAAAAOABIAAAAIAAEAAAAPABIAAAAPAAEAAAAQABIAAAAMADMAAAARABIAAAAEADMAAAASABIAAAACADMAAAATABIAAAAEAAgAAAAUABIAAAAAAAgAAAAVABIAAAAAAAgAAAAWABIAAAAIAAgAAAAXABIAAAAKACcAAAAYABIAAAAMAAcAAAAZABIAAAAMAAcAAAAaABIAAAAIAAcAAAAbABIAAAAAAAcAAAAcABIAAAAEAAcAAAAdABIAAAAIAAcAAAAAABMAAAAIAAcAAAABABMAAAAMAAcAAAACABMAAAAAAAcAAAADABMAAAAMAAcAAAAEABMAAAAMAAcAAAAFABMAAAAEAAcAAAAGABMAAAAMACUAAAAHABMAAAAEAAgAAAAIABMAAAAAAAgAAAAJABMAAAAAAAgAAAAKABMAAAAEAAgAAAALABMAAAAAAAgAAAAMABMAAAAIAAgAAAANABMAAAAMADEAAAAOABMAAAAOAAEAAAAPABMAAAAPAAEAAAAQABMAAAAKADMAAAARABMAAAAIAAgAAAASABMAAAAIAAgAAAATABMAAAAIAAgAAAAUABMAAAAMAAgAAAAVABMAAAAMAAgAAAAWABMAAAAIAAgAAAAXABMAAAAKACcAAAAYABMAAAAAAAcAAAAZABMAAAAAAAcAAAAaABMAAAAIAAcAAAAbABMAAAAIAAcAAAAcABMAAAAAAAcAAAAdABMAAAAEAAcAAAAAABQAAAAEAAcAAAABABQAAAAEAAcAAAACABQAAAAMAAcAAAADABQAAAAEAAcAAAAEABQAAAAIAAcAAAAFABQAAAAAAAcAAAAGABQAAAAMACUAAAAHABQAAAAMAAgAAAAIABQAAAAIAAgAAAAJABQAAAAAAAgAAAAKABQAAAAIAAgAAAALABQAAAAIAAgAAAAMABQAAAAIAAgAAAANABQAAAAMADEAAAAOABQAAAAKADQAAAAPABQAAAAKADUAAAAQABQAAAAKADMAAAARABQAAAAMAAgAAAASABQAAAAMAAgAAAATABQAAAAIAAgAAAAUABQAAAAEAAgAAAAVABQAAAAMAAgAAAAWABQAAAAAAAgAAAAXABQAAAAKACcAAAAYABQAAAAAAAcAAAAZABQAAAAMAAcAAAAaABQAAAAIAAcAAAAbABQAAAAMAAcAAAAcABQAAAAEAAcAAAAdABQAAAAMAAcAAAAAABUAAAAEAAcAAAABABUAAAAIAAcAAAACABUAAAAIAAcAAAADABUAAAAAAAcAAAAEABUAAAAAAAcAAAAFABUAAAAMAAcAAAAGABUAAAAMACUAAAAHABUAAAAMAAgAAAAIABUAAAAIAAgAAAAJABUAAAAEAAgAAAAKABUAAAAAAAgAAAALABUAAAAAAAgAAAAMABUAAAAAAAgAAAANABUAAAAMADEAAAAOABUAAAAMADQAAAAPABUAAAAKADYAAAAQABUAAAAKADMAAAARABUAAAAIAAgAAAASABUAAAAMAAgAAAATABUAAAAAAAgAAAAUABUAAAAIAAgAAAAVABUAAAAIAAgAAAAWABUAAAAIAAgAAAAXABUAAAAKACcAAAAYABUAAAAEAAcAAAAZABUAAAAIAAcAAAAaABUAAAAEAAcAAAAbABUAAAAEAAcAAAAcABUAAAAMAAcAAAAdABUAAAAAAAcAAAAAABYAAAAMAAcAAAABABYAAAAMAAcAAAACABYAAAAAAAcAAAADABYAAAAMAAcAAAAEABYAAAAIAAcAAAAFABYAAAAMAAcAAAAGABYAAAAMACUAAAAHABYAAAAAAAgAAAAIABYAAAAIAAgAAAAJABYAAAAMAAgAAAAKABYAAAAIAAgAAAALABYAAAAEAAgAAAAMABYAAAAIAAgAAAANABYAAAAMADEAAAAOABYAAAAMADQAAAAPABYAAAAKADYAAAAQABYAAAAKADMAAAARABYAAAAIAAgAAAASABYAAAAEAAgAAAATABYAAAAMAAgAAAAUABYAAAAEAAgAAAAVABYAAAAAAAgAAAAWABYAAAAAAAgAAAAXABYAAAAKACcAAAAYABYAAAAMAAcAAAAZABYAAAAEAAcAAAAaABYAAAAMAAcAAAAbABYAAAAMAAcAAAAcABYAAAAIAAcAAAAdABYAAAAAAAcAAAAAABcAAAAAAAcAAAABABcAAAAMAAcAAAACABcAAAAMAAcAAAADABcAAAAEAAcAAAAEABcAAAAEAAcAAAAFABcAAAAIAAcAAAAGABcAAAAMACUAAAAHABcAAAAMAAgAAAAIABcAAAAMAAgAAAAJABcAAAAIAAgAAAAKABcAAAAAAAgAAAALABcAAAAAAAgAAAAMABcAAAAAAAgAAAANABcAAAAMADEAAAAOABcAAAAMADQAAAAPABcAAAAKADYAAAAQABcAAAAKADMAAAARABcAAAAIAAgAAAASABcAAAAMAAgAAAATABcAAAAIAAgAAAAUABcAAAAIAAgAAAAVABcAAAAIAAgAAAAWABcAAAAIAAgAAAAXABcAAAAKACcAAAAYABcAAAAEAAcAAAAZABcAAAAIAAcAAAAaABcAAAAEAAcAAAAbABcAAAAMAAcAAAAcABcAAAAIAAcAAAAdABcAAAAEAAcAAAA=")
-tile_set = ExtResource("2")
+tile_set = ExtResource("3")
 
 [node name="Flat" type="Node2D" parent="."]
 use_parent_material = true
@@ -36,12 +37,12 @@ use_parent_material = true
 [node name="floor_sign" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(240, 240)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-64, -64)
 region_enabled = true
 region_rect = Rect2(0, 2992, 128, 64)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "floor_sign"
 kind = "flat"
 area = Rect2i(11, 11, 8, 4)
@@ -62,12 +63,12 @@ corner = Vector2(0, 2992)
 
 [node name="shine_on_the_water" type="Sprite2D" parent="Flat"]
 position = Vector2(240, 160)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-64, -80)
 region_enabled = true
 region_rect = Rect2(0, 1216, 128, 80)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "shine_on_the_water"
 kind = "flat"
 area = Rect2i(11, 6, 8, 4)
@@ -92,12 +93,12 @@ corner = Vector2(0, 1216)
 [node name="rail_16_5" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(96, 272)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -16)
 region_enabled = true
 region_rect = Rect2(224, 2624, 32, 16)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "rail_16_5"
 kind = "flat"
 area = Rect2i(5, 16, 2, 1)
@@ -119,12 +120,12 @@ corner = Vector2(224, 2624)
 [node name="rail_16_23" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(384, 272)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -16)
 region_enabled = true
 region_rect = Rect2(224, 2624, 32, 16)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "rail_16_23"
 kind = "flat"
 area = Rect2i(23, 16, 2, 1)
@@ -146,12 +147,12 @@ corner = Vector2(224, 2624)
 [node name="rail_17_7" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(128, 288)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -16)
 region_enabled = true
 region_rect = Rect2(224, 2624, 32, 16)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "rail_17_7"
 kind = "flat"
 area = Rect2i(7, 17, 2, 1)
@@ -173,12 +174,12 @@ corner = Vector2(224, 2624)
 [node name="rail_17_21" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(352, 288)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -16)
 region_enabled = true
 region_rect = Rect2(224, 2624, 32, 16)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "rail_17_21"
 kind = "flat"
 area = Rect2i(21, 17, 2, 1)
@@ -200,12 +201,12 @@ corner = Vector2(224, 2624)
 [node name="rail_18_9" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(160, 304)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -16)
 region_enabled = true
 region_rect = Rect2(224, 2624, 32, 16)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "rail_18_9"
 kind = "flat"
 area = Rect2i(9, 18, 2, 1)
@@ -227,12 +228,12 @@ corner = Vector2(224, 2624)
 [node name="rail_18_19" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(320, 304)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -16)
 region_enabled = true
 region_rect = Rect2(224, 2624, 32, 16)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "rail_18_19"
 kind = "flat"
 area = Rect2i(19, 18, 2, 1)
@@ -254,12 +255,12 @@ corner = Vector2(224, 2624)
 [node name="rail_19_11" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(192, 320)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -16)
 region_enabled = true
 region_rect = Rect2(224, 2624, 32, 16)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "rail_19_11"
 kind = "flat"
 area = Rect2i(11, 19, 2, 1)
@@ -281,12 +282,12 @@ corner = Vector2(224, 2624)
 [node name="rail_19_17" type="Sprite2D" parent="Flat"]
 use_parent_material = true
 position = Vector2(288, 320)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -16)
 region_enabled = true
 region_rect = Rect2(224, 2624, 32, 16)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "rail_19_17"
 kind = "flat"
 area = Rect2i(17, 19, 2, 1)
@@ -307,12 +308,12 @@ corner = Vector2(224, 2624)
 
 [node name="far_1" type="Sprite2D" parent="Flat"]
 position = Vector2(120, 96)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -96)
 region_enabled = true
 region_rect = Rect2(192, 2112, 16, 96)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "far_1"
 kind = "flat"
 area = Rect2i(7, 0, 1, 6)
@@ -336,12 +337,12 @@ corner = Vector2(192, 2016)
 
 [node name="far_2" type="Sprite2D" parent="Flat"]
 position = Vector2(120, 96)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -96)
 region_enabled = true
 region_rect = Rect2(192, 2016, 16, 96)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "far_1"
 kind = "flat"
 area = Rect2i(7, 0, 1, 6)
@@ -365,12 +366,12 @@ corner = Vector2(192, 2016)
 
 [node name="far_3" type="Sprite2D" parent="Flat"]
 position = Vector2(424, 224)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -96)
 region_enabled = true
 region_rect = Rect2(192, 2208, 16, 96)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "far_2"
 kind = "flat"
 area = Rect2i(26, 8, 1, 6)
@@ -394,12 +395,12 @@ corner = Vector2(192, 2208)
 
 [node name="far_4" type="Sprite2D" parent="Flat"]
 position = Vector2(56, 240)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -96)
 region_enabled = true
 region_rect = Rect2(192, 1824, 16, 96)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "far_3"
 kind = "flat"
 area = Rect2i(3, 9, 1, 6)
@@ -423,12 +424,12 @@ corner = Vector2(192, 1824)
 
 [node name="far_5" type="Sprite2D" parent="Flat"]
 position = Vector2(360, 80)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -96)
 region_enabled = true
 region_rect = Rect2(192, 1824, 16, 96)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "far_4"
 kind = "flat"
 area = Rect2i(22, 0, 1, 5)
@@ -457,7 +458,7 @@ use_parent_material = true
 [node name="from_hall" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(232, 352)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "from_hall"
 kind = "spawn"
 area = Rect2i(14, 21, 1, 1)
@@ -479,7 +480,7 @@ states = PackedStringArray()
 [node name="to_hall" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(240, 384)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "to_hall"
 kind = "exit"
 area = Rect2i(13, 23, 4, 1)
@@ -502,7 +503,7 @@ states = PackedStringArray()
 [node name="boss_line" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(240, 320)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "boss_line"
 kind = "trigger"
 area = Rect2i(13, 19, 4, 1)
@@ -524,12 +525,12 @@ states = PackedStringArray()
 [node name="cradle" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(240, 144)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-48, -96)
 region_enabled = true
 region_rect = Rect2(0, 3264, 96, 96)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "cradle"
 kind = "stand"
 area = Rect2i(14, 8, 2, 1)
@@ -552,12 +553,12 @@ corner = Vector2(0, 3168)
 [node name="cradle2" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(240, 144)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-48, -96)
 region_enabled = true
 region_rect = Rect2(0, 3360, 96, 96)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "cradle"
 kind = "stand"
 area = Rect2i(14, 8, 2, 1)
@@ -580,12 +581,12 @@ corner = Vector2(0, 3168)
 [node name="cradle3" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(240, 144)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-48, -96)
 region_enabled = true
 region_rect = Rect2(0, 3168, 96, 96)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "cradle"
 kind = "stand"
 area = Rect2i(14, 8, 2, 1)
@@ -607,12 +608,12 @@ corner = Vector2(0, 3168)
 
 [node name="cradle_shine" type="Sprite2D" parent="Stands"]
 position = Vector2(240, 144)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-48, -96)
 region_enabled = true
 region_rect = Rect2(0, 2112, 96, 96)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "cradle_shine"
 kind = "stand"
 area = Rect2i(14, 8, 2, 1)
@@ -637,12 +638,12 @@ corner = Vector2(0, 2112)
 [node name="siphon" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(240, 144)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-64, -112)
 region_enabled = true
 region_rect = Rect2(0, 1024, 128, 112)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "siphon"
 kind = "stand"
 area = Rect2i(14, 8, 2, 1)
@@ -666,12 +667,12 @@ corner = Vector2(0, 1024)
 [node name="siphon2" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(240, 144)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-64, -112)
 region_enabled = true
 region_rect = Rect2(128, 2640, 128, 112)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "siphon"
 kind = "stand"
 area = Rect2i(14, 8, 2, 1)
@@ -694,12 +695,12 @@ corner = Vector2(128, 2640)
 [node name="siphon3" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(240, 144)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-64, -112)
 region_enabled = true
 region_rect = Rect2(128, 2640, 128, 112)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "siphon"
 kind = "stand"
 area = Rect2i(14, 8, 2, 1)
@@ -722,7 +723,7 @@ corner = Vector2(128, 2640)
 [node name="siphon_mark" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(240, 176)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "siphon_mark"
 kind = "look"
 area = Rect2i(14, 10, 2, 1)
@@ -743,7 +744,7 @@ states = PackedStringArray()
 [node name="tide_well" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(192, 176)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "tide_well"
 kind = "look"
 area = Rect2i(11, 10, 2, 1)
@@ -764,7 +765,7 @@ states = PackedStringArray()
 [node name="three_rings" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(240, 224)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "three_rings"
 kind = "look"
 area = Rect2i(14, 13, 2, 1)
@@ -785,12 +786,12 @@ states = PackedStringArray()
 [node name="pane_1" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(192, 80)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -80)
 region_enabled = true
 region_rect = Rect2(96, 3840, 32, 80)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "pane_1"
 kind = "stand"
 area = Rect2i(11, 4, 2, 1)
@@ -812,12 +813,12 @@ corner = Vector2(96, 3840)
 [node name="pane_2" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(224, 80)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -80)
 region_enabled = true
 region_rect = Rect2(96, 3840, 32, 80)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "pane_2"
 kind = "stand"
 area = Rect2i(13, 4, 2, 1)
@@ -839,12 +840,12 @@ corner = Vector2(96, 3840)
 [node name="pane_3" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(256, 80)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -80)
 region_enabled = true
 region_rect = Rect2(96, 3840, 32, 80)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "pane_3"
 kind = "stand"
 area = Rect2i(15, 4, 2, 1)
@@ -866,12 +867,12 @@ corner = Vector2(96, 3840)
 [node name="cracked_pane" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(288, 80)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -80)
 region_enabled = true
 region_rect = Rect2(96, 3840, 32, 80)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "cracked_pane"
 kind = "stand"
 area = Rect2i(17, 4, 2, 1)
@@ -893,12 +894,12 @@ corner = Vector2(96, 3840)
 
 [node name="cracked_pane2" type="Sprite2D" parent="Stands"]
 position = Vector2(288, 80)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -80)
 region_enabled = true
 region_rect = Rect2(192, 2400, 32, 80)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "cracked_pane"
 kind = "stand"
 area = Rect2i(17, 4, 2, 1)
@@ -923,12 +924,12 @@ corner = Vector2(192, 2400)
 [node name="pane_5" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(160, 96)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -80)
 region_enabled = true
 region_rect = Rect2(96, 3840, 32, 80)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "pane_5"
 kind = "stand"
 area = Rect2i(9, 5, 2, 1)
@@ -950,12 +951,12 @@ corner = Vector2(96, 3840)
 [node name="pane_6" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(320, 96)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -80)
 region_enabled = true
 region_rect = Rect2(96, 3840, 32, 80)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "pane_6"
 kind = "stand"
 area = Rect2i(19, 5, 2, 1)
@@ -977,12 +978,12 @@ corner = Vector2(96, 3840)
 [node name="pane_7" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(128, 112)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -80)
 region_enabled = true
 region_rect = Rect2(96, 3840, 32, 80)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "pane_7"
 kind = "stand"
 area = Rect2i(7, 6, 2, 1)
@@ -1004,12 +1005,12 @@ corner = Vector2(96, 3840)
 [node name="pane_8" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(352, 112)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -80)
 region_enabled = true
 region_rect = Rect2(96, 3840, 32, 80)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "pane_8"
 kind = "stand"
 area = Rect2i(21, 6, 2, 1)
@@ -1031,12 +1032,12 @@ corner = Vector2(96, 3840)
 [node name="pane_9" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(96, 128)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -80)
 region_enabled = true
 region_rect = Rect2(96, 3840, 32, 80)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "pane_9"
 kind = "stand"
 area = Rect2i(5, 7, 2, 1)
@@ -1058,12 +1059,12 @@ corner = Vector2(96, 3840)
 [node name="pane_10" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(384, 128)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-16, -80)
 region_enabled = true
 region_rect = Rect2(96, 3840, 32, 80)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "pane_10"
 kind = "stand"
 area = Rect2i(23, 7, 2, 1)
@@ -1085,12 +1086,12 @@ corner = Vector2(96, 3840)
 [node name="side_w0" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(72, 192)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -64)
 region_enabled = true
 region_rect = Rect2(240, 1664, 16, 64)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "side_w0"
 kind = "stand"
 area = Rect2i(4, 8, 1, 4)
@@ -1112,12 +1113,12 @@ corner = Vector2(240, 1664)
 [node name="side_e0" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(408, 192)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -64)
 region_enabled = true
 region_rect = Rect2(240, 1664, 16, 64)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "side_e0"
 kind = "stand"
 area = Rect2i(25, 8, 1, 4)
@@ -1139,12 +1140,12 @@ corner = Vector2(240, 1664)
 [node name="side_w1" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(72, 256)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -64)
 region_enabled = true
 region_rect = Rect2(240, 1664, 16, 64)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "side_w1"
 kind = "stand"
 area = Rect2i(4, 12, 1, 4)
@@ -1166,12 +1167,12 @@ corner = Vector2(240, 1664)
 [node name="side_e1" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(408, 256)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -64)
 region_enabled = true
 region_rect = Rect2(240, 1664, 16, 64)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "side_e1"
 kind = "stand"
 area = Rect2i(25, 12, 1, 4)
@@ -1193,12 +1194,12 @@ corner = Vector2(240, 1664)
 [node name="tunnel_w" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(200, 384)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -64)
 region_enabled = true
 region_rect = Rect2(240, 1664, 16, 64)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "tunnel_w"
 kind = "stand"
 area = Rect2i(12, 20, 1, 4)
@@ -1220,12 +1221,12 @@ corner = Vector2(240, 1664)
 [node name="tunnel_e" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(280, 384)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -64)
 region_enabled = true
 region_rect = Rect2(240, 1664, 16, 64)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "tunnel_e"
 kind = "stand"
 area = Rect2i(17, 20, 1, 4)
@@ -1247,7 +1248,7 @@ corner = Vector2(240, 1664)
 [node name="mended_pane" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(288, 96)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "mended_pane"
 kind = "look"
 area = Rect2i(17, 5, 2, 1)
@@ -1269,7 +1270,7 @@ states = PackedStringArray()
 [node name="dark_water" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(88, 208)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "dark_water"
 kind = "look"
 area = Rect2i(5, 11, 1, 2)
@@ -1290,7 +1291,7 @@ states = PackedStringArray()
 [node name="tunnel_glass" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(216, 352)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "tunnel_glass"
 kind = "look"
 area = Rect2i(13, 21, 1, 1)
@@ -1308,14 +1309,70 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
+[node name="ray_outside" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(232, 48)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-24, -48)
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 48)
+script = ExtResource("5")
+id = "ray_outside"
+kind = "prop"
+area = Rect2i(13, 2, 3, 1)
+condition = "!core_starlight_awake"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 4
+states = PackedStringArray("idle", "freed")
+
+[node name="ray_free" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(104, 64)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-24, -48)
+region_enabled = true
+region_rect = Rect2(0, 48, 48, 48)
+script = ExtResource("5")
+id = "ray_free"
+kind = "prop"
+area = Rect2i(5, 3, 3, 1)
+condition = "core_starlight_awake"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+frames = 4
+states = PackedStringArray("idle", "freed")
+
 [node name="lamp_1" type="Sprite2D" parent="Stands"]
 position = Vector2(136, 144)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -48)
 region_enabled = true
 region_rect = Rect2(64, 3840, 16, 48)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "lamp_1"
 kind = "prop"
 area = Rect2i(8, 8, 1, 1)
@@ -1339,12 +1396,12 @@ corner = Vector2(64, 3840)
 
 [node name="lamp_2" type="Sprite2D" parent="Stands"]
 position = Vector2(136, 144)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -48)
 region_enabled = true
 region_rect = Rect2(64, 3888, 16, 48)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "lamp_1"
 kind = "prop"
 area = Rect2i(8, 8, 1, 1)
@@ -1368,12 +1425,12 @@ corner = Vector2(64, 3840)
 
 [node name="lamp_3" type="Sprite2D" parent="Stands"]
 position = Vector2(344, 144)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -48)
 region_enabled = true
 region_rect = Rect2(64, 3840, 16, 48)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "lamp_2"
 kind = "prop"
 area = Rect2i(21, 8, 1, 1)
@@ -1397,12 +1454,12 @@ corner = Vector2(64, 3840)
 
 [node name="lamp_4" type="Sprite2D" parent="Stands"]
 position = Vector2(344, 144)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -48)
 region_enabled = true
 region_rect = Rect2(64, 3888, 16, 48)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "lamp_2"
 kind = "prop"
 area = Rect2i(21, 8, 1, 1)
@@ -1426,12 +1483,12 @@ corner = Vector2(64, 3840)
 
 [node name="lamp_5" type="Sprite2D" parent="Stands"]
 position = Vector2(104, 256)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -48)
 region_enabled = true
 region_rect = Rect2(64, 3840, 16, 48)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "lamp_3"
 kind = "prop"
 area = Rect2i(6, 15, 1, 1)
@@ -1455,12 +1512,12 @@ corner = Vector2(64, 3840)
 
 [node name="lamp_6" type="Sprite2D" parent="Stands"]
 position = Vector2(104, 256)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -48)
 region_enabled = true
 region_rect = Rect2(64, 3888, 16, 48)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "lamp_3"
 kind = "prop"
 area = Rect2i(6, 15, 1, 1)
@@ -1484,12 +1541,12 @@ corner = Vector2(64, 3840)
 
 [node name="lamp_7" type="Sprite2D" parent="Stands"]
 position = Vector2(376, 256)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -48)
 region_enabled = true
 region_rect = Rect2(64, 3840, 16, 48)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "lamp_4"
 kind = "prop"
 area = Rect2i(23, 15, 1, 1)
@@ -1513,12 +1570,12 @@ corner = Vector2(64, 3840)
 
 [node name="lamp_8" type="Sprite2D" parent="Stands"]
 position = Vector2(376, 256)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-8, -48)
 region_enabled = true
 region_rect = Rect2(64, 3888, 16, 48)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "lamp_4"
 kind = "prop"
 area = Rect2i(23, 15, 1, 1)
@@ -1543,12 +1600,12 @@ corner = Vector2(64, 3840)
 [node name="fish_1" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(472, 48)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-32, -32)
 region_enabled = true
 region_rect = Rect2(0, 1488, 64, 32)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "fish_1"
 kind = "glide"
 area = Rect2i(29, 2, 1, 1)
@@ -1574,12 +1631,12 @@ corner = Vector2(0, 1488)
 [node name="fish_2" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(8, 352)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-32, -32)
 region_enabled = true
 region_rect = Rect2(0, 1584, 64, 32)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "fish_2"
 kind = "glide"
 area = Rect2i(0, 21, 1, 1)
@@ -1604,12 +1661,12 @@ corner = Vector2(0, 1584)
 [node name="jelly_1" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(8, 336)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-24, -32)
 region_enabled = true
 region_rect = Rect2(0, 2496, 48, 32)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "jelly_1"
 kind = "glide"
 area = Rect2i(0, 20, 1, 1)
@@ -1634,12 +1691,12 @@ corner = Vector2(0, 2496)
 [node name="jelly_2" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(472, 304)
-texture = ExtResource("1")
+texture = ExtResource("2")
 centered = false
 offset = Vector2(-24, -32)
 region_enabled = true
 region_rect = Rect2(0, 2528, 48, 32)
-script = ExtResource("4")
+script = ExtResource("5")
 id = "jelly_2"
 kind = "glide"
 area = Rect2i(29, 18, 1, 1)

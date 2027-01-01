@@ -20,6 +20,9 @@ material = SubResource("6")
 script = ExtResource("3")
 id = "map_raft_inn"
 music = "mus_starlight"
+music_when = Dictionary[String, String]({
+"core_starlight_lent,!corin_left": "mus_lantern_night"
+})
 cells = Vector2i(18, 14)
 open_ground = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAQEBAQEBAQEBAQEAAAAAAAAAAQEBAQEBAQEBAQEAAAAAAAAAAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAQEAAAEBAQEBAQEBAQEBAQEBAQEAAAAAAAAAAAABAAAAAAAAAAAA")
 footing = "                                                       wwwwwwwwwwwwwwww  wwwwwwwwwwwwwwww  wwwwwwwwwwwwwwww  wwwwwwwwwwwwwwww       wwwwwwwwwww       wwwwwwwwwww       wwwwwwwwwww  wwwwwwwwwwwwwwww  wwwwwwwwwwwwwwww  wwwwwwwwwwwwwwww         w         "

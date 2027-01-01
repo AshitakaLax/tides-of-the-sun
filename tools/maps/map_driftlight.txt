@@ -2,7 +2,7 @@
 // Thirty rafts in a ring around the Eye. The south hangs on the Long Dock, the north on the way to the flats.
 family driftlight driftlight_lanterns
 music mus_starlight
-//music_when mus_lantern_night core_starlight_lent,!corin_left
+music_when mus_lantern_night core_starlight_lent,!corin_left
 dark_when starry
 glow_steps starry
 
@@ -112,9 +112,9 @@ person isaura-2 25 30 down if=by_scene
 stand bell_crane 20 22 4 1 bell_crane
 prop crane_foot 21 22 1 1 -
 look crane 21 22 1 1
-//prop bell 23 23 3 1 diving_bell:closed if=!used:bell_ready
-//prop bell 23 23 3 1 diving_bell:open if=used:bell_ready
-//prop winch 16 21 3 2 bell_winch:still
+prop bell 23 23 3 1 diving_bell:closed if=!used:bell_ready
+prop bell 23 23 3 1 diving_bell:open if=used:bell_ready
+prop winch 16 21 3 2 bell_winch:still
 person npc_fitch 21 25 up
 chest ch_dl_02 20 21 if=used:eye_chest
 prop bell_barrels 11 20 2 1 barrels
@@ -457,13 +457,14 @@ look names 13 21 5 1 if=core_starlight_lent,!corin_left
 stand garland_1 23 36 9 1 garland if=core_starlight_lent,!corin_left
 stand pennants_1 34 24 7 1 pennants if=core_starlight_lent,!corin_left
 // Lanterns that rise. The picture comes from the lane of the people.
-//glide sky_1 24 24 1 1 sky_lantern:gold 27 -8 22 5 if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
-//glide sky_2 29 26 1 1 sky_lantern:pink 26 -8 26 9 if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
-//glide sky_3 22 21 1 1 sky_lantern:blue 25 -8 24 14 if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
-//glide sky_4 31 22 1 1 sky_lantern:violet 28 -8 28 3 if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
-//glide sky_5 27 20 1 1 sky_lantern:green 30 -8 25 18 if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
+glide sky_1 24 24 1 1 sky_lantern:gold 27 -8 22 5 if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
+glide sky_2 29 26 1 1 sky_lantern:pink 26 -8 26 9 if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
+glide sky_3 22 21 1 1 sky_lantern:blue 25 -8 24 14 if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
+glide sky_4 31 22 1 1 sky_lantern:violet 28 -8 28 3 if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
+glide sky_5 27 20 1 1 sky_lantern:green 30 -8 25 18 if=core_starlight_lent,!corin_left,!dial:red_lanterns>=1
 // After that night: a second rope around every raft.
 flat second_rope_1 21 34 4 1 second_rope if=corin_left
+look second_rope 21 34 4 1 if=corin_left
 flat second_rope_2 27 34 4 1 second_rope if=corin_left
 flat second_rope_3 13 34 4 1 second_rope if=corin_left
 flat second_rope_4 22 18 4 1 second_rope if=corin_left
@@ -496,5 +497,5 @@ person villager_u 45 27 left if=corin_left
 person villager_t-2 21 45 right if=corin_left
 hum eye_water 27 29 lapping 9
 hum dock_water 27 48 lapping 7
-//hum chimes 1 23 wind_chimes 7
-//hum kettle 46 32 kettle 5
+hum chimes 1 23 wind_chimes 7
+hum kettle 46 32 kettle 5

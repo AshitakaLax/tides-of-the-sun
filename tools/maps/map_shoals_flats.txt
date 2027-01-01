@@ -78,6 +78,7 @@ flat tower_image 45 3 5 11 tower_mirror
 flat tower_image_light 46 11 3 3 tower_mirror_light if=starry,!corin_left
 look tower_in_the_water 46 10 3 2
 // The sky under the feet: a wide place without anything on it. The scene of the zip-line quest ends here.
+look moon_in_the_water 29 15 2 2 if=starry
 look sky_stage 26 13 14 8
 flat milky_way_1 16 23 7 5 milky_way if=starry
 flat milky_way_2 21 21 7 5 milky_way_b if=starry
@@ -86,7 +87,6 @@ flat milky_way_4 31 17 7 5 milky_way if=starry
 flat milky_way_5 36 15 7 5 milky_way_b if=starry
 flat milky_way_6 41 13 7 5 milky_way_c if=starry
 flat moon 28 13 4 5 moon_mirror if=starry
-look moon_in_the_water 29 15 2 2 if=starry
 glide falling_star 36 14 2 1 shooting_star 29 19 1 13 if=starry
 glide falling_star_2 14 8 2 1 shooting_star 7 13 1 19 if=starry
 glide far_lightning 49 38 4 2 heat_lightning 49 38 1 11 if=starry

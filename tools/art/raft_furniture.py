@@ -17,7 +17,7 @@ from tiles import Page
 
 DARK, BOARD, DECK, PAINT, PAPER, TAR, ROSE = (RAMP[n] for n in ("raft_dark", "raft_board", "raft_deck", "raft_paint", "raft_paper", "loft_tar", "shell_rose"))
 WOOD, PINK, SAIL, GOLD, VIOLET, PEARL = (RAMP[n] for n in ("star_driftwood", "star_sail_pink", "star_sail_yellow", "star_lantern", "star_violet", "pearl_shell"))
-BLUE, MINT, ROPE, MANGO, BRASS, BAMBOO = (RAMP[n] for n in ("paper_blue", "paper_mint", "hemp", "mango", "brass", "straw"))
+BLUE, MINT, ROPE, MANGO, BRASS, BAMBOO = (RAMP[n] for n in ("kite_blue", "paper_mint", "hemp", "mango", "brass", "straw"))
 DEEP, SKY, LAGOON, SHALLOW, GLOW = (RAMP[n] for n in ("star_deep", "high_sky", "star_lagoon", "star_shallow", "star_glow"))
 INK = "#4d4868"
 SWING = (0, 1, 0, -1)

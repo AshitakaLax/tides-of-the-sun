@@ -245,6 +245,8 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 			for who: String in step[1].split(","):
 				GameSession.party.call_up(who, step[1].split(","))
 			world.gather(world.leader().position, world.leader().facing)
+		"bench":
+			GameSession.party.step_back(step[1])
 		"turn":
 			await world.turn(step[1], step[2].to_int())
 		"give":

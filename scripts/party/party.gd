@@ -122,6 +122,13 @@ func call_up(id: String, keep: PackedStringArray = []) -> void:
 			return
 
 
+## Somebody of the active four lets the first one on the bench take their place.
+func step_back(id: String) -> void:
+	var from := members.find(member(id))
+	if from >= 0 and from < ACTIVE and members.size() > ACTIVE and not is_split():
+		swap(from, ACTIVE)
+
+
 func swap(a: int, b: int) -> void:
 	var one := members[a]
 	members[a] = members[b]

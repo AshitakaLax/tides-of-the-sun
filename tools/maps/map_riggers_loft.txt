@@ -65,4 +65,4 @@ stand lamp_light 16 4 1 1 ship_lamp_light
 flat door_glow 7 11 3 2 door_light if=!starry
 flat doormat 8 12 1 1 doormat
 flat door_posts 7 13 3 1 door_posts
-// hum wind_chimes 4 3 wind_chimes 6
+hum wind_chimes 4 3 wind_chimes 6
