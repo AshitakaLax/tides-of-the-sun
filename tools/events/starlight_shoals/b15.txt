@@ -9,19 +9,20 @@ if !used:b15_arrived,!core_starlight_awake
   title b15
   music mus_starlight
   fade out 0.3
-  place ellie 27 44 up
-  place champ 25 44 up
-  place sophie 29 45 up
-  place tessa 28 43 up
-  place kate 26 43 up
-  place levi 30 44 up
-  place jen 24 45 up
-  place corin 31 45 up
-  place caelen 22 43 left
-  place npc_fitch-2 21 41 down
-  place npc_nan_pelican-2 25 41 down
-  place villager_t-9 29 41 down
+  place ellie 27 46 up
+  place champ 25 46 up
+  place sophie 29 47 up
+  place tessa 28 45 up
+  place kate 26 45 up
+  place levi 31 46 up
+  place jen 23 47 up
+  place corin 32 47 up
+  place caelen 22 45 left
+  place npc_fitch-2 21 43 down
+  place npc_nan_pelican-2 25 43 down
+  place villager_t-9 29 43 down
   camera 27 47 0.1
+  box top
   fade in 1.0
   say - - *Thirty rafts are tied together in a ring. Some of them have been tied for so long that they have gardens. Somewhere in the middle somebody is practicing a waltz, always the same four bars.*
   say tessa huge_grin The *floor* moves! The whole *town* moves!
@@ -38,10 +39,10 @@ if !used:b15_arrived,!core_starlight_awake
   sound water_splash
   wait 0.8
   fade out 0.4
-  place caelen 23 42 right
-  place npc_fitch-2 22 42 right
-  place villager_t-9 24 42 left
-  place npc_nan_pelican-2 24 41 down
+  place caelen 23 44 right
+  place npc_fitch-2 22 44 right
+  place villager_t-9 24 44 left
+  place npc_nan_pelican-2 24 43 down
   fade in 0.5
   say npc_fitch-2 - Got you.
   say caelen embarrassed Thank you. It's only... I can stand here. It's up to my *knees*.
