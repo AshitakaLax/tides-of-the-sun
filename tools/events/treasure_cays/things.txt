@@ -1,0 +1,71 @@
+// Two islands that are one screen large. The Windrunner reaches them with her glider sails.
+
+event teakettle_rock
+on look map_cay_teakettle kettle_rock
+  if used:kettle_rock_met again
+  use kettle_rock_met
+  sound kettle
+  say - - *A rock with a handle and a spout. When the swell comes in underneath, it whistles.*
+  say levi big_grin Tea's ready!
+  say jen focused It is a blowhole. The water presses the air through a narrow... *(It whistles.)* ...Yes. Very well. Tea is ready.
+  end
+  label again
+  sound kettle
+  say - - *It whistles. One looks around for a cup in spite of oneself.*
+
+event teakettle_cup
+on look map_cay_teakettle stone_cup
+  say - - *Somebody has put a stone cup in front of the spout. It is full of rain. Somebody else has added a stone biscuit.*
+
+event teakettle_seat
+on look map_cay_teakettle seat_stone
+  say - - *A stone that is exactly right for sitting on. It has been sat on by people for so long that it has got the idea.*
+
+event teakettle_pool
+on look map_cay_teakettle tide_pool
+  say - - *Two crabs and a starfish in a tide pool. They look like people who are waiting for the tea.*
+
+event teakettle_sea
+on look map_cay_teakettle open_sea
+  say - - *Sea, and then more of it. The ship has put her sails away, and is pretending that she cannot fly.*
+
+event long_nap_hammock
+on look map_cay_long_nap hammock
+if !used:hammock
+  say - - *One hammock between two palms. It is nobody's. There is a sign on it, and the sign says so: "NOBODY'S."*
+  say sophie big_grin *Sophie looks at the hammock. She looks at the sign. She has been called worse.*
+  fade out 0.4
+  use hammock
+  sound winch
+  fade in 0.6
+  say - - *The palms have come a good deal closer to one another.*
+  wait 0.6
+  say ellie bright_smile Shall we wait for her?
+  say champ tongue_out *Champ lies down underneath, where the shade is. It is very large shade.*
+
+event long_nap_sophie
+on look map_cay_long_nap hammock
+  sound dogs_snore
+  say - - *Sophie is asleep on her back. One paw hangs over the edge, and it is rowing.*
+  say - - *When the ship leaves she will be aboard. Nobody has ever seen how she does it.*
+
+event long_nap_book
+on look map_cay_long_nap nap_book
+  say - - *A book lies open, face down. "Forty Ways of Doing Nothing." Whoever was reading it has got as far as the third.*
+
+event long_nap_hat
+on look map_cay_long_nap straw_hat
+  say - - *A straw hat. There is no one under it. It seems to be managing very well.*
+
+event long_nap_castle
+on look map_cay_long_nap sand_castle
+  say - - *A sand castle with a moat, a bridge, and a flag. It has been knocked down once and built again, a little farther from the water.*
+  say kate thoughtful That's what I'd do.
+
+event long_nap_crab
+on look map_cay_long_nap napping_crab
+  say - - *A crab, asleep in the shade of a leaf. Champ breathes on it very gently, to see if it is all right. It is.*
+
+event long_nap_sea
+on look map_cay_long_nap open_sea
+  say - - *There is nothing to do here as far as one can see.*

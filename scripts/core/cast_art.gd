@@ -5,7 +5,7 @@ extends RefCounted
 const FACES := "res://assets/characters/%s/bust_%s.png"
 ## Look and when it is worn, in the words of `Conditions`. The first that fits counts.
 const LOOKS: Dictionary[String, Array] = {
-	"ellie": [["ellie_default", ""]],
+	"ellie": [["ellie_charm", "charm_given"], ["ellie_default", ""]],
 	"champ": [["champ_unlit", "!kindled_verbena"], ["champ_default", ""]],
 	"sophie": [["sophie_unlit", "!kindled_verbena"], ["sophie_ironwood", "sq_missing_bone_cracker_done"],
 			["sophie_default", ""]],
@@ -15,8 +15,11 @@ const LOOKS: Dictionary[String, Array] = {
 	"kate": [["kate_default", ""]],
 	"levi": [["levi_default", ""]],
 	"jen": [["jen_default", ""]],
+	"varek": [["varek_lantern", ""]],
 }
 const SPECIAL := "res://assets/characters/%s/special.png"
+## An animation of a later scene has a sheet of its own.
+const SPECIAL_ALONE := "res://assets/characters/%s/special_%s.png"
 const TALL := Vector2i(32, 48)
 const LOW := Vector2i(32, 32)
 
@@ -54,20 +57,32 @@ static func battle_frame(id: String) -> Vector2i:
 	return SheetInfo.of("res://assets/characters/%s/battle_%s.png" % [id, look_of(id)], LOW if ["champ", "sophie"].has(id) else TALL)["frame"]
 
 
-static func special(id: String) -> Texture2D:
-	return load(SPECIAL % id)
+static func special(id: String, animation: String = "") -> Texture2D:
+	return load(_special_path(id, animation))
 
 
 ## The size of a frame of the special animations, which are played on the map.
-static func special_frame(id: String) -> Vector2i:
-	return SheetInfo.of(SPECIAL % id, battle_frame(id))["frame"]
+static func special_frame(id: String, animation: String = "") -> Vector2i:
+	return SheetInfo.of(_special_path(id, animation), battle_frame(id))["frame"]
+
+
+## The row of an animation on its sheet, or -1.
+static func special_row(id: String, animation: String) -> int:
+	if _special_path(id, animation) != SPECIAL % id:
+		return 0
+	var row := (SheetInfo.of(SPECIAL % id, battle_frame(id))["states"] as PackedStringArray).find(animation)
+	return row if row >= 0 else Content.character(id).special_animations.find(animation)
+
+
+static func _special_path(id: String, animation: String) -> String:
+	return SPECIAL_ALONE % [id, animation] if ResourceLoader.exists(SPECIAL_ALONE % [id, animation]) else SPECIAL % id
 
 
 ## How many frames of a row of special animations are drawn: the filled ones.
-static func special_frames(id: String, row: int) -> int:
-	var frame := special_frame(id)
-	var image := special(id).get_image()
-	var columns := special(id).get_width() / frame.x
+static func special_frames(id: String, row: int, animation: String = "") -> int:
+	var frame := special_frame(id, animation)
+	var image := special(id, animation).get_image()
+	var columns := special(id, animation).get_width() / frame.x
 	for i: int in range(columns - 1, 0, -1):
 		if image != null and not image.get_region(Rect2i(Vector2i(i, row) * frame, frame)).is_invisible():
 			return i + 1

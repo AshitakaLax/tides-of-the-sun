@@ -6,7 +6,8 @@ const Progress := preload("res://tests/content/test_progress.gd")
 
 ## What cannot be reached on a first visit, and the thing that opens it.
 const LATER: Dictionary[String, String] = {"ch_vc_05": "sky_thruster_part", "ch_ch_05": "sky_thruster_part"}
-const ACT_ONE: Array[String] = ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09", "b10", "b11", "b12", "b13"]
+const SO_FAR: Array[String] = ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09", "b10", "b11", "b12", "b13",
+		"b14", "b15", "b16"]
 ## The story at some moments of a visit: beats that are over, and quest steps that are done.
 const MOMENTS: Dictionary[String, Dictionary] = {
 	"before anything": {"beats": [], "quests": {}},
@@ -41,7 +42,17 @@ const MOMENTS: Dictionary[String, Dictionary] = {
 	"twelve cylinders": {"until": "b12", "quests": {"sq_kings_lost_shanty": 2, "sq_rogue_blueprint": 2}, "used": VAULT_OPEN},
 	"after b13 and all quests": {"until": "b13", "items": ["sky_thruster_part"], "used": VAULT_OPEN + ["red_lantern"],
 			"quests": {"sq_kings_lost_shanty": 5, "sq_rogue_blueprint": 5, "sq_tangled_aqueduct": 5}},
+	"the Shoals are fading": {"until": "b14", "quests": {}, "used": VAULT_OPEN},
+	"the Shoals by day": {"until": "b14", "quests": {}, "used": VAULT_OPEN, "dials": {"shoals_day": 1}},
+	"the Pearl Core is awake": {"until": "b14", "flags": ["core_starlight_awake"], "quests": {}, "used": PRISM_OPEN},
+	"the festival": {"until": "b15", "quests": {}, "used": PRISM_OPEN},
+	"bottles and gulls": {"until": "b15", "quests": {"sq_messages_in_neon_bottles": 1, "sq_zip_line_showdown": 1}, "used": PRISM_OPEN},
+	"after b16": {"until": "b16", "quests": {}, "used": PRISM_OPEN},
+	"after b16 and all quests": {"until": "b16", "used": PRISM_OPEN,
+			"quests": {"sq_messages_in_neon_bottles": 6, "sq_zip_line_showdown": 5}},
 }
+## What somebody has done in Prism Deep who stands before its core.
+const PRISM_OPEN: Array[String] = ["bell_ready", "hall_gate", "empty_seat", "eye_chest"]
 ## What somebody has done in the Causeway Vault who stands before its core.
 const VAULT_OPEN: Array[String] = ["vault_hatch", "lock_riddle", "lock_weight", "lock_ribbon", "core_door"]
 const RING: String = "map_vault_ring"
@@ -63,12 +74,16 @@ const OPENS: Dictionary[String, String] = {
 	"map_kingsreach": "core_mistwood_lent", "map_throne_room": "core_mistwood_lent", "map_anchor_inn": "core_mistwood_lent",
 	"map_royal": "core_mistwood_lent", "map_crown_reef": "levi_joined", "map_causeway": "levi_joined",
 	"map_glasswater": "levi_joined", "map_jens_study": "levi_joined", "map_beaker_inn": "levi_joined",
+	"map_shoals": "starlight_open", "map_glass_grotto": "starlight_open", "map_prism": "starlight_open",
+	"map_driftlight": "starlight_open", "map_lantern_house": "starlight_open", "map_raft_inn": "starlight_open",
+	"map_tide_market": "starlight_open", "map_skein": "starlight_open", "map_riggers_loft": "starlight_open",
+	"map_relay_top": "starlight_open", "map_cay": "ship_glider_sails",
 	"map_test_vault": "core_crownhaven_lent", "map_empty_workshop": "relay_built", "map_vault": "crownhaven_reached",
 }
 ## Where somebody can only be after the steps of a quest.
 const OPENS_BY_QUEST: Dictionary[String, Array] = {
 	"map_mossy_valley": ["sq_dino_sitting_duty", 3], "map_berry_grove": ["sq_dino_sitting_duty", 5],
-	"map_test_vault": ["sq_rogue_blueprint", 2],
+	"map_test_vault": ["sq_rogue_blueprint", 2], "map_glass_grotto": ["sq_messages_in_neon_bottles", 1],
 }
 
 
@@ -82,6 +97,8 @@ func test_maps_can_be_read() -> void:
 		check(not map.families.is_empty() and map.music.begins_with("mus_"), id + " has a tile family and music")
 		for condition: String in map.weather.values() + [map.traps_when]:
 			equal(Conditions.problems(condition), PackedStringArray(), id + ": weather and traps")
+		for condition: String in [map.air_when, map.glow_when]:
+			equal(Conditions.problems(condition), PackedStringArray(), id + ": air and glowing steps")
 		for condition: String in map.music_when:
 			equal(Conditions.problems(condition), PackedStringArray(), id + ": music")
 			check(map.music_when[condition] == "-" or ResourceLoader.exists("res://assets/music/%s.ogg" % map.music_when[condition]),
@@ -116,6 +133,8 @@ func test_maps_hold_what_the_design_places_there() -> void:
 func test_exits_lead_to_a_real_place() -> void:
 	for id: String in _written():
 		for exit: Dictionary in MapText.read(id).of_kind("exit"):
+			if exit["map"] == "world_chart":
+				continue
 			check(Content.has("maps", exit["map"]), "%s leads to unknown %s" % [id, exit["map"]])
 			if _written().has(exit["map"]):
 				equal(_count(MapText.read(exit["map"]), "spawn", exit["spawn"]), 1,
@@ -151,6 +170,63 @@ func test_everything_can_be_reached_on_foot() -> void:
 					if _there(thing) and not ["flat", "stand", "glide", "spawn"].has(thing["kind"]) and thing.get("art", "") != "-":
 						equal(_touches(reached, thing["area"]), _is_open(thing["name"]), "%s: %s" % [where, thing["name"]])
 	GameSession.new_game()
+
+
+## A diver finds a vent soon from everywhere, and never needs more than 25 seconds from one to the next: that is
+## what the document of Prism Deep promises.
+func test_nobody_is_far_from_air() -> void:
+	for id: String in _written():
+		var map := MapText.read(id)
+		if map.air == 0.0:
+			continue
+		var there := func(_thing: Dictionary) -> bool: return true
+		var pace := Walker.WALK_SPEED / GameMap.TILE
+		var vents: Array[Dictionary] = map.of_kind("vent")
+		check(not vents.is_empty(), id + " has a vent")
+		for vent: Dictionary in vents:
+			var far := _steps_from(map, vent, there)
+			var others: Array[Dictionary] = vents.filter(func(one: Dictionary) -> bool: return one != vent)
+			var nearest := INF
+			for other: Dictionary in others:
+				nearest = minf(nearest, far.get((other["area"] as Rect2i).position, INF))
+			check(others.is_empty() or nearest / pace <= 25.0, "%s: %s is more than 25 seconds from the next vent" % [id, vent["name"]])
+		var starts: Array[Vector2i] = []
+		for spawn: Dictionary in map.of_kind("spawn"):
+			starts.append((spawn["area"] as Rect2i).position)
+		var near: Dictionary[Vector2i, float] = {}
+		for vent: Dictionary in vents:
+			var far := _steps_from(map, vent, there)
+			for cell: Vector2i in far:
+				near[cell] = minf(near.get(cell, INF), far[cell])
+		for cell: Vector2i in map.reach(starts, there):
+			check(near.get(cell, INF) / pace <= map.air / 2.0, "%s: nobody gets to %s and back with one breath" % [id, cell])
+
+
+## Steps on foot from a thing to every cell.
+func _steps_from(map: RefCounted, thing: Dictionary, there: Callable) -> Dictionary[Vector2i, float]:
+	var out: Dictionary[Vector2i, float] = {}
+	var queue: Array[Vector2i] = [(thing["area"] as Rect2i).position]
+	out[queue[0]] = 0.0
+	while not queue.is_empty():
+		var cell: Vector2i = queue.pop_front()
+		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			if not out.has(cell + step) and map.can_walk(cell + step, there):
+				out[cell + step] = out[cell] + 1.0
+				queue.append(cell + step)
+	return out
+
+
+## Zip-lines run one way. Wherever one ends, there is a way out again.
+func test_no_line_leaves_anybody_behind() -> void:
+	for id: String in _written():
+		var map := MapText.read(id)
+		for thing: Dictionary in map.of_kind("zip"):
+			var start: Array[Vector2i] = [Vector2i(int(thing["to_col"]), int(thing["to_row"]))]
+			var there := func(one: Dictionary) -> bool: return one["kind"] != "zip" or one["if"] == ""
+			check(map.can_walk(start[0], there), "%s: %s ends on solid ground" % [id, thing["name"]])
+			var found: Dictionary[Vector2i, bool] = map.reach(start, there)
+			check(map.of_kind("exit").any(func(exit: Dictionary) -> bool: return found.has((exit["area"] as Rect2i).position)),
+					"%s: there is a way out from the end of %s" % [id, thing["name"]])
 
 
 ## Whoever jumps out at the party lives on that map, where a player also sees such a group and the simulator has
@@ -414,11 +490,17 @@ func _live(moment: Dictionary) -> void:
 	GameSession.new_game()
 	for id: String in moment.get("items", []):
 		GameSession.bag.add(id)
-	for id: String in moment["beats"] if moment.has("beats") else ACT_ONE.slice(0, ACT_ONE.find(moment["until"]) + 1):
+	for id: String in moment["beats"] if moment.has("beats") else SO_FAR.slice(0, SO_FAR.find(moment["until"]) + 1):
 		for flag: String in Content.beat(id).sets:
 			GameSession.set_flag(flag)
 		for who: String in Content.beat(id).party:
 			GameSession.party.join(who)
+	for flag: String in moment.get("flags", []):
+		GameSession.set_flag(flag)
+	for dial: String in moment.get("dials", {}):
+		GameSession.dials[dial] = moment["dials"][dial]
+	if GameSession.has_flag("corin_left"):
+		GameSession.party.leave("corin")
 	for quest: String in moment["quests"]:
 		GameSession.quest_steps[quest] = moment["quests"][quest]
 		if moment["quests"][quest] == Content.quest(quest).steps.size():
@@ -465,10 +547,10 @@ func _with_every_dial(map: MapText, start: Vector2i) -> Dictionary[Vector2i, boo
 	while not open.is_empty():
 		var now: Array = open.pop_back()
 		GameSession.dials = now[1]
-		var here := map.reach([now[0]] as Array[Vector2i], _there, GameSession.dials)
 		var seen: Dictionary = known.get_or_add(str(GameSession.dials), {})
 		if seen.has(now[0]):
 			continue
+		var here := map.reach([now[0]] as Array[Vector2i], _there, GameSession.dials)
 		seen.merge(here)
 		out.merge(here)
 		for lever: Dictionary in map.of_kind("lever"):

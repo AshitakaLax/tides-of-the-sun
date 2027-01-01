@@ -17,7 +17,7 @@ on look map_kingsreach_harbor blue_sail
 if party:levi
   say - - *A royal blue sail is spread out to be mended. It is for the Prince's next ship.*
   say levi sincere My *next* one. They've already started on my next one.
-  say corin neutral That's what sails are for. You lose one, somebody sews another.
+  here say corin neutral That's what sails are for. You lose one, somebody sews another.
 
 event harbor_blue_sail_before
 on look map_kingsreach_harbor blue_sail
@@ -69,7 +69,11 @@ on look map_kingsreach_harbor bench
 
 event harbor_ropes
 on look map_kingsreach_harbor rope_1
+  if corin_left left
   say corin crooked_grin Look at that. Coiled to the *left*, every one. You could eat off this harbor. It makes me nervous.
+  end
+  label left
+  say levi neutral Coiled to the left, every one. Corin said that it made him nervous. ...I've started to see it, too.
 
 event harbor_gangway
 on look map_kingsreach_harbor gangway
@@ -819,7 +823,11 @@ on look map_crown_reef wreck_bow
 event reef_wreck_stern
 on look map_crown_reef wreck_stern
   say - - *The stern, with the Prince's cabin. There is still a mug on the shelf. It has not moved.*
+  if corin_left left
   say corin neutral She was a good ship. She got everybody off. You can't ask more of one.
+  end
+  label left
+  say levi sincere He said that she was a good ship, because she got everybody off. I hold on to that one.
 
 event reef_wreck_mast
 on look map_crown_reef wreck_mast

@@ -1,0 +1,133 @@
+// The Glass Grotto: half under water, and full of bottles that the sea has carried here for a hundred years. Section 3 of
+// story/islands/05_starlight_shoals.md. Champ follows three scents into three corners: north-west, north-east, south-east.
+family starlight_shoals
+music mus_prism_deep
+
+ground
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwoowwwwwwwwwoooooowwwwwwwwoowwww
+wwwoooowwwwwwwooo--ooowwwwwooooooww
+wwwoo..oowwwwwoo---ooowwwwoopppooww
+wwwoo..oowwwwwwo---oowwwwwoopppooww
+wwwooooowwwwwwwoooooowwwwwwooooooww
+wwwooowwwwwwwwwwoooooooowwwoooowwww
+wwwooowwwwooowww----ooooooooooowwww
+wwwooooooooo---------oooooooooowwww
+wwwooooooooo-----..----oooooooowwww
+wwwooooooooo-~~--..-~~---oooowwwwww
+wwwoooooooo--~~~----~~~~---owwwwwww
+wwwwwwwoo---~~~~~----~~----wwwwwwww
+wwwwwwwoo--~~~~----------oowwwwwwww
+wwwwwwwooo------------ooooowwwwwwww
+wwwwwwooooooooooo-oooooooooooowwwww
+wwwwwoooooowwwwoo-ooooowwoooooowwww
+wwwwoooowwwwwwwoo-ooowwwwwwoooowwww
+wwwwoooowwwwwwwoo-oowwwwwwwoooowwww
+wwwoooooowwwwwwooooowwwwwooooooooww
+wwwoooooowwwwwoooooowwwwwo...ooooww
+wwoo...ooowwwooooooooowwwo...o--oww
+wwoo...ooowwwoooooooooowwoooo---oww
+wwwwoooowwwwwoooooooooowwwwoo--wwww
+wwwwwwwwwwwwwoooooooowwwwwwwoowwwww
+wwwwwwwwwwwwwwwwooowwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwooowwwwwwwwwwwwwwww
+
+objects
+// The way in and out, under the arch.
+spawn from_flats 17 27 up
+exit to_flats 16 29 3 1 map_shoals_flats from_grotto
+// Three scents in three corners. Each bottle is half in the sand until Champ has found it.
+scent scent_marigold 5 7
+prop bottle_marigold 4 7 1 1 neon_bottle:buried if=!used:bottle_marigold
+scent scent_cocoa 31 7
+prop bottle_cocoa 31 6 1 1 neon_bottle:buried if=!used:bottle_cocoa
+scent scent_tar 28 24
+prop bottle_tar 29 24 1 1 neon_bottle:buried if=!used:bottle_tar
+// Things to look at.
+flat sea_window 15 2 4 2 sea_window
+look sea_window 15 3 4 1
+stand light_shaft 16 13 4 1 light_shaft
+look hole_in_the_roof 17 12 2 1
+prop giant_bottle 7 25 3 1 giant_bottle
+prop letter_line 3 22 4 1 letter_line
+prop bottle_organ 7 11 4 1 bottle_organ
+prop ship_bottle 25 24 3 1 ship_bottle
+prop heap_1 13 24 2 1 bottle_heap_d
+stand heap_1_light 13 24 2 1 bottle_heap_d_light
+prop heap_2 20 25 3 1 bottle_heap_b
+stand heap_2_light 20 25 3 1 bottle_heap_b_light
+prop heap_3 3 5 3 1 bottle_heap_b
+stand heap_3_light 3 5 3 1 bottle_heap_b_light
+prop heap_4 27 5 4 1 bottle_heap
+stand heap_4_light 27 5 4 1 bottle_heap_light
+prop heap_5 25 22 2 1 bottle_heap_d
+stand heap_5_light 25 22 2 1 bottle_heap_d_light
+prop heap_6 22 10 5 1 bottle_heap_c
+stand heap_6_light 22 10 5 1 bottle_heap_c_light
+prop heap_7 3 12 3 1 bottle_heap_b
+stand heap_7_light 3 12 3 1 bottle_heap_b_light
+prop heap_8 2 25 3 1 bottle_heap_b
+stand heap_8_light 2 25 3 1 bottle_heap_b_light
+prop heap_9 22 17 3 1 bottle_heap_b
+stand heap_9_light 22 17 3 1 bottle_heap_b_light
+prop heap_10 7 18 2 1 bottle_heap_d
+stand heap_10_light 7 18 2 1 bottle_heap_d_light
+prop heap_11 31 22 2 1 bottle_heap_d
+stand heap_11_light 31 22 2 1 bottle_heap_d_light
+prop column_1 3 14 2 1 glass_column
+prop column_2 28 9 2 1 glass_column_b
+prop column_3 15 21 1 1 stalagmite
+prop column_4 19 21 1 1 stalagmite
+prop column_5 11 18 2 1 glass_column_b
+prop column_6 5 19 1 1 stalagmite
+prop column_7 25 13 1 1 stalagmite
+prop bottle_1 10 13 1 1 bottle_b
+prop bottle_2 14 26 1 1 bottle
+prop bottle_3 20 26 1 1 bottle_e
+prop bottle_4 7 8 1 1 bottle_d
+prop bottle_5 32 6 1 1 bottle_c
+prop bottle_6 25 19 1 1 bottle_b
+prop bottle_7 29 20 1 1 bottle_e
+prop bottle_8 10 19 1 1 bottle
+// Enemies: one group on each side of the lake.
+fight enc_ss_03 8 13
+fight enc_ss_03 26 12
+// What the light makes of the glass.
+flat wall_light_1 4 2 2 2 wall_light:rose
+flat wall_light_2 29 2 2 2 wall_light:violet
+flat wall_light_3 27 3 2 2 wall_light:amber
+flat wall_light_4 31 3 2 2 wall_light:blue
+flat wall_light_5 7 4 2 2 wall_light:green
+flat wall_light_6 21 7 2 2 wall_light:rose
+flat wall_light_7 10 8 2 2 wall_light:violet
+flat wall_light_8 24 8 2 2 wall_light:amber
+flat wall_light_9 6 9 2 2 wall_light:blue
+flat wall_light_10 13 9 2 2 wall_light:green
+flat wall_light_11 27 16 2 2 wall_light:rose
+flat wall_light_12 25 20 2 2 wall_light:violet
+flat wall_light_13 31 20 2 2 wall_light:amber
+flat wall_light_14 20 22 2 2 wall_light:blue
+flat floor_light_1 27 11 3 2 floor_light_green
+flat floor_light_2 4 12 3 2 floor_light_amber
+flat floor_light_3 18 26 3 2 floor_light_rose
+flat floor_light_4 4 20 3 2 floor_light_blue
+flat floor_light_5 24 10 3 2 floor_light_violet
+flat floor_light_6 13 24 3 2 floor_light_green
+flat floor_light_7 28 20 3 2 floor_light_amber
+flat floor_light_8 17 22 3 2 floor_light_rose
+flat floor_light_9 3 9 3 2 floor_light_blue
+flat sand_glow_1 5 24 2 2 sand_glow_b
+flat sand_glow_2 17 12 2 2 sand_glow_b
+flat sand_glow_3 27 23 2 2 sand_glow_b
+flat afloat_1 18 16 1 1 bottle_afloat
+flat afloat_2 16 14 1 1 bottle_afloat_b
+flat afloat_3 12 11 1 1 bottle_afloat_c
+flat afloat_4 24 13 1 1 bottle_afloat
+flat afloat_5 20 17 1 1 bottle_afloat_b
+flat afloat_6 30 6 1 1 bottle_afloat_c
+flat afloat_7 21 16 1 1 bottle_afloat
+flat afloat_8 18 15 1 1 bottle_afloat_b
+flat afloat_9 15 17 1 1 bottle_afloat_c

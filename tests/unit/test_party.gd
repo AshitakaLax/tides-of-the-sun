@@ -59,6 +59,21 @@ func test_taking_off_health_gear_lowers_hp() -> void:
 	equal(champ.hp, 62, "HP is never above the maximum")
 
 
+func test_a_hammock_is_worth_less_than_a_bed() -> void:
+	var party := Party.new()
+	party.join("ellie")
+	party.join("champ")
+	var ellie := party.member("ellie")
+	var champ := party.member("champ")
+	ellie.hp = 1
+	ellie.mp = 0
+	var full := champ.hp
+	party.restore(80)
+	equal(ellie.hp, ceili(ellie.stat("max_hp") * 0.8), "HP after the hammock")
+	equal(ellie.mp, ceili(ellie.stat("max_mp") * 0.8), "MP after the hammock")
+	equal(champ.hp, full, "whoever feels well keeps feeling well")
+
+
 func test_bag_counts() -> void:
 	var bag := Bag.new()
 	equal(bag.add("it_mango", 98), 98, "98 mangoes")

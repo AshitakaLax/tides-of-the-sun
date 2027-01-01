@@ -39,6 +39,21 @@ static func music(id: String) -> void:
 	_music.play.call_deferred()
 
 
+## How far the music has come, in seconds from the beginning of its file.
+static func position() -> float:
+	return _music.get_playback_position() if _ready_to_play() and _music.playing else 0.0
+
+
+static func seek(seconds: float) -> void:
+	if _ready_to_play() and _music.playing:
+		_music.seek(seconds)
+
+
+## Nothing at all is heard until it is taken back. What plays goes on, silently.
+static func hush(on: bool) -> void:
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), on)
+
+
 static func playing() -> String:
 	return _playing
 

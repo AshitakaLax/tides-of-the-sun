@@ -1,0 +1,331 @@
+// What the people of the Shoals say, for each state of the story. The first event that fits is played, so special
+// cases stand above general ones. The story is in b15.txt and b16.txt and the quests are in quests.txt: both are read first.
+//
+//   fading    until the Pearl Core wakes (b15)
+//   festival  after that, until the red night
+//   dark      after b16 (`corin_left`)
+
+// ===== Driftlight ==========================================================================
+
+event isaura_dark
+on talk isaura
+if corin_left,!used:isaura_dark
+  use isaura_dark
+  say isaura - They're folded. All of them, one by one. I haven't put them *away*. That's a different shelf.
+  say ellie worried Are you sorry that you lent it to us?
+  wait 0.8
+  say isaura - Come here, child. Hold this. *(It is a brush.)* I've been sorry about a good many things in this house. I never was about a light.
+
+event isaura_dark_again
+on talk isaura
+if corin_left
+  say isaura - The first one's still up there. The blank one. I can see it when I lean out. I lean out a good deal.
+
+event fitch_festival
+on talk npc_fitch
+if core_starlight_lent,!corin_left
+  say npc_fitch - They've asked me to go up the *ladder*. To hang the last string. I said I'd sooner go down for it. They said that it isn't *down* there.
+
+event fitch_dark
+on talk npc_fitch
+  say npc_fitch - I went in, you know. That night. When the lad walked along the dock. I thought, there's one going in, and I had my boots half off.
+  say npc_fitch - And then he didn't fall. He *walked*. There isn't a rule for that.
+
+event nan_fading
+on talk npc_nan_pelican
+if !core_starlight_awake
+  say npc_nan_pelican - Have you a towel, love? One should always have a towel. You never know who's coming.
+
+event quartet_fading
+on talk npc_the_quartet
+if !core_starlight_awake
+  say npc_the_quartet - One, two, three, one, two... Who was that? That was *three* and a half. There isn't a three and a half!
+  say npc_the_quartet - We're cousins. We've been practicing this waltz since we were nine. We always get as far as the fourth bar, and then somebody's *offended*.
+
+event quartet_festival
+on talk npc_the_quartet
+if !corin_left
+  say npc_the_quartet - Bar *sixteen!* We've never been in bar sixteen before! It's *lovely* here! There's a tune in it!
+
+event quartet_dark
+on talk npc_the_quartet
+if !used:quartet_dark
+  use quartet_dark
+  say npc_the_quartet - We stopped in the middle of a bar. I had my bow in the air. It's still... I can still feel it, up there.
+  say npc_the_quartet - Nobody wants to be the one who says "from the top". We'll finish it. Only not until there's somebody to finish it *for*.
+
+event quartet_dark_again
+on talk npc_the_quartet
+  say npc_the_quartet - Bar seventeen. Second beat. We've written it down, so that we'll know where we were.
+
+event raft_quiet
+on talk villager_t-5
+if !core_starlight_awake
+  say villager_t-5 - As you like.
+  say - - *There is a towel over his shoulder. It is quite dry. The mug in his hand has been cold for days.*
+
+event raft_folk_fading
+on talk villager_t
+if !core_starlight_awake
+  say villager_t - Did you fall in? No? Oh. Well, have the cocoa anyway. It's made now.
+
+event raft_folk_festival
+on talk villager_t
+if !corin_left
+  say villager_t - My daughter's Edda. She'd have been thirty this year. I send her one every time, and I always write it large, because she wouldn't wear her spectacles.
+
+event raft_folk_dark
+on talk villager_t
+if !used:edda_said
+  use edda_said
+  say villager_t - I looked at my feet. When he said it. You'll have seen me.
+  wait 0.8
+  say villager_t - I thought: no more empty chair. And then the little one of you said what she said, about the missing. And I thought, but that's *mine*. That's the only thing of Edda's that I've still got.
+
+event raft_folk_dark_again
+on talk villager_t
+  say villager_t - I've tied the raft with a second rope. It isn't against the weather.
+
+event raft_child_fading
+on talk villager_u
+if !core_starlight_awake
+  say villager_u - I jumped up and down on the water and it *didn't light up*. I jumped really hard. I think that I've used it all up.
+  say kate thoughtful You can't use up a thing like that. It's only asleep. Jump more *quietly*.
+
+event raft_child_festival
+on talk villager_u
+if !corin_left
+  say villager_u - *LOOK!* Look at my *feet!* I'm doing that! That's *me!*
+
+event raft_child_dark
+on talk villager_u
+  say villager_u - Isaura says that it wasn't the lanterns' fault. She let me keep mine. I don't light it. I only *hold* it.
+
+// ----- The Easy Mooring ---------------------------------------------------------------------
+
+event tomkin_first
+on talk npc_tomkin
+if !used:tomkin_met
+  use tomkin_met
+  say npc_tomkin - Welcome-to-the-Easy-Mooring-please-ignore-the-smell.
+  say tessa neutral What smell?
+  say npc_tomkin - ...There's no smell.
+  say sophie side_eye *Sophie looks at the pot in the corner. She looks at it for some time.*
+  say npc_tomkin - My aunt owns it. I'm minding it. I'm *twelve*. It's 250 marks, and I can do the bill in my head, and nothing has gone wrong at *all*.
+  call tomkin_desk
+
+event tomkin
+on talk npc_tomkin
+  if core_starlight_lent,!corin_left festive
+  if corin_left dark
+  say npc_tomkin - Good evening. The Easy Mooring. 250 marks. Please swing in one direction only.
+  call tomkin_desk
+  end
+  label festive
+  say npc_tomkin - We're *full*. I've always wanted to say that! We aren't, really. I just wanted to say it. 250 marks.
+  call tomkin_desk
+  end
+  label dark
+  say npc_tomkin - 250 marks, please. I've put the big lamp in the window. My aunt says that it's a waste of oil. My aunt can *write* to me about it.
+  call tomkin_desk
+
+event tomkin_desk
+on call
+  ask - - *Hanging beds for nine. They creak very quietly, all in the same rhythm.*
+  option sleep Sleep for a while
+  option not Not now
+  label not
+  end
+  label sleep
+  if marks:250 paid
+  say npc_tomkin - Oh. Um. You could owe it? I'd have to write that down. I've got a *book* for it.
+  fade out 0.6
+  rest
+  wait 0.8
+  fade in 0.6
+  end
+  label paid
+  pay 250
+  if core_starlight_lent,!corin_left night
+  ask npc_tomkin - When shall I wake you? I've got a gong. It's really a lid.
+  option day In the morning
+  option evening When it's dark again
+  label day
+  turn shoals_day 1
+  inn driftlight
+  say npc_tomkin - *BONG!* Good morning! It's rice for breakfast. It's *mostly* rice.
+  end
+  label evening
+  turn shoals_day 0
+  inn driftlight
+  say npc_tomkin - *BONG!* Good evening! You've missed the rice. You've been lucky.
+  end
+  label night
+  inn driftlight
+  say npc_tomkin - *BONG!* It isn't morning. It isn't going to be, not today. But you're *rested*.
+
+// ----- The Tide Market ----------------------------------------------------------------------
+
+event coraline_first
+on talk npc_coraline_day
+if !used:coraline_met
+  use coraline_met
+  say npc_coraline_day - Come in, come in! Everything in here was somebody's house once! Mostly *whelks!*
+  say npc_coraline_day - Shell's better than steel. It grows. You drop it, it doesn't sulk. And will you look at the *shoulders* on that one!
+  say levi flexing_smirk They're only shoulders.
+  say npc_coraline_day - They're *lovely*. There's a table over there, Prince. Whenever you're ready.
+  shop shop_driftlight_coraline_day
+
+event coraline_dark
+on talk npc_coraline_day
+if corin_left
+  say npc_coraline_day - I was in there with my arms full of helmets when it went red. I could have picked him up with one hand, your Admiral. I keep thinking that. *One hand*.
+  say npc_coraline_day - And I didn't. I was listening. That's what frightens me. What'll you have?
+  shop shop_driftlight_coraline_day
+
+event coraline
+on talk npc_coraline_day
+  say npc_coraline_day - Try it on, jump up and down, and if it pinches, *tell* me! It won't be offended. It's a clam.
+  shop shop_driftlight_coraline_day
+
+event arm_wrestling
+on look map_tide_market arm_table
+if !used:arm_wrestled
+  ask npc_coraline_day - A small table, and two hollows in the wood, where the elbows go. One of them is a good deal deeper. Well, Prince?
+  option go Levi sits down
+  option leave Not today
+  label leave
+  say npc_coraline_day - It's not going anywhere. Neither am I.
+  end
+  label go
+  use arm_wrestled
+  place npc_coraline_day 5 6 down
+  place levi 5 8 up
+  place jen 8 9 left
+  place tessa 3 9 up
+  place kate 7 9 up
+  place ellie 4 9 up
+  camera 6 10 0.4
+  say levi big_grin I ought to say that I've never lost. I don't want you to feel...
+  say npc_coraline_day - Ready?
+  sound hit_heavy
+  shake 0.5
+  wait 0.4
+  say - - *It is over before Jen has got out her pencil.*
+  say levi speechless ...
+  say kate amazed You went *through* the *table!*
+  say levi big_grin *AGAIN!*
+  say npc_coraline_day - Again? You sure, Prince? I can do left-handed.
+  sound hit_heavy
+  shake 0.5
+  say - - *She can.*
+  say jen hidden_smile I make it two seconds, all together. *(She writes it down, and underlines it.)*
+  say levi sincere What do you *eat?*
+  say npc_coraline_day - Melons, love. With the *skin* on.
+  gather
+  camera_home 0.5
+
+event arm_wrestling_again
+on look map_tide_market arm_table
+  say levi neutral I've been thinking about my elbow. I think that it was the elbow.
+  say npc_coraline_day - It wasn't the elbow.
+
+event tide_market_dark
+on talk villager_w
+if corin_left
+  say villager_w - Take a melon for the road. No, put your purse away. He was at the end of the counter every day, that boy, with a coin. He never bought anything. He only asked what things *cost*.
+  shop shop_driftlight_tide_market
+
+event tide_market
+on talk villager_w
+  say villager_w - Mangoes, tonic, glass with a storm in it! And broth! The broth's for *throwing*, mind. Don't drink the broth.
+  shop shop_driftlight_tide_market
+
+// ===== Skein ===============================================================================
+
+event juno_shop
+on talk npc_juno_marl
+  if used:juno_met again
+  use juno_met
+  say npc_juno_marl - Shut the door. Damp gets in the hemp. Don't touch the blue. What do you need?
+  say kate neutral What does the blue one do?
+  say npc_juno_marl - It's *drying*.
+  shop shop_skein_riggers_loft
+  end
+  label again
+  say npc_juno_marl - Hm. You put things back where you found them. Go on, then.
+  shop shop_skein_riggers_loft
+
+event kip_dark
+on talk npc_kip
+if corin_left
+  say npc_kip - We go in twos now, on the lookout. One looks at the red lamps, and the other looks at the one who's looking. It's a *rule*.
+  say tessa neutral That's a good rule.
+
+event kip_met
+on talk npc_kip
+if used:kip_race
+  say npc_kip - I've been practicing. I can do the short line with my eyes *shut*. I can't stop at the end, yet. That's next.
+  say tessa huge_grin Rematch! When everything's *over!* I'll bring a stopwatch!
+
+event kip
+on talk npc_kip
+  say npc_kip - They only run the one way, the lines. If you want to go back, you've got to go *on*. You'll get there. It's quicker than thinking about it.
+
+event abalone_dark
+on talk npc_mother_abalone
+if corin_left
+  say npc_mother_abalone - Hold your breath, child. Then let it go. That's all anyone can do in a bad sea.
+
+event abalone_festival
+on talk npc_mother_abalone
+if core_starlight_awake
+  say npc_mother_abalone - I was forty feet down when it lit up. I could see my own *hands*. I'd forgotten that they were so old. Lovely, though. Sit. There's supper. *KIP! SUPPER!*
+  say npc_mother_abalone - He can hear me. He's *pretending*.
+
+event abalone
+on talk npc_mother_abalone
+  say npc_mother_abalone - I can hold my breath through any argument. My husband once talked for four minutes. He's never got over it.
+  say npc_mother_abalone - You'll not have seen a boy go by? Thirteen, fast, hungry, and won't come *down*?
+
+event gus_dark
+on talk npc_gus
+if corin_left
+  say npc_gus - He sat over there, your friend. All that afternoon. I said, "Lovely, isn't it?" And he said, "Which part?"
+  say npc_gus - I've been trying to think of the answer. There was one, I'm sure.
+
+event gus_after
+on talk npc_gus
+if quest:sq_zip_line_showdown>=5
+  say npc_gus - They've asked me to coil rope. On the *ground*. On an actual piece of *ground*. I said that I'd have to think about it. *(He is already packing.)*
+
+event gus
+on talk npc_gus
+  say npc_gus - Lovely up here. Lovely. I'm holding this post because I like it.
+  say sophie soft_eyes *Sophie sits down on the side of him where the edge is.*
+  say npc_gus - ...Good dog. Very good dog. Stay.
+
+event rigger_dark
+on talk villager_v
+if corin_left
+  say villager_v - Four of them tonight, all along the south. Red ones. They don't come any nearer. They just want us to know how many there are.
+  say villager_v - So we've hung out *five*. White.
+
+event rigger
+on talk villager_v
+  say villager_v - Tie it, tag it, and have it looked at. If you fall off here it's your own fault *and* somebody else's. That way everyone's careful.
+
+// ----- Somebody who looks south -------------------------------------------------------------
+
+event corin_relay_top
+on talk corin
+if relay_given_to_corin,!corin_left,map:map_relay_top
+  say corin crooked_grin You've come up for the view? It's all right. There's a lot of it. Most of it's flat.
+  wait 0.8
+  say - - *It is not one of his better ones. He seems to know.*
+  say ellie neutral What are you looking at?
+  say corin neutral South.
+  wait 0.8
+  say ellie neutral *She looks, too. There is nothing there, as far as one can see. There is a great deal of it.*
+  say ellie bright_smile Come down for the lanterns, when it's time. I'll save you a brush.
+  say corin small_true_smile ...Yeah. You do that.

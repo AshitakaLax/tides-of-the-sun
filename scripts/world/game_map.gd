@@ -22,6 +22,11 @@ const SOLID: PackedStringArray = ["person", "chest", "prop", "save", "lever"]
 @export var weather: Dictionary[String, String] = {}
 ## A sound that every step makes besides its own to the conditions under which it does.
 @export var footsteps: Dictionary[String, String] = {}
+## Seconds of breath under water, 0 where there is air, and when it counts.
+@export var air: float = 0.0
+@export var air_when: String = ""
+## When steps leave rings of light, in the words of `Conditions`. Empty means never.
+@export var glow_when: String = ""
 @export var cells: Vector2i
 ## One byte for each cell, row by row: 1 where the ground alone can be walked on.
 @export var open_ground: PackedByteArray
@@ -122,6 +127,14 @@ func gear_at(cell: Vector2i) -> GearWheel:
 ## Whether somebody who steps on this cell sets off a puff of dust.
 func is_trap(cell: Vector2i) -> bool:
 	return traps_to != "" and footing_at(cell) == "x" and Conditions.met(traps_when)
+
+
+func has_no_air() -> bool:
+	return air > 0.0 and Conditions.met(air_when)
+
+
+func glows_underfoot() -> bool:
+	return glow_when != "" and Conditions.met(glow_when)
 
 
 func is_dark() -> bool:

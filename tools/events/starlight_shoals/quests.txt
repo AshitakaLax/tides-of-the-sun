@@ -1,0 +1,450 @@
+// Messages in Neon Bottles (villages/driftlight.md section 9) and The Zip-Line Showdown (villages/skein.md section 9).
+// Both can be played before the festival or after it. A number in `quest <id> <n>` is how many steps are done.
+// The deliveries stand in the books of Port Brass, Mistwood Isle and Crownhaven Atoll.
+
+// ----- Messages in Neon Bottles -------------------------------------------------------------
+
+event bottles_offer
+on talk npc_nan_pelican
+if core_starlight_lent,!quest:sq_messages_in_neon_bottles>=0
+  if corin_left dark
+  say npc_nan_pelican - Six years old, blue as a plum, and a woman I'd never met says, "Got you." Best two words there are.
+  say npc_nan_pelican - I've waited all my life to say them to somebody. And now there's someone out on the flats, and nobody's *listening*.
+  jump lights
+  label dark
+  say npc_nan_pelican - He's not drowned, that boy. He's just gone under. There's a difference. I'd know.
+  say npc_nan_pelican - Sit down a minute. You can't do anything for him tonight. But you might do something for somebody else.
+  label lights
+  quest sq_messages_in_neon_bottles 0
+  say npc_nan_pelican - At low tide there are lights under the sand, northeast of here, by the old arch. Not stars. Three of them, the same three every year. I think that somebody put them in the water, and that they've never been pulled out.
+  say champ alert_ears *Champ has stood up. Out there, in all that salt, is something that does not smell of salt.*
+  say npc_nan_pelican - *He* knows. Go with him, will you? I'd go myself, but I've promised my hip.
+  quest sq_messages_in_neon_bottles 1
+  tell At low tide the *Glass Grotto* is open, in the northeast of the Star Flats.
+
+event bottles_waiting
+on talk npc_nan_pelican
+if quest:sq_messages_in_neon_bottles>=1,!quest:sq_messages_in_neon_bottles>=5
+  if quest:sq_messages_in_neon_bottles>=2 found
+  say npc_nan_pelican - Under the arch, love, where the sand shines. Follow the dog. That's good advice for most things.
+  end
+  label found
+  say npc_nan_pelican - *Letters?* In the bottles? Oh, my. Well, don't stand here and read them to *me*. They're not for me.
+
+event grotto_first
+on enter map_glass_grotto
+if quest:sq_messages_in_neon_bottles=1
+once
+  camera_home 0.4
+  say - - *For a hundred years the sea has been carrying its bottles in here. It has sorted them by color. The light comes through all of them at once.*
+  say champ alert_ears *Three smells. One is a flower. One is something sweet that was burned a little. One is tar.*
+  say ellie bright_smile Which one first, Champ?
+  tell *Champ* smells what is buried. Walk with him until he points, and look there.
+
+event bottle_marigold
+on look map_glass_grotto bottle_marigold
+if !used:bottle_marigold
+  sound champ_sniff
+  say champ alert_ears *Marigolds. Here.*
+  act champ point_with_paw 0.8
+  use bottle_marigold
+  sound item_get
+  say - - *A bottle with an orange light in it. A dry flower is stuck to the cork, and there is a sheet of paper inside, folded very small.*
+  say ellie neutral "To the lady from the ferry. She had the other half of the blanket."
+  say - - *"I fell asleep on your shoulder. When I woke up, you had gone all stiff from keeping still. I folded the blanket and left it on the rail. I'm sorry that I ran. I didn't know what to say. I still don't. Thank you for not saying anything either."*
+  wait 0.8
+  say kate neutral Who's it from?
+  say ellie neutral It doesn't say.
+  if party:corin corin
+  call bottles_count
+  end
+  label corin
+  wait 0.6
+  say corin guarded *Corin is looking at some bottles at the other end of the cave. They are perfectly ordinary bottles.*
+  call bottles_count
+
+event bottle_cocoa
+on look map_glass_grotto bottle_cocoa
+if !used:bottle_cocoa
+  sound champ_sniff
+  say champ tongue_out *Cocoa! It has been burned. It is still cocoa.*
+  act champ point_with_paw 0.8
+  use bottle_cocoa
+  sound item_get
+  say - - *A pink light, and a label from a tin of cocoa. The writing on the back of it goes uphill.*
+  say ellie neutral "Mattie. Tide's out, wind's west. I've asked my knee, and I've asked the goat. Both of them say that I ought to have asked *you*. Will you? There are two chairs now. Siro."
+  wait 0.6
+  say ellie bright_smile *Siro!* He told me! He threw it in off our own beach! He said that it was a slow tide!
+  say tessa neutral When was that?
+  say ellie neutral ...Fifty years ago.
+  say tessa determined That's the *latest delivery in the world*. Give it here. No. Give it here *carefully*.
+  call bottles_count
+
+event bottle_tar
+on look map_glass_grotto bottle_tar
+if !used:bottle_tar
+  sound champ_sniff
+  say champ head_tilt *Tar. And underneath the tar, a little soup.*
+  act champ point_with_paw 0.8
+  use bottle_tar
+  sound item_get
+  say - - *A green light. This one has been sealed with tar, by somebody who did it every day.*
+  say ellie neutral "Dear Cook. I've gone and asked him, like you said. My mother is poorly, and I'd like a berth nearer home. He looked at me for a bit. Then he signed it, and he said that a ship's no better than what it comes home to."
+  say ellie neutral "So I'll be off before the week is out, and I hadn't the nerve to tell you to your face. Keep my mug. Pip, from the foretop." There's a date.
+  say jen regretful That is one week before the Night of Open Water.
+  wait 0.8
+  say levi sincere There's only one cook who'd get a letter like that. She has an inn. She'll make us eat *eggs*.
+  call bottles_count
+
+event bottles_count
+on call
+  if used:bottle_marigold,used:bottle_cocoa,used:bottle_tar all
+  end
+  label all
+  quest sq_messages_in_neon_bottles 2
+  wait 0.4
+  say ellie neutral Three. And not one of them ever got there.
+  say tessa determined They will *now*. Marigold first. Champ's got it already.
+  say champ proud *Champ has the first bottle in his mouth. He will not let go of it until it is where it belongs. He has only the one mouth, so the others will have to wait.*
+  tell *Marigold* goes to Brass Quay, *cocoa* to Fernhollow, *tar* to Kingsreach. One after the other: Champ insists.
+
+event grotto_heap_1
+on look map_glass_grotto heap_1
+  call grotto_heap
+
+event grotto_heap_2
+on look map_glass_grotto heap_2
+  call grotto_heap
+
+event grotto_heap_3
+on look map_glass_grotto heap_3
+  call grotto_heap
+
+event grotto_heap_4
+on look map_glass_grotto heap_4
+  call grotto_heap
+
+event grotto_heap_5
+on look map_glass_grotto heap_5
+  call grotto_heap
+
+event grotto_heap_6
+on look map_glass_grotto heap_6
+  call grotto_heap
+
+event grotto_heap_7
+on look map_glass_grotto heap_7
+  call grotto_heap
+
+event grotto_heap_8
+on look map_glass_grotto heap_8
+  call grotto_heap
+
+event grotto_heap_9
+on look map_glass_grotto heap_9
+  call grotto_heap
+
+event grotto_heap_10
+on look map_glass_grotto heap_10
+  call grotto_heap
+
+event grotto_heap_11
+on look map_glass_grotto heap_11
+  call grotto_heap
+
+event grotto_heap
+on call
+  say - - *Green, brown, blue. There are messages in some of these as well. "Have you seen my hat?" "Wish you were here. Wish *I* were here." "Test."*
+
+event bottles_done
+on talk npc_nan_pelican
+if quest:sq_messages_in_neon_bottles=5
+  say npc_nan_pelican - Well? Well? Were they in time?
+  say ellie bright_smile No. Fifty years late, and eighteen, and two.
+  say tessa proud All delivered! *All signed for!*
+  say npc_nan_pelican - And?
+  wait 0.6
+  say ellie joyful_tears They were *glad*. Every one of them. It was still... it hadn't gone *off*.
+  say jen tender A voice that has been given freely does not seem to wear out. I have had to write that down twice now.
+  wait 0.8
+  say npc_nan_pelican - So they *were* somebody's. And you got them out.
+  say - - *She folds her towel, and unfolds it. She looks at the water, where nobody is falling in.*
+  wait 0.8
+  place kate 51 34 right
+  look kate npc_nan_pelican
+  say kate thoughtful I'm going to look at a fish.
+  sound water_splash
+  hide kate
+  shake 0.2
+  say - - *It is not quite clear whether she has slipped.*
+  wait 0.4
+  say npc_nan_pelican - *Oh!*
+  fade out 0.4
+  sound water_splash
+  wait 0.8
+  place kate 48 34 left
+  fade in 0.5
+  say npc_nan_pelican - *GOT YOU!*
+  wait 0.8
+  say kate eyes_shut_laugh You *did!* You got me!
+  say - - *Nan Pelican is seventy-two years old, and she is wet up to the hat. She has put her towel around a child, and she is holding on to both ends of it.*
+  say npc_nan_pelican - Sixty-six years. Oh, it's just as good from *this* side.
+  wait 0.8
+  say npc_nan_pelican - You'd better have this. It's the one she carried, that night. I've never known what to do with it but dust it. It wants to be somewhere where it's *dark*.
+  quest sq_messages_in_neon_bottles 6
+  gather
+
+event nan_after_quest
+on talk npc_nan_pelican
+if quest:sq_messages_in_neon_bottles>=6
+  if corin_left dark
+  say npc_nan_pelican - Nearly dry again. I've told everybody. I've told some of them twice.
+  end
+  label dark
+  say npc_nan_pelican - I keep the towel by the door now. It's a big one. He's a tall boy.
+
+// ----- The Zip-Line Showdown ----------------------------------------------------------------
+
+event zip_offer
+on talk npc_juno_marl
+if core_starlight_lent,!quest:sq_zip_line_showdown>=0
+  if corin_left dark
+  say npc_juno_marl - Shop's open. Hands off the blue rope. *(She hums while she splices. She stops when she notices.)*
+  say npc_juno_marl - The relay's stopped, up top. Without it there's no power on the drums, and three wires are down in Tower Row. No wires, no lanterns. The night's nearly here, and I've two hands.
+  jump need
+  label dark
+  say npc_juno_marl - They cut the lines, on the red night. All three wires, clean through. No storm does that.
+  say npc_juno_marl - Driftlight has taken its lanterns in. Isaura says that they're folded, and they're not put *away*. So I want my lines back up. That's all. I want them to be able to.
+  label need
+  quest sq_zip_line_showdown 0
+  say tessa huge_grin *I've* got two hands! And I'm not scared of high up! I *like* high up!
+  say npc_juno_marl - Are you any good?
+  say tessa proud I'm the *fastest courier in Port Brass!*
+  say npc_juno_marl - I asked if you were good.
+  wait 0.8
+  say tessa determined ...I've never dropped anything.
+  say npc_juno_marl - Hm. That's better. A wire's strung from the line, while you ride it. Hook at the far end, grab it, clip it on. The gulls won't get out of your way. You get out of theirs.
+  say npc_juno_marl - And don't trust me. Check mine. Then I'll check yours. *That's* trust.
+  quest sq_zip_line_showdown 1
+  tell Three posts in *Tower Row* have a wire hanging down. Look at one, and Tessa rides.
+
+event zip_waiting
+on talk npc_juno_marl
+if quest:sq_zip_line_showdown=1
+  say npc_juno_marl - Three posts, three wires. The far one's the steepest. Lean before you see the gull, not after.
+
+event wire_1_ride
+on look map_shoals_towers wire_1
+if quest:sq_zip_line_showdown=1,!used:wire_1
+  if used:kip_race met
+  use kip_race
+  sound throw
+  place npc_kip-2 19 8 right
+  say npc_kip-2 - Stop! That's *my* line! I'm the line-runner! Nobody's faster than me!
+  say tessa huge_grin *Hello!* I'm Tessa!
+  say npc_kip-2 - ...I timed you. On the way over here. With the *bags*. *(He looks at his watch again, and shakes it.)* Nobody's faster than me. Nobody *was*.
+  say tessa wink You can shout "go", if you like.
+  say npc_kip-2 - Go!
+  hide npc_kip-2
+  label met
+  ride 1 gave_up
+  use wire_1
+  sound zip_hook
+  say tessa huge_grin ONE! It *sings!* The whole wire sings!
+  call wires_count
+  end
+  label gave_up
+  say tessa pouting I had a gull in my *ear*. Again in a minute.
+
+event wire_2_ride
+on look map_shoals_towers wire_2
+if quest:sq_zip_line_showdown=1,!used:wire_2
+  ride 2 gave_up
+  use wire_2
+  sound zip_hook
+  say tessa huge_grin TWO! Did you see that? I went *under* one! He looked so *insulted!*
+  call wires_count
+  end
+  label gave_up
+  say tessa pouting That one was on *purpose*. That gull. Again in a minute.
+
+event wire_3_ride
+on look map_shoals_towers wire_3
+if quest:sq_zip_line_showdown=1,!used:wire_3
+  ride 3 gave_up
+  use wire_3
+  sound zip_hook
+  say tessa huge_grin THREE! My *stomach's* still at the top! It can find its own way down!
+  call wires_count
+  end
+  label gave_up
+  say tessa pouting It's *really* steep, that one. Again in a minute.
+
+event wires_count
+on call
+  if used:wire_1,used:wire_2,used:wire_3 all
+  end
+  label all
+  quest sq_zip_line_showdown 2
+  wait 0.4
+  if dial:zip_bumps=0 clean
+  say - - *All three wires are up. Several gulls are sitting on them already, and discussing it.*
+  jump top
+  label clean
+  say - - *All three wires are up, and not a single gull has been touched. They sit along the first one in a row, like people after a concert.*
+  label top
+  say ellie worried They aren't humming, though. Shouldn't they hum? Something's the matter with the relay. Up there, look. It's *sparking*.
+
+event wire_strung
+on look map_shoals_towers wire_1
+if used:wire_1
+  say - - *It is strung as tight as a fiddle. There is a tag on the knot. "T.," it says, and a space beside it.*
+
+event wire_strung_2
+on look map_shoals_towers wire_2
+if used:wire_2
+  call wire_strung
+
+event wire_strung_3
+on look map_shoals_towers wire_3
+if used:wire_3
+  call wire_strung
+
+event wire_down
+on look map_shoals_towers wire_1
+  say - - *The wire hangs down from its post and trails in the water. A crab is using it as a gate.*
+
+event wire_down_2
+on look map_shoals_towers wire_2
+  say - - *There ought to be a wire here. There is half of one.*
+
+event wire_down_3
+on look map_shoals_towers wire_3
+  say - - *The steepest line in Tower Row. Its wire has come off, and has been coiled up neatly by somebody with a beak.*
+
+event zip_nest
+on enter map_relay_top
+if quest:sq_zip_line_showdown=2
+  if used:nest_seen again
+  use nest_seen
+  say npc_gus - Don't mind me. I'm holding this post, because I like it. *They're* up there. Three of them. They've made themselves a *nest*.
+  say ellie neutral Storm elementals. They aren't doing any harm on purpose. It's warm in there, and it hums.
+  say tessa determined It's a *relay*. It's got people *waiting* on it.
+  label again
+
+event zip_nest_fight
+on look map_relay_top nest
+if quest:sq_zip_line_showdown=2
+  ask ellie neutral They've brought a spoon. And somebody's hat. They're going to be *so* cross.
+  option go Ask them to move
+  option wait Not yet
+  label wait
+  end
+  label go
+  say - - *They are asked. They say no, in the way in which weather says no.*
+  battle quest:sq_zip_line_showdown=3
+  quest sq_zip_line_showdown 3
+  fade out 0.3
+  gather
+  fade in 0.4
+  say ellie bright_smile There's a cloud just over there with nobody in it! It's *much* bigger! And you can take the hat!
+  sound beacon_hum
+  say - - *They go, taking the hat. Behind them the old relay clears its throat, and begins to hum. One after the other the wires take it up.*
+  call zip_tag
+
+event zip_tag_later
+on look map_relay_top relay
+if quest:sq_zip_line_showdown=3
+  call zip_tag
+
+event zip_tag
+on call
+  place npc_juno_marl-2 5 9 left
+  place tessa 6 9 left
+  place ellie 7 10 up
+  sound throw
+  say - - *Juno Marl has come up on the last line without anybody hearing her. She goes from knot to knot, and touches every one of them.*
+  wait 0.6
+  say npc_juno_marl-2 - This one's upside down.
+  say tessa pouting It *holds!*
+  say npc_juno_marl-2 - It does. It's upside down, and it holds. I've never seen that. *(She hums.)* I'll want to be shown that.
+  wait 0.6
+  say npc_juno_marl-2 - Now mine.
+  say tessa neutral Your what?
+  say npc_juno_marl-2 - I tied the main stay. Four years ago. Nobody has looked it over since Bero went to sea. There wasn't anybody here whose word I'd take.
+  wait 0.8
+  say - - *Tessa checks it. She checks it for longer than she has ever stood still.*
+  say tessa determined ...It's good. It's *really* good. But this strand's gone a bit thin.
+  wait 0.8
+  say npc_juno_marl-2 - So it has.
+  sound stamp
+  say - - *There are two names on the tag. One is written very straight, and the other has a stamp on it.*
+  quest sq_zip_line_showdown 4
+  if corin_left dark
+  say npc_juno_marl-2 - The lanterns come up from Driftlight on the wires as far as here. After that they need somebody to show them the way. They used to have birds.
+  jump birds
+  label dark
+  say tessa neutral In the crew... we had someone who checked mine. I never asked *him* who checks his.
+  wait 1.0
+  say npc_juno_marl-2 - No. One doesn't. Then one day one wishes that one had.
+  wait 0.8
+  say npc_juno_marl-2 - Isaura's people are putting them up again. All of them. Tonight. It isn't the day for it, and nobody has given us permission. But they'll need somebody to show them the way.
+  label birds
+  say ellie bright_smile I can ask some birds.
+  tell The *Star Flats* have the widest sky. Ellie can call the birds from there.
+  gather
+
+event zip_gus
+on talk npc_gus
+if quest:sq_zip_line_showdown=2
+  say npc_gus - Lovely up here. Lovely. I'm holding this post because I like it. Could you do something about the *lightning*, do you think?
+
+event zip_sky
+on look map_shoals_flats sky_stage
+if quest:sq_zip_line_showdown=4
+  ask - - *The widest sky in the world, twice: once above, and once around one's ankles.*
+  option call Call the birds
+  option later Not yet
+  label later
+  end
+  label call
+  fade out 0.4
+  place ellie 33 17 up
+  place tessa 34 18 up
+  place champ 32 18 up
+  place sophie 31 18 up
+  camera 33 19 0.1
+  fade in 0.6
+  act ellie call_wildlife 1.6
+  say ellie bright_smile Hello! Are you busy? There are some lanterns that don't know where to go!
+  sky
+  quest sq_zip_line_showdown 5
+  use zip_lanterns
+  if corin_left dark
+  say - - *They follow her, one behind the other. Whatever she draws, they fly, and after it has been flown it stays there for a while, in gold.*
+  say tessa huge_grin It's a *sentence!* What does it say?
+  say ellie neutral I don't know. I only wanted it to be long.
+  jump done
+  label dark
+  say - - *From both villages they come up along the wires, the same ones as before. Somebody has unfolded every one of them. They spell nothing at all. They are simply lit.*
+  wait 1.0
+  say tessa neutral D'you think that you can see it from far away?
+  say ellie neutral Yes.
+  wait 0.8
+  say tessa determined *Good.*
+  label done
+  say - - *On the way back Juno's tag is hanging on Tessa's satchel. It has come with a parcel. "For services," it says. "Checked."*
+  gather
+  camera_home 0.6
+
+event zip_after
+on talk npc_juno_marl
+if quest:sq_zip_line_showdown>=5
+  if used:juno_after shop
+  use juno_after
+  say npc_juno_marl - Every line runs both ways now. I've had the drums turned. Folk'll say that they've gone soft.
+  say npc_juno_marl - I've shown the upside-down one to the others. We're calling it a "Tessa". Don't let it go to your head.
+  say tessa huge_grin *It's gone to my head!*
+  end
+  label shop
+  shop shop_skein_riggers_loft

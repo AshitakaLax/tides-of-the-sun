@@ -4,7 +4,7 @@ extends RefCounted
 
 ## act, damage, miss, heal, mp, shield, status, boost, cured, fall, revive, cover, skip, steal, fled,
 ## flee_failed, aim, phase, part, hop, grab, release, join, sync_wait, sync_off, no_effect, escaped,
-## counter, scan, guard, drain, read, won or lost.
+## counter, scan, guard, drain, read, mirage, mirage_gone, refracts, refracted, shield_gone, vow, drag, over, won or lost.
 var kind: String
 var who: Fighter
 var target: Fighter

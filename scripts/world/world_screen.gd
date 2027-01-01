@@ -23,7 +23,7 @@ const FOLLOW_STEPS: int = 9
 const SMELL_CELLS: int = 9
 ## What a lever sounds like, by the first word of its dial.
 const TURNS: Dictionary[String, String] = {"wheel": "water_wheel", "mirror": "mirror_turn", "ring": "vault_door"}
-const TALKABLE: PackedStringArray = ["person", "chest", "prop", "look", "save", "lever", "vault"]
+const TALKABLE: PackedStringArray = ["person", "chest", "prop", "look", "save", "lever", "vault", "zip"]
 const TALK_THROUGH: PackedStringArray = ["counter"]
 ## Whoever stands behind a counter answers this many cells to each side, even when the counter itself has a text.
 const KEEPER_REACH: int = 1
@@ -112,6 +112,9 @@ var _hums := Hums.new()
 var _weather := Weather.new()
 var _herd := Herd.new()
 var _ambush := Ambush.new()
+var _breath := Breath.new()
+var _glow := GlowSteps.new()
+var _ropes := ZipLine.new()
 var _picture := TextureRect.new()
 ## The wheel that is carrying Ellie, and where everybody stood when it began to turn.
 var _ride: GearWheel
@@ -123,19 +126,28 @@ func _ready() -> void:
 	resized.connect(_place_camera)
 	player.world = self
 	add_child(player)
+	view.add_child(_glow)
+	view.add_child(_ropes)
 	view.add_child(_scent)
 	add_child(_hums)
 	add_child(_weather)
 	move_child(_weather, view.get_index() + 1)
 	add_child(_herd)
+	_breath.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_breath)
+	move_child(_breath, _weather.get_index() + 1)
 	_picture.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_picture.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_picture.visible = false
 	add_child(_picture)
 	move_child(_picture, overlay.get_index())
+	# What hangs over the map still lies under the boxes, the curtain and the thumb stick.
+	$Dark.z_index = -11
+	view.z_index = -10
 	_prompt.z_index = 5
 	_scent.z_index = 4
+	_ropes.z_index = 3
 	_touch.visible = DisplayServer.is_touchscreen_available()
 
 
@@ -152,6 +164,8 @@ func _process(delta: float) -> void:
 			_touch_trigger(leader().cell())
 		if not player.hurry:
 			_lurk(delta)
+			_dive(delta)
+	_glow.follow(self, delta)
 	_hums.listen(self)
 	_place_camera()
 	_weather.blow(self, delta)
@@ -216,6 +230,8 @@ func set_map(map_id: String, spawn: String) -> void:
 	var start := map.spawn_point(spawn)
 	gather(GameMap.point_of(start.area.position), start.facing)
 	_herd.arrive(self)
+	_breath.arrive(self)
+	_glow.arrive()
 	_weather.look_up(self)
 	camera = null
 	_on_exit = map.thing_at(leader().cell(), ["exit"]) != null
@@ -232,6 +248,7 @@ static func book_of(map_id: String) -> String:
 ## Asks the story again who is here, what the land looks like and what music it has.
 func refresh() -> void:
 	map.refresh()
+	_ropes.string_up(map)
 	for walker: Walker in party:
 		if CastArt.is_cast(walker.id):
 			walker.set_sheet(CastArt.field(walker.id))
@@ -446,6 +463,7 @@ func move(by: Vector2) -> void:
 	# For whoever is in a hurry no time goes by, so the way counts as the time that it would take.
 	if player.hurry:
 		_lurk(moved.length() / Walker.WALK_SPEED)
+		_dive(moved.length() / Walker.WALK_SPEED)
 
 
 ## One axis at a time. Walking straight at a corner slips around it.
@@ -529,6 +547,9 @@ func _send_back(cell: Vector2i) -> void:
 	await play_event("trap " + map.id)
 
 
+## The way back to a ship that lies beside a small island.
+const ABOARD: PackedStringArray = ["map_windrunner_deck", "from_berth"]
+
 ## The way out, unless the story has something to say first. Such an event ends the trip.
 func _leave(exit: MapThing) -> void:
 	if has_event("leave %s %s" % [map.id, exit.id]):
@@ -548,6 +569,9 @@ func _leave(exit: MapThing) -> void:
 			gather(leader().position, leader().facing)
 			_on_exit = false
 		unlock()
+		return
+	if exit.to_map == "world_chart":
+		enter(ABOARD[0], ABOARD[1])
 		return
 	if Content.map(exit.to_map).kind == "interior" or Content.map(map.id).kind == "interior":
 		Sound.play("door")
@@ -606,13 +630,15 @@ static func next_value(value: int, top: int, way: String) -> int:
 	return (value + 1) % (top + 1)
 
 
-## A lever may have a scene of its own, which plays first and may turn the dial itself.
+## A lever may have a scene of its own, which plays first and may turn the dial itself (`on look`), and
+## another one for what has changed (`on use`).
 func _use_lever(thing: MapThing) -> void:
 	lock()
 	var before: int = GameSession.dials.get(thing.words["dial"], 0)
 	await play_event("look %s %s" % [map.id, thing.id])
 	if GameSession.dials.get(thing.words["dial"], 0) == before:
 		await turn(thing.words["dial"], next_value(before, thing.numbers["top"], thing.words["way"]))
+	await play_event("use %s %s" % [map.id, thing.id])
 	unlock()
 
 
@@ -676,6 +702,37 @@ func _vault(thing: MapThing) -> void:
 	unlock()
 
 
+## Down a line with a pulley: first Ellie, and one after the other whoever follows her.
+func _ride_line(thing: MapThing) -> void:
+	lock()
+	await play_event("look %s %s" % [map.id, thing.id])
+	var goal := ZipLine.goal_of(thing)
+	if not player.hurry:
+		for i: int in party.size():
+			if i < party.size() - 1:
+				party[i].slide_to(ZipLine.start_of(thing), goal)
+				await get_tree().create_timer(0.35).timeout
+			else:
+				await party[i].slide_to(ZipLine.start_of(thing), goal)
+	gather(goal, leader().facing)
+	unlock()
+
+
+## Under water every second counts. Whoever runs out of air wakes at the last vent.
+func _dive(seconds: float) -> void:
+	if is_busy() or not _breath.hold(self, seconds):
+		return
+	lock()
+	Sound.play("air_gone")
+	await curtain(1.0, 0.0 if player.hurry else 0.5)
+	gather(_breath.last_place(map), "down")
+	_breath.fill()
+	_place_camera()
+	await curtain(0.0, 0.0 if player.hurry else 0.5)
+	unlock()
+	await play_event("breath " + map.id)
+
+
 ## Over dry sand with the sky-thruster: the ship jumps, and so do all the plates in the galley.
 func _hop(goal: Vector2) -> void:
 	Sound.play("thruster")
@@ -724,6 +781,8 @@ func interact() -> void:
 		await _use_lever(thing)
 	elif thing.kind == "vault":
 		await _vault(thing)
+	elif thing.kind == "zip":
+		await _ride_line(thing)
 	elif thing.kind == "save" and not has_event("look %s %s" % [map.id, thing.id]):
 		await open_save()
 	else:
@@ -824,7 +883,7 @@ func _does_something(thing: MapThing) -> bool:
 	match thing.kind:
 		"chest":
 			return not GameSession.used.has(thing.id)
-		"save", "vault", "lever":
+		"save", "vault", "lever", "zip":
 			return true
 		"person":
 			return has_event("talk " + CastArt.kind_of(thing.id))
@@ -990,14 +1049,13 @@ func open_shop(shop: String) -> void:
 
 ## Out through the fog in the skiff. Afterward the party is back on the map it left.
 func sail() -> void:
-	await curtain(1.0, 0.5)
 	var voyage := VOYAGE.instantiate() as VoyageScreen
-	overlay.add_child(voyage)
 	voyage.hurry = player.hurry
-	await curtain(0.0, 0.5)
+	await _open_steered(voyage)
 	await voyage.sail(self)
 	await curtain(1.0, 0.8)
 	voyage.queue_free()
+	move_child(_touch, _picture.get_index())
 
 
 ## Where the Windrunner lies: the dial `ship_at` counts the islands of the chart, and 0 is Port Brass,
@@ -1039,6 +1097,43 @@ func run_race() -> void:
 	race.queue_free()
 	GameSession.dials["race_seconds"] = ceili(result[0])
 	GameSession.dials["race_parcels"] = result[1]
+	await curtain(0.0, 0.4)
+
+
+## Tessa rides line 1, 2 or 3 of Tower Row. True when she has the hook. The dial `zip_bumps` counts the gulls.
+func ride_the_line(line: int) -> bool:
+	var ride := (load("res://scenes/race/zip_screen.tscn") as PackedScene).instantiate() as ZipScreen
+	ride.hurry = player.hurry
+	await _open_steered(ride)
+	ride.ride(line)
+	var result: Array = await ride.over
+	GameSession.dials["zip_bumps"] = GameSession.dials.get("zip_bumps", 0) + result[1]
+	await _close_steered(ride)
+	return result[0]
+
+
+## Ellie's birds draw a path, and the lanterns follow.
+func draw_in_the_sky() -> void:
+	var sky := (load("res://scenes/race/sky_screen.tscn") as PackedScene).instantiate() as SkyScreen
+	sky.hurry = player.hurry
+	await _open_steered(sky)
+	await sky.over
+	await _close_steered(sky)
+
+
+## A screen in which the player steers: the stick and the buttons lie on top of it.
+func _open_steered(screen: Control) -> void:
+	await curtain(1.0, 0.4)
+	screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(screen)
+	move_child(_touch, overlay.get_index())
+	await curtain(0.0, 0.4)
+
+
+func _close_steered(screen: Control) -> void:
+	await curtain(1.0, 0.4)
+	screen.queue_free()
+	move_child(_touch, _picture.get_index())
 	await curtain(0.0, 0.4)
 
 

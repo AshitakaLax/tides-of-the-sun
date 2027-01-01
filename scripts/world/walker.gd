@@ -125,6 +125,20 @@ func vault_to(point: Vector2, at_once: bool = false) -> void:
 	look(facing)
 
 
+## Hangs on a zip-line from one end to the other.
+func slide_to(from: Vector2, to: Vector2) -> void:
+	look(direction_to(to - from))
+	var tween := create_tween()
+	tween.tween_property(self, "position", from, 0.12)
+	tween.tween_callback(Sound.play.bind("zip_ride"))
+	tween.tween_method(func(share: float) -> void:
+		position = ZipLine.hang(from, to, share)
+		_sprite.position.y = -_frame.y - 4.0 * minf(1.0, minf(share, 1.0 - share) * 8.0), 0.0, 1.0,
+			0.25 + from.distance_to(to) / ZipLine.SPEED)
+	await tween.finished
+	look(facing)
+
+
 ## Shows one row of a sheet of special animations, such as Champ sniffing. The last frame stays
 ## until the next step or look.
 func play(sheet: Texture2D, frame: Vector2i, row: int, count: int, seconds: float) -> void:

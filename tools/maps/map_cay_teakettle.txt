@@ -1,0 +1,70 @@
+// Teakettle Cay. story/islands/progression.md section 5. One of the small islands at the end of the chart.
+// The sea has made a kettle out of a rock. When the wind goes through its spout, it whistles.
+// Somebody has sat here before, on a stone with a hollow, beside a stone cup full of rain.
+family treasure_cays
+music mus_starlight
+dark_when starry
+glow_steps starry
+
+ground
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~-------~~~~~~~
+~~~~---.....--~~~~~~
+~~~--..,,,,..--~~~~~
+~~~-..,,,,,,..--~~~~
+~~~-..,,,,,,,..--~~~
+~~~-..;,,,,,,...-~~~
+~~~-..f,,,,,....-~~~
+~~~--...........-~~~
+~~~~--........---~~~
+~~~~~----------~~~~~
+~~~~~~~------~~~~~~~
+~~~~~~~~~--~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+
+objects
+spawn from_ship 9 11 up
+exit to_ship 9 13 2 1 world_chart from_ship
+
+prop kettle_rock 6 5 4 2 kettle_rock
+stand kettle_steam 10 3 3 1 kettle_steam
+hum kettle 10 4 kettle 9
+prop palm 13 6 1 1 palm
+chest ch_cay_teakettle 14 7
+prop seat_stone 4 8 2 1 seat_stone
+prop stone_cup 7 8 2 1 stone_cup
+prop tide_pool 11 9 3 1 tide_pool
+flat shells_art 8 10 1 1 shells
+look open_sea 8 2 3 1
+
+flat ship_rail 5 13 10 2 ship_rail
+flat gangplank 9 10 2 4 gangplank
+flat ship_lamps 5 13 10 2 ship_lamps if=starry
+
+// Stars above and below.
+flat far_stars_a 0 14 1 1 far_stars:left if=starry
+flat far_stars_b 19 14 1 1 far_stars:right if=starry
+flat stars_a 0 0 4 3 star_mirror:a if=starry
+flat stars_b 5 0 4 2 star_mirror:b if=starry
+flat stars_c 14 0 4 3 star_mirror:c if=starry
+flat stars_d 16 4 4 3 star_mirror:a if=starry
+flat stars_e 16 11 4 3 star_mirror:b if=starry
+flat stars_f 0 10 4 3 star_mirror:c if=starry
+flat shore_a 4 11 3 1 shore_glow if=starry
+flat shore_b 12 11 3 1 shore_glow if=starry
+flat shore_c 3 4 3 1 shore_glow if=starry
+flat shore_d 14 9 3 1 shore_glow if=starry
+flat shore_e 7 2 3 1 shore_glow if=starry
+// Sun on the water.
+flat glints_a 0 0 4 3 sun_glints:a if=!starry
+flat glints_b 5 0 4 2 sun_glints:b if=!starry
+flat glints_c 14 0 4 3 sun_glints:a if=!starry
+flat glints_d 16 4 4 3 sun_glints:b if=!starry
+flat glints_e 16 11 4 3 sun_glints:a if=!starry
+flat glints_f 0 10 4 3 sun_glints:b if=!starry
+flat glints_g 0 7 3 3 sun_glints:a if=!starry
+flat far_glints_a 0 14 1 1 far_glints:left if=!starry
+flat far_glints_b 19 14 1 1 far_glints:right if=!starry
+hum lapping_a 4 10 lapping 8
+hum lapping_b 15 5 lapping 8

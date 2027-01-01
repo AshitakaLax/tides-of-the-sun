@@ -1,0 +1,411 @@
+// b14. Stars on the Bow. story_canon.md Part 2. Five days of good weather, in small scenes.
+// The dial `b14` says how far the voyage has come: 1 is the first day, 2 the night in which Jen asks Corin,
+// 3 the night on the bow. The scenes begin when the ship sets sail for the Shoals for the first time.
+
+event b14_sail
+on call
+  fade out 0.4
+  turn b14 1
+  turn night 0
+  night 0 0
+  rest
+  title b14
+  place champ 16 11 right
+  act champ spin_before_lying 0.1
+  place sophie 19 11 left
+  act sophie sit_on_someone 0.1
+  place ellie 15 10 down
+  place tessa 20 9 left
+  place caelen 18 11 down
+  place levi 15 12 right
+  place kate 21 11 left
+  place jen 13 10 right
+  place corin 12 12 right
+  camera 17 13 0.1
+  music mus_gullrest
+  fade in 1.0
+  say - - *Five days of good weather. Nobody aboard can remember ordering any.*
+  say - - *By noon on the first day the dogs have lain down in the exact middle of the deck. By one o'clock they are everybody's pillow.*
+  say levi big_grin I've had worse beds in a *palace*.
+  say champ asleep *Champ does not mind. Champ is holding up three people, one of them a prince.*
+  say sophie soft_eyes *Sophie has the other five. That is because she is larger. It is not because she is softer, and she would like that to be known.*
+  wait 0.6
+  act tessa hop_in_place 0.8
+  say tessa huge_grin Right! The Official Cheering Club is open to *everybody* now! I've made badges!
+  say jen raised_eyebrow What does one cheer for?
+  say tessa wink Whatever needs it. Kate cheers for volcanoes, and Sophie cheers for dinner. You can cheer for a *person*, if you like a person.
+  say jen hidden_smile I see. ...I shall take a badge. For the inside of my coat.
+  wait 0.6
+  say caelen startled Kate? Is this the chart that we're using?
+  say kate eyes_shut_laugh I drew Mount Ignis on it! It's on all the other ones too! In this one it's *erupting!*
+  say corin neutral That's the only chart of the Shoals we've got. There's a volcano on top of the sandbank.
+  say kate thoughtful Then we won't hit the sandbank. Everybody'll go "look out, a volcano!"
+  wait 0.8
+  say corin crooked_grin ...That'll *work*, you know.
+  fade out 0.8
+  gather
+  camera_home 0.1
+  fade in 0.6
+  tell The *Windrunner* sails by herself in weather like this. When you feel like an evening, go to the brazier: Levi has found something with strings.
+
+event b14_helm
+on look map_windrunner_deck helm
+if dial:b14>=1,!corin_left
+  if dial:b14=1 day
+  say - - *The wheel moves a little to one side, and a little back. Somebody has hold of it.*
+  end
+  label day
+  say corin crooked_grin She's got the wind she likes. Don't touch anything. Don't even *think* loudly.
+
+event b14_ashore
+on look map_windrunner_deck ashore
+if dial:b14>=1
+  say - - *Water, all the way around. It is so clear that the ship has a shadow, and the shadow has fish in it.*
+
+// ----- The first day ------------------------------------------------------------------------
+
+event b14_talk_corin
+on talk corin
+if dial:b14=1
+  say corin neutral Three days to the Shoals, if the wind holds. Four, if Kate keeps improving the chart.
+
+event b14_talk_tessa
+on talk tessa
+if dial:b14=1
+  say tessa huge_grin The Cheering Club's got *nine* members! That's everybody! There's nobody left to cheer *at*, so we'll have to take turns!
+
+event b14_talk_caelen
+on talk caelen
+if dial:b14=1
+  say caelen embarrassed *Caelen puts something small into his pocket, and a knife into another one.* Nothing! It's a splinter. I was having it out.
+
+event b14_talk_sophie
+on talk sophie
+if dial:b14=1
+  say sophie asleep *Sophie is a pillow. Please take a number.*
+
+event b14_talk_champ
+on talk champ
+if dial:b14=1
+  say champ tongue_out *Champ has a badge. It is on his bandana. He does not know what it says, but he agrees with it.*
+
+event b14_talk_kate
+on talk kate
+if dial:b14=1
+  say kate neutral I've done the north side now, and the *inside*. Do you want to see where the dragon sleeps? There isn't one. But that's where it'd sleep.
+
+event b14_talk_levi
+on talk levi
+if dial:b14=1
+  say levi flustered I'm composing. It's about the sea. I've got "wide". I've got "blue". It's a *start*.
+
+event b14_talk_jen
+on talk jen
+if dial:b14=1
+  say jen neutral He has asked me for a word that rhymes with "sea". I gave him eleven. He has written down "sea".
+
+// ----- The shanty ---------------------------------------------------------------------------
+
+event b14_brazier
+on look map_windrunner_deck brazier
+if dial:b14=1,!corin_left
+  ask - - *The sun is going down into the sails. Levi is sitting beside the brazier with something that has strings, and he looks as if he were about to stand up.*
+  option sit Sit down with everybody
+  option not Not yet
+  label not
+  end
+  label sit
+  fade out 0.8
+  turn camp 1
+  night 1 0
+  place ellie 15 9 right
+  place champ 15 11 right
+  place sophie 19 11 left
+  place caelen 19 8 left
+  place tessa 17 7 down
+  place corin 14 7 right
+  place kate 20 10 left
+  place levi 18 8 down
+  place jen 13 9 right
+  camera 17 13 0.1
+  music -
+  fade in 0.8
+  say levi big_grin Good evening. This is about the sea.
+  act levi strum_shanty 1.6
+  music mus_kings_shanty
+  say levi neutral *"Oh, the sea she is wide, and the sea she is blue, and the sea she is wet, and she's wide..."*
+  say jen neutral You have already said "wide".
+  say levi neutral It's wide at *both ends*, Jen.
+  say jen neutral There is a foot too many in the second line. Can't you hear it? It limps. "And the *sea* she is wet, and she's..." One of those has to go.
+  say levi sincere Which one?
+  wait 0.8
+  say jen focused *She taps it out on the cover of her book. She does not seem to notice that she is doing it.* There. Take out the "wet". People will know.
+  act levi strum_shanty 1.6
+  say levi neutral *"Oh, the sea she is wide, and the sea she is blue... She will carry me home, and she'll carry you too."*
+  wait 0.8
+  say levi speechless That's... It's *better*. It's *miles* better! That last bit just *turned up!*
+  say tessa huge_grin *AGAIN!*
+  say - - *They sing it four times. The fourth time Sophie joins in. Nobody has the heart to correct Sophie.*
+  fade out 1.2
+  music -
+  turn camp 0
+  turn b14 2
+  turn night 1
+  night 1 0
+  wait 0.6
+  alone jen map_windrunner_cabin from_deck
+  goto map_windrunner_deck from_cabin
+  say - - *Much later somebody is humming at the stern. It is about the sea, which is wide. The scansion is perfect.*
+  say jen hidden_smile *She stops, and looks behind her. There is nobody there. That is quite all right, then.*
+  tell Jen has a question that she cannot put down. Corin has the wheel.
+
+// ----- Jen asks -----------------------------------------------------------------------------
+
+event b14_jen_below
+on leave map_windrunner_deck hatch
+if dial:b14=2
+  say jen neutral No. I have gone to bed with it for three nights. It does not go to sleep.
+
+event b14_jen_corin
+on talk corin
+if dial:b14=2
+  look corin right
+  walk jen 6 10 50
+  look jen up
+  camera 9 13 0.8
+  say jen neutral I was humming.
+  say corin crooked_grin I never heard a thing. Lovely scansion, though.
+  wait 0.8
+  say jen neutral Corin. I should like to ask you something, and I should like to ask it only once.
+  wait 0.6
+  say jen neutral In Glasswater I went back for my notes, the night before we sailed. There is a workshop at the end of the last pier. There was a red light in it, and I saw you come out.
+  wait 1.6
+  say - - *The wheel moves a little to one side, and a little back.*
+  say corin neutral D'you know about the *Marigold*?
+  say jen neutral The ferry. Two years ago, in the autumn. I know the date.
+  say corin neutral Course you do.
+  music mus_theme_corin
+  fade out 0.6
+  picture marigold_pier
+  fade in 1.0
+  say corin neutral Dario saw her go over from the harbor wall. He had a boat in the water before anybody'd even got to the bell. He got eleven people out. *Eleven*, one after the other. The whole pier was cheering.
+  say corin neutral Then somebody said that there was one more. A twelfth. You could still hear them, they said. So he went back.
+  wait 1.2
+  say corin neutral I waited. Somebody put a blanket round me. I waited until it was light. And then it *was* light, and there was only the sea, and it was quite calm. It looked as if nothing'd ever happened to it.
+  fade out 0.8
+  picture -
+  fade in 0.8
+  wait 0.6
+  say corin guarded Everyone says he was a hero. I say he was all I had.
+  wait 1.4
+  say - - *It is true. She can hear that it is true. It is also not an answer.*
+  say jen regretful I'm so sorry.
+  say corin crooked_grin Everybody is. You're better at it than most.
+  wait 1.0
+  say - - *She could ask a second time. He has gone back to looking at the compass, and his hands are quite steady.*
+  say jen neutral *He will say it when he can. One has to give people time.* ...Good night, Corin.
+  say corin small_true_smile Night, Jen.
+  walk jen 9 10 50
+  music -
+  wait 0.6
+  place caelen 11 11 left
+  camera 11 13 0.8
+  say caelen neutral You're up too? I've made cocoa. There's a bit of a skin on it.
+  say jen neutral Caelen. I have to tell you something. And I should like it if you did not do anything about it yet.
+  say - - *She tells him: the red window, the beacon, the coins all over the floor. She tells it in the right order, with the times.*
+  wait 1.0
+  say caelen neutral Did you ask him?
+  say jen neutral He told me something true. It wasn't an answer.
+  say caelen neutral Then he isn't ready to say it.
+  say jen regretful I don't like it. Things one knows and doesn't pass on go *bad*. Ought we to tell Ellie? Ought we to tell everyone?
+  wait 1.0
+  say - - *Caelen turns the cup round in his hands, and thinks about it for as long as it needs.*
+  say caelen neutral If it were me, I'd want somebody to leave the door open. And a light on. And not to stand in it.
+  say jen neutral That isn't a plan.
+  say caelen gentle_smile No. It's cocoa. There's enough for three.
+  flag jen_warned_caelen
+  walk caelen 7 10 45
+  look caelen up
+  wait 0.8
+  say - - *She watches him go over to the wheel with a cup in each hand. He says something, and Corin laughs. She writes nothing down. Afterward she will wish that she had.*
+  fade out 1.2
+  unite
+  turn b14 3
+  goto map_windrunner_cabin from_deck dark
+  call b14_supper
+
+// ----- Two sentences ------------------------------------------------------------------------
+
+event b14_supper
+on call
+  place ellie 7 6 down
+  place caelen 8 6 down
+  place corin 10 6 down
+  place tessa 11 6 down
+  place jen 12 7 left
+  place levi 8 9 up
+  place kate 10 9 up
+  place champ 6 7 right
+  place sophie 12 9 left
+  camera 9 11 0.1
+  music mus_gullrest
+  fade in 1.0
+  say - - *The next evening there is pudding. It is Caelen's. It has stood up by itself.*
+  say levi big_grin It's *looking* at me!
+  say caelen embarrassed It isn't meant to do that.
+  say tessa huge_grin Pass it down! Mind the porthole! Corin, why've you got two pillows?
+  wait 1.2
+  music -
+  say - - *The lamp swings to one side, and back. Ellie puts down her spoon.*
+  say ellie worried Tess...
+  say corin neutral No. 's all right.
+  wait 1.0
+  say corin neutral I had a brother called Dario. He got eleven people off the *Marigold* and went back for one more, and I'm angry with him.
+  flag dario_known
+  wait 1.8
+  say - - *Nobody tells him that he must be proud. Nobody tells him anything. Under the table something heavy puts its chin on his foot.*
+  wait 1.0
+  say - - *Kate looks at her pudding. It is the one with the cherry. She looks at it for quite a long time.*
+  walk kate 10 8 30
+  say - - *Then she pushes it over the table until it bumps against his hand.*
+  say kate neutral You can have the cherry as well.
+  say corin stunned ...
+  wait 1.0
+  say corin small_true_smile *He eats it, all of it, with the cherry last. It takes him some time, and nobody looks.*
+  wait 0.6
+  fade out 1.4
+  wait 0.6
+  alone ellie map_windrunner_cabin from_deck
+  goto map_windrunner_deck from_cabin
+  tell The fourth night. Caelen was not in his bunk. There is somebody at the very front of the ship.
+
+// ----- On the bow ---------------------------------------------------------------------------
+
+event b14_ellie_below
+on leave map_windrunner_deck hatch
+if dial:b14=3
+  say ellie neutral *She was going to say good night to him. She has not said it yet.*
+
+event b14_night_corin
+on talk corin
+if dial:b14=3
+  say corin crooked_grin He's up front, counting stars. He's lost count twice. I heard him say "sorry" to them.
+
+event b14_bow
+on talk caelen
+if dial:b14=3,!corin_left
+  walk ellie 33 9 45
+  look ellie right
+  look caelen right
+  camera 31 13 1.0
+  music mus_theme_caelen
+  wait 0.6
+  say caelen gentle_smile You're meant to be asleep.
+  say ellie bright_smile So're you.
+  say - - *There are stars above. The water is so still that there are stars below as well. The bow goes through the middle very slowly, so as not to wake any.*
+  wait 1.0
+  look ellie up
+  say ellie neutral Caelen? Under the pier, when you were holding it up. Were you scared?
+  wait 1.2
+  say caelen neutral The whole time.
+  say ellie neutral You didn't look it.
+  say caelen neutral I don't think it's the opposite. I think you just get to be scared and do it anyway.
+  wait 1.4
+  look caelen left
+  say caelen embarrassed I made... It's from the pier. A bit of it was still in my hand afterward, and I didn't like to just drop it.
+  say - - *He pulls a cord out of his collar. There is a small wooden charm on it, rubbed smooth: a wave that might also be a wing.*
+  say caelen embarrassed This one's its twin. It's for you. Sorry about the wrapping. It was all I had.
+  say - - *It is wrapped in a bandage. A clean one. He has tied it in a bow.*
+  look ellie right
+  act ellie clutch_charm 1.4
+  give pier_charm
+  flag charm_given
+  wait 0.8
+  say ellie blushing I'm never taking it off.
+  say caelen embarrassed You might want to for baths.
+  say ellie blushing *Never.*
+  wait 1.0
+  walk ellie 34 10 30
+  look ellie up
+  say - - *She takes his hand. It has a plaster on it, from the carving. Neither of them says anything about it.*
+  wait 1.6
+  say ellie neutral If it had been too heavy, though. If you'd *known* it was. Would you have let go?
+  say caelen neutral No.
+  say ellie neutral You didn't even think about it.
+  say caelen neutral There were people on it. I don't believe that you decide it then. I think you've decided it a long time before, and then one day it just comes up.
+  wait 0.8
+  say caelen neutral I'd give all of it. Whatever it took. Wouldn't you?
+  wait 0.8
+  say ellie determined Yes. Everything.
+  wait 0.8
+  camera 9 13 2.6
+  music -
+  wait 0.8
+  say - - *Sound carries a long way over still water. Corin's knuckles are white on the wheel.*
+  wait 1.0
+  place levi 9 10 left
+  say levi neutral Have I overslept? You've another hour yet.
+  say corin guarded Take her.
+  say levi neutral You all right?
+  wait 0.8
+  say corin guarded Just take the *wheel*, Levi.
+  walk corin 4 10 45
+  walk levi 5 9 50
+  look levi right
+  walk corin 9 11 60
+  hide corin
+  sound door
+  wait 1.0
+  say levi sincere *The wheel is still warm. Levi looks at the hatch, and at the bow, and scratches his head.*
+  camera 31 13 2.4
+  wait 0.6
+  say - - *On the bow she holds his hand until the watch changes. Then it changes, and she goes on holding it.*
+  fade out 1.6
+  unite
+  turn b14 0
+  turn night 0
+  night 0 0
+  gather
+  wait 0.4
+  call b14_arrival
+
+// ----- The fifth day ------------------------------------------------------------------------
+
+event b14_arrival
+on call
+  dusk 1 0
+  place ellie 33 9 right
+  place caelen 32 10 right
+  place tessa 34 10 right
+  place champ 31 9 right
+  place kate 32 7 right
+  place levi 30 10 right
+  place jen 30 8 right
+  place sophie 29 9 right
+  place corin 4 8 right
+  camera 31 13 0.1
+  music mus_starlight
+  fade in 1.2
+  say - - *The fifth day, at dusk.*
+  say kate amazed Somebody's put the *sky* on the *floor!*
+  fade out 0.8
+  picture shoals_in_sight
+  fade in 1.2
+  wait 1.0
+  say ellie bright_smile Oh...
+  say - - *The sea lies as flat as a plate, and every star has its own reflection. Out in the middle hangs a string of paper lanterns, and under the lanterns there is a village, and it floats.*
+  say levi speechless I haven't got a verse for that.
+  say jen neutral There shouldn't be a verse. ...The sand glows by itself, here. It has for as long as anyone has written things down. It ought to be brighter than that.
+  say jen neutral Look at the edges.
+  wait 0.8
+  say - - *In the south, where the light should go on, there is a piece of sea that is only dark.*
+  fade out 0.8
+  picture -
+  fade in 0.8
+  say ellie determined Four down. One to go.
+  say tessa huge_grin And they're having a *party!*
+  beat b14
+  dusk 0 0
+  gather
+  camera_home 0.6
+  tell The *Windrunner* lies at the end of Driftlight's Long Dock. The gangway is down.

@@ -3,7 +3,7 @@ extends TestCase
 ## optional quest, once with every one of them.
 
 ## The level everybody has at least reached by the end of a beat.
-const FIRST_LEVELS: Dictionary[String, int] = {"b05": 3, "b08": 6, "b10": 14, "b13": 19}
+const FIRST_LEVELS: Dictionary[String, int] = {"b05": 3, "b08": 6, "b10": 14, "b13": 19, "b16": 23}
 ## What makes friends of each enemy of Mistwood Isle, by a part of Kate's question.
 const GREETINGS: Dictionary[String, int] = {"They're only grumpy": 0, "Hello, big garden": 1, "keep time for the whole": 0,
 	"still a cable": 1, "hold the door for people": 0}
@@ -29,6 +29,9 @@ func test_the_story_without_quests() -> void:
 	player = await _check_save(player)
 	await CrownhavenRoute.new(self, player, false).play()
 	_check_end(player, "b13", 40)
+	player = await _check_save(player)
+	await ShoalsRoute.new(self, player, false).play()
+	_check_end(player, "b16", 50)
 	await _check_save(player)
 
 
@@ -72,6 +75,10 @@ func test_the_story_with_every_quest() -> void:
 	_check_everything_seen(player, "mistwood_isle", [])
 	# The purse that Corin left lies there until b14.
 	_check_everything_seen(player, "crownhaven_atoll", ["ch_gw_03"])
+	await ShoalsRoute.new(self, player, true).play()
+	_check_end(player, "b16", 88)
+	for island: String in ["crownhaven_atoll", "starlight_shoals"]:
+		_check_everything_seen(player, island, [])
 
 
 ## Saves that milestone 1 wrote, in the middle of Verbena Cay and after its end, with and without
@@ -190,8 +197,37 @@ func test_saves_from_milestone_4_go_on() -> void:
 		if slot == "slot_1":
 			await CrownhavenRoute.new(self, player, false).through_the_night()
 		else:
-			await player.enter("out")
-			equal(player.world.map.id, "map_glasswater", slot + " walks on")
+			await ShoalsRoute.new(self, player, slot == "slot_3").play()
+		equal(player.problems, PackedStringArray(), slot)
+		player.queue_free()
+		await tree.process_frame
+
+
+## Saves that milestone 5 wrote: the evening before Lantern Night, and the night after it without and with
+## every quest.
+func test_saves_from_milestone_5_go_on() -> void:
+	for slot: String in ["slot_1", "slot_2", "slot_3"]:
+		var old := SaveFile.read("res://tests/saves/milestone_5", slot)
+		var was := GameSession.save_dir
+		GameSession.save_dir = "res://tests/saves/milestone_5"
+		check(GameSession.load_save(slot), slot + " loads")
+		GameSession.save_dir = was
+		equal(GameSession.map, old["map"], slot + " is where it was")
+		equal(GameSession.bag.marks, int(old["bag"]["marks"]), slot + " has its marks")
+		equal(GameSession.flags.size(), (old["flags"] as Array).size(), slot + " has its flags")
+		equal(GameSession.party.has("corin"), slot == "slot_1", slot + " knows whether Corin is there")
+		equal(Relay.is_one_at_a_time(), slot != "slot_1", slot + " knows how many cores work together")
+		var player := show(ScriptedPlayer.new()) as ScriptedPlayer
+		await player.begin()
+		equal(player.world.map.id, old["map"], slot + " goes on where it was")
+		if slot == "slot_1":
+			await ShoalsRoute.new(self, player, false).lantern_night()
+		elif slot == "slot_2":
+			await ShoalsRoute.new(self, player, true).the_cays()
+		else:
+			player.sail_to = "crownhaven_atoll"
+			await player.use("helm")
+			equal(player.world.map.id, "map_kingsreach_harbor", "the ship can still go everywhere")
 		equal(player.problems, PackedStringArray(), slot)
 		player.queue_free()
 		await tree.process_frame
@@ -577,12 +613,19 @@ func _to_the_hall(player: ScriptedPlayer, everything: bool) -> void:
 		await player.enter("to_inn")
 		await player.use("npc_oriel")
 		await player.enter("out")
-		await player.enter("to_trail")
-		await player.fight_all()
-		await player.enter("to_fernhollow")
-		await player.enter("to_inn")
-		await player.use("npc_oriel")
-		await player.enter("out")
+		# Something may jump out at a tired party as well, so it goes back to bed as often as it has to.
+		var left := 1
+		for night: int in 5:
+			await player.enter("to_trail")
+			await player.fight_all(6)
+			left = player.groups_left()
+			await player.enter("to_fernhollow")
+			await player.enter("to_inn")
+			await player.use("npc_oriel")
+			await player.enter("out")
+			if left == 0:
+				break
+		equal(left, 0, "every group on the trail was beaten once")
 		await player.use("tree_gap")
 		await player.use("ch_fh_02")
 		await player.use("tree_gap_back")
@@ -732,6 +775,9 @@ func _check_end(player: ScriptedPlayer, beat: String, hope: int) -> void:
 	for problem: String in player.problems:
 		check(false, problem)
 	for who: String in Content.beat(beat).party:
+		if who == "corin" and GameSession.has_flag("corin_left"):
+			check(not GameSession.party.has(who), "corin has gone")
+			continue
 		check(GameSession.party.has(who), who + " is in the party")
 		if not GameSession.party.has(who):
 			continue

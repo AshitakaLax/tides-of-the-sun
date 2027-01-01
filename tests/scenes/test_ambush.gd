@@ -36,14 +36,12 @@ func test_menus_and_quiet_places_are_safe() -> void:
 	equal(ambush.wait(world.map, world.leader().cell(), 10000.0), "", "nor in the village")
 
 
-func test_a_tired_party_is_left_alone() -> void:
+func test_a_tired_party_is_attacked_as_well() -> void:
 	var world := await _on_the_hill()
 	var ambush := Ambush.new()
 	for one: PartyMember in GameSession.party.members:
 		one.hp = 1
-	equal(ambush.wait(world.map, world.leader().cell(), 10000.0), "", "nobody attacks whoever can hardly stand")
-	GameSession.party.restore()
-	check(ambush.wait(world.map, world.leader().cell(), 1.0) != "", "but they have not forgotten")
+	check(ambush.wait(world.map, world.leader().cell(), 10000.0) != "", "nobody waits until the party has rested")
 
 
 func test_half_a_party_is_left_alone() -> void:

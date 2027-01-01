@@ -9,13 +9,13 @@ Read this after `BUILD_PROMPT.md`. It says what is finished and what comes next.
 | 2 | Port Brass | partial | `milestone-2-port-brass` | v0.2.0 |
 | 3 | Mistwood Isle | partial | `milestone-3-mistwood-isle` | v0.3.0 |
 | 4 | Crownhaven Atoll | partial | `milestone-4-crownhaven-atoll` | v0.4.0 |
-| 5 | Starlight Shoals | not started |  | v0.5.0 |
+| 5 | Starlight Shoals | partial | `milestone-5-starlight-shoals` | v0.5.0 |
 | 6 | Last sail and the Channel | not started |  | v0.6.0 |
 | 7 | Mount Ignis | not started |  | v0.7.0 |
 | 8 | Finale | not started |  | v0.9.0 |
 | 9 | Finish | not started |  | v1.0.0 |
 
-What comes next: milestone 5, Starlight Shoals. Milestones 1 to 4 are `partial` for one reason only:
+What comes next: milestone 6, Last sail and the Channel. Milestones 1 to 5 are `partial` for one reason only:
 nobody has listened to their music and sounds yet.
 
 Status is `not started`, `in progress`, `partial` or `done`. Marking a milestone `done` switches on
@@ -448,77 +448,93 @@ same shanty once the palace band has learned it.
 
 ## Milestone 5: Starlight Shoals
 
+### Plan
+
+As before, art, maps and audio run beside the code, one lane each, and meet it through `docs/ASSET_LAYOUT.md`,
+`tools/maps/map_text.gd` and the list of assets. Each part leaves the game working.
+
+1. **Formats**: breath under water with vents, one-way zip-lines, steps that glow, the condition `starry`; colors, extra
+   assets and the layout of their files; tests that no diver is far from air and no line leaves anybody behind.
+2. **Engine**: thirteen abilities and two Sea-Syncs; the five enemies, the Gloam Ray and the first meeting with
+   Varek; Corin gone from everywhere; one core at a time from b16; the ride along the lines, the path in the
+   sky and the name on a lantern; the two near cays on the chart.
+3. **Lanes**: flats and grotto, Driftlight, Skein, Prism Deep, rooms and cays, scenery, Varek and the charm, enemies,
+   effects, people, audio.
+4. **Story**: b14, b15, b16, both quests, everybody's lines before and after, return visits, letters, journal.
+5. **Play it**: scripted playthroughs with and without the quests, saves of milestone 4, balance at the levels people
+   really arrive with, screenshots of every place and scene in both sizes, documents, pull request.
+
 ### Story beats
 
-- [ ] `b14` Stars on the Bow
-- [ ] `b15` The Fifth Core
-- [ ] `b16` Lantern Night
+- [x] `b14` Stars on the Bow
+- [x] `b15` The Fifth Core
+- [x] `b16` Lantern Night
 
 ### Side quests
 
-- [ ] `sq_messages_in_neon_bottles` Messages in Neon Bottles
-- [ ] `sq_zip_line_showdown` The Zip-Line Showdown
+- [x] `sq_messages_in_neon_bottles` Messages in Neon Bottles
+- [x] `sq_zip_line_showdown` The Zip-Line Showdown
 
 ### Maps, with their people, chests and encounters
 
-- [ ] `map_shoals_flats` The Star Flats: chests `ch_ss_01`; encounters `enc_ss_01`
-- [ ] `map_shoals_towers` Tower Row: chests `ch_ss_05`; encounters `enc_ss_02`
-- [ ] `map_glass_grotto` The Glass Grotto: encounters `enc_ss_03`
-- [ ] `map_prism_shelf` Prism Deep: The Shelf: chests `ch_ss_02`; encounters `enc_ss_04`
-- [ ] `map_prism_wall` Prism Deep: The Wall: chests `ch_ss_03`; encounters `enc_ss_05`
-- [ ] `map_prism_hall` Prism Deep: Drowned Hall: chests `ch_ss_04`; encounters `enc_ss_06`
-- [ ] `map_prism_well` Prism Deep: The Tide-Well
-- [ ] `map_driftlight` Driftlight: people `npc_fitch`, `npc_nan_pelican`, `npc_the_quartet`; chests `ch_dl_02`
-- [ ] `map_driftlight_long_dock` The Long Dock
-- [ ] `map_lantern_house` The Lantern House: people `isaura`; chests `ch_dl_01`
-- [ ] `map_raft_inn` The Easy Mooring: people `npc_tomkin`
-- [ ] `map_tide_market` Tide Market: people `npc_coraline_day`
-- [ ] `map_skein` Skein: people `npc_kip`, `npc_mother_abalone`; chests `ch_sk_01`
-- [ ] `map_riggers_loft` The Riggers' Loft: people `npc_juno_marl`
-- [ ] `map_relay_top` Relay Top: people `npc_gus`; chests `ch_sk_02`
-- [ ] `map_cay_teakettle` Teakettle Cay: chests `ch_cay_teakettle`
-- [ ] `map_cay_long_nap` Long Nap Cay: chests `ch_cay_long_nap`
+- [x] `map_shoals_flats` The Star Flats: chests `ch_ss_01`; encounters `enc_ss_01`
+- [x] `map_shoals_towers` Tower Row: chests `ch_ss_05`; encounters `enc_ss_02`
+- [x] `map_glass_grotto` The Glass Grotto: encounters `enc_ss_03`
+- [x] `map_prism_shelf` Prism Deep: The Shelf: chests `ch_ss_02`; encounters `enc_ss_04`
+- [x] `map_prism_wall` Prism Deep: The Wall: chests `ch_ss_03`; encounters `enc_ss_05`
+- [x] `map_prism_hall` Prism Deep: Drowned Hall: chests `ch_ss_04`; encounters `enc_ss_06`
+- [x] `map_prism_well` Prism Deep: The Tide-Well
+- [x] `map_driftlight` Driftlight: people `npc_fitch`, `npc_nan_pelican`, `npc_the_quartet`; chests `ch_dl_02`
+- [x] `map_driftlight_long_dock` The Long Dock
+- [x] `map_lantern_house` The Lantern House: people `isaura`; chests `ch_dl_01`
+- [x] `map_raft_inn` The Easy Mooring: people `npc_tomkin`
+- [x] `map_tide_market` Tide Market: people `npc_coraline_day`
+- [x] `map_skein` Skein: people `npc_kip`, `npc_mother_abalone`; chests `ch_sk_01`
+- [x] `map_riggers_loft` The Riggers' Loft: people `npc_juno_marl`
+- [x] `map_relay_top` Relay Top: people `npc_gus`; chests `ch_sk_02`
+- [x] `map_cay_teakettle` Teakettle Cay: chests `ch_cay_teakettle`
+- [x] `map_cay_long_nap` Long Nap Cay: chests `ch_cay_long_nap`
 
 ### Chests that open on a return visit
 
-- [ ] `ch_gw_03` in The Empty Workshop
+- [x] `ch_gw_03` in The Empty Workshop
 
 ### Places and how they change
 
-- [ ] Island: `starlight_shoals`
-- [ ] Settlements: `driftlight`, `skein`
-- [ ] Shops: `shop_driftlight_tide_market`, `shop_driftlight_coraline_day`, `shop_skein_riggers_loft`
-- [ ] Story states: `glasswater/morning_after`, `driftlight/fading`, `driftlight/festival`, `driftlight/red_night`, `driftlight/dark`, `skein/busy`, `skein/strung`, `skein/watchful`
+- [x] Island: `starlight_shoals`
+- [x] Settlements: `driftlight`, `skein`
+- [x] Shops: `shop_driftlight_tide_market`, `shop_driftlight_coraline_day`, `shop_skein_riggers_loft`
+- [x] Story states: `glasswater/morning_after`, `driftlight/fading`, `driftlight/festival`, `driftlight/red_night`, `driftlight/dark`, `skein/busy`, `skein/strung`, `skein/watchful`
 
 ### Cast, battle and items
 
-- [ ] Characters: `varek`
-- [ ] Looks: `ellie_charm`, `varek_lantern`
-- [ ] Abilities: `cleansing_rain`, `wild_call_manta`, `bowl_over`, `avalanche_slam`, `dawn_ward`, `ribbon_parade`, `crosscurrent`, `dino_call_pteranodon`, `princes_vow`, `borrowed_minute`, `dawn_array`, `null_decree`, `harpoon_drag`
-- [ ] Sea-Syncs: `sun_and_anchor`, `deep_time`
-- [ ] Enemies: `en_mirage_jelly`, `en_prism_shark`, `en_storm_elemental`, `en_coral_golem`, `en_gloam_fry`
-- [ ] Bosses: `boss_gloam_ray`, `scripted_varek_first_meeting`
-- [ ] Gear: `coral_crook`, `lagoon_sunguard`, `prism_fangs`, `reef_crushers`, `shooting_star_wand`, `storm_amber`, `reefbreaker`, `lagoon_orrery`, `pearlweave`, `lagoon_plate`, `prismscale_harness`, `festival_ribbon`
-- [ ] Key items: `pier_charm`, `core_starlight`, `starlight_lantern`
-- [ ] Ship upgrades: `ship_glider_sails`
+- [x] Characters: `varek`
+- [x] Looks: `ellie_charm`, `varek_lantern`
+- [x] Abilities: `cleansing_rain`, `wild_call_manta`, `bowl_over`, `avalanche_slam`, `dawn_ward`, `ribbon_parade`, `crosscurrent`, `dino_call_pteranodon`, `princes_vow`, `borrowed_minute`, `dawn_array`, `null_decree`, `harpoon_drag`
+- [x] Sea-Syncs: `sun_and_anchor`, `deep_time`
+- [x] Enemies: `en_mirage_jelly`, `en_prism_shark`, `en_storm_elemental`, `en_coral_golem`, `en_gloam_fry`
+- [x] Bosses: `boss_gloam_ray`, `scripted_varek_first_meeting`
+- [x] Gear: `coral_crook`, `lagoon_sunguard`, `prism_fangs`, `reef_crushers`, `shooting_star_wand`, `storm_amber`, `reefbreaker`, `lagoon_orrery`, `pearlweave`, `lagoon_plate`, `prismscale_harness`, `festival_ribbon`
+- [x] Key items: `pier_charm`, `core_starlight`, `starlight_lantern`
+- [x] Ship upgrades: `ship_glider_sails`
 
 ### Music
 
-- [ ] `mus_starlight`, `mus_prism_deep`, `mus_lantern_night`, `mus_skein`
+- [x] `mus_starlight`, `mus_prism_deep`, `mus_lantern_night`, `mus_skein`
 
 ### Systems and work
 
-- [ ] Voyage scenes and camp talks in b14, with Dario in the telling
-- [ ] The diving bell and air
-- [ ] The scripted first meeting with Varek, with half a second of silence for his power
-- [ ] Corin leaves everywhere: party, bench, Sea-Syncs, gear returned
-- [ ] Glowing footsteps at night
-- [ ] Text for every beat, person, story state, shop and sign
-- [ ] One-way zip-lines, steering on them, and drawing a path in the sky
-- [ ] Three prisms that make white light
-- [ ] A name written on a lantern in b16
-- [ ] One core at a time on the sea chart from b16
-- [ ] Corin at the *Marigold* memorial after b14, and at Relay Top between b15 and b16
+- [x] Voyage scenes and camp talks in b14, with Dario in the telling
+- [x] The diving bell and air
+- [x] The scripted first meeting with Varek, with half a second of silence for his power
+- [x] Corin leaves everywhere: party, bench, Sea-Syncs, gear returned
+- [x] Glowing footsteps at night
+- [x] Text for every beat, person, story state, shop and sign
+- [x] One-way zip-lines, steering on them, and drawing a path in the sky
+- [x] Three prisms that make white light
+- [x] A name written on a lantern in b16
+- [x] One core at a time on the sea chart from b16
+- [x] Corin at the *Marigold* memorial after b14, and at Relay Top between b15 and b16
 
 ## Milestone 6: Last sail and the Channel
 

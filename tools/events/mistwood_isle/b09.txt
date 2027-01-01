@@ -64,7 +64,7 @@ if !used:smudge_seen
   picture ignis_smudge
   say - - *From up here one can see over the trees, right down to the sea. At the very edge of it, no bigger than a thumbprint, there is a smudge with a thread of smoke.*
   say tessa neutral What's *that?*
-  say corin guarded Mount Ignis. It's a mountain. It's hot, and a long way off, and nobody goes there.
+  here say corin guarded Mount Ignis. It's a mountain. It's hot, and a long way off, and nobody goes there.
   if !kate_joined quiet
   say kate amazed That's *it!* That's really IT! I drew the smoke too fat!
   jump over

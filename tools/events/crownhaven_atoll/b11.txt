@@ -302,7 +302,7 @@ once
 
 event b11_pillar
 on look map_causeway causeway_pillar
-if levi_joined,!used:causeway_pillar
+if levi_joined,!used:causeway_pillar,!corin_left
   call b11_lift
 
 event b11_lift
@@ -364,7 +364,7 @@ once
 
 event b11_study
 on enter map_jens_study
-if !used:jen_packed
+if !used:jen_packed,!corin_left
 once
   music mus_theme_jen
   fade out 0.3

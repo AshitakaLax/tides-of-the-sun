@@ -465,6 +465,24 @@ on look map_test_vault blueprint
 
 // ----- The empty workshop ------------------------------------------------------------------
 
+event workshop_purse
+on look map_empty_workshop ch_gw_03
+  sound purse_step
+  say - - *A leather purse on Vesper's shelf. Somebody threw it on the floor, and somebody else has picked up every coin and counted them back in.*
+  open ch_gw_03
+  wait 0.8
+  if corin_left left
+  say kate neutral Who loses that much money and doesn't come *back* for it?
+  wait 0.6
+  say jen regretful *Jen is looking out of the black window. She has gone very quiet.* It is late. I think that we ought to be getting on.
+  end
+  label left
+  say tessa pouting "For *money*, at first." That's this. That's *his*.
+  wait 0.8
+  say jen regretful They were lying all over the floor that night. He had thrown them away. I saw that, and I told nobody. I only told Caelen the other half.
+  wait 0.8
+  say tessa neutral ...So he did *try*.
+
 event workshop_hooks
 on look map_empty_workshop tool_hooks
   say - - *Somebody has painted the outline of every tool on the wall, so that it finds its way back to its place. There is no tool here any more.*

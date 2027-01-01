@@ -30,7 +30,7 @@ on call
   place kate 9 11 up
   place caelen 7 10 right
   place tessa 10 11 up
-  place corin 12 11 left
+  here place corin 12 11 left
   place champ 7 12 up
   place sophie 11 12 up
   camera 10 14 0.1
@@ -219,7 +219,7 @@ event cylinder_6
 on look map_royal_museum cylinder_6
   sound speech
   say - - *"...both cities agree that the fare for a child, or a goose, shall be one half..."*
-  say corin crooked_grin Which half of the goose?
+  here say corin crooked_grin Which half of the goose?
 
 event cylinder_7
 on look map_royal_museum cylinder_7
@@ -283,13 +283,18 @@ if quest:sq_kings_lost_shanty=3
   place kate 43 4 down
   place ellie 44 4 down
   place caelen 45 4 down
-  place corin 50 4 down
+  here place corin 50 4 down
   place sophie 51 4 down
   place champ 53 4 left
   camera 47 9 0.1
   fade in 1.4
   say - - *The stones have turned the color of honey, and the sea has turned the color of the stones. The band has gone home for its supper. There is nobody here.*
+  if corin_left left
   say - - *There are seven people behind the hedge. Two of them are dogs.*
+  jump on
+  label left
+  say - - *There are six people behind the hedge. Two of them are dogs.*
+  label on
   say levi neutral So this is the garden. It's got... roses.
   say jen neutral I had noticed the roses.
   act phonograph playing 0.1
@@ -343,7 +348,7 @@ if quest:sq_kings_lost_shanty=4
   place kate 9 11 up
   place caelen 7 10 right
   place tessa 10 11 up
-  place corin 12 11 left
+  here place corin 12 11 left
   place champ 7 12 up
   place sophie 11 12 up
   camera 10 14 0.1
@@ -481,7 +486,7 @@ on call
   place levi 41 12 up
   place tessa 36 12 up
   place kate 38 12 up
-  place corin 39 12 up
+  here place corin 39 12 up
   place champ 35 12 up
   place sophie 42 11 up
   camera 38 13 0.1
@@ -592,7 +597,7 @@ on call
   place jen 40 11 left
   place tessa 36 12 up
   place kate 38 12 up
-  place corin 39 12 up
+  here place corin 39 12 up
   place champ 35 12 right
   place sophie 42 11 left
   camera 38 14 0.1
@@ -622,9 +627,9 @@ on call
   say caelen gentle_smile I'd like to do a light thing, one of these days. A tent, perhaps.
   say npc_pim_hartley-3 - Here! Take this! It's the spare thruster! It makes a thing go *up*, for about as long as you can say "oh no"!
   quest sq_rogue_blueprint 5
-  say corin crooked_grin On a *ship*. Up. A ship.
+  here say corin crooked_grin On a *ship*. Up. A ship.
   wait 0.6
-  say corin neutral ...That'd get her over a sandbar. Dario would've sold his boots for that.
+  here say corin neutral ...That'd get her over a sandbar. Dario would've sold his boots for that.
   turn test_shutter 0
   sound shutter
   say jen neutral There is a button here for the shutter. It is labeled "Up".
@@ -632,3 +637,49 @@ on call
   gather
   camera_home 0.6
   hide hover_cart
+
+// ----- A bottle that smells of tar: quests of the Starlight Shoals ----------------------------
+
+event bottle_orla
+on talk npc_dame_orla
+if quest:sq_messages_in_neon_bottles=4
+  say npc_dame_orla - Sit. Eggs in two minutes. What's the dog got?
+  say - - *It is a bottle, sealed with tar. She stops with the pan in the air. She knows the way in which that has been done. She taught it to somebody.*
+  say npc_dame_orla - ...Pip.
+  wait 0.8
+  say npc_dame_orla - Pip from the foretop. Ears like a sugar bowl. One morning there's a bunk with nobody in it, and nobody tells the cook anything. And a week later there's that night, and I'm counting plates. Two hundred and twelve. I never had a list. I only ever thought: and Pip.
+  say ellie neutral Read it. Please.
+  music -
+  wait 1.4
+  say - - *She reads it standing up. After that she turns off the stove. Nobody in Kingsreach has ever seen her do that before noon.*
+  say npc_dame_orla - He *asked*. I'd told him to. I'd said, "Go in there, boy, he won't bite." And he did, and the Captain *signed* it.
+  say npc_dame_orla - "A ship's no better than what it comes home to." That's him. That's how he used to talk.
+  wait 1.0
+  say levi sincere So Pip wasn't...
+  sound door
+  place villager_o-9 8 11 up
+  say villager_o-9 - Morning, Dame Orla! Two for you, and the fish bill. Is there coffee?
+  wait 1.2
+  look npc_dame_orla down
+  say - - *It is the postman. He has come every morning for eighteen years. He drinks his coffee standing up, and he never takes his cap off.*
+  say npc_dame_orla - Take off your cap.
+  say villager_o-9 - What? No, I'm quite...
+  say npc_dame_orla - *Cap*.
+  wait 0.8
+  say - - *He takes it off. They are remarkable ears.*
+  wait 0.8
+  say villager_o-9 - ...I thought you were cross. I never said goodbye. I thought, she's cross, so I'll just bring the letters, and see. And then it was eighteen years.
+  say npc_dame_orla - I *am* cross! I'm so cross that I can't... Come here. Come *here*, you daft boy, sit down, you're having *eggs*.
+  wait 0.6
+  say - - *On the top shelf, behind the good plates, there is a mug with a P on it. It is quite clean. Somebody has washed it with the others every week.*
+  hide villager_o-9
+  quest sq_messages_in_neon_bottles 5
+  music mus_crownhaven_stone
+  tell All three letters have arrived. *Nan Pelican* in Driftlight would like to know.
+
+event orla_after_bottle
+on talk npc_dame_orla
+if quest:sq_messages_in_neon_bottles>=5,!used:orla_told
+  use orla_told
+  say npc_dame_orla - He comes in and sits *down* now. I've eighteen years of breakfasts to get into him. Your lot may have what's left over.
+

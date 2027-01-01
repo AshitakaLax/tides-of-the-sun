@@ -2639,7 +2639,53 @@ script = ExtResource("4")
 id = "corin"
 kind = "person"
 area = Rect2i(4, 8, 1, 1)
-condition = "bench:corin"
+condition = "bench:corin,!dial:b14>=2,!relay_given_to_corin"
+facing = "right"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="corin2" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(72, 144)
+script = ExtResource("4")
+id = "corin"
+kind = "person"
+area = Rect2i(4, 8, 1, 1)
+condition = "dial:b14>=2,!relay_given_to_corin"
+facing = "right"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
+[node name="caelen" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(552, 160)
+script = ExtResource("4")
+id = "caelen"
+kind = "person"
+area = Rect2i(34, 9, 1, 1)
+condition = "dial:b14=3"
 facing = "right"
 words = Dictionary[String, String]({
 "dial": "",
@@ -2678,7 +2724,7 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
-[node name="caelen" type="Sprite2D" parent="Stands"]
+[node name="caelen2" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(312, 96)
 script = ExtResource("4")

@@ -1,5 +1,5 @@
 // Papa Joss reads what has come for him. The dial `letters` counts how many hang on his rack: five hooks, for
-// Lantern Cove, Brass Quay, Gullrest, the Royal Harbor and, in milestone 5, Driftlight.
+// Lantern Cove, Brass Quay, Gullrest, the Royal Harbor and Driftlight. All five earn a Pearl Dew.
 
 event joss_letter_cove
 on talk papa_joss
@@ -26,7 +26,11 @@ if used:letter_gullrest,!used:read_gullrest
   use read_gullrest
   call joss_hangs_up
   say papa_joss - "They leave a gap in the talking where he goes." That's a good sentence, little storm. I've been at it for sixty years, and I'd have been glad of that one.
+  if corin_left left
   say - - *He looks at Corin over his spectacles, and he does not say anything. He puts another cup on the table.*
+  end
+  label left
+  say - - *He counts the people in his house over his spectacles, and he does not say anything. He puts out nine cups.*
 
 event joss_letter_harbor
 on talk papa_joss
@@ -39,9 +43,28 @@ if used:letter_royal_harbor,!used:read_royal_harbor
   say jen neutral I try to.
   say papa_joss - Then she can have the good chair.
 
+event joss_letter_driftlight
+on talk papa_joss
+if used:letter_driftlight,!used:read_driftlight
+  use read_driftlight
+  call joss_hangs_up
+  if corin_left left
+  say papa_joss - "The second time was to see if it's true." Hm. And was it?
+  say kate eyes_shut_laugh *Yes!*
+  say papa_joss - Then I shall have to stop telling people that nobody is as foolish as that. There seems to be a whole town of them.
+  end
+  label left
+  say papa_joss - "It was eleven."
+  wait 0.8
+  say papa_joss - That's a hard sentence, little storm. I haven't read it to the Green. I thought that you might want to keep it for a while.
+  say kate thoughtful Would you have stopped him?
+  wait 0.8
+  say papa_joss - I'd have wanted to. *(He takes a cup down from the shelf, and puts it on the table with the others.)* One for when he's thirsty.
+
 event joss_hangs_up
 on call
   sound door
+  if dial:letters>=4 five
   if dial:letters>=3 four
   if dial:letters>=2 three
   if dial:letters>=1 two
@@ -59,6 +82,13 @@ on call
   label four
   turn letters 4
   say - - *Four letters, and one empty hook. He has polished it.*
+  end
+  label five
+  turn letters 5
+  say - - *Five letters on five hooks. There are fourteen stools in the room now, and one of them has a cushion with "K" on it.*
+  say papa_joss - A letter from every port. I said that so as to have something to say, you know. I never thought that anyone would *do* it.
+  say papa_joss - Your grandmother kept this for a day that was good enough. I think that it's been five of them.
+  give it_pearl_dew
 
 event joss_rack_letters
 on look map_joss_house letter_rack

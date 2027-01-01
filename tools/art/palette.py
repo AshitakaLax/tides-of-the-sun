@@ -552,3 +552,182 @@ GLASS_ROOMS: dict[str, list[str]] = {
 _add(GLASS_ROOMS)
 CROWNHAVEN_SCENERY: dict[str, list[str]] = {}
 _add(CROWNHAVEN_SCENERY)
+
+
+# The Starlight Shoals: every outdoor family, the grotto and Prism Deep use these.
+STARLIGHT: dict[str, list[str]] = {
+    "star_shallow": ["#2f94a6", "#5cc3c9", "#8fe6dc", "#c3f5e9", "#f4fffb"],  # anchor: base
+    "star_lagoon": ["#17597c", "#2587a0", "#38b2c4", "#74d3d3", "#c9f4ea"],  # anchor: base
+    "star_deep": ["#0a1a3d", "#0f2a54", "#143b6b", "#255d92", "#5a95bd"],  # anchor: base
+    "star_sand": ["#a88f8a", "#dcc4a6", "#fbf1d9", "#fffaee", "#ffffff"],  # anchor: base
+    "star_driftwood": ["#4d3c3c", "#7b6455", "#a88f74", "#ccb797", "#ebdfc4"],  # anchor: base
+    "star_sail_pink": ["#7a4a5e", "#bd7f8a", "#e3abaa", "#f5d0c6", "#fff0e6"],  # sun-faded sailcloth
+    "star_sail_yellow": ["#7d5f3a", "#c29c55", "#e8cb80", "#f7e6af", "#fffbe0"],
+    "star_lantern": ["#8a4a24", "#d98c3c", "#ffd37a", "#ffeab4", "#fffbe8"],  # anchor: base
+    "star_violet": ["#332f6b", "#6a62b8", "#a9a2f0", "#cfcafb", "#f3f1ff"],  # anchor: base
+    "star_glow": ["#1a6f84", "#38b2c4", "#8fe6dc", "#d2fff0", "#ffffff"],  # plankton under a step
+    "varek_red": ["#3d0b1c", "#841a2a", "#d42a3c", "#ff6a6a", "#ffc4b4"],  # anchor: base
+    "tarred_rope": ["#241c1a", "#3e312a", "#5b4a3a", "#84705a", "#b09b7e"],  # anchor: base
+    "pulley_red": ["#5a1a1e", "#a03330", "#e0523f", "#f58a68", "#ffc9a4"],  # anchor: base
+    "pearl_shell": ["#8a8296", "#c2b9c2", "#f3ede6", "#fbf8f4", "#ffffff"],  # anchor: base
+    "high_sky": ["#2f6d9e", "#54a0cc", "#7cc8f2", "#b4e2fb", "#e8f8ff"],  # anchor: base
+    "relay_iron": ["#1c2436", "#384760", "#5d6f86", "#8d9eae", "#c6d1d6"],  # the masts of the old world
+    "star_coral": ["#5e2744", "#a8486a", "#e07a8c", "#f7b0a8", "#ffe2d2"],
+    "south_light": ["#3a2c4e", "#6d4560", "#b06a6c", "#e8a67c", "#ffe0aa"],  # heat lightning on the southern horizon
+}
+_add(STARLIGHT)
+
+
+# Colors that belong to one group of the Shoals' pictures only.
+VAREK: dict[str, list[str]] = {
+    "varek_hair": ["#26242e", "#4b484f", "#78757a", "#a6a6ac", "#d9dbdf"],  # anchor: between shade and base
+    "varek_skin": ["#43201f", "#99624d", "#c9977a", "#e8c2a2"],  # anchor: base
+    "varek_coat": ["#0e0b13", "#1f1a20", "#332d35", "#544c57", "#7b7280"],  # anchor: shade. It hangs in the light of a night
+    "varek_lining": ["#2a0c16", "#4e141f", "#7c2229", "#a83a3a"],  # anchor: between shade and base
+    "varek_gold": ["#33211b", "#6f5029", "#a5813f", "#d8b968", "#f8e9ae"],  # anchor: base
+    "varek_plate": ["#1f181c", "#453c3b", "#6d625c", "#a09385", "#d8cbb4"],  # anchor: between shade and base
+    "varek_patch": ["#1f110f", "#36201a", "#543524", "#835b3e"],  # anchor: between shade and base
+    "varek_blade": ["#211f29", "#55525d", "#8c8b95", "#c8c9cf", "#ffffff"],
+    "varek_static": ["#5a0f26", "#b81f3e", "#ff4a5e", "#ffa0a4", "#fff0ea"],  # anchor: base
+}
+_add(VAREK)
+SHOALS_PEOPLE: dict[str, list[str]] = {
+    "diving_suit": ["#2f3a40", "#5c6b66", "#84958a", "#adbdae"],  # canvas and rubber, gone soft with salt
+    "scale_shell": ["#6e6684", "#b0a4b8", "#efe7e4", "#ffffff"],  # Coraline's scales of pearl shell
+    "abalone": ["#1c3a4a", "#2f6a70", "#4f9c94", "#93d3bd"],  # the inside of the shell, as a dress
+    "boat_cloak": ["#0d0f1d", "#1a1d32", "#282d48", "#434c6c"],  # the coats of the Ironbound
+    "vow_iron": ["#04050c", "#0c0f1b", "#171c2c", "#2a3247", "#4a566f"],  # the flagship, as she looks at night
+    "vow_sail": ["#05060c", "#0d0e18", "#181925", "#2b2c3c"],
+    "lantern_pink": ["#8c3f63", "#d97a9c", "#ffafc0", "#ffdade", "#fff6f2"],  # paper lanterns beside the gold and violet ones
+    "lantern_sky": ["#2a4a92", "#4f8ad2", "#86c6fb", "#c9ebff", "#f8feff"],
+    "lantern_green": ["#1f6150", "#4fb07e", "#96e2a6", "#d4f8c8", "#fafff0"],
+    "lantern_blank": ["#8c7868", "#d9c5a6", "#f8edd4", "#fffaec", "#ffffff"],
+    "bottle_marigold": ["#7c4410", "#d98a1c", "#ffbe2e", "#ffe27c", "#fffbdc"],
+    "bottle_cocoa": ["#5c2c28", "#a85c44", "#e09468", "#ffc8a0", "#fff0de"],
+    "bottle_tar": ["#1c1c4c", "#3f3f96", "#6f74dc", "#aab4ff", "#eef2ff"],
+    "bottle_sand": ["#1f6070", "#4fb0a0", "#a2eabc", "#dcffd8", "#ffffff"],
+}
+_add(SHOALS_PEOPLE)
+SHOALS_ENEMIES: dict[str, list[str]] = {
+    "gloam": ["#544ca4", "#0b0f2c", "#141a42", "#20295e", "#33407f"],  # night with a lit rim: its line is lighter than itself
+    "gloam_rim": ["#544ca4", "#7d74d2", "#a9a2f0", "#d6d1ff", "#ffffff"],
+    "silver_ray": ["#4b4488", "#918bc9", "#c4c0ea", "#e8e6fb", "#ffffff"],
+    "jelly_frill": ["#5a4a9c", "#9c86dc", "#c9b4f4", "#eadcff", "#ffffff"],
+    "prism_glass": ["#2b4a86", "#6a9ad6", "#a6d2f2", "#d9f2fb", "#ffffff"],
+    "storm_cloud": ["#2f2c60", "#54519a", "#7f7dc4", "#b3b5e6", "#e8e9fc"],
+}
+_add(SHOALS_ENEMIES)
+SHOALS_EFFECTS: dict[str, list[str]] = {  # what cut glass makes of white light
+    "prism_rose": ["#a84f7c", "#e06a9a", "#ff9fc4", "#ffd3e2", "#ffffff"],
+    "prism_gold": ["#94682e", "#e0ac4c", "#ffe08a", "#fff2c4", "#ffffff"],
+    "prism_mint": ["#2a7f7c", "#4cc4ae", "#8ff0d8", "#d2fff0", "#ffffff"],
+    "prism_violet": ["#4b4488", "#7d74d2", "#b3a8f6", "#e0dbff", "#ffffff"],
+    "manta_back": ["#0b1738", "#17325f", "#26548c", "#4386b8", "#9fd0e2"],  # a night sea with wings
+    "manta_belly": ["#4c5f8a", "#9db6cc", "#d6e6ec", "#f8fcf8", "#ffffff"],
+    "dawn_rose": ["#8c4060", "#dc7d88", "#f7b096", "#ffd8ac", "#fff6dc"],  # the sky just before the sun
+    "royal_vow": ["#141f52", "#2a4494", "#4b74cc", "#93b8f0", "#eaf4ff"],  # Levi's blue, when he means it
+    "kind_rain": ["#2b5c92", "#5aa2d2", "#a6dcee", "#e6faf6", "#ffffff"],
+    "shadow_water": ["#0a1322", "#14293e", "#1f455c", "#34708a", "#74b4c0"],  # Corin's side of the sea
+    "pearl_glow": ["#5d4f96", "#a898dc", "#e4d8f6", "#fbf4ff", "#ffffff"],
+}
+_add(SHOALS_EFFECTS)
+FLATS: dict[str, list[str]] = {
+    "flats_rock": ["#5c4f6b", "#9a8a9c", "#cbbcbd", "#e9dccf", "#fdf6ea"],  # old coral, worn smooth by the tide
+    "mast_rust": ["#3a2024", "#74433a", "#a86a4c", "#d39a6c", "#f0cfa0"],  # on the iron of the relay towers
+    "glass_coral": ["#1a2350", "#304680", "#4d6fa2", "#84aeca", "#d6f2ee"],  # the walls of the Glass Grotto
+    "grotto_top": ["#0b1430", "#131d3c", "#1b294c", "#283b68", "#40588e"],
+    "grotto_floor": ["#262a56", "#3d4474", "#575f90", "#737bab", "#aeb0d2"],
+    "grotto_pool": ["#0c2a4c", "#14476c", "#1f6a8c", "#45a3b0", "#c0f4e6"],
+    "bottle_green": ["#123c34", "#2a7a56", "#57b886", "#a8ecbe", "#f0fff2"],
+    "bottle_amber": ["#5a2d14", "#a9601f", "#e39a3c", "#ffd084", "#fff4d2"],
+    "bottle_blue": ["#16265f", "#2b50b0", "#5589e6", "#a6cdfc", "#f0f8ff"],
+    "bottle_rose": ["#5e2550", "#b05490", "#e68cbc", "#ffc6de", "#fff2f8"],
+    "bottle_violet": ["#35265e", "#6b4fb0", "#9f85e0", "#d2c2fa", "#f8f4ff"],
+    "bottle_clear": ["#4a6a78", "#86aeb8", "#bcdcdc", "#e2f6f0", "#ffffff"],
+}
+_add(FLATS)
+DRIFTLIGHT: dict[str, list[str]] = {
+    "eye_blue": ["#0f2a54", "#143b6b", "#1b4a7c", "#2f70a0", "#a9dbe0"],  # the Eye, and the deep water at the end of the dock
+    "raft_pale": ["#4d3c3c", "#8a715e", "#bfa88a", "#d6c3a3", "#ece1c8"],  # the swept rafts of the ring
+    "raft_brown": ["#43332f", "#6f5747", "#987c61", "#b89c7e", "#dcc6a4"],  # rafts of plain boards
+    "raft_silver": ["#3e393c", "#6d675f", "#968f80", "#b6af9e", "#dad4c2"],  # the oldest rafts, of round logs
+    "paper_gold": ["#8a5a3c", "#d9a860", "#f3d596", "#fbebc4", "#fffaea"],  # lanterns by day, and in the dark before they are lit
+    "paper_pink": ["#84506a", "#cf8d98", "#efbdb8", "#fbdcd2", "#fff4ee"],
+    "paper_blue": ["#3f5a86", "#7ea6c8", "#b0d3e4", "#d8edf2", "#f6fdff"],
+    "paper_violet": ["#4f4684", "#9189c8", "#bdb5ea", "#dcd8f8", "#f8f6ff"],
+    "paper_green": ["#3c6a5c", "#7db49a", "#aedbbc", "#d6f0d8", "#f6fff4"],
+    "lit_pink": ["#8a3a62", "#d86c92", "#ff9fb4", "#ffd0d0", "#fff4ee"],
+    "lit_blue": ["#2f5a9a", "#4f94d8", "#86c8f6", "#c0eaff", "#f6fdff"],
+    "lit_violet": ["#4a3f9a", "#8274dc", "#b4a6ff", "#dcd4ff", "#faf8ff"],
+    "lit_green": ["#2a7a62", "#4cb88a", "#8ae8b0", "#c6fad2", "#f8fff4"],
+}
+_add(DRIFTLIGHT)
+SKEIN: dict[str, list[str]] = {}
+_add(SKEIN)
+PRISM: dict[str, list[str]] = {
+    "prism_sand": ["#2a4a7c", "#5380a8", "#84b2c8", "#b2d8d8", "#e6f8ea"],  # pale sand under a lot of blue
+    "prism_reef": ["#1f2a60", "#364a8a", "#5673ae", "#7f9fca", "#b8d4e6"],  # the floor of the coral terraces
+    "prism_rock": ["#0c1842", "#182f62", "#274a82", "#3f6f9e", "#74a8c2"],  # the wall of the shaft
+    "prism_top": ["#060f2a", "#0a1a3d", "#12264f", "#1d3a6a", "#37629a"],  # rock from above, like the dark around a map
+    "prism_abyss": ["#071230", "#0b1c48", "#10285a", "#19407a", "#3f7cb0"],  # the open shaft
+    "prism_sea": ["#0f2a5c", "#153a72", "#1c4c8a", "#2c6ca6", "#6cb0cc"],  # nearer the light, and behind glass
+    "prism_stone": ["#20305c", "#40587e", "#6a86a2", "#98b4c0", "#d8ece4"],  # what the Tidewrights built
+    "prism_brass": ["#2e2844", "#705844", "#b28e4c", "#e4c46e", "#fff4ba"],
+    "deep_rose": ["#3e2052", "#90407e", "#da6a9e", "#ffa6b8", "#ffe8de"],
+    "deep_violet": ["#2c2a66", "#5a50b0", "#9282e2", "#c6b6fa", "#f4ecff"],
+    "deep_teal": ["#0e3f5a", "#17798c", "#33bab0", "#88eccc", "#e4fff2"],
+    "deep_gold": ["#4c3248", "#aa7240", "#ecb250", "#ffde88", "#fffcd6"],
+    "deep_orange": ["#502648", "#b85842", "#f28c5c", "#ffc090", "#fff0d6"],
+    "deep_cream": ["#4a4c74", "#9c9aae", "#dcd2ca", "#f8eeda", "#ffffff"],
+    "kelp": ["#0c3048", "#1c5c56", "#36895e", "#76b866", "#caea8e"],
+    "bubble": ["#4a86b4", "#8cc4dc", "#c8eef0", "#f0ffff", "#ffffff"],
+    "beam_amber": ["#7c3a30", "#d8662e", "#ff9c4c", "#ffd29a", "#fff6e4"],  # red-orange, far from Varek's crimson
+    "beam_green": ["#1c5c50", "#2fae72", "#6cf0a0", "#bcffd4", "#f4fff8"],
+    "beam_blue": ["#1e429c", "#3c7eea", "#7cb8ff", "#c4e4ff", "#f6fcff"],
+    "prism_well": ["#372f78", "#5546a6", "#7a6ad0", "#a997f0", "#e4d6ff"],  # the water of the Tide-Well
+    "pearl_light": ["#4a4290", "#7e6cd0", "#b8a4f8", "#e4d6ff", "#fffaff"],  # the Tide-Well and its core
+}
+_add(PRISM)
+SHOALS_ROOMS: dict[str, list[str]] = {
+    "raft_dark": ["#1d162a", "#2b2238", "#45344f", "#63506a"],  # the tops of the walls; shade is the map builder's color
+    "raft_board": ["#553f3c", "#8b7060", "#b4987b", "#c8ae8e", "#e2cda9"],  # floors, by lamplight
+    "raft_deck": ["#46322f", "#7a5d49", "#9c7b5f", "#b69775", "#d4b893"],
+    "raft_paint": ["#35606a", "#74aaa8", "#a3d0c4", "#c8e7d8", "#effaf0"],  # boat paint that the sun has had for sixty years
+    "raft_paper": ["#7b6158", "#cbb08d", "#ecdbb6", "#faf1d8", "#ffffff"],
+    "kite_blue": ["#34507a", "#7ea6cc", "#b2d1ea", "#dbecf8", "#ffffff"],  # lantern paper; pink and yellow are sailcloth
+    "paper_mint": ["#2f685f", "#7cbca2", "#b2e0c6", "#dcf5e5", "#ffffff"],
+    "loft_tar": ["#1f1922", "#392d30", "#544240", "#725c50", "#98806b"],
+    "shell_rose": ["#8b5f6b", "#cd9c9e", "#ecc9c1", "#f9e6de", "#ffffff"],
+    "hemp": ["#5a4532", "#957850", "#c4a673", "#e1ca98", "#f6e9c6"],  # new rope, beside the tarred
+    "mango": ["#7c3a1c", "#d87a2a", "#f6a93b", "#ffd368", "#fff2b4"],
+    "cay_rock": ["#3b3647", "#756c79", "#a2979a", "#c9bfb6", "#eee6d6"],  # the treasure cays
+    "cay_sea": ["#0f2a54", "#17597c", "#1f7799", "#38a0b9", "#74d3d3"],
+    "cay_wet_sand": ["#a88f8a", "#cdb59d", "#e6d4b4", "#f3e6cb"],
+    "cay_grass": ["#33564a", "#5f9160", "#8dbb6c", "#bcdc8b", "#e6f4b6"],
+    "cay_palm": ["#17393d", "#2b6b4c", "#4f9c54", "#8ec860", "#d6eb8e"],
+}
+_add(SHOALS_ROOMS)
+SHOALS_SCENERY: dict[str, list[str]] = {
+    "shoals_night": ["#0a0e2a", "#101742", "#18225a", "#233173", "#34438c", "#4b57a3"],  # the sky, from above down
+    "shoals_haze": ["#4a4a98", "#6a62b8", "#8d7cc6", "#b79bd0", "#e6c3cd", "#fbe0c4"],  # and at the horizon
+    "shoals_star": ["#4f59a4", "#8088d2", "#cfcafb", "#f7f5ff", "#ffeab4"],
+    "shoals_mirror": ["#0c1a42", "#13295a", "#1c3d73", "#2c5c8f", "#4f8fb4", "#9ad4dc"],  # still water at night
+    "shoals_bar": ["#2f3f72", "#48608f", "#6684a8", "#8dabbf", "#bcd3d4", "#e6f1e6"],  # sand under a hand of water
+    "night_timber": ["#17152e", "#2f2a48", "#4b4260", "#6d5f76", "#96868f", "#c4b3ab"],
+    "night_mast": ["#0b1026", "#1a2342", "#2e3d60", "#4a5d80", "#7389a5", "#b3c5d2"],
+    "night_cloth_pink": ["#33244f", "#5f436f", "#8d6488", "#b98a9f", "#e3b8b9"],
+    "night_cloth_gold": ["#332c4c", "#625463", "#93806f", "#c2ab83", "#ecd7a4"],
+    "night_paper_gold": ["#8a4a24", "#d98c3c", "#ffd37a", "#ffeab4", "#fffbe8"],
+    "night_paper_pink": ["#7c3560", "#cf6f98", "#ffb0c6", "#ffd8de", "#fff5f0"],
+    "night_paper_blue": ["#2b4f94", "#5a97da", "#a2d3ff", "#d2edff", "#f8fdff"],
+    "night_paper_violet": ["#4f3f9c", "#9180de", "#c9baff", "#e6dcff", "#fbf8ff"],
+    "night_paper_green": ["#27706a", "#58ba9d", "#aeeec6", "#dafbe0", "#f8fff6"],
+    "night_paper_red": ["#4a0c1c", "#8f1b2b", "#d42a3c", "#ff6a5e", "#ffc9a8"],
+    "shoals_dusk": ["#2c2a63", "#4a3d83", "#75559f", "#ab74ac", "#dd97a4", "#f7bd92", "#ffe0a0"],
+    "pier_dawn": ["#29334a", "#3c4960", "#56657b", "#77879a", "#9fa9af", "#c9c6b8", "#efe0bd"],
+    "red_dark": ["#0c0818", "#170d22", "#26142e", "#3b1c38", "#5a2742", "#8a3a48"],  # the same night under red lamps
+    "deep_blue": ["#07152f", "#0b2144", "#10315c", "#174777", "#246895", "#4597b6", "#8fd0d4"],  # Prism Deep, down to up
+    "deep_stone": ["#101f3c", "#1f3a5e", "#345a7e", "#527f9c", "#82adb9", "#bfdbd6"],
+    "deep_sand": ["#28507a", "#417394", "#6397ac", "#8fbcc0", "#c0dccf", "#e9f3dc"],
+}
+_add(SHOALS_SCENERY)

@@ -14,6 +14,7 @@ from motifs import (DOG_CHORDS_A, DOG_CHORDS_B, DOG_TUNE_A, DOG_TUNE_B, HOME, HO
 import songs_crownhaven
 import songs_mistwood
 import songs_port_brass
+import songs_starlight
 from score import Channel, Part, Song, bass, chords, drums, hold, pick, rest, tune
 
 HAND = {"L": ("low", 1.0), "l": ("low", 0.6), "H": ("open", 0.85), "h": ("tap", 0.5),
@@ -563,4 +564,5 @@ def mus_defeat() -> Song:
 
 SONGS = (mus_title, mus_verbena_cay, mus_verbena_quiet, mus_sea_cave, mus_theme_ellie, mus_theme_caelen,
          mus_theme_dogs, mus_theme_dogs_slow, mus_battle, mus_boss, mus_victory, mus_defeat,
-         *songs_port_brass.SONGS, *songs_mistwood.SONGS, *songs_crownhaven.SONGS)
+         *songs_port_brass.SONGS, *songs_mistwood.SONGS, *songs_crownhaven.SONGS,
+         *songs_starlight.SONGS)

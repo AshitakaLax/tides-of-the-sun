@@ -18,6 +18,8 @@ const TABLE: Dictionary[String, Dictionary] = {
 	"zoomies": {"hits": 6},
 	"dino_stampede": {},
 	"royal_anchor": {"elements": {"jen": "time"}},
+	"sun_and_anchor": {"elements": {"caelen": "light"}},
+	"deep_time": {"elements": {"kate": "nature", "jen": "time"}},
 }
 
 

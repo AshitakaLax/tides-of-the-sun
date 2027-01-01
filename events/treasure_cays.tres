@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="EventBook" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/event_book.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/story/story_event.gd" id="2"]
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+id = "teakettle_rock"
+on = "look map_cay_teakettle kettle_rock"
+steps = Array[PackedStringArray]([PackedStringArray("if", "used:kettle_rock_met", "again"), PackedStringArray("use", "kettle_rock_met"), PackedStringArray("sound", "kettle"), PackedStringArray("say", "-", "-", "teakettle_rock.1"), PackedStringArray("say", "levi", "big_grin", "teakettle_rock.2"), PackedStringArray("say", "jen", "focused", "teakettle_rock.3"), PackedStringArray("end"), PackedStringArray("label", "again"), PackedStringArray("sound", "kettle"), PackedStringArray("say", "-", "-", "teakettle_rock.4")])
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+id = "teakettle_cup"
+on = "look map_cay_teakettle stone_cup"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "teakettle_cup.1")])
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+id = "teakettle_seat"
+on = "look map_cay_teakettle seat_stone"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "teakettle_seat.1")])
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+id = "teakettle_pool"
+on = "look map_cay_teakettle tide_pool"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "teakettle_pool.1")])
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+id = "teakettle_sea"
+on = "look map_cay_teakettle open_sea"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "teakettle_sea.1")])
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+id = "long_nap_hammock"
+on = "look map_cay_long_nap hammock"
+condition = "!used:hammock"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "long_nap_hammock.1"), PackedStringArray("say", "sophie", "big_grin", "long_nap_hammock.2"), PackedStringArray("fade", "out", "0.4"), PackedStringArray("use", "hammock"), PackedStringArray("sound", "winch"), PackedStringArray("fade", "in", "0.6"), PackedStringArray("say", "-", "-", "long_nap_hammock.3"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "ellie", "bright_smile", "long_nap_hammock.4"), PackedStringArray("say", "champ", "tongue_out", "long_nap_hammock.5")])
+
+[sub_resource type="Resource" id="9"]
+script = ExtResource("2")
+id = "long_nap_sophie"
+on = "look map_cay_long_nap hammock"
+steps = Array[PackedStringArray]([PackedStringArray("sound", "dogs_snore"), PackedStringArray("say", "-", "-", "long_nap_sophie.1"), PackedStringArray("say", "-", "-", "long_nap_sophie.2")])
+
+[sub_resource type="Resource" id="10"]
+script = ExtResource("2")
+id = "long_nap_book"
+on = "look map_cay_long_nap nap_book"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "long_nap_book.1")])
+
+[sub_resource type="Resource" id="11"]
+script = ExtResource("2")
+id = "long_nap_hat"
+on = "look map_cay_long_nap straw_hat"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "long_nap_hat.1")])
+
+[sub_resource type="Resource" id="12"]
+script = ExtResource("2")
+id = "long_nap_castle"
+on = "look map_cay_long_nap sand_castle"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "long_nap_castle.1"), PackedStringArray("say", "kate", "thoughtful", "long_nap_castle.2")])
+
+[sub_resource type="Resource" id="13"]
+script = ExtResource("2")
+id = "long_nap_crab"
+on = "look map_cay_long_nap napping_crab"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "long_nap_crab.1")])
+
+[sub_resource type="Resource" id="14"]
+script = ExtResource("2")
+id = "long_nap_sea"
+on = "look map_cay_long_nap open_sea"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "long_nap_sea.1")])
+
+[resource]
+script = ExtResource("1")
+events = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9"), SubResource("10"), SubResource("11"), SubResource("12"), SubResource("13"), SubResource("14")])

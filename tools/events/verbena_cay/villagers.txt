@@ -183,6 +183,27 @@ once
   label later
   say npc_old_siro - I'm not going anywhere. That's what's wrong with the story.
 
+event siro_answer
+on talk npc_old_siro
+if used:mattie_yes,!used:siro_told
+  use siro_told
+  say npc_old_siro - Tide's out, wind's west, and my knee... What are you all grinning about?
+  say ellie joyful_tears She said yes, Siro.
+  wait 1.0
+  say npc_old_siro - Who did?
+  wait 1.0
+  say - - *He sits down. He was sitting already. He does it again.*
+  say ellie bright_smile She's coming on Tuesday. She wants the chair by the window, and she says you've got to *cook*.
+  say npc_old_siro - I can't cook!
+  say tessa huge_grin That's what the *Tuesday's* for!
+  wait 0.8
+  say npc_old_siro - Fifty years. Ha! And I told everybody that it was a slow tide. *(He looks at his knee.)* You might have *said* something.
+
+event siro_waiting
+on talk npc_old_siro
+if used:siro_told
+  say npc_old_siro - Two chairs. I've sanded them. One of them's got a cushion now. Is it a good cushion? Sit on it. No, don't, you'll flatten it.
+
 event siro_after
 on talk npc_old_siro
 if core_verbena_lent

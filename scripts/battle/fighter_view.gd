@@ -3,6 +3,8 @@ extends Node2D
 ## The body of one fighter on the battle screen. Its position is between its feet.
 
 const FRAME_SECONDS: float = 0.14
+## Wings as wide as a square beat slowly.
+const SLOWER: Dictionary[String, float] = {"boss_gloam_ray": 0.22}
 const HERO_ROWS: PackedStringArray = ["idle", "ready", "attack", "cast", "hurt", "defend", "low", "fallen", "victory"]
 const ENEMY_ROWS: PackedStringArray = ["idle", "attack", "hurt", "defeat"]
 const SHADOWS := preload("res://assets/ui/battle_shadow.png")
@@ -43,7 +45,11 @@ func _init(who: Fighter = null) -> void:
 
 
 func _ready() -> void:
-	if fighter.is_enemy:
+	if fighter.id.contains("varek"):
+		# He fights with the picture of a character, but has no business on the party's side.
+		_sprite.texture = CastArt.battle("varek")
+		_frame = CastArt.battle_frame("varek")
+	elif fighter.is_enemy:
 		var path := "res://assets/enemies/%s.png" % fighter.id
 		_sprite.texture = load(path) as Texture2D
 		var note := SheetInfo.of(path, Vector2i(_sprite.texture.get_width() / 4, _sprite.texture.get_height() / 4))
@@ -74,7 +80,7 @@ func _process(delta: float) -> void:
 		return
 	var row := maxi(0, _rows.find(_pose)) + phase * ENEMY_ROWS.size()
 	var count := _frames_in(row)
-	var column := int(_time / FRAME_SECONDS)
+	var column := int(_time / SLOWER.get(fighter.id, FRAME_SECONDS))
 	column = mini(column, count - 1) if _held else column % count
 	_sprite.region_rect = Rect2(Vector2(column, row) * Vector2(_frame), _frame)
 
@@ -128,7 +134,9 @@ func show_rest() -> void:
 		pose(fighter.look)
 		visible = not fighter.gone
 		return
-	if fighter.held_by != null:
+	if fighter.id.contains("varek"):
+		pose("idle")
+	elif fighter.held_by != null:
 		pose("hurt", true)
 	elif fighter.is_down():
 		pose("defeat" if fighter.is_enemy else "fallen", true)
@@ -233,6 +241,8 @@ func _show_statuses() -> void:
 		icon.queue_free()
 	var names := fighter.statuses.keys()
 	if fighter.shield > 0 and not names.has("shielded"):
+		names.append("shielded")
+	if fighter.refracts:
 		names.append("shielded")
 	for ability: String in fighter.boosts:
 		var arrow := "drop" if AbilityEffects.lowers(ability) else "boost"

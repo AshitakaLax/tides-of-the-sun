@@ -383,7 +383,7 @@ if core_mistwood_lent,!used:supper
 
 event b10_supper
 on enter map_fernhollow
-if core_mistwood_lent,!used:supper
+if core_mistwood_lent,!used:supper,!corin_left
   use supper
   fade out 0.1
   night 0.6 0
@@ -433,7 +433,7 @@ if core_mistwood_lent,!used:supper
 
 event b10_hollow_tree
 on step map_mistwood_trail hollow_tree_scene
-if core_mistwood_lent,used:supper
+if core_mistwood_lent,used:supper,!corin_left
 once
   fade out 0.3
   hide ellie

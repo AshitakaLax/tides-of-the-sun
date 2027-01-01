@@ -24,9 +24,13 @@ extends RefCounted
 ##     reads                   shows the target's HP and what it is weak to
 ##     below, adds             passive: percent added to a stat below this percent of HP
 ##     free_first              passive: the first spell of a battle costs nothing
+##     breaks_shield           takes a shield away before the blow
+##     gives_back              HP go back to what they were that many of the target's turns ago, if that was more
+##     vow                     in `boost`: nobody who has it falls; they stay at 1 HP
 
 const HOBBLES: Array[String] = ["stun", "slow"]
 const EVERY_STATUS: Array[String] = ["stun", "slow", "guard_break", "blind", "sleep", "bound"]
+const ALL_BUT_BOUND: Array[String] = ["stun", "slow", "guard_break", "blind", "sleep"]
 const TABLE: Dictionary[String, Dictionary] = {
 	"moss_glow": {"status": "regen", "turns": 3},
 	"wild_call_sea_turtle": {"shield": 0.8},
@@ -73,6 +77,14 @@ const TABLE: Dictionary[String, Dictionary] = {
 	"slow_hour": {"status": "slow", "chance": 60},
 	"quicken": {"status": "haste", "turns": 4},
 	"read_weakness": {"reads": true, "boost": {"taken": 20}, "turns": 3, "hurts": true},
+	"cleansing_rain": {"cures": ALL_BUT_BOUND},
+	"avalanche_slam": {"breaks_shield": true},
+	"dawn_ward": {"shield": 1.1, "status": "regen", "turns": 3},
+	"ribbon_parade": {"status": "haste", "turns": 2},
+	"princes_vow": {"boost": {"vow": 1}, "turns": 3},
+	"borrowed_minute": {"gives_back": 2},
+	"null_decree": {"status": "bound", "turns": 2},
+	"harpoon_drag": {"boost": {"taken": 25}, "turns": 1, "hurts": true},
 }
 
 

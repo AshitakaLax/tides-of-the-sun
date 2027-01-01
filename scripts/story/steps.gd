@@ -46,10 +46,19 @@ const KNOWN: Dictionary[String, Array] = {
 	"picture": ["picture"],
 	# Sound
 	"sound": ["sound"], "music": ["music"],
+	# The music breaks off in the middle of a bar, always the same one. From the next bar on it plays what it
+	# has at second `from`, and stops at second `until`. A bar lasts `bar` seconds.
+	"cut_music": ["from", "until", "bar"],
 	# The game
 	"flag": ["flag"], "beat": ["beat"], "use": ["name"], "join": ["who"],
+	# Somebody leaves the party. What they were wearing goes back into the bag, except what they began with.
+	"leave": ["who"],
+	# No sound at all for so many seconds.
+	"hush": ["seconds"],
 	# Brings people from the bench among the four who fight: `front caelen,corin`.
 	"front": ["who"],
+	# Somebody of the active four changes places with the first one on the bench. Seen after the next `gather`.
+	"bench": ["who"],
 	"turn": ["dial", "value"],
 	"give": ["item", "count?"], "take": ["item", "count?"], "earn": ["marks"],
 	"pay": ["marks"], "open": ["chest"],
@@ -79,13 +88,25 @@ const KNOWN: Dictionary[String, Array] = {
 	"fetch": ["who", "raptor", "col", "row", "reach", "label"],
 	# A bird sings notes 1 to 3, as in `notes 213`, and the player plays them back, or gives up.
 	"notes": ["tune", "label"],
+	# Tessa rides line 1, 2 or 3 of Tower Row and strings a wire. The label is for a player who gives up.
+	"ride": ["line", "label"],
+	# Ellie draws a path into the night sky, and birds and lanterns follow it.
+	"sky": [],
 	# The lock of the test vault. The label is for a player who gives up.
 	"keypad": ["label"],
-	"rest": [], "tea": ["hp"], "respawn": [],
+	# `rest 80` for a hammock: everybody has at least so many percent of HP and MP afterwards.
+	"rest": ["percent?"], "tea": ["hp"], "respawn": [],
 	"shop": ["shop"], "inn": ["settlement"], "save": [],
 	"call": ["event"],
 }
 ## Steps that may run beside the next one, when `with` is written before them.
 const BESIDE: PackedStringArray = ["walk", "act", "vault", "emote", "camera", "camera_home", "fade", "shake",
 		"drain", "night", "dusk", "heal_land", "effect"]
+## With `here` before it a step is only taken while that person is with the party: `here say corin wink ...`.
+const PREFIXES: PackedStringArray = ["with", "here"]
 const EMOTES: PackedStringArray = ["surprise", "question", "dots", "heart", "sweat", "note", "anger", "sleep"]
+
+
+## A step without the words before it.
+static func bare(step: PackedStringArray) -> PackedStringArray:
+	return step.slice(1) if PREFIXES.has(step[0]) else step

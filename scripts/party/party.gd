@@ -122,6 +122,13 @@ func call_up(id: String, keep: PackedStringArray = []) -> void:
 			return
 
 
+## Somebody of the active four lets the first one on the bench take their place.
+func step_back(id: String) -> void:
+	var from := members.find(member(id))
+	if from >= 0 and from < ACTIVE and members.size() > ACTIVE and not is_split():
+		swap(from, ACTIVE)
+
+
 func swap(a: int, b: int) -> void:
 	var one := members[a]
 	members[a] = members[b]
@@ -146,9 +153,9 @@ func gain_beat_xp() -> PackedStringArray:
 	return up
 
 
-func restore() -> void:
+func restore(percent: int = 100) -> void:
 	for one: PartyMember in members:
-		one.restore()
+		one.restore(percent)
 
 
 ## What `to_save` leaves out: how the party is split. Empty while it is together.

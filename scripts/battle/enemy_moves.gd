@@ -9,7 +9,8 @@ const EVERY: int = 3
 ## target is last in line now), `regrows` (percent healed each turn unless fire or wind has hit it) and
 ## `discharge` (power of a shock for everybody when a blow with the hand fells it), `all` (hits everybody),
 ## `scans` (the next blow at the target cannot miss), `guards` (takes the next hit for a friend), `drains` (MP) and
-## `shield` (strength x this much damage, for itself).
+## `shield` (strength x this much damage, for itself), `copies` (false ones of itself, which waste a blow) and
+## `refracts` (the next light spell cast at it goes back to whoever cast it).
 const TABLE: Dictionary[String, Dictionary] = {
 	"en_tide_slime": {"power": 100, "status": "slow", "chance": 20},
 	"en_stray_crab_bot": {"power": 120},
@@ -31,6 +32,11 @@ const TABLE: Dictionary[String, Dictionary] = {
 	"en_glass_wisp": {"power": 50, "status": "blind", "chance": 30, "all": true},
 	"en_siphon_tick": {"power": 60, "drains": 15},
 	"shield_bot": {"power": 0, "shield": 1.6},
+	"en_mirage_jelly": {"power": 0, "copies": 2},
+	"en_prism_shark": {"power": 0, "refracts": true},
+	"en_storm_elemental": {"power": 50, "status": "stun", "chance": 30, "turns": 1, "all": true},
+	"en_coral_golem": {"power": 110, "status": "slow", "chance": 40},
+	"en_gloam_fry": {"power": 90, "status": "blind", "chance": 25},
 }
 ## The shield-bot of story/islands/villages/glasswater.md section 9 is a Brass Sentry of this level.
 const SHIELD_BOT_LEVEL: int = 23
@@ -52,7 +58,9 @@ static func choose(battle: Battle, who: Fighter) -> BattleCommand:
 			if friends.is_empty():
 				return BattleCommand.make("attack", who, [target])
 			target = battle.pick(friends)
-		if row.has("shield"):
+		if row.has("copies") and battle.enemies.any(func(one: Fighter) -> bool: return one.copy_of == who and not one.is_down()):
+			return BattleCommand.make("attack", who, [target])
+		if row.has("shield") or row.has("copies") or row.has("refracts"):
 			return BattleCommand.make("move", who, [], move_of(who))
 		if not row.has("repeats"):
 			return BattleCommand.make("move", who, [target], move_of(who))

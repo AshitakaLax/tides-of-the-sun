@@ -1,0 +1,572 @@
+// b15: The Fifth Core. Driftlight, the bell, Prism Deep, and a brass ring that changes hands.
+// used: b15_arrived, first_lantern, bell_ready, bell_ride, eye_chest, hall_gate, ray_beaten
+// Whoever does not walk with Ellie works the winch and is heard through the speaking tube (`bench:`).
+
+event b15_arrive
+on enter map_driftlight
+if !used:b15_arrived,!core_starlight_awake
+  use b15_arrived
+  title b15
+  music mus_starlight
+  fade out 0.3
+  place ellie 27 46 up
+  place champ 25 46 up
+  place sophie 29 47 up
+  place tessa 28 45 up
+  place kate 26 45 up
+  place levi 31 46 up
+  place jen 23 47 up
+  place corin 32 47 up
+  place caelen 22 45 left
+  place npc_fitch-2 21 43 down
+  place npc_nan_pelican-2 25 43 down
+  place villager_t-9 29 43 down
+  camera 27 47 0.1
+  box top
+  fade in 1.0
+  say - - *Thirty rafts are tied together in a ring. Some of them have been tied for so long that they have gardens. Somewhere in the middle somebody is practicing a waltz, always the same four bars.*
+  say tessa huge_grin The *floor* moves! The whole *town* moves!
+  say kate amazed There's a *goat* on that boat! It's got a *porch!*
+  say caelen gentle_smile Good evening. My name's Caelen, and we've come from...
+  act caelen bow 0.8
+  say - - *The gangplank rocks a little when somebody bows on it.*
+  hide caelen
+  sound water_splash
+  shake 0.3
+  wait 0.4
+  say - - *The man beside the plank puts down his tea. He does not take off his boots, and he does not say anything. He goes in after him.*
+  hide npc_fitch-2
+  sound water_splash
+  wait 0.8
+  fade out 0.4
+  place caelen 23 44 right
+  place npc_fitch-2 22 44 right
+  place villager_t-9 24 44 left
+  place npc_nan_pelican-2 24 43 down
+  fade in 0.5
+  say npc_fitch-2 - Got you.
+  say caelen embarrassed Thank you. It's only... I can stand here. It's up to my *knees*.
+  say npc_fitch-2 - Doesn't matter. You were in, so somebody goes in. That's the rule. We've only the one.
+  say - - *Somebody has put one towel around the two of them, and a mug of cocoa into each of their hands.*
+  say npc_nan_pelican-2 - *Bother*. I was that close. *That* close! Sixty-six years I've sat by the water with a towel, and somebody's always nearer.
+  say ellie bright_smile Do people fall in a lot?
+  say npc_nan_pelican-2 - All the time, love. Nobody here'll ask you where you've come from. We'll only ask who pulled you out.
+  say levi big_grin Me? *They* did! Off a reef! There was a prow, and I was underneath it!
+  say tessa huge_grin And Ellie pulled *me* out! Of a *pickle crate!*
+  wait 0.6
+  look npc_nan_pelican-2 corin
+  say npc_nan_pelican-2 - And you, the thin one? Who pulled you out?
+  say corin crooked_grin Nobody. I'm quick.
+  say npc_nan_pelican-2 - Then you aren't out yet. Have a cocoa.
+  wait 1.0
+  say corin guarded *Corin takes the mug. It is very hot, and he holds on to it all the same.*
+  say jen neutral May I ask how long the south side has been dark?
+  say npc_fitch-2 - Since the new moon. First it was the stars in the sand. Then two of the rafts out there went quiet, and the people with them. We've tied them on the lee side. Somebody sits with them.
+  say npc_fitch-2 - You want Isaura. She hangs the lanterns. She's in the tall house with the paper windows, and she's late tonight. She's *never* late.
+  hide npc_fitch-2
+  hide npc_nan_pelican-2
+  hide villager_t-9
+  gather
+  camera_home 0.6
+  tell The *Lantern House* is the tallest house on the ring.
+
+// ----- The first lantern --------------------------------------------------------------------
+
+event b15_isaura
+on talk isaura
+if !used:first_lantern,!core_starlight_awake
+  say isaura - Mind the paper. Mind the glue. And mind the tern behind you, she has eggs in the good brushes.
+  say isaura - Nine of you. Then it's true. There came a word by lamp, from Kingsreach: "Nine coming. Two are dogs. Feed them, and believe them."
+  say levi speechless Father sent *that?*
+  say isaura - It had a P.S. "Not too much for the large one."
+  wait 0.6
+  say ellie worried It's the light, isn't it? It's going out.
+  say isaura - A little more every night, and always from the south. Forty years I've hung lanterns over this water. I never needed one to find my own feet before.
+  say jen neutral There is a core underneath the lagoon, and something has its teeth in it. There have been four others.
+  say isaura - It lies under the Eye, as deep as a rope goes. I'll tell you all that I know. But there's a lantern that ought to have been lit an hour ago, and I've only two hands. Can one of you carry something without dropping it?
+  say - - *Caelen puts up his hand. He drops the towel.*
+  say isaura - You'll do.
+  fade out 0.8
+  goto map_driftlight from_lantern_house dark
+  call b15_lantern
+
+event b15_lantern
+on call
+  place isaura-2 27 30 down
+  place caelen 26 29 up
+  place ellie 29 31 left
+  place jen 30 30 left
+  place levi 31 31 left
+  place tessa 32 30 left
+  place kate 24 31 right
+  place champ 23 32 right
+  place sophie 22 31 right
+  place corin 23 30 right
+  camera 27 34 0.1
+  music mus_starlight
+  fade in 1.0
+  say - - *On the rim of the Eye stands a lantern on a post of its own. It is plain white. The others all have a name on them, and this one has none.*
+  say kate neutral You've forgotten to write on it.
+  say isaura - No. The first one's always blank. It's for the people whom nobody knows to miss.
+  wait 1.0
+  say kate thoughtful ...That's a good one to do first.
+  act caelen bow 0.6
+  sound candle
+  say isaura - So. Lit. Now, then. There's a bell on the winch over there, Fitch's bell, and it goes down to the Shelf. From there one can...
+  sound wind
+  turn blank_out 1
+  wait 0.6
+  say isaura - There's been a wind, since the south went dark. It isn't much of a wind. It only ever wants the one thing. Later, then.
+  say isaura - From the Shelf one can get to the Wall, if one is quick from bubble to bubble. There are old lights down there, in three colors...
+  act caelen bow 0.6
+  sound candle
+  turn blank_out 0
+  say - - *Caelen has lit it again. He kneels down on the other side of it, where the wind comes from.*
+  say isaura - ...and the lights used to be bright enough to read by. Nobody has been farther than that since the spring.
+  sound wind
+  turn blank_out 1
+  wait 0.8
+  say jen focused And below the Wall?
+  act caelen bow 0.6
+  sound candle
+  turn blank_out 0
+  say isaura - A hall, my grandmother said. Dry as this table. With seats for everyone, and one that nobody sat in. And under that, the light.
+  sound wind
+  turn blank_out 1
+  wait 0.8
+  say - - *Nobody has said anything to him. He takes the shield off his back and leans it against the post, so that the wind has to go around. Then he lights it a third time.*
+  act caelen bow 0.8
+  sound candle
+  turn blank_out 0
+  wait 1.0
+  look isaura-2 caelen
+  say isaura - How many times is that?
+  say caelen embarrassed Three. I don't think that it means anything by it, ma'am. It's only wind.
+  wait 0.8
+  say isaura - Most people light it once. And then they come and explain to me why it went out.
+  say corin guarded *Corin is looking into his empty mug.*
+  look isaura-2 ellie
+  say isaura - And you, child? What do you want with it, when you've woken it?
+  say ellie neutral To borrow it. Somebody's putting everyone *out*. Not only the lights. We've got four, and every one of them was lent to us. We have to ask.
+  say isaura - I can't lend you a thing that's asleep. Go down and ask it yourself. And then come up again and ask me.
+  say isaura - And see that you come up *together*. It's painted on the bell, in three languages. My grandmother painted it, after grandfather.
+  use first_lantern
+  gather
+  camera_home 0.6
+  tell *Fitch* is waiting by the winch, on the rim of the Eye.
+
+event b15_isaura_later
+on talk isaura
+if !core_starlight_awake
+  say isaura - It's still burning, that first one. I've been out twice to look. He has left his *shield* there. He says that it's only until the wind drops.
+
+// ----- The bell -----------------------------------------------------------------------------
+
+event b15_fitch_early
+on talk npc_fitch
+if !used:first_lantern
+  say npc_fitch - She's in the tall house, with the paper windows. I'd come with you, only it's three steps up to the door, and I don't care for heights.
+
+event b15_fitch
+on talk npc_fitch
+if !used:bell_ready,!core_starlight_awake
+  say npc_fitch - Down? Down's easy. I *love* down. It's up here that I can't sleep.
+  say npc_fitch - She takes four. The rest of you go on the crank. There's a pipe, and you can talk into it or listen at it, but not both at once. People *will* try.
+  say npc_fitch - Outside the bell you've sixty seconds in a good chestful. See silver bubbles, go and stand in them. Don't be polite about it.
+  say npc_fitch - And nobody goes down before somebody's looked over the knots. I tied them, so I can't. You can't check your own. Skein people taught us that.
+  ask npc_fitch - Who'll look over my knots?
+  option corin Corin
+  option tessa Tessa
+  option caelen Caelen
+  label corin
+  say - - *Corin goes over them with two fingers, one by one, without any hurry. At the seventh he stops.*
+  say corin neutral This one would hold until Thursday.
+  say npc_fitch - It's *Wednesday!*
+  say corin crooked_grin Then you're fine. *He unties it all the same, and ties it again.*
+  jump ready
+  label tessa
+  say tessa determined Checked. Checked. Checked. That one's a *bow*.
+  say npc_fitch - That one's for luck.
+  say tessa proud *Checked*. Sign here.
+  jump ready
+  label caelen
+  say - - *Caelen looks at every knot for a long time. Then he would like to take a step back, and cannot.*
+  say npc_fitch - You've tied yourself to my winch.
+  say caelen embarrassed It's a very *good* knot. I can't find the end of it.
+  say npc_fitch - ...I've never felt so safe in my life.
+  label ready
+  use bell_ready
+  sound winch
+  tell The four who walk with Ellie go down in the bell, and the others work the winch. You can change who goes on the *Party* page of the menu.
+
+event b15_fitch_wait
+on talk npc_fitch
+if !core_starlight_awake
+  say npc_fitch - Step in, mind the hose, don't kick the lantern. If you hear me screaming, that's not about you. I've only looked up.
+
+event b15_ride
+on enter map_prism_shelf
+if !used:bell_ride
+  use bell_ride
+  fade out 0.1
+  sound winch
+  say - - *The bell goes down through the middle of the stars. For a moment there are stars above it and stars below it. Then there are only the ones above, and they get smaller.*
+  shake 0.4
+  sound hit_light
+  say npc_fitch - *(through the pipe)* Hold on! You've got something on your hook! Don't move, I'll have it up on the small line. It's... it's a *chest!* It's been under the Eye all this time!
+  use eye_chest
+  say npc_fitch - *(through the pipe)* I'll put it by the winch for you. Finders don't keep, here. Finders *share a towel*. But you can have what's in it.
+  fade in 1.2
+  sound vent_breath
+  say ellie joyful_tears Oh, *look...*
+  say - - *Coral stands around them like a town. Every window in it is somebody's front door.*
+  say ellie determined Silver bubbles. Stand in them. Don't be polite.
+  tell Outside the bell you have *sixty seconds* of air. Every column of silver bubbles fills it up again. If it runs out, you wake up at the last one.
+
+event b15_breath_shelf
+on breath map_prism_shelf
+  call b15_breath
+
+event b15_breath_wall
+on breath map_prism_wall
+  call b15_breath
+
+event b15_breath
+on call
+  if used:breath_a second
+  use breath_a
+  say npc_fitch - *(through the pipe)* That was a gulp too many! I've got you on the hose. Stay in the bubbles until your ears stop ringing.
+  end
+  label second
+  say npc_fitch - *(through the pipe)* Got you. Breathe in. And out. That's the whole trick.
+
+event b15_up_again
+on enter map_driftlight
+if used:bell_ride,!used:came_up,!core_starlight_awake
+  use came_up
+  say npc_fitch - Up already? No shame in it. She goes down as often as you like. It's only *up* that I charge for, and that's a joke. I make it so as not to look at the crane.
+
+event b15_wall
+on enter map_prism_wall
+if !used:winch_talk,!core_starlight_awake
+  use winch_talk
+  say - - *The Shelf ends. Beyond it there is only blue, and the blue goes down.*
+  sound winch
+  if bench:corin corin_up
+  if bench:caelen caelen_up
+  say corin crooked_grin Listen. That's *Levi* on the crank. He's singing to it.
+  say caelen neutral We're going down very evenly.
+  say corin crooked_grin We're going down in *waltz time*.
+  jump on
+  label corin_up
+  if bench:caelen both_up
+  say corin neutral *(through the pipe)* Is that slow enough for you, Caelen?
+  say caelen gentle_smile It's lovely, thank you!
+  say corin crooked_grin *(through the pipe)* It isn't meant to be *lovely!* I'm going as fast as I can!
+  shake 0.4
+  say caelen startled That was... rather a lot, all at once.
+  say corin wink *(through the pipe)* You're welcome!
+  jump on
+  label caelen_up
+  say corin crooked_grin Caelen! Which way are you turning it?
+  say caelen neutral *(through the pipe)* The way it goes!
+  say corin crooked_grin It goes *both* ways! That's the whole point of a winch!
+  shake 0.4
+  say caelen embarrassed *(through the pipe)* Oh. Sorry! It does!
+  jump on
+  label both_up
+  say - - *There are two voices in the speaking tube.*
+  say corin crooked_grin *(through the pipe)* You're turning it the wrong way.
+  say caelen neutral *(through the pipe)* It only goes the one way.
+  say corin crooked_grin *(through the pipe)* Everything goes two ways, Caelen. It's a *winch*.
+  say caelen neutral *(through the pipe)* Then it's the other one that's wrong.
+  shake 0.5
+  sound hit_light
+  say - - *The bell drops by about the length of a boot, and stops.*
+  say caelen embarrassed *(through the pipe)* Sorry!
+  say corin crooked_grin *(through the pipe)* He says that he's sorry!
+  say ellie bright_smile We can *hear* you! Both of you!
+  label on
+  say - - *They are both laughing. It comes down the whole length of the pipe, forty fathoms of it, and does not get any smaller.*
+
+// Three prisms: amber 1, green 2, blue 1 make white light.
+event b15_amber
+on use map_prism_wall prism_amber
+  call b15_light
+
+event b15_green
+on use map_prism_wall prism_green
+  call b15_light
+
+event b15_blue
+on use map_prism_wall prism_blue
+  call b15_light
+
+event b15_light
+on call
+  if dial:prism_amber=1,dial:prism_green=2,dial:prism_blue=1,!used:hall_gate white
+  if used:prism_told,dial:prism_amber=1,!used:amber_told amber
+  if used:prism_told done
+  use prism_told
+  say ellie neutral It *turns*. And the light goes with it. Like holding a mirror for somebody.
+  if dial:prism_amber=1 amber
+  end
+  label amber
+  use amber_told
+  say - - *The amber beam runs down the Wall, farther and farther, and far below something answers: a crystal over a gate. It has caught one color. It looks as though it had room for more.*
+  end
+  label white
+  use hall_gate
+  wait 0.4
+  sound light_beam
+  say - - *Amber, and green, and blue. They meet in the crystal, and none of them is there any more. There is only daylight, forty fathoms down.*
+  sound vault_door
+  shake 0.8
+  say - - *Somewhere below, a gate that weighs as much as a church opens as gently as a cupboard.*
+  label done
+
+event b15_gate
+on look map_prism_wall hall_gate
+  say - - *A round gate of white stone. The crystal above it is waiting for something. An inscription runs all the way around: "One color is an opinion. Bring the others."*
+
+event b15_hall
+on enter map_prism_hall
+once
+  music mus_prism_deep
+  say - - *The water stops, as if somebody had asked it to. Behind it there is air, and it smells of stone and of salt and, very faintly, of lamp oil.*
+  say ellie neutral It's as dry as a table. She *said* so.
+  if bench:jen tube
+  say jen focused Tidewright work, and the finest that I have ever seen. This is where they *decided* things. Look at the seats. They all have the same height.
+  jump on
+  label tube
+  say jen neutral *(through the pipe, very faint)* Tell me what you see. Tell me *exactly*. Count something!
+  label on
+  say - - *A long row of stone seats. A name is cut into each. All of them face one single seat, and there is no name on that.*
+
+event b15_well
+on enter map_prism_well
+if !core_starlight_awake
+once
+  camera 14 14 1.8
+  say - - *A round room of glass hangs over the deepest part of the sea. In the middle, over the well, there is a pearl as large as a cottage. It gives about as much light as an egg.*
+  say - - *The iron clamp upon it is the largest of all.*
+  sound ray_song
+  say - - *Something goes by outside. It takes a long while to go by.*
+  say ellie determined Five.
+  camera_home 1.0
+
+event b15_boss
+on step map_prism_well boss_line
+if !core_starlight_awake
+  if used:ray_seen again
+  use ray_seen
+  music -
+  camera 14 7 1.0
+  sound ray_song
+  shake 0.6
+  say - - *It comes back. It is a ray, as wide as a square in a town, and it is black, except for its edges. Behind the glass it turns on its side and looks in with one eye.*
+  fade out 0.3
+  place ellie 14 14 up
+  gather
+  camera 14 18 0.1
+  fade in 0.3
+  say ellie worried It isn't angry. It's... Oh, it *hurts*. It has been swimming round and round that thing for months.
+  if bench:kate no_kate
+  say kate thoughtful Somebody's shut it out of its own bed.
+  label no_kate
+  say ellie determined Watch the floor. When its shadow falls on you, it's coming. And if it goes dark, make a *light*. Anything. Anybody.
+  label again
+  battle boss_gloam_ray
+  use ray_beaten
+  call b15_freed
+
+event b15_freed
+on call
+  fade out 0.4
+  place ellie 14 11 up
+  gather
+  place boss_gloam_ray 18 13 left
+  camera 14 13 0.1
+  fade in 0.6
+  say - - *It has come in, right through the pane, and lies on the floor like a tablecloth. The hole behind it is full of water. The water stays where it is, out of politeness.*
+  say ellie neutral There. There, now. Let's get that thing off you.
+  sound hit_heavy
+  shake 0.6
+  use siphon_starlight
+  say - - *It takes all four of them. The clamp lets go with a sound like a word that somebody has taken back.*
+  wait 0.8
+  say - - *The same iron plate is on the side of it. A wheel, and an eye, and a deep cut across.*
+  music -
+  wait 1.0
+  say ellie neutral Hello. We're...
+  wait 0.6
+  say - - *Nobody has touched it. Ellie has not even put out her hand.*
+  sound core_wake
+  with shake 1.2
+  effect core_starlight 14 8
+  flag core_starlight_awake
+  drain 0 1.0
+  music mus_starlight
+  say - - *It simply wakes up. It looks like somebody who has only been waiting at the window until everyone was there.*
+  say - - *The light goes up the well, up the Wall, terrace by terrace. All the way up things put out their heads and find that it is morning.*
+  wait 0.6
+  act boss_gloam_ray freed 0.2
+  say - - *The ray lifts itself, one edge after the other. It has turned quite light. It goes once around the room, above their heads, and out the way it came in.*
+  sound ray_song
+  walk boss_gloam_ray 18 3 90
+  hide boss_gloam_ray
+  say - - *The speaking tube is making a noise.*
+  if bench:tessa tessa_up
+  if bench:levi levi_up
+  say npc_fitch - *(through the pipe)* What did you *do?* The lagoon! The whole... it's all... I'm looking *up!* I'm looking up, and I don't *mind!*
+  jump over
+  label tessa_up
+  say tessa huge_grin *(through the pipe)* ELLIE! The *water!* It's ALL lit up! All of it, all at ONCE, you can see it to the *EDGE!* COME UP! COME UP!
+  jump over
+  label levi_up
+  say levi speechless *(through the pipe)* It's all... Ellie, there are stars right up to the *horizon*. On both sides of it. I still haven't got a verse!
+  label over
+  fade out 1.4
+  goto map_driftlight from_shelf dark
+  call b15_lent
+
+// ----- The fifth voice ----------------------------------------------------------------------
+
+event b15_lent
+on call
+  place isaura-2 27 30 down
+  place ellie 28 31 up
+  place caelen 26 31 up
+  place corin 23 31 right
+  place tessa 30 31 left
+  place kate 24 30 right
+  place levi 31 30 left
+  place jen 32 31 left
+  place champ 29 32 up
+  place sophie 25 32 up
+  camera 27 34 0.1
+  music mus_starlight
+  fade in 1.4
+  say - - *It has gone over the whole lagoon like a sheet that somebody shakes out. Wherever a fish turns over, there is a line of light. Out in the south two rafts have put their lamps on, and somebody there is calling across to ask what day it is.*
+  say isaura - All of you?
+  say ellie bright_smile All of us. We came up together.
+  say isaura - Good. That's the part that I was going to ask about.
+  wait 0.6
+  look isaura-2 caelen
+  say isaura - It's still burning. That first one.
+  say caelen embarrassed It can't be. I wasn't here.
+  say isaura - No. It went out four times. I thought that it was somebody else's turn.
+  wait 1.0
+  say ellie neutral It's awake now. So I'm asking. May we borrow it? We don't know for how long. We'll bring it back. We'll bring *all* of them back.
+  wait 0.8
+  say isaura - Do you know what we do here, on the one night? People write down a name. And then we send it up, and nobody ever comes and tells us whether it did any good.
+  say isaura - I've done it for forty years. I'd do it if I knew that it didn't.
+  say - - *She wipes the paper dust from her hands, and says it out loud, over the water, so that everybody on the ring can hear it.*
+  say isaura - I, Isaura of Driftlight, *lend* the Pearl Core. To Ellie and Caelen, to Tessa and Corin and Kate, to Levi and to Jen, and to two good dogs. Bring it back when you've finished. Or bring yourselves, and we'll call it even.
+  say ellie joyful_tears *The compass has turned warm. Ellie opens the lid.*
+  say ellie neutral Would you say something to it? It keeps voices.
+  music -
+  wait 0.8
+  say isaura - We light them for people we can't see. That's all a lantern is.
+  flag voice_starlight
+  flag core_starlight_lent
+  effect core_starlight 27 30
+  give core_starlight
+  tell *Fifth First Voice.* The Hope Gauge has risen.
+  wait 0.6
+  say tessa huge_grin That's *five!* That's all of them! There aren't any *more!*
+  say levi big_grin I should like to sing something.
+  say jen hidden_smile I should like you to wait until we are on the ship.
+  say isaura - Then get your ship settled, and come back and eat. Tonight's the night. There's a brush for every one of you in my house, and there's honey cake, and nobody goes to bed.
+  fade out 1.0
+  goto map_driftlight_long_dock from_village dark
+  call b15_relay
+
+// ----- Whoever watches the ship -------------------------------------------------------------
+
+event b15_relay
+on call
+  place jen 4 22 down
+  place ellie 3 23 up
+  place caelen 5 23 up
+  place corin 6 23 left
+  place kate 2 22 right
+  place levi 3 21 down
+  place tessa 5 21 down
+  place champ 2 24 up
+  place sophie 6 24 up
+  camera 4 26 0.1
+  music mus_starlight
+  fade in 1.0
+  say jen neutral I always leave room for one more. One would think that I had known.
+  sound decode
+  say - - *She sets the pearl into the last dark place in the relay. Green, gold, amber, cyan, and white. It hums a chord. It has been wanting that note for a good while.*
+  sound core_wake
+  shake 0.8
+  flag ship_glider_sails
+  say - - *At the end of the dock the* Windrunner *shakes herself like a wet dog. A second set of sails goes up over the first, as thin as soap.*
+  say kate amazed She's got *WINGS!*
+  tell The *Windrunner* has *glider sails*. She can skim over the sandbars now, to two small cays on the chart.
+  say levi big_grin And now there's cake.
+  say tessa huge_grin There's a *band!* There's a band, and there's *cake!* Kate! *Race* you!
+  walk tessa 5 16 170
+  hide tessa
+  walk kate 2 16 150
+  hide kate
+  walk levi 3 16 90
+  hide levi
+  say - - *They are half way to the music before Jen has shut her case.*
+  wait 0.6
+  say jen neutral Somebody ought to stay with the ship tonight, and keep an eye on this. All five of them are aboard now.
+  wait 0.8
+  look jen caelen
+  say - - *Jen looks at Caelen. She does not say anything else. She has said it once already, below deck, with the door shut.*
+  wait 1.0
+  look caelen corin
+  say - - *Caelen looks at Corin.*
+  wait 1.0
+  say caelen neutral May I have it?
+  say - - *Jen holds on to the ring a moment longer than she has to. Then she gives it to him.*
+  walk caelen 5 24 40
+  look caelen right
+  look corin left
+  say caelen neutral Corin. Would you?
+  say corin guarded ...Me?
+  say corin crooked_grin You want *me* to miss the cake?
+  say caelen gentle_smile I'll bring you some. Two pieces.
+  say - - *He holds it out in both hands. Corin looks at it. He looks at Jen, and at the ship, and at the boards of the dock. Then there is nothing else left to look at.*
+  wait 0.8
+  say corin guarded You don't know what... You can't just hand a thing like that to somebody.
+  wait 0.8
+  say caelen neutral I trust you. You don't have to do anything about it. I just do.
+  music -
+  wait 1.2
+  wait 0.6
+  say - - *He puts it into Corin's hands, and lets go of it at once, so that there can be no mistake.*
+  wait 0.8
+  walk caelen 4 23 60
+  walk caelen 4 16 60
+  hide caelen
+  walk jen 4 16 50
+  hide jen
+  look ellie corin
+  say ellie bright_smile You'll be able to see the lanterns from here. It's the best place, really.
+  walk ellie 3 16 90
+  with walk champ 2 16 110
+  walk sophie 6 16 90
+  hide ellie
+  hide champ
+  hide sophie
+  bench corin
+  wait 0.8
+  music mus_lantern_night
+  say - - *Behind him the band has begun. Somebody laughs. The five lights shine up into his face, and there is not a shadow left there to stand in.*
+  wait 1.2
+  say corin stunned ...
+  wait 1.4
+  fade out 1.6
+  beat b15
+  goto map_driftlight from_dock dark
+  gather
+  fade in 1.0
+  tell It is still an hour or two until the lanterns go up. Look around. When you are ready, write a name at the *Lantern House*.

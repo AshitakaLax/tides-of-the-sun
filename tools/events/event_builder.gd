@@ -35,7 +35,7 @@ func build_all() -> bool:
 			event.once = from["once"]
 			var line := 0
 			for step: PackedStringArray in from["steps"]:
-				var name := step[1] if step[0] == "with" else step[0]
+				var name := Steps.bare(step)[0]
 				if Steps.KNOWN[name].has("text"):
 					line += 1
 					var key := "%s.%d" % [event.id, line]

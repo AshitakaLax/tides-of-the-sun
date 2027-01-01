@@ -1,0 +1,87 @@
+// Relay Top. story/islands/villages/skein.md section 2.
+// The highest point of the Shoals: a round floor of logs, the old signal relay, and air on all sides. What lies east and
+// west of the map is seen on wide screens: Driftlight, the flats and the other towers, all of them very small.
+family skein
+music mus_skein
+dark_when starry
+
+ground
+vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv
+vvvvv======vvvvv
+vvv==========vvv
+vv============vv
+vv============vv
+vv============vv
+vv============vv
+vv============vv
+vvv==========vvv
+vvvvv======vvvvv
+vvvvvvvvvvvvvvvv
+
+objects
+spawn from_skein 8 12 up
+exit to_skein 7 13 2 1 map_skein from_relay
+
+// The relay. It runs again once the quest has reached its third step.
+prop relay 6 6 4 2 relay:dead if=!quest:sq_zip_line_showdown>=3
+prop relay 6 6 4 2 relay:running if=quest:sq_zip_line_showdown>=3
+stand relay_light 6 7 4 1 relay_light if=quest:sq_zip_line_showdown>=3
+stand relay_lamps 6 7 4 1 relay_dish_light if=quest:sq_zip_line_showdown>=3
+stand relay_beam 1 5 3 1 relay_beam if=starry,quest:sq_zip_line_showdown>=3
+
+// The nest of the storm elementals. The fight needs the nine columns and five rows below the relay.
+prop nest 7 8 3 2 - if=quest:sq_zip_line_showdown=2
+stand storm_nest 6 8 4 1 storm_nest if=quest:sq_zip_line_showdown=2
+stand storm_spark 6 8 4 1 storm_spark if=quest:sq_zip_line_showdown=2
+stand storm_1 4 10 1 1 en_storm_elemental if=quest:sq_zip_line_showdown=2
+stand storm_2 8 10 1 1 en_storm_elemental if=quest:sq_zip_line_showdown=2
+stand storm_3 11 10 1 1 en_storm_elemental if=quest:sq_zip_line_showdown=2
+prop knot_tag 4 7 2 1 knot_tag if=quest:sq_zip_line_showdown>=4
+chest ch_sk_02 10 7 if=quest:sq_zip_line_showdown>=5
+
+person npc_gus 12 9 left
+prop gus_post 13 9 1 1 gus_post
+prop lunch_pail 13 11 1 1 lunch_pail
+person corin 10 13 down if=relay_given_to_corin,!corin_left,bench:corin
+person npc_juno_marl-2 5 9 right if=by_scene
+
+prop windsock 3 8 1 1 windsock
+prop coil_1 2 10 1 1 rope_coil:two
+prop tied_stool 2 9 1 1 tied_stool
+prop lamp_1 3 13 1 1 lantern_post:gold if=!corin_left
+prop lamp_1 3 13 1 1 lantern_post:bare if=corin_left
+stand lamp_1_light 3 13 1 1 lantern_light:gold if=starry,!corin_left
+flat lamp_1_pool 3 12 3 2 light_spot:gold if=starry,!corin_left
+flat hatch 7 13 2 1 hatch
+stand rail_1 5 14 1 1 rail_1:high
+stand rail_2 10 14 1 1 rail_1:high
+look driftlight_below 12 13 1 1
+look other_towers 2 12 1 1
+
+// Below, all around.
+flat joists_1 5 15 4 1 joists_4:high
+flat joists_2 9 15 2 1 joists_2:high
+flat mast_below 5 15 6 1 mast_stub
+flat far_flats 15 2 1 1 far_flats
+flat far_driftlight 15 11 1 1 far_driftlight
+flat far_driftlight_lit 15 11 1 1 far_driftlight_lit:few if=starry,!core_starlight_awake
+flat far_driftlight_lit 15 11 1 1 far_driftlight_lit:many if=starry,core_starlight_awake
+flat far_reef 0 5 1 1 far_reef
+flat far_towers 0 13 1 1 far_towers
+flat stars_3 0 9 1 1 stars_c if=starry
+flat stars_4 15 5 1 1 stars_b if=starry
+flat stars_5 15 14 1 1 stars_c if=starry
+flat glow_1 0 6 1 1 glow_long if=starry,core_starlight_awake
+flat glow_2 15 5 1 1 glow_wide if=starry,core_starlight_awake
+flat glow_3 1 15 1 1 glow_wide if=starry,core_starlight_awake
+flat stars_1 0 0 4 4 stars if=starry
+flat stars_2 12 1 4 4 stars_b if=starry
+glide cloud_1 2 0 5 1 cloud -15 9 80 9
+glide cloud_2 11 0 5 1 cloud_b 30 13 95 14 if=!starry
+glide gull_1 9 0 1 1 far_gull -13 11 22 12
+glide tiny_boat 13 0 1 1 tiny_boat 28 6 60 6

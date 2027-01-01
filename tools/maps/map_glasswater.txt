@@ -65,11 +65,12 @@ exit to_study 4 33 2 1 map_jens_study door if=!red_night
 exit to_inn 23 12 2 1 map_beaker_inn door if=!red_night
 exit to_test_vault 37 9 2 1 map_test_vault door if=quest:sq_rogue_blueprint>=2,!red_night
 exit to_workshop 48 22 2 1 map_empty_workshop door if=red_night
+exit to_workshop_again 48 22 2 1 map_empty_workshop door if=used:workshop_key
 // What closes these doors at other times.
 prop causeway_gate 0 20 1 4 gate if=red_night
 look study_door 4 33 2 1 if=red_night
 look inn_door 23 12 2 1 if=red_night
-look workshop_door 48 22 2 1 if=!red_night
+look workshop_door 48 22 2 1 if=!red_night,!used:workshop_key
 // The domes. Half of them have no light until the power is back. At night only the kitchen has.
 stand dome_inn 21 12 7 1 dome_inn:lit if=!red_night
 stand dome_inn 21 12 7 1 dome_inn:dark if=red_night

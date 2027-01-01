@@ -12,7 +12,7 @@ extends RefCounted
 ##
 ## `once` and `if` may be left out. Lines that begin with `//` are notes.
 
-const STARTS: PackedStringArray = ["enter", "talk", "look", "step", "leave", "use", "after", "call", "meet", "greet", "trap"]
+const STARTS: PackedStringArray = ["enter", "talk", "look", "step", "leave", "use", "after", "call", "meet", "greet", "trap", "breath"]
 
 ## Each has id, on, if, once, steps (Array of PackedStringArray, text still in English).
 var events: Array[Dictionary] = []
@@ -60,9 +60,12 @@ func _add_step(event: Dictionary, line: String, where: String) -> void:
 	if line.begins_with("with "):
 		step.append("with")
 		line = line.trim_prefix("with ")
+	elif line.begins_with("here "):
+		step.append("here")
+		line = line.trim_prefix("here ")
 	var name := line.get_slice(" ", 0)
 	line = line.substr(name.length()).strip_edges()
-	if not Steps.KNOWN.has(name) or (not step.is_empty() and not Steps.BESIDE.has(name)):
+	if not Steps.KNOWN.has(name) or (step.has("with") and not Steps.BESIDE.has(name)):
 		problems.append("%s: no step '%s'" % [where, name])
 		return
 	step.append(name)

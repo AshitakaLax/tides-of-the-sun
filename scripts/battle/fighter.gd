@@ -72,6 +72,12 @@ var scanned: bool = false
 var guarded_by: Fighter
 ## A boss has called it, to this place, counted from 1. It leaves when the boss falls.
 var called: int = 0
+## A mirage of this one. Whoever strikes it strikes nothing.
+var copy_of: Fighter
+## The next light spell goes back to whoever cast it.
+var refracts: bool = false
+## HP at the start of the battle and of each of its turns, the latest last.
+var hp_log: PackedInt32Array = []
 
 var member: PartyMember
 var enemy: EnemyDef
@@ -101,6 +107,7 @@ static func from_member(who: PartyMember, has_flag: Callable) -> Fighter:
 	for ability: String in one.abilities:
 		one.evasion += AbilityEffects.of(ability).get("evasion", 0) as int
 		one.free_spell = one.free_spell or AbilityEffects.of(ability).has("free_first")
+	one.hp_log.append(one.hp)
 	return one
 
 
@@ -140,6 +147,15 @@ static func make_part(of: Fighter, name: String, most_hp: int, armor: int) -> Fi
 	one.stats["resistance"] = armor
 	one.hp = most_hp
 	one.attack_element = of.attack_element
+	return one
+
+
+static func make_copy(of: Fighter) -> Fighter:
+	var one := Fighter.new()
+	for what: String in ["enemy", "id", "display_name", "is_enemy", "level", "hp", "stats", "weak_to", "resists", "attack_element"]:
+		one.set(what, of.get(what))
+	one.copy_of = of
+	one.acts = false
 	return one
 
 

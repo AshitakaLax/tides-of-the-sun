@@ -26,6 +26,8 @@ var sail_to: String = ""
 ## The game hangs. Nothing more is tried, so that the test ends and tells where.
 var stuck: bool = false
 var fights: int = 0
+## The groups beaten so far. They are back on the map after a night, but once is enough.
+var _beaten: Dictionary[String, bool] = {}
 var _battle: BattleScreen
 var lines: int = 0
 var visited: Dictionary[String, bool] = {}
@@ -80,6 +82,10 @@ func _process(_delta: float) -> void:
 		elif screen is SaveScreen and not screen.is_queued_for_deletion():
 			(screen as SaveScreen).choose("slot_1")
 		elif screen is ChartScreen and not screen.is_queued_for_deletion():
+			# Since the relay is gone one core works at a time, and the ship needs the right one.
+			for i: int in Relay.SHIP_PARTS.size():
+				if sail_to != "" and ChartScreen.lacks(sail_to) != "":
+					Relay.next_ship_part()
 			(screen as ChartScreen).chosen.emit(sail_to)
 		elif screen is RaceScreen and not (screen as RaceScreen).run.finished:
 			RacePlayer.new((screen as RaceScreen).run).finish()
@@ -168,7 +174,8 @@ func use(id: String) -> void:
 
 
 ## Fights everybody on this map who can be reached from here. With a limit it is careful as well, and
-## stops as soon as somebody at the front is badly hurt and there is nothing left to eat.
+## stops as soon as somebody at the front is badly hurt and there is nothing left to eat, and it leaves
+## alone whom it has beaten before.
 func fight_all(most: int = 0) -> void:
 	var here := world.map
 	var first := fights
@@ -176,6 +183,8 @@ func fight_all(most: int = 0) -> void:
 		if thing.kind != "fight" or not thing.present or stuck or world.map != here:
 			continue
 		if most > 0:
+			if _beaten.has(here.id + GameMap.fight_name(thing)):
+				continue
 			eat()
 			if fights - first >= most or GameSession.party.active().any(func(one: PartyMember) -> bool: return one.hp * 2 < one.stat("max_hp")):
 				return
@@ -183,7 +192,16 @@ func fight_all(most: int = 0) -> void:
 		if not here.path(world.leader().cell(), cell).is_empty():
 			_trace("fight " + thing.id)
 			eat()
+			var name := GameMap.fight_name(thing)
 			await go(cell)
+			if GameSession.used.has(name):
+				_beaten[here.id + name] = true
+
+
+## How many groups on this map have never been beaten.
+func groups_left() -> int:
+	return world.map.things.filter(func(thing: MapThing) -> bool:
+		return thing.kind == "fight" and thing.present and not _beaten.has(world.map.id + GameMap.fight_name(thing))).size()
 
 
 ## Whoever is badly hurt eats a mango before the next fight.
@@ -192,6 +210,15 @@ func eat() -> void:
 		for fruit: String in ["it_golden_mango", "it_mango"]:
 			while member.hp * 2 < member.stat("max_hp") and GameSession.bag.use(fruit, [member]):
 				pass
+
+
+## Before a big fight everybody is made well again, as far as the bag allows.
+func feast() -> void:
+	for member: PartyMember in GameSession.party.active():
+		while member.hp * 5 < member.stat("max_hp") * 4 and GameSession.bag.use("it_golden_mango", [member]):
+			pass
+		while member.mp * 2 < member.stat("max_mp") and GameSession.bag.use("it_reef_tonic", [member]):
+			pass
 
 
 ## Walks somewhere with the baby raptors: a few steps, a rest until all three are close, and on.
@@ -235,6 +262,13 @@ func change_team() -> void:
 	_trace("change team")
 	await world.switch_team()
 	await idle()
+
+
+## Whether there is a way on foot to an exit from here.
+func can_reach(id: String) -> bool:
+	var thing := world.map.thing(id)
+	return thing != null and thing.present and world.map.is_free(thing.area.position) \
+			and not world.map.path(world.leader().cell(), thing.area.position).is_empty()
 
 
 ## Goes through an exit, or onto a trigger.

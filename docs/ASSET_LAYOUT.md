@@ -83,6 +83,12 @@ One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
 | `glasswater` | deep, shallow, paving (white walkways), floor (glass, lit from below at night), pier (covered walks), stairs, terrace, grass |
 | `causeway_vault` | floor, paving, grating, wall, stairs, ladder, pit, deep (lagoon behind windows), pool, rug |
 | `crownhaven_atoll_interior` | floor, paving, cobble, rug, stairs, wall, terrace, brick_wall: looks of rooms, see below |
+| `starlight_shoals` | deep (the edge of the lagoon), shallow (the mirror of the Star Flats), sand, pier (driftwood planks and tower platforms), ladder, stairs, cliff (coral rock), cliff_top, pit (open sky or water far below a tower), cave_floor, cave_wall, pool (the grotto) |
+| `driftlight` | deep, shallow, sand, pier (rafts), floor (swept rafts of the ring), grass (raft gardens), stairs, ladder |
+| `skein` | deep, shallow, pier (platforms), grating (rope nets one can walk on), ladder, pit (the drop to the sea far below) |
+| `prism_deep` | sand, cave_floor (coral terraces), paving and floor (Tidewright stone), grating, cliff, cliff_top, cave_wall, wall, stairs, ladder, pit (the shaft), deep (the sea behind glass), pool |
+| `starlight_shoals_interior` | floor, paving, rug, deck, stairs, ladder, wall, terrace, brick_wall: looks of rooms, see below |
+| `treasure_cays` | deep, shallow, sand, grass, cliff, cliff_top, stairs, pier |
 | `glasswater_interior` | floor, paving, grating, rug, stairs, wall, terrace, brick_wall, pit: looks of rooms, see below |
 
 - In `crownhaven_atoll_interior`: `wall` is honey stone with blue banners (throne room, museum), `terrace` the
@@ -90,6 +96,10 @@ One PNG per tile family, 16 columns of 16x16 tiles, with a `.json` beside it:
   marble, `floor` parquet, `cobble` flagstones.
 - In `glasswater_interior`: `wall` is green glass between brass ribs, `terrace` white panels full of chalk,
   `brick_wall` the iron of the test vault; `floor` is pale wood, `paving` white tiles, `grating` the vault's.
+- In `starlight_shoals_interior`: `wall` is painted planks under a sail (the Easy Mooring, the Tide Market), `terrace`
+  the paper and names of the Lantern House, `brick_wall` tarred timber with pulleys (the Riggers' Loft); `floor` is
+  driftwood, `deck` rope-bound planks, `paving` shell inlay.
+- All families of the Shoals use the same ramps of `palette.py` (`STARLIGHT`), so that nobody sees a border.
 - The four families of Crownhaven outdoors and in the vault use the same ramps of `palette.py` (`CROWNHAVEN`).
 - In `mistwood_isle_interior`: `wall` is woven reed over posts, `terrace` the carved stone of High Ceiba,
   `brick_wall` the inside of a living tree; `floor` is split bamboo, `paving` worn stone, `deck` tree wood.
@@ -141,6 +151,20 @@ is shown in turn, so a row with fewer pictures than the sheet has columns repeat
 | `props/beacon` | 16x24 | dark, red, dying (4 frames, once) |
 | `props/phonograph` | 24x24 | still, playing |
 | `props/purse` | 16x16 | fly, lie |
+| `props/diving_bell` | 48x64 | open (hangs above the water, door open, room for somebody to step in), closed (lamp lit, sways), deep (stands on the sea floor, warm light in the window, bubbles) |
+| `props/diving_bell_lights` | 48x64 | open, closed, deep: the lamp and the window of the bell, laid over her at night (`"glow": true`) |
+| `props/bell_winch` | 48x48 | still, turning: crank, drum and speaking tube |
+| `props/iron_vow` | 224x144 | far (a black shape with one red lamp), near (seen from the side, red lamps, sails like shutters), dark (without lamps) |
+| `props/neon_bottle` | 16x16 | buried, marigold, cocoa, tar; `"glow": true` |
+| `props/sky_lantern` | 16x24 | gold, pink, blue, violet, green, blank, red: 4 frames of a flame that breathes; `"glow": true` |
+| `props/gull` | 32x24 | far, nearer, near: 4 frames of wings, seen from in front |
+| `props/zip_rider` | 48x64 | straight, left, right, grab, bump: Tessa on her pulley, seen from behind |
+| `props/zip_hook` | 32x32 | far, nearer, near: the hook at the end of a line, 2 frames that swing |
+| `props/guide_birds` | 24x16 | one row, 4 frames: a white seabird from below, flying right |
+| `ui/air_gauge` | 96x16 | empty, full: a row of bubbles in a brass tube; the full row is cut off from the right |
+| `enemies/boss_gloam_ray` | 160x96 | three looks of four rows (idle, attack, hurt, defeat): outside the glass, with the lights out, broken in |
+| `enemies/boss_gloam_ray_shadow` | 48x16 | one: its shadow, which lies over whoever it will strike |
+| `enemies/field_boss_gloam_ray` | 48x48 | idle, freed: before the fight, and small and bright outside the glass after it |
 | `ui/keypad` | 24x24 | plain, chosen, matched: the key; then eight rows of one symbol each, dark and lit. Symbols 1 and 2 are two halves of one picture, as are 3 and 4, 5 and 6, 7 and 8 |
 | `enemies/boss_warden_prime` | 128x112 | two looks of four rows (idle, attack, hurt, defeat): blue shutters, red shutters; then one row `turn` for the change from one to the other |
 | `enemies/field_boss_warden_prime` | 48x48 | idle, resting: before the fight, and shut down after it |
@@ -159,6 +183,7 @@ Actors of the race, `special_join_dog_pile` and all other special animations fac
 `ui/sync_gauge` is 96x48: rows of 16 with a gauge of 96x16 empty, full, and flashing.
 `ui/sea_chart` is the sea with frame and compass rose only. The islands are in `ui/sea_chart_islands`,
 frame 64x48, one row per island in the order of the story, columns: hidden under clouds, known, chosen.
+The cays are in `ui/sea_chart_cays`, frame 24x24, laid out the same way.
 
 ## Pictures
 

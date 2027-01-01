@@ -33,6 +33,10 @@ func play(event: StoryEvent) -> void:
 	while at >= 0 and at < event.steps.size():
 		var step := event.steps[at]
 		at += 1
+		if step[0] == "here":
+			step = step.slice(1)
+			if not GameSession.party.has(step[1]):
+				continue
 		if step[0] == "with":
 			_take(step.slice(1), event)
 			continue
@@ -60,6 +64,9 @@ func play(event: StoryEvent) -> void:
 					at = _label(event, step[1])
 			"notes":
 				if not await world.play_bells(step[1]):
+					at = _label(event, step[2])
+			"ride":
+				if not await world.ride_the_line(step[1].to_int()):
 					at = _label(event, step[2])
 			"keypad":
 				if not await world.open_keypad():
@@ -207,6 +214,13 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"music":
 			world.scene_music = "" if step[1] == "-" else step[1]
 			Sound.music(world.scene_music as String)
+		"cut_music":
+			var bar := step[3].to_float()
+			await _wait(bar - fmod(Sound.position(), bar))
+			Sound.seek(step[1].to_float())
+			await _wait(step[2].to_float() - step[1].to_float())
+			world.scene_music = ""
+			Sound.music("")
 		"flag":
 			GameSession.set_flag(step[1])
 			world.refresh()
@@ -218,10 +232,21 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"join":
 			GameSession.party.join(step[1])
 			Sound.play("level_up")
+		"leave":
+			GameSession.party_loses(step[1])
+			world.gather(world.leader().position, world.leader().facing)
+		"hush":
+			Sound.hush(true)
+			await _wait(step[1].to_float())
+			Sound.hush(false)
+		"sky":
+			await world.draw_in_the_sky()
 		"front":
 			for who: String in step[1].split(","):
 				GameSession.party.call_up(who, step[1].split(","))
 			world.gather(world.leader().position, world.leader().facing)
+		"bench":
+			GameSession.party.step_back(step[1])
 		"turn":
 			await world.turn(step[1], step[2].to_int())
 		"give":
@@ -264,7 +289,7 @@ func _take(step: PackedStringArray, event: StoryEvent) -> void:
 		"race":
 			await world.run_race()
 		"rest":
-			GameSession.party.restore()
+			GameSession.party.restore(step[1].to_int() if step.size() > 1 else 100)
 			Sound.play("heal")
 		"tea":
 			for member: PartyMember in GameSession.party.members:
@@ -390,11 +415,15 @@ func _act(who: String, animation: String, seconds: float) -> void:
 		walker.set_state(animation)
 		await _wait(seconds)
 		return
-	var row := Content.character(who).special_animations.find(animation)
+	var name := CastArt.kind_of(who)
+	var row := CastArt.special_row(name, animation)
+	var sheet := CastArt.special(name, animation)
+	var frame := CastArt.special_frame(name, animation)
+	var count := CastArt.special_frames(name, row, animation)
 	if hurry:
-		walker.strike(CastArt.special(who), CastArt.special_frame(who), row, CastArt.special_frames(who, row) - 1)
+		walker.strike(sheet, frame, row, count - 1)
 		return
-	await walker.play(CastArt.special(who), CastArt.special_frame(who), row, CastArt.special_frames(who, row), seconds)
+	await walker.play(sheet, frame, row, count, seconds)
 
 
 ## People of the map go back to where they belong after a scene moved them.
