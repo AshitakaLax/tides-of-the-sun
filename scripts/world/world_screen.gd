@@ -142,6 +142,9 @@ func _ready() -> void:
 	_picture.visible = false
 	add_child(_picture)
 	move_child(_picture, overlay.get_index())
+	# What hangs over the map still lies under the boxes, the curtain and the thumb stick.
+	$Dark.z_index = -11
+	view.z_index = -10
 	_prompt.z_index = 5
 	_scent.z_index = 4
 	_ropes.z_index = 3
