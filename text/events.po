@@ -4967,7 +4967,7 @@ msgid "bottle_mattie.12"
 msgstr "Twice in sixty years."
 
 msgid "bottle_mattie.13"
-msgstr "Well. *(She dries her eyes on a leaf.)* You tell him yes. Tell him that I'll be on the boat on Tuesday, and that I'm not marrying anybody before I've *tasted* something that he's cooked. And tell him that I want the chair by the window."
+msgstr "Well. *(She dries her eyes on a leaf.)* You tell him yes. Tell him that I'll be on the boat on Tuesday. And I'm not marrying anybody before I've *tasted* his cooking. And tell him that I want the chair by the window."
 
 msgid "bottle_mattie.14"
 msgstr "*Champ looks satisfied, and picks up the last bottle. It smells of tar.*"
@@ -9470,7 +9470,7 @@ msgid "b16_eleven.14"
 msgstr "CORIN! You've got to... You *have* to... *CORIN!*"
 
 msgid "b16_eleven.15"
-msgstr "*A wall of red has gone up across the dock, and there are only two shapes behind it, and then only one can see where they were.*"
+msgstr "*A wall of red has gone up across the dock. There are only two shapes behind it. Then there are none.*"
 
 msgid "b16_eleven.16"
 msgstr "*Kate waves. She does it with her whole arm, so that it can be seen from far away. Nobody else is going to.*"
@@ -9658,7 +9658,7 @@ msgstr "*Champ has the first bottle in his mouth. He will not let go of it until
 msgid "bottles_count.4"
 msgstr "*Marigold* goes to Brass Quay, *cocoa* to Fernhollow, *tar* to Kingsreach. One after the other: Champ insists."
 
-msgid "grotto_bottles_empty.1"
+msgid "grotto_heap.1"
 msgstr "*Green, brown, blue. There are messages in some of these as well. \"Have you seen my hat?\" \"Wish you were here. Wish *I* were here.\" \"Test.\"*"
 
 msgid "bottles_done.1"

@@ -10807,6 +10807,28 @@ glows = true
 frames = 4
 states = PackedStringArray("gold", "pink", "blue", "violet", "green", "blank", "red")
 
+[node name="second_rope" type="Sprite2D" parent="Stands"]
+use_parent_material = true
+position = Vector2(368, 560)
+script = ExtResource("8")
+id = "second_rope"
+kind = "look"
+area = Rect2i(21, 34, 4, 1)
+condition = "corin_left"
+words = Dictionary[String, String]({
+"dial": "",
+"sound": "",
+"way": "",
+"who": ""
+})
+numbers = Dictionary[String, int]({
+"reach": 0,
+"to_col": 0,
+"to_row": 0,
+"top": 0
+})
+states = PackedStringArray()
+
 [node name="villager_t" type="Sprite2D" parent="Stands"]
 use_parent_material = true
 position = Vector2(392, 528)

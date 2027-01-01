@@ -80,8 +80,8 @@ look dark_water 5 11 1 2
 look tunnel_glass 13 21 1 1
 
 // The guardian outside the glass, before and after.
-prop ray_outside 13 2 3 1 boss_gloam_ray:idle if=!core_starlight_awake
-prop ray_free 5 3 3 1 boss_gloam_ray:freed if=core_starlight_awake
+stand ray_outside 13 2 3 1 boss_gloam_ray:idle if=!core_starlight_awake
+stand ray_free 5 3 3 1 boss_gloam_ray:freed if=core_starlight_awake
 
 prop lamp_1 8 8 1 1 pearl_lamp:dim if=!core_starlight_awake
 prop lamp_1 8 8 1 1 pearl_lamp:lit if=core_starlight_awake

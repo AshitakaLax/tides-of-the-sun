@@ -1062,7 +1062,7 @@ script = ExtResource("5")
 id = "corin"
 kind = "person"
 area = Rect2i(10, 13, 1, 1)
-condition = "relay_given_to_corin,!corin_left"
+condition = "relay_given_to_corin,!corin_left,bench:corin"
 facing = "down"
 words = Dictionary[String, String]({
 "dial": "",

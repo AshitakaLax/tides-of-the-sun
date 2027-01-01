@@ -96,6 +96,8 @@ PROPS = [("stranded_seabird", 1, "The bird of b01, caught in the grey water, the
          ("phonograph", 4, "The King's phonograph, still and playing"),
          ("purse", 4, "Corin's purse: thrown, and lying on the floor"),
          ("diving_bell", 5, "Brass diving bell: hanging open, closed with its lamp lit, and standing on the sea floor"),
+         ("diving_bell_lights", 5, "What shines on the diving bell, laid over it: open, closed and deep"),
+         ("zip_hook", 5, "The hook at the end of a zip-line: far, nearer and near"),
          ("bell_winch", 5, "The winch of the diving bell on its raft, still and turning"),
          ("iron_vow", 5, "Varek's flagship"),
          ("neon_bottle", 5, "A bottle with a message: under sand, and glowing in the colors of marigold, cocoa and tar"),
@@ -323,6 +325,8 @@ def rows() -> list[dict[str, object]]:
                                                                  if v["id"] == site["island"])
         add(f"tiles_{site['id']}", "tileset", f"assets/tiles/{site['id']}.png", "16x16", milestone,
             f"{site['display_name']}; drained and cured")
+    add("tiles_driftlight_lanterns", "tileset", "assets/tiles/driftlight_lanterns.png", "16x16", 5,
+        "The lanterns of Driftlight and their light: weak, festive, red and taken in")
     add("tiles_windrunner", "tileset", "assets/tiles/windrunner.png", "16x16", 2, "The Windrunner, deck and cabin")
     add("tiles_crownhaven_causeway", "tileset", "assets/tiles/crownhaven_causeway.png", "16x16", 4,
         "The Causeway between the two cities: road, trams, pillar and hatch, for each of its story states")

@@ -4730,13 +4730,14 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
-[node name="sky_stage" type="Sprite2D" parent="Stands"]
+[node name="moon_in_the_water" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(528, 336)
+position = Vector2(480, 272)
 script = ExtResource("4")
-id = "sky_stage"
+id = "moon_in_the_water"
 kind = "look"
-area = Rect2i(26, 13, 14, 8)
+area = Rect2i(29, 15, 2, 2)
+condition = "starry"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -4751,14 +4752,13 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 
-[node name="moon_in_the_water" type="Sprite2D" parent="Stands"]
+[node name="sky_stage" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(480, 272)
+position = Vector2(528, 336)
 script = ExtResource("4")
-id = "moon_in_the_water"
+id = "sky_stage"
 kind = "look"
-area = Rect2i(29, 15, 2, 2)
-condition = "starry"
+area = Rect2i(26, 13, 14, 8)
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

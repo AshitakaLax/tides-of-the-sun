@@ -7,14 +7,14 @@
 script = ExtResource("2")
 id = "b15_arrive"
 on = "enter map_driftlight"
-condition = "!used:b15_arrived"
+condition = "!used:b15_arrived,!core_starlight_awake"
 steps = Array[PackedStringArray]([PackedStringArray("use", "b15_arrived"), PackedStringArray("title", "b15"), PackedStringArray("music", "mus_starlight"), PackedStringArray("fade", "out", "0.3"), PackedStringArray("place", "ellie", "27", "44", "up"), PackedStringArray("place", "champ", "25", "44", "up"), PackedStringArray("place", "sophie", "29", "45", "up"), PackedStringArray("place", "tessa", "28", "43", "up"), PackedStringArray("place", "kate", "26", "43", "up"), PackedStringArray("place", "levi", "30", "44", "up"), PackedStringArray("place", "jen", "24", "45", "up"), PackedStringArray("place", "corin", "31", "45", "up"), PackedStringArray("place", "caelen", "22", "43", "left"), PackedStringArray("place", "npc_fitch-2", "21", "41", "down"), PackedStringArray("place", "npc_nan_pelican-2", "25", "41", "down"), PackedStringArray("place", "villager_t-9", "29", "41", "down"), PackedStringArray("camera", "27", "46", "0.1"), PackedStringArray("fade", "in", "1.0"), PackedStringArray("say", "-", "-", "b15_arrive.1"), PackedStringArray("say", "tessa", "huge_grin", "b15_arrive.2"), PackedStringArray("say", "kate", "amazed", "b15_arrive.3"), PackedStringArray("say", "caelen", "gentle_smile", "b15_arrive.4"), PackedStringArray("act", "caelen", "bow", "0.8"), PackedStringArray("say", "-", "-", "b15_arrive.5"), PackedStringArray("hide", "caelen"), PackedStringArray("sound", "water_splash"), PackedStringArray("shake", "0.3"), PackedStringArray("wait", "0.4"), PackedStringArray("say", "-", "-", "b15_arrive.6"), PackedStringArray("hide", "npc_fitch-2"), PackedStringArray("sound", "water_splash"), PackedStringArray("wait", "0.8"), PackedStringArray("fade", "out", "0.4"), PackedStringArray("place", "caelen", "23", "42", "right"), PackedStringArray("place", "npc_fitch-2", "22", "42", "right"), PackedStringArray("place", "villager_t-9", "24", "42", "left"), PackedStringArray("place", "npc_nan_pelican-2", "24", "41", "down"), PackedStringArray("fade", "in", "0.5"), PackedStringArray("say", "npc_fitch-2", "-", "b15_arrive.7"), PackedStringArray("say", "caelen", "embarrassed", "b15_arrive.8"), PackedStringArray("say", "npc_fitch-2", "-", "b15_arrive.9"), PackedStringArray("say", "-", "-", "b15_arrive.10"), PackedStringArray("say", "npc_nan_pelican-2", "-", "b15_arrive.11"), PackedStringArray("say", "ellie", "bright_smile", "b15_arrive.12"), PackedStringArray("say", "npc_nan_pelican-2", "-", "b15_arrive.13"), PackedStringArray("say", "levi", "big_grin", "b15_arrive.14"), PackedStringArray("say", "tessa", "huge_grin", "b15_arrive.15"), PackedStringArray("wait", "0.6"), PackedStringArray("look", "npc_nan_pelican-2", "corin"), PackedStringArray("say", "npc_nan_pelican-2", "-", "b15_arrive.16"), PackedStringArray("say", "corin", "crooked_grin", "b15_arrive.17"), PackedStringArray("say", "npc_nan_pelican-2", "-", "b15_arrive.18"), PackedStringArray("wait", "1.0"), PackedStringArray("say", "corin", "guarded", "b15_arrive.19"), PackedStringArray("say", "jen", "neutral", "b15_arrive.20"), PackedStringArray("say", "npc_fitch-2", "-", "b15_arrive.21"), PackedStringArray("say", "npc_fitch-2", "-", "b15_arrive.22"), PackedStringArray("hide", "npc_fitch-2"), PackedStringArray("hide", "npc_nan_pelican-2"), PackedStringArray("hide", "villager_t-9"), PackedStringArray("gather"), PackedStringArray("camera_home", "0.6"), PackedStringArray("tell", "b15_arrive.23")])
 
 [sub_resource type="Resource" id="4"]
 script = ExtResource("2")
 id = "b15_isaura"
 on = "talk isaura"
-condition = "!used:first_lantern"
+condition = "!used:first_lantern,!core_starlight_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "isaura", "-", "b15_isaura.1"), PackedStringArray("say", "isaura", "-", "b15_isaura.2"), PackedStringArray("say", "levi", "speechless", "b15_isaura.3"), PackedStringArray("say", "isaura", "-", "b15_isaura.4"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "ellie", "worried", "b15_isaura.5"), PackedStringArray("say", "isaura", "-", "b15_isaura.6"), PackedStringArray("say", "jen", "neutral", "b15_isaura.7"), PackedStringArray("say", "isaura", "-", "b15_isaura.8"), PackedStringArray("say", "-", "-", "b15_isaura.9"), PackedStringArray("say", "isaura", "-", "b15_isaura.10"), PackedStringArray("fade", "out", "0.8"), PackedStringArray("goto", "map_driftlight", "from_lantern_house", "dark"), PackedStringArray("call", "b15_lantern")])
 
 [sub_resource type="Resource" id="5"]
@@ -41,7 +41,7 @@ steps = Array[PackedStringArray]([PackedStringArray("say", "npc_fitch", "-", "b1
 script = ExtResource("2")
 id = "b15_fitch"
 on = "talk npc_fitch"
-condition = "!used:bell_ready"
+condition = "!used:bell_ready,!core_starlight_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_fitch", "-", "b15_fitch.1"), PackedStringArray("say", "npc_fitch", "-", "b15_fitch.2"), PackedStringArray("say", "npc_fitch", "-", "b15_fitch.3"), PackedStringArray("say", "npc_fitch", "-", "b15_fitch.4"), PackedStringArray("ask", "npc_fitch", "-", "b15_fitch.5"), PackedStringArray("option", "corin", "b15_fitch.6"), PackedStringArray("option", "tessa", "b15_fitch.7"), PackedStringArray("option", "caelen", "b15_fitch.8"), PackedStringArray("label", "corin"), PackedStringArray("say", "-", "-", "b15_fitch.9"), PackedStringArray("say", "corin", "neutral", "b15_fitch.10"), PackedStringArray("say", "npc_fitch", "-", "b15_fitch.11"), PackedStringArray("say", "corin", "crooked_grin", "b15_fitch.12"), PackedStringArray("jump", "ready"), PackedStringArray("label", "tessa"), PackedStringArray("say", "tessa", "determined", "b15_fitch.13"), PackedStringArray("say", "npc_fitch", "-", "b15_fitch.14"), PackedStringArray("say", "tessa", "proud", "b15_fitch.15"), PackedStringArray("jump", "ready"), PackedStringArray("label", "caelen"), PackedStringArray("say", "-", "-", "b15_fitch.16"), PackedStringArray("say", "npc_fitch", "-", "b15_fitch.17"), PackedStringArray("say", "caelen", "embarrassed", "b15_fitch.18"), PackedStringArray("say", "npc_fitch", "-", "b15_fitch.19"), PackedStringArray("label", "ready"), PackedStringArray("use", "bell_ready"), PackedStringArray("sound", "winch"), PackedStringArray("tell", "b15_fitch.20")])
 
 [sub_resource type="Resource" id="9"]
@@ -87,7 +87,7 @@ steps = Array[PackedStringArray]([PackedStringArray("use", "came_up"), PackedStr
 script = ExtResource("2")
 id = "b15_wall"
 on = "enter map_prism_wall"
-condition = "!used:winch_talk"
+condition = "!used:winch_talk,!core_starlight_awake"
 steps = Array[PackedStringArray]([PackedStringArray("use", "winch_talk"), PackedStringArray("say", "-", "-", "b15_wall.1"), PackedStringArray("sound", "winch"), PackedStringArray("if", "bench:corin", "corin_up"), PackedStringArray("if", "bench:caelen", "caelen_up"), PackedStringArray("say", "corin", "crooked_grin", "b15_wall.2"), PackedStringArray("say", "caelen", "neutral", "b15_wall.3"), PackedStringArray("say", "corin", "crooked_grin", "b15_wall.4"), PackedStringArray("jump", "on"), PackedStringArray("label", "corin_up"), PackedStringArray("if", "bench:caelen", "both_up"), PackedStringArray("say", "corin", "neutral", "b15_wall.5"), PackedStringArray("say", "caelen", "gentle_smile", "b15_wall.6"), PackedStringArray("say", "corin", "crooked_grin", "b15_wall.7"), PackedStringArray("shake", "0.4"), PackedStringArray("say", "caelen", "startled", "b15_wall.8"), PackedStringArray("say", "corin", "wink", "b15_wall.9"), PackedStringArray("jump", "on"), PackedStringArray("label", "caelen_up"), PackedStringArray("say", "corin", "crooked_grin", "b15_wall.10"), PackedStringArray("say", "caelen", "neutral", "b15_wall.11"), PackedStringArray("say", "corin", "crooked_grin", "b15_wall.12"), PackedStringArray("shake", "0.4"), PackedStringArray("say", "caelen", "embarrassed", "b15_wall.13"), PackedStringArray("jump", "on"), PackedStringArray("label", "both_up"), PackedStringArray("say", "-", "-", "b15_wall.14"), PackedStringArray("say", "corin", "crooked_grin", "b15_wall.15"), PackedStringArray("say", "caelen", "neutral", "b15_wall.16"), PackedStringArray("say", "corin", "crooked_grin", "b15_wall.17"), PackedStringArray("say", "caelen", "neutral", "b15_wall.18"), PackedStringArray("shake", "0.5"), PackedStringArray("sound", "hit_light"), PackedStringArray("say", "-", "-", "b15_wall.19"), PackedStringArray("say", "caelen", "embarrassed", "b15_wall.20"), PackedStringArray("say", "corin", "crooked_grin", "b15_wall.21"), PackedStringArray("say", "ellie", "bright_smile", "b15_wall.22"), PackedStringArray("label", "on"), PackedStringArray("say", "-", "-", "b15_wall.23")])
 
 [sub_resource type="Resource" id="16"]
@@ -152,7 +152,7 @@ steps = Array[PackedStringArray]([PackedStringArray("place", "isaura-2", "27", "
 script = ExtResource("2")
 id = "b15_relay"
 on = "call"
-steps = Array[PackedStringArray]([PackedStringArray("place", "jen", "5", "22", "down"), PackedStringArray("place", "ellie", "4", "23", "up"), PackedStringArray("place", "caelen", "6", "23", "up"), PackedStringArray("place", "corin", "7", "23", "left"), PackedStringArray("place", "kate", "3", "22", "right"), PackedStringArray("place", "levi", "4", "21", "down"), PackedStringArray("place", "tessa", "6", "21", "down"), PackedStringArray("place", "champ", "3", "24", "up"), PackedStringArray("place", "sophie", "7", "24", "up"), PackedStringArray("camera", "5", "26", "0.1"), PackedStringArray("music", "mus_starlight"), PackedStringArray("fade", "in", "1.0"), PackedStringArray("say", "jen", "neutral", "b15_relay.1"), PackedStringArray("sound", "decode"), PackedStringArray("say", "-", "-", "b15_relay.2"), PackedStringArray("sound", "core_wake"), PackedStringArray("shake", "0.8"), PackedStringArray("flag", "ship_glider_sails"), PackedStringArray("say", "-", "-", "b15_relay.3"), PackedStringArray("say", "kate", "amazed", "b15_relay.4"), PackedStringArray("tell", "b15_relay.5"), PackedStringArray("say", "levi", "big_grin", "b15_relay.6"), PackedStringArray("say", "tessa", "huge_grin", "b15_relay.7"), PackedStringArray("walk", "tessa", "6", "16", "170"), PackedStringArray("hide", "tessa"), PackedStringArray("walk", "kate", "3", "16", "150"), PackedStringArray("hide", "kate"), PackedStringArray("walk", "levi", "4", "16", "90"), PackedStringArray("hide", "levi"), PackedStringArray("say", "-", "-", "b15_relay.8"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "jen", "neutral", "b15_relay.9"), PackedStringArray("wait", "0.8"), PackedStringArray("look", "jen", "caelen"), PackedStringArray("say", "-", "-", "b15_relay.10"), PackedStringArray("wait", "1.0"), PackedStringArray("look", "caelen", "corin"), PackedStringArray("say", "-", "-", "b15_relay.11"), PackedStringArray("wait", "1.0"), PackedStringArray("say", "caelen", "neutral", "b15_relay.12"), PackedStringArray("say", "-", "-", "b15_relay.13"), PackedStringArray("walk", "caelen", "6", "24", "40"), PackedStringArray("look", "caelen", "right"), PackedStringArray("look", "corin", "left"), PackedStringArray("say", "caelen", "neutral", "b15_relay.14"), PackedStringArray("say", "corin", "guarded", "b15_relay.15"), PackedStringArray("say", "corin", "crooked_grin", "b15_relay.16"), PackedStringArray("say", "caelen", "gentle_smile", "b15_relay.17"), PackedStringArray("say", "-", "-", "b15_relay.18"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "corin", "guarded", "b15_relay.19"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "caelen", "neutral", "b15_relay.20"), PackedStringArray("music", "-"), PackedStringArray("wait", "1.2"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "-", "-", "b15_relay.21"), PackedStringArray("wait", "0.8"), PackedStringArray("walk", "caelen", "5", "23", "60"), PackedStringArray("walk", "caelen", "5", "16", "60"), PackedStringArray("hide", "caelen"), PackedStringArray("walk", "jen", "5", "16", "50"), PackedStringArray("hide", "jen"), PackedStringArray("look", "ellie", "corin"), PackedStringArray("say", "ellie", "bright_smile", "b15_relay.22"), PackedStringArray("walk", "ellie", "4", "16", "90"), PackedStringArray("with", "walk", "champ", "3", "16", "110"), PackedStringArray("walk", "sophie", "7", "16", "90"), PackedStringArray("hide", "ellie"), PackedStringArray("hide", "champ"), PackedStringArray("hide", "sophie"), PackedStringArray("wait", "0.8"), PackedStringArray("music", "mus_lantern_night"), PackedStringArray("say", "-", "-", "b15_relay.23"), PackedStringArray("wait", "1.2"), PackedStringArray("say", "corin", "stunned", "b15_relay.24"), PackedStringArray("wait", "1.4"), PackedStringArray("fade", "out", "1.6"), PackedStringArray("beat", "b15"), PackedStringArray("goto", "map_driftlight", "from_dock", "dark"), PackedStringArray("gather"), PackedStringArray("fade", "in", "1.0"), PackedStringArray("tell", "b15_relay.25")])
+steps = Array[PackedStringArray]([PackedStringArray("place", "jen", "5", "22", "down"), PackedStringArray("place", "ellie", "4", "23", "up"), PackedStringArray("place", "caelen", "6", "23", "up"), PackedStringArray("place", "corin", "7", "23", "left"), PackedStringArray("place", "kate", "3", "22", "right"), PackedStringArray("place", "levi", "4", "21", "down"), PackedStringArray("place", "tessa", "6", "21", "down"), PackedStringArray("place", "champ", "3", "24", "up"), PackedStringArray("place", "sophie", "7", "24", "up"), PackedStringArray("camera", "5", "26", "0.1"), PackedStringArray("music", "mus_starlight"), PackedStringArray("fade", "in", "1.0"), PackedStringArray("say", "jen", "neutral", "b15_relay.1"), PackedStringArray("sound", "decode"), PackedStringArray("say", "-", "-", "b15_relay.2"), PackedStringArray("sound", "core_wake"), PackedStringArray("shake", "0.8"), PackedStringArray("flag", "ship_glider_sails"), PackedStringArray("say", "-", "-", "b15_relay.3"), PackedStringArray("say", "kate", "amazed", "b15_relay.4"), PackedStringArray("tell", "b15_relay.5"), PackedStringArray("say", "levi", "big_grin", "b15_relay.6"), PackedStringArray("say", "tessa", "huge_grin", "b15_relay.7"), PackedStringArray("walk", "tessa", "6", "16", "170"), PackedStringArray("hide", "tessa"), PackedStringArray("walk", "kate", "3", "16", "150"), PackedStringArray("hide", "kate"), PackedStringArray("walk", "levi", "4", "16", "90"), PackedStringArray("hide", "levi"), PackedStringArray("say", "-", "-", "b15_relay.8"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "jen", "neutral", "b15_relay.9"), PackedStringArray("wait", "0.8"), PackedStringArray("look", "jen", "caelen"), PackedStringArray("say", "-", "-", "b15_relay.10"), PackedStringArray("wait", "1.0"), PackedStringArray("look", "caelen", "corin"), PackedStringArray("say", "-", "-", "b15_relay.11"), PackedStringArray("wait", "1.0"), PackedStringArray("say", "caelen", "neutral", "b15_relay.12"), PackedStringArray("say", "-", "-", "b15_relay.13"), PackedStringArray("walk", "caelen", "6", "24", "40"), PackedStringArray("look", "caelen", "right"), PackedStringArray("look", "corin", "left"), PackedStringArray("say", "caelen", "neutral", "b15_relay.14"), PackedStringArray("say", "corin", "guarded", "b15_relay.15"), PackedStringArray("say", "corin", "crooked_grin", "b15_relay.16"), PackedStringArray("say", "caelen", "gentle_smile", "b15_relay.17"), PackedStringArray("say", "-", "-", "b15_relay.18"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "corin", "guarded", "b15_relay.19"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "caelen", "neutral", "b15_relay.20"), PackedStringArray("music", "-"), PackedStringArray("wait", "1.2"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "-", "-", "b15_relay.21"), PackedStringArray("wait", "0.8"), PackedStringArray("walk", "caelen", "5", "23", "60"), PackedStringArray("walk", "caelen", "5", "16", "60"), PackedStringArray("hide", "caelen"), PackedStringArray("walk", "jen", "5", "16", "50"), PackedStringArray("hide", "jen"), PackedStringArray("look", "ellie", "corin"), PackedStringArray("say", "ellie", "bright_smile", "b15_relay.22"), PackedStringArray("walk", "ellie", "4", "16", "90"), PackedStringArray("with", "walk", "champ", "3", "16", "110"), PackedStringArray("walk", "sophie", "7", "16", "90"), PackedStringArray("hide", "ellie"), PackedStringArray("hide", "champ"), PackedStringArray("hide", "sophie"), PackedStringArray("bench", "corin"), PackedStringArray("wait", "0.8"), PackedStringArray("music", "mus_lantern_night"), PackedStringArray("say", "-", "-", "b15_relay.23"), PackedStringArray("wait", "1.2"), PackedStringArray("say", "corin", "stunned", "b15_relay.24"), PackedStringArray("wait", "1.4"), PackedStringArray("fade", "out", "1.6"), PackedStringArray("beat", "b15"), PackedStringArray("goto", "map_driftlight", "from_dock", "dark"), PackedStringArray("gather"), PackedStringArray("fade", "in", "1.0"), PackedStringArray("tell", "b15_relay.25")])
 
 [sub_resource type="Resource" id="26"]
 script = ExtResource("2")
@@ -197,7 +197,7 @@ script = ExtResource("2")
 id = "letter_driftlight"
 on = "look map_driftlight_long_dock post_box"
 condition = "core_starlight_awake,!used:letter_driftlight"
-steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "left"), PackedStringArray("say", "kate", "thoughtful", "letter_driftlight.1"), PackedStringArray("say", "kate", "neutral", "letter_driftlight.2"), PackedStringArray("say", "kate", "neutral", "letter_driftlight.3"), PackedStringArray("jump", "stamp"), PackedStringArray("label", "left"), PackedStringArray("say", "kate", "thoughtful", "letter_driftlight.4"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "kate", "neutral", "letter_driftlight.5"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "kate", "determined", "letter_driftlight.6"), PackedStringArray("label", "stamp"), PackedStringArray("use", "letter_driftlight"), PackedStringArray("say", "-", "-", "letter_driftlight.7")])
+steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "left"), PackedStringArray("say", "kate", "thoughtful", "letter_driftlight.1"), PackedStringArray("say", "kate", "neutral", "letter_driftlight.2"), PackedStringArray("say", "kate", "neutral", "letter_driftlight.3"), PackedStringArray("jump", "stamp"), PackedStringArray("label", "left"), PackedStringArray("say", "kate", "thoughtful", "letter_driftlight.4"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "kate", "neutral", "letter_driftlight.5"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "kate", "fierce", "letter_driftlight.6"), PackedStringArray("label", "stamp"), PackedStringArray("use", "letter_driftlight"), PackedStringArray("say", "-", "-", "letter_driftlight.7")])
 
 [sub_resource type="Resource" id="33"]
 script = ExtResource("2")
@@ -256,1532 +256,1598 @@ steps = Array[PackedStringArray]([PackedStringArray("if", "used:bottle_marigold,
 
 [sub_resource type="Resource" id="41"]
 script = ExtResource("2")
-id = "grotto_bottles_empty"
-on = "look map_glass_grotto bottle_heap"
-steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "grotto_bottles_empty.1")])
+id = "grotto_heap_1"
+on = "look map_glass_grotto heap_1"
+steps = Array[PackedStringArray]([PackedStringArray("call", "grotto_heap")])
 
 [sub_resource type="Resource" id="42"]
+script = ExtResource("2")
+id = "grotto_heap_2"
+on = "look map_glass_grotto heap_2"
+steps = Array[PackedStringArray]([PackedStringArray("call", "grotto_heap")])
+
+[sub_resource type="Resource" id="43"]
+script = ExtResource("2")
+id = "grotto_heap_3"
+on = "look map_glass_grotto heap_3"
+steps = Array[PackedStringArray]([PackedStringArray("call", "grotto_heap")])
+
+[sub_resource type="Resource" id="44"]
+script = ExtResource("2")
+id = "grotto_heap_4"
+on = "look map_glass_grotto heap_4"
+steps = Array[PackedStringArray]([PackedStringArray("call", "grotto_heap")])
+
+[sub_resource type="Resource" id="45"]
+script = ExtResource("2")
+id = "grotto_heap_5"
+on = "look map_glass_grotto heap_5"
+steps = Array[PackedStringArray]([PackedStringArray("call", "grotto_heap")])
+
+[sub_resource type="Resource" id="46"]
+script = ExtResource("2")
+id = "grotto_heap_6"
+on = "look map_glass_grotto heap_6"
+steps = Array[PackedStringArray]([PackedStringArray("call", "grotto_heap")])
+
+[sub_resource type="Resource" id="47"]
+script = ExtResource("2")
+id = "grotto_heap_7"
+on = "look map_glass_grotto heap_7"
+steps = Array[PackedStringArray]([PackedStringArray("call", "grotto_heap")])
+
+[sub_resource type="Resource" id="48"]
+script = ExtResource("2")
+id = "grotto_heap_8"
+on = "look map_glass_grotto heap_8"
+steps = Array[PackedStringArray]([PackedStringArray("call", "grotto_heap")])
+
+[sub_resource type="Resource" id="49"]
+script = ExtResource("2")
+id = "grotto_heap_9"
+on = "look map_glass_grotto heap_9"
+steps = Array[PackedStringArray]([PackedStringArray("call", "grotto_heap")])
+
+[sub_resource type="Resource" id="50"]
+script = ExtResource("2")
+id = "grotto_heap_10"
+on = "look map_glass_grotto heap_10"
+steps = Array[PackedStringArray]([PackedStringArray("call", "grotto_heap")])
+
+[sub_resource type="Resource" id="51"]
+script = ExtResource("2")
+id = "grotto_heap_11"
+on = "look map_glass_grotto heap_11"
+steps = Array[PackedStringArray]([PackedStringArray("call", "grotto_heap")])
+
+[sub_resource type="Resource" id="52"]
+script = ExtResource("2")
+id = "grotto_heap"
+on = "call"
+steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "grotto_heap.1")])
+
+[sub_resource type="Resource" id="53"]
 script = ExtResource("2")
 id = "bottles_done"
 on = "talk npc_nan_pelican"
 condition = "quest:sq_messages_in_neon_bottles=5"
-steps = Array[PackedStringArray]([PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.1"), PackedStringArray("say", "ellie", "bright_smile", "bottles_done.2"), PackedStringArray("say", "tessa", "proud", "bottles_done.3"), PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.4"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "ellie", "joyful_tears", "bottles_done.5"), PackedStringArray("say", "jen", "tender", "bottles_done.6"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.7"), PackedStringArray("say", "-", "-", "bottles_done.8"), PackedStringArray("wait", "0.8"), PackedStringArray("place", "kate", "51", "34", "right"), PackedStringArray("look", "kate", "npc_nan_pelican"), PackedStringArray("say", "kate", "thoughtful", "bottles_done.9"), PackedStringArray("sound", "splash"), PackedStringArray("hide", "kate"), PackedStringArray("shake", "0.2"), PackedStringArray("say", "-", "-", "bottles_done.10"), PackedStringArray("wait", "0.4"), PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.11"), PackedStringArray("fade", "out", "0.4"), PackedStringArray("sound", "splash"), PackedStringArray("wait", "0.8"), PackedStringArray("place", "kate", "48", "34", "left"), PackedStringArray("fade", "in", "0.5"), PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.12"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "kate", "eyes_shut_laugh", "bottles_done.13"), PackedStringArray("say", "-", "-", "bottles_done.14"), PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.15"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.16"), PackedStringArray("quest", "sq_messages_in_neon_bottles", "6"), PackedStringArray("gather")])
+steps = Array[PackedStringArray]([PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.1"), PackedStringArray("say", "ellie", "bright_smile", "bottles_done.2"), PackedStringArray("say", "tessa", "proud", "bottles_done.3"), PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.4"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "ellie", "joyful_tears", "bottles_done.5"), PackedStringArray("say", "jen", "tender", "bottles_done.6"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.7"), PackedStringArray("say", "-", "-", "bottles_done.8"), PackedStringArray("wait", "0.8"), PackedStringArray("place", "kate", "51", "34", "right"), PackedStringArray("look", "kate", "npc_nan_pelican"), PackedStringArray("say", "kate", "thoughtful", "bottles_done.9"), PackedStringArray("sound", "water_splash"), PackedStringArray("hide", "kate"), PackedStringArray("shake", "0.2"), PackedStringArray("say", "-", "-", "bottles_done.10"), PackedStringArray("wait", "0.4"), PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.11"), PackedStringArray("fade", "out", "0.4"), PackedStringArray("sound", "water_splash"), PackedStringArray("wait", "0.8"), PackedStringArray("place", "kate", "48", "34", "left"), PackedStringArray("fade", "in", "0.5"), PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.12"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "kate", "eyes_shut_laugh", "bottles_done.13"), PackedStringArray("say", "-", "-", "bottles_done.14"), PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.15"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "npc_nan_pelican", "-", "bottles_done.16"), PackedStringArray("quest", "sq_messages_in_neon_bottles", "6"), PackedStringArray("gather")])
 
-[sub_resource type="Resource" id="43"]
+[sub_resource type="Resource" id="54"]
 script = ExtResource("2")
 id = "nan_after_quest"
 on = "talk npc_nan_pelican"
 condition = "quest:sq_messages_in_neon_bottles>=6"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "npc_nan_pelican", "-", "nan_after_quest.1"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "npc_nan_pelican", "-", "nan_after_quest.2")])
 
-[sub_resource type="Resource" id="44"]
+[sub_resource type="Resource" id="55"]
 script = ExtResource("2")
 id = "zip_offer"
 on = "talk npc_juno_marl"
 condition = "core_starlight_lent,!quest:sq_zip_line_showdown>=0"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "npc_juno_marl", "-", "zip_offer.1"), PackedStringArray("say", "npc_juno_marl", "-", "zip_offer.2"), PackedStringArray("jump", "need"), PackedStringArray("label", "dark"), PackedStringArray("say", "npc_juno_marl", "-", "zip_offer.3"), PackedStringArray("say", "npc_juno_marl", "-", "zip_offer.4"), PackedStringArray("label", "need"), PackedStringArray("quest", "sq_zip_line_showdown", "0"), PackedStringArray("say", "tessa", "huge_grin", "zip_offer.5"), PackedStringArray("say", "npc_juno_marl", "-", "zip_offer.6"), PackedStringArray("say", "tessa", "proud", "zip_offer.7"), PackedStringArray("say", "npc_juno_marl", "-", "zip_offer.8"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "tessa", "determined", "zip_offer.9"), PackedStringArray("say", "npc_juno_marl", "-", "zip_offer.10"), PackedStringArray("say", "npc_juno_marl", "-", "zip_offer.11"), PackedStringArray("quest", "sq_zip_line_showdown", "1"), PackedStringArray("tell", "zip_offer.12")])
 
-[sub_resource type="Resource" id="45"]
+[sub_resource type="Resource" id="56"]
 script = ExtResource("2")
 id = "zip_waiting"
 on = "talk npc_juno_marl"
 condition = "quest:sq_zip_line_showdown=1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_juno_marl", "-", "zip_waiting.1")])
 
-[sub_resource type="Resource" id="46"]
+[sub_resource type="Resource" id="57"]
 script = ExtResource("2")
 id = "wire_1_ride"
 on = "look map_shoals_towers wire_1"
 condition = "quest:sq_zip_line_showdown=1,!used:wire_1"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:kip_race", "met"), PackedStringArray("use", "kip_race"), PackedStringArray("sound", "throw"), PackedStringArray("place", "npc_kip-2", "19", "8", "right"), PackedStringArray("say", "npc_kip-2", "-", "wire_1_ride.1"), PackedStringArray("say", "tessa", "huge_grin", "wire_1_ride.2"), PackedStringArray("say", "npc_kip-2", "-", "wire_1_ride.3"), PackedStringArray("say", "tessa", "wink", "wire_1_ride.4"), PackedStringArray("say", "npc_kip-2", "-", "wire_1_ride.5"), PackedStringArray("hide", "npc_kip-2"), PackedStringArray("label", "met"), PackedStringArray("ride", "1", "gave_up"), PackedStringArray("use", "wire_1"), PackedStringArray("sound", "zip_hook"), PackedStringArray("say", "tessa", "huge_grin", "wire_1_ride.6"), PackedStringArray("call", "wires_count"), PackedStringArray("end"), PackedStringArray("label", "gave_up"), PackedStringArray("say", "tessa", "pouting", "wire_1_ride.7")])
 
-[sub_resource type="Resource" id="47"]
+[sub_resource type="Resource" id="58"]
 script = ExtResource("2")
 id = "wire_2_ride"
 on = "look map_shoals_towers wire_2"
 condition = "quest:sq_zip_line_showdown=1,!used:wire_2"
 steps = Array[PackedStringArray]([PackedStringArray("ride", "2", "gave_up"), PackedStringArray("use", "wire_2"), PackedStringArray("sound", "zip_hook"), PackedStringArray("say", "tessa", "huge_grin", "wire_2_ride.1"), PackedStringArray("call", "wires_count"), PackedStringArray("end"), PackedStringArray("label", "gave_up"), PackedStringArray("say", "tessa", "pouting", "wire_2_ride.2")])
 
-[sub_resource type="Resource" id="48"]
+[sub_resource type="Resource" id="59"]
 script = ExtResource("2")
 id = "wire_3_ride"
 on = "look map_shoals_towers wire_3"
 condition = "quest:sq_zip_line_showdown=1,!used:wire_3"
 steps = Array[PackedStringArray]([PackedStringArray("ride", "3", "gave_up"), PackedStringArray("use", "wire_3"), PackedStringArray("sound", "zip_hook"), PackedStringArray("say", "tessa", "huge_grin", "wire_3_ride.1"), PackedStringArray("call", "wires_count"), PackedStringArray("end"), PackedStringArray("label", "gave_up"), PackedStringArray("say", "tessa", "pouting", "wire_3_ride.2")])
 
-[sub_resource type="Resource" id="49"]
+[sub_resource type="Resource" id="60"]
 script = ExtResource("2")
 id = "wires_count"
 on = "call"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:wire_1,used:wire_2,used:wire_3", "all"), PackedStringArray("end"), PackedStringArray("label", "all"), PackedStringArray("quest", "sq_zip_line_showdown", "2"), PackedStringArray("wait", "0.4"), PackedStringArray("if", "dial:zip_bumps=0", "clean"), PackedStringArray("say", "-", "-", "wires_count.1"), PackedStringArray("jump", "top"), PackedStringArray("label", "clean"), PackedStringArray("say", "-", "-", "wires_count.2"), PackedStringArray("label", "top"), PackedStringArray("say", "ellie", "worried", "wires_count.3")])
 
-[sub_resource type="Resource" id="50"]
+[sub_resource type="Resource" id="61"]
 script = ExtResource("2")
 id = "wire_strung"
 on = "look map_shoals_towers wire_1"
 condition = "used:wire_1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "wire_strung.1")])
 
-[sub_resource type="Resource" id="51"]
+[sub_resource type="Resource" id="62"]
 script = ExtResource("2")
 id = "wire_strung_2"
 on = "look map_shoals_towers wire_2"
 condition = "used:wire_2"
 steps = Array[PackedStringArray]([PackedStringArray("call", "wire_strung")])
 
-[sub_resource type="Resource" id="52"]
+[sub_resource type="Resource" id="63"]
 script = ExtResource("2")
 id = "wire_strung_3"
 on = "look map_shoals_towers wire_3"
 condition = "used:wire_3"
 steps = Array[PackedStringArray]([PackedStringArray("call", "wire_strung")])
 
-[sub_resource type="Resource" id="53"]
+[sub_resource type="Resource" id="64"]
 script = ExtResource("2")
 id = "wire_down"
 on = "look map_shoals_towers wire_1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "wire_down.1")])
 
-[sub_resource type="Resource" id="54"]
+[sub_resource type="Resource" id="65"]
 script = ExtResource("2")
 id = "wire_down_2"
 on = "look map_shoals_towers wire_2"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "wire_down_2.1")])
 
-[sub_resource type="Resource" id="55"]
+[sub_resource type="Resource" id="66"]
 script = ExtResource("2")
 id = "wire_down_3"
 on = "look map_shoals_towers wire_3"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "wire_down_3.1")])
 
-[sub_resource type="Resource" id="56"]
+[sub_resource type="Resource" id="67"]
 script = ExtResource("2")
 id = "zip_nest"
 on = "enter map_relay_top"
 condition = "quest:sq_zip_line_showdown=2"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:nest_seen", "again"), PackedStringArray("use", "nest_seen"), PackedStringArray("say", "npc_gus", "-", "zip_nest.1"), PackedStringArray("say", "ellie", "neutral", "zip_nest.2"), PackedStringArray("say", "tessa", "determined", "zip_nest.3"), PackedStringArray("label", "again")])
 
-[sub_resource type="Resource" id="57"]
+[sub_resource type="Resource" id="68"]
 script = ExtResource("2")
 id = "zip_nest_fight"
 on = "look map_relay_top nest"
 condition = "quest:sq_zip_line_showdown=2"
 steps = Array[PackedStringArray]([PackedStringArray("ask", "ellie", "neutral", "zip_nest_fight.1"), PackedStringArray("option", "go", "zip_nest_fight.2"), PackedStringArray("option", "wait", "zip_nest_fight.3"), PackedStringArray("label", "wait"), PackedStringArray("end"), PackedStringArray("label", "go"), PackedStringArray("say", "-", "-", "zip_nest_fight.4"), PackedStringArray("battle", "quest:sq_zip_line_showdown=3"), PackedStringArray("quest", "sq_zip_line_showdown", "3"), PackedStringArray("fade", "out", "0.3"), PackedStringArray("gather"), PackedStringArray("fade", "in", "0.4"), PackedStringArray("say", "ellie", "bright_smile", "zip_nest_fight.5"), PackedStringArray("sound", "beacon_hum"), PackedStringArray("say", "-", "-", "zip_nest_fight.6"), PackedStringArray("call", "zip_tag")])
 
-[sub_resource type="Resource" id="58"]
+[sub_resource type="Resource" id="69"]
 script = ExtResource("2")
 id = "zip_tag_later"
 on = "look map_relay_top relay"
 condition = "quest:sq_zip_line_showdown=3"
 steps = Array[PackedStringArray]([PackedStringArray("call", "zip_tag")])
 
-[sub_resource type="Resource" id="59"]
+[sub_resource type="Resource" id="70"]
 script = ExtResource("2")
 id = "zip_tag"
 on = "call"
 steps = Array[PackedStringArray]([PackedStringArray("place", "npc_juno_marl-2", "5", "9", "left"), PackedStringArray("place", "tessa", "6", "9", "left"), PackedStringArray("place", "ellie", "7", "10", "up"), PackedStringArray("sound", "throw"), PackedStringArray("say", "-", "-", "zip_tag.1"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "npc_juno_marl-2", "-", "zip_tag.2"), PackedStringArray("say", "tessa", "pouting", "zip_tag.3"), PackedStringArray("say", "npc_juno_marl-2", "-", "zip_tag.4"), PackedStringArray("wait", "0.6"), PackedStringArray("say", "npc_juno_marl-2", "-", "zip_tag.5"), PackedStringArray("say", "tessa", "neutral", "zip_tag.6"), PackedStringArray("say", "npc_juno_marl-2", "-", "zip_tag.7"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "-", "-", "zip_tag.8"), PackedStringArray("say", "tessa", "determined", "zip_tag.9"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "npc_juno_marl-2", "-", "zip_tag.10"), PackedStringArray("sound", "stamp"), PackedStringArray("say", "-", "-", "zip_tag.11"), PackedStringArray("quest", "sq_zip_line_showdown", "4"), PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "npc_juno_marl-2", "-", "zip_tag.12"), PackedStringArray("jump", "birds"), PackedStringArray("label", "dark"), PackedStringArray("say", "tessa", "neutral", "zip_tag.13"), PackedStringArray("wait", "1.0"), PackedStringArray("say", "npc_juno_marl-2", "-", "zip_tag.14"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "npc_juno_marl-2", "-", "zip_tag.15"), PackedStringArray("label", "birds"), PackedStringArray("say", "ellie", "bright_smile", "zip_tag.16"), PackedStringArray("tell", "zip_tag.17"), PackedStringArray("gather")])
 
-[sub_resource type="Resource" id="60"]
+[sub_resource type="Resource" id="71"]
 script = ExtResource("2")
 id = "zip_gus"
 on = "talk npc_gus"
 condition = "quest:sq_zip_line_showdown=2"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_gus", "-", "zip_gus.1")])
 
-[sub_resource type="Resource" id="61"]
+[sub_resource type="Resource" id="72"]
 script = ExtResource("2")
 id = "zip_sky"
 on = "look map_shoals_flats sky_stage"
 condition = "quest:sq_zip_line_showdown=4"
 steps = Array[PackedStringArray]([PackedStringArray("ask", "-", "-", "zip_sky.1"), PackedStringArray("option", "call", "zip_sky.2"), PackedStringArray("option", "later", "zip_sky.3"), PackedStringArray("label", "later"), PackedStringArray("end"), PackedStringArray("label", "call"), PackedStringArray("fade", "out", "0.4"), PackedStringArray("place", "ellie", "33", "17", "up"), PackedStringArray("place", "tessa", "34", "18", "up"), PackedStringArray("place", "champ", "32", "18", "up"), PackedStringArray("place", "sophie", "31", "18", "up"), PackedStringArray("camera", "33", "19", "0.1"), PackedStringArray("fade", "in", "0.6"), PackedStringArray("act", "ellie", "call_wildlife", "1.6"), PackedStringArray("say", "ellie", "bright_smile", "zip_sky.4"), PackedStringArray("sky"), PackedStringArray("quest", "sq_zip_line_showdown", "5"), PackedStringArray("use", "zip_lanterns"), PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "-", "-", "zip_sky.5"), PackedStringArray("say", "tessa", "huge_grin", "zip_sky.6"), PackedStringArray("say", "ellie", "neutral", "zip_sky.7"), PackedStringArray("jump", "done"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "zip_sky.8"), PackedStringArray("wait", "1.0"), PackedStringArray("say", "tessa", "neutral", "zip_sky.9"), PackedStringArray("say", "ellie", "neutral", "zip_sky.10"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "tessa", "determined", "zip_sky.11"), PackedStringArray("label", "done"), PackedStringArray("say", "-", "-", "zip_sky.12"), PackedStringArray("gather"), PackedStringArray("camera_home", "0.6")])
 
-[sub_resource type="Resource" id="62"]
+[sub_resource type="Resource" id="73"]
 script = ExtResource("2")
 id = "zip_after"
 on = "talk npc_juno_marl"
 condition = "quest:sq_zip_line_showdown>=5"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:juno_after", "shop"), PackedStringArray("use", "juno_after"), PackedStringArray("say", "npc_juno_marl", "-", "zip_after.1"), PackedStringArray("say", "npc_juno_marl", "-", "zip_after.2"), PackedStringArray("say", "tessa", "huge_grin", "zip_after.3"), PackedStringArray("end"), PackedStringArray("label", "shop"), PackedStringArray("shop", "shop_skein_riggers_loft")])
 
-[sub_resource type="Resource" id="63"]
+[sub_resource type="Resource" id="74"]
 script = ExtResource("2")
 id = "drift_eye"
 on = "look map_driftlight eye"
 steps = Array[PackedStringArray]([PackedStringArray("if", "core_starlight_lent", "lit"), PackedStringArray("say", "-", "-", "drift_eye.1"), PackedStringArray("end"), PackedStringArray("label", "lit"), PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "-", "-", "drift_eye.2"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "drift_eye.3")])
 
-[sub_resource type="Resource" id="64"]
+[sub_resource type="Resource" id="75"]
 script = ExtResource("2")
 id = "drift_crane"
 on = "look map_driftlight crane"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_crane.1")])
 
-[sub_resource type="Resource" id="65"]
+[sub_resource type="Resource" id="76"]
 script = ExtResource("2")
 id = "drift_winch"
 on = "look map_driftlight winch"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:bell_ride", "down"), PackedStringArray("say", "-", "-", "drift_winch.1"), PackedStringArray("end"), PackedStringArray("label", "down"), PackedStringArray("say", "-", "-", "drift_winch.2")])
 
-[sub_resource type="Resource" id="66"]
+[sub_resource type="Resource" id="77"]
 script = ExtResource("2")
 id = "drift_bell"
 on = "look map_driftlight bell"
 condition = "!used:bell_ready"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_bell.1")])
 
-[sub_resource type="Resource" id="67"]
+[sub_resource type="Resource" id="78"]
 script = ExtResource("2")
 id = "drift_board"
 on = "look map_driftlight name_board"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_board.1")])
 
-[sub_resource type="Resource" id="68"]
+[sub_resource type="Resource" id="79"]
 script = ExtResource("2")
 id = "drift_bench"
 on = "look map_driftlight bench_view"
 steps = Array[PackedStringArray]([PackedStringArray("say", "sophie", "calm", "drift_bench.1")])
 
-[sub_resource type="Resource" id="69"]
+[sub_resource type="Resource" id="80"]
 script = ExtResource("2")
 id = "drift_chimes"
 on = "look map_driftlight chimes"
 steps = Array[PackedStringArray]([PackedStringArray("sound", "wind_chimes"), PackedStringArray("say", "-", "-", "drift_chimes.1")])
 
-[sub_resource type="Resource" id="70"]
+[sub_resource type="Resource" id="81"]
 script = ExtResource("2")
 id = "drift_garden"
 on = "look map_driftlight garden"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_garden.1")])
 
-[sub_resource type="Resource" id="71"]
+[sub_resource type="Resource" id="82"]
 script = ExtResource("2")
 id = "drift_hens"
 on = "look map_driftlight hen_coop"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_hens.1")])
 
-[sub_resource type="Resource" id="72"]
+[sub_resource type="Resource" id="83"]
 script = ExtResource("2")
 id = "drift_fish"
 on = "look map_driftlight fish_rack"
 steps = Array[PackedStringArray]([PackedStringArray("say", "champ", "tongue_out", "drift_fish.1")])
 
-[sub_resource type="Resource" id="73"]
+[sub_resource type="Resource" id="84"]
 script = ExtResource("2")
 id = "drift_chalk"
 on = "look map_driftlight chalk"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_chalk.1"), PackedStringArray("say", "kate", "eyes_shut_laugh", "drift_chalk.2")])
 
-[sub_resource type="Resource" id="74"]
+[sub_resource type="Resource" id="85"]
 script = ExtResource("2")
 id = "drift_towels"
 on = "look map_driftlight towels"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_towels.1")])
 
-[sub_resource type="Resource" id="75"]
+[sub_resource type="Resource" id="86"]
 script = ExtResource("2")
 id = "drift_stage"
 on = "look map_driftlight stage"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_stage.1")])
 
-[sub_resource type="Resource" id="76"]
+[sub_resource type="Resource" id="87"]
 script = ExtResource("2")
 id = "drift_stall_towels"
 on = "look map_driftlight stall_towels"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_stall_towels.1")])
 
-[sub_resource type="Resource" id="77"]
+[sub_resource type="Resource" id="88"]
 script = ExtResource("2")
 id = "drift_hammock"
 on = "look map_driftlight hammock"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_hammock.1")])
 
-[sub_resource type="Resource" id="78"]
+[sub_resource type="Resource" id="89"]
 script = ExtResource("2")
 id = "drift_quiet_door"
 on = "look map_driftlight quiet_door"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_quiet_door.1")])
 
-[sub_resource type="Resource" id="79"]
+[sub_resource type="Resource" id="90"]
 script = ExtResource("2")
 id = "drift_signpost"
 on = "look map_driftlight signpost"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_signpost.1")])
 
-[sub_resource type="Resource" id="80"]
+[sub_resource type="Resource" id="91"]
 script = ExtResource("2")
 id = "drift_flats_sign"
 on = "look map_driftlight flats_sign"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_flats_sign.1")])
 
-[sub_resource type="Resource" id="81"]
+[sub_resource type="Resource" id="92"]
 script = ExtResource("2")
 id = "drift_stall_names"
 on = "look map_driftlight stall_names"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_stall_names.1")])
 
-[sub_resource type="Resource" id="82"]
+[sub_resource type="Resource" id="93"]
 script = ExtResource("2")
 id = "drift_stall_sweets"
 on = "look map_driftlight stall_sweets"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:honey_cake", "again"), PackedStringArray("use", "honey_cake"), PackedStringArray("say", "-", "-", "drift_stall_sweets.1"), PackedStringArray("say", "levi", "big_grin", "drift_stall_sweets.2"), PackedStringArray("say", "caelen", "neutral", "drift_stall_sweets.3"), PackedStringArray("end"), PackedStringArray("label", "again"), PackedStringArray("say", "-", "-", "drift_stall_sweets.4")])
 
-[sub_resource type="Resource" id="83"]
+[sub_resource type="Resource" id="94"]
 script = ExtResource("2")
 id = "drift_stall_rings"
 on = "look map_driftlight stall_rings"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:ring_toss", "again"), PackedStringArray("use", "ring_toss"), PackedStringArray("say", "-", "-", "drift_stall_rings.1"), PackedStringArray("say", "tessa", "huge_grin", "drift_stall_rings.2"), PackedStringArray("say", "-", "-", "drift_stall_rings.3"), PackedStringArray("end"), PackedStringArray("label", "again"), PackedStringArray("say", "-", "-", "drift_stall_rings.4")])
 
-[sub_resource type="Resource" id="84"]
+[sub_resource type="Resource" id="95"]
 script = ExtResource("2")
 id = "drift_names"
 on = "look map_driftlight names"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_names.1")])
 
-[sub_resource type="Resource" id="85"]
+[sub_resource type="Resource" id="96"]
 script = ExtResource("2")
 id = "drift_rope"
 on = "look map_driftlight second_rope"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "drift_rope.1")])
 
-[sub_resource type="Resource" id="86"]
+[sub_resource type="Resource" id="97"]
 script = ExtResource("2")
 id = "dock_gangway"
 on = "look map_driftlight_long_dock gangway"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "dock_gangway.1")])
 
-[sub_resource type="Resource" id="87"]
+[sub_resource type="Resource" id="98"]
 script = ExtResource("2")
 id = "dock_sign"
 on = "look map_driftlight_long_dock dock_sign"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "dock_sign.1")])
 
-[sub_resource type="Resource" id="88"]
+[sub_resource type="Resource" id="99"]
 script = ExtResource("2")
 id = "dock_music"
 on = "look map_driftlight_long_dock far_music"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "-", "-", "dock_music.1"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "dock_music.2")])
 
-[sub_resource type="Resource" id="89"]
+[sub_resource type="Resource" id="100"]
 script = ExtResource("2")
 id = "dock_fishing"
 on = "look map_driftlight_long_dock fishing_spot"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "-", "-", "dock_fishing.1"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "dock_fishing.2"), PackedStringArray("say", "levi", "sincere", "dock_fishing.3")])
 
-[sub_resource type="Resource" id="90"]
+[sub_resource type="Resource" id="101"]
 script = ExtResource("2")
 id = "dock_towel"
 on = "look map_driftlight_long_dock towel_post"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "dock_towel.1")])
 
-[sub_resource type="Resource" id="91"]
+[sub_resource type="Resource" id="102"]
 script = ExtResource("2")
 id = "dock_rope"
 on = "look map_driftlight_long_dock coil_of_rope"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("if", "relay_given_to_corin", "left"), PackedStringArray("say", "-", "-", "dock_rope.1"), PackedStringArray("end"), PackedStringArray("label", "left"), PackedStringArray("say", "-", "-", "dock_rope.2"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "dock_rope.3")])
 
-[sub_resource type="Resource" id="92"]
+[sub_resource type="Resource" id="103"]
 script = ExtResource("2")
 id = "dock_south"
 on = "look map_driftlight_long_dock south"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "-", "-", "dock_south.1"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("if", "used:plate_left", "plate"), PackedStringArray("say", "-", "-", "dock_south.2"), PackedStringArray("end"), PackedStringArray("label", "plate"), PackedStringArray("say", "-", "-", "dock_south.3")])
 
-[sub_resource type="Resource" id="93"]
+[sub_resource type="Resource" id="104"]
 script = ExtResource("2")
 id = "flats_cabin"
 on = "look map_shoals_flats raft_house"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "flats_cabin.1")])
 
-[sub_resource type="Resource" id="94"]
+[sub_resource type="Resource" id="105"]
 script = ExtResource("2")
 id = "flats_pink"
 on = "look map_shoals_flats pink_raft"
 steps = Array[PackedStringArray]([PackedStringArray("if", "core_starlight_awake", "lit"), PackedStringArray("say", "-", "-", "flats_pink.1"), PackedStringArray("end"), PackedStringArray("label", "lit"), PackedStringArray("say", "-", "-", "flats_pink.2")])
 
-[sub_resource type="Resource" id="95"]
+[sub_resource type="Resource" id="106"]
 script = ExtResource("2")
 id = "flats_towels"
 on = "look map_shoals_flats towel_post"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "flats_towels.1")])
 
-[sub_resource type="Resource" id="96"]
+[sub_resource type="Resource" id="107"]
 script = ExtResource("2")
 id = "flats_tea"
 on = "look map_shoals_flats tea_table"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "flats_tea.1"), PackedStringArray("say", "ellie", "bright_smile", "flats_tea.2")])
 
-[sub_resource type="Resource" id="97"]
+[sub_resource type="Resource" id="108"]
 script = ExtResource("2")
 id = "flats_swing"
 on = "look map_shoals_flats swing"
 steps = Array[PackedStringArray]([PackedStringArray("if", "core_starlight_awake", "stars"), PackedStringArray("say", "-", "-", "flats_swing.1"), PackedStringArray("end"), PackedStringArray("label", "stars"), PackedStringArray("say", "-", "-", "flats_swing.2"), PackedStringArray("say", "tessa", "huge_grin", "flats_swing.3")])
 
-[sub_resource type="Resource" id="98"]
+[sub_resource type="Resource" id="109"]
 script = ExtResource("2")
 id = "flats_clam"
 on = "look map_shoals_flats giant_clam"
 steps = Array[PackedStringArray]([PackedStringArray("if", "core_starlight_awake", "lit"), PackedStringArray("say", "-", "-", "flats_clam.1"), PackedStringArray("end"), PackedStringArray("label", "lit"), PackedStringArray("say", "-", "-", "flats_clam.2")])
 
-[sub_resource type="Resource" id="99"]
+[sub_resource type="Resource" id="110"]
 script = ExtResource("2")
 id = "flats_egret"
 on = "look map_shoals_flats sleeping_egrets"
 steps = Array[PackedStringArray]([PackedStringArray("call", "flats_egrets_asleep")])
 
-[sub_resource type="Resource" id="100"]
+[sub_resource type="Resource" id="111"]
 script = ExtResource("2")
 id = "flats_egret_2"
 on = "look map_shoals_flats sleeping_egrets_2"
 steps = Array[PackedStringArray]([PackedStringArray("call", "flats_egrets_asleep")])
 
-[sub_resource type="Resource" id="101"]
+[sub_resource type="Resource" id="112"]
 script = ExtResource("2")
 id = "flats_egret_3"
 on = "look map_shoals_flats sleeping_egrets_3"
 steps = Array[PackedStringArray]([PackedStringArray("call", "flats_egrets_asleep")])
 
-[sub_resource type="Resource" id="102"]
+[sub_resource type="Resource" id="113"]
 script = ExtResource("2")
 id = "flats_egrets_asleep"
 on = "call"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "flats_egrets_asleep.1")])
 
-[sub_resource type="Resource" id="103"]
+[sub_resource type="Resource" id="114"]
 script = ExtResource("2")
 id = "flats_egret_awake"
 on = "look map_shoals_flats sleeping_egrets_awake"
 steps = Array[PackedStringArray]([PackedStringArray("call", "flats_egrets_awake")])
 
-[sub_resource type="Resource" id="104"]
+[sub_resource type="Resource" id="115"]
 script = ExtResource("2")
 id = "flats_egret_2_awake"
 on = "look map_shoals_flats sleeping_egrets_2_awake"
 steps = Array[PackedStringArray]([PackedStringArray("call", "flats_egrets_awake")])
 
-[sub_resource type="Resource" id="105"]
+[sub_resource type="Resource" id="116"]
 script = ExtResource("2")
 id = "flats_egret_3_awake"
 on = "look map_shoals_flats sleeping_egrets_3_awake"
 steps = Array[PackedStringArray]([PackedStringArray("call", "flats_egrets_awake")])
 
-[sub_resource type="Resource" id="106"]
+[sub_resource type="Resource" id="117"]
 script = ExtResource("2")
 id = "flats_egrets_awake"
 on = "call"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "flats_egrets_awake.1")])
 
-[sub_resource type="Resource" id="107"]
+[sub_resource type="Resource" id="118"]
 script = ExtResource("2")
 id = "flats_stranded"
 on = "look map_shoals_flats stranded_raft"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "flats_stranded.1")])
 
-[sub_resource type="Resource" id="108"]
+[sub_resource type="Resource" id="119"]
 script = ExtResource("2")
 id = "flats_starfish"
 on = "look map_shoals_flats starfish_sign"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "flats_starfish.1"), PackedStringArray("say", "jen", "focused", "flats_starfish.2")])
 
-[sub_resource type="Resource" id="109"]
+[sub_resource type="Resource" id="120"]
 script = ExtResource("2")
 id = "flats_lost"
 on = "look map_shoals_flats lost_lantern"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "-", "-", "flats_lost.1"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "flats_lost.2")])
 
-[sub_resource type="Resource" id="110"]
+[sub_resource type="Resource" id="121"]
 script = ExtResource("2")
 id = "flats_moon"
 on = "look map_shoals_flats moon_in_the_water"
 steps = Array[PackedStringArray]([PackedStringArray("say", "champ", "head_tilt", "flats_moon.1")])
 
-[sub_resource type="Resource" id="111"]
+[sub_resource type="Resource" id="122"]
 script = ExtResource("2")
 id = "flats_tower"
 on = "look map_shoals_flats tower_in_the_water"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "flats_tower.1")])
 
-[sub_resource type="Resource" id="112"]
+[sub_resource type="Resource" id="123"]
 script = ExtResource("2")
 id = "flats_sand"
 on = "look map_shoals_flats grotto_sand"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "flats_sand.1")])
 
-[sub_resource type="Resource" id="113"]
+[sub_resource type="Resource" id="124"]
 script = ExtResource("2")
 id = "flats_driftwood"
 on = "look map_shoals_flats driftwood"
 steps = Array[PackedStringArray]([PackedStringArray("say", "sophie", "calm", "flats_driftwood.1")])
 
-[sub_resource type="Resource" id="114"]
+[sub_resource type="Resource" id="125"]
 script = ExtResource("2")
 id = "flats_floats"
 on = "look map_shoals_flats floats"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "flats_floats.1")])
 
-[sub_resource type="Resource" id="115"]
+[sub_resource type="Resource" id="126"]
 script = ExtResource("2")
 id = "flats_floats_2"
 on = "look map_shoals_flats floats_2"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "flats_floats_2.1")])
 
-[sub_resource type="Resource" id="116"]
+[sub_resource type="Resource" id="127"]
 script = ExtResource("2")
 id = "towers_hut"
 on = "look map_shoals_towers riggers_hut"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "towers_hut.1")])
 
-[sub_resource type="Resource" id="117"]
+[sub_resource type="Resource" id="128"]
 script = ExtResource("2")
 id = "towers_towels"
 on = "look map_shoals_towers towel_post"
 steps = Array[PackedStringArray]([PackedStringArray("call", "towers_towel")])
 
-[sub_resource type="Resource" id="118"]
+[sub_resource type="Resource" id="129"]
 script = ExtResource("2")
 id = "towers_towels_2"
 on = "look map_shoals_towers towel_post_2"
 steps = Array[PackedStringArray]([PackedStringArray("call", "towers_towel")])
 
-[sub_resource type="Resource" id="119"]
+[sub_resource type="Resource" id="130"]
 script = ExtResource("2")
 id = "towers_towel"
 on = "call"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "towers_towel.1")])
 
-[sub_resource type="Resource" id="120"]
+[sub_resource type="Resource" id="131"]
 script = ExtResource("2")
 id = "towers_hammock"
 on = "look map_shoals_towers hammock"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "towers_hammock.1")])
 
-[sub_resource type="Resource" id="121"]
+[sub_resource type="Resource" id="132"]
 script = ExtResource("2")
 id = "towers_ropes"
 on = "look map_shoals_towers rope_coils"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "towers_ropes.1")])
 
-[sub_resource type="Resource" id="122"]
+[sub_resource type="Resource" id="133"]
 script = ExtResource("2")
 id = "towers_tags"
 on = "look map_shoals_towers tag_board"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "towers_tags.1")])
 
-[sub_resource type="Resource" id="123"]
+[sub_resource type="Resource" id="134"]
 script = ExtResource("2")
 id = "towers_lamp"
 on = "look map_shoals_towers fallen_lamp"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "towers_lamp.1")])
 
-[sub_resource type="Resource" id="124"]
+[sub_resource type="Resource" id="135"]
 script = ExtResource("2")
 id = "towers_view_first"
 on = "look map_shoals_towers view_from_first"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "towers_view_first.1"), PackedStringArray("say", "levi", "speechless", "towers_view_first.2")])
 
-[sub_resource type="Resource" id="125"]
+[sub_resource type="Resource" id="136"]
 script = ExtResource("2")
 id = "towers_view_third"
 on = "look map_shoals_towers view_from_third"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "towers_view_third.1")])
 
-[sub_resource type="Resource" id="126"]
+[sub_resource type="Resource" id="137"]
 script = ExtResource("2")
 id = "towers_top"
 on = "look map_shoals_towers fourth_tower_top"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "towers_top.1"), PackedStringArray("say", "tessa", "proud", "towers_top.2")])
 
-[sub_resource type="Resource" id="127"]
+[sub_resource type="Resource" id="138"]
 script = ExtResource("2")
 id = "towers_nest"
 on = "look map_shoals_towers gull_nest"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "towers_nest.1")])
 
-[sub_resource type="Resource" id="128"]
+[sub_resource type="Resource" id="139"]
 script = ExtResource("2")
 id = "grotto_window"
 on = "look map_glass_grotto sea_window"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "grotto_window.1")])
 
-[sub_resource type="Resource" id="129"]
+[sub_resource type="Resource" id="140"]
 script = ExtResource("2")
 id = "grotto_roof"
 on = "look map_glass_grotto hole_in_the_roof"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "grotto_roof.1")])
 
-[sub_resource type="Resource" id="130"]
+[sub_resource type="Resource" id="141"]
 script = ExtResource("2")
 id = "grotto_giant"
 on = "look map_glass_grotto giant_bottle"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "grotto_giant.1")])
 
-[sub_resource type="Resource" id="131"]
+[sub_resource type="Resource" id="142"]
 script = ExtResource("2")
 id = "grotto_letters"
 on = "look map_glass_grotto letter_line"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "grotto_letters.1"), PackedStringArray("say", "kate", "thoughtful", "grotto_letters.2")])
 
-[sub_resource type="Resource" id="132"]
+[sub_resource type="Resource" id="143"]
 script = ExtResource("2")
 id = "grotto_organ"
 on = "look map_glass_grotto bottle_organ"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "grotto_organ.1")])
 
-[sub_resource type="Resource" id="133"]
+[sub_resource type="Resource" id="144"]
 script = ExtResource("2")
 id = "grotto_ship"
 on = "look map_glass_grotto ship_bottle"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "grotto_ship.1"), PackedStringArray("say", "levi", "big_grin", "grotto_ship.2")])
 
-[sub_resource type="Resource" id="134"]
+[sub_resource type="Resource" id="145"]
 script = ExtResource("2")
 id = "shelf_air"
 on = "look map_prism_shelf air_pocket"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:air_pocket", "again"), PackedStringArray("use", "air_pocket"), PackedStringArray("say", "-", "-", "shelf_air.1"), PackedStringArray("say", "ellie", "joyful_tears", "shelf_air.2"), PackedStringArray("end"), PackedStringArray("label", "again"), PackedStringArray("say", "-", "-", "shelf_air.3")])
 
-[sub_resource type="Resource" id="135"]
+[sub_resource type="Resource" id="146"]
 script = ExtResource("2")
 id = "shelf_clam"
 on = "look map_prism_shelf clam"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "shelf_clam.1")])
 
-[sub_resource type="Resource" id="136"]
+[sub_resource type="Resource" id="147"]
 script = ExtResource("2")
 id = "shelf_anemone"
 on = "look map_prism_shelf anemone_home"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "shelf_anemone.1")])
 
-[sub_resource type="Resource" id="137"]
+[sub_resource type="Resource" id="148"]
 script = ExtResource("2")
 id = "shelf_star"
 on = "look map_prism_shelf star_meeting"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "shelf_star.1")])
 
-[sub_resource type="Resource" id="138"]
+[sub_resource type="Resource" id="149"]
 script = ExtResource("2")
 id = "shelf_urn"
 on = "look map_prism_shelf old_urn"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "shelf_urn.1")])
 
-[sub_resource type="Resource" id="139"]
+[sub_resource type="Resource" id="150"]
 script = ExtResource("2")
 id = "shelf_drop"
 on = "look map_prism_shelf drop_off"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "shelf_drop.1")])
 
-[sub_resource type="Resource" id="140"]
+[sub_resource type="Resource" id="151"]
 script = ExtResource("2")
 id = "wall_flower"
 on = "look map_prism_wall flower"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "wall_flower.1")])
 
-[sub_resource type="Resource" id="141"]
+[sub_resource type="Resource" id="152"]
 script = ExtResource("2")
 id = "wall_chart"
 on = "look map_prism_wall star_chart"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "wall_chart.1")])
 
-[sub_resource type="Resource" id="142"]
+[sub_resource type="Resource" id="153"]
 script = ExtResource("2")
 id = "wall_octopus"
 on = "look map_prism_wall octopus"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:hall_gate", "open"), PackedStringArray("say", "-", "-", "wall_octopus.1"), PackedStringArray("end"), PackedStringArray("label", "open"), PackedStringArray("say", "-", "-", "wall_octopus.2")])
 
-[sub_resource type="Resource" id="143"]
+[sub_resource type="Resource" id="154"]
 script = ExtResource("2")
 id = "wall_shaft"
 on = "look map_prism_wall shaft_edge"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "wall_shaft.1")])
 
-[sub_resource type="Resource" id="144"]
+[sub_resource type="Resource" id="155"]
 script = ExtResource("2")
 id = "wall_steps"
 on = "look map_prism_wall gate_steps"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "wall_steps.1")])
 
-[sub_resource type="Resource" id="145"]
+[sub_resource type="Resource" id="156"]
 script = ExtResource("2")
 id = "hall_seats"
 on = "look map_prism_hall stone_seats"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:seats_read", "again"), PackedStringArray("use", "seats_read"), PackedStringArray("say", "-", "-", "hall_seats.1"), PackedStringArray("if", "bench:kate", "again"), PackedStringArray("say", "kate", "neutral", "hall_seats.2"), PackedStringArray("end"), PackedStringArray("label", "again"), PackedStringArray("say", "-", "-", "hall_seats.3")])
 
-[sub_resource type="Resource" id="146"]
+[sub_resource type="Resource" id="157"]
 script = ExtResource("2")
 id = "hall_seats_east"
 on = "look map_prism_hall stone_seats_east"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "hall_seats_east.1")])
 
-[sub_resource type="Resource" id="147"]
+[sub_resource type="Resource" id="158"]
 script = ExtResource("2")
 id = "hall_empty_seat"
 on = "look map_prism_hall empty_seat"
 condition = "!used:empty_seat"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "hall_empty_seat.1"), PackedStringArray("if", "bench:jen", "quiet"), PackedStringArray("say", "jen", "neutral", "hall_empty_seat.2"), PackedStringArray("label", "quiet"), PackedStringArray("wait", "0.6"), PackedStringArray("ask", "ellie", "neutral", "hall_empty_seat.3"), PackedStringArray("option", "ask", "hall_empty_seat.4"), PackedStringArray("option", "leave", "hall_empty_seat.5"), PackedStringArray("label", "leave"), PackedStringArray("end"), PackedStringArray("label", "ask"), PackedStringArray("say", "ellie", "neutral", "hall_empty_seat.6"), PackedStringArray("wait", "1.4"), PackedStringArray("say", "-", "-", "hall_empty_seat.7"), PackedStringArray("sound", "stone_lift"), PackedStringArray("fade", "out", "0.3"), PackedStringArray("use", "empty_seat"), PackedStringArray("fade", "in", "0.5"), PackedStringArray("say", "ellie", "bright_smile", "hall_empty_seat.8")])
 
-[sub_resource type="Resource" id="148"]
+[sub_resource type="Resource" id="159"]
 script = ExtResource("2")
 id = "hall_empty_seat_moved"
 on = "look map_prism_hall empty_seat_moved"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "hall_empty_seat_moved.1")])
 
-[sub_resource type="Resource" id="149"]
+[sub_resource type="Resource" id="160"]
 script = ExtResource("2")
 id = "hall_boats"
 on = "look map_prism_hall carved_boats"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "hall_boats.1")])
 
-[sub_resource type="Resource" id="150"]
+[sub_resource type="Resource" id="161"]
 script = ExtResource("2")
 id = "hall_beam"
 on = "look map_prism_hall carved_beam"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "hall_beam.1")])
 
-[sub_resource type="Resource" id="151"]
+[sub_resource type="Resource" id="162"]
 script = ExtResource("2")
 id = "hall_roof"
 on = "look map_prism_hall mosaic_roof"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "hall_roof.1")])
 
-[sub_resource type="Resource" id="152"]
+[sub_resource type="Resource" id="163"]
 script = ExtResource("2")
 id = "hall_hand"
 on = "look map_prism_hall mosaic_hand"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "hall_hand.1")])
 
-[sub_resource type="Resource" id="153"]
+[sub_resource type="Resource" id="164"]
 script = ExtResource("2")
 id = "hall_wave"
 on = "look map_prism_hall mosaic_wave"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "hall_wave.1")])
 
-[sub_resource type="Resource" id="154"]
+[sub_resource type="Resource" id="165"]
 script = ExtResource("2")
 id = "hall_glass"
 on = "look map_prism_hall west_glass"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "hall_glass.1")])
 
-[sub_resource type="Resource" id="155"]
+[sub_resource type="Resource" id="166"]
 script = ExtResource("2")
 id = "well_mark"
 on = "look map_prism_well siphon_mark"
 steps = Array[PackedStringArray]([PackedStringArray("if", "core_starlight_awake", "loose"), PackedStringArray("say", "-", "-", "well_mark.1"), PackedStringArray("end"), PackedStringArray("label", "loose"), PackedStringArray("say", "-", "-", "well_mark.2")])
 
-[sub_resource type="Resource" id="156"]
+[sub_resource type="Resource" id="167"]
 script = ExtResource("2")
 id = "well_well"
 on = "look map_prism_well tide_well"
 steps = Array[PackedStringArray]([PackedStringArray("if", "core_starlight_awake", "awake"), PackedStringArray("say", "-", "-", "well_well.1"), PackedStringArray("end"), PackedStringArray("label", "awake"), PackedStringArray("say", "-", "-", "well_well.2")])
 
-[sub_resource type="Resource" id="157"]
+[sub_resource type="Resource" id="168"]
 script = ExtResource("2")
 id = "well_rings"
 on = "look map_prism_well three_rings"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "well_rings.1")])
 
-[sub_resource type="Resource" id="158"]
+[sub_resource type="Resource" id="169"]
 script = ExtResource("2")
 id = "well_pane"
 on = "look map_prism_well mended_pane"
 steps = Array[PackedStringArray]([PackedStringArray("if", "core_starlight_awake", "hole"), PackedStringArray("say", "-", "-", "well_pane.1"), PackedStringArray("end"), PackedStringArray("label", "hole"), PackedStringArray("say", "-", "-", "well_pane.2")])
 
-[sub_resource type="Resource" id="159"]
+[sub_resource type="Resource" id="170"]
 script = ExtResource("2")
 id = "well_dark"
 on = "look map_prism_well dark_water"
 steps = Array[PackedStringArray]([PackedStringArray("if", "core_starlight_awake", "light"), PackedStringArray("say", "-", "-", "well_dark.1"), PackedStringArray("end"), PackedStringArray("label", "light"), PackedStringArray("say", "-", "-", "well_dark.2")])
 
-[sub_resource type="Resource" id="160"]
+[sub_resource type="Resource" id="171"]
 script = ExtResource("2")
 id = "well_tunnel"
 on = "look map_prism_well tunnel_glass"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "well_tunnel.1")])
 
-[sub_resource type="Resource" id="161"]
+[sub_resource type="Resource" id="172"]
 script = ExtResource("2")
 id = "lantern_names_wall"
 on = "look map_lantern_house names_wall"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:names_wall_seen", "again"), PackedStringArray("use", "names_wall_seen"), PackedStringArray("say", "-", "-", "lantern_names_wall.1"), PackedStringArray("say", "ellie", "neutral", "lantern_names_wall.2"), PackedStringArray("end"), PackedStringArray("label", "again"), PackedStringArray("say", "-", "-", "lantern_names_wall.3")])
 
-[sub_resource type="Resource" id="162"]
+[sub_resource type="Resource" id="173"]
 script = ExtResource("2")
 id = "lantern_old_label"
 on = "look map_lantern_house old_label"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_old_label.1")])
 
-[sub_resource type="Resource" id="163"]
+[sub_resource type="Resource" id="174"]
 script = ExtResource("2")
 id = "lantern_stern_window"
 on = "look map_lantern_house stern_window"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("if", "starry", "night"), PackedStringArray("say", "-", "-", "lantern_stern_window.1"), PackedStringArray("end"), PackedStringArray("label", "night"), PackedStringArray("say", "-", "-", "lantern_stern_window.2"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "lantern_stern_window.3")])
 
-[sub_resource type="Resource" id="164"]
+[sub_resource type="Resource" id="175"]
 script = ExtResource("2")
 id = "lantern_blank"
 on = "look map_lantern_house blank_one"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_blank.1")])
 
-[sub_resource type="Resource" id="165"]
+[sub_resource type="Resource" id="176"]
 script = ExtResource("2")
 id = "lantern_kept"
 on = "look map_lantern_house kept_lantern"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_kept.1"), PackedStringArray("if", "used:kept_lantern_seen", "again"), PackedStringArray("use", "kept_lantern_seen"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "tessa", "neutral", "lantern_kept.2"), PackedStringArray("label", "again")])
 
-[sub_resource type="Resource" id="166"]
+[sub_resource type="Resource" id="177"]
 script = ExtResource("2")
 id = "lantern_table_before"
 on = "look map_lantern_house name_table"
 condition = "!core_starlight_lent"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_table_before.1")])
 
-[sub_resource type="Resource" id="167"]
+[sub_resource type="Resource" id="178"]
 script = ExtResource("2")
 id = "lantern_table_after"
 on = "look map_lantern_house name_table"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_table_after.1")])
 
-[sub_resource type="Resource" id="168"]
+[sub_resource type="Resource" id="179"]
 script = ExtResource("2")
 id = "lantern_bamboo"
 on = "look map_lantern_house bamboo"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_bamboo.1")])
 
-[sub_resource type="Resource" id="169"]
+[sub_resource type="Resource" id="180"]
 script = ExtResource("2")
 id = "lantern_frames"
 on = "look map_lantern_house frames"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_frames.1")])
 
-[sub_resource type="Resource" id="170"]
+[sub_resource type="Resource" id="181"]
 script = ExtResource("2")
 id = "lantern_kettle"
 on = "look map_lantern_house kettle_stove"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_kettle.1")])
 
-[sub_resource type="Resource" id="171"]
+[sub_resource type="Resource" id="182"]
 script = ExtResource("2")
 id = "lantern_silly"
 on = "look map_lantern_house silly_lanterns"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_silly.1"), PackedStringArray("say", "isaura", "-", "lantern_silly.2")])
 
-[sub_resource type="Resource" id="172"]
+[sub_resource type="Resource" id="183"]
 script = ExtResource("2")
 id = "lantern_tern"
 on = "look map_lantern_house tern_nest"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_tern.1")])
 
-[sub_resource type="Resource" id="173"]
+[sub_resource type="Resource" id="184"]
 script = ExtResource("2")
 id = "lantern_paper"
 on = "look map_lantern_house paper_rack"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_paper.1")])
 
-[sub_resource type="Resource" id="174"]
+[sub_resource type="Resource" id="185"]
 script = ExtResource("2")
 id = "lantern_drying"
 on = "look map_lantern_house drying_paper"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_drying.1")])
 
-[sub_resource type="Resource" id="175"]
+[sub_resource type="Resource" id="186"]
 script = ExtResource("2")
 id = "lantern_rolls"
 on = "look map_lantern_house paper_rolls"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_rolls.1")])
 
-[sub_resource type="Resource" id="176"]
+[sub_resource type="Resource" id="187"]
 script = ExtResource("2")
 id = "lantern_folded"
 on = "look map_lantern_house folded_lanterns"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "lantern_folded.1")])
 
-[sub_resource type="Resource" id="177"]
+[sub_resource type="Resource" id="188"]
 script = ExtResource("2")
 id = "mooring_keys"
 on = "look map_raft_inn key_rack"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "mooring_keys.1")])
 
-[sub_resource type="Resource" id="178"]
+[sub_resource type="Resource" id="189"]
 script = ExtResource("2")
 id = "mooring_timetable"
 on = "look map_raft_inn timetable"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "mooring_timetable.1")])
 
-[sub_resource type="Resource" id="179"]
+[sub_resource type="Resource" id="190"]
 script = ExtResource("2")
 id = "mooring_name"
 on = "look map_raft_inn name_board"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "mooring_name.1")])
 
-[sub_resource type="Resource" id="180"]
+[sub_resource type="Resource" id="191"]
 script = ExtResource("2")
 id = "mooring_window"
 on = "look map_raft_inn ferry_window"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "-", "-", "mooring_window.1"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "mooring_window.2")])
 
-[sub_resource type="Resource" id="181"]
+[sub_resource type="Resource" id="192"]
 script = ExtResource("2")
 id = "mooring_book"
 on = "look map_raft_inn guest_book"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "mooring_book.1")])
 
-[sub_resource type="Resource" id="182"]
+[sub_resource type="Resource" id="193"]
 script = ExtResource("2")
 id = "mooring_rules"
 on = "look map_raft_inn rules_board"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "mooring_rules.1"), PackedStringArray("say", "-", "-", "mooring_rules.2")])
 
-[sub_resource type="Resource" id="183"]
+[sub_resource type="Resource" id="194"]
 script = ExtResource("2")
 id = "mooring_rice"
 on = "look map_raft_inn burned_rice"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:rice_seen", "again"), PackedStringArray("use", "rice_seen"), PackedStringArray("say", "npc_tomkin", "-", "mooring_rice.1"), PackedStringArray("say", "caelen", "gentle_smile", "mooring_rice.2"), PackedStringArray("say", "npc_tomkin", "-", "mooring_rice.3"), PackedStringArray("end"), PackedStringArray("label", "again"), PackedStringArray("say", "-", "-", "mooring_rice.4")])
 
-[sub_resource type="Resource" id="184"]
+[sub_resource type="Resource" id="195"]
 script = ExtResource("2")
 id = "mooring_beds"
 on = "look map_raft_inn bed_1"
 steps = Array[PackedStringArray]([PackedStringArray("call", "mooring_bed")])
 
-[sub_resource type="Resource" id="185"]
+[sub_resource type="Resource" id="196"]
 script = ExtResource("2")
 id = "mooring_beds_2"
 on = "look map_raft_inn bed_2"
 steps = Array[PackedStringArray]([PackedStringArray("call", "mooring_bed")])
 
-[sub_resource type="Resource" id="186"]
+[sub_resource type="Resource" id="197"]
 script = ExtResource("2")
 id = "mooring_beds_3"
 on = "look map_raft_inn bed_3"
 steps = Array[PackedStringArray]([PackedStringArray("call", "mooring_bed")])
 
-[sub_resource type="Resource" id="187"]
+[sub_resource type="Resource" id="198"]
 script = ExtResource("2")
 id = "mooring_bed"
 on = "call"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "mooring_bed.1")])
 
-[sub_resource type="Resource" id="188"]
+[sub_resource type="Resource" id="199"]
 script = ExtResource("2")
 id = "mooring_sleeper"
 on = "look map_raft_inn sleeper"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "mooring_sleeper.1")])
 
-[sub_resource type="Resource" id="189"]
+[sub_resource type="Resource" id="200"]
 script = ExtResource("2")
 id = "mooring_bags"
 on = "look map_raft_inn sea_bags"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "mooring_bags.1")])
 
-[sub_resource type="Resource" id="190"]
+[sub_resource type="Resource" id="201"]
 script = ExtResource("2")
 id = "mooring_bench"
 on = "look map_raft_inn ferry_bench"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "mooring_bench.1")])
 
-[sub_resource type="Resource" id="191"]
+[sub_resource type="Resource" id="202"]
 script = ExtResource("2")
 id = "mooring_telegraph"
 on = "look map_raft_inn telegraph"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "mooring_telegraph.1")])
 
-[sub_resource type="Resource" id="192"]
+[sub_resource type="Resource" id="203"]
 script = ExtResource("2")
 id = "mooring_bucket"
 on = "look map_raft_inn bucket"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "mooring_bucket.1")])
 
-[sub_resource type="Resource" id="193"]
+[sub_resource type="Resource" id="204"]
 script = ExtResource("2")
 id = "market_mast"
 on = "look map_tide_market mast"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "market_mast.1")])
 
-[sub_resource type="Resource" id="194"]
+[sub_resource type="Resource" id="205"]
 script = ExtResource("2")
 id = "market_helmets"
 on = "look map_tide_market helmets"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "market_helmets.1")])
 
-[sub_resource type="Resource" id="195"]
+[sub_resource type="Resource" id="206"]
 script = ExtResource("2")
 id = "market_tally"
 on = "look map_tide_market tally_board"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:arm_wrestled", "lost"), PackedStringArray("say", "-", "-", "market_tally.1"), PackedStringArray("end"), PackedStringArray("label", "lost"), PackedStringArray("say", "-", "-", "market_tally.2"), PackedStringArray("say", "levi", "sincere", "market_tally.3")])
 
-[sub_resource type="Resource" id="196"]
+[sub_resource type="Resource" id="207"]
 script = ExtResource("2")
 id = "market_sunguard"
 on = "look map_tide_market sunguard"
 steps = Array[PackedStringArray]([PackedStringArray("say", "caelen", "neutral", "market_sunguard.1")])
 
-[sub_resource type="Resource" id="197"]
+[sub_resource type="Resource" id="208"]
 script = ExtResource("2")
 id = "market_plate"
 on = "look map_tide_market lagoon_plate"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "market_plate.1")])
 
-[sub_resource type="Resource" id="198"]
+[sub_resource type="Resource" id="209"]
 script = ExtResource("2")
 id = "market_pearlweave"
 on = "look map_tide_market pearlweave"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "market_pearlweave.1")])
 
-[sub_resource type="Resource" id="199"]
+[sub_resource type="Resource" id="210"]
 script = ExtResource("2")
 id = "market_clam"
 on = "look map_tide_market giant_clam"
 steps = Array[PackedStringArray]([PackedStringArray("say", "kate", "thoughtful", "market_clam.1")])
 
-[sub_resource type="Resource" id="200"]
+[sub_resource type="Resource" id="211"]
 script = ExtResource("2")
 id = "market_scale"
 on = "look map_tide_market market_scale"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "market_scale.1")])
 
-[sub_resource type="Resource" id="201"]
+[sub_resource type="Resource" id="212"]
 script = ExtResource("2")
 id = "market_baskets"
 on = "look map_tide_market baskets"
 steps = Array[PackedStringArray]([PackedStringArray("say", "sophie", "big_grin", "market_baskets.1")])
 
-[sub_resource type="Resource" id="202"]
+[sub_resource type="Resource" id="213"]
 script = ExtResource("2")
 id = "market_melons"
 on = "look map_tide_market melons"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "market_melons.1"), PackedStringArray("say", "ellie", "joyful_tears", "market_melons.2")])
 
-[sub_resource type="Resource" id="203"]
+[sub_resource type="Resource" id="214"]
 script = ExtResource("2")
 id = "market_fish"
 on = "look map_tide_market dried_fish"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "market_fish.1")])
 
-[sub_resource type="Resource" id="204"]
+[sub_resource type="Resource" id="215"]
 script = ExtResource("2")
 id = "market_bowls"
 on = "look map_tide_market bowls"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "market_bowls.1")])
 
-[sub_resource type="Resource" id="205"]
+[sub_resource type="Resource" id="216"]
 script = ExtResource("2")
 id = "market_floats"
 on = "look map_tide_market net_floats"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "market_floats.1")])
 
-[sub_resource type="Resource" id="206"]
+[sub_resource type="Resource" id="217"]
 script = ExtResource("2")
 id = "loft_knots"
 on = "look map_riggers_loft knot_wall"
 steps = Array[PackedStringArray]([PackedStringArray("if", "quest:sq_zip_line_showdown>=5", "tessa"), PackedStringArray("say", "-", "-", "loft_knots.1"), PackedStringArray("end"), PackedStringArray("label", "tessa"), PackedStringArray("say", "-", "-", "loft_knots.2")])
 
-[sub_resource type="Resource" id="207"]
+[sub_resource type="Resource" id="218"]
 script = ExtResource("2")
 id = "loft_drawers"
 on = "look map_riggers_loft tag_drawers"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "loft_drawers.1"), PackedStringArray("say", "jen", "tender", "loft_drawers.2")])
 
-[sub_resource type="Resource" id="208"]
+[sub_resource type="Resource" id="219"]
 script = ExtResource("2")
 id = "loft_window"
 on = "look map_riggers_loft sky_window"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "-", "-", "loft_window.1"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "loft_window.2")])
 
-[sub_resource type="Resource" id="209"]
+[sub_resource type="Resource" id="220"]
 script = ExtResource("2")
 id = "loft_pulleys"
 on = "look map_riggers_loft pulleys"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "loft_pulleys.1")])
 
-[sub_resource type="Resource" id="210"]
+[sub_resource type="Resource" id="221"]
 script = ExtResource("2")
 id = "loft_hatch"
 on = "look map_riggers_loft floor_hatch"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:hatch_looked", "again"), PackedStringArray("use", "hatch_looked"), PackedStringArray("say", "levi", "speechless", "loft_hatch.1"), PackedStringArray("say", "tessa", "huge_grin", "loft_hatch.2"), PackedStringArray("end"), PackedStringArray("label", "again"), PackedStringArray("say", "-", "-", "loft_hatch.3")])
 
-[sub_resource type="Resource" id="211"]
+[sub_resource type="Resource" id="222"]
 script = ExtResource("2")
 id = "loft_spare"
 on = "look map_riggers_loft spare_pulleys"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "loft_spare.1")])
 
-[sub_resource type="Resource" id="212"]
+[sub_resource type="Resource" id="223"]
 script = ExtResource("2")
 id = "loft_drums"
 on = "look map_riggers_loft rope_drums"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "loft_drums.1")])
 
-[sub_resource type="Resource" id="213"]
+[sub_resource type="Resource" id="224"]
 script = ExtResource("2")
 id = "loft_test"
 on = "look map_riggers_loft test_line"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "loft_test.1")])
 
-[sub_resource type="Resource" id="214"]
+[sub_resource type="Resource" id="225"]
 script = ExtResource("2")
 id = "loft_coils"
 on = "look map_riggers_loft rope_coils"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "loft_coils.1")])
 
-[sub_resource type="Resource" id="215"]
+[sub_resource type="Resource" id="226"]
 script = ExtResource("2")
 id = "loft_tools"
 on = "look map_riggers_loft tool_board"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "loft_tools.1")])
 
-[sub_resource type="Resource" id="216"]
+[sub_resource type="Resource" id="227"]
 script = ExtResource("2")
 id = "loft_dummy"
 on = "look map_riggers_loft dog_dummy"
 steps = Array[PackedStringArray]([PackedStringArray("say", "champ", "head_tilt", "loft_dummy.1")])
 
-[sub_resource type="Resource" id="217"]
+[sub_resource type="Resource" id="228"]
 script = ExtResource("2")
 id = "loft_gloves"
 on = "look map_riggers_loft glove_stand"
 steps = Array[PackedStringArray]([PackedStringArray("say", "sophie", "calm", "loft_gloves.1")])
 
-[sub_resource type="Resource" id="218"]
+[sub_resource type="Resource" id="229"]
 script = ExtResource("2")
 id = "loft_bell"
 on = "look map_riggers_loft bell_cushion"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "loft_bell.1")])
 
-[sub_resource type="Resource" id="219"]
+[sub_resource type="Resource" id="230"]
 script = ExtResource("2")
 id = "skein_hammocks"
 on = "look map_skein hammocks"
 steps = Array[PackedStringArray]([PackedStringArray("ask", "-", "-", "skein_hammocks.1"), PackedStringArray("option", "rest", "skein_hammocks.2"), PackedStringArray("option", "on", "skein_hammocks.3"), PackedStringArray("label", "on"), PackedStringArray("end"), PackedStringArray("label", "rest"), PackedStringArray("fade", "out", "0.6"), PackedStringArray("sound", "crickets"), PackedStringArray("rest", "80"), PackedStringArray("wait", "0.8"), PackedStringArray("fade", "in", "0.8"), PackedStringArray("say", "-", "-", "skein_hammocks.4")])
 
-[sub_resource type="Resource" id="220"]
+[sub_resource type="Resource" id="231"]
 script = ExtResource("2")
 id = "skein_board"
 on = "look map_skein kip_times"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:kip_race", "met"), PackedStringArray("say", "-", "-", "skein_board.1"), PackedStringArray("end"), PackedStringArray("label", "met"), PackedStringArray("say", "-", "-", "skein_board.2")])
 
-[sub_resource type="Resource" id="221"]
+[sub_resource type="Resource" id="232"]
 script = ExtResource("2")
 id = "skein_telescope"
 on = "look map_skein telescope"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "-", "-", "skein_telescope.1"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "skein_telescope.2")])
 
-[sub_resource type="Resource" id="222"]
+[sub_resource type="Resource" id="233"]
 script = ExtResource("2")
 id = "skein_kite"
 on = "look map_skein kite_1"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_kite.1")])
 
-[sub_resource type="Resource" id="223"]
+[sub_resource type="Resource" id="234"]
 script = ExtResource("2")
 id = "skein_washing"
 on = "look map_skein washing"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_washing.1")])
 
-[sub_resource type="Resource" id="224"]
+[sub_resource type="Resource" id="235"]
 script = ExtResource("2")
 id = "skein_shells"
 on = "look map_skein pearl_heap"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_shells.1")])
 
-[sub_resource type="Resource" id="225"]
+[sub_resource type="Resource" id="236"]
 script = ExtResource("2")
 id = "skein_net"
 on = "look map_skein drying_net"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_net.1")])
 
-[sub_resource type="Resource" id="226"]
+[sub_resource type="Resource" id="237"]
 script = ExtResource("2")
 id = "skein_reel"
 on = "look map_skein big_reel"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_reel.1")])
 
-[sub_resource type="Resource" id="227"]
+[sub_resource type="Resource" id="238"]
 script = ExtResource("2")
 id = "skein_pot"
 on = "look map_skein supper_pot"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_pot.1")])
 
-[sub_resource type="Resource" id="228"]
+[sub_resource type="Resource" id="239"]
 script = ExtResource("2")
 id = "skein_table"
 on = "look map_skein long_table"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:zip_lanterns", "home"), PackedStringArray("say", "-", "-", "skein_table.1"), PackedStringArray("end"), PackedStringArray("label", "home"), PackedStringArray("say", "-", "-", "skein_table.2")])
 
-[sub_resource type="Resource" id="229"]
+[sub_resource type="Resource" id="240"]
 script = ExtResource("2")
 id = "skein_sign"
 on = "look map_skein village_sign"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_sign.1")])
 
-[sub_resource type="Resource" id="230"]
+[sub_resource type="Resource" id="241"]
 script = ExtResource("2")
 id = "skein_barrel"
 on = "look map_skein rain_barrel"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_barrel.1")])
 
-[sub_resource type="Resource" id="231"]
+[sub_resource type="Resource" id="242"]
 script = ExtResource("2")
 id = "skein_bench"
 on = "look map_skein lookout_bench"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "-", "-", "skein_bench.1"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "skein_bench.2")])
 
-[sub_resource type="Resource" id="232"]
+[sub_resource type="Resource" id="243"]
 script = ExtResource("2")
 id = "skein_rail"
 on = "look map_skein south_rail"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_rail.1")])
 
-[sub_resource type="Resource" id="233"]
+[sub_resource type="Resource" id="244"]
 script = ExtResource("2")
 id = "skein_hat"
 on = "look map_skein lost_hat"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_hat.1")])
 
-[sub_resource type="Resource" id="234"]
+[sub_resource type="Resource" id="245"]
 script = ExtResource("2")
 id = "skein_shadow"
 on = "look map_skein village_shadow"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_shadow.1")])
 
-[sub_resource type="Resource" id="235"]
+[sub_resource type="Resource" id="246"]
 script = ExtResource("2")
 id = "skein_stamp"
 on = "look map_skein maker_stamp"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_stamp.1")])
 
-[sub_resource type="Resource" id="236"]
+[sub_resource type="Resource" id="247"]
 script = ExtResource("2")
 id = "skein_sea"
 on = "look map_skein sea_below"
 steps = Array[PackedStringArray]([PackedStringArray("say", "levi", "speechless", "skein_sea.1"), PackedStringArray("say", "jen", "hidden_smile", "skein_sea.2")])
 
-[sub_resource type="Resource" id="237"]
+[sub_resource type="Resource" id="248"]
 script = ExtResource("2")
 id = "skein_garden"
 on = "look map_skein planter_2"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_garden.1")])
 
-[sub_resource type="Resource" id="238"]
+[sub_resource type="Resource" id="249"]
 script = ExtResource("2")
 id = "skein_tools"
 on = "look map_skein tool_rack"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_tools.1")])
 
-[sub_resource type="Resource" id="239"]
+[sub_resource type="Resource" id="250"]
 script = ExtResource("2")
 id = "skein_crate"
 on = "look map_skein lantern_crate"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "skein_crate.1")])
 
-[sub_resource type="Resource" id="240"]
+[sub_resource type="Resource" id="251"]
 script = ExtResource("2")
 id = "relay_running"
 on = "look map_relay_top relay"
 condition = "quest:sq_zip_line_showdown>=3"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "relay_running.1")])
 
-[sub_resource type="Resource" id="241"]
+[sub_resource type="Resource" id="252"]
 script = ExtResource("2")
 id = "relay_dead"
 on = "look map_relay_top relay"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "relay_dead.1")])
 
-[sub_resource type="Resource" id="242"]
+[sub_resource type="Resource" id="253"]
 script = ExtResource("2")
 id = "relay_tag"
 on = "look map_relay_top knot_tag"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "relay_tag.1")])
 
-[sub_resource type="Resource" id="243"]
+[sub_resource type="Resource" id="254"]
 script = ExtResource("2")
 id = "relay_gus_post"
 on = "look map_relay_top gus_post"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "relay_gus_post.1")])
 
-[sub_resource type="Resource" id="244"]
+[sub_resource type="Resource" id="255"]
 script = ExtResource("2")
 id = "relay_pail"
 on = "look map_relay_top lunch_pail"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "relay_pail.1")])
 
-[sub_resource type="Resource" id="245"]
+[sub_resource type="Resource" id="256"]
 script = ExtResource("2")
 id = "relay_windsock"
 on = "look map_relay_top windsock"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "-", "-", "relay_windsock.1"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "relay_windsock.2")])
 
-[sub_resource type="Resource" id="246"]
+[sub_resource type="Resource" id="257"]
 script = ExtResource("2")
 id = "relay_stool"
 on = "look map_relay_top tied_stool"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "relay_stool.1")])
 
-[sub_resource type="Resource" id="247"]
+[sub_resource type="Resource" id="258"]
 script = ExtResource("2")
 id = "relay_view"
 on = "look map_relay_top driftlight_below"
 steps = Array[PackedStringArray]([PackedStringArray("if", "corin_left", "dark"), PackedStringArray("if", "core_starlight_awake", "lit"), PackedStringArray("say", "-", "-", "relay_view.1"), PackedStringArray("end"), PackedStringArray("label", "lit"), PackedStringArray("say", "-", "-", "relay_view.2"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "-", "-", "relay_view.3")])
 
-[sub_resource type="Resource" id="248"]
+[sub_resource type="Resource" id="259"]
 script = ExtResource("2")
 id = "relay_towers"
 on = "look map_relay_top other_towers"
 steps = Array[PackedStringArray]([PackedStringArray("say", "-", "-", "relay_towers.1")])
 
-[sub_resource type="Resource" id="249"]
+[sub_resource type="Resource" id="260"]
 script = ExtResource("2")
 id = "isaura_dark"
 on = "talk isaura"
 condition = "corin_left,!used:isaura_dark"
 steps = Array[PackedStringArray]([PackedStringArray("use", "isaura_dark"), PackedStringArray("say", "isaura", "-", "isaura_dark.1"), PackedStringArray("say", "ellie", "worried", "isaura_dark.2"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "isaura", "-", "isaura_dark.3")])
 
-[sub_resource type="Resource" id="250"]
+[sub_resource type="Resource" id="261"]
 script = ExtResource("2")
 id = "isaura_dark_again"
 on = "talk isaura"
 condition = "corin_left"
 steps = Array[PackedStringArray]([PackedStringArray("say", "isaura", "-", "isaura_dark_again.1")])
 
-[sub_resource type="Resource" id="251"]
+[sub_resource type="Resource" id="262"]
 script = ExtResource("2")
 id = "fitch_festival"
 on = "talk npc_fitch"
 condition = "core_starlight_lent,!corin_left"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_fitch", "-", "fitch_festival.1")])
 
-[sub_resource type="Resource" id="252"]
+[sub_resource type="Resource" id="263"]
 script = ExtResource("2")
 id = "fitch_dark"
 on = "talk npc_fitch"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_fitch", "-", "fitch_dark.1"), PackedStringArray("say", "npc_fitch", "-", "fitch_dark.2")])
 
-[sub_resource type="Resource" id="253"]
+[sub_resource type="Resource" id="264"]
 script = ExtResource("2")
 id = "nan_fading"
 on = "talk npc_nan_pelican"
 condition = "!core_starlight_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_nan_pelican", "-", "nan_fading.1")])
 
-[sub_resource type="Resource" id="254"]
+[sub_resource type="Resource" id="265"]
 script = ExtResource("2")
 id = "quartet_fading"
 on = "talk npc_the_quartet"
 condition = "!core_starlight_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_the_quartet", "-", "quartet_fading.1"), PackedStringArray("say", "npc_the_quartet", "-", "quartet_fading.2")])
 
-[sub_resource type="Resource" id="255"]
+[sub_resource type="Resource" id="266"]
 script = ExtResource("2")
 id = "quartet_festival"
 on = "talk npc_the_quartet"
 condition = "!corin_left"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_the_quartet", "-", "quartet_festival.1")])
 
-[sub_resource type="Resource" id="256"]
+[sub_resource type="Resource" id="267"]
 script = ExtResource("2")
 id = "quartet_dark"
 on = "talk npc_the_quartet"
 condition = "!used:quartet_dark"
 steps = Array[PackedStringArray]([PackedStringArray("use", "quartet_dark"), PackedStringArray("say", "npc_the_quartet", "-", "quartet_dark.1"), PackedStringArray("say", "npc_the_quartet", "-", "quartet_dark.2")])
 
-[sub_resource type="Resource" id="257"]
+[sub_resource type="Resource" id="268"]
 script = ExtResource("2")
 id = "quartet_dark_again"
 on = "talk npc_the_quartet"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_the_quartet", "-", "quartet_dark_again.1")])
 
-[sub_resource type="Resource" id="258"]
+[sub_resource type="Resource" id="269"]
 script = ExtResource("2")
 id = "raft_quiet"
 on = "talk villager_t-5"
 condition = "!core_starlight_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_t-5", "-", "raft_quiet.1"), PackedStringArray("say", "-", "-", "raft_quiet.2")])
 
-[sub_resource type="Resource" id="259"]
+[sub_resource type="Resource" id="270"]
 script = ExtResource("2")
 id = "raft_folk_fading"
 on = "talk villager_t"
 condition = "!core_starlight_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_t", "-", "raft_folk_fading.1")])
 
-[sub_resource type="Resource" id="260"]
+[sub_resource type="Resource" id="271"]
 script = ExtResource("2")
 id = "raft_folk_festival"
 on = "talk villager_t"
 condition = "!corin_left"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_t", "-", "raft_folk_festival.1")])
 
-[sub_resource type="Resource" id="261"]
+[sub_resource type="Resource" id="272"]
 script = ExtResource("2")
 id = "raft_folk_dark"
 on = "talk villager_t"
 condition = "!used:edda_said"
 steps = Array[PackedStringArray]([PackedStringArray("use", "edda_said"), PackedStringArray("say", "villager_t", "-", "raft_folk_dark.1"), PackedStringArray("wait", "0.8"), PackedStringArray("say", "villager_t", "-", "raft_folk_dark.2")])
 
-[sub_resource type="Resource" id="262"]
+[sub_resource type="Resource" id="273"]
 script = ExtResource("2")
 id = "raft_folk_dark_again"
 on = "talk villager_t"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_t", "-", "raft_folk_dark_again.1")])
 
-[sub_resource type="Resource" id="263"]
+[sub_resource type="Resource" id="274"]
 script = ExtResource("2")
 id = "raft_child_fading"
 on = "talk villager_u"
 condition = "!core_starlight_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_u", "-", "raft_child_fading.1"), PackedStringArray("say", "kate", "thoughtful", "raft_child_fading.2")])
 
-[sub_resource type="Resource" id="264"]
+[sub_resource type="Resource" id="275"]
 script = ExtResource("2")
 id = "raft_child_festival"
 on = "talk villager_u"
 condition = "!corin_left"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_u", "-", "raft_child_festival.1")])
 
-[sub_resource type="Resource" id="265"]
+[sub_resource type="Resource" id="276"]
 script = ExtResource("2")
 id = "raft_child_dark"
 on = "talk villager_u"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_u", "-", "raft_child_dark.1")])
 
-[sub_resource type="Resource" id="266"]
+[sub_resource type="Resource" id="277"]
 script = ExtResource("2")
 id = "tomkin_first"
 on = "talk npc_tomkin"
 condition = "!used:tomkin_met"
 steps = Array[PackedStringArray]([PackedStringArray("use", "tomkin_met"), PackedStringArray("say", "npc_tomkin", "-", "tomkin_first.1"), PackedStringArray("say", "tessa", "neutral", "tomkin_first.2"), PackedStringArray("say", "npc_tomkin", "-", "tomkin_first.3"), PackedStringArray("say", "sophie", "side_eye", "tomkin_first.4"), PackedStringArray("say", "npc_tomkin", "-", "tomkin_first.5"), PackedStringArray("call", "tomkin_desk")])
 
-[sub_resource type="Resource" id="267"]
+[sub_resource type="Resource" id="278"]
 script = ExtResource("2")
 id = "tomkin"
 on = "talk npc_tomkin"
 steps = Array[PackedStringArray]([PackedStringArray("if", "core_starlight_lent,!corin_left", "festive"), PackedStringArray("if", "corin_left", "dark"), PackedStringArray("say", "npc_tomkin", "-", "tomkin.1"), PackedStringArray("call", "tomkin_desk"), PackedStringArray("end"), PackedStringArray("label", "festive"), PackedStringArray("say", "npc_tomkin", "-", "tomkin.2"), PackedStringArray("call", "tomkin_desk"), PackedStringArray("end"), PackedStringArray("label", "dark"), PackedStringArray("say", "npc_tomkin", "-", "tomkin.3"), PackedStringArray("call", "tomkin_desk")])
 
-[sub_resource type="Resource" id="268"]
+[sub_resource type="Resource" id="279"]
 script = ExtResource("2")
 id = "tomkin_desk"
 on = "call"
 steps = Array[PackedStringArray]([PackedStringArray("ask", "-", "-", "tomkin_desk.1"), PackedStringArray("option", "sleep", "tomkin_desk.2"), PackedStringArray("option", "not", "tomkin_desk.3"), PackedStringArray("label", "not"), PackedStringArray("end"), PackedStringArray("label", "sleep"), PackedStringArray("if", "marks:250", "paid"), PackedStringArray("say", "npc_tomkin", "-", "tomkin_desk.4"), PackedStringArray("fade", "out", "0.6"), PackedStringArray("rest"), PackedStringArray("wait", "0.8"), PackedStringArray("fade", "in", "0.6"), PackedStringArray("end"), PackedStringArray("label", "paid"), PackedStringArray("pay", "250"), PackedStringArray("if", "core_starlight_lent,!corin_left", "night"), PackedStringArray("ask", "npc_tomkin", "-", "tomkin_desk.5"), PackedStringArray("option", "day", "tomkin_desk.6"), PackedStringArray("option", "evening", "tomkin_desk.7"), PackedStringArray("label", "day"), PackedStringArray("turn", "shoals_day", "1"), PackedStringArray("inn", "driftlight"), PackedStringArray("say", "npc_tomkin", "-", "tomkin_desk.8"), PackedStringArray("end"), PackedStringArray("label", "evening"), PackedStringArray("turn", "shoals_day", "0"), PackedStringArray("inn", "driftlight"), PackedStringArray("say", "npc_tomkin", "-", "tomkin_desk.9"), PackedStringArray("end"), PackedStringArray("label", "night"), PackedStringArray("inn", "driftlight"), PackedStringArray("say", "npc_tomkin", "-", "tomkin_desk.10")])
 
-[sub_resource type="Resource" id="269"]
+[sub_resource type="Resource" id="280"]
 script = ExtResource("2")
 id = "coraline_first"
 on = "talk npc_coraline_day"
 condition = "!used:coraline_met"
 steps = Array[PackedStringArray]([PackedStringArray("use", "coraline_met"), PackedStringArray("say", "npc_coraline_day", "-", "coraline_first.1"), PackedStringArray("say", "npc_coraline_day", "-", "coraline_first.2"), PackedStringArray("say", "levi", "flexing_smirk", "coraline_first.3"), PackedStringArray("say", "npc_coraline_day", "-", "coraline_first.4"), PackedStringArray("shop", "shop_driftlight_coraline_day")])
 
-[sub_resource type="Resource" id="270"]
+[sub_resource type="Resource" id="281"]
 script = ExtResource("2")
 id = "coraline_dark"
 on = "talk npc_coraline_day"
 condition = "corin_left"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_coraline_day", "-", "coraline_dark.1"), PackedStringArray("say", "npc_coraline_day", "-", "coraline_dark.2"), PackedStringArray("shop", "shop_driftlight_coraline_day")])
 
-[sub_resource type="Resource" id="271"]
+[sub_resource type="Resource" id="282"]
 script = ExtResource("2")
 id = "coraline"
 on = "talk npc_coraline_day"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_coraline_day", "-", "coraline.1"), PackedStringArray("shop", "shop_driftlight_coraline_day")])
 
-[sub_resource type="Resource" id="272"]
+[sub_resource type="Resource" id="283"]
 script = ExtResource("2")
 id = "arm_wrestling"
 on = "look map_tide_market arm_table"
 condition = "!used:arm_wrestled"
 steps = Array[PackedStringArray]([PackedStringArray("ask", "npc_coraline_day", "-", "arm_wrestling.1"), PackedStringArray("option", "go", "arm_wrestling.2"), PackedStringArray("option", "leave", "arm_wrestling.3"), PackedStringArray("label", "leave"), PackedStringArray("say", "npc_coraline_day", "-", "arm_wrestling.4"), PackedStringArray("end"), PackedStringArray("label", "go"), PackedStringArray("use", "arm_wrestled"), PackedStringArray("place", "npc_coraline_day", "5", "6", "down"), PackedStringArray("place", "levi", "5", "8", "up"), PackedStringArray("place", "jen", "8", "9", "left"), PackedStringArray("place", "tessa", "3", "9", "up"), PackedStringArray("place", "kate", "7", "9", "up"), PackedStringArray("place", "ellie", "4", "9", "up"), PackedStringArray("camera", "6", "10", "0.4"), PackedStringArray("say", "levi", "big_grin", "arm_wrestling.5"), PackedStringArray("say", "npc_coraline_day", "-", "arm_wrestling.6"), PackedStringArray("sound", "hit_heavy"), PackedStringArray("shake", "0.5"), PackedStringArray("wait", "0.4"), PackedStringArray("say", "-", "-", "arm_wrestling.7"), PackedStringArray("say", "levi", "speechless", "arm_wrestling.8"), PackedStringArray("say", "kate", "amazed", "arm_wrestling.9"), PackedStringArray("say", "levi", "big_grin", "arm_wrestling.10"), PackedStringArray("say", "npc_coraline_day", "-", "arm_wrestling.11"), PackedStringArray("sound", "hit_heavy"), PackedStringArray("shake", "0.5"), PackedStringArray("say", "-", "-", "arm_wrestling.12"), PackedStringArray("say", "jen", "hidden_smile", "arm_wrestling.13"), PackedStringArray("say", "levi", "sincere", "arm_wrestling.14"), PackedStringArray("say", "npc_coraline_day", "-", "arm_wrestling.15"), PackedStringArray("gather"), PackedStringArray("camera_home", "0.5")])
 
-[sub_resource type="Resource" id="273"]
+[sub_resource type="Resource" id="284"]
 script = ExtResource("2")
 id = "arm_wrestling_again"
 on = "look map_tide_market arm_table"
 steps = Array[PackedStringArray]([PackedStringArray("say", "levi", "neutral", "arm_wrestling_again.1"), PackedStringArray("say", "npc_coraline_day", "-", "arm_wrestling_again.2")])
 
-[sub_resource type="Resource" id="274"]
+[sub_resource type="Resource" id="285"]
 script = ExtResource("2")
 id = "tide_market_dark"
 on = "talk villager_w"
 condition = "corin_left"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_w", "-", "tide_market_dark.1"), PackedStringArray("shop", "shop_driftlight_tide_market")])
 
-[sub_resource type="Resource" id="275"]
+[sub_resource type="Resource" id="286"]
 script = ExtResource("2")
 id = "tide_market"
 on = "talk villager_w"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_w", "-", "tide_market.1"), PackedStringArray("shop", "shop_driftlight_tide_market")])
 
-[sub_resource type="Resource" id="276"]
+[sub_resource type="Resource" id="287"]
 script = ExtResource("2")
 id = "juno_shop"
 on = "talk npc_juno_marl"
 steps = Array[PackedStringArray]([PackedStringArray("if", "used:juno_met", "again"), PackedStringArray("use", "juno_met"), PackedStringArray("say", "npc_juno_marl", "-", "juno_shop.1"), PackedStringArray("say", "kate", "neutral", "juno_shop.2"), PackedStringArray("say", "npc_juno_marl", "-", "juno_shop.3"), PackedStringArray("shop", "shop_skein_riggers_loft"), PackedStringArray("end"), PackedStringArray("label", "again"), PackedStringArray("say", "npc_juno_marl", "-", "juno_shop.4"), PackedStringArray("shop", "shop_skein_riggers_loft")])
 
-[sub_resource type="Resource" id="277"]
+[sub_resource type="Resource" id="288"]
 script = ExtResource("2")
 id = "kip_dark"
 on = "talk npc_kip"
 condition = "corin_left"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_kip", "-", "kip_dark.1"), PackedStringArray("say", "tessa", "neutral", "kip_dark.2")])
 
-[sub_resource type="Resource" id="278"]
+[sub_resource type="Resource" id="289"]
 script = ExtResource("2")
 id = "kip_met"
 on = "talk npc_kip"
 condition = "used:kip_race"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_kip", "-", "kip_met.1"), PackedStringArray("say", "tessa", "huge_grin", "kip_met.2")])
 
-[sub_resource type="Resource" id="279"]
+[sub_resource type="Resource" id="290"]
 script = ExtResource("2")
 id = "kip"
 on = "talk npc_kip"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_kip", "-", "kip.1")])
 
-[sub_resource type="Resource" id="280"]
+[sub_resource type="Resource" id="291"]
 script = ExtResource("2")
 id = "abalone_dark"
 on = "talk npc_mother_abalone"
 condition = "corin_left"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_mother_abalone", "-", "abalone_dark.1")])
 
-[sub_resource type="Resource" id="281"]
+[sub_resource type="Resource" id="292"]
 script = ExtResource("2")
 id = "abalone_festival"
 on = "talk npc_mother_abalone"
 condition = "core_starlight_awake"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_mother_abalone", "-", "abalone_festival.1"), PackedStringArray("say", "npc_mother_abalone", "-", "abalone_festival.2")])
 
-[sub_resource type="Resource" id="282"]
+[sub_resource type="Resource" id="293"]
 script = ExtResource("2")
 id = "abalone"
 on = "talk npc_mother_abalone"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_mother_abalone", "-", "abalone.1"), PackedStringArray("say", "npc_mother_abalone", "-", "abalone.2")])
 
-[sub_resource type="Resource" id="283"]
+[sub_resource type="Resource" id="294"]
 script = ExtResource("2")
 id = "gus_dark"
 on = "talk npc_gus"
 condition = "corin_left"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_gus", "-", "gus_dark.1"), PackedStringArray("say", "npc_gus", "-", "gus_dark.2")])
 
-[sub_resource type="Resource" id="284"]
+[sub_resource type="Resource" id="295"]
 script = ExtResource("2")
 id = "gus_after"
 on = "talk npc_gus"
 condition = "quest:sq_zip_line_showdown>=5"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_gus", "-", "gus_after.1")])
 
-[sub_resource type="Resource" id="285"]
+[sub_resource type="Resource" id="296"]
 script = ExtResource("2")
 id = "gus"
 on = "talk npc_gus"
 steps = Array[PackedStringArray]([PackedStringArray("say", "npc_gus", "-", "gus.1"), PackedStringArray("say", "sophie", "soft_eyes", "gus.2"), PackedStringArray("say", "npc_gus", "-", "gus.3")])
 
-[sub_resource type="Resource" id="286"]
+[sub_resource type="Resource" id="297"]
 script = ExtResource("2")
 id = "rigger_dark"
 on = "talk villager_v"
 condition = "corin_left"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_v", "-", "rigger_dark.1"), PackedStringArray("say", "villager_v", "-", "rigger_dark.2")])
 
-[sub_resource type="Resource" id="287"]
+[sub_resource type="Resource" id="298"]
 script = ExtResource("2")
 id = "rigger"
 on = "talk villager_v"
 steps = Array[PackedStringArray]([PackedStringArray("say", "villager_v", "-", "rigger.1")])
 
-[sub_resource type="Resource" id="288"]
+[sub_resource type="Resource" id="299"]
 script = ExtResource("2")
 id = "corin_relay_top"
 on = "talk corin"
@@ -1790,4 +1856,4 @@ steps = Array[PackedStringArray]([PackedStringArray("say", "corin", "crooked_gri
 
 [resource]
 script = ExtResource("1")
-events = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9"), SubResource("10"), SubResource("11"), SubResource("12"), SubResource("13"), SubResource("14"), SubResource("15"), SubResource("16"), SubResource("17"), SubResource("18"), SubResource("19"), SubResource("20"), SubResource("21"), SubResource("22"), SubResource("23"), SubResource("24"), SubResource("25"), SubResource("26"), SubResource("27"), SubResource("28"), SubResource("29"), SubResource("30"), SubResource("31"), SubResource("32"), SubResource("33"), SubResource("34"), SubResource("35"), SubResource("36"), SubResource("37"), SubResource("38"), SubResource("39"), SubResource("40"), SubResource("41"), SubResource("42"), SubResource("43"), SubResource("44"), SubResource("45"), SubResource("46"), SubResource("47"), SubResource("48"), SubResource("49"), SubResource("50"), SubResource("51"), SubResource("52"), SubResource("53"), SubResource("54"), SubResource("55"), SubResource("56"), SubResource("57"), SubResource("58"), SubResource("59"), SubResource("60"), SubResource("61"), SubResource("62"), SubResource("63"), SubResource("64"), SubResource("65"), SubResource("66"), SubResource("67"), SubResource("68"), SubResource("69"), SubResource("70"), SubResource("71"), SubResource("72"), SubResource("73"), SubResource("74"), SubResource("75"), SubResource("76"), SubResource("77"), SubResource("78"), SubResource("79"), SubResource("80"), SubResource("81"), SubResource("82"), SubResource("83"), SubResource("84"), SubResource("85"), SubResource("86"), SubResource("87"), SubResource("88"), SubResource("89"), SubResource("90"), SubResource("91"), SubResource("92"), SubResource("93"), SubResource("94"), SubResource("95"), SubResource("96"), SubResource("97"), SubResource("98"), SubResource("99"), SubResource("100"), SubResource("101"), SubResource("102"), SubResource("103"), SubResource("104"), SubResource("105"), SubResource("106"), SubResource("107"), SubResource("108"), SubResource("109"), SubResource("110"), SubResource("111"), SubResource("112"), SubResource("113"), SubResource("114"), SubResource("115"), SubResource("116"), SubResource("117"), SubResource("118"), SubResource("119"), SubResource("120"), SubResource("121"), SubResource("122"), SubResource("123"), SubResource("124"), SubResource("125"), SubResource("126"), SubResource("127"), SubResource("128"), SubResource("129"), SubResource("130"), SubResource("131"), SubResource("132"), SubResource("133"), SubResource("134"), SubResource("135"), SubResource("136"), SubResource("137"), SubResource("138"), SubResource("139"), SubResource("140"), SubResource("141"), SubResource("142"), SubResource("143"), SubResource("144"), SubResource("145"), SubResource("146"), SubResource("147"), SubResource("148"), SubResource("149"), SubResource("150"), SubResource("151"), SubResource("152"), SubResource("153"), SubResource("154"), SubResource("155"), SubResource("156"), SubResource("157"), SubResource("158"), SubResource("159"), SubResource("160"), SubResource("161"), SubResource("162"), SubResource("163"), SubResource("164"), SubResource("165"), SubResource("166"), SubResource("167"), SubResource("168"), SubResource("169"), SubResource("170"), SubResource("171"), SubResource("172"), SubResource("173"), SubResource("174"), SubResource("175"), SubResource("176"), SubResource("177"), SubResource("178"), SubResource("179"), SubResource("180"), SubResource("181"), SubResource("182"), SubResource("183"), SubResource("184"), SubResource("185"), SubResource("186"), SubResource("187"), SubResource("188"), SubResource("189"), SubResource("190"), SubResource("191"), SubResource("192"), SubResource("193"), SubResource("194"), SubResource("195"), SubResource("196"), SubResource("197"), SubResource("198"), SubResource("199"), SubResource("200"), SubResource("201"), SubResource("202"), SubResource("203"), SubResource("204"), SubResource("205"), SubResource("206"), SubResource("207"), SubResource("208"), SubResource("209"), SubResource("210"), SubResource("211"), SubResource("212"), SubResource("213"), SubResource("214"), SubResource("215"), SubResource("216"), SubResource("217"), SubResource("218"), SubResource("219"), SubResource("220"), SubResource("221"), SubResource("222"), SubResource("223"), SubResource("224"), SubResource("225"), SubResource("226"), SubResource("227"), SubResource("228"), SubResource("229"), SubResource("230"), SubResource("231"), SubResource("232"), SubResource("233"), SubResource("234"), SubResource("235"), SubResource("236"), SubResource("237"), SubResource("238"), SubResource("239"), SubResource("240"), SubResource("241"), SubResource("242"), SubResource("243"), SubResource("244"), SubResource("245"), SubResource("246"), SubResource("247"), SubResource("248"), SubResource("249"), SubResource("250"), SubResource("251"), SubResource("252"), SubResource("253"), SubResource("254"), SubResource("255"), SubResource("256"), SubResource("257"), SubResource("258"), SubResource("259"), SubResource("260"), SubResource("261"), SubResource("262"), SubResource("263"), SubResource("264"), SubResource("265"), SubResource("266"), SubResource("267"), SubResource("268"), SubResource("269"), SubResource("270"), SubResource("271"), SubResource("272"), SubResource("273"), SubResource("274"), SubResource("275"), SubResource("276"), SubResource("277"), SubResource("278"), SubResource("279"), SubResource("280"), SubResource("281"), SubResource("282"), SubResource("283"), SubResource("284"), SubResource("285"), SubResource("286"), SubResource("287"), SubResource("288")])
+events = Array[ExtResource("2")]([SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9"), SubResource("10"), SubResource("11"), SubResource("12"), SubResource("13"), SubResource("14"), SubResource("15"), SubResource("16"), SubResource("17"), SubResource("18"), SubResource("19"), SubResource("20"), SubResource("21"), SubResource("22"), SubResource("23"), SubResource("24"), SubResource("25"), SubResource("26"), SubResource("27"), SubResource("28"), SubResource("29"), SubResource("30"), SubResource("31"), SubResource("32"), SubResource("33"), SubResource("34"), SubResource("35"), SubResource("36"), SubResource("37"), SubResource("38"), SubResource("39"), SubResource("40"), SubResource("41"), SubResource("42"), SubResource("43"), SubResource("44"), SubResource("45"), SubResource("46"), SubResource("47"), SubResource("48"), SubResource("49"), SubResource("50"), SubResource("51"), SubResource("52"), SubResource("53"), SubResource("54"), SubResource("55"), SubResource("56"), SubResource("57"), SubResource("58"), SubResource("59"), SubResource("60"), SubResource("61"), SubResource("62"), SubResource("63"), SubResource("64"), SubResource("65"), SubResource("66"), SubResource("67"), SubResource("68"), SubResource("69"), SubResource("70"), SubResource("71"), SubResource("72"), SubResource("73"), SubResource("74"), SubResource("75"), SubResource("76"), SubResource("77"), SubResource("78"), SubResource("79"), SubResource("80"), SubResource("81"), SubResource("82"), SubResource("83"), SubResource("84"), SubResource("85"), SubResource("86"), SubResource("87"), SubResource("88"), SubResource("89"), SubResource("90"), SubResource("91"), SubResource("92"), SubResource("93"), SubResource("94"), SubResource("95"), SubResource("96"), SubResource("97"), SubResource("98"), SubResource("99"), SubResource("100"), SubResource("101"), SubResource("102"), SubResource("103"), SubResource("104"), SubResource("105"), SubResource("106"), SubResource("107"), SubResource("108"), SubResource("109"), SubResource("110"), SubResource("111"), SubResource("112"), SubResource("113"), SubResource("114"), SubResource("115"), SubResource("116"), SubResource("117"), SubResource("118"), SubResource("119"), SubResource("120"), SubResource("121"), SubResource("122"), SubResource("123"), SubResource("124"), SubResource("125"), SubResource("126"), SubResource("127"), SubResource("128"), SubResource("129"), SubResource("130"), SubResource("131"), SubResource("132"), SubResource("133"), SubResource("134"), SubResource("135"), SubResource("136"), SubResource("137"), SubResource("138"), SubResource("139"), SubResource("140"), SubResource("141"), SubResource("142"), SubResource("143"), SubResource("144"), SubResource("145"), SubResource("146"), SubResource("147"), SubResource("148"), SubResource("149"), SubResource("150"), SubResource("151"), SubResource("152"), SubResource("153"), SubResource("154"), SubResource("155"), SubResource("156"), SubResource("157"), SubResource("158"), SubResource("159"), SubResource("160"), SubResource("161"), SubResource("162"), SubResource("163"), SubResource("164"), SubResource("165"), SubResource("166"), SubResource("167"), SubResource("168"), SubResource("169"), SubResource("170"), SubResource("171"), SubResource("172"), SubResource("173"), SubResource("174"), SubResource("175"), SubResource("176"), SubResource("177"), SubResource("178"), SubResource("179"), SubResource("180"), SubResource("181"), SubResource("182"), SubResource("183"), SubResource("184"), SubResource("185"), SubResource("186"), SubResource("187"), SubResource("188"), SubResource("189"), SubResource("190"), SubResource("191"), SubResource("192"), SubResource("193"), SubResource("194"), SubResource("195"), SubResource("196"), SubResource("197"), SubResource("198"), SubResource("199"), SubResource("200"), SubResource("201"), SubResource("202"), SubResource("203"), SubResource("204"), SubResource("205"), SubResource("206"), SubResource("207"), SubResource("208"), SubResource("209"), SubResource("210"), SubResource("211"), SubResource("212"), SubResource("213"), SubResource("214"), SubResource("215"), SubResource("216"), SubResource("217"), SubResource("218"), SubResource("219"), SubResource("220"), SubResource("221"), SubResource("222"), SubResource("223"), SubResource("224"), SubResource("225"), SubResource("226"), SubResource("227"), SubResource("228"), SubResource("229"), SubResource("230"), SubResource("231"), SubResource("232"), SubResource("233"), SubResource("234"), SubResource("235"), SubResource("236"), SubResource("237"), SubResource("238"), SubResource("239"), SubResource("240"), SubResource("241"), SubResource("242"), SubResource("243"), SubResource("244"), SubResource("245"), SubResource("246"), SubResource("247"), SubResource("248"), SubResource("249"), SubResource("250"), SubResource("251"), SubResource("252"), SubResource("253"), SubResource("254"), SubResource("255"), SubResource("256"), SubResource("257"), SubResource("258"), SubResource("259"), SubResource("260"), SubResource("261"), SubResource("262"), SubResource("263"), SubResource("264"), SubResource("265"), SubResource("266"), SubResource("267"), SubResource("268"), SubResource("269"), SubResource("270"), SubResource("271"), SubResource("272"), SubResource("273"), SubResource("274"), SubResource("275"), SubResource("276"), SubResource("277"), SubResource("278"), SubResource("279"), SubResource("280"), SubResource("281"), SubResource("282"), SubResource("283"), SubResource("284"), SubResource("285"), SubResource("286"), SubResource("287"), SubResource("288"), SubResource("289"), SubResource("290"), SubResource("291"), SubResource("292"), SubResource("293"), SubResource("294"), SubResource("295"), SubResource("296"), SubResource("297"), SubResource("298"), SubResource("299")])
