@@ -203,6 +203,36 @@ func test_saves_from_milestone_4_go_on() -> void:
 		await tree.process_frame
 
 
+## Saves that milestone 5 wrote: the evening before Lantern Night, and the night after it without and with
+## every quest.
+func test_saves_from_milestone_5_go_on() -> void:
+	for slot: String in ["slot_1", "slot_2", "slot_3"]:
+		var old := SaveFile.read("res://tests/saves/milestone_5", slot)
+		var was := GameSession.save_dir
+		GameSession.save_dir = "res://tests/saves/milestone_5"
+		check(GameSession.load_save(slot), slot + " loads")
+		GameSession.save_dir = was
+		equal(GameSession.map, old["map"], slot + " is where it was")
+		equal(GameSession.bag.marks, int(old["bag"]["marks"]), slot + " has its marks")
+		equal(GameSession.flags.size(), (old["flags"] as Array).size(), slot + " has its flags")
+		equal(GameSession.party.has("corin"), slot == "slot_1", slot + " knows whether Corin is there")
+		equal(Relay.is_one_at_a_time(), slot != "slot_1", slot + " knows how many cores work together")
+		var player := show(ScriptedPlayer.new()) as ScriptedPlayer
+		await player.begin()
+		equal(player.world.map.id, old["map"], slot + " goes on where it was")
+		if slot == "slot_1":
+			await ShoalsRoute.new(self, player, false).lantern_night()
+		elif slot == "slot_2":
+			await ShoalsRoute.new(self, player, true).the_cays()
+		else:
+			player.sail_to = "crownhaven_atoll"
+			await player.use("helm")
+			equal(player.world.map.id, "map_kingsreach_harbor", "the ship can still go everywhere")
+		equal(player.problems, PackedStringArray(), slot)
+		player.queue_free()
+		await tree.process_frame
+
+
 func _check_everything_seen(player: ScriptedPlayer, island: String, later: Array[String]) -> void:
 	for id: String in Content.ids("chests"):
 		if Content.map(Content.chest(id).map).island == island and not later.has(id):
