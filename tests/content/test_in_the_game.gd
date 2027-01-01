@@ -8,6 +8,8 @@ const Events := preload("res://tests/content/test_events.gd")
 const CODE: PackedStringArray = ["res://scripts/core/main.gd", "res://scripts/world/world_screen.gd",
 		"res://scripts/battle/battle_screen.gd", "res://scripts/voyage/voyage_screen.gd",
 		"res://scripts/race/race_screen.gd", "res://scripts/ship/chart_screen.gd"]
+## States that begin and end within one scene, and the dial that shows them on the map.
+const MOMENTS: Dictionary[String, String] = {"driftlight/red night": "red_lanterns"}
 
 ## Kind of thing on a map and its id, for example "chest ch_vc_01".
 var _placed: Dictionary[String, bool] = {}
@@ -39,11 +41,12 @@ func test_everything_of_a_closed_milestone_is_in_the_game() -> void:
 			elif Content.has("key_items", id):
 				check(tr("key." + id) != "key." + id, "the bag has no words for " + id)
 	check(looked > 0 or not states.values().has("done"), "ids were looked at")
-	check(not _is_in_the_game("mus_starlight"), "something of a later milestone is not found")
-	check(not _is_in_the_game("b14"), "nor is its beat")
-	check(not _is_in_the_game("deep_time"), "nor a Sea-Sync with somebody who is not here")
-	check(not _is_in_the_game("ship_glider_sails"), "nor the next part of the ship")
-	check(not _is_in_the_game("core_starlight"), "nor a key item that nobody has given")
+	check(not _is_in_the_game("mus_obsidian_channel"), "something of a later milestone is not found")
+	check(not _is_in_the_game("b17"), "nor is its beat")
+	check(not _is_in_the_game("unbreakable_ward"), "nor a Sea-Sync that nothing has taught")
+	check(not _is_in_the_game("boss_corin_catwalk"), "nor a fight with somebody whose picture is there already")
+	check(not _is_in_the_game("driftlight/defiant"), "nor the next state of a village")
+	check(not _is_in_the_game("tide_core_shard"), "nor a key item that nobody has given")
 
 
 func _is_in_the_game(id: String) -> bool:
@@ -66,9 +69,10 @@ func _is_in_the_game(id: String) -> bool:
 	if Content.has("shops", id):
 		return _done.has("shop " + id)
 	if Content.has("characters", id):
-		return Content.beat("b01").party.has(id) or _done.has("join " + id)
+		return Content.beat("b01").party.has(id) or _done.has("join " + id) \
+				or (_done.has("place " + id) and _done.has("say " + id))
 	if Content.has("enemies", id):
-		return _found.has(id) and _is_drawn("enemies/%s.png" % id)
+		return _found.has(id) and (_is_drawn("enemies/%s.png" % id) or _fights_as_a_character(id))
 	if Content.has("items", id) or Content.has("gear", id):
 		return _found.has(id) and _is_drawn("icons/%s/%s.png" % ["items" if Content.has("items", id) else "gear", id])
 	if Content.has("key_items", id):
@@ -92,6 +96,11 @@ func _is_in_the_game(id: String) -> bool:
 
 func _is_drawn(file: String) -> bool:
 	return ResourceLoader.exists("res://assets/" + file)
+
+
+## Varek is an enemy with the battle picture of a character.
+func _fights_as_a_character(enemy: String) -> bool:
+	return enemy.contains("varek") and CastArt.battle("varek") != null
 
 
 func _is_worn(who: String, look: String) -> bool:
@@ -121,11 +130,18 @@ func _can_be_synced(def: SeaSyncDef) -> bool:
 
 
 ## A state of a village: people there are placed or speak by the flag that begins it. The first
-## state begins with the game, so it is known by the flag that ends it.
+## state begins with the game, so it is known by the flag that ends it. What begins with a finished quest may
+## ask for its last step instead, and what is only seen in the middle of a scene has a dial.
 func _is_told(place: String, state: String) -> bool:
 	var states := Content.settlement(place).states
 	for i: int in states.size():
 		if states[i].state == state:
+			var moment: String = MOMENTS.get("%s/%s" % [place, state], "")
+			if moment != "":
+				return _said_when.contains("dial:" + moment) and _done.has("turn " + moment)
+			var quest := states[i].from_flag.trim_suffix("_done")
+			if Content.has("quests", quest) and _said_when.contains("quest:%s>=%d" % [quest, Content.quest(quest).steps.size()]):
+				return true
 			if not ["", "game_started"].has(states[i].from_flag):
 				return _said_when.contains(states[i].from_flag)
 			return _said_when.contains("!" + states[i + 1].from_flag)

@@ -67,7 +67,7 @@ func _somewhere() -> WorldScreen:
 
 ## On a phone the stick is the only way to steer, so it has to lie above the picture.
 func test_steering_by_touch() -> void:
-	var world := await _world("map_lantern_cove", "start")
+	var world := await _somewhere()
 	var before := world._touch.get_index()
 	world._touch.show()
 	var screen := Control.new()

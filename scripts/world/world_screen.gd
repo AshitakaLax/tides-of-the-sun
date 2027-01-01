@@ -1055,7 +1055,7 @@ func sail() -> void:
 	await voyage.sail(self)
 	await curtain(1.0, 0.8)
 	voyage.queue_free()
-	move_child(_touch, overlay.get_index())
+	move_child(_touch, _picture.get_index())
 
 
 ## Where the Windrunner lies: the dial `ship_at` counts the islands of the chart, and 0 is Port Brass,
@@ -1133,7 +1133,7 @@ func _open_steered(screen: Control) -> void:
 func _close_steered(screen: Control) -> void:
 	await curtain(1.0, 0.4)
 	screen.queue_free()
-	move_child(_touch, overlay.get_index())
+	move_child(_touch, _picture.get_index())
 	await curtain(0.0, 0.4)
 
 
