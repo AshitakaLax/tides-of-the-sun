@@ -1,0 +1,279 @@
+// The Long Dock of Driftlight. story/islands/villages/driftlight.md section 2 and 8.
+// It runs straight south, away from the music. The scene of b16 plays on the wide place, from 1 33 to 7 42: nine people,
+// two dogs and one more. Somebody who walks in column 4 from 4 48, the edge of a lamp's light, needs eleven steps to 4 37.
+family driftlight driftlight_lanterns
+music mus_starlight
+//music_when mus_lantern_night core_starlight_lent,!corin_left
+dark_when starry
+glow_steps starry
+
+ground
+~~=====~~~~~~~~
+~~=====~~~~~~~~
+~~=====~~~~~~~~
+~~=====~~~~~~~~
+~~=====~~~~~~~~
+~~=====ddd~~~~~
+~~=====ddd~~~~~
+~~=====ddd~~~~~
+~~=====ddd~~~~~
+~~=====~~~~~~~~
+~~=====~~~~~~~~
+~~=====~~~~~~~~
+~~=====~~~~~~~~
+~~=====~~~~~~~~
+p~=====~~~~~~~~
+pp=====~~~~~~~p
+pp=====p~~~~ppp
+pp=====ppp~pppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====dddppppp
+pp=====dddppppp
+pp=====dddppppp
+pp=====dddppppp
+pp=====dddppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+p_______ppppppp
+p_______ppppppp
+p_______ppppppp
+p_______ppppppp
+p_______ppppppp
+p_______ppppppp
+p_______ppppppp
+p_______ppppppp
+p_______ppppppp
+p_______ppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====pppppppp
+pp=====dddddddp
+pp=====dddddddp
+ppppppppppppppp
+
+objects
+spawn from_ship 11 58 left
+spawn from_village 4 1 down
+exit to_village 2 0 5 1 map_driftlight from_dock
+// The ship at the end, seen from the side, as in the Royal Harbor. She fills the water east of the dock.
+prop windrunner_plain 12 56 2 1 windrunner:plain if=windrunner_gained,dial:sails=0
+prop windrunner_orange 12 56 2 1 windrunner:orange if=windrunner_gained,dial:sails=1
+prop windrunner_blue 12 56 2 1 windrunner:blue if=windrunner_gained,dial:sails=2
+prop windrunner_green 12 56 2 1 windrunner:green if=windrunner_gained,dial:sails=3
+prop windrunner_violet 12 56 2 1 windrunner:violet if=windrunner_gained,dial:sails=4
+stand windrunner_prow 12 56 2 1 windrunner_prow if=ship_storm_prow
+stand windrunner_lights 12 56 2 1 windrunner_lights if=windrunner_gained,starry
+prop ship_hull 8 55 7 2 -
+stand gangplank 11 57 3 1 gangway
+look gangway 12 57 1 1
+prop bollard_1 7 57 1 1 bollard
+prop ship_crates 12 58 2 1 crates
+// The dock and what people leave on it. South of row 27 nothing stands in the way.
+prop post_box 2 2 1 1 post_box
+look post_box 2 2 1 1
+prop dock_sign 5 3 2 1 dock_sign
+look dock_sign 5 3 2 1
+prop dock_bench 7 6 3 1 bench
+look far_music 7 6 3 1
+prop fishing_spot 8 8 2 1 fishing_spot
+look fishing_spot 8 8 2 1
+prop towel_post 2 13 1 1 towel_post
+look towel_post 2 13 1 1
+prop dock_barrels 5 11 2 1 barrels
+prop dock_crates 2 19 2 1 crates
+// Halfway: a bay with a coil of rope. From 2 21 to 7 25 it is free around it.
+prop coil_of_rope 8 21 2 1 rope_coil
+look coil_of_rope 8 21 2 1
+// Boats on the way, and piles for them.
+stand boat_1 9 13 3 1 rowboat_teal
+stand boat_2 9 2 3 1 rowboat
+stand boat_3 0 24 2 1 rowboat_yellow
+stand pile_1 8 11 1 1 mooring_gull
+stand pile_2 8 17 1 1 mooring_post
+stand pile_3 0 10 1 1 mooring_post
+stand pile_4 0 29 1 1 mooring_post
+stand pile_5 10 26 1 1 mooring_post
+stand pile_6 8 45 1 1 mooring_post
+stand pile_7 0 45 1 1 mooring_post
+stand pile_8 0 52 1 1 mooring_gull
+stand pile_9 8 52 1 1 mooring_post
+// The great black ship: far off, and then beside the wide place. The picture comes from the lane of the people.
+//stand iron_vow_far 13 30 2 1 iron_vow:far if=dial:iron_vow=1
+//stand iron_vow_near 13 41 2 1 iron_vow:near if=dial:iron_vow=2
+// LAMPS. They stand in the water on both sides of the dock. Group 1 is at the ship, group 5 at the village.
+stand lamp_west_1 1 2 1 1 dock_lamp:gold if=!corin_left
+stand lamp_west_1_light 1 2 1 1 dock_lamp_glow:weak if=!core_starlight_awake,starry
+stand lamp_west_1 1 2 1 1 dock_lamp:taken_in if=corin_left
+stand lamp_west_1_light 1 2 1 1 dock_lamp_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=5
+stand lamp_west_1_light 1 2 1 1 dock_lamp_glow:red if=dial:red_lanterns>=5,!corin_left
+stand lamp_east_1 7 2 1 1 dock_lamp_right:gold if=!corin_left
+stand lamp_east_1_light 7 2 1 1 dock_lamp_right_glow:weak if=!core_starlight_awake,starry
+stand lamp_east_1 7 2 1 1 dock_lamp_right:taken_in if=corin_left
+stand lamp_east_1_light 7 2 1 1 dock_lamp_right_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=5
+stand lamp_east_1_light 7 2 1 1 dock_lamp_right_glow:red if=dial:red_lanterns>=5,!corin_left
+flat shine_1 2 1 5 3 dock_light:weak if=!core_starlight_awake,starry
+flat shine_1 2 1 5 3 dock_light:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=5
+flat shine_1 2 1 5 3 dock_light:red if=dial:red_lanterns>=5,!corin_left
+flat water_1 0 2 2 2 lamp_shine:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=5
+flat water_1 0 2 2 2 lamp_shine:red if=dial:red_lanterns>=5,!corin_left
+stand lamp_west_2 1 8 1 1 dock_lamp:flat if=!core_starlight_awake
+stand lamp_west_2 1 8 1 1 dock_lamp:gold if=core_starlight_awake,!corin_left
+stand lamp_west_2 1 8 1 1 dock_lamp:taken_in if=corin_left
+stand lamp_west_2_light 1 8 1 1 dock_lamp_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=5
+stand lamp_west_2_light 1 8 1 1 dock_lamp_glow:red if=dial:red_lanterns>=5,!corin_left
+stand lamp_east_2 7 8 1 1 dock_lamp_right:gold if=!corin_left
+stand lamp_east_2_light 7 8 1 1 dock_lamp_right_glow:weak if=!core_starlight_awake,starry
+stand lamp_east_2 7 8 1 1 dock_lamp_right:taken_in if=corin_left
+stand lamp_east_2_light 7 8 1 1 dock_lamp_right_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=5
+stand lamp_east_2_light 7 8 1 1 dock_lamp_right_glow:red if=dial:red_lanterns>=5,!corin_left
+flat shine_2 2 7 5 3 dock_light:weak if=!core_starlight_awake,starry
+flat shine_2 2 7 5 3 dock_light:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=5
+flat shine_2 2 7 5 3 dock_light:red if=dial:red_lanterns>=5,!corin_left
+flat water_2 0 8 2 2 lamp_shine:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=5
+flat water_2 0 8 2 2 lamp_shine:red if=dial:red_lanterns>=5,!corin_left
+stand lamp_west_3 1 14 1 1 dock_lamp:gold if=!corin_left
+stand lamp_west_3_light 1 14 1 1 dock_lamp_glow:weak if=!core_starlight_awake,starry
+stand lamp_west_3 1 14 1 1 dock_lamp:taken_in if=corin_left
+stand lamp_west_3_light 1 14 1 1 dock_lamp_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=5
+stand lamp_west_3_light 1 14 1 1 dock_lamp_glow:red if=dial:red_lanterns>=5,!corin_left
+stand lamp_east_3 7 14 1 1 dock_lamp_right:flat if=!core_starlight_awake
+stand lamp_east_3 7 14 1 1 dock_lamp_right:gold if=core_starlight_awake,!corin_left
+stand lamp_east_3 7 14 1 1 dock_lamp_right:taken_in if=corin_left
+stand lamp_east_3_light 7 14 1 1 dock_lamp_right_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=5
+stand lamp_east_3_light 7 14 1 1 dock_lamp_right_glow:red if=dial:red_lanterns>=5,!corin_left
+flat shine_3 2 13 5 3 dock_light:weak if=!core_starlight_awake,starry
+flat shine_3 2 13 5 3 dock_light:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=5
+flat shine_3 2 13 5 3 dock_light:red if=dial:red_lanterns>=5,!corin_left
+flat water_3 0 14 2 2 lamp_shine:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=5
+flat water_3 0 14 2 2 lamp_shine:red if=dial:red_lanterns>=5,!corin_left
+stand lamp_west_4 1 20 1 1 dock_lamp:flat if=!core_starlight_awake
+stand lamp_west_4 1 20 1 1 dock_lamp:gold if=core_starlight_awake,!corin_left
+stand lamp_west_4 1 20 1 1 dock_lamp:taken_in if=corin_left
+stand lamp_west_4_light 1 20 1 1 dock_lamp_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=4
+stand lamp_west_4_light 1 20 1 1 dock_lamp_glow:red if=dial:red_lanterns>=4,!corin_left
+stand lamp_east_4 7 20 1 1 dock_lamp_right:gold if=!corin_left
+stand lamp_east_4_light 7 20 1 1 dock_lamp_right_glow:weak if=!core_starlight_awake,starry
+stand lamp_east_4 7 20 1 1 dock_lamp_right:taken_in if=corin_left
+stand lamp_east_4_light 7 20 1 1 dock_lamp_right_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=4
+stand lamp_east_4_light 7 20 1 1 dock_lamp_right_glow:red if=dial:red_lanterns>=4,!corin_left
+flat shine_4 2 19 5 3 dock_light:weak if=!core_starlight_awake,starry
+flat shine_4 2 19 5 3 dock_light:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=4
+flat shine_4 2 19 5 3 dock_light:red if=dial:red_lanterns>=4,!corin_left
+flat water_4 0 20 2 2 lamp_shine:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=4
+flat water_4 0 20 2 2 lamp_shine:red if=dial:red_lanterns>=4,!corin_left
+stand lamp_west_5 1 26 1 1 dock_lamp:gold if=!corin_left
+stand lamp_west_5_light 1 26 1 1 dock_lamp_glow:weak if=!core_starlight_awake,starry
+stand lamp_west_5 1 26 1 1 dock_lamp:taken_in if=corin_left
+stand lamp_west_5_light 1 26 1 1 dock_lamp_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=4
+stand lamp_west_5_light 1 26 1 1 dock_lamp_glow:red if=dial:red_lanterns>=4,!corin_left
+stand lamp_east_5 7 26 1 1 dock_lamp_right:gold if=!corin_left
+stand lamp_east_5_light 7 26 1 1 dock_lamp_right_glow:weak if=!core_starlight_awake,starry
+stand lamp_east_5 7 26 1 1 dock_lamp_right:taken_in if=corin_left
+stand lamp_east_5_light 7 26 1 1 dock_lamp_right_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=4
+stand lamp_east_5_light 7 26 1 1 dock_lamp_right_glow:red if=dial:red_lanterns>=4,!corin_left
+flat shine_5 2 25 5 3 dock_light:weak if=!core_starlight_awake,starry
+flat shine_5 2 25 5 3 dock_light:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=4
+flat shine_5 2 25 5 3 dock_light:red if=dial:red_lanterns>=4,!corin_left
+flat water_5 0 26 2 2 lamp_shine:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=4
+flat water_5 0 26 2 2 lamp_shine:red if=dial:red_lanterns>=4,!corin_left
+stand lamp_west_6 1 32 1 1 dock_lamp:flat if=!core_starlight_awake
+stand lamp_west_6 1 32 1 1 dock_lamp:gold if=core_starlight_awake,!corin_left
+stand lamp_west_6 1 32 1 1 dock_lamp:taken_in if=corin_left
+stand lamp_west_6_light 1 32 1 1 dock_lamp_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=3
+stand lamp_west_6_light 1 32 1 1 dock_lamp_glow:red if=dial:red_lanterns>=3,!corin_left
+stand lamp_east_6 7 32 1 1 dock_lamp_right:gold if=!corin_left
+stand lamp_east_6_light 7 32 1 1 dock_lamp_right_glow:weak if=!core_starlight_awake,starry
+stand lamp_east_6 7 32 1 1 dock_lamp_right:taken_in if=corin_left
+stand lamp_east_6_light 7 32 1 1 dock_lamp_right_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=3
+stand lamp_east_6_light 7 32 1 1 dock_lamp_right_glow:red if=dial:red_lanterns>=3,!corin_left
+flat shine_6 2 31 5 3 dock_light:weak if=!core_starlight_awake,starry
+flat shine_6 2 31 5 3 dock_light:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=3
+flat shine_6 2 31 5 3 dock_light:red if=dial:red_lanterns>=3,!corin_left
+flat water_6 0 32 2 2 lamp_shine:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=3
+flat water_6 0 32 2 2 lamp_shine:red if=dial:red_lanterns>=3,!corin_left
+stand lamp_west_7 1 43 1 1 dock_lamp:gold if=!corin_left
+stand lamp_west_7_light 1 43 1 1 dock_lamp_glow:weak if=!core_starlight_awake,starry
+stand lamp_west_7 1 43 1 1 dock_lamp:taken_in if=corin_left
+stand lamp_west_7_light 1 43 1 1 dock_lamp_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=2
+stand lamp_west_7_light 1 43 1 1 dock_lamp_glow:red if=dial:red_lanterns>=2,!corin_left
+stand lamp_east_7 7 43 1 1 dock_lamp_right:gold if=!corin_left
+stand lamp_east_7_light 7 43 1 1 dock_lamp_right_glow:weak if=!core_starlight_awake,starry
+stand lamp_east_7 7 43 1 1 dock_lamp_right:taken_in if=corin_left
+stand lamp_east_7_light 7 43 1 1 dock_lamp_right_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=2
+stand lamp_east_7_light 7 43 1 1 dock_lamp_right_glow:red if=dial:red_lanterns>=2,!corin_left
+flat shine_7 2 42 5 3 dock_light:weak if=!core_starlight_awake,starry
+flat shine_7 2 42 5 3 dock_light:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=2
+flat shine_7 2 42 5 3 dock_light:red if=dial:red_lanterns>=2,!corin_left
+flat water_7 0 43 2 2 lamp_shine:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=2
+flat water_7 0 43 2 2 lamp_shine:red if=dial:red_lanterns>=2,!corin_left
+stand lamp_west_8 1 49 1 1 dock_lamp:flat if=!core_starlight_awake
+stand lamp_west_8 1 49 1 1 dock_lamp:gold if=core_starlight_awake,!corin_left
+stand lamp_west_8 1 49 1 1 dock_lamp:taken_in if=corin_left
+stand lamp_west_8_light 1 49 1 1 dock_lamp_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=1
+stand lamp_west_8_light 1 49 1 1 dock_lamp_glow:red if=dial:red_lanterns>=1,!corin_left
+stand lamp_east_8 7 49 1 1 dock_lamp_right:gold if=!corin_left
+stand lamp_east_8_light 7 49 1 1 dock_lamp_right_glow:weak if=!core_starlight_awake,starry
+stand lamp_east_8 7 49 1 1 dock_lamp_right:taken_in if=corin_left
+stand lamp_east_8_light 7 49 1 1 dock_lamp_right_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=1
+stand lamp_east_8_light 7 49 1 1 dock_lamp_right_glow:red if=dial:red_lanterns>=1,!corin_left
+flat shine_8 2 48 5 3 dock_light:weak if=!core_starlight_awake,starry
+flat shine_8 2 48 5 3 dock_light:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=1
+flat shine_8 2 48 5 3 dock_light:red if=dial:red_lanterns>=1,!corin_left
+flat water_8 0 49 2 2 lamp_shine:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=1
+flat water_8 0 49 2 2 lamp_shine:red if=dial:red_lanterns>=1,!corin_left
+stand lamp_west_9 1 55 1 1 dock_lamp:gold if=!corin_left
+stand lamp_west_9_light 1 55 1 1 dock_lamp_glow:weak if=!core_starlight_awake,starry
+stand lamp_west_9 1 55 1 1 dock_lamp:taken_in if=corin_left
+stand lamp_west_9_light 1 55 1 1 dock_lamp_glow:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=1
+stand lamp_west_9_light 1 55 1 1 dock_lamp_glow:red if=dial:red_lanterns>=1,!corin_left
+flat shine_9 2 54 5 3 dock_light:weak if=!core_starlight_awake,starry
+flat shine_9 2 54 5 3 dock_light:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=1
+flat shine_9 2 54 5 3 dock_light:red if=dial:red_lanterns>=1,!corin_left
+flat water_9 0 55 2 2 lamp_shine:gold if=core_starlight_awake,!corin_left,starry,!dial:red_lanterns>=1
+flat water_9 0 55 2 2 lamp_shine:red if=dial:red_lanterns>=1,!corin_left
+// Stars on the water, some lanterns that drifted out from the village, and far in the south something warm.
+flat stars_1 9 18 4 1 stars_on_water:one if=starry
+flat stars_2 11 31 4 1 stars_on_water:two if=starry
+flat stars_3 10 38 4 1 stars_on_water:three if=starry
+flat stars_4 11 47 4 1 stars_on_water:one if=starry
+flat stars_5 11 24 4 1 stars_on_water:two if=starry
+flat stars_6 10 5 4 1 stars_on_water:three if=starry
+flat plankton_1 10 18 4 1 plankton if=core_starlight_awake,starry
+flat plankton_2 9 29 4 1 plankton if=core_starlight_awake,starry
+flat plankton_3 10 44 4 1 plankton if=core_starlight_awake,starry
+stand floats_1 10 9 4 1 water_lanterns:pastel if=core_starlight_lent,!corin_left,!dial:red_lanterns>=5
+stand floats_1 10 9 4 1 water_lanterns:red if=dial:red_lanterns>=5,!corin_left
+stand floats_2 11 20 4 1 water_lanterns:gold if=core_starlight_lent,!corin_left,!dial:red_lanterns>=4
+stand floats_2 11 20 4 1 water_lanterns:red if=dial:red_lanterns>=4,!corin_left
+flat south_glow 0 57 15 3 south_glow:one if=starry
+look south 3 58 3 1
+flat stars_west_1 0 18 1 1 stars_on_water:two if=starry
+flat stars_west_2 0 47 1 1 stars_on_water:two if=starry
+// After that night: a second rope.
+flat second_rope_1 2 6 4 1 second_rope if=corin_left
+flat second_rope_2 3 17 4 1 second_rope if=corin_left
+flat second_rope_3 2 30 4 1 second_rope if=corin_left
+flat second_rope_4 3 47 4 1 second_rope if=corin_left
+flat second_rope_5 2 53 4 1 second_rope if=corin_left
+hum lapping_north 4 6 lapping 8
+hum lapping_bay 7 23 lapping 9
+hum lapping_wide 4 38 lapping 10
+hum lapping_ship 9 57 lapping 9
