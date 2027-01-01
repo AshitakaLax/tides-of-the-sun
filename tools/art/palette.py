@@ -643,7 +643,29 @@ DRIFTLIGHT: dict[str, list[str]] = {}
 _add(DRIFTLIGHT)
 SKEIN: dict[str, list[str]] = {}
 _add(SKEIN)
-PRISM: dict[str, list[str]] = {}
+PRISM: dict[str, list[str]] = {
+    "prism_sand": ["#2a4a7c", "#5380a8", "#84b2c8", "#b2d8d8", "#e6f8ea"],  # pale sand under a lot of blue
+    "prism_reef": ["#1f2a60", "#364a8a", "#5673ae", "#7f9fca", "#b8d4e6"],  # the floor of the coral terraces
+    "prism_rock": ["#0c1842", "#182f62", "#274a82", "#3f6f9e", "#74a8c2"],  # the wall of the shaft
+    "prism_top": ["#060f2a", "#0a1a3d", "#12264f", "#1d3a6a", "#37629a"],  # rock from above, like the dark around a map
+    "prism_abyss": ["#071230", "#0b1c48", "#10285a", "#19407a", "#3f7cb0"],  # the open shaft
+    "prism_sea": ["#0f2a5c", "#153a72", "#1c4c8a", "#2c6ca6", "#6cb0cc"],  # nearer the light, and behind glass
+    "prism_stone": ["#20305c", "#40587e", "#6a86a2", "#98b4c0", "#d8ece4"],  # what the Tidewrights built
+    "prism_brass": ["#2e2844", "#705844", "#b28e4c", "#e4c46e", "#fff4ba"],
+    "deep_rose": ["#3e2052", "#90407e", "#da6a9e", "#ffa6b8", "#ffe8de"],
+    "deep_violet": ["#2c2a66", "#5a50b0", "#9282e2", "#c6b6fa", "#f4ecff"],
+    "deep_teal": ["#0e3f5a", "#17798c", "#33bab0", "#88eccc", "#e4fff2"],
+    "deep_gold": ["#4c3248", "#aa7240", "#ecb250", "#ffde88", "#fffcd6"],
+    "deep_orange": ["#502648", "#b85842", "#f28c5c", "#ffc090", "#fff0d6"],
+    "deep_cream": ["#4a4c74", "#9c9aae", "#dcd2ca", "#f8eeda", "#ffffff"],
+    "kelp": ["#0c3048", "#1c5c56", "#36895e", "#76b866", "#caea8e"],
+    "bubble": ["#4a86b4", "#8cc4dc", "#c8eef0", "#f0ffff", "#ffffff"],
+    "beam_amber": ["#7c3a30", "#d8662e", "#ff9c4c", "#ffd29a", "#fff6e4"],  # red-orange, far from Varek's crimson
+    "beam_green": ["#1c5c50", "#2fae72", "#6cf0a0", "#bcffd4", "#f4fff8"],
+    "beam_blue": ["#1e429c", "#3c7eea", "#7cb8ff", "#c4e4ff", "#f6fcff"],
+    "prism_well": ["#372f78", "#5546a6", "#7a6ad0", "#a997f0", "#e4d6ff"],  # the water of the Tide-Well
+    "pearl_light": ["#4a4290", "#7e6cd0", "#b8a4f8", "#e4d6ff", "#fffaff"],  # the Tide-Well and its core
+}
 _add(PRISM)
 SHOALS_ROOMS: dict[str, list[str]] = {
     "raft_dark": ["#1d162a", "#2b2238", "#45344f", "#63506a"],  # the tops of the walls; shade is the map builder's color

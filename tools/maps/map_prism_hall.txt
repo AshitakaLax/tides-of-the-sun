@@ -1,0 +1,147 @@
+// Prism Deep: the Hall. story/islands/05_starlight_shoals.md section 9, room 3.
+// Dry, calm and enormous. Ten seats look at one that nobody took. The well is behind them.
+family prism_deep
+music mus_prism_deep
+
+ground
+~~~~WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW~~~~
+~~~~WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW~~~~
+~~~~WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW~~~~
+~~~~WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW~~~~
+~~~~WWWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWWW~~~~
+~~~~WWWWWWWWWWWWWWWWWKKKWWWWWWWWWWWWWWWWW~~~~
+~~~~~KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~~~
+~~~~~KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~~~
+vv~~~KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~vv
+vv~~~KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~vv
+vv~~~KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~vv
+vv~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~vv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKK....K~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKK.....K~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKK.....K~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKK....KK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKK....KK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KKK...KKKKKKK_________KKKKKKKKKKKKK~~vvv
+vvv~~KK.....KKKKKK_________KKKKKKKKKKKKK~~vvv
+vv~~~KK.....KKKKKK_________KKKKKKKKKKKKK~~~vv
+vv~~~KK.....KKKKKK_________KKKKKKKKKKKKK~~~vv
+vv~~~KK.....KKKKKK_________KKKKKKKKKKKKK~~~vv
+vv~~~KKK...KKKKKKK_________KKKKKKKKKKKKK~~~vv
+~~~~~KKKKKKKKKKKKK_________KKKKKKKKKKKKK~~~~~
+~~~~~~~~~KKKKKKKKK_________KKKKKKKKK~~~~~~~~~
+~~~~~~~~~KKKKKKKKKKKK___KKKKKKKKKKKK~~~~~~~~~
+~~~~~~~~~~~~~~~~~KKKK___KKKK~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~K___K~~~~~~~~~~~~~~~~~~~~
+
+objects
+spawn from_wall 22 32 up
+exit to_wall 20 34 5 1 map_prism_wall from_hall
+spawn from_well 22 7 down
+exit to_well 21 4 3 1 map_prism_well from_hall
+
+// The north wall: the arch to the well, tall windows, and pictures cut into the stone.
+stand arch 20 5 5 1 arch_to_well
+stand window_1 7 5 3 1 tall_window
+stand window_2 12 5 3 1 tall_window
+stand window_3 30 5 3 1 tall_window
+stand window_4 35 5 3 1 tall_window
+stand carving_1 16 5 3 1 carving_boats
+stand carving_2 26 5 3 1 carving_beam
+look carved_boats 16 6 3 1
+look carved_beam 26 6 3 1
+flat light_1 7 11 4 4 window_light
+flat light_2 12 11 4 4 window_light
+flat light_3 30 11 4 4 window_light
+flat light_4 35 11 4 4 window_light
+
+save hall_lamp 25 7 1 1 hall_lamp
+
+// The seats, and the one that faces them.
+prop stone_seats 7 9 10 1 stone_seats
+prop stone_seats_east 28 9 10 1 stone_seats
+prop empty_seat 21 15 3 1 empty_seat if=!used:empty_seat
+flat seat_marks 21 14 6 2 seat_hollow if=used:empty_seat
+prop empty_seat_moved 25 15 3 1 empty_seat if=used:empty_seat
+chest ch_ss_04 22 15 if=used:empty_seat
+
+// Pictures of small stones along the aisle.
+flat floor_roof 19 17 7 5 mosaic_roof
+flat floor_hand 20 22 5 5 mosaic_hand
+flat floor_wave 20 28 5 5 mosaic_wave
+look mosaic_roof 22 19 1 1
+look mosaic_hand 22 24 1 1
+look mosaic_wave 22 30 1 1
+
+// Pillars.
+prop pillar_1 15 16 2 1 pillar
+prop pillar_2 28 16 2 1 pillar
+prop pillar_3 15 22 2 1 pillar_coral
+prop pillar_4 28 22 2 1 pillar
+prop pillar_5 15 28 2 1 pillar
+prop pillar_6 28 28 2 1 pillar_coral
+prop broken_pillar 8 20 2 1 pillar_broken
+prop fallen_pillar 9 22 4 1 pillar_fallen
+
+stand glass_w0 4 6 1 4 side_glass
+stand glass_e0 40 6 1 4 side_glass
+stand glass_w1 4 10 1 4 side_glass
+stand glass_e1 40 10 1 4 side_glass
+stand glass_w2 4 14 1 4 side_glass
+stand glass_e2 40 14 1 4 side_glass
+stand glass_w3 4 18 1 4 side_glass
+stand glass_e3 40 18 1 4 side_glass
+stand glass_w4 4 22 1 4 side_glass
+stand glass_e4 40 22 1 4 side_glass
+stand glass_w5 4 26 1 4 side_glass
+stand glass_e5 40 26 1 4 side_glass
+
+fight enc_ss_06 9 16
+fight enc_ss_06 34 21
+fight enc_ss_06 22 27
+fight enc_ss_06 18 16
+ambush east_wing 30 15 10 16 enc_ss_06
+
+// What the sea has brought, and what people left.
+prop garden_1 6 30 4 1 coral_garden
+prop table_1 34 30 4 1 table_coral
+prop head_1 6 25 2 1 coral_head
+prop sponge_1 11 30 1 1 tube_sponge
+prop anemone_1 38 13 1 1 anemone_b
+prop fan_1 37 26 2 1 rose_fan
+prop bench_1 6 13 3 1 stone_bench
+prop bench_2 36 18 3 1 stone_bench
+prop bench_3 31 25 3 1 stone_bench
+prop urn_1 5 6 1 1 urn
+prop urn_2 39 6 1 1 urn_b
+prop urns 32 30 1 1 urn
+prop urn_4 33 30 1 1 urn_b
+prop lamp_1 17 9 1 1 pearl_lamp:dim if=!core_starlight_awake
+prop lamp_1 17 9 1 1 pearl_lamp:lit if=core_starlight_awake
+prop lamp_2 27 9 1 1 pearl_lamp:dim if=!core_starlight_awake
+prop lamp_2 27 9 1 1 pearl_lamp:lit if=core_starlight_awake
+prop lamp_3 17 25 1 1 pearl_lamp:dim if=!core_starlight_awake
+prop lamp_3 17 25 1 1 pearl_lamp:lit if=core_starlight_awake
+prop lamp_4 27 25 1 1 pearl_lamp:dim if=!core_starlight_awake
+prop lamp_4 27 25 1 1 pearl_lamp:lit if=core_starlight_awake
+flat far_1 1 10 1 6 beam_fading:fading if=!core_starlight_awake
+flat far_1 1 10 1 6 beam_fading:lit if=core_starlight_awake
+flat far_2 43 14 1 6 beam_fading_c:fading if=!core_starlight_awake
+flat far_2 43 14 1 6 beam_fading_c:lit if=core_starlight_awake
+flat far_3 0 20 1 6 beam_fading_b:lit if=core_starlight_awake
+flat far_4 44 8 1 6 beam_fading_b:lit if=core_starlight_awake
+flat star_1 9 27 1 1 starfish
+flat star_2 36 14 1 1 starfish_c
+flat shells_1 10 25 1 1 shells
+look west_glass 5 18 1 2
+
+glide fish_1 44 30 1 1 shoal_left 41 -3 34 5
+glide fish_2 0 33 1 1 shoal_b_right 2 -3 30 9
+glide jelly_1 0 26 1 1 jelly_b 0 -3 80 2
+glide jelly_2 44 24 1 1 jelly 42 -3 96 7
