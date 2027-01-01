@@ -1,0 +1,451 @@
+// Skein. story/islands/villages/skein.md section 2.
+// Three towers with decks at three heights: `=` is the highest, then `d`, then `_`, and `r` is the Cradle below them all.
+// Nobody uses stairs. Every line runs one way; ladders are only in the middle tower. The net of lines:
+//   middle high -> west high (1), east high (2), the Cradle (3)      west high -> west middle (4), middle middle (13)
+//   west middle -> west low (5) -> landing (6)                       east high -> east middle (7)
+//   east middle -> middle low (8), east low (9) -> landing (10)      the Cradle -> east middle (11)
+//   middle middle -> west middle (12)                                landing, low, middle, high: net and ladders
+family skein
+music mus_skein
+dark_when starry
+
+ground
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvLvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvLvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvLvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvLvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvv========vvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvv===========vvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvv===========vvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvv===========vvvvvvvvvvvvvvvvv
+v=========vvvvvvv===========vvvvvvvvvvvvvvvvv
+v=========vvvvvvv===========vvvvvvvvvvvvvvvvv
+v==========vvvvvv===========vvvvvvvv=======vv
+v==========vvvvvvv=========vvvvvvvv=========v
+v==========vvvvvvvvvvvLvvvvvvvvvvvv=========v
+v==========vvvvvvvvvvvLvvvvvvvvvvvv=========v
+vv========vvvvvvvvvvvvLvvvvvvvvvvvv=========v
+vvvvvvvvvvvvvvvvvvvvvvLvvvvvvvvvvvv=========v
+vvvvvvvvvvvvvvvvvvvvvvLvvvvvvrrrrvv=======vvv
+vvvvvvvvvvvvvvvvvdddddddddvvvrrrrvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvddddddddddvvrrrrvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvddddddddddvvrrrrvvvvvvvvvvvv
+vddddddddvvvvvvvvddddddddddvvvvvvvvvvvvvvvvvv
+vdddddddddvvvvvvvddddddddddvvvvvvvvvvvvvvvvvv
+vdddddddddvvvvvvvddddddddddvvvvvvvvvddddddddv
+vdddddddddvvvvvvvddddddddddvvvvvvvvdddddddddv
+vdddddddddvvvvvvvvddddddddvvvvvvvvvdddddddddv
+vdddddddddvvvvvvvvvvvvLvvvvvvvvvvvvdddddddddv
+vvdddddddvvvvvvvvvvvvvLvvvvvvvvvvvvdddddddddv
+vvvvvvvvvvvvvvvvvvvvvvLvvvvvvvvvvvvdddddddddv
+vvvvvvvvvvvvvvvvvvvvvvLvvvvvvvvvvvvdddddddvvv
+vvvvvvvvvvvvvvvvvvvvvvLvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvv__________vvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvv___________vvvvvvvvvvvvvvvvv
+v________vvvvvvvv___________vvvvvvvvvvvvvvvvv
+v_________vvvvvvv___________vvvvvvvvvvvvvvvvv
+v_________vvvvvvv___________vvvvvvvv________v
+v_________vvvvvvv___________vvvvvvv_________v
+v_________vvvvvvv___________vvvvvvv_________v
+v_________vvvvvvvvv________vvvvvvvv_________v
+vvv_______vvvvvvvvvvvgggvvvvvvvvvvv_________v
+vvvvvvvvvvvvvvvvvvvvvgggvvvvvvvvvvv_________v
+vvvvvvvvvvvvvvvvvvvvvgggvvvvvvvvvvv________vv
+vvvvvvvvvvvvvvvvvvvvvgggvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvgggvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvv___________vvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv_____________vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv_____________vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv_____________vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv_____________vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv_____________vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvv__________vvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvv___vvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvv___vvvvvvvvvvvvvvvvvvvvv
+
+objects
+// Ways in and out. The first spawn is the gangway from the flats.
+spawn from_towers 22 52 up
+spawn from_loft 5 13 down
+spawn from_relay 22 7 down
+exit to_towers 21 54 3 1 map_shoals_towers from_skein
+exit to_loft 5 12 1 1 map_riggers_loft door
+exit to_relay 22 3 1 1 map_relay_top from_skein
+// The lines, one way each. Post and first cell are the same; the end post stands north of the mat.
+zip zip_1 17 10 1 1 10 14
+zip zip_2 27 10 1 1 35 17
+zip zip_3 25 13 1 1 30 20
+zip zip_4 6 16 1 1 8 25
+zip zip_5 3 28 1 1 7 36
+zip zip_6 9 40 1 1 17 48
+zip zip_7 41 18 1 1 38 26
+zip zip_8 35 30 1 1 27 35
+zip zip_9 41 30 1 1 37 38
+zip zip_10 35 42 1 1 27 48
+zip zip_11 32 21 1 1 35 27
+zip zip_12 17 25 1 1 9 28
+zip zip_13 9 16 1 1 17 22
+// Once the relay runs, every line has a second one beside it that goes back.
+zip zip_1_back 10 13 1 1 17 11 if=quest:sq_zip_line_showdown>=5
+zip zip_2_back 35 16 1 1 27 11 if=quest:sq_zip_line_showdown>=5
+zip zip_3_back 30 19 1 1 25 14 if=quest:sq_zip_line_showdown>=5
+zip zip_4_back 8 24 1 1 6 17 if=quest:sq_zip_line_showdown>=5
+zip zip_5_back 7 35 1 1 3 29 if=quest:sq_zip_line_showdown>=5
+zip zip_6_back 17 47 1 1 9 41 if=quest:sq_zip_line_showdown>=5
+zip zip_7_back 38 25 1 1 41 19 if=quest:sq_zip_line_showdown>=5
+zip zip_8_back 27 34 1 1 35 31 if=quest:sq_zip_line_showdown>=5
+zip zip_9_back 37 37 1 1 41 31 if=quest:sq_zip_line_showdown>=5
+zip zip_10_back 27 47 1 1 35 43 if=quest:sq_zip_line_showdown>=5
+zip zip_11_back 35 26 1 1 32 22 if=quest:sq_zip_line_showdown>=5
+zip zip_12_back 9 27 1 1 17 26 if=quest:sq_zip_line_showdown>=5
+zip zip_13_back 17 21 1 1 9 17 if=quest:sq_zip_line_showdown>=5
+prop post_1 17 10 1 1 line_post:sw
+stand post_1_light 17 10 1 1 line_light:sw if=starry
+prop end_1 10 13 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_1 10 13 1 1 line_post:e if=quest:sq_zip_line_showdown>=5
+stand end_1_light 10 13 1 1 line_light:e if=starry,quest:sq_zip_line_showdown>=5
+flat mat_1 10 14 1 1 mat
+flat mat_1_back 17 11 1 1 mat if=quest:sq_zip_line_showdown>=5
+prop post_2 27 10 1 1 line_post:se
+stand post_2_light 27 10 1 1 line_light:se if=starry
+prop end_2 35 16 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_2 35 16 1 1 line_post:nw if=quest:sq_zip_line_showdown>=5
+stand end_2_light 35 16 1 1 line_light:nw if=starry,quest:sq_zip_line_showdown>=5
+flat mat_2 35 17 1 1 mat
+flat mat_2_back 27 11 1 1 mat if=quest:sq_zip_line_showdown>=5
+prop post_3 25 13 1 1 line_post:se
+stand post_3_light 25 13 1 1 line_light:se if=starry
+prop end_3 30 19 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_3 30 19 1 1 line_post:nw if=quest:sq_zip_line_showdown>=5
+stand end_3_light 30 19 1 1 line_light:nw if=starry,quest:sq_zip_line_showdown>=5
+flat mat_3 30 20 1 1 mat
+flat mat_3_back 25 14 1 1 mat if=quest:sq_zip_line_showdown>=5
+prop post_4 6 16 1 1 line_post:s
+stand post_4_light 6 16 1 1 line_light:s if=starry
+prop end_4 8 24 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_4 8 24 1 1 line_post:n if=quest:sq_zip_line_showdown>=5
+stand end_4_light 8 24 1 1 line_light:n if=starry,quest:sq_zip_line_showdown>=5
+flat mat_4 8 25 1 1 mat
+flat mat_4_back 6 17 1 1 mat if=quest:sq_zip_line_showdown>=5
+prop post_5 3 28 1 1 line_post:s
+stand post_5_light 3 28 1 1 line_light:s if=starry
+prop end_5 7 35 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_5 7 35 1 1 line_post:nw if=quest:sq_zip_line_showdown>=5
+stand end_5_light 7 35 1 1 line_light:nw if=starry,quest:sq_zip_line_showdown>=5
+flat mat_5 7 36 1 1 mat
+flat mat_5_back 3 29 1 1 mat if=quest:sq_zip_line_showdown>=5
+prop post_6 9 40 1 1 line_post:se
+stand post_6_light 9 40 1 1 line_light:se if=starry
+prop end_6 17 47 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_6 17 47 1 1 line_post:nw if=quest:sq_zip_line_showdown>=5
+stand end_6_light 17 47 1 1 line_light:nw if=starry,quest:sq_zip_line_showdown>=5
+flat mat_6 17 48 1 1 mat
+flat mat_6_back 9 41 1 1 mat if=quest:sq_zip_line_showdown>=5
+prop post_7 41 18 1 1 line_post:s
+stand post_7_light 41 18 1 1 line_light:s if=starry
+prop end_7 38 25 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_7 38 25 1 1 line_post:n if=quest:sq_zip_line_showdown>=5
+stand end_7_light 38 25 1 1 line_light:n if=starry,quest:sq_zip_line_showdown>=5
+flat mat_7 38 26 1 1 mat
+flat mat_7_back 41 19 1 1 mat if=quest:sq_zip_line_showdown>=5
+prop post_8 35 30 1 1 line_post:sw
+stand post_8_light 35 30 1 1 line_light:sw if=starry
+prop end_8 27 34 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_8 27 34 1 1 line_post:ne if=quest:sq_zip_line_showdown>=5
+stand end_8_light 27 34 1 1 line_light:ne if=starry,quest:sq_zip_line_showdown>=5
+flat mat_8 27 35 1 1 mat
+flat mat_8_back 35 31 1 1 mat if=quest:sq_zip_line_showdown>=5
+prop post_9 41 30 1 1 line_post:s
+stand post_9_light 41 30 1 1 line_light:s if=starry
+prop end_9 37 37 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_9 37 37 1 1 line_post:ne if=quest:sq_zip_line_showdown>=5
+stand end_9_light 37 37 1 1 line_light:ne if=starry,quest:sq_zip_line_showdown>=5
+flat mat_9 37 38 1 1 mat
+flat mat_9_back 41 31 1 1 mat if=quest:sq_zip_line_showdown>=5
+prop post_10 35 42 1 1 line_post:sw
+stand post_10_light 35 42 1 1 line_light:sw if=starry
+prop end_10 27 47 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_10 27 47 1 1 line_post:ne if=quest:sq_zip_line_showdown>=5
+stand end_10_light 27 47 1 1 line_light:ne if=starry,quest:sq_zip_line_showdown>=5
+flat mat_10 27 48 1 1 mat
+flat mat_10_back 35 43 1 1 mat if=quest:sq_zip_line_showdown>=5
+prop post_11 32 21 1 1 line_post:s
+stand post_11_light 32 21 1 1 line_light:s if=starry
+prop end_11 35 26 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_11 35 26 1 1 line_post:nw if=quest:sq_zip_line_showdown>=5
+stand end_11_light 35 26 1 1 line_light:nw if=starry,quest:sq_zip_line_showdown>=5
+flat mat_11 35 27 1 1 mat
+flat mat_11_back 32 22 1 1 mat if=quest:sq_zip_line_showdown>=5
+prop post_12 17 25 1 1 line_post:sw
+stand post_12_light 17 25 1 1 line_light:sw if=starry
+prop end_12 9 27 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_12 9 27 1 1 line_post:e if=quest:sq_zip_line_showdown>=5
+stand end_12_light 9 27 1 1 line_light:e if=starry,quest:sq_zip_line_showdown>=5
+flat mat_12 9 28 1 1 mat
+flat mat_12_back 17 26 1 1 mat if=quest:sq_zip_line_showdown>=5
+prop post_13 9 16 1 1 line_post:se
+stand post_13_light 9 16 1 1 line_light:se if=starry
+prop end_13 17 21 1 1 line_post:end if=!quest:sq_zip_line_showdown>=5
+prop end_13 17 21 1 1 line_post:nw if=quest:sq_zip_line_showdown>=5
+stand end_13_light 17 21 1 1 line_light:nw if=starry,quest:sq_zip_line_showdown>=5
+flat mat_13 17 22 1 1 mat
+flat mat_13_back 9 17 1 1 mat if=quest:sq_zip_line_showdown>=5
+// The lagoon, a long way down.
+flat village_shadow 29 49 9 5 village_shadow
+flat reef_1 10 0 6 4 reef
+flat reef_2 29 1 5 5 reef_b
+flat reef_3 11 30 4 3 reef_c
+flat reef_4 8 49 6 4 reef
+flat reef_5 29 24 4 3 reef_c
+flat reef_6 29 38 5 5 reef_b
+glide tiny_boat 24 54 1 1 tiny_boat 47 54 80 5
+glide tiny_boat_lamp 24 54 1 1 tiny_boat_light 47 54 80 5 if=starry
+flat stars_1 11 5 4 4 stars if=starry
+flat stars_2 12 17 4 4 stars_b if=starry
+flat stars_3 12 25 4 4 stars_c if=starry
+flat stars_4 11 41 4 4 stars if=starry
+flat stars_5 30 8 4 4 stars_b if=starry
+flat stars_6 30 14 4 4 stars_c if=starry
+flat stars_7 30 28 4 4 stars if=starry
+flat stars_8 30 34 4 4 stars_b if=starry
+flat stars_9 30 44 4 4 stars_c if=starry
+flat stars_10 0 5 4 4 stars_c if=starry
+flat stars_11 39 1 4 4 stars if=starry
+flat stars_12 9 45 4 4 stars_b if=starry
+flat stars_13 0 47 4 4 stars_c if=starry
+flat stars_14 0 0 4 4 stars_b if=starry
+flat stars_15 33 0 4 4 stars_c if=starry
+flat glow_1 11 9 4 5 glow_long if=starry,core_starlight_awake
+flat glow_2 12 20 4 3 glow_wide if=starry,core_starlight_awake
+flat glow_3 11 36 4 5 glow_long if=starry,core_starlight_awake
+flat glow_4 30 24 4 3 glow_wide if=starry,core_starlight_awake
+flat glow_5 30 31 4 3 glow_wide if=starry,core_starlight_awake
+flat glow_6 31 40 4 5 glow_long if=starry,core_starlight_awake
+flat glow_7 30 9 4 3 glow_wide if=starry,core_starlight_awake
+flat glow_8 10 47 4 3 glow_wide if=starry,core_starlight_awake
+// The three masts, and what one sees below a deck.
+flat relay_above 17 0 11 7 relay_above
+stand head_west 3 6 5 2 head_west
+stand head_east 37 11 5 2 head_east
+flat mast_1 20 15 5 5 mast_ladder:mid
+flat mast_2 20 28 5 5 mast_ladder:low
+flat mast_3 20 41 5 5 mast_open:low
+flat mast_4 3 18 5 5 mast:mid
+flat mast_5 3 30 5 5 mast:low
+flat foot_west 3 42 5 9 mast_foot
+flat mast_6 37 20 5 5 mast:mid
+flat mast_7 37 32 5 5 mast:low
+flat foot_east 37 44 5 9 mast_foot
+flat net_seam_top 21 41 3 1 net_seam
+flat net_seam_low 21 45 3 1 net_seam
+flat mh_joists_1 18 15 4 1 joists_4:high
+flat mh_joists_2 23 15 2 1 joists_2:high
+flat mh_joists_3 26 15 1 1 joists_1:high
+stand mh_rail_4 18 14 4 1 rail_4:high
+stand mh_rail_5 23 14 2 1 rail_2:high
+stand mh_rail_6 26 14 1 1 rail_1:high
+flat mm_joists_1 18 28 4 1 joists_4:mid
+flat mm_joists_2 23 28 2 1 joists_2:mid
+flat mm_joists_3 25 28 1 1 joists_1:mid
+stand mm_rail_4 18 27 4 1 rail_4:mid
+stand mm_rail_5 23 27 2 1 rail_2:mid
+stand mm_rail_6 25 27 1 1 rail_1:mid
+flat ml_joists_1 19 41 2 1 joists_2:low
+flat ml_joists_2 24 41 2 1 joists_2:low
+flat ml_joists_3 26 41 1 1 joists_1:low
+stand ml_rail_4 19 40 2 1 rail_2:low
+stand ml_rail_5 24 40 2 1 rail_2:low
+stand ml_rail_6 26 40 1 1 rail_1:low
+flat la_joists_1 18 53 2 1 joists_2:low
+flat la_joists_2 20 53 1 1 joists_1:low
+flat la_joists_3 24 53 4 1 joists_4:low
+stand la_rail_4 18 52 2 1 rail_2:low
+stand la_rail_5 20 52 1 1 rail_1:low
+stand la_rail_6 24 52 4 1 rail_4:low
+flat wh_joists_1 2 18 4 1 joists_4:high
+flat wh_joists_2 6 18 4 1 joists_4:high
+stand wh_rail_3 2 17 4 1 rail_4:high
+stand wh_rail_4 6 17 4 1 rail_4:high
+flat wm_joists_1 2 30 4 1 joists_4:mid
+flat wm_joists_2 6 30 2 1 joists_2:mid
+flat wm_joists_3 8 30 1 1 joists_1:mid
+stand wm_rail_4 2 29 4 1 rail_4:mid
+stand wm_rail_5 6 29 2 1 rail_2:mid
+stand wm_rail_6 8 29 1 1 rail_1:mid
+flat wl_joists_1 3 42 4 1 joists_4:low
+flat wl_joists_2 7 42 2 1 joists_2:low
+flat wl_joists_3 9 42 1 1 joists_1:low
+stand wl_rail_4 3 41 4 1 rail_4:low
+stand wl_rail_5 7 41 2 1 rail_2:low
+stand wl_rail_6 9 41 1 1 rail_1:low
+flat eh_joists_1 35 20 4 1 joists_4:high
+flat eh_joists_2 39 20 2 1 joists_2:high
+flat eh_joists_3 41 20 1 1 joists_1:high
+stand eh_rail_4 35 19 4 1 rail_4:high
+stand eh_rail_5 39 19 2 1 rail_2:high
+stand eh_rail_6 41 19 1 1 rail_1:high
+flat em_joists_1 35 32 4 1 joists_4:mid
+flat em_joists_2 39 32 2 1 joists_2:mid
+flat em_joists_3 41 32 1 1 joists_1:mid
+stand em_rail_4 35 31 4 1 rail_4:mid
+stand em_rail_5 39 31 2 1 rail_2:mid
+stand em_rail_6 41 31 1 1 rail_1:mid
+flat el_joists_1 35 44 4 1 joists_4:low
+flat el_joists_2 39 44 4 1 joists_4:low
+stand el_rail_3 35 43 4 1 rail_4:low
+stand el_rail_4 39 43 4 1 rail_4:low
+flat cr_joists_1 29 23 4 1 joists_4:deep
+stand cr_rail_2 29 22 4 1 rail_4:deep
+flat mh_brace_left 18 15 3 2 brace_left:high
+flat mh_brace_right 24 15 3 2 brace_right:high
+flat mm_brace_left 18 28 3 2 brace_left:mid
+flat mm_brace_right 24 28 3 2 brace_right:mid
+flat wh_brace_left 1 18 3 2 brace_left:high
+flat wh_brace_right 7 18 3 2 brace_right:high
+flat wm_brace_left 1 30 3 2 brace_left:mid
+flat wm_brace_right 7 30 3 2 brace_right:mid
+flat eh_brace_left 35 20 3 2 brace_left:high
+flat eh_brace_right 41 20 3 2 brace_right:high
+flat em_brace_left 35 32 3 2 brace_left:mid
+flat em_brace_right 41 32 3 2 brace_right:mid
+stand cradle_rope_1 27 14 4 6 cradle_rope:left
+stand cradle_rope_2 32 14 4 6 cradle_rope:right
+// The highest deck of the middle tower: Kip, his board, and the best view.
+person npc_kip 26 10 down
+prop kip_times 23 8 3 1 kip_board
+prop telescope 18 9 4 1 telescope_bench
+prop coil_1 19 13 1 1 rope_coil:two
+prop coil_2 20 13 1 1 rope_coil:one
+stand kite_1 26 8 4 1 kite
+prop lamp_1 18 12 1 1 lantern_post:gold if=!corin_left
+prop lamp_1 18 12 1 1 lantern_post:bare if=corin_left
+stand lamp_1_light 18 12 1 1 lantern_light:gold if=starry,!corin_left
+flat lamp_1_pool 17 11 5 3 light_pool:gold if=starry,!corin_left
+// The Riggers' Loft.
+prop riggers_loft 1 11 9 2 loft
+flat riggers_loft_pool 3 13 5 3 light_pool:gold if=starry
+stand riggers_loft_lit 1 12 9 1 loft_lit if=starry
+prop coil_3 1 14 1 1 rope_coil:one
+prop coil_4 1 15 1 1 rope_coil:two
+prop chime 2 15 1 1 shell_chime
+// Hammocks like fruit.
+prop hammocks 1 24 7 1 hammock_tree
+prop hammocks 5 28 3 1 hammock:sky
+prop bird_house 9 25 1 1 bird_house:tall
+prop lamp_2 2 26 1 1 lantern_post:violet if=!corin_left
+prop lamp_2 2 26 1 1 lantern_post:bare if=corin_left
+stand lamp_2_light 2 26 1 1 lantern_light:violet if=starry,!corin_left
+flat lamp_2_pool 1 25 5 3 light_pool:violet if=starry,!corin_left
+// Divers live near the water.
+prop washing 1 40 6 1 washing
+prop pearl_heap 7 38 2 1 shell_heap
+prop drying_net 1 36 4 1 drying_net
+prop crate_1 7 40 1 1 crate:floats
+stand long_basket 0 46 2 1 basket_long
+// The middle of the middle tower: every knot of the village has its tag here.
+save tag_board 23 21 3 1 tag_board:full if=!corin_left
+save tag_board 23 21 3 1 tag_board:fuller if=corin_left
+flat tag_board_pool 22 21 5 3 light_pool:gold if=starry
+stand tag_board_light 23 21 3 1 tag_board_light if=starry
+prop big_reel 18 23 3 1 spool
+person villager_v 24 25 left if=!corin_left
+prop crate_2 19 26 1 1 crate:floats
+prop planter_1 25 26 1 1 planter:flowers
+// Mother Abalone's kitchen.
+prop abalone_hut 17 33 5 2 hut:pink
+flat abalone_hut_pool 17 35 5 3 light_pool:violet if=starry
+stand abalone_hut_lit 17 34 5 1 hut_lit:pink if=starry
+prop supper_pot 23 35 3 1 cooking_pot
+flat supper_pool 22 35 5 3 light_pool:gold if=starry
+stand supper_fire 23 35 3 1 cooking_fire if=starry
+person npc_mother_abalone 24 36 down
+prop long_table 22 38 4 1 table
+prop stool_1 22 39 1 1 stool:pink
+prop stool_2 24 39 1 1 stool:sky
+prop planter_2 18 36 1 1 planter:beans
+prop hammocks 18 39 2 1 hammock:coral
+// The landing.
+prop village_sign 17 51 4 1 village_sign
+prop rain_barrel 26 46 2 1 rain_barrel
+prop crate_3 18 46 1 1 crate:fruit
+prop lamp_3 20 46 1 1 lantern_post:pink if=!corin_left
+prop lamp_3 20 46 1 1 lantern_post:bare if=corin_left
+stand lamp_3_light 20 46 1 1 lantern_light:pink if=starry,!corin_left
+flat lamp_3_pool 18 46 5 3 light_pool:pink if=starry,!corin_left
+prop lamp_4 24 46 1 1 lantern_post:blue if=!corin_left
+prop lamp_4 24 46 1 1 lantern_post:bare if=corin_left
+stand lamp_4_light 24 46 1 1 lantern_light:blue if=starry,!corin_left
+flat lamp_4_pool 23 46 5 3 light_pool:blue if=starry,!corin_left
+prop planter_3 24 51 2 1 planter:flowers
+stand bunting_1 17 53 4 1 bunting
+stand bunting_2 24 53 4 1 bunting
+// The lookouts' deck.
+prop lookout_bench 37 15 4 1 telescope_bench
+prop bird_house_2 42 14 1 1 bird_house:pink
+person villager_v 37 18 down if=corin_left
+person villager_v-2 38 18 down if=corin_left
+stand kite_2 41 14 4 1 kite
+prop lamp_5 36 14 1 1 lantern_post:mint if=!corin_left
+prop lamp_5 36 14 1 1 lantern_post:bare if=corin_left
+stand lamp_5_light 36 14 1 1 lantern_light:mint if=starry,!corin_left
+flat lamp_5_pool 35 14 5 3 light_pool:mint if=starry,!corin_left
+// A yellow hut with a garden.
+prop yellow_hut 39 25 5 2 hut:yellow
+flat yellow_hut_pool 39 27 5 3 light_pool:pink if=starry
+stand yellow_hut_lit 39 26 5 1 hut_lit:yellow if=starry
+prop planter_4 42 28 2 1 planter:beans
+prop hammocks 37 29 3 1 hammock:violet
+// The kite maker.
+prop mint_hut 39 38 5 2 hut:mint
+flat mint_hut_pool 39 40 5 3 light_pool:gold if=starry
+stand mint_hut_lit 39 39 5 1 hut_lit:mint if=starry
+prop tool_rack 38 42 3 1 tool_rack
+prop crate_4 42 41 1 1 crate:fruit
+stand cabin_1 1 42 3 5 pod:pink
+stand cabin_1_lit 1 42 3 5 pod_lit:pink if=starry
+stand cabin_2 41 44 3 5 pod:yellow
+stand cabin_2_lit 41 44 3 5 pod_lit:yellow if=starry
+stand hat 39 34 1 1 hat
+// The two strings of lanterns.
+prop string_pole_1 9 36 1 1 string_pole
+prop string_pole_2 17 36 1 1 string_pole
+stand lines_down 9 35 9 3 lines_down if=!quest:sq_zip_line_showdown>=5
+stand lines_up 9 35 9 1 lines_up if=quest:sq_zip_line_showdown>=5
+stand lines_light 9 35 9 1 lines_light if=starry,quest:sq_zip_line_showdown>=5
+prop string_pole_3 27 39 1 1 string_pole
+prop string_pole_4 35 39 1 1 string_pole
+stand lines_down 27 38 9 3 lines_down if=!quest:sq_zip_line_showdown>=5
+stand lines_up 27 38 9 1 lines_up if=quest:sq_zip_line_showdown>=5
+stand lines_light 27 38 9 1 lines_light if=starry,quest:sq_zip_line_showdown>=5
+// The Cradle hangs lowest over the water, and only one line goes there.
+chest ch_sk_01 31 21
+prop cradle_lamp 29 20 1 1 lantern_post:violet if=!corin_left
+prop cradle_lamp 29 20 1 1 lantern_post:bare if=corin_left
+stand cradle_lamp_light 29 20 1 1 lantern_light:violet if=starry,!corin_left
+flat cradle_lamp_pool 29 20 3 2 light_spot:violet if=starry,!corin_left
+// What passes by.
+glide cloud_1 11 0 5 1 cloud 11 58 120 12
+glide cloud_2 29 0 5 1 cloud_b 29 58 130 20 if=!starry
+glide gull_1 13 0 1 1 far_gull 15 55 24 14
+glide gull_2 28 0 1 1 far_gull 34 56 28 22
+// Things to look at.
+look south_rail 39 19 1 1
+look lost_hat 39 31 1 1
+look village_shadow 28 50 1 1
+look maker_stamp 24 33 1 1
+look sea_below 29 22 1 1
+// The morning after the red night: the lanterns are packed away, and every knot has a new tag.
+prop lantern_crate 24 27 2 1 lantern_crate if=corin_left
+prop lantern_crate 26 51 2 1 lantern_crate if=corin_left
+stand rail_tags_1 18 27 4 1 rail_tags if=corin_left
+stand rail_tags_2 23 40 4 1 rail_tags if=corin_left
+stand rail_tags_3 2 17 4 1 rail_tags if=corin_left
+stand rail_tags_4 35 19 4 1 rail_tags if=corin_left
+stand rail_tags_5 36 43 4 1 rail_tags if=corin_left
+stand rail_tags_6 3 29 4 1 rail_tags if=corin_left
+// Below the decks.
+stand hanging_net 17 41 4 3 hanging_net
+stand short_basket 42 19 2 3 basket
