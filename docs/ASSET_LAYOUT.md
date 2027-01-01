@@ -152,12 +152,14 @@ is shown in turn, so a row with fewer pictures than the sheet has columns repeat
 | `props/phonograph` | 24x24 | still, playing |
 | `props/purse` | 16x16 | fly, lie |
 | `props/diving_bell` | 48x64 | open (hangs above the water, door open, room for somebody to step in), closed (lamp lit, sways), deep (stands on the sea floor, warm light in the window, bubbles) |
+| `props/diving_bell_lights` | 48x64 | open, closed, deep: the lamp and the window of the bell, laid over her at night (`"glow": true`) |
 | `props/bell_winch` | 48x48 | still, turning: crank, drum and speaking tube |
 | `props/iron_vow` | 224x144 | far (a black shape with one red lamp), near (seen from the side, red lamps, sails like shutters), dark (without lamps) |
 | `props/neon_bottle` | 16x16 | buried, marigold, cocoa, tar; `"glow": true` |
 | `props/sky_lantern` | 16x24 | gold, pink, blue, violet, green, blank, red: 4 frames of a flame that breathes; `"glow": true` |
 | `props/gull` | 32x24 | far, nearer, near: 4 frames of wings, seen from in front |
 | `props/zip_rider` | 48x64 | straight, left, right, grab, bump: Tessa on her pulley, seen from behind |
+| `props/zip_hook` | 32x32 | far, nearer, near: the hook at the end of a line, 2 frames that swing |
 | `props/guide_birds` | 24x16 | one row, 4 frames: a white seabird from below, flying right |
 | `ui/air_gauge` | 96x16 | empty, full: a row of bubbles in a brass tube; the full row is cut off from the right |
 | `enemies/boss_gloam_ray` | 160x96 | three looks of four rows (idle, attack, hurt, defeat): outside the glass, with the lights out, broken in |
@@ -181,6 +183,7 @@ Actors of the race, `special_join_dog_pile` and all other special animations fac
 `ui/sync_gauge` is 96x48: rows of 16 with a gauge of 96x16 empty, full, and flashing.
 `ui/sea_chart` is the sea with frame and compass rose only. The islands are in `ui/sea_chart_islands`,
 frame 64x48, one row per island in the order of the story, columns: hidden under clouds, known, chosen.
+The cays are in `ui/sea_chart_cays`, frame 24x24, laid out the same way.
 
 ## Pictures
 

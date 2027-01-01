@@ -113,6 +113,8 @@ prop crane_foot 21 22 1 1 -
 look crane 21 22 1 1
 prop bell 23 23 3 1 diving_bell:closed if=!used:bell_ready
 prop bell 23 23 3 1 diving_bell:open if=used:bell_ready
+stand bell_lights 23 23 3 1 diving_bell_lights:closed if=!used:bell_ready
+stand bell_lights 23 23 3 1 diving_bell_lights:open if=used:bell_ready
 prop winch 16 21 3 2 bell_winch:still
 person npc_fitch 21 25 up
 chest ch_dl_02 20 21 if=used:eye_chest

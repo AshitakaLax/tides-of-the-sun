@@ -3,6 +3,64 @@
 Newest milestone first. Each entry says what was chosen and why. Story questions are at the end of
 each milestone, because they also go into its report.
 
+## Milestone 5: Starlight Shoals
+
+### Asked for by the person
+
+- **Tired parties can be attacked as well** (asked for on 2026-12-31). The rule is gone that spared a party with less
+  than two thirds of its HP. See the same point under milestone 4.
+
+### What changed for the whole game
+
+- **After b16 one core at a time drives the ship.** The canon says that keel, prow and sails no longer work
+  together. The sea chart has a button for the part that works, and an island that needs another part says so.
+  The dial `ship_core` keeps the choice. Nothing is out of reach, it only takes one more tap.
+- **Corin leaves everywhere at once.** `party_loses` takes him out of the party and off the bench, puts his gear into the
+  bag except what was his own from the start, and removes his Sea-Syncs. `test_events.gd` checks that no scene that can
+  play after `corin_left` moves him or lets him speak.
+- **On the bench for a while.** At the end of b15 Corin stays at the relay, so `bench corin` lets somebody step back. Until
+  b16 he is on Relay Top and not on the ship.
+- **A lever can have a scene for what has changed** (`on use`), besides the one for what it is (`on look`).
+- **The map lies below everything else on the screen.** Ropes that hang over people were drawn over the dialogue box.
+- **Zip-lines run one way.** `test_map_texts.gd` proves that wherever one ends there is a way out. After the quest
+  Skein's lines run back as well.
+- **Breath under water**: 60 seconds, and no vent is more than 25 seconds from the next. Without air nobody is
+  hurt: the party wakes up at the last vent.
+
+### Story conflicts and how they were settled
+
+- **Who opens the empty workshop** (`ch_gw_03`). Glasswater's state for b14 has it locked, the chest opens "from b14".
+  Vesper Lin has put the purse on her shelf and gives Ellie the key.
+- **The age of the boy on the pier.** He waited there two years ago, at 13, as `corin.md` has it.
+- **Where b16 begins.** The beat starts when the names are written, so the player picks the moment: the name table in the
+  Lantern House asks first. Both quests can be finished before or after it.
+
+### Inventions, all small
+
+- Kate's fifth letter, from the post box of the Long Dock, brings a *Pearl Dew* from Papa Joss.
+- What the Pearl Core does for the party while it leads, in the manner of the other four: everybody gets 8% of their MP
+  back after a won battle (`relay.gd`).
+- The prisms of the Wall: amber needs one turn, green two, blue one. A single color already shows at the gate, so that
+  nobody has to guess what the puzzle wants.
+- The three bottles are delivered in the order of the islands: Port Brass, Mistwood Isle, Crownhaven.
+- The rides along the three wires and the path in the sky can be tried again at once and never fail the quest.
+- Hammocks in Skein give back 80% of HP and MP for nothing.
+- Shopkeepers' small talk, signs, the timetable of the ferries, the rules of the inn and everything that one can look
+  at in the six villages and rooms.
+
+### Battle
+
+- **The Gloam Ray** is tested at the levels people really arrive with: 24 to 26. Somebody who walks around half the
+  fights and comes at 23 still wins nine times out of ten, but has to heal.
+- The scripted player ends b16 at level 26 without the quests and at 31 with all of them.
+- **Varek cannot be beaten in b16** and does not have to be: the fight ends by itself, and nobody is asked to retry.
+
+### Known limits
+
+- `mus_starlight` ends without its home note on purpose, and the waltz of Lantern Night is cut at 119.6 seconds, in
+  the middle of a bar, where the lanterns turn red. Nobody has heard either.
+- The simulator counts the lights that go out in the Ray's fight, but cannot say whether the dark is easy to read on a phone.
+
 ## Milestone 4: Crownhaven Atoll
 
 ### Asked for by the person
