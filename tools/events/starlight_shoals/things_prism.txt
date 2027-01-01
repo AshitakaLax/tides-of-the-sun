@@ -162,7 +162,7 @@ on look map_prism_well dark_water
   say - - *Black water. Something in it is going around and around.*
   end
   label light
-  say - - *Two golden edges, a long way off. It is swimming in a straight line.*
+  say - - *Two pale edges, a long way off. It is swimming in a straight line.*
 
 event well_tunnel
 on look map_prism_well tunnel_glass

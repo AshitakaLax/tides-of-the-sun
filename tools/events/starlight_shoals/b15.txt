@@ -21,7 +21,7 @@ if !used:b15_arrived,!core_starlight_awake
   place npc_fitch-2 21 41 down
   place npc_nan_pelican-2 25 41 down
   place villager_t-9 29 41 down
-  camera 27 46 0.1
+  camera 27 47 0.1
   fade in 1.0
   say - - *Thirty rafts are tied together in a ring. Some of them have been tied for so long that they have gardens. Somewhere in the middle somebody is practicing a waltz, always the same four bars.*
   say tessa huge_grin The *floor* moves! The whole *town* moves!
@@ -360,10 +360,15 @@ if !core_starlight_awake
   if used:ray_seen again
   use ray_seen
   music -
-  camera 14 16 0.6
+  camera 14 7 1.0
   sound ray_song
   shake 0.6
   say - - *It comes back. It is a ray, as wide as a square in a town, and it is black, except for its edges. Behind the glass it turns on its side and looks in with one eye.*
+  fade out 0.3
+  place ellie 14 14 up
+  gather
+  camera 14 18 0.1
+  fade in 0.3
   say ellie worried It isn't angry. It's... Oh, it *hurts*. It has been swimming round and round that thing for months.
   if bench:kate no_kate
   say kate thoughtful Somebody's shut it out of its own bed.
@@ -372,9 +377,15 @@ if !core_starlight_awake
   label again
   battle boss_gloam_ray
   use ray_beaten
+  call b15_freed
+
+event b15_freed
+on call
   fade out 0.4
+  place ellie 14 11 up
   gather
-  camera 14 16 0.1
+  place boss_gloam_ray 18 13 left
+  camera 14 13 0.1
   fade in 0.6
   say - - *It has come in, right through the pane, and lies on the floor like a tablecloth. The hole behind it is full of water. The water stays where it is, out of politeness.*
   say ellie neutral There. There, now. Let's get that thing off you.
@@ -391,15 +402,18 @@ if !core_starlight_awake
   say - - *Nobody has touched it. Ellie has not even put out her hand.*
   sound core_wake
   with shake 1.2
-  effect core_starlight 14 11
+  effect core_starlight 14 8
   flag core_starlight_awake
   drain 0 1.0
   music mus_starlight
   say - - *It simply wakes up. It looks like somebody who has only been waiting at the window until everyone was there.*
   say - - *The light goes up the well, up the Wall, terrace by terrace. All the way up things put out their heads and find that it is morning.*
   wait 0.6
-  say - - *The ray lifts itself, one edge after the other. The edges are gold now. It goes once around the room, above their heads, and out the way it came in.*
+  act boss_gloam_ray freed 0.2
+  say - - *The ray lifts itself, one edge after the other. It has turned quite light. It goes once around the room, above their heads, and out the way it came in.*
   sound ray_song
+  walk boss_gloam_ray 18 3 90
+  hide boss_gloam_ray
   say - - *The speaking tube is making a noise.*
   if bench:tessa tessa_up
   if bench:levi levi_up
@@ -471,16 +485,16 @@ on call
 
 event b15_relay
 on call
-  place jen 5 22 down
-  place ellie 4 23 up
-  place caelen 6 23 up
-  place corin 7 23 left
-  place kate 3 22 right
-  place levi 4 21 down
-  place tessa 6 21 down
-  place champ 3 24 up
-  place sophie 7 24 up
-  camera 5 26 0.1
+  place jen 4 22 down
+  place ellie 3 23 up
+  place caelen 5 23 up
+  place corin 6 23 left
+  place kate 2 22 right
+  place levi 3 21 down
+  place tessa 5 21 down
+  place champ 2 24 up
+  place sophie 6 24 up
+  camera 4 26 0.1
   music mus_starlight
   fade in 1.0
   say jen neutral I always leave room for one more. One would think that I had known.
@@ -494,11 +508,11 @@ on call
   tell The *Windrunner* has *glider sails*. She can skim over the sandbars now, to two small cays on the chart.
   say levi big_grin And now there's cake.
   say tessa huge_grin There's a *band!* There's a band, and there's *cake!* Kate! *Race* you!
-  walk tessa 6 16 170
+  walk tessa 5 16 170
   hide tessa
-  walk kate 3 16 150
+  walk kate 2 16 150
   hide kate
-  walk levi 4 16 90
+  walk levi 3 16 90
   hide levi
   say - - *They are half way to the music before Jen has shut her case.*
   wait 0.6
@@ -512,7 +526,7 @@ on call
   wait 1.0
   say caelen neutral May I have it?
   say - - *Jen holds on to the ring a moment longer than she has to. Then she gives it to him.*
-  walk caelen 6 24 40
+  walk caelen 5 24 40
   look caelen right
   look corin left
   say caelen neutral Corin. Would you?
@@ -529,16 +543,16 @@ on call
   wait 0.6
   say - - *He puts it into Corin's hands, and lets go of it at once, so that there can be no mistake.*
   wait 0.8
-  walk caelen 5 23 60
-  walk caelen 5 16 60
+  walk caelen 4 23 60
+  walk caelen 4 16 60
   hide caelen
-  walk jen 5 16 50
+  walk jen 4 16 50
   hide jen
   look ellie corin
   say ellie bright_smile You'll be able to see the lanterns from here. It's the best place, really.
-  walk ellie 4 16 90
-  with walk champ 3 16 110
-  walk sophie 7 16 90
+  walk ellie 3 16 90
+  with walk champ 2 16 110
+  walk sophie 6 16 90
   hide ellie
   hide champ
   hide sophie

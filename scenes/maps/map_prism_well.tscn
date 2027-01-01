@@ -1311,7 +1311,7 @@ states = PackedStringArray()
 
 [node name="ray_outside" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(232, 48)
+position = Vector2(232, 64)
 texture = ExtResource("1")
 centered = false
 offset = Vector2(-24, -48)
@@ -1320,8 +1320,8 @@ region_rect = Rect2(0, 0, 48, 48)
 script = ExtResource("5")
 id = "ray_outside"
 kind = "stand"
-area = Rect2i(13, 2, 3, 1)
-condition = "!core_starlight_awake"
+area = Rect2i(13, 3, 3, 1)
+condition = "!core_starlight_awake,!used:ray_beaten"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -1349,7 +1349,7 @@ script = ExtResource("5")
 id = "ray_free"
 kind = "stand"
 area = Rect2i(5, 3, 3, 1)
-condition = "core_starlight_awake"
+condition = "core_starlight_lent"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",

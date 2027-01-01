@@ -99,7 +99,7 @@ bridge plank_23 45 38 3 3 gangplank_across
 // The Eye: the blank lantern on its rim, which never goes out, and the place where Isaura lights the first one.
 // From 21 29 to 32 34 everything stays free for nine people and two dogs.
 save blank_lantern 26 28 2 1 blank_lantern
-stand blank_lantern_light 26 28 2 1 blank_lantern_light
+stand blank_lantern_light 26 28 2 1 blank_lantern_light if=!dial:blank_out=1
 look eye 29 28 4 1
 stand eye_rail_1 20 28 4 1 rope_rail_4
 stand eye_rail_2 30 28 4 1 rope_rail_4
@@ -107,7 +107,6 @@ prop eye_mast_1 19 28 1 1 mast
 prop eye_mast_2 25 28 1 1 mast
 prop eye_mast_3 28 28 1 1 mast
 prop eye_mast_4 34 28 1 1 mast
-person isaura-2 25 30 down if=by_scene
 // The diving bell, its crane and its winch. Fitch lets nobody in who has not checked his knots.
 stand bell_crane 20 22 4 1 bell_crane
 prop crane_foot 21 22 1 1 -
@@ -481,8 +480,8 @@ flat second_rope_14 38 42 4 1 second_rope if=corin_left
 flat second_rope_15 5 48 4 1 second_rope if=corin_left
 flat second_rope_16 44 48 4 1 second_rope if=corin_left
 // People. While the glow fades few are out; on Lantern Night everybody is.
-person villager_t 24 32 right if=!core_starlight_awake
-person villager_u 25 32 left if=!core_starlight_awake
+person villager_t 25 38 right if=!core_starlight_awake
+person villager_u 26 38 left if=!core_starlight_awake
 person villager_t-2 38 23 left if=!core_starlight_awake
 // Festival.
 person villager_t 17 30 up if=core_starlight_awake,!corin_left

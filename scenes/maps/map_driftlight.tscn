@@ -2664,6 +2664,7 @@ script = ExtResource("8")
 id = "blank_lantern_light"
 kind = "stand"
 area = Rect2i(26, 28, 2, 1)
+condition = "!dial:blank_out=1"
 words = Dictionary[String, String]({
 "dial": "",
 "sound": "",
@@ -2863,29 +2864,6 @@ numbers = Dictionary[String, int]({
 })
 states = PackedStringArray()
 corner = Vector2(240, 240)
-
-[node name="isaura-2" type="Sprite2D" parent="Stands"]
-use_parent_material = true
-position = Vector2(408, 496)
-script = ExtResource("8")
-id = "isaura-2"
-kind = "person"
-area = Rect2i(25, 30, 1, 1)
-condition = "by_scene"
-facing = "down"
-words = Dictionary[String, String]({
-"dial": "",
-"sound": "",
-"way": "",
-"who": ""
-})
-numbers = Dictionary[String, int]({
-"reach": 0,
-"to_col": 0,
-"to_row": 0,
-"top": 0
-})
-states = PackedStringArray()
 
 [node name="bell_crane" type="Sprite2D" parent="Stands"]
 use_parent_material = true
@@ -10831,11 +10809,11 @@ states = PackedStringArray()
 
 [node name="villager_t" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(392, 528)
+position = Vector2(408, 624)
 script = ExtResource("8")
 id = "villager_t"
 kind = "person"
-area = Rect2i(24, 32, 1, 1)
+area = Rect2i(25, 38, 1, 1)
 condition = "!core_starlight_awake"
 facing = "right"
 words = Dictionary[String, String]({
@@ -10854,11 +10832,11 @@ states = PackedStringArray()
 
 [node name="villager_u" type="Sprite2D" parent="Stands"]
 use_parent_material = true
-position = Vector2(408, 528)
+position = Vector2(424, 624)
 script = ExtResource("8")
 id = "villager_u"
 kind = "person"
-area = Rect2i(25, 32, 1, 1)
+area = Rect2i(26, 38, 1, 1)
 condition = "!core_starlight_awake"
 facing = "left"
 words = Dictionary[String, String]({

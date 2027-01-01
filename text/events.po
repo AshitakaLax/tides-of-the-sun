@@ -8926,43 +8926,43 @@ msgstr "Somebody's shut it out of its own bed."
 msgid "b15_boss.4"
 msgstr "Watch the floor. When its shadow falls on you, it's coming. And if it goes dark, make a *light*. Anything. Anybody."
 
-msgid "b15_boss.5"
+msgid "b15_freed.1"
 msgstr "*It has come in, right through the pane, and lies on the floor like a tablecloth. The hole behind it is full of water. The water stays where it is, out of politeness.*"
 
-msgid "b15_boss.6"
+msgid "b15_freed.2"
 msgstr "There. There, now. Let's get that thing off you."
 
-msgid "b15_boss.7"
+msgid "b15_freed.3"
 msgstr "*It takes all four of them. The clamp lets go with a sound like a word that somebody has taken back.*"
 
-msgid "b15_boss.8"
+msgid "b15_freed.4"
 msgstr "*The same iron plate is on the side of it. A wheel, and an eye, and a deep cut across.*"
 
-msgid "b15_boss.9"
+msgid "b15_freed.5"
 msgstr "Hello. We're..."
 
-msgid "b15_boss.10"
+msgid "b15_freed.6"
 msgstr "*Nobody has touched it. Ellie has not even put out her hand.*"
 
-msgid "b15_boss.11"
+msgid "b15_freed.7"
 msgstr "*It simply wakes up. It looks like somebody who has only been waiting at the window until everyone was there.*"
 
-msgid "b15_boss.12"
+msgid "b15_freed.8"
 msgstr "*The light goes up the well, up the Wall, terrace by terrace. All the way up things put out their heads and find that it is morning.*"
 
-msgid "b15_boss.13"
-msgstr "*The ray lifts itself, one edge after the other. The edges are gold now. It goes once around the room, above their heads, and out the way it came in.*"
+msgid "b15_freed.9"
+msgstr "*The ray lifts itself, one edge after the other. It has turned quite light. It goes once around the room, above their heads, and out the way it came in.*"
 
-msgid "b15_boss.14"
+msgid "b15_freed.10"
 msgstr "*The speaking tube is making a noise.*"
 
-msgid "b15_boss.15"
+msgid "b15_freed.11"
 msgstr "*(through the pipe)* What did you *do?* The lagoon! The whole... it's all... I'm looking *up!* I'm looking up, and I don't *mind!*"
 
-msgid "b15_boss.16"
+msgid "b15_freed.12"
 msgstr "*(through the pipe)* ELLIE! The *water!* It's ALL lit up! All of it, all at ONCE, you can see it to the *EDGE!* COME UP! COME UP!"
 
-msgid "b15_boss.17"
+msgid "b15_freed.13"
 msgstr "*(through the pipe)* It's all... Ellie, there are stars right up to the *horizon*. On both sides of it. I still haven't got a verse!"
 
 msgid "b15_lent.1"
@@ -9328,103 +9328,103 @@ msgstr "I can't... It won't come *up*."
 msgid "b16_dock.27"
 msgstr "Be still."
 
-msgid "b16_dock.28"
+msgid "b16_offer.1"
 msgstr "That is enough."
 
-msgid "b16_dock.29"
+msgid "b16_offer.2"
 msgstr "*He lowers the harpoon and takes one step back. He is not out of breath. He might have been showing them a door.*"
 
-msgid "b16_dock.30"
+msgid "b16_offer.3"
 msgstr "I did not come here to hurt anyone. I came to ask."
 
-msgid "b16_dock.31"
+msgid "b16_offer.4"
 msgstr "*He opens a watch, looks at it, and shuts it again. It does not tick.*"
 
-msgid "b16_dock.32"
+msgid "b16_offer.5"
 msgstr "*Then he sees what is hanging around Ellie's neck. For the first time something moves in his face.*"
 
-msgid "b16_dock.33"
+msgid "b16_offer.6"
 msgstr "So it is a compass. A child's compass. ...I have had it copied twice, from drawings. Neither of the copies ever turned."
 
-msgid "b16_dock.34"
+msgid "b16_offer.7"
 msgstr "May I have it?"
 
-msgid "b16_dock.35"
+msgid "b16_offer.8"
 msgstr "Please."
 
-msgid "b16_dock.36"
+msgid "b16_offer.9"
 msgstr "No."
 
-msgid "b16_dock.37"
+msgid "b16_offer.10"
 msgstr "*He nods. He does not reach for it. He waits a little, in case there is more to come.*"
 
-msgid "b16_dock.38"
+msgid "b16_offer.11"
 msgstr "Why don't you just *take* it, then? You take everything else!"
 
-msgid "b16_dock.39"
+msgid "b16_offer.12"
 msgstr "It has to be given. So did the others. Why do you think my ships let you pass?"
 
-msgid "b16_dock.40"
+msgid "b16_offer.13"
 msgstr "*Nobody says anything. One can almost hear Jen thinking. It is a terrible sound.*"
 
-msgid "b16_dock.41"
+msgid "b16_offer.14"
 msgstr "...The skiff. The toll. The reef. We never once had to fight a *ship*."
 
-msgid "b16_dock.42"
+msgid "b16_offer.15"
 msgstr "I had iron, and I had eight months, and nobody would lend me so much as a lamp. You came in a skiff, and you mended their doors. They gave you everything they had."
 
-msgid "b16_dock.43"
+msgid "b16_offer.16"
 msgstr "There is an engine under Mount Ignis that was built to steer the sea. With five cores it will steer everybody who sails on it. One will. One order. I shall say it once, and after that nobody will be lost ever again."
 
-msgid "b16_dock.44"
+msgid "b16_offer.17"
 msgstr "You have been very kind to people. I was counting on it."
 
-msgid "b16_dock.45"
+msgid "b16_offer.18"
 msgstr "*He turns around, toward the edge of the light.*"
 
-msgid "b16_dock.46"
+msgid "b16_offer.19"
 msgstr "*Somebody is standing there. Nobody can say for how long. Five small lights are shining up into his face.*"
 
-msgid "b16_dock.47"
+msgid "b16_offer.20"
 msgstr "*CORIN!* You've *got* it! Quick, get back on the ship, get her *out*, we'll..."
 
-msgid "b16_dock.48"
+msgid "b16_offer.21"
 msgstr "*He does not get back on the ship.*"
 
-msgid "b16_dock.49"
+msgid "b16_offer.22"
 msgstr "Corin."
 
-msgid "b16_dock.50"
+msgid "b16_offer.23"
 msgstr "He knows your name."
 
-msgid "b16_dock.51"
+msgid "b16_offer.24"
 msgstr "I told him. I told him all of it. Where we were. What we'd got. For *money*, at first. I didn't even know who it was for."
 
-msgid "b16_dock.52"
+msgid "b16_offer.25"
 msgstr "No, you didn't."
 
-msgid "b16_dock.53"
+msgid "b16_offer.26"
 msgstr "Tess..."
 
-msgid "b16_dock.54"
+msgid "b16_offer.27"
 msgstr "You *didn't!* You're only *saying* that!"
 
-msgid "b16_dock.55"
+msgid "b16_offer.28"
 msgstr "Did he make you?"
 
-msgid "b16_dock.56"
+msgid "b16_offer.29"
 msgstr "He asked me if I was angry."
 
-msgid "b16_dock.57"
+msgid "b16_offer.30"
 msgstr "That's all. Everybody always told me that I must be proud. He was the only one who ever asked."
 
-msgid "b16_dock.58"
+msgid "b16_offer.31"
 msgstr "You can't take his hand. You're Kindled. He can't make you."
 
-msgid "b16_dock.59"
+msgid "b16_offer.32"
 msgstr "No."
 
-msgid "b16_dock.60"
+msgid "b16_offer.33"
 msgstr "He can't."
 
 msgid "b16_eleven.1"
@@ -10331,7 +10331,7 @@ msgid "well_dark.1"
 msgstr "*Black water. Something in it is going around and around.*"
 
 msgid "well_dark.2"
-msgstr "*Two golden edges, a long way off. It is swimming in a straight line.*"
+msgstr "*Two pale edges, a long way off. It is swimming in a straight line.*"
 
 msgid "well_tunnel.1"
 msgstr "*A corridor of glass. The shadow of a fish goes over the floor, and over one's boots, and on.*"
