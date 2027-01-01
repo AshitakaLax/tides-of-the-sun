@@ -194,7 +194,7 @@ SOUNDS = [(1, "menu_move menu_confirm menu_cancel menu_error text_tick save_bell
           (4, "glass_hum shutter vault_door beacon_hum pillar_fall stone_lift decode key_press key_sigh old_lift "
               "purse_step purse_fall speech shanty_far lapping applause meow alarm thruster"),
           (5, "diving_bell lantern_rise varek_null relay vent_breath air_low air_gone zip_ride zip_hook gull beam_out "
-              "kettle wind_chimes static_wall"),
+              "kettle wind_chimes static_wall candle ray_song red_lantern"),
           (6, "thunder lock_groan catwalk hold_breath"),
           (7, "ash_wind lava anvil magma_gate"),
           (8, "engine voices key_release watch_ticking")]

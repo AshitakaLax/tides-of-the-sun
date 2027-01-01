@@ -479,7 +479,7 @@ on look map_empty_workshop ch_gw_03
   label left
   say tessa pouting "For *money*, at first." That's this. That's *his*.
   wait 0.8
-  say jen regretful They were lying all over the floor that night. He had thrown them away. I saw that, and I never told you. I only told you the other half.
+  say jen regretful They were lying all over the floor that night. He had thrown them away. I saw that, and I told nobody. I only told Caelen the other half.
   wait 0.8
   say tessa neutral ...So he did *try*.
 

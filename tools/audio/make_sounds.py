@@ -1508,6 +1508,40 @@ def lantern_rise() -> np.ndarray:
     return mix((0, 0.4 * paper), (0.16, 0.5 * flame), (0.36, 0.17 * glow * curve(k, 0, 0.8, 1, 0.8, 0.35, 0)), *up)
 
 
+def candle() -> np.ndarray:
+    """A match is struck, takes a moment to make up its mind, and the wick of a lantern takes the flame over."""
+    n, m, k = size(0.22), size(0.55), size(0.9)
+    scratch = grains(n, 60, 2200, 6400, 0.002, "match scratch") * hump(n, 0.6)
+    flares = sweep(m, 420, 1500, 760, 420, width=0.8, seed="match flares") * curve(m, 0, 1, 0.45, 0.2, 0.05, 0)
+    glow = np.zeros(k)
+    for i, (note, level) in enumerate((("D5", 0.6), ("A5", 0.5), ("F#6", 0.2))):
+        glow += level * np.sin(2 * np.pi * hz(note) * times(k) + i) * (1 + 0.12 * np.sin(2 * np.pi * (4 + i) * times(k)))
+    return mix((0, 0.5 * scratch), (0.16, 0.7 * flares), (0.34, 0.16 * glow * curve(k, 0, 0.7, 1, 0.6, 0.2, 0)),
+               (0.42, 0.3 * strike("music_box", "D6", 0.7)))
+
+
+def ray_song() -> np.ndarray:
+    """Something very large goes by behind the glass, and sings to itself. It is not a happy song."""
+    n = size(3.4)
+    line = curve(n, 98, 104, 131, 123, 98, 82, 78)
+    voice = np.zeros(n)
+    for i, (times_, level) in enumerate(((1, 1.0), (2.01, 0.45), (3.0, 0.22), (4.03, 0.1))):
+        voice += level * np.sin(angle(line * times_ * (1 + 0.004 * np.sin(2 * np.pi * 3.1 * times(n) + i))) + i)
+    high = np.sin(angle(curve(n, 392, 415, 523, 466, 392, 330, 311))) * curve(n, 0, 0.3, 0.9, 0.7, 0.25, 0.05, 0)
+    water = sweep(n, 180, 420, 300, 160, width=0.9, seed="ray goes by") * hump(n, 0.45)
+    return mix((0, 0.6 * voice * curve(n, 0, 0.7, 1, 0.85, 0.6, 0.25, 0)), (0, 0.13 * high), (0.35, 0.05 * high), (0, 0.5 * water))
+
+
+def red_lantern() -> np.ndarray:
+    """A lantern that was gold turns red. Its tone bends down by a half step, and stays there."""
+    n = size(1.1)
+    t, bends = times(n), curve(n, 1, 1, 0.965, 0.944, 0.944, 0.944)
+    out = np.zeros(n)
+    for i, (note, level) in enumerate((("D4", 0.8), ("A4", 0.6), ("D5", 0.5), ("G#5", 0.22))):
+        out += level * np.sin(angle(hz(note) * bends) + i) * (1 + 0.12 * np.sin(2 * np.pi * (6 + i) * t))
+    return mix((0, 0.4 * out * curve(n, 1, 0.85, 0.7, 0.45, 0.15, 0) * rise(n, 0.01)), (0, 0.25 * strike("glass_bell", "G#5", 0.4)))
+
+
 def varek_null() -> np.ndarray:
     """A low iron stroke, and before it can ring, somebody takes the ringing away. Then there is nothing."""
     n = size(0.46)
@@ -1676,7 +1710,7 @@ SOUNDS: tuple[Callable[[], np.ndarray], ...] = (
     glass_hum, beacon_hum, lapping, speech, shanty_far, shutter, vault_door, old_lift, alarm, pillar_fall, stone_lift,
     decode, key_press, key_sigh, purse_step, purse_fall, applause, meow, thruster,
     diving_bell, lantern_rise, varek_null, relay, vent_breath, air_low, air_gone, zip_ride, zip_hook, gull, beam_out, kettle,
-    wind_chimes, static_wall)
+    wind_chimes, static_wall, candle, ray_song, red_lantern)
 
 LOOPS = {"dogs_snore", "water_drip", "surf", "wind", "windmill", "static_hum", "rain", "crickets"}
 

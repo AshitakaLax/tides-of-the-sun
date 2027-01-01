@@ -129,6 +129,12 @@ func _check_start(event: StoryEvent, at: String) -> void:
 			check(Content.has("maps", words[1]), at + event.on)
 
 
+## Gestures on somebody's sheet that a scene needs and their document does not list.
+func _extra_states(who: String) -> Array:
+	var sheet := load("res://assets/characters/%s/special.json" % who) as JSON
+	return sheet.data["states"] if sheet != null else []
+
+
 func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String) -> void:
 	var word := step[1] if step.size() > 1 else ""
 	match step[0]:
@@ -147,7 +153,7 @@ func _check_step(step: PackedStringArray, labels: PackedStringArray, at: String)
 			check(labels.has(step[2]), at + "label " + step[2])
 		"act":
 			if CastArt.is_cast(word):
-				check(Content.character(word).special_animations.has(step[2]), at + word + " cannot " + step[2])
+				check(Content.character(word).special_animations.has(step[2]) or _extra_states(word).has(step[2]), at + word + " cannot " + step[2])
 		"box":
 			check(word in ["top", "bottom"], at + "the box stands at the top or the bottom, not " + word)
 		"place":
