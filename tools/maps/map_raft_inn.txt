@@ -1,0 +1,68 @@
+// The Easy Mooring, the inn of Driftlight. story/islands/villages/driftlight.md sections 2, 5 and 6.
+// An old ferry that has not left for sixty years. Tomkin, 12, stands on a box behind the ticket counter.
+// The rice is burning under a towel, below the board with his aunt's rules.
+family starlight_shoals_interior
+music mus_starlight
+// music_when mus_lantern_night core_starlight_lent,!corin_left
+
+ground
+WWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWW
+WWWWWWWWWWWWWWWWWW
+W________ddddddddW
+W________ddddddddW
+W________ddddddddW
+W________ddddddddW
+WWWWWW___ddddddddW
+WWWWWW___ddddddddW
+WWWWWW___ddddddddW
+W________ddddddddW
+W________ddddddddW
+W________ddddddddW
+WWWWWWWW_WWWWWWWWW
+
+objects
+spawn door 8 12 up
+exit out 8 13 1 1 map_driftlight from_inn
+
+// The ticket counter.
+flat tomkin_box 2 3 1 2 step_crate
+person npc_tomkin 2 3 down
+prop counter 1 4 6 2 ticket_counter
+flat key_rack_art 3 1 3 2 key_rack
+look key_rack 3 2 3 1
+flat timetable_art 6 1 2 2 timetable
+look timetable 6 2 2 1
+flat name_board_art 8 1 4 2 name_board
+look name_board 8 2 4 1
+flat window_art 12 1 4 2 ferry_window:fading if=starry,!core_starlight_awake
+flat window_art 12 1 4 2 ferry_window:festival if=starry,core_starlight_awake,!corin_left
+flat window_art 12 1 4 2 ferry_window:dark if=starry,corin_left
+flat window_art 12 1 4 2 ferry_window:day if=!starry
+look ferry_window 12 2 4 1
+prop guest_book 8 4 2 1 guest_book
+prop sea_bags 16 3 1 1 sea_bags
+
+// Hanging beds. Somebody long sleeps in the fourth.
+prop bed_1 10 7 3 1 hanging_bed:pink
+prop bed_2 14 7 3 1 hanging_bed:yellow
+prop bed_3 10 11 3 1 hanging_bed:blue
+prop sleeper 14 11 3 1 hanging_bed:taken
+
+// The galley, and the rules.
+flat rules_art 3 8 3 2 rules_board
+look rules_board 3 9 3 1
+prop burned_rice 1 10 2 1 galley_stove
+stand rice_smoke 1 8 2 1 rice_smoke
+prop ferry_bench 1 12 3 1 ferry_bench
+prop telegraph 6 9 1 1 telegraph
+prop bucket 5 12 1 1 bucket_mop
+
+stand lamp 6 6 1 1 ship_lamp
+stand lamp_light 6 6 1 1 ship_lamp_light
+stand lamp 13 9 1 1 ship_lamp
+stand lamp_light 13 9 1 1 ship_lamp_light
+flat door_glow 7 11 3 2 door_light if=!starry
+flat doormat 8 12 1 1 doormat
+flat door_posts 7 13 3 1 door_posts
+hum lapping 14 3 lapping 7

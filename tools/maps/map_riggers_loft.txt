@@ -1,0 +1,68 @@
+// The Riggers' Loft in Skein. story/islands/villages/skein.md sections 2 to 6.
+// High over the water, between two towers. Everything has its place, and every knot has a tag with two names.
+family starlight_shoals_interior
+music mus_skein
+
+ground
+GGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGG
+GddddddddddddddddG
+GddddddddddddddddG
+GddddddddddddddddG
+GddddddddddddddddG
+GdddddddddGGGGGGGG
+GdddddddddGGGGGGGG
+GdddddddddGGGGGGGG
+GddddddddddddddddG
+GddddddddddddddddG
+GddddddddddddddddG
+GGGGGGGG_GGGGGGGGG
+
+objects
+spawn door 8 12 up
+exit out 8 13 1 1 map_skein from_loft
+
+// Juno Marl and her wall of knots.
+person npc_juno_marl 7 4 down
+prop counter 5 5 5 1 rigger_bench
+flat knots_art 6 1 6 2 knot_wall
+look knot_wall 6 2 6 1
+flat window_art 4 1 2 2 sky_window:fading if=starry,!core_starlight_awake
+flat window_art 4 1 2 2 sky_window:festival if=starry,core_starlight_awake,!corin_left
+flat window_art 4 1 2 2 sky_window:dark if=starry,corin_left
+flat window_art 4 1 2 2 sky_window:day if=!starry
+look sky_window 4 2 2 1
+prop tag_drawers 1 3 3 1 tag_drawers
+flat pulleys_art 12 1 4 2 pulley_row
+look pulleys 12 2 4 1
+
+// The hatch where the loads come up. One can walk round it on the right, to the pulleys.
+prop floor_hatch 11 3 3 3 floor_hatch:fading if=starry,!core_starlight_awake
+prop floor_hatch 11 3 3 3 floor_hatch:festival if=starry,core_starlight_awake,!corin_left
+prop floor_hatch 11 3 3 3 floor_hatch:dark if=starry,corin_left
+prop floor_hatch 11 3 3 3 floor_hatch:day if=!starry
+prop spare_pulleys 15 6 2 1 spare_pulleys
+
+// Rope.
+prop rope_drums 1 6 2 1 rope_drum:tar
+prop rope_drums 1 9 2 1 rope_drum:hemp
+prop rope_drums 1 12 2 1 rope_drum:blue
+prop rope_drums 3 12 2 1 rope_drum:yellow
+prop test_line 4 9 2 1 test_line
+
+// What is for sale.
+flat coils_art 10 8 4 2 coil_hooks
+look rope_coils 10 9 4 1
+flat tools_art 14 8 3 2 tool_board
+look tool_board 14 9 3 1
+prop dog_dummy 11 12 2 1 dog_dummy
+prop glove_stand 13 12 2 1 glove_stand
+prop bell_cushion 16 12 1 1 bell_cushion
+
+stand lamp 16 4 1 1 ship_lamp
+stand lamp_light 16 4 1 1 ship_lamp_light
+flat door_glow 7 11 3 2 door_light if=!starry
+flat doormat 8 12 1 1 doormat
+flat door_posts 7 13 3 1 door_posts
+// hum wind_chimes 4 3 wind_chimes 6
